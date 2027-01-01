@@ -3,7 +3,7 @@
 
 Zero-egress S3 storage, dynamic DNS, ACME SSL, file/PDF conversion, and media CDNs.
 
-**68 live-verified entries** · **67 no card** · **13 keyless** · Verified `2027-01-01`
+**67 live-verified entries** · **66 no card** · **13 keyless** · Verified `2027-01-01`
 
 [← 🛠️ Backend, Databases, Vector DBs, Auth, Mail & MCP](README.md) · [🏠 Home](../../README.md) · [🇷🇺 Русская версия](../../README.ru.md) · [🔑 Flagships](../../providers/README.md)
 
@@ -33,7 +33,6 @@ Zero-egress S3 storage, dynamic DNS, ACME SSL, file/PDF conversion, and media CD
 | **[Filebase](https://filebase.com/pricing/)** | 🟢 Permanent | ✉️ Email | S3-compatible IPFS object storage & pinning API: 5 GB always-free storage with S3 API, Pinning Service API & public IPFS gateway, no card | 5 GB persistent IPFS storage, 1,000 pinned files, S3-compatible endpoint (`s3.filebase.com`), IPNS… | Free tier public IPFS gateway and S3 requests are rate-limited; dedicated custom gateways and unmet… |
 | **[Flespi](https://flespi.com/pricing)** | 🟢 Permanent | ✉️ Email | Free forever €0/month managed MQTT 5.0 broker & IoT telematics event streaming hub with REST API, channel, stream, and analytics calculators | 2 devices, 1 incoming channel pipeline, 1 outgoing stream pipeline, 1 plugin, 2 analytics calculato… | Free tier limits and message storage are non-extendable and intended for testing and small telemetr… |
 | **[FreeDNS (Afraid.org)](https://freedns.afraid.org/)** | 🟢 Permanent | ✉️ Email | Free DNS hosting, Dynamic DNS update API & 5 free subdomains across thousands of community-shared domains, no credit card | 5 free subdomains + up to 20 custom domains; HTTP/HTTPS direct-URL Dynamic DNS updates | Shared community domains belong to third-party donors who can retire them; use your own domain for… |
-| **[FreeDNS.my](https://freedns.my/)** | 🎁 Trial | ✉️ Email | Free second-level developer domains with custom DNS records | See official pricing/dashboard | Free domain names — freedns.my is a free second level domain registry: free names and free DNS host… |
 | **[GitHub Container Registry (GHCR)](https://ghcr.io/)** | 🟢 Permanent | 🔑 OAuth | Free unlimited public OCI container image storage & bandwidth, plus 500 MB private storage and 1 GB/month transfer on GitHub Free, no card | Unlimited public container images/bandwidth; 500 MB storage & 1 GB/mo outbound transfer for private… | GitHub Packages storage/bandwidth limits apply to private images; GitHub Actions pulls within the s… |
 | **[Google Trust Services Public CA (ACME)](https://pki.goog/)** | 🟢 Permanent | 🔑 OAuth | Free automated DV, multi-domain, IP & wildcard TLS certificates from Google's root CA via ACME v2 | Per-project ACME quotas; 90-day validity; supports IP-address certs and cross-signed high-compatibi… | Requires a free Google Cloud project to mint initial EAB key ID and HMAC secret via `gcloud publicc… |
 | **[Hovercode](https://hovercode.com/)** | 🟢 Permanent | ✉️ Email | Forever-free dynamic & static QR code platform with REST API & MCP server: 3 non-expiring editable dynamic QR codes with unlimited scans, unlimi… | 3 dynamic QR codes (unlimited scans, never expire), unlimited static QR codes, 3 short links, 3-mon… | Free dynamic QR codes use Hovercode's default redirect domain and branding; custom domains and 100+… |

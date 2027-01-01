@@ -1,59 +1,60 @@
 <div align="center">
 
 <a href="https://7shdcd77cb-ship-it.github.io/awesome-free-ai-apis/demo.html">
-  <img alt="Awesome Free AI & Dev APIs by иишко (@AlStack): 3,992 live truth-audited free AI, photo gen, parsing, coworker & dev APIs" src="assets/preview.gif" width="100%">
+  <img alt="iishkoRouter v2.0 & Awesome Free AI APIs by иишко (@AlStack): 4,253 live truth-audited free APIs with Abuz Score (0-100)" src="assets/iishkorouter-preview.gif" width="100%">
 </a>
 
-<sub>▶ <a href="https://7shdcd77cb-ship-it.github.io/awesome-free-ai-apis/demo.html"><b>Watch HD MP4 (1440×810, silent)</b></a> &nbsp;·&nbsp; <a href="https://7shdcd77cb-ship-it.github.io/awesome-free-ai-apis/"><b>Live Web Search</b></a> &nbsp;·&nbsp; <a href="assets/banner-dark.png">Static Banner</a> &nbsp;·&nbsp; <a href="VERIFICATION.md">Daily Auto-Audit</a></sub>
+<sub>▶ <a href="https://7shdcd77cb-ship-it.github.io/awesome-free-ai-apis/demo.html"><b>Watch HD MP4 (iishkoRouter + Catalog, silent)</b></a> &nbsp;·&nbsp; <a href="TOP-FOR-ABUZ.md"><b>🏆 Top for Abuz 2.0</b></a> &nbsp;·&nbsp; <a href="iishkorouter/README.md"><b>⚡ iishkoRouter v2.0</b></a> &nbsp;·&nbsp; <a href="https://t.me/Iishkorouterbot"><b>🤖 @Iishkorouterbot</b></a> &nbsp;·&nbsp; <a href="VERIFICATION.md">Honest Audit</a></sub>
 
 <br/><br/>
 
 [![Stars](https://img.shields.io/github/stars/7shdcd77cb-ship-it/awesome-free-ai-apis?style=flat-square&logo=github&labelColor=09090B&color=27272A)](https://github.com/7shdcd77cb-ship-it/awesome-free-ai-apis/stargazers)
-[![Verified Free](https://img.shields.io/badge/verified_free-3,992-09090B?style=flat-square&labelColor=18181B)](#-9-departments--full-directory)
-[![No Card](https://img.shields.io/badge/no_card-3,918-09090B?style=flat-square&labelColor=18181B)](providers/no-card.md)
-[![Keyless](https://img.shields.io/badge/keyless_$0-1,370-09090B?style=flat-square&labelColor=18181B)](providers/keyless.md)
-[![Photo & Media](https://img.shields.io/badge/photo_%26_media-553-09090B?style=flat-square&labelColor=18181B)](departments/04-multimodal-media/README.md)
-[![Parsing & SERP](https://img.shields.io/badge/parsing_%26_SERP-567-09090B?style=flat-square&labelColor=18181B)](departments/02-parsing-scraping-search/README.md)
-[![Claude Code](https://img.shields.io/badge/Claude_Code-65-09090B?style=flat-square&labelColor=18181B)](providers/anthropic-compatible.md)
+[![Verified Free](https://img.shields.io/badge/verified_free-4,253-09090B?style=flat-square&labelColor=18181B)](#-9-departments--full-directory)
+[![No Card](https://img.shields.io/badge/no_card-4,176-09090B?style=flat-square&labelColor=18181B)](providers/no-card.md)
+[![Keyless](https://img.shields.io/badge/keyless_$0-1,454-09090B?style=flat-square&labelColor=18181B)](providers/keyless.md)
+[![Top for Abuz 2.0](https://img.shields.io/badge/Abuz_Score-0--100_ranked-09090B?style=flat-square&labelColor=18181B)](TOP-FOR-ABUZ.md)
+[![Photo & Media](https://img.shields.io/badge/photo_%26_media-614-09090B?style=flat-square&labelColor=18181B)](departments/04-multimodal-media/README.md)
+[![Parsing & SERP](https://img.shields.io/badge/parsing_%26_SERP-610-09090B?style=flat-square&labelColor=18181B)](departments/02-parsing-scraping-search/README.md)
+[![Claude Code](https://img.shields.io/badge/Claude_Code-84-09090B?style=flat-square&labelColor=18181B)](providers/anthropic-compatible.md)
 [![Auto-Audit](https://img.shields.io/github/actions/workflow/status/7shdcd77cb-ship-it/awesome-free-ai-apis/checks.yml?branch=main&style=flat-square&label=daily_auto--audit&labelColor=09090B&color=27272A&logo=github)](https://github.com/7shdcd77cb-ship-it/awesome-free-ai-apis/actions/workflows/checks.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-09090B?style=flat-square&labelColor=18181B)](LICENSE)
 
 <br/>
 
 [![Live Web Explorer](https://img.shields.io/badge/Live_Search-Web_Explorer-FFFFFF?style=for-the-badge&logo=vercel&logoColor=09090B)](https://7shdcd77cb-ship-it.github.io/awesome-free-ai-apis/)
-[![Telegram @AlStack](https://img.shields.io/badge/Telegram-@AlStack_(иишко)-09090B?style=for-the-badge&logo=telegram&logoColor=white)](https://t.me/AlStack)
-[![Free API @iishkoai](https://img.shields.io/badge/Unified_API-@iishkoai-18181B?style=for-the-badge&logo=telegram&logoColor=white)](https://t.me/iishkoai)
+[![Telegram Bot @Iishkorouterbot](https://img.shields.io/badge/Helper_Bot-@Iishkorouterbot-09090B?style=for-the-badge&logo=telegram&logoColor=white)](https://t.me/Iishkorouterbot)
+[![Telegram @AlStack](https://img.shields.io/badge/Channel-@AlStack_(иишко)-18181B?style=for-the-badge&logo=telegram&logoColor=white)](https://t.me/AlStack)
 [![Русская версия](https://img.shields.io/badge/Русская_версия-README.ru.md-27272A?style=for-the-badge)](README.ru.md)
 
 <br/>
 
-**[🧠 Model & Quota Search](https://7shdcd77cb-ship-it.github.io/awesome-free-ai-apis/)** &nbsp;·&nbsp;
-**[⚡ AlStack Router](router/README.md)** &nbsp;·&nbsp;
+**[🏆 Top for Abuz 2.0](TOP-FOR-ABUZ.md)** &nbsp;·&nbsp;
+**[⚡ iishkoRouter v2.0](iishkorouter/README.md)** &nbsp;·&nbsp;
+**[🤖 @Iishkorouterbot](https://t.me/Iishkorouterbot)** &nbsp;·&nbsp;
+**[🧠 Model & Quota Explorer](https://7shdcd77cb-ship-it.github.io/awesome-free-ai-apis/)** &nbsp;·&nbsp;
 **[📂 9 Departments](#-9-departments--full-directory)** &nbsp;·&nbsp;
-**[🎨 Photo & Media (553)](guides/free-photo-and-media-gen.md)** &nbsp;·&nbsp;
-**[🧑‍💻 AI Coworkers (224)](guides/autonomous-ai-coworkers.md)** &nbsp;·&nbsp;
-**[🔎 Parsing (567)](guides/parsing-and-scraping-stack.md)** &nbsp;·&nbsp;
-**[🔓 Keyless (1370)](providers/keyless.md)** &nbsp;·&nbsp;
-**[🤖 Claude Code](guides/claude-code-with-free-models.md)** &nbsp;·&nbsp;
-**[✅ Auto-Audit](VERIFICATION.md)**
+**[🎨 Photo & Media (614)](guides/free-photo-and-media-gen.md)** &nbsp;·&nbsp;
+**[🔎 Parsing (610)](guides/parsing-and-scraping-stack.md)** &nbsp;·&nbsp;
+**[✅ Honest Audit v2](VERIFICATION.md)**
 
-<sub>⭐ Star this repo if it cuts your API &amp; cloud bills to $0 · Curated &amp; auto-audited daily by <a href="https://t.me/AlStack"><b>иишко (@AlStack)</b></a></sub>
+<sub>⭐ Star this repo if it cuts your API &amp; cloud bills to $0 · Curated &amp; truth-audited daily by <a href="https://t.me/AlStack"><b>иишко (@AlStack)</b></a></sub>
 
 </div>
 
 ---
 
-## ⚡ Find Models, Quotas & Spin Up Your Own Free AI Gateway in 15 Seconds
+## ⚡ v2.0: `iishkoRouter`, Honest `Abuz Score (0–100)`, `Top for Abuz 2.0` & `@Iishkorouterbot`
 
-The largest **live truth-audited** open-source catalog of **`3,992` free AI, Photo/Video Gen, Parsing/SERP, AI Coworker, Sandbox, Dev & Grant APIs** (`3,918` no-card · `1,370` keyless `$0` · `65` native Claude Code) — now with a **Model & Quota Explorer** + our own **self-hosted `AlStack Router`** (`204+` pre-wired free providers) + **1-click OmniRoute & 9Router config export**.
+The largest **brutally honest, dual-probed** open-source catalog of **`4,253` free AI, Photo/Video Gen, Parsing/SERP, AI Coworker, Sandbox, Dev & Grant APIs** (`4,176` no-card · `1,454` keyless `$0` · `84` native Claude Code) — now powered by our own **self-hosted `iishkoRouter` v2.0**, **Truth Audit v2** (explicitly flagging `403`/WAF & `401` traps and grading every site **`0–100` `S/A/B/C/D`**), and 24/7 Telegram bot **`@Iishkorouterbot`**.
 
 | How you want to use it | Instant command / link |
 |---|---|
-| **🖤 Live Model, Quota & Gateway Web Explorer** | **[7shdcd77cb-ship-it.github.io/awesome-free-ai-apis](https://7shdcd77cb-ship-it.github.io/awesome-free-ai-apis/)** — search by model (`Opus 5.6`, `Astra`, `DeepSeek`, `Gemini`, `Qwen`, `FLUX`), compare exact RPM/RPD/credits, & build **AlStack Router / OmniRoute / 9Router** stacks in 1 click |
-| **⚡ Run Your Own Free AI Gateway (`AlStack Router`)** | `pip install -r router/requirements.txt && python3 router/alstack_router.py` — 204+ free providers, 6 combo strategies (`fallback`, `smart-routing`, `cascade`, `fusion`, `swarm`, `round-robin`), Anthropic↔OpenAI translation for Claude Code, Token Compactor, & obsidian dashboard on `:20128` ([docs](router/README.md)) |
-| **🔎 Terminal Model & Quota Finder + Exporter** | `python3 scripts/find.py --model deepseek` &nbsp;·&nbsp; `python3 scripts/find.py --families` &nbsp;·&nbsp; `python3 scripts/find.py --model claude --export omniroute` (or `9router` / `alstack` / `claudecode`) |
-| **⚡ 10-Second Keyless Smoke Test** | `bash examples/curl/keyless.sh` &nbsp;or&nbsp; `python3 examples/python/free_web_scraper.py --hn "open source llm"` |
-| **🤖 AI Agents & Scripts** | [`llms.txt`](llms.txt) &nbsp;·&nbsp; [`data/models_index.json`](data/models_index.json) &nbsp;·&nbsp; [`data/catalog.json`](data/catalog.json) &nbsp;·&nbsp; [`router/presets.json`](router/presets.json) |
+| **🏆 Top for Abuz 2.0 (S/A-Tier, Zero 403)** | **[`TOP-FOR-ABUZ.md`](TOP-FOR-ABUZ.md)** — ranked leaderboard across all categories using live `Abuz Score (0–100)` with 403/WAF/401 sites strictly excluded |
+| **⚡ Run Our Self-Hosted Gateway (`iishkoRouter` v2.0)** | `pip install -r iishkorouter/requirements.txt && python3 iishkorouter/server.py` — 204+ pre-wired free providers, **7 combo strategies** (`abuz-rank`, `fallback`, `smart-routing`, `cascade`, `fusion`, `swarm`, `round-robin`), **Token Forge + 6h Reversible Context Compaction**, **built-in `/mcp` server**, **1-command CLI auto-setup** (`python3 iishkorouter/cli.py setup claude`), & obsidian Mission Control UI on `:20128` ([docs](iishkorouter/README.md)) |
+| **🤖 24/7 Telegram Helper Bot (`@Iishkorouterbot`)** | **[t.me/Iishkorouterbot](https://t.me/Iishkorouterbot)** — browse Top for Abuz 2.0, search by model & limits, **live-validate any URL/API** (`/check <url>`), download 1-tap `iishkoRouter` / `OmniRoute` / `9Router` configs & guides |
+| **🖤 Live Web Explorer (Models, Quotas & Abuz Score)** | **[7shdcd77cb-ship-it.github.io/awesome-free-ai-apis](https://7shdcd77cb-ship-it.github.io/awesome-free-ai-apis/)** — filter by `Top for Abuz 2.0`, `Hide 403/WAF`, model (`Opus 5.6`, `Astra`, `DeepSeek`, `Gemini`, `Qwen`, `FLUX`), compare exact RPM/RPD/credits, & build configs in 1 click |
+| **🔎 Terminal Finder, Validator & Exporter** | `python3 scripts/find.py --model deepseek --sort abuz --no-403` &nbsp;·&nbsp; `python3 scripts/truth_audit.py --single https://api.groq.com` &nbsp;·&nbsp; `python3 scripts/find.py --model claude --export iishkorouter` (or `omniroute` / `9router` / `claudecode`) |
+| **🤖 AI Agents & Machine-Readable Data** | [`llms.txt`](llms.txt) &nbsp;·&nbsp; [`data/models_index.json`](data/models_index.json) &nbsp;·&nbsp; [`data/catalog.json`](data/catalog.json) &nbsp;·&nbsp; [`iishkorouter/presets.json`](iishkorouter/presets.json) |
 
 ---
 
@@ -61,33 +62,33 @@ The largest **live truth-audited** open-source catalog of **`3,992` free AI, Pho
 
 | What you need right now | Start here | Top picks inside |
 |---|---|---|
-| 🧠 **Free LLM API (OpenAI / Claude Code)** | [LLM Dept (536)](departments/01-llm-inference/README.md) · [Claude Code Guide](guides/claude-code-with-free-models.md) | Opper (1,215 models), SilvR (`$3.50/day`), OpenRouter `:free`, Groq, Google AI Studio, Z.AI |
-| 🎨 **Free Photo, Video, Voice, Music & 3D Gen** | [Photo & Media Guide](guides/free-photo-and-media-gen.md) · [Media Dept (553)](departments/04-multimodal-media/README.md) | Qwen-Image, Raphael AI (FLUX), WithoutBG, NoBG, Kamero 12K, Photopea, HeyGen, OfflineTTS, Deepgram `$200` |
-| 🔎 **Free Web Scraping, SERP, OCR & Proxies** | [Parsing Playbook](guides/parsing-and-scraping-stack.md) · [Parsing Dept (567)](departments/02-parsing-scraping-search/README.md) | Keenable (100K/mo), Crawl4AI, ScrapingAnt, TextIn OCR, StructOCR, KLIPY GIF, IPinfo Lite |
-| 🧑‍💻 **Autonomous AI Coworkers (`$100` No Card)** | [AI Coworkers Guide](guides/autonomous-ai-coworkers.md) · [Agents Dept (224)](departments/03-coding-agents-ide/README.md) | Viktor (`$100`), Dash (`$100`), Appy.AI (`$100`), Tray.ai (`$100`), Siteglade (3 Cloud PCs), Gemini CLI |
-| 🖥️ **Free Sandboxes, Linux VPS & GPUs** | [Compute Dept (317)](departments/05-compute-vps-sandboxes/README.md) | Prized (`$30`), Altare (4 SSH VMs), Hoplite, Hoody, Oracle Always Free, Kaggle 30h GPU, Upstash Box |
-| 🛠️ **Free Analytics, Forms, PDF, Icons, DBs & MCP** | [Backend & Utils Dept (602)](departments/07-backend-data-infra/README.md) | Clarity, Tally, Short.io (50K), UserJot, BentoPDF, VERT.sh (250+ formats), Artie, Teller, WorkOS |
-| 🌍 **Keyless Finance, OSINT, Science & Gov Data** | [Public Data Dept (622)](departments/08-public-data-osint-finance/README.md) | DBnomics (800M), Bank of Japan, Pyth, SQD, bgp.tools, DefiLlama, Polymarket, NASA/MAST |
-| 🏛️ **No-Card Credit Bundles & Startup/OSS Grants** | [Grants Dept (124)](departments/06-cloud-credits-and-grants/README.md) | Wafer (`$10K`), Router by Ramp (`$500`), Intercom, Framer, Prototype Fund (`€47.5K`), Bpifrance (`€600K`) |
-| 🔓 **100% Local AI & Self-Hosted OSS** | [Local & OSS Dept (447)](departments/09-local-and-selfhosted-oss/README.md) | Open WebUI, Unsloth, LibreChat, OpenClaw, Scrapling, Lightpanda, OmniRoute, Docling, SearXNG |
+| 🧠 **Free LLM API (OpenAI / Claude Code)** | [LLM Dept (563)](departments/01-llm-inference/README.md) · [Claude Code Guide](guides/claude-code-with-free-models.md) | Opper (1,215 models), SilvR (`$3.50/day`), OpenRouter `:free`, Groq, Google AI Studio, Z.AI |
+| 🎨 **Free Photo, Video, Voice, Music & 3D Gen** | [Photo & Media Guide](guides/free-photo-and-media-gen.md) · [Media Dept (614)](departments/04-multimodal-media/README.md) | Qwen-Image, Raphael AI (FLUX), Veida AI, PixelAPI, WithoutBG, NoBG, Photopea, HeyGen, Deepgram `$200` |
+| 🔎 **Free Web Scraping, SERP, OCR & Proxies** | [Parsing Playbook](guides/parsing-and-scraping-stack.md) · [Parsing Dept (610)](departments/02-parsing-scraping-search/README.md) | Keenable (100K/mo), FreeSERP, url2md, Crawl4AI, ScrapingAnt, TextIn OCR, StructOCR, IPinfo Lite |
+| 🧑‍💻 **Autonomous AI Coworkers (`$100` No Card)** | [AI Coworkers Guide](guides/autonomous-ai-coworkers.md) · [Agents Dept (252)](departments/03-coding-agents-ide/README.md) | Viktor (`$100`), Dash (`$100`), Appy.AI (`$100`), Tray.ai (`$100`), Siteglade (3 Cloud PCs), Gemini CLI |
+| 🖥️ **Free Sandboxes, Linux VPS & GPUs** | [Compute Dept (347)](departments/05-compute-vps-sandboxes/README.md) | Vercel Sandbox, Docker Sandboxes (`$50`), WarpBuild (`$50`), Momentic (`$50/mo`), Oracle Free, Kaggle 30h GPU |
+| 🛠️ **Free Analytics, Forms, PDF, Icons, DBs & MCP** | [Backend & Utils Dept (620)](departments/07-backend-data-infra/README.md) | Cloudflare D1, Remote MCPs (Cloudflare/Notion/MS Learn), Descope, PropelAuth, Clarity, Tally, BentoPDF |
+| 🌍 **Keyless Finance, OSINT, Science & Gov Data** | [Public Data Dept (641)](departments/08-public-data-osint-finance/README.md) | DBnomics (800M), GoPlus, RugCheck, Ransomware.live, CVE.org, Envio HyperSync, DefiLlama, NASA |
+| 🏛️ **No-Card Credit Bundles & Startup/OSS Grants** | [Grants Dept (148)](departments/06-cloud-credits-and-grants/README.md) | Wafer (`$10K`), Router by Ramp (`$500`), Intercom, Framer, Prototype Fund (`€47.5K`), Bpifrance (`€600K`) |
+| 🔓 **100% Local AI & Self-Hosted OSS** | [Local & OSS Dept (458)](departments/09-local-and-selfhosted-oss/README.md) | `iishkoRouter`, Strata, Paperclip, World Monitor, MemPalace, Obscura, PageIndex, Open WebUI, Scrapling |
 
 ---
 
-## 📂 9 Departments — Full Directory (3,992 Live Entries)
+## 📂 9 Departments — Full Directory (4,253 Live Entries)
 
 Every department lives in its own folder under `departments/` with focused sub-catalogs and a matching JSON slice in `data/by_department/`.
 
 | Department | Live | No Card | Keyless | Sub-Catalogs |
 |---|---:|---:|---:|---|
-| **[🧠 LLM Inference & Multi-Model Gateways](departments/01-llm-inference/README.md)** | **536** | 522 | 31 | [Keyless](departments/01-llm-inference/keyless-and-permanent.md) · [Renewable Credits](departments/01-llm-inference/renewable-and-gateways.md) · [Trial Credits](departments/01-llm-inference/trials-and-regional.md) · [Embeddings](departments/01-llm-inference/embeddings-and-rerank.md) |
-| **[🔎 Parsing, Web Scraping, SERP, OCR & Proxies](departments/02-parsing-scraping-search/README.md)** | **567** | 559 | 189 | [AI Web Search](departments/02-parsing-scraping-search/ai-search-and-serp.md) · [Web Scrapers](departments/02-parsing-scraping-search/scrapers-and-headless.md) · [PDF](departments/02-parsing-scraping-search/pdf-ocr-and-documents.md) · [Social](departments/02-parsing-scraping-search/social-news-and-feeds.md) · [Free Proxies](departments/02-parsing-scraping-search/proxies-and-unblockers.md) |
-| **[💻 Coding Agents, AI Coworkers, CLIs & IDEs](departments/03-coding-agents-ide/README.md)** | **224** | 212 | 45 | [Terminal](departments/03-coding-agents-ide/cli-and-terminal.md) · [AI IDEs](departments/03-coding-agents-ide/ides-and-editors.md) · [AI Coworkers](departments/03-coding-agents-ide/app-builders-and-review.md) |
-| **[🎨 Multimodal Media (Audio, Image, Video & 3D)](departments/04-multimodal-media/README.md)** | **553** | 549 | 111 | [Audio](departments/04-multimodal-media/audio-tts-stt-music.md) · [Image Generation](departments/04-multimodal-media/image-and-vision.md) · [Video Generation](departments/04-multimodal-media/video-and-3d.md) |
-| **[🖥️ Compute, Agent Sandboxes, VPS & GPU Cloud](departments/05-compute-vps-sandboxes/README.md)** | **317** | 300 | 38 | [Agent Sandboxes](departments/05-compute-vps-sandboxes/agent-sandboxes-microvms.md) · [Always-Free VPS](departments/05-compute-vps-sandboxes/free-vps-and-paas.md) · [Free GPUs](departments/05-compute-vps-sandboxes/gpu-and-serverless-compute.md) |
-| **[🏛️ No-Card Credit Bundles, Startup & OSS Grants](departments/06-cloud-credits-and-grants/README.md)** | **124** | 110 | 0 | [No-Card Credit Bundles](departments/06-cloud-credits-and-grants/nocard-credit-bundles.md) · [Startup](departments/06-cloud-credits-and-grants/startup-oss-research-grants.md) |
-| **[🛠️ Backend, Databases, Vector DBs, Auth, Mail & MCP](departments/07-backend-data-infra/README.md)** | **602** | 598 | 76 | [Serverless SQL/NoSQL](departments/07-backend-data-infra/databases-and-vectors.md) · [Email](departments/07-backend-data-infra/email-auth-and-messaging.md) · [Object Storage](departments/07-backend-data-infra/storage-cdn-and-edge.md) · [Hosted MCP](departments/07-backend-data-infra/monitoring-mcp-and-utils.md) |
-| **[🌍 Public Data, Finance, Crypto, Maps, Science & OSINT](departments/08-public-data-osint-finance/README.md)** | **622** | 621 | 433 | [Crypto](departments/08-public-data-osint-finance/finance-crypto-and-markets.md) · [Maps](departments/08-public-data-osint-finance/geo-maps-weather-and-osint.md) · [Science](departments/08-public-data-osint-finance/academic-science-and-gov.md) · [Public API Directories](departments/08-public-data-osint-finance/directories-and-trackers.md) |
-| **[🔓 Local AI Runners & Self-Hosted OSS Gateways/Scrapers](departments/09-local-and-selfhosted-oss/README.md)** | **447** | 447 | 447 | [Local LLM](departments/09-local-and-selfhosted-oss/local-runners.md) · [OSS Multi-Provider Routers](departments/09-local-and-selfhosted-oss/oss-gateways-and-tools.md) |
+| **[🧠 LLM Inference & Multi-Model Gateways](departments/01-llm-inference/README.md)** | **563** | 549 | 31 | [Keyless](departments/01-llm-inference/keyless-and-permanent.md) · [Renewable Credits](departments/01-llm-inference/renewable-and-gateways.md) · [Trial Credits](departments/01-llm-inference/trials-and-regional.md) · [Embeddings](departments/01-llm-inference/embeddings-and-rerank.md) |
+| **[🔎 Parsing, Web Scraping, SERP, OCR & Proxies](departments/02-parsing-scraping-search/README.md)** | **610** | 602 | 207 | [AI Web Search](departments/02-parsing-scraping-search/ai-search-and-serp.md) · [Web Scrapers](departments/02-parsing-scraping-search/scrapers-and-headless.md) · [PDF](departments/02-parsing-scraping-search/pdf-ocr-and-documents.md) · [Social](departments/02-parsing-scraping-search/social-news-and-feeds.md) · [Free Proxies](departments/02-parsing-scraping-search/proxies-and-unblockers.md) |
+| **[💻 Coding Agents, AI Coworkers, CLIs & IDEs](departments/03-coding-agents-ide/README.md)** | **252** | 240 | 56 | [Terminal](departments/03-coding-agents-ide/cli-and-terminal.md) · [AI IDEs](departments/03-coding-agents-ide/ides-and-editors.md) · [AI Coworkers](departments/03-coding-agents-ide/app-builders-and-review.md) |
+| **[🎨 Multimodal Media (Audio, Image, Video & 3D)](departments/04-multimodal-media/README.md)** | **614** | 609 | 132 | [Audio](departments/04-multimodal-media/audio-tts-stt-music.md) · [Image Generation](departments/04-multimodal-media/image-and-vision.md) · [Video Generation](departments/04-multimodal-media/video-and-3d.md) |
+| **[🖥️ Compute, Agent Sandboxes, VPS & GPU Cloud](departments/05-compute-vps-sandboxes/README.md)** | **347** | 330 | 41 | [Agent Sandboxes](departments/05-compute-vps-sandboxes/agent-sandboxes-microvms.md) · [Always-Free VPS](departments/05-compute-vps-sandboxes/free-vps-and-paas.md) · [Free GPUs](departments/05-compute-vps-sandboxes/gpu-and-serverless-compute.md) |
+| **[🏛️ No-Card Credit Bundles, Startup & OSS Grants](departments/06-cloud-credits-and-grants/README.md)** | **148** | 132 | 0 | [No-Card Credit Bundles](departments/06-cloud-credits-and-grants/nocard-credit-bundles.md) · [Startup](departments/06-cloud-credits-and-grants/startup-oss-research-grants.md) |
+| **[🛠️ Backend, Databases, Vector DBs, Auth, Mail & MCP](departments/07-backend-data-infra/README.md)** | **620** | 616 | 85 | [Serverless SQL/NoSQL](departments/07-backend-data-infra/databases-and-vectors.md) · [Email](departments/07-backend-data-infra/email-auth-and-messaging.md) · [Object Storage](departments/07-backend-data-infra/storage-cdn-and-edge.md) · [Hosted MCP](departments/07-backend-data-infra/monitoring-mcp-and-utils.md) |
+| **[🌍 Public Data, Finance, Crypto, Maps, Science & OSINT](departments/08-public-data-osint-finance/README.md)** | **641** | 640 | 444 | [Crypto](departments/08-public-data-osint-finance/finance-crypto-and-markets.md) · [Maps](departments/08-public-data-osint-finance/geo-maps-weather-and-osint.md) · [Science](departments/08-public-data-osint-finance/academic-science-and-gov.md) · [Public API Directories](departments/08-public-data-osint-finance/directories-and-trackers.md) |
+| **[🔓 Local AI Runners & Self-Hosted OSS Gateways/Scrapers](departments/09-local-and-selfhosted-oss/README.md)** | **458** | 458 | 458 | [Local LLM](departments/09-local-and-selfhosted-oss/local-runners.md) · [OSS Multi-Provider Routers](departments/09-local-and-selfhosted-oss/oss-gateways-and-tools.md) |
 
 ---
 
@@ -133,7 +134,7 @@ Every department lives in its own folder under `departments/` with focused sub-c
 
 </details>
 
-### Renewable Credits & Multi-Model Gateways (Top 10 of 39)
+### Renewable Credits & Multi-Model Gateways (Top 10 of 51)
 
 | Provider | What's Free | Limits | Sign-up | OpenAI | Anthropic | Sample Models |
 |---|---|---|---|---|---|---|
@@ -149,7 +150,7 @@ Every department lives in its own folder under `departments/` with focused sub-c
 | **[Calibrated Agents (Ground)](providers/calibrated-agents-ground.md)** | Free daily RAG hallucination detection API returning calibrated scores, sentence/claim contradiction reasons,… | 1,000,000 tokens checked/day per organization (resets 00:00 UTC, shared… | ✉️ Email | ✅ | — | `—` |
 
 <details>
-<summary><b>Show 29 more renewable & trial flagship gateways…</b></summary>
+<summary><b>Show 41 more renewable & trial flagship gateways…</b></summary>
 
 | Provider | What's Free | Limits | Sign-up | OpenAI | Anthropic | Sample Models |
 |---|---|---|---|---|---|---|
@@ -182,16 +183,32 @@ Every department lives in its own folder under `departments/` with focused sub-c
 | **[Vercel AI Gateway](providers/vercel-ai-gateway.md)** | $5/month recurring free AI Gateway credits across OpenAI, Anthropic, Google, xAI, and open models | $5/month recurring credit on Hobby plan (stops once you buy paid AI Gat… | 🔑 OAuth | ✅ | — | `anthropic/claude-sonnet, openai/gpt-5, google…` |
 | **[Voyage AI](providers/voyage-ai.md)** | First 200,000,000 tokens free per embedding/reranker model (voyage-4 family, rerank-2.5), no card | 200M free tokens per model (50M on some legacy/multimodal); low RPM unt… | ✉️ Email | ✅ | — | `voyage-4-large, voyage-code-3, rerank-2.5` |
 | **[Cerebras Inference](providers/cerebras-inference.md)** | $5 free starter credit (~2,000+ tok/s wafer-scale inference) after verified payment method | Expires after 30 days; free-tier rate limits apply | 💳 Card | ✅ | — | `llama-3.3-70b, qwen-3-32b, gpt-oss-120b` |
+| **[Selora](providers/selora.md)** | 14-day Nova free trial with rolling credits refilling every 4 hours (tested at $5/4h, $30/week) across 12 fro… | 25 RPM, 2 concurrent streams, up to 3 API keys; rolling 4-hour credit r… | ✈️ Telegram | ✅ | ✅ | `deepseek-v4-pro, gpt-6-astra, gpt-6.1-sol` |
+| **[100milionseek](providers/100milionseek.md)** | 100,000,000 free tokens on signup for DeepSeek V4.1 Flash 1214 (198K context, 64K max output), no credit card | 100M one-time free tokens on deepseek-v4.1-flash-free; OpenAI-compatibl… | ✉️ Email | ✅ | — | `deepseek-v4.1-flash-free` |
+| **[unrestricted.gg](providers/unrestricted-gg.md)** | Permanent $0/month Free plan with 3,500 credits/day (up to 10,000 credits/month) usable on any model plus 5h/… | 3,500 credits/day, 10,000 credits/month cap; open signup with OpenAI Ch… | ✉️ Email | ✅ | ✅ | `gpt-6.3` |
+| **[LiteRouter](providers/literouter.md)** | Permanent $0 Basic plan with unlimited daily requests across 63 zero-cost :free models plus 50 renewing daily… | 1 concurrent free request with 7s cooldown; 50 daily premium credits (1… | ✉️ Email | ✅ | ✅ | `deepseek-v4.1-flash-1214:free, deepseek-v4-pr…` |
+| **[Opus Proxy (AbhiBots)](providers/opus-proxy-abhibots.md)** | Renewable free tier with 5-hour rolling limits (tested at ~300K tokens/day) across 24 Claude 5.6/5.5 and GPT… | 5-hour rolling free quota (~300K tokens/day); 1M context window; native… | ✉️ Email | ✅ | ✅ | `claude-opus-5-6, claude-sonnet-5-6, claude-fa…` |
+| **[Superlinked SIE Serverless](providers/superlinked-sie-serverless.md)** | $20 in free credits for every new account (no card) plus up to $100 in additional launch credits for teams | $20 one-time starter balance across OpenAI-compatible chat, Anthropic /… | 🔑 OAuth | ✅ | ✅ | `Qwen/Qwen3.8-27B-FP8` |
+| **[TokenForge](providers/tokenforge.md)** | $10 introductory PAYG credit upon initial account verification across 11 frontier Claude, GPT-6, GLM-5.3, Kim… | $10 introductory PAYG credit (credits do not expire); native Anthropic… | ✉️ Email | ✅ | ✅ | `claude-opus-5.5, claude-fable-5.1, claude-son…` |
+| **[Tetrate Agent Router (TARS)](providers/tetrate-agent-router-tars.md)** | $10 in free signup credits on Tetrate's Envoy-powered enterprise multi-provider AI gateway, no credit card | $10 one-time starter credits; unified OpenAI /v1 and Anthropic /v1/mess… | ✉️ Email | ✅ | ✅ | `claude-sonnet-5-6, gpt-6-astra, gemini-3-pro` |
+| **[OpenGPU Relay](providers/opengpu-relay.md)** | $10 free credit to start across 80+ frontier and open-weight models via one OpenAI-compatible Relay API key | $10 starter credit; $0 monthly fee, $0 minimum spend; 100+ live models… | ✉️ Email | ✅ | — | `claude-fable-5-2, claude-haiku-5-5, GPT-6.3` |
+| **[TokenLayer](providers/tokenlayer.md)** | $5 free starter credits on instant signup (no credit card, no email verification required) for Claude and GPT… | $5 one-time starter balance across 11 frontier routes; OpenAI /v1 and n… | ✉️ Email | ✅ | ✅ | `gpt-6-astra, claude-fable-5-1, claude-opus-4-8` |
+| **[FreeModel.dev](providers/freemodel-dev.md)** | $5 in free API credits on signup (Forever Free tier, no card required) across 14 GPT-6.3/6.2/6.1/5.6 routes | $5 one-time signup credits at standard rate limits; supports OpenAI /v1… | ✉️ Email | ✅ | — | `gpt-6.3-astra, gpt-6.2-sol, gpt-6.1-terra` |
+| **[Anoman AI (Free Lab)](providers/anoman-ai-free-lab.md)** | Permanent Free Lab tier with up to 2,000,000 tokens/day across 7 open-weight frontier models plus Rp 37,000 (… | Up to 2M tokens/day, 20 RPM, 400K TPM on Free Lab routes; includes buil… | ✉️ Email | ✅ | — | `deepseek-v4-pro-260425, glm-5.2-260617, kimi-…` |
 
 </details>
 
-<sub>Browse all **182 individual flagship setup cards** in [`providers/README.md`](providers/README.md) or all **536 LLM APIs** in [`departments/01-llm-inference/`](departments/01-llm-inference/README.md).</sub>
+<sub>Browse the full **Abuz Score (0–100)** podium in [`TOP-FOR-ABUZ.md`](TOP-FOR-ABUZ.md), all **260 flagship setup cards** in [`providers/README.md`](providers/README.md), or all **563 LLM APIs** in [`departments/01-llm-inference/`](departments/01-llm-inference/README.md).</sub>
 
 ---
 
 ## 🤖 Free Models in Claude Code
 
 ```bash
+# Option A: 1-command auto-setup through our local iishkoRouter (with 429 failover + Token Forge)
+python3 iishkorouter/cli.py setup claude
+
+# Option B: Direct native Anthropic-compatible endpoint
 export ANTHROPIC_BASE_URL="https://api.z.ai/api/anthropic"
 export ANTHROPIC_AUTH_TOKEN="your-free-key"
 export ANTHROPIC_MODEL="glm-4.7-flash"
@@ -199,7 +216,7 @@ claude
 ```
 
 <details>
-<summary><b>Show Top 10 native Anthropic-compatible endpoints (out of 65 total)…</b></summary>
+<summary><b>Show Top 10 native Anthropic-compatible endpoints (out of 84 total)…</b></summary>
 
 | Provider | `ANTHROPIC_BASE_URL` | Free Allowance |
 |---|---|---|
@@ -214,17 +231,18 @@ claude
 | [FreeModel.in](providers/freemodel-in.md) | `https://freemodel.in` | 1,000,000 tokens per 30 days, 30 RPM; hard HTTP 402 stop on quota exhaustion (zero surpri… |
 | [Kafox](providers/kafox.md) | `https://api.kafox.dev` | 5M free tokens/day on free-tier models (resets daily); pay-as-you-go in BRL/Pix optional… |
 
-Full setup including LiteLLM bridge, OSS grants & offline mode: **[guides/claude-code-with-free-models.md](guides/claude-code-with-free-models.md)**.
+Full setup including `iishkoRouter`, LiteLLM bridge, OSS grants & offline mode: **[guides/claude-code-with-free-models.md](guides/claude-code-with-free-models.md)**.
 
 </details>
 
 ---
 
-## ✅ Daily Automated Anti-BS Validator & Self-Healing Catalog
+## ✅ Daily Automated Deep Truth Validator v2 (Honest `403`/`401` Scoring)
 
-Zero dead links, zero parked domains, zero affiliate tails, zero QQ/Linux.do-locked relays:
-- **Daily `04:00 UTC` GitHub Actions Auto-Audit** ([`.github/workflows/checks.yml`](.github/workflows/checks.yml)) runs [`scripts/truth_audit.py`](scripts/truth_audit.py) across every URL, probes live `/v1/models` catalogs, quarantines dead/sunset entries into [`changelog/graveyard.md`](changelog/graveyard.md) (`36` tracked), and commits the updated [`VERIFICATION.md`](VERIFICATION.md) automatically.
-- **Automated Parser Sync** ([`scripts/sync_from_parser.py`](scripts/sync_from_parser.py)) validates and appends newly verified discoveries continuously.
+Zero dead links, zero parked domains, zero affiliate tails, zero hidden `403`s in the Top:
+- **Dual-Layer Deep Prober (`scripts/truth_audit.py`):** Tests **both** landing `url` AND direct `api_base` (detecting real `200 OK JSON` vs `403` Cloudflare WAF vs `401` fake-keyless traps vs parked domains vs sunset notices vs QQ/Linux.do-locked relays).
+- **Deterministic `Abuz Score (0–100)` (`S/A/B/C/D`):** Stamped into `data/catalog.json` & `data/models_index.json` daily at `04:00 UTC` via GitHub Actions ([`.github/workflows/checks.yml`](.github/workflows/checks.yml)). Automatically builds **[`TOP-FOR-ABUZ.md`](TOP-FOR-ABUZ.md)** (strictly zero `403`s), quarantines dead links to **[`changelog/graveyard.md`](changelog/graveyard.md)** (`42` tracked), and writes the full honest breakdown to **[`VERIFICATION.md`](VERIFICATION.md)**.
+- **Check Any Single URL Anytime:** `python3 scripts/truth_audit.py --single https://example.com` or send any URL to **`@Iishkorouterbot`**.
 
 ---
 
@@ -232,11 +250,13 @@ Zero dead links, zero parked domains, zero affiliate tails, zero QQ/Linux.do-loc
 
 | Guide / Tool | What You Get |
 |---|---|
+| [🏆 Top for Abuz 2.0](TOP-FOR-ABUZ.md) | S/A-tier highest-scoring live APIs across every category (zero 403) |
+| [⚡ iishkoRouter v2.0](iishkorouter/README.md) | Self-hosted `$0` AI gateway: 7 combos, Token Forge, MCP server, CLI setup & Obsidian UI |
 | [🚀 Quickstart](guides/quickstart.md) | First free API call in 2 minutes (curl, Python, Node.js) |
 | [🎨 Free Photo, Video, Audio & 3D Gen](guides/free-photo-and-media-gen.md) | Zero-card FLUX/Qwen-Image gen, 4K upscalers, bg-remove, SVG, video, voice & 3D |
 | [🔎 Parsing & Scraping Playbook](guides/parsing-and-scraping-stack.md) | 5-layer `$0` search, anti-bot scraping, OCR, social & proxy architecture |
 | [🧑‍💻 Autonomous AI Coworkers (Viktor-Style)](guides/autonomous-ai-coworkers.md) | `$100` no-card credit bundles & cloud-computer AI employees |
-| [🤖 Claude Code with Free Models](guides/claude-code-with-free-models.md) | Native `/v1/messages` endpoints, LiteLLM proxy & official grants |
+| [🤖 Claude Code with Free Models](guides/claude-code-with-free-models.md) | Native `/v1/messages` endpoints, `iishkoRouter` bridge & official grants |
 | [🛠️ Coding Tools Setup](guides/coding-tools.md) | Ready configs for OpenCode, Cline, Cursor, Codex CLI & Aider |
 | [🔁 Failover & Rate Limits](guides/failover-and-rate-limits.md) | Multi-layer rotation strategy to eliminate HTTP 429 stalls |
 | [🧭 Choosing a Provider](guides/choosing-a-provider.md) | Decision matrix by speed, context, GDPR, RAG, sandboxes & grants |
@@ -251,6 +271,7 @@ Zero dead links, zero parked domains, zero affiliate tails, zero QQ/Linux.do-loc
 | Channel / Bot | What You Get |
 |---|---|
 | **[иишко (@AlStack)](https://t.me/AlStack)** | Daily hand-verified free AI APIs, photo/video tools, parsing stacks, sandboxes & zero-card credit drops |
+| **[@Iishkorouterbot](https://t.me/Iishkorouterbot)** | 24/7 helper bot for this repo: Top for Abuz 2.0, model/quota search, live URL validator & 1-tap router configs |
 | **[@iishkoai](https://t.me/iishkoai)** | Unified AI bot & free API aggregator for top frontier models |
 | **[Community Chat](https://t.me/+h3Su0z0zl-M3NWNi)** | Live gateway status checks, fresh finds & builder discussions |
 

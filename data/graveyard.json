@@ -1,6 +1,6 @@
 {
   "updated_at": "2027-01-01",
-  "total": 36,
+  "total": 42,
   "entries": [
     {
       "name": "Hetzner Inference API",
@@ -217,6 +217,42 @@
       "ended": "2026-11",
       "reason": "Guardrail/observability platforms wound down or closed free startup tiers in late 2026.",
       "replacement": "LockLLM (unlimited safe checks), Portweights Gyde Guard (10K/day), AI TrustGuard (100K/mo), or Health Canada CNF"
+    },
+    {
+      "name": "AceCloud GPU & Cloud Trial",
+      "ended": "2027-01-01",
+      "reason": "Auto-pruned by truth_audit v2 (06-cloud-credits-and-grants): ERR:ConnectError",
+      "replacement": "See TOP-FOR-ABUZ.md & live departments/"
+    },
+    {
+      "name": "Forward Email",
+      "ended": "2027-01-01",
+      "reason": "Auto-pruned by truth_audit v2 (07-backend-data-infra): TIMEOUT",
+      "replacement": "See TOP-FOR-ABUZ.md & live departments/"
+    },
+    {
+      "name": "FreeDNS.my",
+      "ended": "2027-01-01",
+      "reason": "Auto-pruned by truth_audit v2 (07-backend-data-infra): HTTP_523",
+      "replacement": "See TOP-FOR-ABUZ.md & live departments/"
+    },
+    {
+      "name": "TimeAPI.io",
+      "ended": "2027-01-01",
+      "reason": "Auto-pruned by truth_audit v2 (08-public-data-osint-finance): HTTP_502",
+      "replacement": "See TOP-FOR-ABUZ.md & live departments/"
+    },
+    {
+      "name": "T-Bank Dev Portal (T-Tech AI Ecosystem)",
+      "ended": "2027-01-01",
+      "reason": "Auto-pruned by truth_audit v2 (05-compute-vps-sandboxes): TIMEOUT",
+      "replacement": "See TOP-FOR-ABUZ.md & live departments/"
+    },
+    {
+      "name": "Unsplash API",
+      "ended": "2027-01-01",
+      "reason": "Auto-pruned by truth_audit v2 (04-multimodal-media): HTTP_403_BLOCKED",
+      "replacement": "See TOP-FOR-ABUZ.md & live departments/"
     }
   ]
 }

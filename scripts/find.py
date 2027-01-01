@@ -28,13 +28,13 @@ def export_configs(kind: str, items: list[dict], combo_name: str = "free-stack")
     if not usable:
         usable = items[:8]
 
-    if kind == "alstack":
+    if kind in ("alstack", "iishkorouter"):
         cfg = {
-            "gateway": "AlStack Router",
+            "gateway": "iishkoRouter",
             "listen": "http://127.0.0.1:20128/v1",
             "combos": {
                 combo_name: {
-                    "strategy": "fallback",
+                    "strategy": "abuz-rank",
                     "token_saver": True,
                     "members": [
                         {
@@ -52,6 +52,7 @@ def export_configs(kind: str, items: list[dict], combo_name: str = "free-stack")
                     "anthropic_base": p.get("anthropic_base", ""),
                     "api_keys": [] if p.get("signup") == "no_account" else ["PASTE_YOUR_FREE_KEY_HERE"],
                     "keyless": p.get("signup") == "no_account",
+                    "abuz_score": p.get("abuz_score", 70),
                     "quota_summary": (p.get("quota") or {}).get("summary", p.get("limits", "")),
                     "enabled": True,
                 }
@@ -129,7 +130,7 @@ def export_configs(kind: str, items: list[dict], combo_name: str = "free-stack")
     base = first.get("anthropic_base") or "http://127.0.0.1:20128"
     model = (first.get("models_sample") or ["auto/coding"])[0]
     return "\n".join([
-        f"# Direct Claude Code env ({first['name']} — or point to local AlStack Router http://127.0.0.1:20128)",
+        f"# Direct Claude Code env ({first['name']} — or point to local iishkoRouter http://127.0.0.1:20128)",
         f'export ANTHROPIC_BASE_URL="{base}"',
         'export ANTHROPIC_AUTH_TOKEN="YOUR_FREE_KEY_OR_LOCAL"',
         f'export ANTHROPIC_MODEL="{model}"',
@@ -138,19 +139,21 @@ def export_configs(kind: str, items: list[dict], combo_name: str = "free-stack")
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser(description="Search 3,992+ live-verified APIs, inspect model quotas, and export router configs")
+    ap = argparse.ArgumentParser(description="Search 4,000+ live-verified APIs, inspect Abuz Scores & model quotas, and export router configs")
     ap.add_argument("query", nargs="*", help="Keyword(s) to match across name, offer, models, limits & URL")
     ap.add_argument("--model", "-m", help="Search specifically by model name/family (e.g. opus, deepseek, gemini, qwen, flux)")
     ap.add_argument("--families", action="store_true", help="List all indexed model families & provider counts")
     ap.add_argument("--dept", "-d", help="Department prefix or slug (e.g. 01, 02, 04, parsing, llm)")
     ap.add_argument("--keyless", "-k", action="store_true", help="Only zero-signup keyless endpoints ($0)")
     ap.add_argument("--no-card", action="store_true", help="Only no-credit-card providers")
+    ap.add_argument("--no-403", action="store_true", help="Hide Cloudflare/WAF 403 and 401-gated endpoints")
+    ap.add_argument("--min-score", type=int, default=0, help="Minimum Abuz Score (0-100)")
     ap.add_argument("--anthropic", "-a", action="store_true", help="Only native Anthropic / Claude Code APIs")
     ap.add_argument("--openai", "-o", action="store_true", help="Only OpenAI-compatible /v1 endpoints")
     ap.add_argument("--flagship", "-f", action="store_true", help="Only hand-audited flagship providers")
     ap.add_argument("--tier", "-t", choices=["keyless", "permanent", "renewable", "trial", "grant", "oss"])
-    ap.add_argument("--sort", choices=["default", "credits", "models", "latency"], default="default")
-    ap.add_argument("--export", choices=["alstack", "omniroute", "9router", "claudecode"], help="Export matching providers as gateway config")
+    ap.add_argument("--sort", choices=["default", "abuz", "credits", "models", "latency"], default="default")
+    ap.add_argument("--export", choices=["iishkorouter", "alstack", "omniroute", "9router", "claudecode"], help="Export matching providers as gateway config")
     ap.add_argument("--limit", "-n", type=int, default=20, help="Max results to display (default 20)")
     ap.add_argument("--json", action="store_true", help="Output raw JSON for scripts/agents")
     args = ap.parse_args()
@@ -171,7 +174,6 @@ def main() -> int:
         cat = json.loads(CATALOG_PATH.read_text(encoding="utf-8"))
         items = cat["providers"]
         total_pool = len(items)
-        # Attach quota map from models_index if available
         if models_data:
             qmap = {e["id"]: e for e in models_data["entries"]}
             for p in items:
@@ -189,6 +191,10 @@ def main() -> int:
         if args.keyless and p.get("signup") != "no_account":
             continue
         if args.no_card and p.get("card_required", False):
+            continue
+        if args.no_403 and p.get("audit_status") in ("waf_403", "api_401_needs_key"):
+            continue
+        if args.min_score and (p.get("abuz_score") or 0) < args.min_score:
             continue
         if args.anthropic and not p.get("anthropic_compatible"):
             continue
@@ -215,7 +221,9 @@ def main() -> int:
                 continue
         out.append(p)
 
-    if args.sort == "credits":
+    if args.sort == "abuz":
+        out.sort(key=lambda x: (-(x.get("abuz_score") or 0), x.get("latency_ms") or 999999))
+    elif args.sort == "credits":
         out.sort(key=lambda x: -((x.get("quota") or {}).get("credits_usd") or 0))
     elif args.sort == "models":
         out.sort(key=lambda x: -(x.get("api_models_count") or 0))
@@ -234,6 +242,8 @@ def main() -> int:
     print(f"Found {len(out):,} / {total_pool:,} live-verified entries ({label}, showing top {min(len(out), args.limit)}):\n")
     for idx, p in enumerate(out[: args.limit], 1):
         tags = []
+        if p.get("abuz_score") is not None:
+            tags.append(f"ABUZ {p['abuz_score']}/100 ({p.get('abuz_grade', '?')})")
         if p.get("signup") == "no_account":
             tags.append("KEYLESS")
         if not p.get("card_required", False):

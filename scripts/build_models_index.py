@@ -250,6 +250,17 @@ def main() -> None:
             or bool(p.get("models_sample"))
         )
 
+        abuz_score = p.get("abuz_score")
+        if abuz_score is None:
+            abuz_score = aud.get("abuz_score")
+        if abuz_score is None:
+            abuz_score = 72 if p.get("flagship") else 55
+        abuz_grade = p.get("abuz_grade") or aud.get("abuz_grade") or (
+            "S" if abuz_score >= 88 else ("A" if abuz_score >= 75 else ("B" if abuz_score >= 60 else ("C" if abuz_score >= 45 else "D")))
+        )
+        audit_status = p.get("audit_status") or aud.get("status") or "live"
+        api_probe_status = p.get("api_probe_status") or aud.get("api_probe_status") or ""
+
         if is_model_provider:
             entries.append({
                 "id": pid,
@@ -274,6 +285,10 @@ def main() -> None:
                 "quota": quota,
                 "api_models_count": mc,
                 "latency_ms": lat,
+                "abuz_score": int(abuz_score),
+                "abuz_grade": abuz_grade,
+                "audit_status": audit_status,
+                "api_probe_status": api_probe_status,
             })
 
         # Build clean router preset for every OpenAI / Anthropic LLM endpoint with api_base or anthropic_base
@@ -304,16 +319,20 @@ def main() -> None:
                 "rpd": quota["rpd"] or 1000,
                 "api_models_count": mc,
                 "latency_ms": lat,
+                "abuz_score": int(abuz_score),
+                "abuz_grade": abuz_grade,
+                "audit_status": audit_status,
+                "api_probe_status": api_probe_status,
                 "env_key": re.sub(r"[^A-Z0-9]+", "_", pid.upper()).strip("_") + "_API_KEY",
             })
 
-    # Rank entries: flagships + live LLM APIs + live /v1/models + keyless + credits first
+    # Rank entries: Abuz Score + department + live /v1/models + no-403 first
     entries.sort(
         key=lambda x: (
+            0 if x["audit_status"] not in ("waf_403", "api_401_needs_key") else 1,
             0 if x["department"] == "01-llm-inference" else (1 if x["department"] == "04-multimodal-media" else 2),
+            -x["abuz_score"],
             0 if x["flagship"] else 1,
-            0 if (x["api_models_count"] or 0) > 0 else 1,
-            0 if x["signup"] == "no_account" else 1,
             -(x["api_models_count"] or 0),
             -(x["quota"]["credits_usd"] or 0),
             x["name"].lower(),
@@ -328,9 +347,10 @@ def main() -> None:
 
     router_providers.sort(
         key=lambda x: (
+            0 if x["audit_status"] not in ("waf_403", "api_401_needs_key") else 1,
+            -x["abuz_score"],
             0 if x["keyless"] else 1,
             0 if x["flagship"] else 1,
-            0 if (x["api_models_count"] or 0) > 0 else 1,
             -(x["api_models_count"] or 0),
             x["name"].lower(),
         )
@@ -352,7 +372,7 @@ def main() -> None:
     OUT_INDEX.write_text(
         json.dumps(
             {
-                "version": catalog.get("version", "3.2.0"),
+                "version": catalog.get("version", "2.0.0"),
                 "verified_at": catalog.get("verified_at", "2027-01-01"),
                 "total_model_providers": len(entries),
                 "total_catalog_providers": len(providers),
@@ -365,8 +385,26 @@ def main() -> None:
         encoding="utf-8",
     )
 
-    # Starter virtual combos for AlStack Router
+    # Starter virtual combos for iishkoRouter v2.0 (7 strategies including abuz-rank!)
+    top_abuz_members = [
+        {"provider": rp["id"], "model": rp["default_model"]}
+        for rp in router_providers
+        if rp["audit_status"] not in ("waf_403", "api_401_needs_key")
+    ][:10]
+
     default_combos = {
+        "auto/abuz": {
+            "strategy": "abuz-rank",
+            "description": "Top for Abuz 2.0 pool: ranks configured gateways live by Abuz Score (0–100) + latency + remaining 5h/24h quota, skipping 403/429 automatically.",
+            "token_saver": True,
+            "terse": False,
+            "members": top_abuz_members or [
+                {"provider": "free-ai-api", "model": "auto"},
+                {"provider": "groq", "model": "llama-3.3-70b-versatile"},
+                {"provider": "google-ai-studio-gemini-api", "model": "gemini-3-flash-preview"},
+                {"provider": "openrouter", "model": "openrouter/free"},
+            ],
+        },
         "auto/keyless": {
             "strategy": "fallback",
             "description": "Zero-signup $0 keyless pool — works immediately with no API keys configured.",
@@ -446,25 +484,24 @@ def main() -> None:
         },
     }
 
-    OUT_PRESETS.parent.mkdir(parents=True, exist_ok=True)
-    OUT_PRESETS.write_text(
-        json.dumps(
-            {
-                "version": catalog.get("version", "3.2.0"),
-                "verified_at": catalog.get("verified_at", "2027-01-01"),
-                "provider_count": len(router_providers),
-                "combos": default_combos,
-                "providers": router_providers,
-            },
-            ensure_ascii=False,
-            indent=2,
-        ),
-        encoding="utf-8",
+    presets_payload = json.dumps(
+        {
+            "version": catalog.get("version", "2.0.0"),
+            "verified_at": catalog.get("verified_at", "2027-01-01"),
+            "provider_count": len(router_providers),
+            "combos": default_combos,
+            "providers": router_providers,
+        },
+        ensure_ascii=False,
+        indent=2,
     )
+    for out_p in (OUT_PRESETS, ROOT / "iishkorouter/presets.json"):
+        out_p.parent.mkdir(parents=True, exist_ok=True)
+        out_p.write_text(presets_payload, encoding="utf-8")
 
     print(
         f"[build_models_index.py] Wrote {len(entries):,} model/media entries across {len(families_out)} families -> {OUT_INDEX.relative_to(ROOT)} "
-        f"& {len(router_providers):,} pre-wired LLM gateways -> {OUT_PRESETS.relative_to(ROOT)}"
+        f"& {len(router_providers):,} pre-wired LLM gateways -> iishkorouter/presets.json + router/presets.json"
     )
 
 

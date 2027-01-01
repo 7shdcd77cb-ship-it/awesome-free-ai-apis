@@ -1,7 +1,7 @@
 {
   "department": "09-local-and-selfhosted-oss",
   "verified_at": "2027-01-01",
-  "count": 447,
+  "count": 458,
   "providers": [
     {
       "name": "Scrapling",
@@ -26,7 +26,12 @@
       "verified_at": "2027-01-01",
       "stars": 111244,
       "repo": "D4Vinci/Scrapling",
-      "id": "scrapling"
+      "id": "scrapling",
+      "abuz_score": 69,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 1510
     },
     {
       "name": "OmniRoute",
@@ -51,7 +56,12 @@
       "verified_at": "2027-01-01",
       "stars": 98541,
       "repo": "cheaper-inference/OmniRoute",
-      "id": "omniroute"
+      "id": "omniroute",
+      "abuz_score": 69,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2053
     },
     {
       "name": "Docling",
@@ -76,7 +86,12 @@
       "verified_at": "2027-01-01",
       "stars": 72680,
       "repo": "docling-project/docling",
-      "id": "docling"
+      "id": "docling",
+      "abuz_score": 72,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 836
     },
     {
       "name": "FreeLLMAPI",
@@ -101,7 +116,12 @@
       "verified_at": "2027-01-01",
       "stars": 71227,
       "repo": "tashfeenahmed/freellmapi",
-      "id": "freellmapi"
+      "id": "freellmapi",
+      "abuz_score": 69,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 1464
     },
     {
       "name": "CLIProxyAPI",
@@ -126,7 +146,12 @@
       "verified_at": "2027-01-01",
       "stars": 61589,
       "repo": "router-for-me/CLIProxyAPI",
-      "id": "cliproxyapi"
+      "id": "cliproxyapi",
+      "abuz_score": 72,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 1065
     },
     {
       "name": "SearXNG",
@@ -151,7 +176,12 @@
       "verified_at": "2027-01-01",
       "stars": 41025,
       "repo": "searxng/searxng",
-      "id": "searxng"
+      "id": "searxng",
+      "abuz_score": 82,
+      "abuz_grade": "A",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 713
     },
     {
       "name": "morluto/rea",
@@ -176,7 +206,12 @@
       "verified_at": "2027-01-01",
       "stars": 518725,
       "repo": "morluto/rea",
-      "id": "morluto-rea"
+      "id": "morluto-rea",
+      "abuz_score": 64,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2246
     },
     {
       "name": "Public APIs",
@@ -201,7 +236,12 @@
       "verified_at": "2027-01-01",
       "stars": 507690,
       "repo": "public-apis/public-apis",
-      "id": "public-apis"
+      "id": "public-apis",
+      "abuz_score": 64,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2291
     },
     {
       "name": "mattpocock/skills",
@@ -226,7 +266,12 @@
       "verified_at": "2027-01-01",
       "stars": 363980,
       "repo": "mattpocock/skills",
-      "id": "mattpocock-skills"
+      "id": "mattpocock-skills",
+      "abuz_score": 64,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2259
     },
     {
       "name": "Awesome Python (Master Curated Directory of Python Frameworks & Tools)",
@@ -251,7 +296,12 @@
       "verified_at": "2027-01-01",
       "stars": 343982,
       "repo": "vinta/awesome-python",
-      "id": "awesome-python-master-curated-directory-of-python-frameworks-too"
+      "id": "awesome-python-master-curated-directory-of-python-frameworks-too",
+      "abuz_score": 64,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2484
     },
     {
       "name": "deepseek-harness",
@@ -276,7 +326,12 @@
       "verified_at": "2027-01-01",
       "stars": 303539,
       "repo": "deepseek-ai/deepseek-harness",
-      "id": "deepseek-harness"
+      "id": "deepseek-harness",
+      "abuz_score": 64,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2158
     },
     {
       "name": "Hermes Agent",
@@ -301,7 +356,12 @@
       "verified_at": "2027-01-01",
       "stars": 278646,
       "repo": "NousResearch/hermes-agent",
-      "id": "hermes-agent"
+      "id": "hermes-agent",
+      "abuz_score": 64,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2345
     },
     {
       "name": "OpenCode (OSS)",
@@ -326,7 +386,12 @@
       "verified_at": "2027-01-01",
       "stars": 238437,
       "repo": "anomalyco/opencode",
-      "id": "opencode-oss"
+      "id": "opencode-oss",
+      "abuz_score": 64,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2197
     },
     {
       "name": "Firecrawl (OSS)",
@@ -351,7 +416,12 @@
       "verified_at": "2027-01-01",
       "stars": 227669,
       "repo": "firecrawl/firecrawl",
-      "id": "firecrawl-oss"
+      "id": "firecrawl-oss",
+      "abuz_score": 64,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2279
     },
     {
       "name": "yt-dlp (Universal Video/Audio & Metadata Extractor)",
@@ -376,7 +446,12 @@
       "verified_at": "2027-01-01",
       "stars": 219975,
       "repo": "yt-dlp/yt-dlp",
-      "id": "yt-dlp-universal-video-audio-metadata-extractor"
+      "id": "yt-dlp-universal-video-audio-metadata-extractor",
+      "abuz_score": 64,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2004
     },
     {
       "name": "anthropics/skills",
@@ -401,7 +476,12 @@
       "verified_at": "2027-01-01",
       "stars": 214141,
       "repo": "anthropics/skills",
-      "id": "anthropics-skills"
+      "id": "anthropics-skills",
+      "abuz_score": 64,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2195
     },
     {
       "name": "MarkItDown",
@@ -426,7 +506,12 @@
       "verified_at": "2027-01-01",
       "stars": 205904,
       "repo": "microsoft/markitdown",
-      "id": "markitdown"
+      "id": "markitdown",
+      "abuz_score": 64,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2209
     },
     {
       "name": "Awesome Go (Master Curated Directory of Go Crawlers, Infra & Libraries)",
@@ -451,7 +536,12 @@
       "verified_at": "2027-01-01",
       "stars": 203274,
       "repo": "avelino/awesome-go",
-      "id": "awesome-go-master-curated-directory-of-go-crawlers-infra-librari"
+      "id": "awesome-go-master-curated-directory-of-go-crawlers-infra-librari",
+      "abuz_score": 64,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2283
     },
     {
       "name": "claw-code",
@@ -476,7 +566,12 @@
       "verified_at": "2027-01-01",
       "stars": 194023,
       "repo": "ultraworkers/claw-code",
-      "id": "claw-code"
+      "id": "claw-code",
+      "abuz_score": 64,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2364
     },
     {
       "name": "Ollama (OSS)",
@@ -501,7 +596,12 @@
       "verified_at": "2027-01-01",
       "stars": 192097,
       "repo": "ollama/ollama",
-      "id": "ollama-oss"
+      "id": "ollama-oss",
+      "abuz_score": 64,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2383
     },
     {
       "name": "prompts.chat (Open-Source AI Prompt Library, CLI & MCP Server)",
@@ -526,7 +626,12 @@
       "verified_at": "2027-01-01",
       "stars": 181904,
       "repo": "f/prompts.chat",
-      "id": "prompts-chat-open-source-ai-prompt-library-cli-mcp-server"
+      "id": "prompts-chat-open-source-ai-prompt-library-cli-mcp-server",
+      "abuz_score": 64,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2247
     },
     {
       "name": "Open WebUI (Flagship Self-Hosted Multi-LLM, RAG & MCP Web Interface)",
@@ -551,7 +656,12 @@
       "verified_at": "2027-01-01",
       "stars": 162639,
       "repo": "open-webui/open-webui",
-      "id": "open-webui-flagship-self-hosted-multi-llm-rag-mcp-web-interface"
+      "id": "open-webui-flagship-self-hosted-multi-llm-rag-mcp-web-interface",
+      "abuz_score": 64,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2220
     },
     {
       "name": "claude-code",
@@ -576,7 +686,12 @@
       "verified_at": "2027-01-01",
       "stars": 161162,
       "repo": "anthropics/claude-code",
-      "id": "claude-code"
+      "id": "claude-code",
+      "abuz_score": 64,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2054
     },
     {
       "name": "ComfyUI (OSS)",
@@ -601,7 +716,12 @@
       "verified_at": "2027-01-01",
       "stars": 154181,
       "repo": "Comfy-Org/ComfyUI",
-      "id": "comfyui-oss"
+      "id": "comfyui-oss",
+      "abuz_score": 64,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2212
     },
     {
       "name": "Awesome LLM Apps (Curated Runnable AI Agents, RAG & MCP Applications)",
@@ -626,7 +746,12 @@
       "verified_at": "2027-01-01",
       "stars": 150203,
       "repo": "Shubhamsaboo/awesome-llm-apps",
-      "id": "awesome-llm-apps-curated-runnable-ai-agents-rag-mcp-applications"
+      "id": "awesome-llm-apps-curated-runnable-ai-agents-rag-mcp-applications",
+      "abuz_score": 64,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 1935
     },
     {
       "name": "free-for.dev (Master Directory of Free Dev & Cloud APIs)",
@@ -651,7 +776,12 @@
       "verified_at": "2027-01-01",
       "stars": 146786,
       "repo": "ripienaar/free-for-dev",
-      "id": "free-for-dev-master-directory-of-free-dev-cloud-apis"
+      "id": "free-for-dev-master-directory-of-free-dev-cloud-apis",
+      "abuz_score": 60,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 3199
     },
     {
       "name": "llama.cpp",
@@ -676,7 +806,12 @@
       "verified_at": "2027-01-01",
       "stars": 141485,
       "repo": "ggml-org/llama.cpp",
-      "id": "llama-cpp"
+      "id": "llama-cpp",
+      "abuz_score": 64,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2223
     },
     {
       "name": "openai/codex",
@@ -701,7 +836,12 @@
       "verified_at": "2027-01-01",
       "stars": 140918,
       "repo": "openai/codex",
-      "id": "openai-codex"
+      "id": "openai-codex",
+      "abuz_score": 64,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2018
     },
     {
       "name": "VoiceStudio",
@@ -726,7 +866,12 @@
       "verified_at": "2027-01-01",
       "stars": 139047,
       "repo": "debpalash/VoiceStudio",
-      "id": "voicestudio"
+      "id": "voicestudio",
+      "abuz_score": 64,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2352
     },
     {
       "name": "shadcn-ui/ui",
@@ -751,7 +896,12 @@
       "verified_at": "2027-01-01",
       "stars": 132201,
       "repo": "shadcn-ui/ui",
-      "id": "shadcn-ui-ui"
+      "id": "shadcn-ui-ui",
+      "abuz_score": 64,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2160
     },
     {
       "name": "Agent-Reach",
@@ -776,7 +926,12 @@
       "verified_at": "2027-01-01",
       "stars": 131929,
       "repo": "Panniantong/Agent-Reach",
-      "id": "agent-reach"
+      "id": "agent-reach",
+      "abuz_score": 64,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2127
     },
     {
       "name": "Sherlock (Cross-Platform Username OSINT)",
@@ -801,7 +956,12 @@
       "verified_at": "2027-01-01",
       "stars": 124904,
       "repo": "sherlock-project/sherlock",
-      "id": "sherlock-cross-platform-username-osint"
+      "id": "sherlock-cross-platform-username-osint",
+      "abuz_score": 64,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2250
     },
     {
       "name": "Browser-Use (OSS)",
@@ -826,7 +986,12 @@
       "verified_at": "2027-01-01",
       "stars": 124791,
       "repo": "browser-use/browser-use",
-      "id": "browser-use-oss"
+      "id": "browser-use-oss",
+      "abuz_score": 64,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2247
     },
     {
       "name": "pingdotgg/t3code",
@@ -851,7 +1016,12 @@
       "verified_at": "2027-01-01",
       "stars": 119853,
       "repo": "pingdotgg/t3code",
-      "id": "pingdotgg-t3code"
+      "id": "pingdotgg-t3code",
+      "abuz_score": 64,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2103
     },
     {
       "name": "hyperframes",
@@ -876,7 +1046,12 @@
       "verified_at": "2027-01-01",
       "stars": 117835,
       "repo": "heygen-com/hyperframes",
-      "id": "hyperframes"
+      "id": "hyperframes",
+      "abuz_score": 64,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2495
     },
     {
       "name": "fatedier/frp",
@@ -901,7 +1076,12 @@
       "verified_at": "2027-01-01",
       "stars": 111383,
       "repo": "fatedier/frp",
-      "id": "fatedier-frp"
+      "id": "fatedier-frp",
+      "abuz_score": 60,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2898
     },
     {
       "name": "gemini-cli",
@@ -926,7 +1106,12 @@
       "verified_at": "2027-01-01",
       "stars": 110508,
       "repo": "google-gemini/gemini-cli",
-      "id": "gemini-cli"
+      "id": "gemini-cli",
+      "abuz_score": 64,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2451
     },
     {
       "name": "Playwright",
@@ -951,7 +1136,12 @@
       "verified_at": "2027-01-01",
       "stars": 104085,
       "repo": "microsoft/playwright",
-      "id": "playwright"
+      "id": "playwright",
+      "abuz_score": 64,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2202
     },
     {
       "name": "vLLM",
@@ -976,7 +1166,12 @@
       "verified_at": "2027-01-01",
       "stars": 99989,
       "repo": "vllm-project/vllm",
-      "id": "vllm"
+      "id": "vllm",
+      "abuz_score": 64,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2145
     },
     {
       "name": "Awesome MCP Servers",
@@ -1001,7 +1196,12 @@
       "verified_at": "2027-01-01",
       "stars": 99798,
       "repo": "punkpeye/awesome-mcp-servers",
-      "id": "awesome-mcp-servers"
+      "id": "awesome-mcp-servers",
+      "abuz_score": 64,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2139
     },
     {
       "name": "zed-industries/zed",
@@ -1026,7 +1226,12 @@
       "verified_at": "2027-01-01",
       "stars": 97992,
       "repo": "zed-industries/zed",
-      "id": "zed-industries-zed"
+      "id": "zed-industries-zed",
+      "abuz_score": 64,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2208
     },
     {
       "name": "RAGFlow",
@@ -1051,7 +1256,12 @@
       "verified_at": "2027-01-01",
       "stars": 97498,
       "repo": "infiniflow/ragflow",
-      "id": "ragflow"
+      "id": "ragflow",
+      "abuz_score": 64,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2365
     },
     {
       "name": "odysseus",
@@ -1076,7 +1286,12 @@
       "verified_at": "2027-01-01",
       "stars": 97379,
       "repo": "odysseus-dev/odysseus",
-      "id": "odysseus"
+      "id": "odysseus",
+      "abuz_score": 64,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2177
     },
     {
       "name": "OpenHands (OSS)",
@@ -1101,7 +1316,12 @@
       "verified_at": "2027-01-01",
       "stars": 96806,
       "repo": "OpenHands/OpenHands",
-      "id": "openhands-oss"
+      "id": "openhands-oss",
+      "abuz_score": 64,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2386
     },
     {
       "name": "Uptime Kuma",
@@ -1126,7 +1346,12 @@
       "verified_at": "2027-01-01",
       "stars": 96145,
       "repo": "louislam/uptime-kuma",
-      "id": "uptime-kuma"
+      "id": "uptime-kuma",
+      "abuz_score": 64,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2087
     },
     {
       "name": "Puppeteer (Headless Chrome & Firefox Automation API)",
@@ -1151,7 +1376,12 @@
       "verified_at": "2027-01-01",
       "stars": 96023,
       "repo": "puppeteer/puppeteer",
-      "id": "puppeteer-headless-chrome-firefox-automation-api"
+      "id": "puppeteer-headless-chrome-firefox-automation-api",
+      "abuz_score": 64,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2237
     },
     {
       "name": "PaddleOCR",
@@ -1176,7 +1406,12 @@
       "verified_at": "2027-01-01",
       "stars": 95264,
       "repo": "PaddlePaddle/PaddleOCR",
-      "id": "paddleocr"
+      "id": "paddleocr",
+      "abuz_score": 64,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2323
     },
     {
       "name": "rtk-ai/rtk",
@@ -1201,7 +1436,12 @@
       "verified_at": "2027-01-01",
       "stars": 92039,
       "repo": "rtk-ai/rtk",
-      "id": "rtk-ai-rtk"
+      "id": "rtk-ai-rtk",
+      "abuz_score": 64,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2308
     },
     {
       "name": "MinerU (OSS)",
@@ -1226,7 +1466,12 @@
       "verified_at": "2027-01-01",
       "stars": 90823,
       "repo": "opendatalab/MinerU",
-      "id": "mineru-oss"
+      "id": "mineru-oss",
+      "abuz_score": 60,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2586
     },
     {
       "name": "Crawl4AI",
@@ -1251,7 +1496,12 @@
       "verified_at": "2027-01-01",
       "stars": 89663,
       "repo": "unclecode/crawl4ai",
-      "id": "crawl4ai"
+      "id": "crawl4ai",
+      "abuz_score": 64,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2264
     },
     {
       "name": "LobeHub / LobeChat (Extensible Self-Hosted AI Workspace & Agent Hub)",
@@ -1276,7 +1526,12 @@
       "verified_at": "2027-01-01",
       "stars": 87040,
       "repo": "lobehub/lobehub",
-      "id": "lobehub-lobechat-extensible-self-hosted-ai-workspace-agent-hub"
+      "id": "lobehub-lobechat-extensible-self-hosted-ai-workspace-agent-hub",
+      "abuz_score": 60,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2583
     },
     {
       "name": "Unsloth (2x Faster, 70% Less VRAM Open-Source LLM/VLM Fine-Tuning)",
@@ -1301,7 +1556,12 @@
       "verified_at": "2027-01-01",
       "stars": 86315,
       "repo": "unslothai/unsloth",
-      "id": "unsloth-2x-faster-70-less-vram-open-source-llm-vlm-fine-tuning"
+      "id": "unsloth-2x-faster-70-less-vram-open-source-llm-vlm-fine-tuning",
+      "abuz_score": 64,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2199
     },
     {
       "name": "usestrix/strix",
@@ -1326,7 +1586,12 @@
       "verified_at": "2027-01-01",
       "stars": 83726,
       "repo": "usestrix/strix",
-      "id": "usestrix-strix"
+      "id": "usestrix-strix",
+      "abuz_score": 64,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2212
     },
     {
       "name": "Headroom Context Proxy",
@@ -1351,7 +1616,12 @@
       "verified_at": "2027-01-01",
       "stars": 82881,
       "repo": "headroomlabs-ai/headroom",
-      "id": "headroom-context-proxy"
+      "id": "headroom-context-proxy",
+      "abuz_score": 60,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2555
     },
     {
       "name": "Caddy (Automatic-HTTPS Go Web Server, Reverse Proxy & JSON API)",
@@ -1376,7 +1646,12 @@
       "verified_at": "2027-01-01",
       "stars": 80681,
       "repo": "caddyserver/caddy",
-      "id": "caddy-automatic-https-go-web-server-reverse-proxy-json-api"
+      "id": "caddy-automatic-https-go-web-server-reverse-proxy-json-api",
+      "abuz_score": 64,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2347
     },
     {
       "name": "Tesseract OCR (Classic 100+ Language OCR Engine)",
@@ -1401,7 +1676,12 @@
       "verified_at": "2027-01-01",
       "stars": 78182,
       "repo": "tesseract-ocr/tesseract",
-      "id": "tesseract-ocr-classic-100-language-ocr-engine"
+      "id": "tesseract-ocr-classic-100-language-ocr-engine",
+      "abuz_score": 64,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2193
     },
     {
       "name": "LLaMA-Factory (Zero-Code CLI & WebUI Fine-Tuning for 100+ LLMs/VLMs)",
@@ -1426,7 +1706,12 @@
       "verified_at": "2027-01-01",
       "stars": 76766,
       "repo": "hiyouga/LlamaFactory",
-      "id": "llama-factory-zero-code-cli-webui-fine-tuning-for-100-llms-vlms"
+      "id": "llama-factory-zero-code-cli-webui-fine-tuning-for-100-llms-vlms",
+      "abuz_score": 60,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2670
     },
     {
       "name": "system_prompts_leaks",
@@ -1451,7 +1736,12 @@
       "verified_at": "2027-01-01",
       "stars": 75779,
       "repo": "asgeirtj/system_prompts_leaks",
-      "id": "system-prompts-leaks"
+      "id": "system-prompts-leaks",
+      "abuz_score": 64,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2428
     },
     {
       "name": "Cline (OSS)",
@@ -1476,7 +1766,12 @@
       "verified_at": "2027-01-01",
       "stars": 72481,
       "repo": "cline/cline",
-      "id": "cline-oss"
+      "id": "cline-oss",
+      "abuz_score": 64,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2486
     },
     {
       "name": "FFmpeg (Universal Audio/Video Processing Engine)",
@@ -1501,7 +1796,12 @@
       "verified_at": "2027-01-01",
       "stars": 71418,
       "repo": "FFmpeg/FFmpeg",
-      "id": "ffmpeg-universal-audio-video-processing-engine"
+      "id": "ffmpeg-universal-audio-video-processing-engine",
+      "abuz_score": 60,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2534
     },
     {
       "name": "marketingskills",
@@ -1526,7 +1826,12 @@
       "verified_at": "2027-01-01",
       "stars": 70456,
       "repo": "coreyhaines31/marketingskills",
-      "id": "marketingskills"
+      "id": "marketingskills",
+      "abuz_score": 60,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2615
     },
     {
       "name": "AnythingLLM (All-in-One Desktop & Docker Private RAG & Agent Workspace)",
@@ -1551,7 +1856,12 @@
       "verified_at": "2027-01-01",
       "stars": 69853,
       "repo": "Mintplex-Labs/anything-llm",
-      "id": "anythingllm-all-in-one-desktop-docker-private-rag-agent-workspac"
+      "id": "anythingllm-all-in-one-desktop-docker-private-rag-agent-workspac",
+      "abuz_score": 60,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2622
     },
     {
       "name": "openinterpreter",
@@ -1576,7 +1886,12 @@
       "verified_at": "2027-01-01",
       "stars": 69178,
       "repo": "openinterpreter/openinterpreter",
-      "id": "openinterpreter"
+      "id": "openinterpreter",
+      "abuz_score": 60,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2667
     },
     {
       "name": "Win11Debloat",
@@ -1601,7 +1916,12 @@
       "verified_at": "2027-01-01",
       "stars": 67995,
       "repo": "Raphire/Win11Debloat",
-      "id": "win11debloat"
+      "id": "win11debloat",
+      "abuz_score": 60,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2596
     },
     {
       "name": "Context7 MCP",
@@ -1626,7 +1946,12 @@
       "verified_at": "2027-01-01",
       "stars": 67229,
       "repo": "upstash/context7",
-      "id": "context7-mcp"
+      "id": "context7-mcp",
+      "abuz_score": 60,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2709
     },
     {
       "name": "LiteLLM Proxy & SDK",
@@ -1651,7 +1976,12 @@
       "verified_at": "2027-01-01",
       "stars": 66494,
       "repo": "BerriAI/litellm",
-      "id": "litellm-proxy-sdk"
+      "id": "litellm-proxy-sdk",
+      "abuz_score": 60,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2919
     },
     {
       "name": "Traefik (Cloud-Native Docker/K8s Edge Router & Automatic TLS Proxy)",
@@ -1676,7 +2006,12 @@
       "verified_at": "2027-01-01",
       "stars": 66299,
       "repo": "traefik/traefik",
-      "id": "traefik-cloud-native-docker-k8s-edge-router-automatic-tls-proxy"
+      "id": "traefik-cloud-native-docker-k8s-edge-router-automatic-tls-proxy",
+      "abuz_score": 60,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2680
     },
     {
       "name": "Scrapy",
@@ -1701,7 +2036,12 @@
       "verified_at": "2027-01-01",
       "stars": 66085,
       "repo": "scrapy/scrapy",
-      "id": "scrapy"
+      "id": "scrapy",
+      "abuz_score": 64,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 1287
     },
     {
       "name": "Chrome DevTools MCP",
@@ -1726,7 +2066,12 @@
       "verified_at": "2027-01-01",
       "stars": 65080,
       "repo": "ChromeDevTools/chrome-devtools-mcp",
-      "id": "chrome-devtools-mcp"
+      "id": "chrome-devtools-mcp",
+      "abuz_score": 60,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 3839
     },
     {
       "name": "voicebox",
@@ -1751,7 +2096,12 @@
       "verified_at": "2027-01-01",
       "stars": 64245,
       "repo": "jamiepine/voicebox",
-      "id": "voicebox"
+      "id": "voicebox",
+      "abuz_score": 60,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 3415
     },
     {
       "name": "multica",
@@ -1776,7 +2126,12 @@
       "verified_at": "2027-01-01",
       "stars": 62630,
       "repo": "multica-ai/multica",
-      "id": "multica"
+      "id": "multica",
+      "abuz_score": 55,
+      "abuz_grade": "C",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 4137
     },
     {
       "name": "BaaRai/ARTEX",
@@ -1801,7 +2156,12 @@
       "verified_at": "2027-01-01",
       "stars": 61281,
       "repo": "BaaRai/ARTEX",
-      "id": "baarai-artex"
+      "id": "baarai-artex",
+      "abuz_score": 55,
+      "abuz_grade": "C",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 4550
     },
     {
       "name": "Goose (OSS)",
@@ -1826,7 +2186,12 @@
       "verified_at": "2027-01-01",
       "stars": 58439,
       "repo": "aaif-goose/goose",
-      "id": "goose-oss"
+      "id": "goose-oss",
+      "abuz_score": 60,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2571
     },
     {
       "name": "whisper.cpp",
@@ -1851,7 +2216,12 @@
       "verified_at": "2027-01-01",
       "stars": 56643,
       "repo": "ggml-org/whisper.cpp",
-      "id": "whisper-cpp"
+      "id": "whisper-cpp",
+      "abuz_score": 64,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 1648
     },
     {
       "name": "shannon",
@@ -1876,7 +2246,12 @@
       "verified_at": "2027-01-01",
       "stars": 56166,
       "repo": "KeygraphHQ/shannon",
-      "id": "shannon"
+      "id": "shannon",
+      "abuz_score": 64,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2428
     },
     {
       "name": "Cherry Studio (Cross-Platform Multi-LLM, Local AI & MCP Desktop Client)",
@@ -1901,7 +2276,12 @@
       "verified_at": "2027-01-01",
       "stars": 55040,
       "repo": "CherryHQ/cherry-studio",
-      "id": "cherry-studio-cross-platform-multi-llm-local-ai-mcp-desktop-clie"
+      "id": "cherry-studio-cross-platform-multi-llm-local-ai-mcp-desktop-clie",
+      "abuz_score": 55,
+      "abuz_grade": "C",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 5155
     },
     {
       "name": "New-API",
@@ -1926,7 +2306,12 @@
       "verified_at": "2027-01-01",
       "stars": 54507,
       "repo": "QuantumNous/new-api",
-      "id": "new-api"
+      "id": "new-api",
+      "abuz_score": 64,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 1910
     },
     {
       "name": "moeru-ai/airi",
@@ -1951,7 +2336,12 @@
       "verified_at": "2027-01-01",
       "stars": 52750,
       "repo": "moeru-ai/airi",
-      "id": "moeru-ai-airi"
+      "id": "moeru-ai-airi",
+      "abuz_score": 60,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 3758
     },
     {
       "name": "MHSanaei/3x-ui",
@@ -1976,7 +2366,12 @@
       "verified_at": "2027-01-01",
       "stars": 52482,
       "repo": "MHSanaei/3x-ui",
-      "id": "mhsanaei-3x-ui"
+      "id": "mhsanaei-3x-ui",
+      "abuz_score": 64,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 1426
     },
     {
       "name": "LocalAI",
@@ -2001,7 +2396,12 @@
       "verified_at": "2027-01-01",
       "stars": 51259,
       "repo": "mudler/LocalAI",
-      "id": "localai"
+      "id": "localai",
+      "abuz_score": 60,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 3376
     },
     {
       "name": "Huginn",
@@ -2026,7 +2426,12 @@
       "verified_at": "2027-01-01",
       "stars": 50968,
       "repo": "huginn/huginn",
-      "id": "huginn"
+      "id": "huginn",
+      "abuz_score": 55,
+      "abuz_grade": "C",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 11455
     },
     {
       "name": "Aider",
@@ -2051,7 +2456,12 @@
       "verified_at": "2027-01-01",
       "stars": 50670,
       "repo": "Aider-AI/aider",
-      "id": "aider"
+      "id": "aider",
+      "abuz_score": 55,
+      "abuz_grade": "C",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 6631
     },
     {
       "name": "Paperless-ngx (Self-Hosted OCR Document Management & Archival API)",
@@ -2076,7 +2486,12 @@
       "verified_at": "2027-01-01",
       "stars": 50191,
       "repo": "paperless-ngx/paperless-ngx",
-      "id": "paperless-ngx-self-hosted-ocr-document-management-archival-api"
+      "id": "paperless-ngx-self-hosted-ocr-document-management-archival-api",
+      "abuz_score": 64,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 1878
     },
     {
       "name": "Exo",
@@ -2101,7 +2516,12 @@
       "verified_at": "2027-01-01",
       "stars": 49028,
       "repo": "exo-explore/exo",
-      "id": "exo"
+      "id": "exo",
+      "abuz_score": 55,
+      "abuz_grade": "C",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 6674
     },
     {
       "name": "LibreChat (Self-Hosted Multi-User AI Chat, MCP & Code Interpreter Platform)",
@@ -2126,7 +2546,12 @@
       "verified_at": "2027-01-01",
       "stars": 48808,
       "repo": "LibreChat-AI/LibreChat",
-      "id": "librechat-self-hosted-multi-user-ai-chat-mcp-code-interpreter-pl"
+      "id": "librechat-self-hosted-multi-user-ai-chat-mcp-code-interpreter-pl",
+      "abuz_score": 64,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 1985
     },
     {
       "name": "freefall",
@@ -2151,7 +2576,12 @@
       "verified_at": "2027-01-01",
       "stars": 48450,
       "repo": "walidboulanouar/freefall",
-      "id": "freefall"
+      "id": "freefall",
+      "abuz_score": 55,
+      "abuz_grade": "C",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 9974
     },
     {
       "name": "Sub2API",
@@ -2176,7 +2606,12 @@
       "verified_at": "2027-01-01",
       "stars": 48448,
       "repo": "Wei-Shaw/sub2api",
-      "id": "sub2api"
+      "id": "sub2api",
+      "abuz_score": 60,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 3236
     },
     {
       "name": "mitmproxy (Interactive HTTPS/HTTP3 Proxy & Python Scripting Engine)",
@@ -2201,7 +2636,12 @@
       "verified_at": "2027-01-01",
       "stars": 48249,
       "repo": "mitmproxy/mitmproxy",
-      "id": "mitmproxy-interactive-https-http3-proxy-python-scripting-engine"
+      "id": "mitmproxy-interactive-https-http3-proxy-python-scripting-engine",
+      "abuz_score": 55,
+      "abuz_grade": "C",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 8957
     },
     {
       "name": "RSSHub (OSS)",
@@ -2226,7 +2666,12 @@
       "verified_at": "2027-01-01",
       "stars": 47903,
       "repo": "DIYgod/RSSHub",
-      "id": "rsshub-oss"
+      "id": "rsshub-oss",
+      "abuz_score": 55,
+      "abuz_grade": "C",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 6684
     },
     {
       "name": "headscale",
@@ -2251,7 +2696,12 @@
       "verified_at": "2027-01-01",
       "stars": 47619,
       "repo": "juanfont/headscale",
-      "id": "headscale-2"
+      "id": "headscale-2",
+      "abuz_score": 55,
+      "abuz_grade": "C",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 5328
     },
     {
       "name": "Pandoc (Universal Markup & Document Converter)",
@@ -2276,7 +2726,12 @@
       "verified_at": "2027-01-01",
       "stars": 47467,
       "repo": "jgm/pandoc",
-      "id": "pandoc-universal-markup-document-converter"
+      "id": "pandoc-universal-markup-document-converter",
+      "abuz_score": 60,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 3653
     },
     {
       "name": "VoxCPM",
@@ -2301,7 +2756,12 @@
       "verified_at": "2027-01-01",
       "stars": 47166,
       "repo": "OpenBMB/VoxCPM",
-      "id": "voxcpm"
+      "id": "voxcpm",
+      "abuz_score": 60,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2955
     },
     {
       "name": "Milvus (Billion-Scale Cloud-Native Open-Source Vector Database)",
@@ -2326,7 +2786,12 @@
       "verified_at": "2027-01-01",
       "stars": 46973,
       "repo": "milvus-io/milvus",
-      "id": "milvus-billion-scale-cloud-native-open-source-vector-database"
+      "id": "milvus-billion-scale-cloud-native-open-source-vector-database",
+      "abuz_score": 67,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 1036
     },
     {
       "name": "DuckDB (In-Process Analytical SQL Engine for Parquet/CSV/JSON/Excel)",
@@ -2351,7 +2816,12 @@
       "verified_at": "2027-01-01",
       "stars": 44745,
       "repo": "duckdb/duckdb",
-      "id": "duckdb-in-process-analytical-sql-engine-for-parquet-csv-json-exc"
+      "id": "duckdb-in-process-analytical-sql-engine-for-parquet-csv-json-exc",
+      "abuz_score": 60,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 3677
     },
     {
       "name": "Lightpanda Browser (OSS)",
@@ -2376,7 +2846,12 @@
       "verified_at": "2027-01-01",
       "stars": 44151,
       "repo": "lightpanda-io/browser",
-      "id": "lightpanda-browser-oss"
+      "id": "lightpanda-browser-oss",
+      "abuz_score": 55,
+      "abuz_grade": "C",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 9015
     },
     {
       "name": "wrong-nebula/sculta",
@@ -2401,7 +2876,12 @@
       "verified_at": "2027-01-01",
       "stars": 43311,
       "repo": "wrong-nebula/sculta",
-      "id": "wrong-nebula-sculta"
+      "id": "wrong-nebula-sculta",
+      "abuz_score": 55,
+      "abuz_grade": "C",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 5342
     },
     {
       "name": "Maigret (Deep Username OSINT Dossier Across 3,000+ Sites)",
@@ -2426,7 +2906,12 @@
       "verified_at": "2027-01-01",
       "stars": 43198,
       "repo": "soxoj/maigret",
-      "id": "maigret-deep-username-osint-dossier-across-3-000-sites"
+      "id": "maigret-deep-username-osint-dossier-across-3-000-sites",
+      "abuz_score": 64,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 1821
     },
     {
       "name": "oh-my-pi",
@@ -2451,7 +2936,12 @@
       "verified_at": "2027-01-01",
       "stars": 42346,
       "repo": "can1357/oh-my-pi",
-      "id": "oh-my-pi"
+      "id": "oh-my-pi",
+      "abuz_score": 60,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2565
     },
     {
       "name": "Playwright MCP",
@@ -2476,7 +2966,12 @@
       "verified_at": "2027-01-01",
       "stars": 41729,
       "repo": "microsoft/playwright-mcp",
-      "id": "playwright-mcp"
+      "id": "playwright-mcp",
+      "abuz_score": 55,
+      "abuz_grade": "C",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 4718
     },
     {
       "name": "Claude-BugHunter",
@@ -2501,7 +2996,12 @@
       "verified_at": "2027-01-01",
       "stars": 41427,
       "repo": "elementalsouls/Claude-BugHunter",
-      "id": "claude-bughunter"
+      "id": "claude-bughunter",
+      "abuz_score": 55,
+      "abuz_grade": "C",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 9481
     },
     {
       "name": "LightRAG",
@@ -2526,7 +3026,12 @@
       "verified_at": "2027-01-01",
       "stars": 41411,
       "repo": "HKUDS/LightRAG",
-      "id": "lightrag"
+      "id": "lightrag",
+      "abuz_score": 64,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2219
     },
     {
       "name": "Marker",
@@ -2551,7 +3056,12 @@
       "verified_at": "2027-01-01",
       "stars": 41387,
       "repo": "datalab-to/marker",
-      "id": "marker"
+      "id": "marker",
+      "abuz_score": 55,
+      "abuz_grade": "C",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 6224
     },
     {
       "name": "Codewhale",
@@ -2576,7 +3086,12 @@
       "verified_at": "2027-01-01",
       "stars": 41314,
       "repo": "codewhale-hq/Codewhale",
-      "id": "codewhale"
+      "id": "codewhale",
+      "abuz_score": 60,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 3742
     },
     {
       "name": "SGLang",
@@ -2601,7 +3116,12 @@
       "verified_at": "2027-01-01",
       "stars": 40361,
       "repo": "sgl-project/sglang",
-      "id": "sglang"
+      "id": "sglang",
+      "abuz_score": 55,
+      "abuz_grade": "C",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 4237
     },
     {
       "name": "DSPy (Declarative Framework for Programming & Optimizing LM Pipelines)",
@@ -2626,7 +3146,12 @@
       "verified_at": "2027-01-01",
       "stars": 39901,
       "repo": "stanfordnlp/dspy",
-      "id": "dspy-declarative-framework-for-programming-optimizing-lm-pipelin"
+      "id": "dspy-declarative-framework-for-programming-optimizing-lm-pipelin",
+      "abuz_score": 64,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 1854
     },
     {
       "name": "Folo (AI-Powered Open-Source RSS, Social & Web Feed Aggregator)",
@@ -2651,7 +3176,12 @@
       "verified_at": "2027-01-01",
       "stars": 39601,
       "repo": "RSSNext/Folo",
-      "id": "folo-ai-powered-open-source-rss-social-web-feed-aggregator"
+      "id": "folo-ai-powered-open-source-rss-social-web-feed-aggregator",
+      "abuz_score": 64,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 1273
     },
     {
       "name": "Keycloak (CNCF Enterprise Identity, SSO, OIDC & SAML Server)",
@@ -2676,7 +3206,12 @@
       "verified_at": "2027-01-01",
       "stars": 38836,
       "repo": "keycloak/keycloak",
-      "id": "keycloak-cncf-enterprise-identity-sso-oidc-saml-server"
+      "id": "keycloak-cncf-enterprise-identity-sso-oidc-saml-server",
+      "abuz_score": 55,
+      "abuz_grade": "C",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 10429
     },
     {
       "name": "Claude Code Router",
@@ -2701,7 +3236,12 @@
       "verified_at": "2027-01-01",
       "stars": 38783,
       "repo": "musistudio/claude-code-router",
-      "id": "claude-code-router"
+      "id": "claude-code-router",
+      "abuz_score": 55,
+      "abuz_grade": "C",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 8080
     },
     {
       "name": "Vane (formerly Perplexica)",
@@ -2726,7 +3266,12 @@
       "verified_at": "2027-01-01",
       "stars": 38741,
       "repo": "ItzCrazyKns/Vane",
-      "id": "vane-formerly-perplexica"
+      "id": "vane-formerly-perplexica",
+      "abuz_score": 55,
+      "abuz_grade": "C",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 8820
     },
     {
       "name": "Anthropic-Cybersecurity-Skills",
@@ -2751,7 +3296,12 @@
       "verified_at": "2027-01-01",
       "stars": 38451,
       "repo": "mukul975/Anthropic-Cybersecurity-Skills",
-      "id": "anthropic-cybersecurity-skills"
+      "id": "anthropic-cybersecurity-skills",
+      "abuz_score": 64,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 1410
     },
     {
       "name": "RustFS (High-Performance Apache-2.0 Rust S3-Compatible Object Storage)",
@@ -2776,7 +3326,12 @@
       "verified_at": "2027-01-01",
       "stars": 37751,
       "repo": "rustfs/rustfs",
-      "id": "rustfs-high-performance-apache-2-0-rust-s3-compatible-object-sto"
+      "id": "rustfs-high-performance-apache-2-0-rust-s3-compatible-object-sto",
+      "abuz_score": 55,
+      "abuz_grade": "C",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 5333
     },
     {
       "name": "pentagi",
@@ -2801,7 +3356,12 @@
       "verified_at": "2027-01-01",
       "stars": 37352,
       "repo": "vxcontrol/pentagi",
-      "id": "pentagi"
+      "id": "pentagi",
+      "abuz_score": 64,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2056
     },
     {
       "name": "SillyTavern (Power-User Local LLM & Multimodal Frontend)",
@@ -2826,7 +3386,12 @@
       "verified_at": "2027-01-01",
       "stars": 37307,
       "repo": "SillyTavern/SillyTavern",
-      "id": "sillytavern-power-user-local-llm-multimodal-frontend"
+      "id": "sillytavern-power-user-local-llm-multimodal-frontend",
+      "abuz_score": 60,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 3948
     },
     {
       "name": "Changedetection.io",
@@ -2851,7 +3416,12 @@
       "verified_at": "2027-01-01",
       "stars": 36798,
       "repo": "dgtlmoon/changedetection.io",
-      "id": "changedetection-io"
+      "id": "changedetection-io",
+      "abuz_score": 64,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 1541
     },
     {
       "name": "Continue (Open-Source AI Coding Agent & Autocomplete for VS Code/JetBrains)",
@@ -2876,7 +3446,12 @@
       "verified_at": "2027-01-01",
       "stars": 36768,
       "repo": "continuedev/continue",
-      "id": "continue-open-source-ai-coding-agent-autocomplete-for-vs-code-je"
+      "id": "continue-open-source-ai-coding-agent-autocomplete-for-vs-code-je",
+      "abuz_score": 64,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 1455
     },
     {
       "name": "Web-Check (All-in-One OSINT Website & Domain Analyzer)",
@@ -2901,7 +3476,12 @@
       "verified_at": "2027-01-01",
       "stars": 35992,
       "repo": "Lissy93/web-check",
-      "id": "web-check-all-in-one-osint-website-domain-analyzer"
+      "id": "web-check-all-in-one-osint-website-domain-analyzer",
+      "abuz_score": 64,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2181
     },
     {
       "name": "OCRmyPDF (Automated Searchable PDF/A OCR Layer Pipeline)",
@@ -2926,7 +3506,12 @@
       "verified_at": "2027-01-01",
       "stars": 35657,
       "repo": "ocrmypdf/OCRmyPDF",
-      "id": "ocrmypdf-automated-searchable-pdf-a-ocr-layer-pipeline"
+      "id": "ocrmypdf-automated-searchable-pdf-a-ocr-layer-pipeline",
+      "abuz_score": 64,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 1578
     },
     {
       "name": "Selenium & Selenium Grid (Distributed Cross-Browser Automation)",
@@ -2951,7 +3536,12 @@
       "verified_at": "2027-01-01",
       "stars": 34695,
       "repo": "SeleniumHQ/selenium",
-      "id": "selenium-selenium-grid-distributed-cross-browser-automation"
+      "id": "selenium-selenium-grid-distributed-cross-browser-automation",
+      "abuz_score": 55,
+      "abuz_grade": "C",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 10552
     },
     {
       "name": "ControlNet",
@@ -2976,7 +3566,12 @@
       "verified_at": "2027-01-01",
       "stars": 34221,
       "repo": "lllyasviel/ControlNet",
-      "id": "controlnet"
+      "id": "controlnet",
+      "abuz_score": 55,
+      "abuz_grade": "C",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 4015
     },
     {
       "name": "ProjectDiscovery Nuclei (Template-Based Scanner)",
@@ -3001,7 +3596,12 @@
       "verified_at": "2027-01-01",
       "stars": 34176,
       "repo": "projectdiscovery/nuclei",
-      "id": "projectdiscovery-nuclei-template-based-scanner"
+      "id": "projectdiscovery-nuclei-template-based-scanner",
+      "abuz_score": 60,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 3040
     },
     {
       "name": "hypit-ai/hypit",
@@ -3026,7 +3626,12 @@
       "verified_at": "2027-01-01",
       "stars": 33961,
       "repo": "hypit-ai/hypit",
-      "id": "hypit-ai-hypit"
+      "id": "hypit-ai-hypit",
+      "abuz_score": 55,
+      "abuz_grade": "C",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 4290
     },
     {
       "name": "9Router",
@@ -3051,7 +3656,12 @@
       "verified_at": "2027-01-01",
       "stars": 33839,
       "repo": "decolua/9router",
-      "id": "9router"
+      "id": "9router",
+      "abuz_score": 55,
+      "abuz_grade": "C",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 5271
     },
     {
       "name": "OpenMausBot",
@@ -3076,7 +3686,12 @@
       "verified_at": "2027-01-01",
       "stars": 33813,
       "repo": "milind-soni/OpenMausBot",
-      "id": "openmausbot"
+      "id": "openmausbot",
+      "abuz_score": 60,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 3070
     },
     {
       "name": "SigNoz (OpenTelemetry-Native APM, Traces, Metrics & Logs Platform)",
@@ -3101,7 +3716,12 @@
       "verified_at": "2027-01-01",
       "stars": 32926,
       "repo": "SigNoz/signoz",
-      "id": "signoz-opentelemetry-native-apm-traces-metrics-logs-platform"
+      "id": "signoz-opentelemetry-native-apm-traces-metrics-logs-platform",
+      "abuz_score": 64,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 1528
     },
     {
       "name": "Gitleaks (Fast Secret & API Key Leak Scanner)",
@@ -3126,7 +3746,12 @@
       "verified_at": "2027-01-01",
       "stars": 32297,
       "repo": "gitleaks/gitleaks",
-      "id": "gitleaks-fast-secret-api-key-leak-scanner"
+      "id": "gitleaks-fast-secret-api-key-leak-scanner",
+      "abuz_score": 60,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 3690
     },
     {
       "name": "Dokku (Lightweight Single-VPS Git-Push Docker PaaS)",
@@ -3151,7 +3776,12 @@
       "verified_at": "2027-01-01",
       "stars": 32290,
       "repo": "dokku/dokku",
-      "id": "dokku-lightweight-single-vps-git-push-docker-paas"
+      "id": "dokku-lightweight-single-vps-git-push-docker-paas",
+      "abuz_score": 67,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 691
     },
     {
       "name": "claude-skills",
@@ -3176,7 +3806,12 @@
       "verified_at": "2027-01-01",
       "stars": 31823,
       "repo": "alirezarezvani/claude-skills",
-      "id": "claude-skills"
+      "id": "claude-skills",
+      "abuz_score": 55,
+      "abuz_grade": "C",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 10026
     },
     {
       "name": "OpenAI Agents SDK (Lightweight Multi-Agent, Handoffs & MCP Python SDK)",
@@ -3201,7 +3836,12 @@
       "verified_at": "2027-01-01",
       "stars": 31729,
       "repo": "openai/openai-agents-python",
-      "id": "openai-agents-sdk-lightweight-multi-agent-handoffs-mcp-python-sd"
+      "id": "openai-agents-sdk-lightweight-multi-agent-handoffs-mcp-python-sd",
+      "abuz_score": 64,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2259
     },
     {
       "name": "Karakeep (Self-Hosted AI Bookmark & Full-Page Web Archiver)",
@@ -3226,7 +3866,12 @@
       "verified_at": "2027-01-01",
       "stars": 31642,
       "repo": "karakeep-app/karakeep",
-      "id": "karakeep-self-hosted-ai-bookmark-full-page-web-archiver"
+      "id": "karakeep-self-hosted-ai-bookmark-full-page-web-archiver",
+      "abuz_score": 60,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 3133
     },
     {
       "name": "SkillSpector",
@@ -3251,7 +3896,12 @@
       "verified_at": "2027-01-01",
       "stars": 31433,
       "repo": "NVIDIA/SkillSpector",
-      "id": "skillspector"
+      "id": "skillspector",
+      "abuz_score": 67,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 759
     },
     {
       "name": "jub0t/Concat",
@@ -3276,7 +3926,12 @@
       "verified_at": "2027-01-01",
       "stars": 31249,
       "repo": "jub0t/Concat",
-      "id": "jub0t-concat"
+      "id": "jub0t-concat",
+      "abuz_score": 55,
+      "abuz_grade": "C",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 7665
     },
     {
       "name": "smolagents (Minimalist Code-First AI Agent Library by Hugging Face)",
@@ -3301,7 +3956,12 @@
       "verified_at": "2027-01-01",
       "stars": 31074,
       "repo": "huggingface/smolagents",
-      "id": "smolagents-minimalist-code-first-ai-agent-library-by-hugging-fac"
+      "id": "smolagents-minimalist-code-first-ai-agent-library-by-hugging-fac",
+      "abuz_score": 55,
+      "abuz_grade": "C",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 4525
     },
     {
       "name": "OpenDataLoader PDF (Benchmark #1 RAG PDF Parser)",
@@ -3326,7 +3986,12 @@
       "verified_at": "2027-01-01",
       "stars": 30823,
       "repo": "opendataloader-project/opendataloader-pdf",
-      "id": "opendataloader-pdf-benchmark-1-rag-pdf-parser"
+      "id": "opendataloader-pdf-benchmark-1-rag-pdf-parser",
+      "abuz_score": 64,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 1260
     },
     {
       "name": "Cheerio (Fast Server-Side jQuery HTML/XML Parser for Node.js)",
@@ -3351,7 +4016,12 @@
       "verified_at": "2027-01-01",
       "stars": 30575,
       "repo": "cheeriojs/cheerio",
-      "id": "cheerio-fast-server-side-jquery-html-xml-parser-for-node-js"
+      "id": "cheerio-fast-server-side-jquery-html-xml-parser-for-node-js",
+      "abuz_score": 55,
+      "abuz_grade": "C",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 8178
     },
     {
       "name": "TruffleHog (Live-Verified Secret & Credential Discovery)",
@@ -3376,7 +4046,12 @@
       "verified_at": "2027-01-01",
       "stars": 30472,
       "repo": "trufflesecurity/trufflehog",
-      "id": "trufflehog-live-verified-secret-credential-discovery"
+      "id": "trufflehog-live-verified-secret-credential-discovery",
+      "abuz_score": 64,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 1263
     },
     {
       "name": "Plausible Analytics (Lightweight Cookie-Free Self-Hosted Web Analytics)",
@@ -3401,7 +4076,12 @@
       "verified_at": "2027-01-01",
       "stars": 30284,
       "repo": "plausible/analytics",
-      "id": "plausible-analytics-lightweight-cookie-free-self-hosted-web-anal"
+      "id": "plausible-analytics-lightweight-cookie-free-self-hosted-web-anal",
+      "abuz_score": 67,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 803
     },
     {
       "name": "Chroma (AI-Native Open-Source Embedding & Vector Database)",
@@ -3426,7 +4106,12 @@
       "verified_at": "2027-01-01",
       "stars": 29989,
       "repo": "chroma-core/chroma",
-      "id": "chroma-ai-native-open-source-embedding-vector-database"
+      "id": "chroma-ai-native-open-source-embedding-vector-database",
+      "abuz_score": 64,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 1347
     },
     {
       "name": "charmbracelet/crush",
@@ -3451,7 +4136,12 @@
       "verified_at": "2027-01-01",
       "stars": 29920,
       "repo": "charmbracelet/crush",
-      "id": "charmbracelet-crush"
+      "id": "charmbracelet-crush",
+      "abuz_score": 64,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2432
     },
     {
       "name": "InvokeAI (Production Local Image Generation Studio & Node Engine)",
@@ -3476,7 +4166,12 @@
       "verified_at": "2027-01-01",
       "stars": 29542,
       "repo": "invoke-ai/InvokeAI",
-      "id": "invokeai-production-local-image-generation-studio-node-engine"
+      "id": "invokeai-production-local-image-generation-studio-node-engine",
+      "abuz_score": 60,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2706
     },
     {
       "name": "ArchiveBox (Self-Hosted Web Archiving Server)",
@@ -3501,7 +4196,12 @@
       "verified_at": "2027-01-01",
       "stars": 29311,
       "repo": "ArchiveBox/ArchiveBox",
-      "id": "archivebox-self-hosted-web-archiving-server"
+      "id": "archivebox-self-hosted-web-archiving-server",
+      "abuz_score": 64,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2250
     },
     {
       "name": "promptfoo",
@@ -3526,7 +4226,12 @@
       "verified_at": "2027-01-01",
       "stars": 29111,
       "repo": "promptfoo/promptfoo",
-      "id": "promptfoo"
+      "id": "promptfoo",
+      "abuz_score": 60,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 3659
     },
     {
       "name": "Semantic Kernel (Enterprise Multi-Language AI Agent & MCP Orchestration SDK)",
@@ -3551,7 +4256,12 @@
       "verified_at": "2027-01-01",
       "stars": 28928,
       "repo": "microsoft/semantic-kernel",
-      "id": "semantic-kernel-enterprise-multi-language-ai-agent-mcp-orchestra"
+      "id": "semantic-kernel-enterprise-multi-language-ai-agent-mcp-orchestra",
+      "abuz_score": 64,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 1264
     },
     {
       "name": "elephant-goldfish-model",
@@ -3576,7 +4286,12 @@
       "verified_at": "2027-01-01",
       "stars": 28814,
       "repo": "google/elephant-goldfish-model",
-      "id": "elephant-goldfish-model"
+      "id": "elephant-goldfish-model",
+      "abuz_score": 64,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 1417
     },
     {
       "name": "symphony",
@@ -3601,7 +4316,12 @@
       "verified_at": "2027-01-01",
       "stars": 28793,
       "repo": "openai/symphony",
-      "id": "symphony"
+      "id": "symphony",
+      "abuz_score": 64,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 1202
     },
     {
       "name": "Beszel",
@@ -3626,7 +4346,12 @@
       "verified_at": "2027-01-01",
       "stars": 28631,
       "repo": "henrygd/beszel",
-      "id": "beszel"
+      "id": "beszel",
+      "abuz_score": 64,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 1667
     },
     {
       "name": "grok-build",
@@ -3651,7 +4376,12 @@
       "verified_at": "2027-01-01",
       "stars": 28498,
       "repo": "xai-org/grok-build",
-      "id": "grok-build"
+      "id": "grok-build",
+      "abuz_score": 64,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2111
     },
     {
       "name": "kilocode",
@@ -3676,7 +4406,12 @@
       "verified_at": "2027-01-01",
       "stars": 28457,
       "repo": "Kilo-Org/kilocode",
-      "id": "kilocode"
+      "id": "kilocode",
+      "abuz_score": 67,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 1199
     },
     {
       "name": "Faster-Whisper",
@@ -3701,7 +4436,12 @@
       "verified_at": "2027-01-01",
       "stars": 27995,
       "repo": "SYSTRAN/faster-whisper",
-      "id": "faster-whisper"
+      "id": "faster-whisper",
+      "abuz_score": 64,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 1590
     },
     {
       "name": "agenticSeek",
@@ -3726,7 +4466,12 @@
       "verified_at": "2027-01-01",
       "stars": 27783,
       "repo": "Fosowl/agenticSeek",
-      "id": "agenticseek"
+      "id": "agenticseek",
+      "abuz_score": 77,
+      "abuz_grade": "A",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 931
     },
     {
       "name": "WhisperX (Forced-Alignment ASR & Speaker Diarization)",
@@ -3751,7 +4496,12 @@
       "verified_at": "2027-01-01",
       "stars": 27325,
       "repo": "m-bain/whisperX",
-      "id": "whisperx-forced-alignment-asr-speaker-diarization"
+      "id": "whisperx-forced-alignment-asr-speaker-diarization",
+      "abuz_score": 64,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 1842
     },
     {
       "name": "llamafile",
@@ -3776,7 +4526,12 @@
       "verified_at": "2027-01-01",
       "stars": 27042,
       "repo": "mozilla-ai/llamafile",
-      "id": "llamafile"
+      "id": "llamafile",
+      "abuz_score": 55,
+      "abuz_grade": "C",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 5374
     },
     {
       "name": "Crawlee",
@@ -3801,7 +4556,12 @@
       "verified_at": "2027-01-01",
       "stars": 26895,
       "repo": "apify/crawlee",
-      "id": "crawlee"
+      "id": "crawlee",
+      "abuz_score": 60,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 3015
     },
     {
       "name": "authentik (Modern Self-Hosted Identity Provider, SSO & Forward Proxy)",
@@ -3826,7 +4586,12 @@
       "verified_at": "2027-01-01",
       "stars": 26867,
       "repo": "goauthentik/authentik",
-      "id": "authentik-modern-self-hosted-identity-provider-sso-forward-proxy"
+      "id": "authentik-modern-self-hosted-identity-provider-sso-forward-proxy",
+      "abuz_score": 55,
+      "abuz_grade": "C",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 5762
     },
     {
       "name": "Stagehand",
@@ -3851,7 +4616,12 @@
       "verified_at": "2027-01-01",
       "stars": 26459,
       "repo": "browserbase/stagehand",
-      "id": "stagehand"
+      "id": "stagehand",
+      "abuz_score": 64,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 1856
     },
     {
       "name": "Letta / MemGPT (Stateful AI Agent Server with Self-Editing Memory)",
@@ -3876,7 +4646,12 @@
       "verified_at": "2027-01-01",
       "stars": 25879,
       "repo": "letta-ai/letta",
-      "id": "letta-memgpt-stateful-ai-agent-server-with-self-editing-memory"
+      "id": "letta-memgpt-stateful-ai-agent-server-with-self-editing-memory",
+      "abuz_score": 64,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2014
     },
     {
       "name": "Colly (High-Speed Go Scraper)",
@@ -3901,7 +4676,12 @@
       "verified_at": "2027-01-01",
       "stars": 25616,
       "repo": "gocolly/colly",
-      "id": "colly-high-speed-go-scraper"
+      "id": "colly-high-speed-go-scraper",
+      "abuz_score": 60,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 3320
     },
     {
       "name": "Official MCP Python SDK (Model Context Protocol Server & Client SDK)",
@@ -3926,7 +4706,12 @@
       "verified_at": "2027-01-01",
       "stars": 25356,
       "repo": "modelcontextprotocol/python-sdk",
-      "id": "official-mcp-python-sdk-model-context-protocol-server-client-sdk"
+      "id": "official-mcp-python-sdk-model-context-protocol-server-client-sdk",
+      "abuz_score": 55,
+      "abuz_grade": "C",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 6501
     },
     {
       "name": "CosyVoice (Multilingual Streaming Neural TTS & Voice Cloning Server)",
@@ -3951,7 +4736,12 @@
       "verified_at": "2027-01-01",
       "stars": 25097,
       "repo": "QwenAudio/CosyVoice",
-      "id": "cosyvoice-multilingual-streaming-neural-tts-voice-cloning-server"
+      "id": "cosyvoice-multilingual-streaming-neural-tts-voice-cloning-server",
+      "abuz_score": 60,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 3838
     },
     {
       "name": "magicui",
@@ -3976,7 +4766,12 @@
       "verified_at": "2027-01-01",
       "stars": 25024,
       "repo": "magicuidesign/magicui",
-      "id": "magicui"
+      "id": "magicui",
+      "abuz_score": 60,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 3810
     },
     {
       "name": "listmonk (High-Performance Self-Hosted Newsletter & Mailing List Server)",
@@ -4001,7 +4796,12 @@
       "verified_at": "2027-01-01",
       "stars": 24932,
       "repo": "knadh/listmonk",
-      "id": "listmonk-high-performance-self-hosted-newsletter-mailing-list-se"
+      "id": "listmonk-high-performance-self-hosted-newsletter-mailing-list-se",
+      "abuz_score": 67,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 1142
     },
     {
       "name": "1jehuang/jcode",
@@ -4026,7 +4826,12 @@
       "verified_at": "2027-01-01",
       "stars": 24334,
       "repo": "1jehuang/jcode",
-      "id": "1jehuang-jcode"
+      "id": "1jehuang-jcode",
+      "abuz_score": 60,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2670
     },
     {
       "name": "pgvector (Open-Source Vector Similarity Search Extension for PostgreSQL)",
@@ -4051,7 +4856,12 @@
       "verified_at": "2027-01-01",
       "stars": 24166,
       "repo": "pgvector/pgvector",
-      "id": "pgvector-open-source-vector-similarity-search-extension-for-post"
+      "id": "pgvector-open-source-vector-similarity-search-extension-for-post",
+      "abuz_score": 55,
+      "abuz_grade": "C",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 7398
     },
     {
       "name": "proxy_pool",
@@ -4076,7 +4886,12 @@
       "verified_at": "2027-01-01",
       "stars": 23830,
       "repo": "jhao104/proxy_pool",
-      "id": "proxy-pool"
+      "id": "proxy-pool",
+      "abuz_score": 55,
+      "abuz_grade": "C",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 4374
     },
     {
       "name": "Skyvern (OSS)",
@@ -4101,7 +4916,12 @@
       "verified_at": "2027-01-01",
       "stars": 23798,
       "repo": "Skyvern-AI/skyvern",
-      "id": "skyvern-oss"
+      "id": "skyvern-oss",
+      "abuz_score": 55,
+      "abuz_grade": "C",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 4970
     },
     {
       "name": "MLC LLM (Universal Cross-Platform Compiler & WebGPU/Mobile LLM Runtime)",
@@ -4126,7 +4946,12 @@
       "verified_at": "2027-01-01",
       "stars": 23751,
       "repo": "mlc-ai/mlc-llm",
-      "id": "mlc-llm-universal-cross-platform-compiler-webgpu-mobile-llm-runt"
+      "id": "mlc-llm-universal-cross-platform-compiler-webgpu-mobile-llm-runt",
+      "abuz_score": 64,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 1758
     },
     {
       "name": "frida/frida",
@@ -4151,7 +4976,12 @@
       "verified_at": "2027-01-01",
       "stars": 23397,
       "repo": "frida/frida",
-      "id": "frida-frida"
+      "id": "frida-frida",
+      "abuz_score": 64,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 1402
     },
     {
       "name": "prime-agent",
@@ -4176,7 +5006,12 @@
       "verified_at": "2027-01-01",
       "stars": 23382,
       "repo": "PrimeIntellect-ai/prime-agent",
-      "id": "prime-agent"
+      "id": "prime-agent",
+      "abuz_score": 60,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 3266
     },
     {
       "name": "SingleFile (Complete Web Page to Single-HTML Archiver & CLI)",
@@ -4201,7 +5036,12 @@
       "verified_at": "2027-01-01",
       "stars": 23323,
       "repo": "gildas-lormeau/SingleFile",
-      "id": "singlefile-complete-web-page-to-single-html-archiver-cli"
+      "id": "singlefile-complete-web-page-to-single-html-archiver-cli",
+      "abuz_score": 55,
+      "abuz_grade": "C",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 4386
     },
     {
       "name": "Google Agent Development Kit (ADK — Code-First Multi-Agent Python SDK)",
@@ -4226,7 +5066,12 @@
       "verified_at": "2027-01-01",
       "stars": 22901,
       "repo": "google/adk-python",
-      "id": "google-agent-development-kit-adk-code-first-multi-agent-python-s"
+      "id": "google-agent-development-kit-adk-code-first-multi-agent-python-s",
+      "abuz_score": 64,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 1873
     },
     {
       "name": "openmotion",
@@ -4251,7 +5096,12 @@
       "verified_at": "2027-01-01",
       "stars": 21900,
       "repo": "nexu-io/openmotion",
-      "id": "openmotion"
+      "id": "openmotion",
+      "abuz_score": 67,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 812
     },
     {
       "name": "Surya (OSS Multilingual OCR, Layout & Table Engine)",
@@ -4276,7 +5126,12 @@
       "verified_at": "2027-01-01",
       "stars": 21709,
       "repo": "datalab-to/surya",
-      "id": "surya-oss-multilingual-ocr-layout-table-engine"
+      "id": "surya-oss-multilingual-ocr-layout-table-engine",
+      "abuz_score": 55,
+      "abuz_grade": "C",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 6885
     },
     {
       "name": "Candle (Minimalist Rust ML & LLM/VLM/Audio Inference Framework)",
@@ -4301,7 +5156,12 @@
       "verified_at": "2027-01-01",
       "stars": 21626,
       "repo": "huggingface/candle",
-      "id": "candle-minimalist-rust-ml-llm-vlm-audio-inference-framework"
+      "id": "candle-minimalist-rust-ml-llm-vlm-audio-inference-framework",
+      "abuz_score": 64,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2379
     },
     {
       "name": "Excelize (High-Performance Pure Go Spreadsheet Parser & Writer)",
@@ -4326,7 +5186,12 @@
       "verified_at": "2027-01-01",
       "stars": 21199,
       "repo": "qax-os/excelize",
-      "id": "excelize-high-performance-pure-go-spreadsheet-parser-writer"
+      "id": "excelize-high-performance-pure-go-spreadsheet-parser-writer",
+      "abuz_score": 60,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 3957
     },
     {
       "name": "gallery-dl (Image & Social Media Collection Downloader)",
@@ -4351,7 +5216,12 @@
       "verified_at": "2027-01-01",
       "stars": 21075,
       "repo": "mikf/gallery-dl",
-      "id": "gallery-dl-image-social-media-collection-downloader"
+      "id": "gallery-dl-image-social-media-collection-downloader",
+      "abuz_score": 64,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 1286
     },
     {
       "name": "Linkwarden (Self-Hosted Collaborative Bookmark & PDF/Web Archiver)",
@@ -4376,7 +5246,12 @@
       "verified_at": "2027-01-01",
       "stars": 20910,
       "repo": "linkwarden/linkwarden",
-      "id": "linkwarden-self-hosted-collaborative-bookmark-pdf-web-archiver"
+      "id": "linkwarden-self-hosted-collaborative-bookmark-pdf-web-archiver",
+      "abuz_score": 60,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 3259
     },
     {
       "name": "AllenAI olmOCR (VLM PDF Linearizer)",
@@ -4401,7 +5276,12 @@
       "verified_at": "2027-01-01",
       "stars": 19884,
       "repo": "allenai/olmocr",
-      "id": "allenai-olmocr-vlm-pdf-linearizer"
+      "id": "allenai-olmocr-vlm-pdf-linearizer",
+      "abuz_score": 64,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 1225
     },
     {
       "name": "KTransformers (Hybrid CPU/GPU Inference Engine for Massive MoE LLMs)",
@@ -4426,7 +5306,12 @@
       "verified_at": "2027-01-01",
       "stars": 19836,
       "repo": "kvcache-ai/ktransformers",
-      "id": "ktransformers-hybrid-cpu-gpu-inference-engine-for-massive-moe-ll"
+      "id": "ktransformers-hybrid-cpu-gpu-inference-engine-for-massive-moe-ll",
+      "abuz_score": 55,
+      "abuz_grade": "C",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 4156
     },
     {
       "name": "Dia (Open-Weights 1.6B Multi-Speaker Dialogue TTS)",
@@ -4451,7 +5336,12 @@
       "verified_at": "2027-01-01",
       "stars": 19449,
       "repo": "nari-labs/dia",
-      "id": "dia-open-weights-1-6b-multi-speaker-dialogue-tts"
+      "id": "dia-open-weights-1-6b-multi-speaker-dialogue-tts",
+      "abuz_score": 60,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 3376
     },
     {
       "name": "rust-anything",
@@ -4476,7 +5366,12 @@
       "verified_at": "2027-01-01",
       "stars": 19044,
       "repo": "erkamyaman/rust-anything",
-      "id": "rust-anything"
+      "id": "rust-anything",
+      "abuz_score": 55,
+      "abuz_grade": "C",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 4373
     },
     {
       "name": "theHarvester (Passive Email, Subdomain & IP OSINT)",
@@ -4501,7 +5396,12 @@
       "verified_at": "2027-01-01",
       "stars": 18815,
       "repo": "laramies/theHarvester",
-      "id": "theharvester-passive-email-subdomain-ip-osint"
+      "id": "theharvester-passive-email-subdomain-ip-osint",
+      "abuz_score": 64,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 1924
     },
     {
       "name": "Pipecat (Open-Source Real-Time Voice & Multimodal Conversational Agent SDK)",
@@ -4526,7 +5426,12 @@
       "verified_at": "2027-01-01",
       "stars": 18337,
       "repo": "pipecat-ai/pipecat",
-      "id": "pipecat-open-source-real-time-voice-multimodal-conversational-ag"
+      "id": "pipecat-open-source-real-time-voice-multimodal-conversational-ag",
+      "abuz_score": 55,
+      "abuz_grade": "C",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 6759
     },
     {
       "name": "ProjectDiscovery Katana (Next-Gen Go Web Spider)",
@@ -4551,7 +5456,12 @@
       "verified_at": "2027-01-01",
       "stars": 18087,
       "repo": "projectdiscovery/katana",
-      "id": "projectdiscovery-katana-next-gen-go-web-spider"
+      "id": "projectdiscovery-katana-next-gen-go-web-spider",
+      "abuz_score": 55,
+      "abuz_grade": "C",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 7204
     },
     {
       "name": "SurfSense",
@@ -4576,7 +5486,12 @@
       "verified_at": "2027-01-01",
       "stars": 17784,
       "repo": "MODSetter/SurfSense",
-      "id": "surfsense"
+      "id": "surfsense",
+      "abuz_score": 64,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 1236
     },
     {
       "name": "reverse-api-engineer",
@@ -4601,7 +5516,12 @@
       "verified_at": "2027-01-01",
       "stars": 17675,
       "repo": "kalil0321/reverse-api-engineer",
-      "id": "reverse-api-engineer"
+      "id": "reverse-api-engineer",
+      "abuz_score": 67,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 1144
     },
     {
       "name": "Stalwart Mail Server (All-in-One Rust JMAP/IMAP/SMTP/CalDAV Server)",
@@ -4626,7 +5546,12 @@
       "verified_at": "2027-01-01",
       "stars": 17405,
       "repo": "stalwartlabs/stalwart",
-      "id": "stalwart-mail-server-all-in-one-rust-jmap-imap-smtp-caldav-serve"
+      "id": "stalwart-mail-server-all-in-one-rust-jmap-imap-smtp-caldav-serve",
+      "abuz_score": 64,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 1467
     },
     {
       "name": "ffuf (Fast Go Web Content & Endpoint Fuzzer)",
@@ -4651,7 +5576,12 @@
       "verified_at": "2027-01-01",
       "stars": 17307,
       "repo": "ffuf/ffuf",
-      "id": "ffuf-fast-go-web-content-endpoint-fuzzer"
+      "id": "ffuf-fast-go-web-content-endpoint-fuzzer",
+      "abuz_score": 64,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2389
     },
     {
       "name": "PentestGPT",
@@ -4676,7 +5606,12 @@
       "verified_at": "2027-01-01",
       "stars": 17240,
       "repo": "GreyDGL/PentestGPT",
-      "id": "pentestgpt"
+      "id": "pentestgpt",
+      "abuz_score": 64,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 1219
     },
     {
       "name": "Postal (Self-Hosted Transactional SMTP & HTTP Mail Delivery Server)",
@@ -4701,7 +5636,12 @@
       "verified_at": "2027-01-01",
       "stars": 17053,
       "repo": "postalserver/postal",
-      "id": "postal-self-hosted-transactional-smtp-http-mail-delivery-server"
+      "id": "postal-self-hosted-transactional-smtp-http-mail-delivery-server",
+      "abuz_score": 64,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 1226
     },
     {
       "name": "FreshRSS",
@@ -4726,7 +5666,12 @@
       "verified_at": "2027-01-01",
       "stars": 16927,
       "repo": "FreshRSS/FreshRSS",
-      "id": "freshrss"
+      "id": "freshrss",
+      "abuz_score": 55,
+      "abuz_grade": "C",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 5839
     },
     {
       "name": "Gluetun (Lightweight VPN Client Container with Built-in HTTP/SOCKS5 Proxy)",
@@ -4751,7 +5696,12 @@
       "verified_at": "2027-01-01",
       "stars": 16588,
       "repo": "passteque/gluetun",
-      "id": "gluetun-lightweight-vpn-client-container-with-built-in-http-sock"
+      "id": "gluetun-lightweight-vpn-client-container-with-built-in-http-sock",
+      "abuz_score": 55,
+      "abuz_grade": "C",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 5980
     },
     {
       "name": "agent-sprite-forge",
@@ -4776,7 +5726,12 @@
       "verified_at": "2027-01-01",
       "stars": 16322,
       "repo": "0x0funky/agent-sprite-forge",
-      "id": "agent-sprite-forge"
+      "id": "agent-sprite-forge",
+      "abuz_score": 67,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 704
     },
     {
       "name": "Awesome Free LLM APIs",
@@ -4801,7 +5756,12 @@
       "verified_at": "2027-01-01",
       "stars": 16160,
       "repo": "mnfst/awesome-free-llm-apis",
-      "id": "awesome-free-llm-apis"
+      "id": "awesome-free-llm-apis",
+      "abuz_score": 64,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2275
     },
     {
       "name": "LiveKit Agents (Real-Time WebRTC Voice, Video & SIP AI Agent Framework)",
@@ -4826,7 +5786,12 @@
       "verified_at": "2027-01-01",
       "stars": 16148,
       "repo": "livekit/agents",
-      "id": "livekit-agents-real-time-webrtc-voice-video-sip-ai-agent-framewo"
+      "id": "livekit-agents-real-time-webrtc-voice-video-sip-ai-agent-framewo",
+      "abuz_score": 64,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 1828
     },
     {
       "name": "Unstructured (OSS Multi-Format Document ETL)",
@@ -4851,7 +5816,12 @@
       "verified_at": "2027-01-01",
       "stars": 16067,
       "repo": "Unstructured-IO/unstructured",
-      "id": "unstructured-oss-multi-format-document-etl"
+      "id": "unstructured-oss-multi-format-document-etl",
+      "abuz_score": 60,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2630
     },
     {
       "name": "ZITADEL (Cloud-Native Go Multi-Tenant Identity & Passkey Infrastructure)",
@@ -4876,7 +5846,12 @@
       "verified_at": "2027-01-01",
       "stars": 15944,
       "repo": "zitadel/zitadel",
-      "id": "zitadel-cloud-native-go-multi-tenant-identity-passkey-infrastruc"
+      "id": "zitadel-cloud-native-go-multi-tenant-identity-passkey-infrastruc",
+      "abuz_score": 64,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2077
     },
     {
       "name": "F5-TTS (Flow-Matching Diffusion Transformer Zero-Shot TTS)",
@@ -4901,7 +5876,12 @@
       "verified_at": "2027-01-01",
       "stars": 15854,
       "repo": "SWivid/F5-TTS",
-      "id": "f5-tts-flow-matching-diffusion-transformer-zero-shot-tts"
+      "id": "f5-tts-flow-matching-diffusion-transformer-zero-shot-tts",
+      "abuz_score": 64,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2209
     },
     {
       "name": "Monolith (Single-Binary Rust Web Page Bundler)",
@@ -4926,7 +5906,12 @@
       "verified_at": "2027-01-01",
       "stars": 15723,
       "repo": "Y2Z/monolith",
-      "id": "monolith-single-binary-rust-web-page-bundler"
+      "id": "monolith-single-binary-rust-web-page-bundler",
+      "abuz_score": 60,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 3106
     },
     {
       "name": "OWASP Amass (Network Mapping & Asset Discovery)",
@@ -4951,7 +5936,12 @@
       "verified_at": "2027-01-01",
       "stars": 15701,
       "repo": "owasp-amass/amass",
-      "id": "owasp-amass-network-mapping-asset-discovery"
+      "id": "owasp-amass-network-mapping-asset-discovery",
+      "abuz_score": 55,
+      "abuz_grade": "C",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 5745
     },
     {
       "name": "Qwen3-TTS",
@@ -4976,7 +5966,12 @@
       "verified_at": "2027-01-01",
       "stars": 15655,
       "repo": "QwenLM/Qwen3-TTS",
-      "id": "qwen3-tts"
+      "id": "qwen3-tts",
+      "abuz_score": 55,
+      "abuz_grade": "C",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 4907
     },
     {
       "name": "TensorRT-LLM (NVIDIA GPU FP8/FP4/INT4 Ultra-High-Throughput LLM Server)",
@@ -5001,7 +5996,12 @@
       "verified_at": "2027-01-01",
       "stars": 15432,
       "repo": "NVIDIA/TensorRT-LLM",
-      "id": "tensorrt-llm-nvidia-gpu-fp8-fp4-int4-ultra-high-throughput-llm-s"
+      "id": "tensorrt-llm-nvidia-gpu-fp8-fp4-int4-ultra-high-throughput-llm-s",
+      "abuz_score": 55,
+      "abuz_grade": "C",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 5749
     },
     {
       "name": "Camoucat (formerly Camoufox)",
@@ -5026,7 +6026,12 @@
       "verified_at": "2027-01-01",
       "stars": 15410,
       "repo": "daijro/camoucat",
-      "id": "camoucat-formerly-camoufox"
+      "id": "camoucat-formerly-camoufox",
+      "abuz_score": 67,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 1114
     },
     {
       "name": "CapRover (Automated Self-Hosted Docker PaaS & 1-Click App Store)",
@@ -5051,7 +6056,12 @@
       "verified_at": "2027-01-01",
       "stars": 15224,
       "repo": "caprover/caprover",
-      "id": "caprover-automated-self-hosted-docker-paas-1-click-app-store"
+      "id": "caprover-automated-self-hosted-docker-paas-1-click-app-store",
+      "abuz_score": 55,
+      "abuz_grade": "C",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 4978
     },
     {
       "name": "tinyasr",
@@ -5076,7 +6086,12 @@
       "verified_at": "2027-01-01",
       "stars": 15216,
       "repo": "dkaraush/tinyasr",
-      "id": "tinyasr"
+      "id": "tinyasr",
+      "abuz_score": 60,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 3239
     },
     {
       "name": "ProjectDiscovery Subfinder (Passive Subdomain Discovery)",
@@ -5101,7 +6116,12 @@
       "verified_at": "2027-01-01",
       "stars": 15086,
       "repo": "projectdiscovery/subfinder",
-      "id": "projectdiscovery-subfinder-passive-subdomain-discovery"
+      "id": "projectdiscovery-subfinder-passive-subdomain-discovery",
+      "abuz_score": 60,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 3417
     },
     {
       "name": "goquery (Idiomatic Go jQuery-Style HTML DOM Extractor)",
@@ -5126,7 +6146,12 @@
       "verified_at": "2027-01-01",
       "stars": 15000,
       "repo": "PuerkitoBio/goquery",
-      "id": "goquery-idiomatic-go-jquery-style-html-dom-extractor"
+      "id": "goquery-idiomatic-go-jquery-style-html-dom-extractor",
+      "abuz_score": 55,
+      "abuz_grade": "C",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 4353
     },
     {
       "name": "Nanobrowser (Open-Source Multi-Agent AI Web Automation Extension)",
@@ -5151,7 +6176,12 @@
       "verified_at": "2027-01-01",
       "stars": 14718,
       "repo": "nanobrowser/nanobrowser",
-      "id": "nanobrowser-open-source-multi-agent-ai-web-automation-extension"
+      "id": "nanobrowser-open-source-multi-agent-ai-web-automation-extension",
+      "abuz_score": 64,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 1689
     },
     {
       "name": "Instaloader (Instagram Data & Media Extractor)",
@@ -5176,7 +6206,12 @@
       "verified_at": "2027-01-01",
       "stars": 14251,
       "repo": "instaloader/instaloader",
-      "id": "instaloader-instagram-data-media-extractor"
+      "id": "instaloader-instagram-data-media-extractor",
+      "abuz_score": 55,
+      "abuz_grade": "C",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 4193
     },
     {
       "name": "Official MCP TypeScript SDK (Node.js/Browser MCP Server & Client SDK)",
@@ -5201,7 +6236,12 @@
       "verified_at": "2027-01-01",
       "stars": 14036,
       "repo": "modelcontextprotocol/typescript-sdk",
-      "id": "official-mcp-typescript-sdk-node-js-browser-mcp-server-client-sd"
+      "id": "official-mcp-typescript-sdk-node-js-browser-mcp-server-client-sd",
+      "abuz_score": 55,
+      "abuz_grade": "C",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 5399
     },
     {
       "name": "ida-pro-mcp",
@@ -5226,7 +6266,12 @@
       "verified_at": "2027-01-01",
       "stars": 13912,
       "repo": "mrexodia/ida-pro-mcp",
-      "id": "ida-pro-mcp"
+      "id": "ida-pro-mcp",
+      "abuz_score": 55,
+      "abuz_grade": "C",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 4362
     },
     {
       "name": "WanGP / Wan2GP (Low-VRAM Local Open-Source Video Generation Runner)",
@@ -5251,7 +6296,12 @@
       "verified_at": "2027-01-01",
       "stars": 13860,
       "repo": "deepbeepmeep/WanGP",
-      "id": "wangp-wan2gp-low-vram-local-open-source-video-generation-runner"
+      "id": "wangp-wan2gp-low-vram-local-open-source-video-generation-runner",
+      "abuz_score": 64,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 1586
     },
     {
       "name": "NVIDIA/garak",
@@ -5276,7 +6326,12 @@
       "verified_at": "2027-01-01",
       "stars": 13838,
       "repo": "NVIDIA/garak",
-      "id": "nvidia-garak"
+      "id": "nvidia-garak",
+      "abuz_score": 60,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 3480
     },
     {
       "name": "Claude-Red",
@@ -5301,7 +6356,12 @@
       "verified_at": "2027-01-01",
       "stars": 13768,
       "repo": "SnailSploit/Claude-Red",
-      "id": "claude-red"
+      "id": "claude-red",
+      "abuz_score": 64,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 1317
     },
     {
       "name": "Portkey AI Gateway (OSS)",
@@ -5326,7 +6386,12 @@
       "verified_at": "2027-01-01",
       "stars": 13585,
       "repo": "Portkey-AI/gateway",
-      "id": "portkey-ai-gateway-oss"
+      "id": "portkey-ai-gateway-oss",
+      "abuz_score": 60,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2663
     },
     {
       "name": "chromedp (Pure Go Chrome DevTools Protocol Driver)",
@@ -5351,7 +6416,12 @@
       "verified_at": "2027-01-01",
       "stars": 13436,
       "repo": "chromedp/chromedp",
-      "id": "chromedp-pure-go-chrome-devtools-protocol-driver"
+      "id": "chromedp-pure-go-chrome-devtools-protocol-driver",
+      "abuz_score": 55,
+      "abuz_grade": "C",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 5113
     },
     {
       "name": "SeleniumBase (UC & CDP Mode)",
@@ -5376,7 +6446,12 @@
       "verified_at": "2027-01-01",
       "stars": 13364,
       "repo": "seleniumbase/SeleniumBase",
-      "id": "seleniumbase-uc-cdp-mode"
+      "id": "seleniumbase-uc-cdp-mode",
+      "abuz_score": 55,
+      "abuz_grade": "C",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 5357
     },
     {
       "name": "Gatus",
@@ -5401,7 +6476,12 @@
       "verified_at": "2027-01-01",
       "stars": 13277,
       "repo": "TwiN/gatus",
-      "id": "gatus"
+      "id": "gatus",
+      "abuz_score": 55,
+      "abuz_grade": "C",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 4633
     },
     {
       "name": "Wallabag (Self-Hosted Web Article Extractor & Read-It-Later API)",
@@ -5426,7 +6506,12 @@
       "verified_at": "2027-01-01",
       "stars": 13125,
       "repo": "wallabag/wallabag",
-      "id": "wallabag-self-hosted-web-article-extractor-read-it-later-api"
+      "id": "wallabag-self-hosted-web-article-extractor-read-it-later-api",
+      "abuz_score": 60,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 3678
     },
     {
       "name": "openfilm",
@@ -5451,7 +6536,12 @@
       "verified_at": "2027-01-01",
       "stars": 12883,
       "repo": "openfilm/openfilm",
-      "id": "openfilm"
+      "id": "openfilm",
+      "abuz_score": 55,
+      "abuz_grade": "C",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 4510
     },
     {
       "name": "anomalyco/hex",
@@ -5476,7 +6566,12 @@
       "verified_at": "2027-01-01",
       "stars": 12776,
       "repo": "anomalyco/hex",
-      "id": "anomalyco-hex"
+      "id": "anomalyco-hex",
+      "abuz_score": 64,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 1680
     },
     {
       "name": "OSINT-Framework",
@@ -5501,7 +6596,12 @@
       "verified_at": "2027-01-01",
       "stars": 12714,
       "repo": "lockfale/OSINT-Framework",
-      "id": "osint-framework"
+      "id": "osint-framework",
+      "abuz_score": 64,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 1440
     },
     {
       "name": "KoboldCpp",
@@ -5526,7 +6626,12 @@
       "verified_at": "2027-01-01",
       "stars": 12681,
       "repo": "LostRuins/koboldcpp",
-      "id": "koboldcpp"
+      "id": "koboldcpp",
+      "abuz_score": 64,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 1913
     },
     {
       "name": "jason5ng32/MyIP",
@@ -5551,7 +6656,12 @@
       "verified_at": "2027-01-01",
       "stars": 12680,
       "repo": "jason5ng32/MyIP",
-      "id": "jason5ng32-myip"
+      "id": "jason5ng32-myip",
+      "abuz_score": 64,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2147
     },
     {
       "name": "dstotijn/hetty",
@@ -5576,7 +6686,12 @@
       "verified_at": "2027-01-01",
       "stars": 12564,
       "repo": "dstotijn/hetty",
-      "id": "dstotijn-hetty"
+      "id": "dstotijn-hetty",
+      "abuz_score": 64,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 1383
     },
     {
       "name": "GhidraMCP",
@@ -5601,7 +6716,12 @@
       "verified_at": "2027-01-01",
       "stars": 12454,
       "repo": "LaurieWired/GhidraMCP",
-      "id": "ghidramcp"
+      "id": "ghidramcp",
+      "abuz_score": 64,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 1703
     },
     {
       "name": "Jina Reader (Self-Hosted OSS URL-to-Markdown)",
@@ -5626,7 +6746,12 @@
       "verified_at": "2027-01-01",
       "stars": 12368,
       "repo": "jina-ai/reader",
-      "id": "jina-reader-self-hosted-oss-url-to-markdown"
+      "id": "jina-reader-self-hosted-oss-url-to-markdown",
+      "abuz_score": 67,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 746
     },
     {
       "name": "improve",
@@ -5651,7 +6776,12 @@
       "verified_at": "2027-01-01",
       "stars": 12364,
       "repo": "shadcn/improve",
-      "id": "improve"
+      "id": "improve",
+      "abuz_score": 64,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2024
     },
     {
       "name": "tg-ws-proxy",
@@ -5676,7 +6806,12 @@
       "verified_at": "2027-01-01",
       "stars": 12286,
       "repo": "Flowseal/tg-ws-proxy",
-      "id": "tg-ws-proxy"
+      "id": "tg-ws-proxy",
+      "abuz_score": 55,
+      "abuz_grade": "C",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 4424
     },
     {
       "name": "Detect-It-Easy",
@@ -5701,7 +6836,12 @@
       "verified_at": "2027-01-01",
       "stars": 12266,
       "repo": "horsicq/Detect-It-Easy",
-      "id": "detect-it-easy"
+      "id": "detect-it-easy",
+      "abuz_score": 60,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2655
     },
     {
       "name": "FastAPI-MCP (Zero-Config FastAPI REST-to-MCP Server Bridge)",
@@ -5726,7 +6866,12 @@
       "verified_at": "2027-01-01",
       "stars": 12039,
       "repo": "tadata-org/fastapi_mcp",
-      "id": "fastapi-mcp-zero-config-fastapi-rest-to-mcp-server-bridge"
+      "id": "fastapi-mcp-zero-config-fastapi-rest-to-mcp-server-bridge",
+      "abuz_score": 67,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 657
     },
     {
       "name": "BBOT (Recursive Modular OSINT & Recon Automation)",
@@ -5751,7 +6896,12 @@
       "verified_at": "2027-01-01",
       "stars": 11763,
       "repo": "blacklanternsecurity/bbot",
-      "id": "bbot-recursive-modular-osint-recon-automation"
+      "id": "bbot-recursive-modular-osint-recon-automation",
+      "abuz_score": 60,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2506
     },
     {
       "name": "MCP Inspector (Official Visual Debugger & Tester for MCP Servers)",
@@ -5776,7 +6926,12 @@
       "verified_at": "2027-01-01",
       "stars": 11613,
       "repo": "modelcontextprotocol/inspector",
-      "id": "mcp-inspector-official-visual-debugger-tester-for-mcp-servers"
+      "id": "mcp-inspector-official-visual-debugger-tester-for-mcp-servers",
+      "abuz_score": 55,
+      "abuz_grade": "C",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 4005
     },
     {
       "name": "Mozilla Readability (Article Extraction Engine)",
@@ -5801,7 +6956,12 @@
       "verified_at": "2027-01-01",
       "stars": 11604,
       "repo": "mozilla/readability",
-      "id": "mozilla-readability-article-extraction-engine"
+      "id": "mozilla-readability-article-extraction-engine",
+      "abuz_score": 64,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 1981
     },
     {
       "name": "PyMuPDF / fitz (High-Speed PDF Text, Layout & LLM Markdown Extractor)",
@@ -5826,7 +6986,12 @@
       "verified_at": "2027-01-01",
       "stars": 11420,
       "repo": "pymupdf/PyMuPDF",
-      "id": "pymupdf-fitz-high-speed-pdf-text-layout-llm-markdown-extractor"
+      "id": "pymupdf-fitz-high-speed-pdf-text-layout-llm-markdown-extractor",
+      "abuz_score": 64,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 1455
     },
     {
       "name": "Silero VAD (Ultra-Lightweight Enterprise Voice Activity Detector)",
@@ -5851,7 +7016,12 @@
       "verified_at": "2027-01-01",
       "stars": 11086,
       "repo": "snakers4/silero-vad",
-      "id": "silero-vad-ultra-lightweight-enterprise-voice-activity-detector"
+      "id": "silero-vad-ultra-lightweight-enterprise-voice-activity-detector",
+      "abuz_score": 60,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2873
     },
     {
       "name": "pdfplumber (Precision PDF Character, Layout & Table Extractor)",
@@ -5876,7 +7046,12 @@
       "verified_at": "2027-01-01",
       "stars": 11004,
       "repo": "jsvine/pdfplumber",
-      "id": "pdfplumber-precision-pdf-character-layout-table-extractor"
+      "id": "pdfplumber-precision-pdf-character-layout-table-extractor",
+      "abuz_score": 64,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2227
     },
     {
       "name": "ProjectDiscovery httpx (Multi-Purpose HTTP Prober)",
@@ -5901,7 +7076,12 @@
       "verified_at": "2027-01-01",
       "stars": 10811,
       "repo": "projectdiscovery/httpx",
-      "id": "projectdiscovery-httpx-multi-purpose-http-prober"
+      "id": "projectdiscovery-httpx-multi-purpose-http-prober",
+      "abuz_score": 60,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2631
     },
     {
       "name": "Bifrost AI Gateway (OSS)",
@@ -5926,7 +7106,12 @@
       "verified_at": "2027-01-01",
       "stars": 10792,
       "repo": "maximhq/bifrost",
-      "id": "bifrost-ai-gateway-oss"
+      "id": "bifrost-ai-gateway-oss",
+      "abuz_score": 64,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 1757
     },
     {
       "name": "OpenCTI (Open-Source Cyber Threat Intelligence Platform)",
@@ -5951,7 +7136,12 @@
       "verified_at": "2027-01-01",
       "stars": 10716,
       "repo": "OpenCTI-Platform/opencti",
-      "id": "opencti-open-source-cyber-threat-intelligence-platform"
+      "id": "opencti-open-source-cyber-threat-intelligence-platform",
+      "abuz_score": 64,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 1688
     },
     {
       "name": "Defuddle (Webpage-to-Markdown Content Extractor)",
@@ -5976,7 +7166,12 @@
       "verified_at": "2027-01-01",
       "stars": 10638,
       "repo": "kepano/defuddle",
-      "id": "defuddle-webpage-to-markdown-content-extractor"
+      "id": "defuddle-webpage-to-markdown-content-extractor",
+      "abuz_score": 64,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 1862
     },
     {
       "name": "Miniflux (Minimalist Go RSS/Atom Reader, Scraper & REST API)",
@@ -6001,7 +7196,12 @@
       "verified_at": "2027-01-01",
       "stars": 10103,
       "repo": "miniflux/v2",
-      "id": "miniflux-minimalist-go-rss-atom-reader-scraper-rest-api"
+      "id": "miniflux-minimalist-go-rss-atom-reader-scraper-rest-api",
+      "abuz_score": 60,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 3071
     },
     {
       "name": "SenseVoice (Ultra-Fast Multilingual ASR, Emotion & Audio Event Extractor)",
@@ -6026,7 +7226,12 @@
       "verified_at": "2027-01-01",
       "stars": 10050,
       "repo": "QwenAudio/SenseVoice",
-      "id": "sensevoice-ultra-fast-multilingual-asr-emotion-audio-event-extra"
+      "id": "sensevoice-ultra-fast-multilingual-asr-emotion-audio-event-extra",
+      "abuz_score": 60,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 3874
     },
     {
       "name": "shinyobjectz/raea",
@@ -6051,7 +7256,12 @@
       "verified_at": "2027-01-01",
       "stars": 9996,
       "repo": "shinyobjectz/raea",
-      "id": "shinyobjectz-raea"
+      "id": "shinyobjectz-raea",
+      "abuz_score": 60,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2790
     },
     {
       "name": "OpenBao (Linux Foundation Open-Source Secrets & PKI Management Server)",
@@ -6076,7 +7286,12 @@
       "verified_at": "2027-01-01",
       "stars": 9932,
       "repo": "openbao/openbao",
-      "id": "openbao-linux-foundation-open-source-secrets-pki-management-serv"
+      "id": "openbao-linux-foundation-open-source-secrets-pki-management-serv",
+      "abuz_score": 67,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 640
     },
     {
       "name": "OpenResearch",
@@ -6101,7 +7316,12 @@
       "verified_at": "2027-01-01",
       "stars": 9892,
       "repo": "alphaXiv/OpenResearch",
-      "id": "openresearch"
+      "id": "openresearch",
+      "abuz_score": 60,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 3526
     },
     {
       "name": "Xberg / Kreuzberg (Rust-Core Polyglot Doc Extractor)",
@@ -6126,7 +7346,12 @@
       "verified_at": "2027-01-01",
       "stars": 9760,
       "repo": "xberg-io/xberg",
-      "id": "xberg-kreuzberg-rust-core-polyglot-doc-extractor"
+      "id": "xberg-kreuzberg-rust-core-polyglot-doc-extractor",
+      "abuz_score": 64,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 1520
     },
     {
       "name": "flare-vm",
@@ -6151,7 +7376,12 @@
       "verified_at": "2027-01-01",
       "stars": 9476,
       "repo": "mandiant/flare-vm",
-      "id": "flare-vm"
+      "id": "flare-vm",
+      "abuz_score": 67,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 520
     },
     {
       "name": "TDLib (Official Telegram MTProto Database Library)",
@@ -6176,7 +7406,12 @@
       "verified_at": "2027-01-01",
       "stars": 9451,
       "repo": "tdlib/td",
-      "id": "tdlib-official-telegram-mtproto-database-library"
+      "id": "tdlib-official-telegram-mtproto-database-library",
+      "abuz_score": 64,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2061
     },
     {
       "name": "trailofbits/skills",
@@ -6201,7 +7436,12 @@
       "verified_at": "2027-01-01",
       "stars": 9250,
       "repo": "trailofbits/skills",
-      "id": "trailofbits-skills"
+      "id": "trailofbits-skills",
+      "abuz_score": 64,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2125
     },
     {
       "name": "ACE-Music-V1-Flash",
@@ -6226,7 +7466,12 @@
       "verified_at": "2027-01-01",
       "stars": 9078,
       "repo": "ACE-Music/ACE-Music-V1-Flash",
-      "id": "ace-music-v1-flash"
+      "id": "ace-music-v1-flash",
+      "abuz_score": 64,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 1939
     },
     {
       "name": "android-reverse-engineering-skill",
@@ -6251,7 +7496,12 @@
       "verified_at": "2027-01-01",
       "stars": 9018,
       "repo": "SimoneAvogadro/android-reverse-engineering-skill",
-      "id": "android-reverse-engineering-skill"
+      "id": "android-reverse-engineering-skill",
+      "abuz_score": 64,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 1859
     },
     {
       "name": "THUDM/slime",
@@ -6276,7 +7526,12 @@
       "verified_at": "2027-01-01",
       "stars": 8994,
       "repo": "THUDM/slime",
-      "id": "thudm-slime"
+      "id": "thudm-slime",
+      "abuz_score": 64,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2209
     },
     {
       "name": "RapidOCR (Cross-Platform ONNX/OpenVINO PaddleOCR Runtime)",
@@ -6301,7 +7556,12 @@
       "verified_at": "2027-01-01",
       "stars": 8974,
       "repo": "RapidAI/RapidOCR",
-      "id": "rapidocr-cross-platform-onnx-openvino-paddleocr-runtime"
+      "id": "rapidocr-cross-platform-onnx-openvino-paddleocr-runtime",
+      "abuz_score": 64,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 1539
     },
     {
       "name": "Claude Agent SDK for Python (Autonomous Tool-Using & MCP Agent Runtime)",
@@ -6326,7 +7586,12 @@
       "verified_at": "2027-01-01",
       "stars": 8931,
       "repo": "anthropics/claude-agent-sdk-python",
-      "id": "claude-agent-sdk-for-python-autonomous-tool-using-mcp-agent-runt"
+      "id": "claude-agent-sdk-for-python-autonomous-tool-using-mcp-agent-runt",
+      "abuz_score": 64,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 1437
     },
     {
       "name": "firerpa/lamda",
@@ -6351,7 +7616,12 @@
       "verified_at": "2027-01-01",
       "stars": 8857,
       "repo": "firerpa/lamda",
-      "id": "firerpa-lamda"
+      "id": "firerpa-lamda",
+      "abuz_score": 60,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2755
     },
     {
       "name": "youtube-transcript-api (Keyless YouTube Captions)",
@@ -6376,7 +7646,12 @@
       "verified_at": "2027-01-01",
       "stars": 8791,
       "repo": "jdepoix/youtube-transcript-api",
-      "id": "youtube-transcript-api-keyless-youtube-captions"
+      "id": "youtube-transcript-api-keyless-youtube-captions",
+      "abuz_score": 67,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 561
     },
     {
       "name": "fast-anything",
@@ -6401,7 +7676,12 @@
       "verified_at": "2027-01-01",
       "stars": 8783,
       "repo": "EL4CTEO/fast-anything",
-      "id": "fast-anything"
+      "id": "fast-anything",
+      "abuz_score": 64,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2095
     },
     {
       "name": "maltrail",
@@ -6426,7 +7706,12 @@
       "verified_at": "2027-01-01",
       "stars": 8706,
       "repo": "stamparm/maltrail",
-      "id": "maltrail"
+      "id": "maltrail",
+      "abuz_score": 64,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2347
     },
     {
       "name": "stable-diffusion.cpp",
@@ -6451,7 +7736,12 @@
       "verified_at": "2027-01-01",
       "stars": 8588,
       "repo": "leejet/stable-diffusion.cpp",
-      "id": "stable-diffusion-cpp"
+      "id": "stable-diffusion-cpp",
+      "abuz_score": 64,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 1547
     },
     {
       "name": "open-codesign",
@@ -6476,7 +7766,12 @@
       "verified_at": "2027-01-01",
       "stars": 8576,
       "repo": "OpenCoworkAI/open-codesign",
-      "id": "open-codesign"
+      "id": "open-codesign",
+      "abuz_score": 64,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 1738
     },
     {
       "name": "yetone/alma",
@@ -6501,7 +7796,12 @@
       "verified_at": "2027-01-01",
       "stars": 8534,
       "repo": "yetone/alma",
-      "id": "yetone-alma"
+      "id": "yetone-alma",
+      "abuz_score": 64,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 1584
     },
     {
       "name": "LMDeploy (TurboMind High-Throughput LLM/VLM Quantization & Serving)",
@@ -6526,7 +7826,12 @@
       "verified_at": "2027-01-01",
       "stars": 8191,
       "repo": "InternLM/lmdeploy",
-      "id": "lmdeploy-turbomind-high-throughput-llm-vlm-quantization-serving"
+      "id": "lmdeploy-turbomind-high-throughput-llm-vlm-quantization-serving",
+      "abuz_score": 67,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 948
     },
     {
       "name": "steel-browser",
@@ -6551,7 +7856,12 @@
       "verified_at": "2027-01-01",
       "stars": 8173,
       "repo": "steel-dev/steel-browser",
-      "id": "steel-browser"
+      "id": "steel-browser",
+      "abuz_score": 64,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 1296
     },
     {
       "name": "GOST (Go Multi-Protocol Proxy Server, Tunnel & Load Balancer)",
@@ -6576,7 +7886,12 @@
       "verified_at": "2027-01-01",
       "stars": 8150,
       "repo": "go-gost/gost",
-      "id": "gost-go-multi-protocol-proxy-server-tunnel-load-balancer"
+      "id": "gost-go-multi-protocol-proxy-server-tunnel-load-balancer",
+      "abuz_score": 67,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 795
     },
     {
       "name": "MLX-LM",
@@ -6601,7 +7916,12 @@
       "verified_at": "2027-01-01",
       "stars": 8138,
       "repo": "ml-explore/mlx-lm",
-      "id": "mlx-lm"
+      "id": "mlx-lm",
+      "abuz_score": 64,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 1906
     },
     {
       "name": "mistral.rs (Blazing-Fast Rust LLM/VLM/Speech/Diffusion Server with ISQ)",
@@ -6626,7 +7946,12 @@
       "verified_at": "2027-01-01",
       "stars": 7994,
       "repo": "EricLBuehler/mistral.rs",
-      "id": "mistral-rs-blazing-fast-rust-llm-vlm-speech-diffusion-server-wit"
+      "id": "mistral-rs-blazing-fast-rust-llm-vlm-speech-diffusion-server-wit",
+      "abuz_score": 67,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 1179
     },
     {
       "name": "oritera/Cairn",
@@ -6651,7 +7976,12 @@
       "verified_at": "2027-01-01",
       "stars": 7935,
       "repo": "oritera/Cairn",
-      "id": "oritera-cairn"
+      "id": "oritera-cairn",
+      "abuz_score": 64,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 1434
     },
     {
       "name": "Human-Agent-Society/reef",
@@ -6676,7 +8006,12 @@
       "verified_at": "2027-01-01",
       "stars": 7626,
       "repo": "Human-Agent-Society/reef",
-      "id": "human-agent-society-reef"
+      "id": "human-agent-society-reef",
+      "abuz_score": 64,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2183
     },
     {
       "name": "next-shadcn-dashboard-starter",
@@ -6701,7 +8036,12 @@
       "verified_at": "2027-01-01",
       "stars": 7429,
       "repo": "Kiranism/next-shadcn-dashboard-starter",
-      "id": "next-shadcn-dashboard-starter"
+      "id": "next-shadcn-dashboard-starter",
+      "abuz_score": 64,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2338
     },
     {
       "name": "Trafilatura",
@@ -6726,7 +8066,12 @@
       "verified_at": "2027-01-01",
       "stars": 7420,
       "repo": "adbar/trafilatura",
-      "id": "trafilatura"
+      "id": "trafilatura",
+      "abuz_score": 64,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2198
     },
     {
       "name": "free-proxy-list",
@@ -6751,7 +8096,12 @@
       "verified_at": "2027-01-01",
       "stars": 7297,
       "repo": "proxifly/free-proxy-list",
-      "id": "free-proxy-list"
+      "id": "free-proxy-list",
+      "abuz_score": 55,
+      "abuz_grade": "C",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 5084
     },
     {
       "name": "GPT-Load (High-Concurrency Multi-Key LLM Rotator)",
@@ -6776,7 +8126,12 @@
       "verified_at": "2027-01-01",
       "stars": 7276,
       "repo": "tbphp/gpt-load",
-      "id": "gpt-load-high-concurrency-multi-key-llm-rotator"
+      "id": "gpt-load-high-concurrency-multi-key-llm-rotator",
+      "abuz_score": 60,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2937
     },
     {
       "name": "traitor",
@@ -6801,7 +8156,12 @@
       "verified_at": "2027-01-01",
       "stars": 7274,
       "repo": "liamg/traitor",
-      "id": "traitor"
+      "id": "traitor",
+      "abuz_score": 64,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 1795
     },
     {
       "name": "Rod (High-Level Go DevTools Protocol Crawler & Browser Automation)",
@@ -6826,7 +8186,12 @@
       "verified_at": "2027-01-01",
       "stars": 7177,
       "repo": "go-rod/rod",
-      "id": "rod-high-level-go-devtools-protocol-crawler-browser-automation"
+      "id": "rod-high-level-go-devtools-protocol-crawler-browser-automation",
+      "abuz_score": 60,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2675
     },
     {
       "name": "Agentgateway",
@@ -6851,7 +8216,12 @@
       "verified_at": "2027-01-01",
       "stars": 7174,
       "repo": "agentgateway/agentgateway",
-      "id": "agentgateway"
+      "id": "agentgateway",
+      "abuz_score": 55,
+      "abuz_grade": "C",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 5606
     },
     {
       "name": "vLLM Semantic Router",
@@ -6876,7 +8246,12 @@
       "verified_at": "2027-01-01",
       "stars": 7089,
       "repo": "vllm-project/semantic-router",
-      "id": "vllm-semantic-router"
+      "id": "vllm-semantic-router",
+      "abuz_score": 64,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2022
     },
     {
       "name": "curl_cffi",
@@ -6901,7 +8276,12 @@
       "verified_at": "2027-01-01",
       "stars": 7074,
       "repo": "lexiforest/curl_cffi",
-      "id": "curl-cffi"
+      "id": "curl-cffi",
+      "abuz_score": 55,
+      "abuz_grade": "C",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 4153
     },
     {
       "name": "oh-my-hermes",
@@ -6926,7 +8306,12 @@
       "verified_at": "2027-01-01",
       "stars": 6985,
       "repo": "rlaope/oh-my-hermes",
-      "id": "oh-my-hermes"
+      "id": "oh-my-hermes",
+      "abuz_score": 60,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 3395
     },
     {
       "name": "Piper (Fast Local Neural CPU Text-to-Speech via ONNX)",
@@ -6951,7 +8336,12 @@
       "verified_at": "2027-01-01",
       "stars": 6863,
       "repo": "OHF-Voice/piper1-gpl",
-      "id": "piper-fast-local-neural-cpu-text-to-speech-via-onnx"
+      "id": "piper-fast-local-neural-cpu-text-to-speech-via-onnx",
+      "abuz_score": 64,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2367
     },
     {
       "name": "agy-fast",
@@ -6976,7 +8366,12 @@
       "verified_at": "2027-01-01",
       "stars": 6664,
       "repo": "INK-Q/agy-fast",
-      "id": "agy-fast"
+      "id": "agy-fast",
+      "abuz_score": 64,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2429
     },
     {
       "name": "privacy.sexy",
@@ -7001,7 +8396,12 @@
       "verified_at": "2027-01-01",
       "stars": 6242,
       "repo": "undergroundwires/privacy.sexy",
-      "id": "privacy-sexy"
+      "id": "privacy-sexy",
+      "abuz_score": 64,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2043
     },
     {
       "name": "blood-browser",
@@ -7026,7 +8426,12 @@
       "verified_at": "2027-01-01",
       "stars": 6050,
       "repo": "context-dot-dev/blood-browser",
-      "id": "blood-browser"
+      "id": "blood-browser",
+      "abuz_score": 60,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 3230
     },
     {
       "name": "PROXY-List",
@@ -7051,7 +8456,12 @@
       "verified_at": "2027-01-01",
       "stars": 5955,
       "repo": "TheSpeedX/PROXY-List",
-      "id": "proxy-list"
+      "id": "proxy-list",
+      "abuz_score": 60,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 3739
     },
     {
       "name": "Botasaurus",
@@ -7076,7 +8486,12 @@
       "verified_at": "2027-01-01",
       "stars": 5928,
       "repo": "omkarcloud/botasaurus",
-      "id": "botasaurus"
+      "id": "botasaurus",
+      "abuz_score": 60,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 3750
     },
     {
       "name": "Nettacker",
@@ -7101,7 +8516,12 @@
       "verified_at": "2027-01-01",
       "stars": 5859,
       "repo": "OWASP/Nettacker",
-      "id": "nettacker"
+      "id": "nettacker",
+      "abuz_score": 55,
+      "abuz_grade": "C",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 6470
     },
     {
       "name": "Kokoro-FastAPI",
@@ -7126,7 +8546,12 @@
       "verified_at": "2027-01-01",
       "stars": 5846,
       "repo": "remsky/Kokoro-FastAPI",
-      "id": "kokoro-fastapi"
+      "id": "kokoro-fastapi",
+      "abuz_score": 55,
+      "abuz_grade": "C",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 6007
     },
     {
       "name": "FrigadeHQ/yogurt",
@@ -7151,7 +8576,12 @@
       "verified_at": "2027-01-01",
       "stars": 5702,
       "repo": "FrigadeHQ/yogurt",
-      "id": "frigadehq-yogurt"
+      "id": "frigadehq-yogurt",
+      "abuz_score": 55,
+      "abuz_grade": "C",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 9667
     },
     {
       "name": "Patchright",
@@ -7176,7 +8606,12 @@
       "verified_at": "2027-01-01",
       "stars": 5592,
       "repo": "Kaliiiiiiiiii-Vinyzu/patchright",
-      "id": "patchright"
+      "id": "patchright",
+      "abuz_score": 55,
+      "abuz_grade": "C",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 10505
     },
     {
       "name": "entireio/cli",
@@ -7201,7 +8636,12 @@
       "verified_at": "2027-01-01",
       "stars": 5443,
       "repo": "entireio/cli",
-      "id": "entireio-cli"
+      "id": "entireio-cli",
+      "abuz_score": 55,
+      "abuz_grade": "C",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 10189
     },
     {
       "name": "SkillEvaluator",
@@ -7226,7 +8666,12 @@
       "verified_at": "2027-01-01",
       "stars": 5371,
       "repo": "NVIDIA/SkillEvaluator",
-      "id": "skillevaluator"
+      "id": "skillevaluator",
+      "abuz_score": 55,
+      "abuz_grade": "C",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 4863
     },
     {
       "name": "Nodriver",
@@ -7251,7 +8696,12 @@
       "verified_at": "2027-01-01",
       "stars": 5201,
       "repo": "ultrafunkamsterdam/nodriver",
-      "id": "nodriver"
+      "id": "nodriver",
+      "abuz_score": 64,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2368
     },
     {
       "name": "spoofdpi",
@@ -7276,7 +8726,12 @@
       "verified_at": "2027-01-01",
       "stars": 5096,
       "repo": "xvzc/spoofdpi",
-      "id": "spoofdpi"
+      "id": "spoofdpi",
+      "abuz_score": 60,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 3763
     },
     {
       "name": "AdventDevInc/kudu",
@@ -7301,7 +8756,12 @@
       "verified_at": "2027-01-01",
       "stars": 4819,
       "repo": "AdventDevInc/kudu",
-      "id": "adventdevinc-kudu"
+      "id": "adventdevinc-kudu",
+      "abuz_score": 60,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2824
     },
     {
       "name": "bombadil",
@@ -7326,7 +8786,12 @@
       "verified_at": "2027-01-01",
       "stars": 4615,
       "repo": "antithesishq/bombadil",
-      "id": "bombadil"
+      "id": "bombadil",
+      "abuz_score": 55,
+      "abuz_grade": "C",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 7564
     },
     {
       "name": "binsider",
@@ -7351,7 +8816,12 @@
       "verified_at": "2027-01-01",
       "stars": 4559,
       "repo": "orhun/binsider",
-      "id": "binsider"
+      "id": "binsider",
+      "abuz_score": 64,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2374
     },
     {
       "name": "PurpleLlama",
@@ -7376,7 +8846,12 @@
       "verified_at": "2027-01-01",
       "stars": 4551,
       "repo": "meta-llama/PurpleLlama",
-      "id": "purplellama"
+      "id": "purplellama",
+      "abuz_score": 60,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2835
     },
     {
       "name": "poteto/noodle",
@@ -7401,7 +8876,12 @@
       "verified_at": "2027-01-01",
       "stars": 4508,
       "repo": "poteto/noodle",
-      "id": "poteto-noodle"
+      "id": "poteto-noodle",
+      "abuz_score": 64,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2104
     },
     {
       "name": "mhr-cfw",
@@ -7426,7 +8906,12 @@
       "verified_at": "2027-01-01",
       "stars": 4480,
       "repo": "denuitt1/mhr-cfw",
-      "id": "mhr-cfw"
+      "id": "mhr-cfw",
+      "abuz_score": 55,
+      "abuz_grade": "C",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 5218
     },
     {
       "name": "wet-pixels",
@@ -7451,7 +8936,12 @@
       "verified_at": "2027-01-01",
       "stars": 4459,
       "repo": "DeadInternetStudios/wet-pixels",
-      "id": "wet-pixels"
+      "id": "wet-pixels",
+      "abuz_score": 55,
+      "abuz_grade": "C",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 5279
     },
     {
       "name": "anything2explainer",
@@ -7476,7 +8966,12 @@
       "verified_at": "2027-01-01",
       "stars": 4398,
       "repo": "Vincentwei1021/anything2explainer",
-      "id": "anything2explainer"
+      "id": "anything2explainer",
+      "abuz_score": 55,
+      "abuz_grade": "C",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 4384
     },
     {
       "name": "PRAW (Python Reddit API Wrapper)",
@@ -7501,7 +8996,12 @@
       "verified_at": "2027-01-01",
       "stars": 4319,
       "repo": "praw-dev/praw",
-      "id": "praw-python-reddit-api-wrapper"
+      "id": "praw-python-reddit-api-wrapper",
+      "abuz_score": 55,
+      "abuz_grade": "C",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 6160
     },
     {
       "name": "Apache Tika (Universal 1,000+ Format Content & Metadata Extraction Server)",
@@ -7526,7 +9026,12 @@
       "verified_at": "2027-01-01",
       "stars": 4206,
       "repo": "apache/tika",
-      "id": "apache-tika-universal-1-000-format-content-metadata-extraction-s"
+      "id": "apache-tika-universal-1-000-format-content-metadata-extraction-s",
+      "abuz_score": 55,
+      "abuz_grade": "C",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 10003
     },
     {
       "name": "snooppr/snoop",
@@ -7551,7 +9056,12 @@
       "verified_at": "2027-01-01",
       "stars": 4100,
       "repo": "snooppr/snoop",
-      "id": "snooppr-snoop"
+      "id": "snooppr-snoop",
+      "abuz_score": 60,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 3464
     },
     {
       "name": "ctf-skills",
@@ -7576,7 +9086,12 @@
       "verified_at": "2027-01-01",
       "stars": 3959,
       "repo": "ljagiello/ctf-skills",
-      "id": "ctf-skills"
+      "id": "ctf-skills",
+      "abuz_score": 55,
+      "abuz_grade": "C",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 6315
     },
     {
       "name": "Pentest-Swarm-AI",
@@ -7601,7 +9116,12 @@
       "verified_at": "2027-01-01",
       "stars": 3905,
       "repo": "Armur-Ai/Pentest-Swarm-AI",
-      "id": "pentest-swarm-ai"
+      "id": "pentest-swarm-ai",
+      "abuz_score": 64,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 1624
     },
     {
       "name": "Camelot (Python Lattice & Stream PDF Table Extraction Toolkit)",
@@ -7626,7 +9146,12 @@
       "verified_at": "2027-01-01",
       "stars": 3867,
       "repo": "camelot-dev/camelot",
-      "id": "camelot-python-lattice-stream-pdf-table-extraction-toolkit"
+      "id": "camelot-python-lattice-stream-pdf-table-extraction-toolkit",
+      "abuz_score": 64,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 1391
     },
     {
       "name": "Speaches",
@@ -7651,7 +9176,12 @@
       "verified_at": "2027-01-01",
       "stars": 3841,
       "repo": "speaches-ai/speaches",
-      "id": "speaches"
+      "id": "speaches",
+      "abuz_score": 55,
+      "abuz_grade": "C",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 8964
     },
     {
       "name": "kevoreilly/CAPEv2",
@@ -7676,7 +9206,12 @@
       "verified_at": "2027-01-01",
       "stars": 3789,
       "repo": "kevoreilly/CAPEv2",
-      "id": "kevoreilly-capev2"
+      "id": "kevoreilly-capev2",
+      "abuz_score": 60,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 3157
     },
     {
       "name": "diffusionstudio/editor",
@@ -7701,7 +9236,12 @@
       "verified_at": "2027-01-01",
       "stars": 3741,
       "repo": "diffusionstudio/editor",
-      "id": "diffusionstudio-editor"
+      "id": "diffusionstudio-editor",
+      "abuz_score": 60,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2673
     },
     {
       "name": "9seconds/mtg",
@@ -7726,7 +9266,12 @@
       "verified_at": "2027-01-01",
       "stars": 3714,
       "repo": "9seconds/mtg",
-      "id": "9seconds-mtg"
+      "id": "9seconds-mtg",
+      "abuz_score": 55,
+      "abuz_grade": "C",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 6932
     },
     {
       "name": "kevwan/tproxy",
@@ -7751,7 +9296,12 @@
       "verified_at": "2027-01-01",
       "stars": 3712,
       "repo": "kevwan/tproxy",
-      "id": "kevwan-tproxy"
+      "id": "kevwan-tproxy",
+      "abuz_score": 55,
+      "abuz_grade": "C",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 6805
     },
     {
       "name": "Editroom",
@@ -7776,7 +9326,12 @@
       "verified_at": "2027-01-01",
       "stars": 3694,
       "repo": "robbietilton/Editroom",
-      "id": "editroom"
+      "id": "editroom",
+      "abuz_score": 55,
+      "abuz_grade": "C",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 4920
     },
     {
       "name": "stencil-hq/tern",
@@ -7801,7 +9356,12 @@
       "verified_at": "2027-01-01",
       "stars": 3673,
       "repo": "stencil-hq/tern",
-      "id": "stencil-hq-tern"
+      "id": "stencil-hq-tern",
+      "abuz_score": 55,
+      "abuz_grade": "C",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 4489
     },
     {
       "name": "postprocessing",
@@ -7826,7 +9386,12 @@
       "verified_at": "2027-01-01",
       "stars": 3397,
       "repo": "pmndrs/postprocessing",
-      "id": "postprocessing"
+      "id": "postprocessing",
+      "abuz_score": 55,
+      "abuz_grade": "C",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 5754
     },
     {
       "name": "bindiff",
@@ -7851,7 +9416,12 @@
       "verified_at": "2027-01-01",
       "stars": 3280,
       "repo": "google/bindiff",
-      "id": "bindiff"
+      "id": "bindiff",
+      "abuz_score": 64,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 1433
     },
     {
       "name": "deepteam",
@@ -7876,7 +9446,12 @@
       "verified_at": "2027-01-01",
       "stars": 3186,
       "repo": "confident-ai/deepteam",
-      "id": "deepteam"
+      "id": "deepteam",
+      "abuz_score": 55,
+      "abuz_grade": "C",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 6611
     },
     {
       "name": "jadx-ai-mcp",
@@ -7901,7 +9476,12 @@
       "verified_at": "2027-01-01",
       "stars": 3130,
       "repo": "zinja-coder/jadx-ai-mcp",
-      "id": "jadx-ai-mcp"
+      "id": "jadx-ai-mcp",
+      "abuz_score": 64,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 1450
     },
     {
       "name": "twscrape (Async X/Twitter GraphQL Scraper)",
@@ -7926,7 +9506,12 @@
       "verified_at": "2027-01-01",
       "stars": 3104,
       "repo": "vladkens/twscrape",
-      "id": "twscrape-async-x-twitter-graphql-scraper"
+      "id": "twscrape-async-x-twitter-graphql-scraper",
+      "abuz_score": 55,
+      "abuz_grade": "C",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 8551
     },
     {
       "name": "deep-eye",
@@ -7951,7 +9536,12 @@
       "verified_at": "2027-01-01",
       "stars": 3014,
       "repo": "zakirkun/deep-eye",
-      "id": "deep-eye"
+      "id": "deep-eye",
+      "abuz_score": 60,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 3098
     },
     {
       "name": "nexu-io/opentv",
@@ -7976,7 +9566,12 @@
       "verified_at": "2027-01-01",
       "stars": 2994,
       "repo": "nexu-io/opentv",
-      "id": "nexu-io-opentv"
+      "id": "nexu-io-opentv",
+      "abuz_score": 64,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 1833
     },
     {
       "name": "mubeng/mubeng",
@@ -8001,7 +9596,12 @@
       "verified_at": "2027-01-01",
       "stars": 2830,
       "repo": "mubeng/mubeng",
-      "id": "mubeng-mubeng"
+      "id": "mubeng-mubeng",
+      "abuz_score": 64,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2333
     },
     {
       "name": "brainmaxxing",
@@ -8026,7 +9626,12 @@
       "verified_at": "2027-01-01",
       "stars": 2564,
       "repo": "poteto/brainmaxxing",
-      "id": "brainmaxxing"
+      "id": "brainmaxxing",
+      "abuz_score": 55,
+      "abuz_grade": "C",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 5818
     },
     {
       "name": "reagent",
@@ -8051,7 +9656,12 @@
       "verified_at": "2027-01-01",
       "stars": 2514,
       "repo": "Dryxio/reagent",
-      "id": "reagent"
+      "id": "reagent",
+      "abuz_score": 64,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2480
     },
     {
       "name": "agent-foundation",
@@ -8076,7 +9686,12 @@
       "verified_at": "2027-01-01",
       "stars": 2513,
       "repo": "converge-ai-labs/agent-foundation",
-      "id": "agent-foundation"
+      "id": "agent-foundation",
+      "abuz_score": 60,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 3072
     },
     {
       "name": "gflow4ai",
@@ -8101,7 +9716,12 @@
       "verified_at": "2027-01-01",
       "stars": 2165,
       "repo": "andrew-babo/gflow4ai",
-      "id": "gflow4ai"
+      "id": "gflow4ai",
+      "abuz_score": 64,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 1314
     },
     {
       "name": "Qu1cksc0pe",
@@ -8126,7 +9746,12 @@
       "verified_at": "2027-01-01",
       "stars": 2127,
       "repo": "CYB3RMX/Qu1cksc0pe",
-      "id": "qu1cksc0pe"
+      "id": "qu1cksc0pe",
+      "abuz_score": 60,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 3678
     },
     {
       "name": "IDA-NO-MCP",
@@ -8151,7 +9776,12 @@
       "verified_at": "2027-01-01",
       "stars": 2105,
       "repo": "P4nda0s/IDA-NO-MCP",
-      "id": "ida-no-mcp"
+      "id": "ida-no-mcp",
+      "abuz_score": 67,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 845
     },
     {
       "name": "mtproto",
@@ -8176,7 +9806,12 @@
       "verified_at": "2027-01-01",
       "stars": 2003,
       "repo": "SoliSpirit/mtproto",
-      "id": "mtproto"
+      "id": "mtproto",
+      "abuz_score": 64,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 1434
     },
     {
       "name": "cheatengine-mcp-bridge",
@@ -8201,7 +9836,12 @@
       "verified_at": "2027-01-01",
       "stars": 1946,
       "repo": "miscusi-peek/cheatengine-mcp-bridge",
-      "id": "cheatengine-mcp-bridge"
+      "id": "cheatengine-mcp-bridge",
+      "abuz_score": 60,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2627
     },
     {
       "name": "ida-mcp",
@@ -8226,7 +9866,12 @@
       "verified_at": "2027-01-01",
       "stars": 1891,
       "repo": "HexRaysSA/ida-mcp",
-      "id": "ida-mcp"
+      "id": "ida-mcp",
+      "abuz_score": 64,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 1589
     },
     {
       "name": "anomalyco/browse",
@@ -8251,7 +9896,12 @@
       "verified_at": "2027-01-01",
       "stars": 1759,
       "repo": "anomalyco/browse",
-      "id": "anomalyco-browse"
+      "id": "anomalyco-browse",
+      "abuz_score": 64,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 1917
     },
     {
       "name": "proxysoul/Empryo",
@@ -8276,7 +9926,12 @@
       "verified_at": "2027-01-01",
       "stars": 1745,
       "repo": "proxysoul/Empryo",
-      "id": "proxysoul-empryo"
+      "id": "proxysoul-empryo",
+      "abuz_score": 60,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 3894
     },
     {
       "name": "NeuroSploit",
@@ -8301,7 +9956,12 @@
       "verified_at": "2027-01-01",
       "stars": 1727,
       "repo": "JoasASantos/NeuroSploit",
-      "id": "neurosploit"
+      "id": "neurosploit",
+      "abuz_score": 64,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 1322
     },
     {
       "name": "Dark-Moon",
@@ -8326,7 +9986,12 @@
       "verified_at": "2027-01-01",
       "stars": 1670,
       "repo": "ASCIT31/Dark-Moon",
-      "id": "dark-moon"
+      "id": "dark-moon",
+      "abuz_score": 67,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 1148
     },
     {
       "name": "poteto/how",
@@ -8351,7 +10016,12 @@
       "verified_at": "2027-01-01",
       "stars": 1648,
       "repo": "poteto/how",
-      "id": "poteto-how"
+      "id": "poteto-how",
+      "abuz_score": 67,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 991
     },
     {
       "name": "Trapman",
@@ -8376,7 +10046,12 @@
       "verified_at": "2027-01-01",
       "stars": 1624,
       "repo": "colombo-77/Trapman",
-      "id": "trapman"
+      "id": "trapman",
+      "abuz_score": 67,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 529
     },
     {
       "name": "wreq-python (ex-rnet Rust TLS/HTTP2 Client)",
@@ -8401,7 +10076,12 @@
       "verified_at": "2027-01-01",
       "stars": 1562,
       "repo": "0x676e67/wreq-python",
-      "id": "wreq-python-ex-rnet-rust-tls-http2-client"
+      "id": "wreq-python-ex-rnet-rust-tls-http2-client",
+      "abuz_score": 67,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 654
     },
     {
       "name": "Zendriver (Async CDP Browser Automation)",
@@ -8426,7 +10106,12 @@
       "verified_at": "2027-01-01",
       "stars": 1535,
       "repo": "cdpdriver/zendriver",
-      "id": "zendriver-async-cdp-browser-automation"
+      "id": "zendriver-async-cdp-browser-automation",
+      "abuz_score": 67,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 702
     },
     {
       "name": "open-reverselab",
@@ -8451,7 +10136,12 @@
       "verified_at": "2027-01-01",
       "stars": 1453,
       "repo": "LING71671/open-reverselab",
-      "id": "open-reverselab"
+      "id": "open-reverselab",
+      "abuz_score": 64,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2379
     },
     {
       "name": "GuqierMcl/MailX",
@@ -8476,7 +10166,12 @@
       "verified_at": "2027-01-01",
       "stars": 1448,
       "repo": "GuqierMcl/MailX",
-      "id": "guqiermcl-mailx"
+      "id": "guqiermcl-mailx",
+      "abuz_score": 55,
+      "abuz_grade": "C",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 7778
     },
     {
       "name": "reverify",
@@ -8501,7 +10196,12 @@
       "verified_at": "2027-01-01",
       "stars": 1374,
       "repo": "2akouwu/reverify",
-      "id": "reverify"
+      "id": "reverify",
+      "abuz_score": 55,
+      "abuz_grade": "C",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 4301
     },
     {
       "name": "x-ui-pro",
@@ -8526,7 +10226,12 @@
       "verified_at": "2027-01-01",
       "stars": 1340,
       "repo": "GFW4Fun/x-ui-pro",
-      "id": "x-ui-pro"
+      "id": "x-ui-pro",
+      "abuz_score": 60,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 3949
     },
     {
       "name": "Agentic-SEO-Skill",
@@ -8551,7 +10256,12 @@
       "verified_at": "2027-01-01",
       "stars": 1214,
       "repo": "Bhanunamikaze/Agentic-SEO-Skill",
-      "id": "agentic-seo-skill"
+      "id": "agentic-seo-skill",
+      "abuz_score": 60,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2580
     },
     {
       "name": "Nutlope/inspo",
@@ -8576,7 +10286,12 @@
       "verified_at": "2027-01-01",
       "stars": 1202,
       "repo": "Nutlope/inspo",
-      "id": "nutlope-inspo"
+      "id": "nutlope-inspo",
+      "abuz_score": 60,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 3038
     },
     {
       "name": "airecon",
@@ -8601,7 +10316,12 @@
       "verified_at": "2027-01-01",
       "stars": 1196,
       "repo": "pikpikcu/airecon",
-      "id": "airecon"
+      "id": "airecon",
+      "abuz_score": 60,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2556
     },
     {
       "name": "Newspaper4k (News Article Scraping & NLP Curation)",
@@ -8626,7 +10346,12 @@
       "verified_at": "2027-01-01",
       "stars": 1183,
       "repo": "AndyTheFactory/newspaper4k",
-      "id": "newspaper4k-news-article-scraping-nlp-curation"
+      "id": "newspaper4k-news-article-scraping-nlp-curation",
+      "abuz_score": 55,
+      "abuz_grade": "C",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 8189
     },
     {
       "name": "HellPot",
@@ -8651,7 +10376,12 @@
       "verified_at": "2027-01-01",
       "stars": 1180,
       "repo": "yunginnanet/HellPot",
-      "id": "hellpot"
+      "id": "hellpot",
+      "abuz_score": 67,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 708
     },
     {
       "name": "inferrax",
@@ -8676,7 +10406,12 @@
       "verified_at": "2027-01-01",
       "stars": 1167,
       "repo": "erfanzar/inferrax",
-      "id": "inferrax"
+      "id": "inferrax",
+      "abuz_score": 60,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 3792
     },
     {
       "name": "socks5_list",
@@ -8701,7 +10436,12 @@
       "verified_at": "2027-01-01",
       "stars": 1078,
       "repo": "hookzof/socks5_list",
-      "id": "socks5-list"
+      "id": "socks5-list",
+      "abuz_score": 55,
+      "abuz_grade": "C",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 4204
     },
     {
       "name": "gwevans/skills",
@@ -8726,7 +10466,12 @@
       "verified_at": "2027-01-01",
       "stars": 1049,
       "repo": "gwevans/skills",
-      "id": "gwevans-skills"
+      "id": "gwevans-skills",
+      "abuz_score": 64,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2058
     },
     {
       "name": "reverse-engineering-assistant",
@@ -8751,7 +10496,12 @@
       "verified_at": "2027-01-01",
       "stars": 1032,
       "repo": "cyberkaida/reverse-engineering-assistant",
-      "id": "reverse-engineering-assistant"
+      "id": "reverse-engineering-assistant",
+      "abuz_score": 67,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 1159
     },
     {
       "name": "Fadi002/de4py",
@@ -8776,7 +10526,12 @@
       "verified_at": "2027-01-01",
       "stars": 1021,
       "repo": "Fadi002/de4py",
-      "id": "fadi002-de4py"
+      "id": "fadi002-de4py",
+      "abuz_score": 64,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2069
     },
     {
       "name": "openproxylist",
@@ -8801,7 +10556,12 @@
       "verified_at": "2027-01-01",
       "stars": 981,
       "repo": "roosterkid/openproxylist",
-      "id": "openproxylist"
+      "id": "openproxylist",
+      "abuz_score": 67,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 675
     },
     {
       "name": "ida-mcp-rs",
@@ -8826,7 +10586,12 @@
       "verified_at": "2027-01-01",
       "stars": 935,
       "repo": "blacktop/ida-mcp-rs",
-      "id": "ida-mcp-rs"
+      "id": "ida-mcp-rs",
+      "abuz_score": 60,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 3670
     },
     {
       "name": "Vigil-SOC/vigil",
@@ -8851,7 +10616,12 @@
       "verified_at": "2027-01-01",
       "stars": 924,
       "repo": "Vigil-SOC/vigil",
-      "id": "vigil-soc-vigil"
+      "id": "vigil-soc-vigil",
+      "abuz_score": 55,
+      "abuz_grade": "C",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 7713
     },
     {
       "name": "KilledByAPixel/ZzFX",
@@ -8876,7 +10646,12 @@
       "verified_at": "2027-01-01",
       "stars": 904,
       "repo": "KilledByAPixel/ZzFX",
-      "id": "killedbyapixel-zzfx"
+      "id": "killedbyapixel-zzfx",
+      "abuz_score": 55,
+      "abuz_grade": "C",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 6814
     },
     {
       "name": "GhidraGPT",
@@ -8901,7 +10676,12 @@
       "verified_at": "2027-01-01",
       "stars": 862,
       "repo": "weirdmachine64/GhidraGPT",
-      "id": "ghidragpt"
+      "id": "ghidragpt",
+      "abuz_score": 60,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 3466
     },
     {
       "name": "eligibility-antigravity-patcher",
@@ -8926,7 +10706,12 @@
       "verified_at": "2027-01-01",
       "stars": 856,
       "repo": "QNIX-Dev/eligibility-antigravity-patcher",
-      "id": "eligibility-antigravity-patcher"
+      "id": "eligibility-antigravity-patcher",
+      "abuz_score": 60,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2903
     },
     {
       "name": "GhidrAssistMCP",
@@ -8951,7 +10736,12 @@
       "verified_at": "2027-01-01",
       "stars": 834,
       "repo": "symgraph/GhidrAssistMCP",
-      "id": "ghidrassistmcp"
+      "id": "ghidrassistmcp",
+      "abuz_score": 67,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 1002
     },
     {
       "name": "Harry-kp/vortix",
@@ -8976,7 +10766,12 @@
       "verified_at": "2027-01-01",
       "stars": 832,
       "repo": "Harry-kp/vortix",
-      "id": "harry-kp-vortix"
+      "id": "harry-kp-vortix",
+      "abuz_score": 64,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2493
     },
     {
       "name": "modelscan",
@@ -9001,7 +10796,12 @@
       "verified_at": "2027-01-01",
       "stars": 824,
       "repo": "protectai/modelscan",
-      "id": "modelscan"
+      "id": "modelscan",
+      "abuz_score": 67,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 832
     },
     {
       "name": "seo-audit-skill",
@@ -9026,7 +10826,12 @@
       "verified_at": "2027-01-01",
       "stars": 799,
       "repo": "JeffLi1993/seo-audit-skill",
-      "id": "seo-audit-skill"
+      "id": "seo-audit-skill",
+      "abuz_score": 64,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 1371
     },
     {
       "name": "apktool-mcp-server",
@@ -9051,7 +10856,12 @@
       "verified_at": "2027-01-01",
       "stars": 729,
       "repo": "zinja-coder/apktool-mcp-server",
-      "id": "apktool-mcp-server"
+      "id": "apktool-mcp-server",
+      "abuz_score": 67,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 604
     },
     {
       "name": "Rikugan",
@@ -9076,7 +10886,12 @@
       "verified_at": "2027-01-01",
       "stars": 723,
       "repo": "buzzer-re/Rikugan",
-      "id": "rikugan"
+      "id": "rikugan",
+      "abuz_score": 55,
+      "abuz_grade": "C",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 7482
     },
     {
       "name": "communitytools",
@@ -9101,7 +10916,12 @@
       "verified_at": "2027-01-01",
       "stars": 664,
       "repo": "transilienceai/communitytools",
-      "id": "communitytools"
+      "id": "communitytools",
+      "abuz_score": 64,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 1311
     },
     {
       "name": "local-mcp",
@@ -9126,7 +10946,12 @@
       "verified_at": "2027-01-01",
       "stars": 659,
       "repo": "ssesweb/local-mcp",
-      "id": "local-mcp"
+      "id": "local-mcp",
+      "abuz_score": 55,
+      "abuz_grade": "C",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 4718
     },
     {
       "name": "ShadowFinder",
@@ -9151,7 +10976,12 @@
       "verified_at": "2027-01-01",
       "stars": 645,
       "repo": "bellingcat/ShadowFinder",
-      "id": "shadowfinder"
+      "id": "shadowfinder",
+      "abuz_score": 60,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2755
     },
     {
       "name": "proxy-scraper",
@@ -9176,7 +11006,12 @@
       "verified_at": "2027-01-01",
       "stars": 601,
       "repo": "sunny9577/proxy-scraper",
-      "id": "proxy-scraper"
+      "id": "proxy-scraper",
+      "abuz_score": 55,
+      "abuz_grade": "C",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 6239
     },
     {
       "name": "LLM-API-Key-Proxy",
@@ -9201,7 +11036,12 @@
       "verified_at": "2027-01-01",
       "stars": 569,
       "repo": "Mirrowel/LLM-API-Key-Proxy",
-      "id": "llm-api-key-proxy"
+      "id": "llm-api-key-proxy",
+      "abuz_score": 64,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2314
     },
     {
       "name": "x64dbg-mcp",
@@ -9226,7 +11066,12 @@
       "verified_at": "2027-01-01",
       "stars": 567,
       "repo": "SetsunaYukiOvO/x64dbg-mcp",
-      "id": "x64dbg-mcp"
+      "id": "x64dbg-mcp",
+      "abuz_score": 55,
+      "abuz_grade": "C",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 7146
     },
     {
       "name": "radareorg/r2ai",
@@ -9251,7 +11096,12 @@
       "verified_at": "2027-01-01",
       "stars": 561,
       "repo": "radareorg/r2ai",
-      "id": "radareorg-r2ai"
+      "id": "radareorg-r2ai",
+      "abuz_score": 64,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 1920
     },
     {
       "name": "Vasco0x4/AIDA",
@@ -9276,7 +11126,12 @@
       "verified_at": "2027-01-01",
       "stars": 536,
       "repo": "Vasco0x4/AIDA",
-      "id": "vasco0x4-aida"
+      "id": "vasco0x4-aida",
+      "abuz_score": 55,
+      "abuz_grade": "C",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 5962
     },
     {
       "name": "binary_ninja_mcp",
@@ -9301,7 +11156,12 @@
       "verified_at": "2027-01-01",
       "stars": 500,
       "repo": "fosdickio/binary_ninja_mcp",
-      "id": "binary-ninja-mcp"
+      "id": "binary-ninja-mcp",
+      "abuz_score": 55,
+      "abuz_grade": "C",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 6507
     },
     {
       "name": "Swell-Proxy",
@@ -9326,7 +11186,12 @@
       "verified_at": "2027-01-01",
       "stars": 493,
       "repo": "yaog6700-bit/Swell-Proxy",
-      "id": "swell-proxy"
+      "id": "swell-proxy",
+      "abuz_score": 67,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 1186
     },
     {
       "name": "alesha-pro/Tundra",
@@ -9351,7 +11216,12 @@
       "verified_at": "2027-01-01",
       "stars": 484,
       "repo": "alesha-pro/Tundra",
-      "id": "alesha-pro-tundra"
+      "id": "alesha-pro-tundra",
+      "abuz_score": 67,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 634
     },
     {
       "name": "ida-multi-mcp",
@@ -9376,7 +11246,12 @@
       "verified_at": "2027-01-01",
       "stars": 482,
       "repo": "MeroZemory/ida-multi-mcp",
-      "id": "ida-multi-mcp"
+      "id": "ida-multi-mcp",
+      "abuz_score": 55,
+      "abuz_grade": "C",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 6509
     },
     {
       "name": "pyghidra-mcp",
@@ -9401,7 +11276,12 @@
       "verified_at": "2027-01-01",
       "stars": 482,
       "repo": "clearbluejar/pyghidra-mcp",
-      "id": "pyghidra-mcp"
+      "id": "pyghidra-mcp",
+      "abuz_score": 64,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2203
     },
     {
       "name": "OGhidra",
@@ -9426,7 +11306,12 @@
       "verified_at": "2027-01-01",
       "stars": 477,
       "repo": "llnl/OGhidra",
-      "id": "oghidra"
+      "id": "oghidra",
+      "abuz_score": 64,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2152
     },
     {
       "name": "simeronAI/marlin",
@@ -9451,7 +11336,12 @@
       "verified_at": "2027-01-01",
       "stars": 459,
       "repo": "simeronAI/marlin",
-      "id": "simeronai-marlin"
+      "id": "simeronai-marlin",
+      "abuz_score": 67,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 977
     },
     {
       "name": "Kandinsky3D",
@@ -9476,7 +11366,12 @@
       "verified_at": "2027-01-01",
       "stars": 457,
       "repo": "ai-forever/Kandinsky3D",
-      "id": "kandinsky3d"
+      "id": "kandinsky3d",
+      "abuz_score": 60,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 3421
     },
     {
       "name": "radare2-mcp",
@@ -9501,7 +11396,12 @@
       "verified_at": "2027-01-01",
       "stars": 406,
       "repo": "radareorg/radare2-mcp",
-      "id": "radare2-mcp"
+      "id": "radare2-mcp",
+      "abuz_score": 60,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 3828
     },
     {
       "name": "open-maker",
@@ -9526,7 +11426,12 @@
       "verified_at": "2027-01-01",
       "stars": 344,
       "repo": "afterlight-engineering/open-maker",
-      "id": "open-maker"
+      "id": "open-maker",
+      "abuz_score": 67,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 926
     },
     {
       "name": "picgrep",
@@ -9551,7 +11456,12 @@
       "verified_at": "2027-01-01",
       "stars": 343,
       "repo": "sunmodza/picgrep",
-      "id": "picgrep"
+      "id": "picgrep",
+      "abuz_score": 67,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 663
     },
     {
       "name": "agentic-malware-analysis",
@@ -9576,7 +11486,12 @@
       "verified_at": "2027-01-01",
       "stars": 342,
       "repo": "mrphrazer/agentic-malware-analysis",
-      "id": "agentic-malware-analysis"
+      "id": "agentic-malware-analysis",
+      "abuz_score": 55,
+      "abuz_grade": "C",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 5751
     },
     {
       "name": "Zmap-ProxyScanner",
@@ -9601,7 +11516,12 @@
       "verified_at": "2027-01-01",
       "stars": 337,
       "repo": "Yariya/Zmap-ProxyScanner",
-      "id": "zmap-proxyscanner"
+      "id": "zmap-proxyscanner",
+      "abuz_score": 67,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 1012
     },
     {
       "name": "elemental-agent-skills",
@@ -9626,7 +11546,12 @@
       "verified_at": "2027-01-01",
       "stars": 310,
       "repo": "frankchu91/elemental-agent-skills",
-      "id": "elemental-agent-skills"
+      "id": "elemental-agent-skills",
+      "abuz_score": 55,
+      "abuz_grade": "C",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 5366
     },
     {
       "name": "mcp-aftereffects",
@@ -9651,7 +11576,12 @@
       "verified_at": "2027-01-01",
       "stars": 282,
       "repo": "kumoproductions/mcp-aftereffects",
-      "id": "mcp-aftereffects"
+      "id": "mcp-aftereffects",
+      "abuz_score": 55,
+      "abuz_grade": "C",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 5418
     },
     {
       "name": "JameZUK/Arkana",
@@ -9676,7 +11606,12 @@
       "verified_at": "2027-01-01",
       "stars": 280,
       "repo": "JameZUK/Arkana",
-      "id": "jamezuk-arkana"
+      "id": "jamezuk-arkana",
+      "abuz_score": 60,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2816
     },
     {
       "name": "hob-bot",
@@ -9701,7 +11636,12 @@
       "verified_at": "2027-01-01",
       "stars": 276,
       "repo": "hob-bot/hob-bot",
-      "id": "hob-bot"
+      "id": "hob-bot",
+      "abuz_score": 55,
+      "abuz_grade": "C",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 5006
     },
     {
       "name": "forgeax-engine",
@@ -9726,7 +11666,12 @@
       "verified_at": "2027-01-01",
       "stars": 271,
       "repo": "ForgeAX/forgeax-engine",
-      "id": "forgeax-engine"
+      "id": "forgeax-engine",
+      "abuz_score": 55,
+      "abuz_grade": "C",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 5199
     },
     {
       "name": "binary-ninja-headless-mcp",
@@ -9751,7 +11696,12 @@
       "verified_at": "2027-01-01",
       "stars": 267,
       "repo": "mrphrazer/binary-ninja-headless-mcp",
-      "id": "binary-ninja-headless-mcp"
+      "id": "binary-ninja-headless-mcp",
+      "abuz_score": 55,
+      "abuz_grade": "C",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 5270
     },
     {
       "name": "Reversecore_MCP",
@@ -9776,7 +11726,12 @@
       "verified_at": "2027-01-01",
       "stars": 234,
       "repo": "sjkim1127/Reversecore_MCP",
-      "id": "reversecore-mcp"
+      "id": "reversecore-mcp",
+      "abuz_score": 60,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 3377
     },
     {
       "name": "agent-inspect",
@@ -9801,7 +11756,12 @@
       "verified_at": "2027-01-01",
       "stars": 229,
       "repo": "rajudandigam/agent-inspect",
-      "id": "agent-inspect"
+      "id": "agent-inspect",
+      "abuz_score": 55,
+      "abuz_grade": "C",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 5218
     },
     {
       "name": "disrobe",
@@ -9826,7 +11786,12 @@
       "verified_at": "2027-01-01",
       "stars": 186,
       "repo": "1-3-7/disrobe",
-      "id": "disrobe"
+      "id": "disrobe",
+      "abuz_score": 64,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 1480
     },
     {
       "name": "MTProtoProxy",
@@ -9851,7 +11816,12 @@
       "verified_at": "2027-01-01",
       "stars": 159,
       "repo": "ALIILAPRO/MTProtoProxy",
-      "id": "mtprotoproxy"
+      "id": "mtprotoproxy",
+      "abuz_score": 55,
+      "abuz_grade": "C",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 4717
     },
     {
       "name": "AgentRE-Bench",
@@ -9876,7 +11846,12 @@
       "verified_at": "2027-01-01",
       "stars": 154,
       "repo": "agentrebench/AgentRE-Bench",
-      "id": "agentre-bench"
+      "id": "agentre-bench",
+      "abuz_score": 64,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 1481
     },
     {
       "name": "remnux-mcp-server",
@@ -9901,7 +11876,12 @@
       "verified_at": "2027-01-01",
       "stars": 145,
       "repo": "REMnux/remnux-mcp-server",
-      "id": "remnux-mcp-server"
+      "id": "remnux-mcp-server",
+      "abuz_score": 64,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 1594
     },
     {
       "name": "river-pilot",
@@ -9926,7 +11906,12 @@
       "verified_at": "2027-01-01",
       "stars": 105,
       "repo": "riverai-org/river-pilot",
-      "id": "river-pilot"
+      "id": "river-pilot",
+      "abuz_score": 64,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 1651
     },
     {
       "name": "Superpowers (Agentic Skills Framework & Dev Methodology)",
@@ -9951,7 +11936,12 @@
       "verified_at": "2027-01-01",
       "stars": 343736,
       "repo": "obra/superpowers",
-      "id": "superpowers-agentic-skills-framework-dev-methodology"
+      "id": "superpowers-agentic-skills-framework-dev-methodology",
+      "abuz_score": 63,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2621
     },
     {
       "name": "graphify",
@@ -9976,7 +11966,12 @@
       "verified_at": "2027-01-01",
       "stars": 164980,
       "repo": "Graphify-Labs/graphify",
-      "id": "graphify"
+      "id": "graphify",
+      "abuz_score": 63,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 3125
     },
     {
       "name": "Pi (Unified LLM Agent Toolkit, TUI & Coding Agent CLI)",
@@ -10001,7 +11996,12 @@
       "verified_at": "2027-01-01",
       "stars": 129690,
       "repo": "earendil-works/pi",
-      "id": "pi-unified-llm-agent-toolkit-tui-coding-agent-cli"
+      "id": "pi-unified-llm-agent-toolkit-tui-coding-agent-cli",
+      "abuz_score": 63,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2805
     },
     {
       "name": "caveman",
@@ -10026,7 +12026,12 @@
       "verified_at": "2027-01-01",
       "stars": 128764,
       "repo": "JuliusBrussee/caveman",
-      "id": "caveman"
+      "id": "caveman",
+      "abuz_score": 63,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2938
     },
     {
       "name": "Official MCP Reference Servers Collection",
@@ -10051,7 +12056,12 @@
       "verified_at": "2027-01-01",
       "stars": 93181,
       "repo": "modelcontextprotocol/servers",
-      "id": "official-mcp-reference-servers-collection"
+      "id": "official-mcp-reference-servers-collection",
+      "abuz_score": 63,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2588
     },
     {
       "name": "DeerFlow (ByteDance Long-Horizon SuperAgent Harness)",
@@ -10076,7 +12086,12 @@
       "verified_at": "2027-01-01",
       "stars": 86789,
       "repo": "bytedance/deer-flow",
-      "id": "deerflow-bytedance-long-horizon-superagent-harness"
+      "id": "deerflow-bytedance-long-horizon-superagent-harness",
+      "abuz_score": 63,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2725
     },
     {
       "name": "codebase-memory-mcp",
@@ -10101,7 +12116,12 @@
       "verified_at": "2027-01-01",
       "stars": 50379,
       "repo": "DeusData/codebase-memory-mcp",
-      "id": "codebase-memory-mcp"
+      "id": "codebase-memory-mcp",
+      "abuz_score": 63,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 3429
     },
     {
       "name": "AstrBot (Multi-Platform Telegram AI Agent Platform)",
@@ -10126,7 +12146,12 @@
       "verified_at": "2027-01-01",
       "stars": 48830,
       "repo": "AstrBotDevs/AstrBot",
-      "id": "astrbot-multi-platform-telegram-ai-agent-platform"
+      "id": "astrbot-multi-platform-telegram-ai-agent-platform",
+      "abuz_score": 63,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 3034
     },
     {
       "name": "context-mode",
@@ -10151,7 +12176,12 @@
       "verified_at": "2027-01-01",
       "stars": 44494,
       "repo": "mksglu/context-mode",
-      "id": "context-mode"
+      "id": "context-mode",
+      "abuz_score": 63,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 3741
     },
     {
       "name": "GitHub Official MCP Server",
@@ -10176,7 +12206,12 @@
       "verified_at": "2027-01-01",
       "stars": 35549,
       "repo": "github/github-mcp-server",
-      "id": "github-official-mcp-server"
+      "id": "github-official-mcp-server",
+      "abuz_score": 63,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 3350
     },
     {
       "name": "Serena (Semantic LSP Code Retrieval & Editing MCP Toolkit)",
@@ -10201,7 +12236,12 @@
       "verified_at": "2027-01-01",
       "stars": 32528,
       "repo": "oraios/serena",
-      "id": "serena-semantic-lsp-code-retrieval-editing-mcp-toolkit"
+      "id": "serena-semantic-lsp-code-retrieval-editing-mcp-toolkit",
+      "abuz_score": 63,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2848
     },
     {
       "name": "FastMCP (Pythonic Production MCP Server & Client Framework)",
@@ -10226,7 +12266,12 @@
       "verified_at": "2027-01-01",
       "stars": 29123,
       "repo": "PrefectHQ/fastmcp",
-      "id": "fastmcp-pythonic-production-mcp-server-client-framework"
+      "id": "fastmcp-pythonic-production-mcp-server-client-framework",
+      "abuz_score": 63,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2536
     },
     {
       "name": "Vibe Kanban (Multi-Agent Parallel Coding Orchestrator)",
@@ -10251,7 +12296,12 @@
       "verified_at": "2027-01-01",
       "stars": 29080,
       "repo": "BloopAI/vibe-kanban",
-      "id": "vibe-kanban-multi-agent-parallel-coding-orchestrator"
+      "id": "vibe-kanban-multi-agent-parallel-coding-orchestrator",
+      "abuz_score": 67,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2470
     },
     {
       "name": "Paseo (Desktop & Mobile Multi-Agent Coding Control Plane)",
@@ -10276,7 +12326,12 @@
       "verified_at": "2027-01-01",
       "stars": 28914,
       "repo": "getpaseo/paseo",
-      "id": "paseo-desktop-mobile-multi-agent-coding-control-plane"
+      "id": "paseo-desktop-mobile-multi-agent-coding-control-plane",
+      "abuz_score": 67,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2428
     },
     {
       "name": "Onlook (Open-Source Visual-First AI IDE for Frontend)",
@@ -10301,7 +12356,12 @@
       "verified_at": "2027-01-01",
       "stars": 28680,
       "repo": "onlook-dev/onlook",
-      "id": "onlook-open-source-visual-first-ai-ide-for-frontend"
+      "id": "onlook-open-source-visual-first-ai-ide-for-frontend",
+      "abuz_score": 67,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2459
     },
     {
       "name": "Xerj (Single-Binary Rust AI Search Engine & MCP Server)",
@@ -10326,7 +12386,12 @@
       "verified_at": "2027-01-01",
       "stars": 27997,
       "repo": "xerj-org/xerj",
-      "id": "xerj-single-binary-rust-ai-search-engine-mcp-server"
+      "id": "xerj-single-binary-rust-ai-search-engine-mcp-server",
+      "abuz_score": 63,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 3223
     },
     {
       "name": "LangBot (Workflow & Agentic Telegram Chat Platform)",
@@ -10351,7 +12416,12 @@
       "verified_at": "2027-01-01",
       "stars": 27128,
       "repo": "langbot-app/LangBot",
-      "id": "langbot-workflow-agentic-telegram-chat-platform"
+      "id": "langbot-workflow-agentic-telegram-chat-platform",
+      "abuz_score": 63,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2795
     },
     {
       "name": "toon",
@@ -10376,7 +12446,12 @@
       "verified_at": "2027-01-01",
       "stars": 25771,
       "repo": "toon-format/toon",
-      "id": "toon"
+      "id": "toon",
+      "abuz_score": 63,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 3036
     },
     {
       "name": "Archon (Open-Source Deterministic AI Coding Harness Builder)",
@@ -10401,7 +12476,12 @@
       "verified_at": "2027-01-01",
       "stars": 24209,
       "repo": "coleam00/Archon",
-      "id": "archon-open-source-deterministic-ai-coding-harness-builder"
+      "id": "archon-open-source-deterministic-ai-coding-harness-builder",
+      "abuz_score": 63,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2846
     },
     {
       "name": "opik",
@@ -10426,7 +12506,12 @@
       "verified_at": "2027-01-01",
       "stars": 23722,
       "repo": "comet-ml/opik",
-      "id": "opik"
+      "id": "opik",
+      "abuz_score": 63,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 3117
     },
     {
       "name": "n8n-MCP (Workflow Automation Builder & Debugger MCP)",
@@ -10451,7 +12536,12 @@
       "verified_at": "2027-01-01",
       "stars": 23456,
       "repo": "czlonkowski/n8n-mcp",
-      "id": "n8n-mcp-workflow-automation-builder-debugger-mcp"
+      "id": "n8n-mcp-workflow-automation-builder-debugger-mcp",
+      "abuz_score": 63,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2964
     },
     {
       "name": "deepeval",
@@ -10476,7 +12566,12 @@
       "verified_at": "2027-01-01",
       "stars": 20489,
       "repo": "confident-ai/deepeval",
-      "id": "deepeval"
+      "id": "deepeval",
+      "abuz_score": 63,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2959
     },
     {
       "name": "Kirara AI (Multimodal DIY Telegram Chatbot)",
@@ -10501,7 +12596,12 @@
       "verified_at": "2027-01-01",
       "stars": 19738,
       "repo": "lss233/kirara-ai",
-      "id": "kirara-ai-multimodal-diy-telegram-chatbot"
+      "id": "kirara-ai-multimodal-diy-telegram-chatbot",
+      "abuz_score": 63,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2947
     },
     {
       "name": "Rowboat (Open-Source Multi-Agent Workspace & IDE)",
@@ -10526,7 +12626,12 @@
       "verified_at": "2027-01-01",
       "stars": 18409,
       "repo": "rowboatlabs/rowboat",
-      "id": "rowboat-open-source-multi-agent-workspace-ide"
+      "id": "rowboat-open-source-multi-agent-workspace-ide",
+      "abuz_score": 63,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 3118
     },
     {
       "name": "Google MCP Toolbox for Databases",
@@ -10551,7 +12656,12 @@
       "verified_at": "2027-01-01",
       "stars": 17362,
       "repo": "googleapis/mcp-toolbox",
-      "id": "google-mcp-toolbox-for-databases"
+      "id": "google-mcp-toolbox-for-databases",
+      "abuz_score": 63,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 3170
     },
     {
       "name": "Framelink Figma-Context-MCP (Design-to-Code MCP Server)",
@@ -10576,7 +12686,12 @@
       "verified_at": "2027-01-01",
       "stars": 16488,
       "repo": "GLips/Figma-Context-MCP",
-      "id": "framelink-figma-context-mcp-design-to-code-mcp-server"
+      "id": "framelink-figma-context-mcp-design-to-code-mcp-server",
+      "abuz_score": 63,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2971
     },
     {
       "name": "lm-evaluation-harness",
@@ -10601,7 +12716,12 @@
       "verified_at": "2027-01-01",
       "stars": 14752,
       "repo": "EleutherAI/lm-evaluation-harness",
-      "id": "lm-evaluation-harness"
+      "id": "lm-evaluation-harness",
+      "abuz_score": 63,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 3400
     },
     {
       "name": "codeburn",
@@ -10626,7 +12746,12 @@
       "verified_at": "2027-01-01",
       "stars": 12189,
       "repo": "getagentseal/codeburn",
-      "id": "codeburn"
+      "id": "codeburn",
+      "abuz_score": 63,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 3094
     },
     {
       "name": "Omnigent (Multi-Agent Framework & Coding Meta-Harness)",
@@ -10651,7 +12776,12 @@
       "verified_at": "2027-01-01",
       "stars": 11942,
       "repo": "omnigent-ai/omnigent",
-      "id": "omnigent-multi-agent-framework-coding-meta-harness"
+      "id": "omnigent-multi-agent-framework-coding-meta-harness",
+      "abuz_score": 63,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 3510
     },
     {
       "name": "mcp-use (Fullstack MCP Client & Apps Framework)",
@@ -10676,7 +12806,12 @@
       "verified_at": "2027-01-01",
       "stars": 11105,
       "repo": "mcp-use/mcp-use",
-      "id": "mcp-use-fullstack-mcp-client-apps-framework"
+      "id": "mcp-use-fullstack-mcp-client-apps-framework",
+      "abuz_score": 63,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 3066
     },
     {
       "name": "OpenStatus (Open-Source API Status Page & Synthetic Monitor)",
@@ -10701,7 +12836,12 @@
       "verified_at": "2027-01-01",
       "stars": 9333,
       "repo": "openstatusHQ/openstatus",
-      "id": "openstatus-open-source-api-status-page-synthetic-monitor"
+      "id": "openstatus-open-source-api-status-page-synthetic-monitor",
+      "abuz_score": 63,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 3129
     },
     {
       "name": "Claude-Code-Usage-Monitor",
@@ -10726,7 +12866,12 @@
       "verified_at": "2027-01-01",
       "stars": 8841,
       "repo": "Maciek-roboblog/Claude-Code-Usage-Monitor",
-      "id": "claude-code-usage-monitor"
+      "id": "claude-code-usage-monitor",
+      "abuz_score": 63,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 3363
     },
     {
       "name": "code2prompt",
@@ -10751,7 +12896,12 @@
       "verified_at": "2027-01-01",
       "stars": 7802,
       "repo": "mufeedvh/code2prompt",
-      "id": "code2prompt"
+      "id": "code2prompt",
+      "abuz_score": 63,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 3033
     },
     {
       "name": "plano",
@@ -10776,7 +12926,12 @@
       "verified_at": "2027-01-01",
       "stars": 7160,
       "repo": "katanemo/plano",
-      "id": "plano"
+      "id": "plano",
+      "abuz_score": 63,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 3113
     },
     {
       "name": "agentsview",
@@ -10801,7 +12956,12 @@
       "verified_at": "2027-01-01",
       "stars": 6790,
       "repo": "kenn-io/agentsview",
-      "id": "agentsview"
+      "id": "agentsview",
+      "abuz_score": 63,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 3521
     },
     {
       "name": "Semble (99% Token-Saving Semantic Code Search for Agents)",
@@ -10826,7 +12986,12 @@
       "verified_at": "2027-01-01",
       "stars": 6597,
       "repo": "MinishLab/semble",
-      "id": "semble-99-token-saving-semantic-code-search-for-agents"
+      "id": "semble-99-token-saving-semantic-code-search-for-agents",
+      "abuz_score": 63,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 3330
     },
     {
       "name": "router",
@@ -10851,7 +13016,12 @@
       "verified_at": "2027-01-01",
       "stars": 6532,
       "repo": "weave-os/router",
-      "id": "router"
+      "id": "router",
+      "abuz_score": 63,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 3258
     },
     {
       "name": "Open-Connector (1,700+ SaaS OAuth & MCP Auth Gateway)",
@@ -10876,7 +13046,12 @@
       "verified_at": "2027-01-01",
       "stars": 6455,
       "repo": "oomol-lab/open-connector",
-      "id": "open-connector-1-700-saas-oauth-mcp-auth-gateway"
+      "id": "open-connector-1-700-saas-oauth-mcp-auth-gateway",
+      "abuz_score": 63,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 3489
     },
     {
       "name": "Emdash (Open-Source Agentic Desktop Development Environment)",
@@ -10901,7 +13076,12 @@
       "verified_at": "2027-01-01",
       "stars": 6406,
       "repo": "generalaction/emdash",
-      "id": "emdash-open-source-agentic-desktop-development-environment"
+      "id": "emdash-open-source-agentic-desktop-development-environment",
+      "abuz_score": 63,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 3174
     },
     {
       "name": "axonhub",
@@ -10926,7 +13106,12 @@
       "verified_at": "2027-01-01",
       "stars": 5573,
       "repo": "looplj/axonhub",
-      "id": "axonhub"
+      "id": "axonhub",
+      "abuz_score": 67,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 3569
     },
     {
       "name": "Father-Bot ChatGPT & Claude Telegram Bot",
@@ -10951,7 +13136,12 @@
       "verified_at": "2027-01-01",
       "stars": 5559,
       "repo": "father-bot/chatgpt_telegram_bot",
-      "id": "father-bot-chatgpt-claude-telegram-bot"
+      "id": "father-bot-chatgpt-claude-telegram-bot",
+      "abuz_score": 67,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 3080
     },
     {
       "name": "Kener (Batteries-Included Self-Hosted Status Page)",
@@ -10976,7 +13166,12 @@
       "verified_at": "2027-01-01",
       "stars": 5313,
       "repo": "rajnandan1/kener",
-      "id": "kener-batteries-included-self-hosted-status-page"
+      "id": "kener-batteries-included-self-hosted-status-page",
+      "abuz_score": 63,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 3315
     },
     {
       "name": "openusage",
@@ -11001,7 +13196,12 @@
       "verified_at": "2027-01-01",
       "stars": 4753,
       "repo": "robinebers/openusage",
-      "id": "openusage"
+      "id": "openusage",
+      "abuz_score": 63,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 3191
     },
     {
       "name": "optillm",
@@ -11026,7 +13226,12 @@
       "verified_at": "2027-01-01",
       "stars": 4374,
       "repo": "algorithmicsuperintelligence/optillm",
-      "id": "optillm"
+      "id": "optillm",
+      "abuz_score": 63,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 3510
     },
     {
       "name": "lean-ctx",
@@ -11051,7 +13256,12 @@
       "verified_at": "2027-01-01",
       "stars": 4075,
       "repo": "yvgude/lean-ctx",
-      "id": "lean-ctx"
+      "id": "lean-ctx",
+      "abuz_score": 63,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 3600
     },
     {
       "name": "Switchyard",
@@ -11076,7 +13286,12 @@
       "verified_at": "2027-01-01",
       "stars": 3931,
       "repo": "NVIDIA-NeMo/Switchyard",
-      "id": "switchyard"
+      "id": "switchyard",
+      "abuz_score": 67,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 1757
     },
     {
       "name": "Claude-Usage-Tracker",
@@ -11101,7 +13316,12 @@
       "verified_at": "2027-01-01",
       "stars": 3919,
       "repo": "hamed-elfayome/Claude-Usage-Tracker",
-      "id": "claude-usage-tracker"
+      "id": "claude-usage-tracker",
+      "abuz_score": 58,
+      "abuz_grade": "C",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 6698
     },
     {
       "name": "evalscope",
@@ -11126,7 +13346,12 @@
       "verified_at": "2027-01-01",
       "stars": 3862,
       "repo": "modelscope/evalscope",
-      "id": "evalscope"
+      "id": "evalscope",
+      "abuz_score": 62,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 6517
     },
     {
       "name": "ChatGPT-Telegram-Workers (Edge Serverless Telegram AI Bot)",
@@ -11151,7 +13376,12 @@
       "verified_at": "2027-01-01",
       "stars": 3831,
       "repo": "tbxark/ChatGPT-Telegram-Workers",
-      "id": "chatgpt-telegram-workers-edge-serverless-telegram-ai-bot"
+      "id": "chatgpt-telegram-workers-edge-serverless-telegram-ai-bot",
+      "abuz_score": 62,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 6090
     },
     {
       "name": "OneCLI (Open-Source AI Agent Credential & Key Vault Gateway)",
@@ -11176,7 +13406,320 @@
       "verified_at": "2027-01-01",
       "stars": 3728,
       "repo": "onecli/onecli",
-      "id": "onecli-open-source-ai-agent-credential-key-vault-gateway"
+      "id": "onecli-open-source-ai-agent-credential-key-vault-gateway",
+      "abuz_score": 67,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2053
+    },
+    {
+      "id": "obscura-browser",
+      "name": "Obscura",
+      "department": "09-local-and-selfhosted-oss",
+      "subcat": "oss-gateways-and-tools",
+      "tier": "oss",
+      "url": "https://github.com/h4ckf0r0day/obscura",
+      "api_base": "",
+      "anthropic_base": "",
+      "free_offer": "Lightweight stealth headless browser engine written in Rust for AI agents & web scraping: runs JS via V8, native rendering without Chromium, PDF/screenshot capture & CDP endpoint for Puppeteer/Playwright",
+      "free_offer_ru": "Lightweight stealth headless browser engine written in Rust for AI agents & web scraping: runs JS via V8, native rendering without Chromium, PDF/screenshot capture & CDP endpoint for Puppeteer/Playwright",
+      "limits": "Self-hosted OSS (Apache-2.0) · ⭐ 47,461",
+      "signup": "no_account",
+      "card_required": false,
+      "openai_compatible": false,
+      "anthropic_compatible": false,
+      "models_sample": [],
+      "caveat": "Early-generation Rust engine; some complex WebGL/Chromium-only browser APIs vary by build.",
+      "flagship": true,
+      "stars": 47461,
+      "http_status": 200,
+      "verified_at": "2027-01-01",
+      "abuz_score": 65,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 3976
+    },
+    {
+      "id": "pinchtab",
+      "name": "PinchTab",
+      "department": "09-local-and-selfhosted-oss",
+      "subcat": "oss-gateways-and-tools",
+      "tier": "oss",
+      "url": "https://github.com/pinchtab/pinchtab",
+      "api_base": "",
+      "anthropic_base": "",
+      "free_offer": "Standalone lightweight Go binary HTTP server & multi-instance orchestrator giving AI agents direct, token-efficient stealth Chrome browser control over a clean local REST API",
+      "free_offer_ru": "Standalone lightweight Go binary HTTP server & multi-instance orchestrator giving AI agents direct, token-efficient stealth Chrome browser control over a clean local REST API",
+      "limits": "Self-hosted OSS (MIT) · ⭐ 10,676",
+      "signup": "no_account",
+      "card_required": false,
+      "openai_compatible": false,
+      "anthropic_compatible": false,
+      "models_sample": [],
+      "caveat": "Requires local Chrome/Chromium installation; runs as a local background daemon (`pinchtab daemon install`).",
+      "flagship": false,
+      "stars": 10676,
+      "http_status": 200,
+      "verified_at": "2027-01-01",
+      "abuz_score": 60,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 3449
+    },
+    {
+      "id": "strata-local-ai",
+      "name": "Strata",
+      "department": "09-local-and-selfhosted-oss",
+      "subcat": "local-runners",
+      "tier": "oss",
+      "url": "https://github.com/Niko1221/Strata",
+      "api_base": "",
+      "anthropic_base": "",
+      "free_offer": "One-click open-source C++ local AI inference engine for Windows, Linux & Mac running frontier open models (e.g. Qwen4-35B-A3B on 12–32 GiB consumer GPUs) for chat, coding & vision with zero account",
+      "free_offer_ru": "One-click open-source C++ local AI inference engine for Windows, Linux & Mac running frontier open models (e.g. Qwen4-35B-A3B on 12–32 GiB consumer GPUs) for chat, coding & vision with zero account",
+      "limits": "Self-hosted OSS (MIT) · ⭐ 72,624",
+      "signup": "no_account",
+      "card_required": false,
+      "openai_compatible": false,
+      "anthropic_compatible": false,
+      "models_sample": [],
+      "caveat": "Large MoE/dense models require 12–32 GiB GPU VRAM (or fast unified memory) and multi-GB local weight downloads.",
+      "flagship": true,
+      "stars": 72624,
+      "http_status": 200,
+      "verified_at": "2027-01-01",
+      "abuz_score": 65,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 3424
+    },
+    {
+      "id": "mempalace",
+      "name": "MemPalace",
+      "department": "09-local-and-selfhosted-oss",
+      "subcat": "oss-gateways-and-tools",
+      "tier": "oss",
+      "url": "https://github.com/MemPalace/mempalace",
+      "api_base": "",
+      "anthropic_base": "",
+      "free_offer": "Local-first open-source AI memory engine with verbatim storage and pluggable backends achieving 96.6% R@5 raw on LongMemEval with zero external LLM API calls",
+      "free_offer_ru": "Local-first open-source AI memory engine with verbatim storage and pluggable backends achieving 96.6% R@5 raw on LongMemEval with zero external LLM API calls",
+      "limits": "Self-hosted OSS (MIT) · ⭐ 61,235",
+      "signup": "no_account",
+      "card_required": false,
+      "openai_compatible": false,
+      "anthropic_compatible": false,
+      "models_sample": [],
+      "caveat": "Install strictly from official GitHub or PyPI (`pip install mempalace`); maintainers warn of third-party impostor websites.",
+      "flagship": true,
+      "stars": 61235,
+      "http_status": 200,
+      "verified_at": "2027-01-01",
+      "abuz_score": 65,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 3653
+    },
+    {
+      "id": "world-monitor",
+      "name": "World Monitor",
+      "department": "09-local-and-selfhosted-oss",
+      "subcat": "oss-gateways-and-tools",
+      "tier": "oss",
+      "url": "https://github.com/koala73/worldmonitor",
+      "api_base": "",
+      "anthropic_base": "",
+      "free_offer": "Open-source real-time global intelligence OSINT dashboard, REST API, and MCP server unifying live geopolitics, conflict, maritime, aviation, market, cyber, and climate feeds on one live map",
+      "free_offer_ru": "Open-source real-time global intelligence OSINT dashboard, REST API, and MCP server unifying live geopolitics, conflict, maritime, aviation, market, cyber, and climate feeds on one live map",
+      "limits": "Self-hosted OSS (AGPL-3.0) · ⭐ 96,702",
+      "signup": "no_account",
+      "card_required": false,
+      "openai_compatible": false,
+      "anthropic_compatible": false,
+      "models_sample": [],
+      "caveat": "AGPL-3.0 copyleft license; optional external API keys unlock additional premium telemetry layers.",
+      "flagship": true,
+      "stars": 96702,
+      "http_status": 200,
+      "verified_at": "2027-01-01",
+      "abuz_score": 65,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 3604
+    },
+    {
+      "id": "magpie-ai-router",
+      "name": "Magpie",
+      "department": "09-local-and-selfhosted-oss",
+      "subcat": "oss-gateways-and-tools",
+      "tier": "oss",
+      "url": "https://github.com/yetone/magpie",
+      "api_base": "",
+      "anthropic_base": "",
+      "free_offer": "Local Go multi-plan AI gateway & router pooling Claude, ChatGPT, Copilot, GLM Coding Plan & Kimi Code subscriptions across any agent (Claude Code, Codex, etc.) with auto-failover and shared MCP/memory",
+      "free_offer_ru": "Local Go multi-plan AI gateway & router pooling Claude, ChatGPT, Copilot, GLM Coding Plan & Kimi Code subscriptions across any agent (Claude Code, Codex, etc.) with auto-failover and shared MCP/memory",
+      "limits": "Self-hosted OSS (MIT) · ⭐ 54,141",
+      "signup": "no_account",
+      "card_required": false,
+      "openai_compatible": true,
+      "anthropic_compatible": true,
+      "models_sample": [],
+      "caveat": "Uses your existing BYOK/plan accounts locally; verify each upstream subscription's Terms of Service before cross-client routing.",
+      "flagship": true,
+      "stars": 54141,
+      "http_status": 200,
+      "verified_at": "2027-01-01",
+      "abuz_score": 72,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 3719
+    },
+    {
+      "id": "pageindex",
+      "name": "PageIndex",
+      "department": "09-local-and-selfhosted-oss",
+      "subcat": "oss-gateways-and-tools",
+      "tier": "oss",
+      "url": "https://github.com/VectifyAI/PageIndex",
+      "api_base": "",
+      "anthropic_base": "",
+      "free_offer": "Vectorless, reasoning-based RAG document indexing framework for long PDFs & reports using hierarchical tree retrieval — zero vector database and zero arbitrary text chunking",
+      "free_offer_ru": "Vectorless, reasoning-based RAG document indexing framework for long PDFs & reports using hierarchical tree retrieval — zero vector database and zero arbitrary text chunking",
+      "limits": "Self-hosted OSS (MIT) · ⭐ 41,446",
+      "signup": "no_account",
+      "card_required": false,
+      "openai_compatible": false,
+      "anthropic_compatible": false,
+      "models_sample": [],
+      "caveat": "Requires an LLM backend (local or BYOK API) to build document trees and execute reasoning-guided tree search.",
+      "flagship": true,
+      "stars": 41446,
+      "http_status": 200,
+      "verified_at": "2027-01-01",
+      "abuz_score": 65,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 3563
+    },
+    {
+      "id": "graphiti",
+      "name": "Graphiti",
+      "department": "09-local-and-selfhosted-oss",
+      "subcat": "oss-gateways-and-tools",
+      "tier": "oss",
+      "url": "https://github.com/getzep/graphiti",
+      "api_base": "",
+      "anthropic_base": "",
+      "free_offer": "Open-source Python framework for building real-time, temporally-aware knowledge graphs for AI agent memory with incremental ingestion, hybrid semantic/BM25/graph search & MCP server support",
+      "free_offer_ru": "Open-source Python framework for building real-time, temporally-aware knowledge graphs for AI agent memory with incremental ingestion, hybrid semantic/BM25/graph search & MCP server support",
+      "limits": "Self-hosted OSS (Apache-2.0) · ⭐ 34,092",
+      "signup": "no_account",
+      "card_required": false,
+      "openai_compatible": false,
+      "anthropic_compatible": false,
+      "models_sample": [],
+      "caveat": "Requires a graph database backend (Neo4j, FalkorDB, or Kuzu) plus an LLM/embedding provider for entity extraction.",
+      "flagship": false,
+      "stars": 34092,
+      "http_status": 200,
+      "verified_at": "2027-01-01",
+      "abuz_score": 60,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 3935
+    },
+    {
+      "id": "paperclip-ai",
+      "name": "Paperclip",
+      "department": "09-local-and-selfhosted-oss",
+      "subcat": "oss-gateways-and-tools",
+      "tier": "oss",
+      "url": "https://github.com/paperclipai/paperclip",
+      "api_base": "",
+      "anthropic_base": "",
+      "free_offer": "Open-source Node.js & React control plane for orchestrating teams of AI agents: bring your own agent harnesses & models, assign company goals, and track execution & token budgets in one dashboard",
+      "free_offer_ru": "Open-source Node.js & React control plane for orchestrating teams of AI agents: bring your own agent harnesses & models, assign company goals, and track execution & token budgets in one dashboard",
+      "limits": "Self-hosted OSS (MIT) · ⭐ 126,060",
+      "signup": "no_account",
+      "card_required": false,
+      "openai_compatible": false,
+      "anthropic_compatible": false,
+      "models_sample": [],
+      "caveat": "Self-hosted orchestration layer only; you supply your own LLM API keys or local agent runtimes.",
+      "flagship": true,
+      "stars": 126060,
+      "http_status": 200,
+      "verified_at": "2027-01-01",
+      "abuz_score": 65,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 3654
+    },
+    {
+      "id": "hkuds-nanobot",
+      "name": "Nanobot (HKUDS)",
+      "department": "09-local-and-selfhosted-oss",
+      "subcat": "oss-gateways-and-tools",
+      "tier": "oss",
+      "url": "https://github.com/HKUDS/nanobot",
+      "api_base": "",
+      "anthropic_base": "",
+      "free_offer": "Ultra-lightweight self-hosted Python AI agent gateway & WebUI bridging cloud/local models with your browser, terminal, and chat apps in parallel without heavy Electron/desktop runtimes",
+      "free_offer_ru": "Ultra-lightweight self-hosted Python AI agent gateway & WebUI bridging cloud/local models with your browser, terminal, and chat apps in parallel without heavy Electron/desktop runtimes",
+      "limits": "Self-hosted OSS (MIT) · ⭐ 51,164",
+      "signup": "no_account",
+      "card_required": false,
+      "openai_compatible": false,
+      "anthropic_compatible": false,
+      "models_sample": [],
+      "caveat": "Requires Python 3.11+ and your own cloud API key, OAuth subscription, or local Ollama/OpenAI-compatible server.",
+      "flagship": false,
+      "stars": 51164,
+      "http_status": 200,
+      "verified_at": "2027-01-01",
+      "abuz_score": 60,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 3725
+    },
+    {
+      "id": "lancedb-oss",
+      "name": "LanceDB (OSS)",
+      "department": "09-local-and-selfhosted-oss",
+      "subcat": "oss-gateways-and-tools",
+      "tier": "oss",
+      "url": "https://github.com/lancedb/lancedb",
+      "api_base": "",
+      "anthropic_base": "",
+      "free_offer": "Developer-friendly open-source embedded multimodal vector database & AI lakehouse in Rust (Python/TypeScript/Rust SDKs) built on the Lance columnar format for vectors, text, images, audio & video with zero server ops",
+      "free_offer_ru": "Developer-friendly open-source embedded multimodal vector database & AI lakehouse in Rust (Python/TypeScript/Rust SDKs) built on the Lance columnar format for vectors, text, images, audio & video with zero server ops",
+      "limits": "Self-hosted OSS (Apache-2.0) · ⭐ 12,180",
+      "signup": "no_account",
+      "card_required": false,
+      "openai_compatible": false,
+      "anthropic_compatible": false,
+      "models_sample": [],
+      "caveat": "Embedded OSS library runs locally or over S3/GCS/Azure object storage; distributed multi-tenant managed cluster requires LanceDB Enterprise.",
+      "flagship": false,
+      "stars": 12180,
+      "http_status": 200,
+      "verified_at": "2027-01-01",
+      "abuz_score": 60,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 3286
     }
   ]
 }

@@ -30,6 +30,8 @@ FORBIDDEN_TEXT_PATTERNS = [
     r"bozdrop",
     r"no_agi_group",
     r"extremerouter",
+    r"9routerx",
+    r"9135659621:",
 ]
 ALLOWED_DEPARTMENTS = {
     "01-llm-inference",
@@ -102,6 +104,8 @@ def main() -> None:
         + list((ROOT / "scripts").glob("*.py"))
         + list((ROOT / "router").glob("*.py"))
         + list((ROOT / "router").glob("*.html"))
+        + list((ROOT / "iishkorouter").glob("*.py"))
+        + list((ROOT / "iishkorouter").glob("*.html"))
         + list((ROOT / "docs").glob("*.html"))
         + [ROOT / "llms.txt"]
     ):

@@ -3,7 +3,7 @@
 
 Run frontier open models privately on your GPU or Apple Silicon with OpenAI-compatible localhost APIs.
 
-**50 live-verified entries** · **50 no card** · **50 keyless** · Verified `2027-01-01`
+**51 live-verified entries** · **51 no card** · **51 keyless** · Verified `2027-01-01`
 
 [← 🔓 Local AI Runners & Self-Hosted OSS Gateways/Scrapers](README.md) · [🏠 Home](../../README.md) · [🇷🇺 Русская версия](../../README.ru.md) · [🔑 Flagships](../../providers/README.md)
 
@@ -61,6 +61,7 @@ Run frontier open models privately on your GPU or Apple Silicon with OpenAI-comp
 | **[Kirara AI (Multimodal DIY Telegram Chatbot)](https://github.com/lss233/kirara-ai)** ⭐19,738 | 🛠️ OSS | 🔓 No account | Extensible multimodal AI chatbot engine for Telegram supporting OpenAI, Claude, Gemini, DeepSeek, Grok, and local Ollama models with image gener… | Self-hosted OSS (AGPL-3.0) · ⭐ 19,738 | docker run -d -p 8080:8080 lss233/kirara-ai:latest |
 | **[lm-evaluation-harness](https://github.com/EleutherAI/lm-evaluation-harness)** ⭐14,752 | 🛠️ OSS | 🔓 No account | MIT industry-standard evaluation harness supporting 100+ academic and coding benchmarks directly against OpenAI-compatible, vLLM, and SGLang API… | Self-hosted OSS (MIT) · ⭐ 14,752 | git clone --depth 1 https://github.com/EleutherAI/lm-evaluation-harness && pip install -e lm-evalua… |
 | **[Father-Bot ChatGPT & Claude Telegram Bot](https://github.com/father-bot/chatgpt_telegram_bot)** ⭐5,559 | 🛠️ OSS | 🔓 No account | Clean Python Telegram bot supporting official OpenAI and Anthropic APIs with live message streaming, customizable chat modes, Whisper voice tran… | Self-hosted OSS (MIT) · ⭐ 5,559 | git clone https://github.com/father-bot/chatgpt_telegram_bot && docker compose --env-file config/co… |
+| ⭐ **[Strata](../../providers/strata-local-ai.md)** ([site](https://github.com/Niko1221/Strata)) ⭐72,624 | 🛠️ OSS | 🔓 No account | One-click open-source C++ local AI inference engine for Windows, Linux & Mac running frontier open models (e.g. Qwen4-35B-A3B on 12–32 GiB consu… | Self-hosted OSS (MIT) · ⭐ 72,624 | Large MoE/dense models require 12–32 GiB GPU VRAM (or fast unified memory) and multi-GB local weigh… |
 
 ---
 <sub>Maintained by <a href="https://t.me/AlStack">иишко (@AlStack)</a> · Found a broken link or changed limit? <a href="../../CONTRIBUTING.md">Open a PR or Issue</a>.</sub>

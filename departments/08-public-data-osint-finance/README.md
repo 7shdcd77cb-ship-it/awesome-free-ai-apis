@@ -3,7 +3,7 @@
 
 Permanent keyless & free-key APIs for DeFi, stocks, FX, weather, maps, threat intel, academic papers, government data & API directories.
 
-**622 live-verified entries** · **621 no credit card** · **433 keyless** · Last verified `2027-01-01`
+**641 live-verified entries** · **640 no credit card** · **444 keyless** · Last verified `2027-01-01`
 
 [🏠 Home](../../README.md) · [🇷🇺 Русская версия](../../README.ru.md) · [🔑 Flagships](../../providers/README.md) · [🪦 Graveyard](../../changelog/graveyard.md)
 
@@ -13,12 +13,12 @@ Permanent keyless & free-key APIs for DeFi, stocks, FX, weather, maps, threat in
 
 | Section | Live Entries | No Card | Keyless | What's Inside |
 |---|---:|---:|---:|---|
-| **[Crypto, DeFi, Blockchain RPC, Stocks & FX](finance-crypto-and-markets.md)** | **132** | 132 | 94 | Real-time market data, DeFi TVL, DEX pairs, free RPC nodes, stocks, SEC EDGAR, and ECB FX. |
-| **[Maps, Geocoding, Weather, NLP & Threat Intel](geo-maps-weather-and-osint.md)** | **173** | 172 | 116 | OpenStreetMap geocoding, routing, weather, air quality, translation, and malware/OSINT threat feeds. |
-| **[Science, Space, Biomedical, Gov & Packages](academic-science-and-gov.md)** | **221** | 221 | 152 | arXiv, PubMed, OpenAlex, NASA, Copernicus satellite, legal/gov portals, PyPI/npm/OSV metadata. |
+| **[Crypto, DeFi, Blockchain RPC, Stocks & FX](finance-crypto-and-markets.md)** | **142** | 142 | 100 | Real-time market data, DeFi TVL, DEX pairs, free RPC nodes, stocks, SEC EDGAR, and ECB FX. |
+| **[Maps, Geocoding, Weather, NLP & Threat Intel](geo-maps-weather-and-osint.md)** | **179** | 178 | 119 | OpenStreetMap geocoding, routing, weather, air quality, translation, and malware/OSINT threat feeds. |
+| **[Science, Space, Biomedical, Gov & Packages](academic-science-and-gov.md)** | **224** | 224 | 154 | arXiv, PubMed, OpenAlex, NASA, Copernicus satellite, legal/gov portals, PyPI/npm/OSV metadata. |
 | **[Public API Directories, Culture & Benchmarks](directories-and-trackers.md)** | **96** | 96 | 71 | Curated public-API trackers, live LLM leaderboards, books, movies, anime, games, and museum APIs. |
 
-## ⭐ Top Flagship Picks (11)
+## ⭐ Top Flagship Picks (18)
 
 | Provider | Sign-up | What's Free | Limits |
 |---|---|---|---|
@@ -31,7 +31,14 @@ Permanent keyless & free-key APIs for DeFi, stocks, FX, weather, maps, threat in
 | **[Polymarket Gamma & CLOB API](../../providers/polymarket-gamma-clob-api.md)** | 🔓 No account | 100% keyless read-only prediction market APIs for live event probabilities, market metadata, CLOB order books, price history, and trad… | Generous public read limits across Gamma (`gamma-api`) and CLOB (`clob.polymarket.co… |
 | **[Pyth Network Hermes Real-Time Oracle API](../../providers/pyth-network-hermes-real-time-oracle-api.md)** | 🔓 No account | 100% keyless sub-second institutional oracle price feed REST & SSE streaming API covering 500+ crypto, US equities, ETFs, FX pairs, pr… | 30 requests per 10 seconds per IP on public Hermes (plus SSE streaming); REST JSON &… |
 | **[SQD Network (Subsquid) Open Blockchain Data Portal](../../providers/sqd-network-subsquid-open-blockchain-data-portal.md)** | 🔓 No account | 100% keyless decentralized blockchain data lake Portal streaming filtered historical and real-time blocks, logs, traces, and state dif… | Free rate-limited public Portal with NDJSON streaming; zero archive RPC fees |
+| **[GoPlus Security API](../../providers/goplus-security-api.md)** | 🔓 No account | Multi-chain Web3 security REST API for real-time token honeypot & rugpull checks, malicious address screening, NFT/approval audits & p… | 150,000 free Compute Units/month on Free tier (no card) · public keyless single-toke… |
+| **[Koinju Crypto Market Data API & SQL](../../providers/koinju-crypto-market-data-api.md)** | ✉️ Email | Forever-free €0/month crypto market data REST API, SQL endpoint & MCP server with full available history for daily/hourly/1-min OHLCV… | Free forever (€0/mo, no card) · full OHLCV (1m/1h/1d) & historical trade ticks acros… |
+| **[Zerion Multichain Wallet & DeFi API](../../providers/zerion-multichain-api.md)** | ✉️ Email | Always-free $0/month multichain wallet, token balance, DeFi positions, PnL, NFT & human-readable transaction REST API indexing 39+ EVM… | 2,000 requests/day · 3 req/sec · 39+ EVM chains + Solana · 4,500+ DeFi protocols · n… |
+| **[Envio HyperSync Blockchain Data API](../../providers/envio-hypersync-api.md)** | 🔑 OAuth | Ultra-fast Rust-built alternative to EVM JSON-RPC indexing raw logs, transactions & blocks across 82+ EVM chains, Solana & Fuel 100x+… | Free package ($0, no card) · rolling 60-second rate-limit budget shared across chain… |
 | **[Nominatim (OpenStreetMap)](../../providers/nominatim-openstreetmap.md)** | 🔓 No account | Permanent keyless forward & reverse global geocoding backed by OpenStreetMap | Max 1 req/sec; requires descriptive custom User-Agent |
 | **[Open-Meteo](../../providers/open-meteo.md)** | 🔓 No account | Permanent keyless global weather, historical climate, air quality, marine & elevation JSON API | 10,000 calls/day (600/min, 5,000/hr) keyless |
+| **[abuse.ch ThreatFox API](../../providers/abuse-ch-threatfox-api.md)** | ✉️ Email | Community cyber threat intelligence JSON REST API sharing real-time Indicators of Compromise (botnet C2 IP:ports, malicious domains, U… | Free community fair-use JSON REST API via `Auth-Key` header (free at `auth.abuse.ch`… |
+| **[abuse.ch MalwareBazaar API](../../providers/abuse-ch-malwarebazaar-api.md)** | ✉️ Email | Open malware intelligence JSON REST API for SHA256/MD5/imphash/TLSH/YARA/signature lookups, malware sample metadata & hourly/daily bul… | Free community fair-use JSON REST API via `Auth-Key` header + hourly/daily sample fe… |
+| **[Cloudflare Radar API](../../providers/cloudflare-radar-api.md)** | ✉️ Email | Free global Internet telemetry & threat-intel REST API covering Layer 3/7 DDoS attacks, BGP route leaks/hijacks, AS rankings, DNS traf… | Free Cloudflare account + read-only Radar API token · no credit card · fair-use rate… |
 
 📦 Machine-readable export for this department: [`data/by_department/08-public-data-osint-finance.json`](../../data/by_department/08-public-data-osint-finance.json)

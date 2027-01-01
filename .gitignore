@@ -12,4 +12,7 @@ node_modules/
 router/alstack_state.db
 router/alstack_state.db-*
 router/providers.json
+iishkorouter/iishko_state.db
+iishkorouter/iishko_state.db-*
+iishkorouter/providers.json
 

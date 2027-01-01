@@ -3,7 +3,7 @@
 
 Recurring GPU credits, T4/P100/H200 notebook runtimes, and serverless GPU inference hosts.
 
-**37 live-verified entries** · **33 no card** · **1 keyless** · Verified `2027-01-01`
+**42 live-verified entries** · **38 no card** · **2 keyless** · Verified `2027-01-01`
 
 [← 🖥️ Compute, Agent Sandboxes, VPS & GPU Cloud](README.md) · [🏠 Home](../../README.md) · [🇷🇺 Русская версия](../../README.ru.md) · [🔑 Flagships](../../providers/README.md)
 
@@ -48,6 +48,11 @@ Recurring GPU credits, T4/P100/H200 notebook runtimes, and serverless GPU infere
 | **[Voltage Park](https://voltagepark.com/)** | 🎁 Trial | ✉️ Email | Custom startup/research grants via non-profit AI mission allocations | High-availability bare-metal & on-demand NVIDIA H100 SXM and H200 clusters with InfiniBand for prod… | Absorbed TensorDock's on-demand leadership in 2025-2026 to expand self-serve hourly H100 availabili… |
 | **[AutoDL](https://www.autodl.com/)** | 🎁 Trial | ✉️ Email | Pay-per-second with ultra-low ¥0.1-level entry; student/academic discounts | Per-second retail GPU cloud (RTX 4090, RTX 5090, L40S, A800/H800/H100) with massive 1-click communi… | Includes pre-cached HuggingFace/ModelScope mirrors and instant community images for every new Chine… |
 | **[Lium](https://lium.io/)** | 🎁 Trial | ✉️ Email | Pay-per-second with low minimum deposit; developer promos via CLI/Bittensor ecosystem | Agent-first per-second GPU pods: RTX 4090, RTX 5090, A100, H100, H200, B200, B300 Blackwell for cus… | Built specifically for automated/agentic provisioning across 1,000+ independent bare-metal nodes in… |
+| ⭐ **[machine.dev](../../providers/machine-dev.md)** ([site](https://machine.dev/pricing/)) | 🎁 Trial | 🔑 OAuth | Dedicated NVIDIA GPU (T4G, T4, L4, A10G, L40S, RTX 6000, Trainium/Inferentia2) and x64/ARM64 GitHub Actions runners with spot/on-demand choice:… | $10 one-time compute credit usable on EVERY runner tier including GPU runners (~45 hrs spot T4G at… | One-time $10 starter credit (not monthly); free accounts are limited to 1 job at a time and 30 minu… |
+| **[ParalonCloud](https://paraloncloud.com/trial)** | 🎁 Trial | 🔑 OAuth | Minute-billed GPU cloud with instant JupyterLab/SSH, ComfyUI/Ollama/Unsloth templates, and Blender GPU rendering: free 1-hour dedicated real GPU… | 1-hour dedicated GPU session (full 24 GB RTX 4090 class) with JupyterLab & terminal in ~1 minute, z… | Requires LinkedIn OAuth sign-in (one trial per person); files are deleted immediately when the 1-ho… |
+| ⭐ **[Databricks Free Edition](../../providers/databricks-free-edition.md)** ([site](https://docs.databricks.com/aws/en/getting-started/free-edition)) | 🟢 Permanent | ✉️ Email | Permanent $0 serverless Apache Spark, Python, SQL, MLflow, and AI cloud compute workspace on AWS (replaced legacy Community Edition) with no cre… | Always-free serverless compute, notebooks, SQL warehouse, Unity Catalog & AI Playground; optional l… | Designed for learning, prototyping, and non-production workloads; exact serverless GPU hour quotas… |
+| **[JetBrains Datalore](https://www.jetbrains.com/datalore/buy/)** | 🔁 Renewable | ✉️ Email | Collaborative cloud Jupyter, Python, R, and SQL data-science notebook platform by JetBrains: permanent Cloud Free plan with 120 CPU hours/month… | 120 CPU hours/month on Basic cloud machines, 10 GB cloud workspace storage, real-time collaboration… | Cloud Free plan is CPU-only (GPU machines require the paid Cloud plan at $35/mo or $29.17/mo billed… |
+| **[JANCTION Render](https://render.janction.jp/pricing)** | 🔁 Renewable | 🔓 No account | Serverless GPU Blender (Cycles/EEVEE) rendering API & MCP server on NVIDIA RTX PRO 6000 Blackwell GPUs in Tokyo: keyless 100 JPY welcome credit… | 1,000 free GPU-seconds (100 JPY, 14 days, no card) + 4,000 GPU-seconds bonus on card save + permane… | Specialized for Blender GPU rendering rather than arbitrary Python/CUDA training; inputs and output… |
 
 ---
 <sub>Maintained by <a href="https://t.me/AlStack">иишко (@AlStack)</a> · Found a broken link or changed limit? <a href="../../CONTRIBUTING.md">Open a PR or Issue</a>.</sub>

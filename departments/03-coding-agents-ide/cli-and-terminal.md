@@ -3,7 +3,7 @@
 
 Autonomous coding agents running straight in your terminal with free daily/monthly quotas.
 
-**53 live-verified entries** · **48 no card** · **13 keyless** · Verified `2027-01-01`
+**59 live-verified entries** · **54 no card** · **19 keyless** · Verified `2027-01-01`
 
 [← 💻 Coding Agents, AI Coworkers, CLIs & IDEs](README.md) · [🏠 Home](../../README.md) · [🇷🇺 Русская версия](../../README.ru.md) · [🔑 Flagships](../../providers/README.md)
 
@@ -64,6 +64,12 @@ Autonomous coding agents running straight in your terminal with free daily/month
 | **[Warp Terminal AI & Warp Agent CLI](https://www.warp.dev/pricing)** | 🔁 Renewable | 💳 Card | Free monthly AI credits REMOVED on July 1, 2026. Free plan ($0/mo) includes $0 managed AI usage. Core terminal, Warp Agent CLI, and BYOK (OpenAI… | — | Zero free managed AI credits since July 1, 2026; Auto mode consumes paid Warp usage even when BYOK… |
 | **[Cline](https://cline.bot/)** | 🔁 Renewable | ✉️ Email | Free model promotions: Daily usage allowance: amount not published per account per model Choose a model marked Free in the Cline provider. Promo… | nemotron-3.5-super-vl-120b-a12b | Existing Cline accounts can use rotating free models in the coding agent for VS Code, JetBrains, th… |
 | **[Replit](https://replit.com/pricing)** | 🎁 Trial | ✉️ Email | Free Starter plan with limited Replit Agent usage and hosted dev environments, no card | Replit Agent (now joined by Cline team in 2026) | Cline joined Replit in 2026; works with ChatGPT and Claude integrations. |
+| **[Zuse](https://www.zuse.sh/pricing)** | 🛠️ OSS | 🔓 No account | AGPL-3.0 open-source parallel coding agent workspace orchestrating Claude Code, Codex, Grok, Gemini CLI, and ACP agents across git worktrees wit… | $0 free during beta on macOS/Windows/Linux (unlimited local parallel agents, worktrees, diff review… | Bring your own AI subscriptions or API keys (Zuse never bills tokens); cloud VMs for laptop-closed… |
+| **[LemonLime](https://lemonlime.dev/)** | 🛠️ OSS | 🔓 No account | MIT open-source cloud & local coding agent VM orchestrator for Claude Code, Codex, OpenCode, and any ACP agent: free forever locally and self-ho… | Unlimited local agents free forever (no account), full MIT self-hostable cloud control plane & runn… | Requires your own Claude/ChatGPT subscription or LLM API key; LemonLime-hosted cloud VMs start at $… |
+| **[CorvinOS](https://corvin-labs.com/)** | 🛠️ OSS | 🔓 No account | Apache-2.0 open-source autonomous coding agent amplifier for VS Code and PyCharm built around Claude Code with persistent cross-session memory,… | 100% free Apache-2.0 self-hosted core, VS Code/PyCharm/Open VSX plugins, cross-session memory, know… | Runs locally/self-hosted using your own model API keys or Claude Code account; you pay your chosen… |
+| ⭐ **[Orca](../../providers/orca-agent-ide.md)** ([site](https://orca.dev/)) | 🛠️ OSS | 🔓 No account | YC-backed MIT open-source Agent IDE and autonomous bot fleet (228k+ downloads) for running Claude Code, Codex, and other coding agents in parall… | 100% free MIT desktop app (macOS/Windows/Linux) + iOS/Android mobile companion, unlimited parallel… | Software is free and MIT-licensed, but model execution relies on your own Claude, OpenAI, or other… |
+| ⭐ **[Vercel Labs Agent Browser](../../providers/vercel-agent-browser.md)** ([site](https://github.com/vercel-labs/agent-browser)) | 🛠️ OSS | 🔓 No account | Apache-2.0 open-source Rust CLI browser automation layer by Vercel Labs (44k+ GitHub stars) giving AI coding agents semantic accessibility-tree… | 100% free and unlimited locally under Apache-2.0 (npm install -g agent-browser), Rust binary + Node… | Provides the deterministic browser execution CLI only (no built-in LLM reasoning layer); pair with… |
+| **[OpenCLI](https://opencli.build/)** | 🛠️ OSS | 🔓 No account | Apache-2.0 open-source browser automation CLI (32k+ GitHub stars) turning 170+ websites into deterministic CLI commands and driving your logged-… | 100% free Apache-2.0 CLI (npm install -g @jackwener/opencli), 170+ built-in site adapters, ad-hoc b… | Drives your real logged-in Chrome session via extension/background bridge, so isolate sensitive acc… |
 
 ---
 <sub>Maintained by <a href="https://t.me/AlStack">иишко (@AlStack)</a> · Found a broken link or changed limit? <a href="../../CONTRIBUTING.md">Open a PR or Issue</a>.</sub>

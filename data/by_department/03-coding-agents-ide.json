@@ -1,7 +1,7 @@
 {
   "department": "03-coding-agents-ide",
   "verified_at": "2027-01-01",
-  "count": 224,
+  "count": 252,
   "providers": [
     {
       "name": "AgentPrizm",
@@ -24,7 +24,12 @@
       "priority": 100,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "agentprizm"
+      "id": "agentprizm",
+      "abuz_score": 74,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 861
     },
     {
       "name": "AnythingLLM",
@@ -47,7 +52,12 @@
       "priority": 100,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "anythingllm"
+      "id": "anythingllm",
+      "abuz_score": 85,
+      "abuz_grade": "A",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 349
     },
     {
       "name": "ByteRover",
@@ -70,7 +80,12 @@
       "priority": 100,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "byterover"
+      "id": "byterover",
+      "abuz_score": 75,
+      "abuz_grade": "A",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 1294
     },
     {
       "name": "Codens",
@@ -96,7 +111,12 @@
       "priority": 100,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "codens"
+      "id": "codens",
+      "abuz_score": 67,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 3402
     },
     {
       "name": "CodeRabbit (OSS & Free Tier)",
@@ -122,7 +142,12 @@
       "priority": 100,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "coderabbit-oss-free-tier"
+      "id": "coderabbit-oss-free-tier",
+      "abuz_score": 75,
+      "abuz_grade": "A",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 1215
     },
     {
       "name": "Dexto AI",
@@ -145,7 +170,12 @@
       "priority": 100,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "dexto-ai"
+      "id": "dexto-ai",
+      "abuz_score": 71,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 1368
     },
     {
       "name": "GitGuardian",
@@ -168,7 +198,12 @@
       "priority": 100,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "gitguardian"
+      "id": "gitguardian",
+      "abuz_score": 75,
+      "abuz_grade": "A",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 1920
     },
     {
       "name": "GitHub Copilot Free",
@@ -195,7 +230,12 @@
       "priority": 100,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "github-copilot-free"
+      "id": "github-copilot-free",
+      "abuz_score": 71,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2068
     },
     {
       "name": "Google Gemini CLI & Code Assist",
@@ -221,7 +261,12 @@
       "priority": 100,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "google-gemini-cli-code-assist"
+      "id": "google-gemini-cli-code-assist",
+      "abuz_score": 71,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 1927
     },
     {
       "name": "Grok for Builders",
@@ -246,7 +291,12 @@
       "priority": 100,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "grok-for-builders"
+      "id": "grok-for-builders",
+      "abuz_score": 62,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 1966
     },
     {
       "name": "Hatchet",
@@ -269,7 +319,12 @@
       "priority": 100,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "hatchet"
+      "id": "hatchet",
+      "abuz_score": 75,
+      "abuz_grade": "A",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 1829
     },
     {
       "name": "LibreChat",
@@ -292,7 +347,12 @@
       "priority": 100,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "librechat"
+      "id": "librechat",
+      "abuz_score": 79,
+      "abuz_grade": "A",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 1811
     },
     {
       "name": "Macroscope",
@@ -315,7 +375,12 @@
       "priority": 100,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "macroscope"
+      "id": "macroscope",
+      "abuz_score": 75,
+      "abuz_grade": "A",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 1739
     },
     {
       "name": "Manus",
@@ -338,7 +403,12 @@
       "priority": 100,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "manus"
+      "id": "manus",
+      "abuz_score": 71,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 1588
     },
     {
       "name": "MCPize",
@@ -361,7 +431,12 @@
       "priority": 100,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "mcpize"
+      "id": "mcpize",
+      "abuz_score": 71,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 1529
     },
     {
       "name": "Metorial",
@@ -384,7 +459,12 @@
       "priority": 100,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "metorial"
+      "id": "metorial",
+      "abuz_score": 71,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 1572
     },
     {
       "name": "Open WebUI",
@@ -407,7 +487,12 @@
       "priority": 100,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "open-webui"
+      "id": "open-webui",
+      "abuz_score": 79,
+      "abuz_grade": "A",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2408
     },
     {
       "name": "Refact.ai",
@@ -430,7 +515,12 @@
       "priority": 100,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "refact-ai"
+      "id": "refact-ai",
+      "abuz_score": 78,
+      "abuz_grade": "A",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 1054
     },
     {
       "name": "Socket.dev",
@@ -453,7 +543,12 @@
       "priority": 100,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "socket-dev"
+      "id": "socket-dev",
+      "abuz_score": 71,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 1936
     },
     {
       "name": "SureThing",
@@ -479,7 +574,12 @@
       "priority": 100,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "surething"
+      "id": "surething",
+      "abuz_score": 71,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 1947
     },
     {
       "name": "Windsurf",
@@ -506,7 +606,12 @@
       "priority": 100,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "windsurf"
+      "id": "windsurf",
+      "abuz_score": 71,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 3230
     },
     {
       "name": "Lindy",
@@ -531,7 +636,12 @@
       "priority": 100,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "lindy"
+      "id": "lindy",
+      "abuz_score": 53,
+      "abuz_grade": "C",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2290
     },
     {
       "name": "Amp",
@@ -554,7 +664,12 @@
       "priority": 95,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "amp"
+      "id": "amp",
+      "abuz_score": 70,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 1485
     },
     {
       "name": "Arcade.dev",
@@ -577,7 +692,12 @@
       "priority": 95,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "arcade-dev"
+      "id": "arcade-dev",
+      "abuz_score": 60,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 1774
     },
     {
       "name": "Base44",
@@ -600,7 +720,12 @@
       "priority": 95,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "base44"
+      "id": "base44",
+      "abuz_score": 60,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 1632
     },
     {
       "name": "Blaxel",
@@ -623,7 +748,12 @@
       "priority": 95,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "blaxel"
+      "id": "blaxel",
+      "abuz_score": 70,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 1559
     },
     {
       "name": "Bolt.new",
@@ -646,7 +776,12 @@
       "priority": 95,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "bolt-new"
+      "id": "bolt-new",
+      "abuz_score": 70,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 1879
     },
     {
       "name": "Composio",
@@ -669,7 +804,12 @@
       "priority": 95,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "composio"
+      "id": "composio",
+      "abuz_score": 60,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 1529
     },
     {
       "name": "Daytona",
@@ -692,7 +832,12 @@
       "priority": 95,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "daytona"
+      "id": "daytona",
+      "abuz_score": 66,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 3926
     },
     {
       "name": "DeepAI Code",
@@ -715,7 +860,12 @@
       "priority": 95,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "deepai-code"
+      "id": "deepai-code",
+      "abuz_score": 70,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 1954
     },
     {
       "name": "Devin Desktop (ex-Windsurf)",
@@ -738,7 +888,12 @@
       "priority": 95,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "devin-desktop-ex-windsurf"
+      "id": "devin-desktop-ex-windsurf",
+      "abuz_score": 70,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2032
     },
     {
       "name": "Dyad",
@@ -761,7 +916,12 @@
       "priority": 95,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "dyad"
+      "id": "dyad",
+      "abuz_score": 70,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 1546
     },
     {
       "name": "Factory Droid",
@@ -784,7 +944,12 @@
       "priority": 95,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "factory-droid"
+      "id": "factory-droid",
+      "abuz_score": 60,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 1667
     },
     {
       "name": "Freebuff",
@@ -807,7 +972,12 @@
       "priority": 95,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "freebuff"
+      "id": "freebuff",
+      "abuz_score": 70,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 1360
     },
     {
       "name": "freecode",
@@ -830,7 +1000,12 @@
       "priority": 95,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "freecode"
+      "id": "freecode",
+      "abuz_score": 60,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 1829
     },
     {
       "name": "Freepi",
@@ -853,7 +1028,12 @@
       "priority": 95,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "freepi"
+      "id": "freepi",
+      "abuz_score": 70,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 1922
     },
     {
       "name": "Google Antigravity",
@@ -876,7 +1056,12 @@
       "priority": 95,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "google-antigravity"
+      "id": "google-antigravity",
+      "abuz_score": 70,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 1811
     },
     {
       "name": "Goose",
@@ -899,7 +1084,12 @@
       "priority": 95,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "goose"
+      "id": "goose",
+      "abuz_score": 61,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 4539
     },
     {
       "name": "Grok Build (ex-Cursor)",
@@ -922,7 +1112,12 @@
       "priority": 95,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "grok-build-ex-cursor"
+      "id": "grok-build-ex-cursor",
+      "abuz_score": 60,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 1937
     },
     {
       "name": "Homemade",
@@ -945,7 +1140,12 @@
       "priority": 95,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "homemade"
+      "id": "homemade",
+      "abuz_score": 60,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2079
     },
     {
       "name": "Kiro (AWS)",
@@ -968,7 +1168,12 @@
       "priority": 95,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "kiro-aws"
+      "id": "kiro-aws",
+      "abuz_score": 66,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2181
     },
     {
       "name": "Lovable",
@@ -991,7 +1196,12 @@
       "priority": 95,
       "http_status": 403,
       "verified_at": "2027-01-01",
-      "id": "lovable"
+      "id": "lovable",
+      "abuz_score": 48,
+      "abuz_grade": "C",
+      "audit_status": "waf_403",
+      "api_probe_status": "",
+      "latency_ms": 1994
     },
     {
       "name": "OpenCode",
@@ -1014,7 +1224,12 @@
       "priority": 95,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "opencode"
+      "id": "opencode",
+      "abuz_score": 70,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2424
     },
     {
       "name": "Qoder",
@@ -1037,7 +1252,12 @@
       "priority": 95,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "qoder"
+      "id": "qoder",
+      "abuz_score": 66,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2317
     },
     {
       "name": "Same.new",
@@ -1060,7 +1280,12 @@
       "priority": 95,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "same-new"
+      "id": "same-new",
+      "abuz_score": 60,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2126
     },
     {
       "name": "ScoutCode (Scout)",
@@ -1083,7 +1308,12 @@
       "priority": 95,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "scoutcode-scout"
+      "id": "scoutcode-scout",
+      "abuz_score": 66,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2795
     },
     {
       "name": "TRAE",
@@ -1106,7 +1336,12 @@
       "priority": 95,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "trae"
+      "id": "trae",
+      "abuz_score": 66,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2172
     },
     {
       "name": "v0 by Vercel",
@@ -1129,7 +1364,12 @@
       "priority": 95,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "v0-by-vercel"
+      "id": "v0-by-vercel",
+      "abuz_score": 62,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2003
     },
     {
       "name": "Zed",
@@ -1152,7 +1392,12 @@
       "priority": 95,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "zed"
+      "id": "zed",
+      "abuz_score": 66,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2454
     },
     {
       "name": "Zite",
@@ -1175,7 +1420,12 @@
       "priority": 95,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "zite"
+      "id": "zite",
+      "abuz_score": 70,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2114
     },
     {
       "name": "Abacus AI Bot",
@@ -1198,7 +1448,12 @@
       "priority": 92,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "abacus-ai-bot"
+      "id": "abacus-ai-bot",
+      "abuz_score": 70,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 1248
     },
     {
       "name": "Activepieces",
@@ -1221,7 +1476,12 @@
       "priority": 92,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "activepieces"
+      "id": "activepieces",
+      "abuz_score": 70,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 1300
     },
     {
       "name": "Agensi",
@@ -1244,7 +1504,12 @@
       "priority": 92,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "agensi"
+      "id": "agensi",
+      "abuz_score": 56,
+      "abuz_grade": "C",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2960
     },
     {
       "name": "Agently",
@@ -1267,7 +1532,12 @@
       "priority": 92,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "agently"
+      "id": "agently",
+      "abuz_score": 70,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 1309
     },
     {
       "name": "AgentSky",
@@ -1290,7 +1560,12 @@
       "priority": 92,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "agentsky"
+      "id": "agentsky",
+      "abuz_score": 66,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 1572
     },
     {
       "name": "Agno",
@@ -1313,7 +1588,12 @@
       "priority": 92,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "agno"
+      "id": "agno",
+      "abuz_score": 77,
+      "abuz_grade": "A",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 1027
     },
     {
       "name": "AI Agent Skills Directory",
@@ -1336,7 +1616,12 @@
       "priority": 92,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "ai-agent-skills-directory"
+      "id": "ai-agent-skills-directory",
+      "abuz_score": 56,
+      "abuz_grade": "C",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2684
     },
     {
       "name": "AICode",
@@ -1359,7 +1644,12 @@
       "priority": 92,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "aicode"
+      "id": "aicode",
+      "abuz_score": 70,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 1284
     },
     {
       "name": "Alpic",
@@ -1382,7 +1672,12 @@
       "priority": 92,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "alpic"
+      "id": "alpic",
+      "abuz_score": 66,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2004
     },
     {
       "name": "Anara",
@@ -1405,7 +1700,12 @@
       "priority": 92,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "anara"
+      "id": "anara",
+      "abuz_score": 66,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2371
     },
     {
       "name": "Atomic Agent",
@@ -1428,7 +1728,12 @@
       "priority": 92,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "atomic-agent"
+      "id": "atomic-agent",
+      "abuz_score": 74,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2002
     },
     {
       "name": "Atoms (formerly MGX)",
@@ -1451,7 +1756,12 @@
       "priority": 92,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "atoms-formerly-mgx"
+      "id": "atoms-formerly-mgx",
+      "abuz_score": 62,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 3005
     },
     {
       "name": "Backboard.io",
@@ -1474,7 +1784,12 @@
       "priority": 92,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "backboard-io"
+      "id": "backboard-io",
+      "abuz_score": 62,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 1469
     },
     {
       "name": "Biela.dev",
@@ -1497,7 +1812,12 @@
       "priority": 92,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "biela-dev"
+      "id": "biela-dev",
+      "abuz_score": 60,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 1970
     },
     {
       "name": "Botpress",
@@ -1520,7 +1840,12 @@
       "priority": 92,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "botpress"
+      "id": "botpress",
+      "abuz_score": 66,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2244
     },
     {
       "name": "Brightdeck",
@@ -1543,7 +1868,12 @@
       "priority": 92,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "brightdeck"
+      "id": "brightdeck",
+      "abuz_score": 60,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 1852
     },
     {
       "name": "Builder.io",
@@ -1566,7 +1896,12 @@
       "priority": 92,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "builder-io"
+      "id": "builder-io",
+      "abuz_score": 66,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 1766
     },
     {
       "name": "Caffeine AI",
@@ -1589,7 +1924,12 @@
       "priority": 92,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "caffeine-ai"
+      "id": "caffeine-ai",
+      "abuz_score": 62,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 3029
     },
     {
       "name": "Charm Crush",
@@ -1612,7 +1952,12 @@
       "priority": 92,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "charm-crush"
+      "id": "charm-crush",
+      "abuz_score": 74,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 1234
     },
     {
       "name": "ChartDB",
@@ -1635,7 +1980,12 @@
       "priority": 92,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "chartdb"
+      "id": "chartdb",
+      "abuz_score": 70,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 1714
     },
     {
       "name": "Claude Skills Marketplace",
@@ -1658,7 +2008,12 @@
       "priority": 92,
       "http_status": 403,
       "verified_at": "2027-01-01",
-      "id": "claude-skills-marketplace"
+      "id": "claude-skills-marketplace",
+      "abuz_score": 42,
+      "abuz_grade": "D",
+      "audit_status": "waf_403",
+      "api_probe_status": "",
+      "latency_ms": 1936
     },
     {
       "name": "Cloudairy",
@@ -1681,7 +2036,12 @@
       "priority": 92,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "cloudairy"
+      "id": "cloudairy",
+      "abuz_score": 66,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 1744
     },
     {
       "name": "Cloudroom",
@@ -1704,7 +2064,12 @@
       "priority": 92,
       "http_status": 403,
       "verified_at": "2027-01-01",
-      "id": "cloudroom"
+      "id": "cloudroom",
+      "abuz_score": 52,
+      "abuz_grade": "C",
+      "audit_status": "waf_403",
+      "api_probe_status": "",
+      "latency_ms": 1737
     },
     {
       "name": "Codeflash",
@@ -1727,7 +2092,12 @@
       "priority": 92,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "codeflash"
+      "id": "codeflash",
+      "abuz_score": 66,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 1862
     },
     {
       "name": "CodeGeeX",
@@ -1750,7 +2120,12 @@
       "priority": 92,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "codegeex"
+      "id": "codegeex",
+      "abuz_score": 70,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2133
     },
     {
       "name": "CodeScene",
@@ -1773,7 +2148,12 @@
       "priority": 92,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "codescene"
+      "id": "codescene",
+      "abuz_score": 66,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 1900
     },
     {
       "name": "Coggle",
@@ -1796,7 +2176,12 @@
       "priority": 92,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "coggle"
+      "id": "coggle",
+      "abuz_score": 70,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 1685
     },
     {
       "name": "Collimate AI",
@@ -1819,7 +2204,12 @@
       "priority": 92,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "collimate-ai"
+      "id": "collimate-ai",
+      "abuz_score": 60,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 1728
     },
     {
       "name": "Coze",
@@ -1842,7 +2232,12 @@
       "priority": 92,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "coze"
+      "id": "coze",
+      "abuz_score": 66,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 1756
     },
     {
       "name": "Dedalus Labs",
@@ -1865,7 +2260,12 @@
       "priority": 92,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "dedalus-labs"
+      "id": "dedalus-labs",
+      "abuz_score": 66,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2417
     },
     {
       "name": "Diffblue Cover",
@@ -1888,7 +2288,12 @@
       "priority": 92,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "diffblue-cover"
+      "id": "diffblue-cover",
+      "abuz_score": 66,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2042
     },
     {
       "name": "Dokie AI",
@@ -1911,7 +2316,12 @@
       "priority": 92,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "dokie-ai"
+      "id": "dokie-ai",
+      "abuz_score": 62,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2655
     },
     {
       "name": "Elicit",
@@ -1934,7 +2344,12 @@
       "priority": 92,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "elicit"
+      "id": "elicit",
+      "abuz_score": 61,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 4698
     },
     {
       "name": "Ellipsis",
@@ -1957,7 +2372,12 @@
       "priority": 92,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "ellipsis"
+      "id": "ellipsis",
+      "abuz_score": 66,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 3159
     },
     {
       "name": "Entire",
@@ -1980,7 +2400,12 @@
       "priority": 92,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "entire"
+      "id": "entire",
+      "abuz_score": 66,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2918
     },
     {
       "name": "EverMind (EverOS / EverMe)",
@@ -2003,7 +2428,12 @@
       "priority": 92,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "evermind-everos-everme"
+      "id": "evermind-everos-everme",
+      "abuz_score": 56,
+      "abuz_grade": "C",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 3052
     },
     {
       "name": "FastMCP Gateway",
@@ -2026,7 +2456,12 @@
       "priority": 92,
       "http_status": 403,
       "verified_at": "2027-01-01",
-      "id": "fastmcp-gateway"
+      "id": "fastmcp-gateway",
+      "abuz_score": 48,
+      "abuz_grade": "C",
+      "audit_status": "waf_403",
+      "api_probe_status": "",
+      "latency_ms": 1868
     },
     {
       "name": "Fitten Code",
@@ -2049,7 +2484,12 @@
       "priority": 92,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "fitten-code"
+      "id": "fitten-code",
+      "abuz_score": 70,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 1781
     },
     {
       "name": "Flowise",
@@ -2072,7 +2512,12 @@
       "priority": 92,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "flowise"
+      "id": "flowise",
+      "abuz_score": 74,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2038
     },
     {
       "name": "ForgeCode",
@@ -2095,7 +2540,12 @@
       "priority": 92,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "forgecode"
+      "id": "forgecode",
+      "abuz_score": 74,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 1863
     },
     {
       "name": "GPT Researcher",
@@ -2118,7 +2568,12 @@
       "priority": 92,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "gpt-researcher"
+      "id": "gpt-researcher",
+      "abuz_score": 74,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 1979
     },
     {
       "name": "HARPA AI",
@@ -2141,7 +2596,12 @@
       "priority": 92,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "harpa-ai"
+      "id": "harpa-ai",
+      "abuz_score": 74,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2199
     },
     {
       "name": "Hermes Agent (Nous Research)",
@@ -2164,7 +2624,12 @@
       "priority": 92,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "hermes-agent-nous-research"
+      "id": "hermes-agent-nous-research",
+      "abuz_score": 74,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2222
     },
     {
       "name": "Hindsight",
@@ -2187,7 +2652,12 @@
       "priority": 92,
       "http_status": 403,
       "verified_at": "2027-01-01",
-      "id": "hindsight"
+      "id": "hindsight",
+      "abuz_score": 42,
+      "abuz_grade": "D",
+      "audit_status": "waf_403",
+      "api_probe_status": "",
+      "latency_ms": 2049
     },
     {
       "name": "Hypersetai",
@@ -2210,7 +2680,12 @@
       "priority": 92,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "hypersetai"
+      "id": "hypersetai",
+      "abuz_score": 60,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2433
     },
     {
       "name": "Inbox Zero",
@@ -2233,7 +2708,12 @@
       "priority": 92,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "inbox-zero"
+      "id": "inbox-zero",
+      "abuz_score": 74,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2242
     },
     {
       "name": "Intelligence.ai",
@@ -2256,7 +2736,12 @@
       "priority": 92,
       "http_status": 403,
       "verified_at": "2027-01-01",
-      "id": "intelligence-ai"
+      "id": "intelligence-ai",
+      "abuz_score": 42,
+      "abuz_grade": "D",
+      "audit_status": "waf_403",
+      "api_probe_status": "",
+      "latency_ms": 1952
     },
     {
       "name": "Juice-1",
@@ -2279,7 +2764,12 @@
       "priority": 92,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "juice-1"
+      "id": "juice-1",
+      "abuz_score": 56,
+      "abuz_grade": "C",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2571
     },
     {
       "name": "Keploy",
@@ -2302,7 +2792,12 @@
       "priority": 92,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "keploy"
+      "id": "keploy",
+      "abuz_score": 70,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2746
     },
     {
       "name": "Kerf",
@@ -2325,7 +2820,12 @@
       "priority": 92,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "kerf"
+      "id": "kerf",
+      "abuz_score": 60,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 1840
     },
     {
       "name": "Kestra",
@@ -2348,7 +2848,12 @@
       "priority": 92,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "kestra"
+      "id": "kestra",
+      "abuz_score": 70,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 3129
     },
     {
       "name": "KeyShift AI",
@@ -2371,7 +2876,12 @@
       "priority": 92,
       "http_status": 403,
       "verified_at": "2027-01-01",
-      "id": "keyshift-ai"
+      "id": "keyshift-ai",
+      "abuz_score": 52,
+      "abuz_grade": "C",
+      "audit_status": "waf_403",
+      "api_probe_status": "",
+      "latency_ms": 2072
     },
     {
       "name": "Klavis AI",
@@ -2394,7 +2904,12 @@
       "priority": 92,
       "http_status": 403,
       "verified_at": "2027-01-01",
-      "id": "klavis-ai"
+      "id": "klavis-ai",
+      "abuz_score": 48,
+      "abuz_grade": "C",
+      "audit_status": "waf_403",
+      "api_probe_status": "",
+      "latency_ms": 1738
     },
     {
       "name": "Kodus (Kody AI)",
@@ -2417,7 +2932,12 @@
       "priority": 92,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "kodus-kody-ai"
+      "id": "kodus-kody-ai",
+      "abuz_score": 60,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2015
     },
     {
       "name": "Langflow",
@@ -2440,7 +2960,12 @@
       "priority": 92,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "langflow"
+      "id": "langflow",
+      "abuz_score": 65,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 5006
     },
     {
       "name": "Leap.new",
@@ -2463,7 +2988,12 @@
       "priority": 92,
       "http_status": 403,
       "verified_at": "2027-01-01",
-      "id": "leap-new"
+      "id": "leap-new",
+      "abuz_score": 48,
+      "abuz_grade": "C",
+      "audit_status": "waf_403",
+      "api_probe_status": "",
+      "latency_ms": 1801
     },
     {
       "name": "Make",
@@ -2486,7 +3016,12 @@
       "priority": 92,
       "http_status": 403,
       "verified_at": "2027-01-01",
-      "id": "make"
+      "id": "make",
+      "abuz_score": 48,
+      "abuz_grade": "C",
+      "audit_status": "waf_403",
+      "api_probe_status": "",
+      "latency_ms": 2087
     },
     {
       "name": "Manufact Cloud",
@@ -2509,7 +3044,12 @@
       "priority": 92,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "manufact-cloud"
+      "id": "manufact-cloud",
+      "abuz_score": 58,
+      "abuz_grade": "C",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2972
     },
     {
       "name": "MCPHosting.io",
@@ -2532,7 +3072,12 @@
       "priority": 92,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "mcphosting-io"
+      "id": "mcphosting-io",
+      "abuz_score": 66,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2266
     },
     {
       "name": "Mel",
@@ -2555,7 +3100,12 @@
       "priority": 92,
       "http_status": 403,
       "verified_at": "2027-01-01",
-      "id": "mel"
+      "id": "mel",
+      "abuz_score": 52,
+      "abuz_grade": "C",
+      "audit_status": "waf_403",
+      "api_probe_status": "",
+      "latency_ms": 2011
     },
     {
       "name": "Mercury CLI",
@@ -2578,7 +3128,12 @@
       "priority": 92,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "mercury-cli"
+      "id": "mercury-cli",
+      "abuz_score": 74,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2315
     },
     {
       "name": "Mermaid Live",
@@ -2601,7 +3156,12 @@
       "priority": 92,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "mermaid-live"
+      "id": "mermaid-live",
+      "abuz_score": 74,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2386
     },
     {
       "name": "Midscene.js",
@@ -2624,7 +3184,12 @@
       "priority": 92,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "midscene-js"
+      "id": "midscene-js",
+      "abuz_score": 64,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2047
     },
     {
       "name": "Msty Studio",
@@ -2647,7 +3212,12 @@
       "priority": 92,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "msty-studio"
+      "id": "msty-studio",
+      "abuz_score": 70,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2551
     },
     {
       "name": "n8n",
@@ -2670,7 +3240,12 @@
       "priority": 92,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "n8n"
+      "id": "n8n",
+      "abuz_score": 70,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2671
     },
     {
       "name": "Napkin AI",
@@ -2693,7 +3268,12 @@
       "priority": 92,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "napkin-ai"
+      "id": "napkin-ai",
+      "abuz_score": 66,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2450
     },
     {
       "name": "NxCode",
@@ -2716,7 +3296,12 @@
       "priority": 92,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "nxcode"
+      "id": "nxcode",
+      "abuz_score": 62,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2691
     },
     {
       "name": "Obvious AI",
@@ -2739,7 +3324,12 @@
       "priority": 92,
       "http_status": 403,
       "verified_at": "2027-01-01",
-      "id": "obvious-ai"
+      "id": "obvious-ai",
+      "abuz_score": 42,
+      "abuz_grade": "D",
+      "audit_status": "waf_403",
+      "api_probe_status": "",
+      "latency_ms": 1903
     },
     {
       "name": "Octavius AI",
@@ -2762,7 +3352,12 @@
       "priority": 92,
       "http_status": 403,
       "verified_at": "2027-01-01",
-      "id": "octavius-ai"
+      "id": "octavius-ai",
+      "abuz_score": 42,
+      "abuz_grade": "D",
+      "audit_status": "waf_403",
+      "api_probe_status": "",
+      "latency_ms": 2041
     },
     {
       "name": "Oil UI",
@@ -2785,7 +3380,12 @@
       "priority": 92,
       "http_status": 403,
       "verified_at": "2027-01-01",
-      "id": "oil-ui"
+      "id": "oil-ui",
+      "abuz_score": 42,
+      "abuz_grade": "D",
+      "audit_status": "waf_403",
+      "api_probe_status": "",
+      "latency_ms": 2025
     },
     {
       "name": "Open Game Master",
@@ -2808,7 +3408,12 @@
       "priority": 92,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "open-game-master"
+      "id": "open-game-master",
+      "abuz_score": 60,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2454
     },
     {
       "name": "Open Interpreter",
@@ -2831,7 +3436,12 @@
       "priority": 92,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "open-interpreter"
+      "id": "open-interpreter",
+      "abuz_score": 74,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 1947
     },
     {
       "name": "OpenClaw",
@@ -2854,7 +3464,12 @@
       "priority": 92,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "openclaw"
+      "id": "openclaw",
+      "abuz_score": 70,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2833
     },
     {
       "name": "Orbi",
@@ -2877,7 +3492,12 @@
       "priority": 92,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "orbi"
+      "id": "orbi",
+      "abuz_score": 74,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2385
     },
     {
       "name": "Paradev",
@@ -2900,7 +3520,12 @@
       "priority": 92,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "paradev"
+      "id": "paradev",
+      "abuz_score": 66,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2881
     },
     {
       "name": "Paseo",
@@ -2923,7 +3548,12 @@
       "priority": 92,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "paseo"
+      "id": "paseo",
+      "abuz_score": 70,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2888
     },
     {
       "name": "Pi CLI",
@@ -2946,7 +3576,12 @@
       "priority": 92,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "pi-cli"
+      "id": "pi-cli",
+      "abuz_score": 66,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2401
     },
     {
       "name": "Pieces for Developers",
@@ -2969,7 +3604,12 @@
       "priority": 92,
       "http_status": 403,
       "verified_at": "2027-01-01",
-      "id": "pieces-for-developers"
+      "id": "pieces-for-developers",
+      "abuz_score": 56,
+      "abuz_grade": "C",
+      "audit_status": "waf_403",
+      "api_probe_status": "",
+      "latency_ms": 1926
     },
     {
       "name": "Pitch",
@@ -2992,7 +3632,12 @@
       "priority": 92,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "pitch"
+      "id": "pitch",
+      "abuz_score": 66,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2706
     },
     {
       "name": "ProxyAI",
@@ -3015,7 +3660,12 @@
       "priority": 92,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "proxyai"
+      "id": "proxyai",
+      "abuz_score": 70,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 3261
     },
     {
       "name": "PulseMCP",
@@ -3038,7 +3688,12 @@
       "priority": 92,
       "http_status": 403,
       "verified_at": "2027-01-01",
-      "id": "pulsemcp"
+      "id": "pulsemcp",
+      "abuz_score": 48,
+      "abuz_grade": "C",
+      "audit_status": "waf_403",
+      "api_probe_status": "",
+      "latency_ms": 2929
     },
     {
       "name": "Pydantic AI",
@@ -3061,7 +3716,12 @@
       "priority": 92,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "pydantic-ai"
+      "id": "pydantic-ai",
+      "abuz_score": 70,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2549
     },
     {
       "name": "Render Anything",
@@ -3084,7 +3744,12 @@
       "priority": 92,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "render-anything"
+      "id": "render-anything",
+      "abuz_score": 56,
+      "abuz_grade": "C",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2821
     },
     {
       "name": "Replicas",
@@ -3107,7 +3772,12 @@
       "priority": 92,
       "http_status": 403,
       "verified_at": "2027-01-01",
-      "id": "replicas"
+      "id": "replicas",
+      "abuz_score": 42,
+      "abuz_grade": "D",
+      "audit_status": "waf_403",
+      "api_probe_status": "",
+      "latency_ms": 2472
     },
     {
       "name": "Retool (Agents & Workflows)",
@@ -3130,7 +3800,12 @@
       "priority": 92,
       "http_status": 403,
       "verified_at": "2027-01-01",
-      "id": "retool-agents-workflows"
+      "id": "retool-agents-workflows",
+      "abuz_score": 52,
+      "abuz_grade": "C",
+      "audit_status": "waf_403",
+      "api_probe_status": "",
+      "latency_ms": 2469
     },
     {
       "name": "Rio Terminal",
@@ -3153,7 +3828,12 @@
       "priority": 92,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "rio-terminal"
+      "id": "rio-terminal",
+      "abuz_score": 64,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2327
     },
     {
       "name": "Robin Review",
@@ -3176,7 +3856,12 @@
       "priority": 92,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "robin-review"
+      "id": "robin-review",
+      "abuz_score": 70,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2591
     },
     {
       "name": "Roomote (Roo Code)",
@@ -3199,7 +3884,12 @@
       "priority": 92,
       "http_status": 403,
       "verified_at": "2027-01-01",
-      "id": "roomote-roo-code"
+      "id": "roomote-roo-code",
+      "abuz_score": 56,
+      "abuz_grade": "C",
+      "audit_status": "waf_403",
+      "api_probe_status": "",
+      "latency_ms": 2456
     },
     {
       "name": "Sellbird",
@@ -3222,7 +3912,12 @@
       "priority": 92,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "sellbird"
+      "id": "sellbird",
+      "abuz_score": 60,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 3106
     },
     {
       "name": "Sinatra",
@@ -3245,7 +3940,12 @@
       "priority": 92,
       "http_status": 403,
       "verified_at": "2027-01-01",
-      "id": "sinatra"
+      "id": "sinatra",
+      "abuz_score": 52,
+      "abuz_grade": "C",
+      "audit_status": "waf_403",
+      "api_probe_status": "",
+      "latency_ms": 2462
     },
     {
       "name": "Skillselion",
@@ -3268,7 +3968,12 @@
       "priority": 92,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "skillselion"
+      "id": "skillselion",
+      "abuz_score": 56,
+      "abuz_grade": "C",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2950
     },
     {
       "name": "SlidesAI",
@@ -3291,7 +3996,12 @@
       "priority": 92,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "slidesai"
+      "id": "slidesai",
+      "abuz_score": 57,
+      "abuz_grade": "C",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 4116
     },
     {
       "name": "Snyk",
@@ -3314,7 +4024,12 @@
       "priority": 92,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "snyk"
+      "id": "snyk",
+      "abuz_score": 62,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2585
     },
     {
       "name": "SonarQube Cloud",
@@ -3337,7 +4052,12 @@
       "priority": 92,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "sonarqube-cloud"
+      "id": "sonarqube-cloud",
+      "abuz_score": 66,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 3729
     },
     {
       "name": "Stack AI",
@@ -3360,7 +4080,12 @@
       "priority": 92,
       "http_status": 403,
       "verified_at": "2027-01-01",
-      "id": "stack-ai"
+      "id": "stack-ai",
+      "abuz_score": 44,
+      "abuz_grade": "D",
+      "audit_status": "waf_403",
+      "api_probe_status": "",
+      "latency_ms": 2848
     },
     {
       "name": "Stanford STORM",
@@ -3383,7 +4108,12 @@
       "priority": 92,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "stanford-storm"
+      "id": "stanford-storm",
+      "abuz_score": 60,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 3010
     },
     {
       "name": "Stilla AI",
@@ -3406,7 +4136,12 @@
       "priority": 92,
       "http_status": 403,
       "verified_at": "2027-01-01",
-      "id": "stilla-ai"
+      "id": "stilla-ai",
+      "abuz_score": 42,
+      "abuz_grade": "D",
+      "audit_status": "waf_403",
+      "api_probe_status": "",
+      "latency_ms": 2188
     },
     {
       "name": "T3 Code",
@@ -3429,7 +4164,12 @@
       "priority": 92,
       "http_status": 403,
       "verified_at": "2027-01-01",
-      "id": "t3-code"
+      "id": "t3-code",
+      "abuz_score": 52,
+      "abuz_grade": "C",
+      "audit_status": "waf_403",
+      "api_probe_status": "",
+      "latency_ms": 2828
     },
     {
       "name": "Tabbit Browser",
@@ -3452,7 +4192,12 @@
       "priority": 92,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "tabbit-browser"
+      "id": "tabbit-browser",
+      "abuz_score": 62,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 3211
     },
     {
       "name": "Talyn",
@@ -3475,7 +4220,12 @@
       "priority": 92,
       "http_status": 403,
       "verified_at": "2027-01-01",
-      "id": "talyn"
+      "id": "talyn",
+      "abuz_score": 52,
+      "abuz_grade": "C",
+      "audit_status": "waf_403",
+      "api_probe_status": "",
+      "latency_ms": 2441
     },
     {
       "name": "Taskade Genesis",
@@ -3498,7 +4248,12 @@
       "priority": 92,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "taskade-genesis"
+      "id": "taskade-genesis",
+      "abuz_score": 62,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 3133
     },
     {
       "name": "Tempo",
@@ -3521,7 +4276,12 @@
       "priority": 92,
       "http_status": 403,
       "verified_at": "2027-01-01",
-      "id": "tempo"
+      "id": "tempo",
+      "abuz_score": 48,
+      "abuz_grade": "C",
+      "audit_status": "waf_403",
+      "api_probe_status": "",
+      "latency_ms": 2830
     },
     {
       "name": "Tensorwire",
@@ -3544,7 +4304,12 @@
       "priority": 92,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "tensorwire"
+      "id": "tensorwire",
+      "abuz_score": 66,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 3028
     },
     {
       "name": "tldraw",
@@ -3567,7 +4332,12 @@
       "priority": 92,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "tldraw"
+      "id": "tldraw",
+      "abuz_score": 70,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2920
     },
     {
       "name": "Traycer",
@@ -3590,7 +4360,12 @@
       "priority": 92,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "traycer"
+      "id": "traycer",
+      "abuz_score": 66,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2524
     },
     {
       "name": "Trickle",
@@ -3613,7 +4388,12 @@
       "priority": 92,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "trickle"
+      "id": "trickle",
+      "abuz_score": 62,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 3921
     },
     {
       "name": "Trivy",
@@ -3636,7 +4416,12 @@
       "priority": 92,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "trivy"
+      "id": "trivy",
+      "abuz_score": 70,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2917
     },
     {
       "name": "Twinny",
@@ -3659,7 +4444,12 @@
       "priority": 92,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "twinny"
+      "id": "twinny",
+      "abuz_score": 70,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2670
     },
     {
       "name": "Vellum Assistant",
@@ -3682,7 +4472,12 @@
       "priority": 92,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "vellum-assistant"
+      "id": "vellum-assistant",
+      "abuz_score": 70,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2414
     },
     {
       "name": "Vercel Labs agent-desktop",
@@ -3705,7 +4500,12 @@
       "priority": 92,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "vercel-labs-agent-desktop"
+      "id": "vercel-labs-agent-desktop",
+      "abuz_score": 70,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2980
     },
     {
       "name": "Vida",
@@ -3728,7 +4528,12 @@
       "priority": 92,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "vida"
+      "id": "vida",
+      "abuz_score": 62,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 3360
     },
     {
       "name": "Void",
@@ -3751,7 +4556,12 @@
       "priority": 92,
       "http_status": 403,
       "verified_at": "2027-01-01",
-      "id": "void"
+      "id": "void",
+      "abuz_score": 48,
+      "abuz_grade": "C",
+      "audit_status": "waf_403",
+      "api_probe_status": "",
+      "latency_ms": 2468
     },
     {
       "name": "VoltAgent & VoltOps",
@@ -3774,7 +4584,12 @@
       "priority": 92,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "voltagent-voltops"
+      "id": "voltagent-voltops",
+      "abuz_score": 62,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2973
     },
     {
       "name": "Wave Terminal",
@@ -3797,7 +4612,12 @@
       "priority": 92,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "wave-terminal"
+      "id": "wave-terminal",
+      "abuz_score": 70,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2910
     },
     {
       "name": "Whimsical",
@@ -3820,7 +4640,12 @@
       "priority": 92,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "whimsical"
+      "id": "whimsical",
+      "abuz_score": 66,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 3026
     },
     {
       "name": "Windmill",
@@ -3843,7 +4668,12 @@
       "priority": 92,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "windmill"
+      "id": "windmill",
+      "abuz_score": 70,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2977
     },
     {
       "name": "Workik",
@@ -3866,7 +4696,12 @@
       "priority": 92,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "workik"
+      "id": "workik",
+      "abuz_score": 66,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2808
     },
     {
       "name": "YouMind",
@@ -3889,7 +4724,12 @@
       "priority": 92,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "youmind"
+      "id": "youmind",
+      "abuz_score": 51,
+      "abuz_grade": "C",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 5945
     },
     {
       "name": "Zapier (Agents & MCP)",
@@ -3912,7 +4752,12 @@
       "priority": 92,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "zapier-agents-mcp"
+      "id": "zapier-agents-mcp",
+      "abuz_score": 57,
+      "abuz_grade": "C",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 4255
     },
     {
       "name": "Autohive",
@@ -3941,7 +4786,12 @@
       "priority": 85,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "autohive"
+      "id": "autohive",
+      "abuz_score": 66,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 3250
     },
     {
       "name": "Blink.new",
@@ -3970,7 +4820,12 @@
       "priority": 85,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "blink-new"
+      "id": "blink-new",
+      "abuz_score": 66,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 3233
     },
     {
       "name": "Capy (by Scrapybara)",
@@ -3999,7 +4854,12 @@
       "priority": 85,
       "http_status": 403,
       "verified_at": "2027-01-01",
-      "id": "capy-by-scrapybara"
+      "id": "capy-by-scrapybara",
+      "abuz_score": 48,
+      "abuz_grade": "C",
+      "audit_status": "waf_403",
+      "api_probe_status": "",
+      "latency_ms": 2644
     },
     {
       "name": "co.new (by Engine Labs)",
@@ -4028,7 +4888,12 @@
       "priority": 85,
       "http_status": 403,
       "verified_at": "2027-01-01",
-      "id": "co-new-by-engine-labs"
+      "id": "co-new-by-engine-labs",
+      "abuz_score": 44,
+      "abuz_grade": "D",
+      "audit_status": "waf_403",
+      "api_probe_status": "",
+      "latency_ms": 2652
     },
     {
       "name": "Codex CLI",
@@ -4057,7 +4922,12 @@
       "priority": 85,
       "http_status": 403,
       "verified_at": "2027-01-01",
-      "id": "codex-cli"
+      "id": "codex-cli",
+      "abuz_score": 42,
+      "abuz_grade": "D",
+      "audit_status": "waf_403",
+      "api_probe_status": "",
+      "latency_ms": 2604
     },
     {
       "name": "Command Code",
@@ -4086,7 +4956,12 @@
       "priority": 85,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "command-code"
+      "id": "command-code",
+      "abuz_score": 62,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 3290
     },
     {
       "name": "Cubic",
@@ -4111,7 +4986,12 @@
       "priority": 85,
       "http_status": 403,
       "verified_at": "2027-01-01",
-      "id": "cubic"
+      "id": "cubic",
+      "abuz_score": 48,
+      "abuz_grade": "C",
+      "audit_status": "waf_403",
+      "api_probe_status": "",
+      "latency_ms": 2507
     },
     {
       "name": "Delta & Zed",
@@ -4137,7 +5017,12 @@
       "priority": 85,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "delta-zed"
+      "id": "delta-zed",
+      "abuz_score": 66,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 3425
     },
     {
       "name": "Emergent",
@@ -4163,7 +5048,12 @@
       "priority": 85,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "emergent"
+      "id": "emergent",
+      "abuz_score": 62,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2851
     },
     {
       "name": "GitHub Models API",
@@ -4186,7 +5076,12 @@
       "priority": 85,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "github-models-api"
+      "id": "github-models-api",
+      "abuz_score": 62,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2842
     },
     {
       "name": "Greptile (v6)",
@@ -4213,7 +5108,12 @@
       "priority": 85,
       "http_status": 403,
       "verified_at": "2027-01-01",
-      "id": "greptile-v6"
+      "id": "greptile-v6",
+      "abuz_score": 42,
+      "abuz_grade": "D",
+      "audit_status": "waf_403",
+      "api_probe_status": "",
+      "latency_ms": 2440
     },
     {
       "name": "JetBrains AI / Junie (JetBrains Air & Junie CLI)",
@@ -4242,7 +5142,12 @@
       "priority": 85,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "jetbrains-ai-junie-jetbrains-air-junie-cli"
+      "id": "jetbrains-ai-junie-jetbrains-air-junie-cli",
+      "abuz_score": 66,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2236
     },
     {
       "name": "Kombai",
@@ -4271,7 +5176,12 @@
       "priority": 85,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "kombai"
+      "id": "kombai",
+      "abuz_score": 62,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2762
     },
     {
       "name": "Macaly (by Langtail)",
@@ -4299,7 +5209,12 @@
       "priority": 85,
       "http_status": 403,
       "verified_at": "2027-01-01",
-      "id": "macaly-by-langtail"
+      "id": "macaly-by-langtail",
+      "abuz_score": 48,
+      "abuz_grade": "C",
+      "audit_status": "waf_403",
+      "api_probe_status": "",
+      "latency_ms": 2337
     },
     {
       "name": "Meku.dev",
@@ -4328,7 +5243,12 @@
       "priority": 85,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "meku-dev"
+      "id": "meku-dev",
+      "abuz_score": 66,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2469
     },
     {
       "name": "Mistral Vibe CLI",
@@ -4356,7 +5276,12 @@
       "priority": 85,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "mistral-vibe-cli"
+      "id": "mistral-vibe-cli",
+      "abuz_score": 66,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2395
     },
     {
       "name": "OpenHands Cloud (+ micro1 Credit Program)",
@@ -4385,7 +5310,12 @@
       "priority": 85,
       "http_status": 403,
       "verified_at": "2027-01-01",
-      "id": "openhands-cloud-micro1-credit-program"
+      "id": "openhands-cloud-micro1-credit-program",
+      "abuz_score": 36,
+      "abuz_grade": "D",
+      "audit_status": "waf_403",
+      "api_probe_status": "",
+      "latency_ms": 2305
     },
     {
       "name": "Orthex",
@@ -4414,7 +5344,12 @@
       "priority": 85,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "orthex"
+      "id": "orthex",
+      "abuz_score": 62,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 3091
     },
     {
       "name": "Perch AI (Perch Code / Flock)",
@@ -4443,7 +5378,12 @@
       "priority": 85,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "perch-ai-perch-code-flock"
+      "id": "perch-ai-perch-code-flock",
+      "abuz_score": 70,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2105
     },
     {
       "name": "ProductOS",
@@ -4472,7 +5412,12 @@
       "priority": 85,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "productos"
+      "id": "productos",
+      "abuz_score": 60,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2127
     },
     {
       "name": "Radius + Pi (by Earendil)",
@@ -4501,7 +5446,12 @@
       "priority": 85,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "radius-pi-by-earendil"
+      "id": "radius-pi-by-earendil",
+      "abuz_score": 62,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2703
     },
     {
       "name": "Vibecode",
@@ -4528,7 +5478,12 @@
       "priority": 85,
       "http_status": 403,
       "verified_at": "2027-01-01",
-      "id": "vibecode"
+      "id": "vibecode",
+      "abuz_score": 48,
+      "abuz_grade": "C",
+      "audit_status": "waf_403",
+      "api_probe_status": "",
+      "latency_ms": 2455
     },
     {
       "name": "WorkBuddy Code (formerly CodeBuddy)",
@@ -4557,7 +5512,12 @@
       "priority": 85,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "workbuddy-code-formerly-codebuddy"
+      "id": "workbuddy-code-formerly-codebuddy",
+      "abuz_score": 62,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2737
     },
     {
       "name": "Workshop AI (formerly Memex)",
@@ -4585,7 +5545,12 @@
       "priority": 85,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "workshop-ai-formerly-memex"
+      "id": "workshop-ai-formerly-memex",
+      "abuz_score": 62,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2593
     },
     {
       "name": "Atlarix",
@@ -4611,7 +5576,12 @@
       "priority": 85,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "atlarix"
+      "id": "atlarix",
+      "abuz_score": 44,
+      "abuz_grade": "D",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2925
     },
     {
       "name": "CLōD (Canada)",
@@ -4639,7 +5609,12 @@
       "priority": 85,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "cl-d-canada"
+      "id": "cl-d-canada",
+      "abuz_score": 51,
+      "abuz_grade": "C",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2346
     },
     {
       "name": "CodingFleet",
@@ -4668,7 +5643,12 @@
       "priority": 85,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "codingfleet"
+      "id": "codingfleet",
+      "abuz_score": 46,
+      "abuz_grade": "C",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2292
     },
     {
       "name": "Eigent AI",
@@ -4697,7 +5677,12 @@
       "priority": 85,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "eigent-ai"
+      "id": "eigent-ai",
+      "abuz_score": 38,
+      "abuz_grade": "D",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 3107
     },
     {
       "name": "Flowith 3.0",
@@ -4726,7 +5711,12 @@
       "priority": 85,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "flowith-3-0"
+      "id": "flowith-3-0",
+      "abuz_score": 38,
+      "abuz_grade": "D",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 3318
     },
     {
       "name": "OxCode (Oxy Labs)",
@@ -4751,7 +5741,12 @@
       "priority": 85,
       "http_status": 403,
       "verified_at": "2027-01-01",
-      "id": "oxcode-oxy-labs"
+      "id": "oxcode-oxy-labs",
+      "abuz_score": 26,
+      "abuz_grade": "D",
+      "audit_status": "waf_403",
+      "api_probe_status": "",
+      "latency_ms": 2548
     },
     {
       "name": "Qwen Code CLI",
@@ -4780,7 +5775,12 @@
       "priority": 85,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "qwen-code-cli"
+      "id": "qwen-code-cli",
+      "abuz_score": 44,
+      "abuz_grade": "D",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2840
     },
     {
       "name": "Sim (Sim Studio)",
@@ -4809,7 +5809,12 @@
       "priority": 85,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "sim-sim-studio"
+      "id": "sim-sim-studio",
+      "abuz_score": 44,
+      "abuz_grade": "D",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2730
     },
     {
       "name": "Tembo",
@@ -4837,7 +5842,12 @@
       "priority": 85,
       "http_status": 403,
       "verified_at": "2027-01-01",
-      "id": "tembo"
+      "id": "tembo",
+      "abuz_score": 34,
+      "abuz_grade": "D",
+      "audit_status": "waf_403",
+      "api_probe_status": "",
+      "latency_ms": 2493
     },
     {
       "name": "Warp Terminal AI & Warp Agent CLI",
@@ -4866,7 +5876,12 @@
       "priority": 85,
       "http_status": 403,
       "verified_at": "2027-01-01",
-      "id": "warp-terminal-ai-warp-agent-cli"
+      "id": "warp-terminal-ai-warp-agent-cli",
+      "abuz_score": 30,
+      "abuz_grade": "D",
+      "audit_status": "waf_403",
+      "api_probe_status": "",
+      "latency_ms": 2442
     },
     {
       "name": "Whiteboard (YC W26)",
@@ -4891,7 +5906,12 @@
       "priority": 85,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "whiteboard-yc-w26"
+      "id": "whiteboard-yc-w26",
+      "abuz_score": 44,
+      "abuz_grade": "D",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2688
     },
     {
       "name": "Autohand Code",
@@ -4914,7 +5934,12 @@
       "priority": 75,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "autohand-code"
+      "id": "autohand-code",
+      "abuz_score": 56,
+      "abuz_grade": "C",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 3326
     },
     {
       "name": "CCode",
@@ -4937,7 +5962,12 @@
       "priority": 75,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "ccode"
+      "id": "ccode",
+      "abuz_score": 62,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2694
     },
     {
       "name": "Cline",
@@ -4960,7 +5990,12 @@
       "priority": 75,
       "http_status": 403,
       "verified_at": "2027-01-01",
-      "id": "cline"
+      "id": "cline",
+      "abuz_score": 48,
+      "abuz_grade": "C",
+      "audit_status": "waf_403",
+      "api_probe_status": "",
+      "latency_ms": 2338
     },
     {
       "name": "Codacy",
@@ -4983,7 +6018,12 @@
       "priority": 75,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "codacy"
+      "id": "codacy",
+      "abuz_score": 56,
+      "abuz_grade": "C",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2601
     },
     {
       "name": "CodeAnt AI",
@@ -5006,7 +6046,12 @@
       "priority": 75,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "codeant-ai"
+      "id": "codeant-ai",
+      "abuz_score": 62,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 3466
     },
     {
       "name": "CodeGPT",
@@ -5029,7 +6074,12 @@
       "priority": 75,
       "http_status": 403,
       "verified_at": "2027-01-01",
-      "id": "codegpt"
+      "id": "codegpt",
+      "abuz_score": 48,
+      "abuz_grade": "C",
+      "audit_status": "waf_403",
+      "api_probe_status": "",
+      "latency_ms": 2189
     },
     {
       "name": "DeepSource",
@@ -5052,7 +6102,12 @@
       "priority": 75,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "deepsource"
+      "id": "deepsource",
+      "abuz_score": 62,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 3218
     },
     {
       "name": "Destiny",
@@ -5075,7 +6130,12 @@
       "priority": 75,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "destiny"
+      "id": "destiny",
+      "abuz_score": 51,
+      "abuz_grade": "C",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 4054
     },
     {
       "name": "Google Jules",
@@ -5098,7 +6158,12 @@
       "priority": 75,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "google-jules"
+      "id": "google-jules",
+      "abuz_score": 56,
+      "abuz_grade": "C",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2635
     },
     {
       "name": "HeyDeer",
@@ -5121,7 +6186,12 @@
       "priority": 75,
       "http_status": 403,
       "verified_at": "2027-01-01",
-      "id": "heydeer"
+      "id": "heydeer",
+      "abuz_score": 44,
+      "abuz_grade": "D",
+      "audit_status": "waf_403",
+      "api_probe_status": "",
+      "latency_ms": 3622
     },
     {
       "name": "MySpec",
@@ -5144,7 +6214,12 @@
       "priority": 75,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "myspec"
+      "id": "myspec",
+      "abuz_score": 56,
+      "abuz_grade": "C",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 3624
     },
     {
       "name": "Octopus22",
@@ -5167,7 +6242,12 @@
       "priority": 75,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "octopus22"
+      "id": "octopus22",
+      "abuz_score": 56,
+      "abuz_grade": "C",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 3766
     },
     {
       "name": "Qoder CN (formerly Lingma)",
@@ -5190,7 +6270,12 @@
       "priority": 75,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "qoder-cn-formerly-lingma"
+      "id": "qoder-cn-formerly-lingma",
+      "abuz_score": 57,
+      "abuz_grade": "C",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 4119
     },
     {
       "name": "Qodo",
@@ -5213,7 +6298,12 @@
       "priority": 75,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "qodo"
+      "id": "qodo",
+      "abuz_score": 56,
+      "abuz_grade": "C",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 3428
     },
     {
       "name": "Replit",
@@ -5236,7 +6326,12 @@
       "priority": 75,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "replit"
+      "id": "replit",
+      "abuz_score": 56,
+      "abuz_grade": "C",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 3684
     },
     {
       "name": "Sourcery",
@@ -5259,7 +6354,12 @@
       "priority": 75,
       "http_status": 403,
       "verified_at": "2027-01-01",
-      "id": "sourcery"
+      "id": "sourcery",
+      "abuz_score": 44,
+      "abuz_grade": "D",
+      "audit_status": "waf_403",
+      "api_probe_status": "",
+      "latency_ms": 3174
     },
     {
       "name": "TheGitAI",
@@ -5282,7 +6382,12 @@
       "priority": 75,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "thegitai"
+      "id": "thegitai",
+      "abuz_score": 62,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 3714
     },
     {
       "name": "Viktor Code free plan",
@@ -5305,7 +6410,12 @@
       "priority": 75,
       "http_status": 403,
       "verified_at": "2027-01-01",
-      "id": "viktor-code-free-plan"
+      "id": "viktor-code-free-plan",
+      "abuz_score": 48,
+      "abuz_grade": "C",
+      "audit_status": "waf_403",
+      "api_probe_status": "",
+      "latency_ms": 2946
     },
     {
       "name": "AtomCode",
@@ -5328,7 +6438,12 @@
       "priority": 55,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "atomcode"
+      "id": "atomcode",
+      "abuz_score": 51,
+      "abuz_grade": "C",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 4089
     },
     {
       "name": "Graphite",
@@ -5351,7 +6466,823 @@
       "priority": 55,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "graphite"
+      "id": "graphite",
+      "abuz_score": 56,
+      "abuz_grade": "C",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 3359
+    },
+    {
+      "id": "junior",
+      "name": "Junior",
+      "department": "03-coding-agents-ide",
+      "subcat": "app-builders-and-review",
+      "tier": "trial",
+      "url": "https://junior.so/",
+      "api_base": "",
+      "anthropic_base": "",
+      "free_offer": "Autonomous Viktor-class AI coworker for Slack and Microsoft Teams with 3,000+ integrations, own inbox/browser/computer, and approval gates: $100 free trial credit on signup (no card)",
+      "free_offer_ru": "Автономный AI-сотрудник класса Viktor для Slack и Microsoft Teams с 3 000+ интеграций, собственным браузером/почтой и аппрувами: $100 бесплатных кредитов при старте без карты",
+      "limits": "$100 free credit (limited-time trial), 1 Junior agent, 3 concurrent sessions, Claude Sonnet, Slack or Microsoft Teams integration, no credit card",
+      "signup": "oauth",
+      "card_required": false,
+      "openai_compatible": false,
+      "anthropic_compatible": false,
+      "models_sample": [
+        "claude-sonnet"
+      ],
+      "caveat": "One free trial per workspace or business domain, granted automatically when connecting Slack or Microsoft Teams; trial is limited to Claude Sonnet and 1 Junior before Standard ($100/mo).",
+      "flagship": true,
+      "stars": 0,
+      "http_status": 200,
+      "verified_at": "2027-01-01",
+      "abuz_score": 71,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 3352
+    },
+    {
+      "id": "heybob",
+      "name": "HeyBob",
+      "department": "03-coding-agents-ide",
+      "subcat": "app-builders-and-review",
+      "tier": "trial",
+      "url": "https://heybob.ai/pricing",
+      "api_base": "",
+      "anthropic_base": "",
+      "free_offer": "Autonomous AI employee in Slack and native macOS/Windows/Linux desktop app connecting 3,200+ tools with botless meeting notes and approval cards: start free with $100 of work on signup",
+      "free_offer_ru": "Автономный AI-сотрудник в Slack и десктопном приложении (macOS/Windows/Linux) с 3 200+ интеграций и заметками встреч без бота: $100 бесплатной работы на старте",
+      "limits": "$100 free trial work credits (14-day window), Slack + desktop app, Gmail/Calendar/HubSpot/Notion/Linear/GitHub + 3,200+ tools, hard spend caps, free reruns on mistakes",
+      "signup": "oauth",
+      "card_required": false,
+      "openai_compatible": false,
+      "anthropic_compatible": false,
+      "models_sample": [],
+      "caveat": "Trial credits must be used within 14 days; paid Flex workspace plans start at $75/mo (40,000 shared credits, no per-seat fee); Microsoft Teams chat support is still listed as coming soon.",
+      "flagship": true,
+      "stars": 0,
+      "http_status": 200,
+      "verified_at": "2027-01-01",
+      "abuz_score": 71,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 3444
+    },
+    {
+      "id": "hops",
+      "name": "Hops",
+      "department": "03-coding-agents-ide",
+      "subcat": "app-builders-and-review",
+      "tier": "trial",
+      "url": "https://www.hops.ai/pricing",
+      "api_base": "",
+      "anthropic_base": "",
+      "free_offer": "Collaborative AI coworker workspace (@Hops) across chat, docs, slides, tables, and scheduled automations: $0/user/month Pay-as-you-go plan with 20,000 free credits ($20 value) and unlimited teammates",
+      "free_offer_ru": "Командный AI-сотрудник (@Hops) для чата, документов, слайдов, таблиц и расписаний: тариф $0/пользователь/мес с 20 000 бесплатных кредитов (эквивалент $20) и безлимитом участников",
+      "limits": "20,000 free starter credits ($20 top-up equivalent), $0/user/mo seat fee, unlimited teammates, scheduled automations, featured integrations, 5 GB storage, no credit card",
+      "signup": "email",
+      "card_required": false,
+      "openai_compatible": false,
+      "anthropic_compatible": false,
+      "models_sample": [],
+      "caveat": "Free starter credits are a one-time grant (top-ups cost $20 per 20,000 credits, valid 12 months); event-based automations and the full 2,000+ integration library require Team AI ($200/mo) or Enterprise.",
+      "flagship": true,
+      "stars": 0,
+      "http_status": 200,
+      "verified_at": "2027-01-01",
+      "abuz_score": 53,
+      "abuz_grade": "C",
+      "audit_status": "waf_403",
+      "api_probe_status": "",
+      "latency_ms": 2787
+    },
+    {
+      "id": "openbot-copilotkit",
+      "name": "OpenBot (by CopilotKit)",
+      "department": "03-coding-agents-ide",
+      "subcat": "app-builders-and-review",
+      "tier": "permanent",
+      "url": "https://open.bot/pricing",
+      "api_base": "",
+      "anthropic_base": "",
+      "free_offer": "Self-hostable AI coworker workspace by CopilotKit with browser use, MCP tools, routines, and approvals: always-free desktop app (macOS/Windows) plus first 500 completed runs free in OpenBot Cloud",
+      "free_offer_ru": "Платформа AI-сотрудников OpenBot от CopilotKit с браузером, MCP, рутинами и аппрувами: бесплатное десктоп-приложение навсегда и первые 500 выполненных запусков бесплатно в OpenBot Cloud",
+      "limits": "Always-free local desktop app (macOS/Windows), first 500 completed runs free in OpenBot Cloud, custom bots, routines, MCP tools, browser use, no credit card",
+      "signup": "email",
+      "card_required": false,
+      "openai_compatible": false,
+      "anthropic_compatible": false,
+      "models_sample": [],
+      "caveat": "Local desktop app is single-user (bring your own model provider keys); OpenBot Cloud beyond 500 free runs and multi-user Team features start at $5/active user/mo.",
+      "flagship": true,
+      "stars": 0,
+      "http_status": 200,
+      "verified_at": "2027-01-01",
+      "abuz_score": 49,
+      "abuz_grade": "C",
+      "audit_status": "waf_403",
+      "api_probe_status": "",
+      "latency_ms": 2715
+    },
+    {
+      "id": "workpier",
+      "name": "WorkPier",
+      "department": "03-coding-agents-ide",
+      "subcat": "app-builders-and-review",
+      "tier": "trial",
+      "url": "https://workpier.ai/en/pricing",
+      "api_base": "",
+      "anthropic_base": "",
+      "free_offer": "Autonomous AI employee platform with shared company credit balance and app connectors: $0 Basic free plan with 1,000 free credits to start (~50 tasks) and no credit card required",
+      "free_offer_ru": "Платформа автономных AI-сотрудников с общим балансом компании и коннекторами: бесплатный тариф Basic с 1 000 кредитов на старте (~50 задач) без карты",
+      "limits": "1,000 free starter credits (~50 tasks), 500 credits/week velocity cap on Basic, unlimited role-based AI employees, no credit card, zero overage charges",
+      "signup": "email",
+      "card_required": false,
+      "openai_compatible": false,
+      "anthropic_compatible": false,
+      "models_sample": [],
+      "caveat": "Starter 1,000 credits do not refill monthly and Basic caps weekly spend at 500 credits/week (resets Monday 00:00 UTC); Pro is $49/mo for 3,000 monthly credits.",
+      "flagship": false,
+      "stars": 0,
+      "http_status": 200,
+      "verified_at": "2027-01-01",
+      "abuz_score": 66,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2980
+    },
+    {
+      "id": "town",
+      "name": "Town",
+      "department": "03-coding-agents-ide",
+      "subcat": "app-builders-and-review",
+      "tier": "renewable",
+      "url": "https://www.town.com/pricing",
+      "api_base": "",
+      "anthropic_base": "",
+      "free_offer": "Personal AI coworker ('Townie') working across email, Slack, WhatsApp, and Telegram with its own @town.com address: $0 forever plan (30 chat msgs/mo, all integrations, weekly briefing) plus 7-day free Pro trial",
+      "free_offer_ru": "Персональный AI-сотрудник («Townie») в почте, Slack, WhatsApp и Telegram: бесплатный тариф $0 навсегда (30 чатов/мес, все интеграции, дайджест) + 7-дневный триал Pro без карты",
+      "limits": "30 chat messages/month forever, email/Slack/WhatsApp/Telegram channels, all integrations, weekly morning briefing, plus 7-day free Pro trial on signup, no credit card",
+      "signup": "email",
+      "card_required": false,
+      "openai_compatible": false,
+      "anthropic_compatible": false,
+      "models_sample": [],
+      "caveat": "After the 7-day Pro trial, custom daily routines, auto-inbox triage, meeting briefings, and Town MCP agents require Starter ($15/mo) or Pro ($49/mo annual); Microsoft Teams is not natively integrated.",
+      "flagship": false,
+      "stars": 0,
+      "http_status": 200,
+      "verified_at": "2027-01-01",
+      "abuz_score": 62,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 3185
+    },
+    {
+      "id": "poke",
+      "name": "Poke",
+      "department": "03-coding-agents-ide",
+      "subcat": "app-builders-and-review",
+      "tier": "permanent",
+      "url": "https://poke.com/pricing",
+      "api_base": "",
+      "anthropic_base": "",
+      "free_offer": "Proactive personal AI coworker you text directly in Apple Messages, WhatsApp, and Telegram: $0/month Free Forever plan with email, calendar, and favorite app connectors and no credit card",
+      "free_offer_ru": "Проактивный AI-ассистент в iMessage, WhatsApp и Telegram: бесплатный тариф $0/мес навсегда без карты с подключением почты, календаря и рабочих приложений",
+      "limits": "$0/month free forever, Apple Messages/WhatsApp/Telegram access, email & calendar integration, app connectors, no credit card required",
+      "signup": "email",
+      "card_required": false,
+      "openai_compatible": false,
+      "anthropic_compatible": false,
+      "models_sample": [],
+      "caveat": "Frontier models for complex tasks, background real-time automations, and higher rate limits require Pro ($19/mo) or Ultra ($199/mo).",
+      "flagship": false,
+      "stars": 0,
+      "http_status": 200,
+      "verified_at": "2027-01-01",
+      "abuz_score": 44,
+      "abuz_grade": "D",
+      "audit_status": "waf_403",
+      "api_probe_status": "",
+      "latency_ms": 2801
+    },
+    {
+      "id": "rakazo",
+      "name": "Rakazo",
+      "department": "03-coding-agents-ide",
+      "subcat": "app-builders-and-review",
+      "tier": "oss",
+      "url": "https://github.com/elie222/rakazo",
+      "api_base": "",
+      "anthropic_base": "",
+      "free_offer": "Apache-2.0 open-source (12.8k+ stars) self-hosted Grok Bot / Viktor alternative for running a team of persistent AI coworkers, each with memory, routines, browser, terminal, desktop, and Slack/mobile apps",
+      "free_offer_ru": "Open-source (Apache-2.0, 12.8k+ звёзд) альтернатива Grok Bot и Viktor для запуска команды постоянных AI-сотрудников с памятью, рутинами, браузером, терминалом и Slack",
+      "limits": "100% free self-hosted under Apache-2.0 with unlimited AI teammates, BYOK/local models, web/macOS/iOS/Android/Slack clients (optional hosted cloud from $15/mo)",
+      "signup": "no_account",
+      "card_required": false,
+      "openai_compatible": false,
+      "anthropic_compatible": false,
+      "models_sample": [],
+      "caveat": "Self-hosting is free forever but requires your own machine/server and LLM API keys or local models; managed Rakazo Cloud is paid.",
+      "flagship": false,
+      "stars": 0,
+      "http_status": 200,
+      "verified_at": "2027-01-01",
+      "abuz_score": 70,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 3352
+    },
+    {
+      "id": "pullfrog",
+      "name": "Pullfrog",
+      "department": "03-coding-agents-ide",
+      "subcat": "app-builders-and-review",
+      "tier": "permanent",
+      "url": "https://pullfrog.com/",
+      "api_base": "",
+      "anthropic_base": "",
+      "free_offer": "Open-source, model-agnostic cloud coding & PR review agent running in GitHub Actions with built-in headless browser & git MCP: free unlimited runs on all public repos and personal private repos, plus free hosted model coverage for 1,000+ star OSS repos",
+      "free_offer_ru": "Open-source облачный кодинг-агент и PR-ревьюер в GitHub Actions со встроенным браузером и git MCP: безлимитные запуски на всех публичных и личных приватных репо бесплатно + оплата моделей для OSS >1 000 звёзд",
+      "limits": "Unlimited runs on unlimited public repos (all accounts) and personal private repos, BYOK/Claude/ChatGPT/Grok or zero-markup Pullfrog Router, 30-day no-card Org trial, free model coverage grant for OSS repos >1,000 stars",
+      "signup": "oauth",
+      "card_required": false,
+      "openai_compatible": false,
+      "anthropic_compatible": false,
+      "models_sample": [
+        "claude",
+        "codex",
+        "deepseek",
+        "gemini",
+        "grok"
+      ],
+      "caveat": "Model inference uses your own API key/subscription or Pullfrog Router at raw provider cost unless accepted into the >1,000-star OSS model-coverage program; private GitHub Organization repos require $30/mo flat per org.",
+      "flagship": true,
+      "stars": 0,
+      "http_status": 200,
+      "verified_at": "2027-01-01",
+      "abuz_score": 53,
+      "abuz_grade": "C",
+      "audit_status": "waf_403",
+      "api_probe_status": "",
+      "latency_ms": 2845
+    },
+    {
+      "id": "zuse",
+      "name": "Zuse",
+      "department": "03-coding-agents-ide",
+      "subcat": "cli-and-terminal",
+      "tier": "oss",
+      "url": "https://www.zuse.sh/pricing",
+      "api_base": "",
+      "anthropic_base": "",
+      "free_offer": "AGPL-3.0 open-source parallel coding agent workspace orchestrating Claude Code, Codex, Grok, Gemini CLI, and ACP agents across git worktrees with diff review and iOS companion: $0 free locally with zero token markup",
+      "free_offer_ru": "Open-source (AGPL-3.0) оркестратор параллельных кодинг-агентов (Claude Code, Codex, Grok, Gemini CLI, ACP) с git worktrees и diff-ревью: бесплатно локально с 0% наценкой на токены",
+      "limits": "$0 free during beta on macOS/Windows/Linux (unlimited local parallel agents, worktrees, diff review, 0% token markup); optional Zuse Cloud starts at $1 first week (8 vCPU-hours)",
+      "signup": "no_account",
+      "card_required": false,
+      "openai_compatible": false,
+      "anthropic_compatible": false,
+      "models_sample": [
+        "claude-code",
+        "codex",
+        "gemini-cli",
+        "grok"
+      ],
+      "caveat": "Bring your own AI subscriptions or API keys (Zuse never bills tokens); cloud VMs for laptop-closed runs cost $1 first week then $20/mo (160 vCPU-hours).",
+      "flagship": false,
+      "stars": 0,
+      "http_status": 200,
+      "verified_at": "2027-01-01",
+      "abuz_score": 70,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 3362
+    },
+    {
+      "id": "lemonlime",
+      "name": "LemonLime",
+      "department": "03-coding-agents-ide",
+      "subcat": "cli-and-terminal",
+      "tier": "oss",
+      "url": "https://lemonlime.dev/",
+      "api_base": "",
+      "anthropic_base": "",
+      "free_offer": "MIT open-source cloud & local coding agent VM orchestrator for Claude Code, Codex, OpenCode, and any ACP agent: free forever locally and self-hostable (Node/SQLite or Cloudflare) with 0% token markup",
+      "free_offer_ru": "MIT open-source платформа облачных и локальных кодинг-агентов (Claude Code, Codex, OpenCode, ACP) в изолированных VM: локально и self-hosted бесплатно навсегда без наценки на токены",
+      "limits": "Unlimited local agents free forever (no account), full MIT self-hostable cloud control plane & runner, 0% AI token markup, auto-pausing VMs (optional hosted cloud from $5/mo for 2,500 credits)",
+      "signup": "no_account",
+      "card_required": false,
+      "openai_compatible": false,
+      "anthropic_compatible": false,
+      "models_sample": [
+        "claude-code",
+        "codex",
+        "opencode"
+      ],
+      "caveat": "Requires your own Claude/ChatGPT subscription or LLM API key; LemonLime-hosted cloud VMs start at $5/mo (Seed) while local and self-hosted deployments are completely free.",
+      "flagship": false,
+      "stars": 0,
+      "http_status": 200,
+      "verified_at": "2027-01-01",
+      "abuz_score": 70,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 3450
+    },
+    {
+      "id": "driftless",
+      "name": "driftless",
+      "department": "03-coding-agents-ide",
+      "subcat": "app-builders-and-review",
+      "tier": "permanent",
+      "url": "https://godriftless.ai/pricing",
+      "api_base": "",
+      "anthropic_base": "",
+      "free_offer": "Spec-driven autonomous software delivery platform pairing persistent BA and Coding agents with automated PRD/tech-spec contradiction gates and REST/MCP APIs: $0/mo Free plan with no credit card",
+      "free_offer_ru": "Spec-driven платформа автономной разработки с постоянными BA- и Coding-агентами и проверкой противоречий спецификаций: бесплатный тариф $0/мес без карты (BYOK)",
+      "limits": "$0/mo Free plan for 1 user (self-managed), 2 persistent agents (BA Agent + Coding Agent), bidirectional spec traceability, REST API & MCP export, no credit card",
+      "signup": "email",
+      "card_required": false,
+      "openai_compatible": false,
+      "anthropic_compatible": false,
+      "models_sample": [],
+      "caveat": "Free tier is single-user self-managed and BYOK (bring your own LLM keys); multi-seat team orchestration and managed Pro workspaces cost $100/seat/mo.",
+      "flagship": false,
+      "stars": 0,
+      "http_status": 200,
+      "verified_at": "2027-01-01",
+      "abuz_score": 57,
+      "abuz_grade": "C",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 4081
+    },
+    {
+      "id": "corvinos",
+      "name": "CorvinOS",
+      "department": "03-coding-agents-ide",
+      "subcat": "cli-and-terminal",
+      "tier": "oss",
+      "url": "https://corvin-labs.com/",
+      "api_base": "",
+      "anthropic_base": "",
+      "free_offer": "Apache-2.0 open-source autonomous coding agent amplifier for VS Code and PyCharm built around Claude Code with persistent cross-session memory, approval gates, Office suite support, and Slack/Discord/Telegram bridges",
+      "free_offer_ru": "Open-source (Apache-2.0) автономный кодинг-агент для VS Code и PyCharm на базе Claude Code с долговременной памятью, гейтами аппрува, работой с Office-файлами и мостами в Telegram/Slack/Discord",
+      "limits": "100% free Apache-2.0 self-hosted core, VS Code/PyCharm/Open VSX plugins, cross-session memory, knowledge graph, Discord/Telegram/WhatsApp/Slack/Email bridges, no account",
+      "signup": "no_account",
+      "card_required": false,
+      "openai_compatible": false,
+      "anthropic_compatible": false,
+      "models_sample": [
+        "claude-code"
+      ],
+      "caveat": "Runs locally/self-hosted using your own model API keys or Claude Code account; you pay your chosen LLM provider directly per token.",
+      "flagship": false,
+      "stars": 0,
+      "http_status": 200,
+      "verified_at": "2027-01-01",
+      "abuz_score": 60,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 3371
+    },
+    {
+      "id": "orca-agent-ide",
+      "name": "Orca",
+      "department": "03-coding-agents-ide",
+      "subcat": "cli-and-terminal",
+      "tier": "oss",
+      "url": "https://orca.dev/",
+      "api_base": "",
+      "anthropic_base": "",
+      "free_offer": "YC-backed MIT open-source Agent IDE and autonomous bot fleet (228k+ downloads) for running Claude Code, Codex, and other coding agents in parallel git worktrees plus scheduled/chat/email Orca Bots",
+      "free_offer_ru": "MIT open-source агентская IDE и флот ботов от выпускников YC (228k+ скачиваний): параллельный запуск Claude Code, Codex и других агентов в git worktrees плюс Orca Bots по расписанию, почте и в чатах",
+      "limits": "100% free MIT desktop app (macOS/Windows/Linux) + iOS/Android mobile companion, unlimited parallel worktrees, plugins, Orca Bots, bring your own agent subscriptions/keys",
+      "signup": "no_account",
+      "card_required": false,
+      "openai_compatible": false,
+      "anthropic_compatible": false,
+      "models_sample": [
+        "claude-code",
+        "codex",
+        "grok"
+      ],
+      "caveat": "Software is free and MIT-licensed, but model execution relies on your own Claude, OpenAI, or other LLM subscriptions/API keys.",
+      "flagship": true,
+      "stars": 0,
+      "http_status": 200,
+      "verified_at": "2027-01-01",
+      "abuz_score": 75,
+      "abuz_grade": "A",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 3448
+    },
+    {
+      "id": "floot",
+      "name": "Floot",
+      "department": "03-coding-agents-ide",
+      "subcat": "app-builders-and-review",
+      "tier": "renewable",
+      "url": "https://floot.com/en/pricing",
+      "api_base": "",
+      "anthropic_base": "",
+      "free_offer": "Full-stack AI web & mobile app builder connected directly to Claude and ChatGPT via MCP: $0/month Free plan with 100 building actions/day (resets daily) and 2 mobile app builds/month",
+      "free_offer_ru": "Full-stack AI-билдер веб- и мобильных приложений с MCP-интеграцией в Claude и ChatGPT: бесплатный тариф $0/мес — 100 действий сборки в день и 2 сборки мобильных приложений в месяц",
+      "limits": "100 building actions/day (daily reset; failed actions never count), up to 5 private app users, 2 mobile app builds/month (Apple supported on Free), no credit card",
+      "signup": "email",
+      "card_required": false,
+      "openai_compatible": false,
+      "anthropic_compatible": false,
+      "models_sample": [],
+      "caveat": "Free tier excludes included monthly hosting allowance, custom domains, badge removal, in-app AI credits, and Google Play publishing (requires Pro at $25/mo).",
+      "flagship": true,
+      "stars": 0,
+      "http_status": 200,
+      "verified_at": "2027-01-01",
+      "abuz_score": 67,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 3065
+    },
+    {
+      "id": "totalum",
+      "name": "Totalum",
+      "department": "03-coding-agents-ide",
+      "subcat": "app-builders-and-review",
+      "tier": "trial",
+      "url": "https://www.totalum.app/en",
+      "api_base": "",
+      "anthropic_base": "",
+      "free_offer": "Full-stack Next.js/React AI app builder with managed SQL database, built-in sign-in, Cloudflare Workers/D1 hosting, and API/MCP access: $0 Free plan with 50 credits and 2 projects (no card)",
+      "free_offer_ru": "Full-stack AI-билдер Next.js/React с управляемой SQL БД, авторизацией, хостингом на Cloudflare Workers/D1, API и MCP: $0 бесплатно, 50 кредитов и 2 проекта без карты",
+      "limits": "50 credits once at signup, 2 full-stack projects, managed SQL DB + admin panel + built-in auth, Cloudflare hosting, full source code viewing, API & MCP access, no credit card",
+      "signup": "email",
+      "card_required": false,
+      "openai_compatible": false,
+      "anthropic_compatible": false,
+      "models_sample": [],
+      "caveat": "50 starter credits are one-time (and also cover published site hosting at 5 credits/mo); code download, GitHub sync, custom domains, and mobile shells require Starter ($29/mo).",
+      "flagship": false,
+      "stars": 0,
+      "http_status": 200,
+      "verified_at": "2027-01-01",
+      "abuz_score": 56,
+      "abuz_grade": "C",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 3585
+    },
+    {
+      "id": "appplenty",
+      "name": "AppPlenty",
+      "department": "03-coding-agents-ide",
+      "subcat": "app-builders-and-review",
+      "tier": "renewable",
+      "url": "https://appplenty.com/pricing",
+      "api_base": "",
+      "anthropic_base": "",
+      "free_offer": "Full-stack React app builder driven via MCP from your existing ChatGPT, Claude, or Grok: $0/month Free plan with unlimited building & publishing, data tables, passwordless sign-in, private backend, code download, and 50 monthly backend/AI credits",
+      "free_offer_ru": "Full-stack React-билдер через MCP для ChatGPT, Claude и Grok: $0/мес навсегда без карты — бесплатная сборка, публикация, таблицы данных, вход по коду, бэкенд, экспорт кода и 50 кредитов/мес",
+      "limits": "$0/month free forever, unlimited app building & publishing on AppPlenty URL, data tables, email-code sign-in, private backend, code download, 50 monthly backend/AI credits, no credit card",
+      "signup": "email",
+      "card_required": false,
+      "openai_compatible": false,
+      "anthropic_compatible": false,
+      "models_sample": [],
+      "caveat": "Requires your own ChatGPT, Claude, or Grok assistant to write/edit the app; custom domains cost $5/mo each and heavier backend/in-app AI traffic beyond 50 credits/mo requires top-up packs.",
+      "flagship": false,
+      "stars": 0,
+      "http_status": 200,
+      "verified_at": "2027-01-01",
+      "abuz_score": 66,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 3043
+    },
+    {
+      "id": "casso",
+      "name": "Casso",
+      "department": "03-coding-agents-ide",
+      "subcat": "app-builders-and-review",
+      "tier": "permanent",
+      "url": "https://casso-websites.com/",
+      "api_base": "",
+      "anthropic_base": "",
+      "free_offer": "Autonomous AI website & web app builder (via web console or plain email) with real user accounts, database, forms, and auto-generated admin console: free permanent .bycasso.com HTTPS hosting plus 2,500 free build/edit credits",
+      "free_offer_ru": "Автономный AI-билдер сайтов и веб-приложений (в консоли или просто по email) с аккаунтами, БД и админкой: бесплатный вечный HTTPS-хостинг на .bycasso.com и 2 500 кредитов без карты",
+      "limits": "2,500 free build/edit credits, permanent free HTTPS hosting on .bycasso.com, up to 20 members, 250 stored entries, ~100 visitor requests/day per site, no credit card",
+      "signup": "email",
+      "card_required": false,
+      "openai_compatible": false,
+      "anthropic_compatible": false,
+      "models_sample": [],
+      "caveat": "Free apps carry a 'Made with Casso' badge and small-group limits (20 members / 250 entries); higher limits ($19 one-time or $9/mo) and custom domains ($99 one-time) are paid upgrades.",
+      "flagship": false,
+      "stars": 0,
+      "http_status": 200,
+      "verified_at": "2027-01-01",
+      "abuz_score": 62,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 3598
+    },
+    {
+      "id": "genvibe",
+      "name": "GenVibe",
+      "department": "03-coding-agents-ide",
+      "subcat": "app-builders-and-review",
+      "tier": "trial",
+      "url": "https://genvibe.pro/",
+      "api_base": "",
+      "anthropic_base": "",
+      "free_offer": "AI vibe-coding app builder for React/Next.js/Vue/Svelte web apps and React Native/Expo mobile apps with Figma-to-code and GitHub import/push: 20 free starter credits, 19 free templates, free GitHub push, and free .genvibe.app hosting (no card)",
+      "free_offer_ru": "AI-билдер веб- (React/Next.js/Vue/Svelte) и мобильных (React Native/Expo) приложений с Figma-to-code и синхронизацией GitHub: 20 бесплатных кредитов, 19 шаблонов, бесплатный экспорт в GitHub и хостинг",
+      "limits": "20 one-time free credits, 19 free ready-made templates, Figma import, GitHub repo clone & push free, live .genvibe.app hosting, no credit card",
+      "signup": "email",
+      "card_required": false,
+      "openai_compatible": false,
+      "anthropic_compatible": false,
+      "models_sample": [],
+      "caveat": "20 credits are one-time (no monthly free refill); ZIP download, custom domain, and Google Play publishing require a $5+ credit pack or Standard ($12/mo); iOS store builds not yet supported.",
+      "flagship": false,
+      "stars": 0,
+      "http_status": 200,
+      "verified_at": "2027-01-01",
+      "abuz_score": 56,
+      "abuz_grade": "C",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 3377
+    },
+    {
+      "id": "grow-new",
+      "name": "Grow.new",
+      "department": "03-coding-agents-ide",
+      "subcat": "app-builders-and-review",
+      "tier": "renewable",
+      "url": "https://grow.new/pricing",
+      "api_base": "",
+      "anthropic_base": "",
+      "free_offer": "AI Flutter app builder shipping one codebase for iOS, Android, and Web with built-in auth, storage, and full source download: 10 free signup credits (covers a full first app) plus 1 free daily credit forever (up to 10/mo), no card",
+      "free_offer_ru": "AI-билдер Flutter-приложений для iOS, Android и Web с выгрузкой полного кода: 10 бесплатных кредитов при регистрации (хватает на первое приложение) + 1 кредит ежедневно (до 10/мес) без карты",
+      "limits": "10 free signup credits (first full app ~4 credits), plus 1 free daily credit (up to 10/month) for edits, full Flutter/Xcode source code download anytime, no credit card",
+      "signup": "email",
+      "card_required": false,
+      "openai_compatible": false,
+      "anthropic_compatible": false,
+      "models_sample": [],
+      "caveat": "After spending the initial 10 free credits on your first app, daily free credits cover small edits to existing apps only; building additional new apps requires the 7-day Standard trial (card required) or $20/mo plan.",
+      "flagship": false,
+      "stars": 0,
+      "http_status": 200,
+      "verified_at": "2027-01-01",
+      "abuz_score": 56,
+      "abuz_grade": "C",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2613
+    },
+    {
+      "id": "strawberry-browser",
+      "name": "Strawberry Browser",
+      "department": "03-coding-agents-ide",
+      "subcat": "app-builders-and-review",
+      "tier": "renewable",
+      "url": "https://strawberrybrowser.com/pricing",
+      "api_base": "",
+      "anthropic_base": "",
+      "free_offer": "Agentic AI desktop browser built for autonomous browser-agent companions, scheduled web routines, and cross-app workflows (Gmail, Slack, Notion): $0/month Free plan with 500 monthly credits, 3 free Team seats, and unlimited regular browsing (no card)",
+      "free_offer_ru": "Агентский десктоп-браузер с автономными AI-компаньонами, расписаниями и интеграциями (Gmail, Slack, Notion): бесплатный тариф $0/мес с 500 кредитами каждый месяц и 3 бесплатными местами для команды без карты",
+      "limits": "500 monthly credits (refreshes every month), unlimited free regular browsing, 3 free Team seats, Gmail/Slack/Notion connectors, scheduled tasks, zero training on user content, no credit card",
+      "signup": "email",
+      "card_required": false,
+      "openai_compatible": false,
+      "anthropic_compatible": false,
+      "models_sample": [],
+      "caveat": "Monthly free credits do not roll over and Free tier uses curated Default/Efficient modes; Expert mode, custom model selection, and 6,000+ monthly credits require Intern ($20/mo) or higher.",
+      "flagship": true,
+      "stars": 0,
+      "http_status": 200,
+      "verified_at": "2027-01-01",
+      "abuz_score": 71,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2937
+    },
+    {
+      "id": "vercel-agent-browser",
+      "name": "Vercel Labs Agent Browser",
+      "department": "03-coding-agents-ide",
+      "subcat": "cli-and-terminal",
+      "tier": "oss",
+      "url": "https://github.com/vercel-labs/agent-browser",
+      "api_base": "",
+      "anthropic_base": "",
+      "free_offer": "Apache-2.0 open-source Rust CLI browser automation layer by Vercel Labs (44k+ GitHub stars) giving AI coding agents semantic accessibility-tree snapshots (@e1, @e2 refs), parallel sessions, and persistent profiles",
+      "free_offer_ru": "Open-source (Apache-2.0, 44k+ звёзд) Rust CLI от Vercel Labs для управления браузером из AI-агентов через accessibility-tree (@e1, @e2), параллельные сессии и сохранённые профили",
+      "limits": "100% free and unlimited locally under Apache-2.0 (npm install -g agent-browser), Rust binary + Node fallback, parallel isolated browser sessions, no account or API key",
+      "signup": "no_account",
+      "card_required": false,
+      "openai_compatible": false,
+      "anthropic_compatible": false,
+      "models_sample": [],
+      "caveat": "Provides the deterministic browser execution CLI only (no built-in LLM reasoning layer); pair with Claude Code, Codex, OpenCode, or any external LLM agent.",
+      "flagship": true,
+      "stars": 0,
+      "http_status": 200,
+      "verified_at": "2027-01-01",
+      "abuz_score": 75,
+      "abuz_grade": "A",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 3685
+    },
+    {
+      "id": "opencli",
+      "name": "OpenCLI",
+      "department": "03-coding-agents-ide",
+      "subcat": "cli-and-terminal",
+      "tier": "oss",
+      "url": "https://opencli.build/",
+      "api_base": "",
+      "anthropic_base": "",
+      "free_offer": "Apache-2.0 open-source browser automation CLI (32k+ GitHub stars) turning 170+ websites into deterministic CLI commands and driving your logged-in Chrome via opencli browser primitives with zero cookie export and zero built-in LLM cost",
+      "free_offer_ru": "Open-source (Apache-2.0, 32k+ звёзд) CLI для браузерной автоматизации AI-агентов: 170+ готовых адаптеров сайтов и управление вашим Chrome без экспорта cookies и лишних трат токенов",
+      "limits": "100% free Apache-2.0 CLI (npm install -g @jackwener/opencli), 170+ built-in site adapters, ad-hoc browser primitives, Claude Code/Cursor/MCP skills, zero built-in LLM token overhead",
+      "signup": "no_account",
+      "card_required": false,
+      "openai_compatible": false,
+      "anthropic_compatible": false,
+      "models_sample": [],
+      "caveat": "Drives your real logged-in Chrome session via extension/background bridge, so isolate sensitive accounts in a dedicated Chrome profile and respect target sites' terms of service.",
+      "flagship": false,
+      "stars": 0,
+      "http_status": 200,
+      "verified_at": "2027-01-01",
+      "abuz_score": 60,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2767
+    },
+    {
+      "id": "ego-lite",
+      "name": "ego lite",
+      "department": "03-coding-agents-ide",
+      "subcat": "app-builders-and-review",
+      "tier": "permanent",
+      "url": "https://github.com/citrolabs/ego-lite",
+      "api_base": "",
+      "anthropic_base": "",
+      "free_offer": "Free local Chromium-based agentic desktop browser (26k+ GitHub stars, MIT skill repo) where Claude Code, Codex, and Cursor operate in isolated parallel Spaces alongside your tabs with JS-first snapshots and zero cloud fees",
+      "free_offer_ru": "Бесплатный локальный агентский браузер на Chromium (26k+ звёзд, MIT-репо навыков): Claude Code, Codex и Cursor работают в изолированных Spaces параллельно с вашими вкладками без облачных лимитов",
+      "limits": "100% free desktop browser download (macOS/Windows) + MIT ego-browser skill (`npx skills add citrolabs/ego-lite`), unlimited local parallel agent Spaces, zero cloud fees or account required",
+      "signup": "no_account",
+      "card_required": false,
+      "openai_compatible": false,
+      "anthropic_compatible": false,
+      "models_sample": [],
+      "caveat": "Skill repo is MIT-licensed while the desktop browser binary is a separate free download; skip optional Chrome data import if you want to keep personal logins isolated from agents.",
+      "flagship": false,
+      "stars": 0,
+      "http_status": 200,
+      "verified_at": "2027-01-01",
+      "abuz_score": 70,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 3598
+    },
+    {
+      "id": "vyre-ide",
+      "name": "Vyre IDE",
+      "department": "03-coding-agents-ide",
+      "subcat": "ides-and-editors",
+      "tier": "renewable",
+      "url": "https://www.usevyre.app/pricing",
+      "api_base": "",
+      "anthropic_base": "",
+      "free_offer": "AI-native desktop IDE with autonomous Agent mode and Tab completions: $0 Free plan with 15 agent requests per day (daily reset) and no credit card required, plus 14-day Pro trial",
+      "free_offer_ru": "AI-нативная десктопная IDE с агентским режимом и Tab-автодополнением: бесплатный тариф $0 без карты — 15 агентских запросов в день (ежедневный сброс) + 14-дневный триал Pro",
+      "limits": "15 agent requests/day (resets daily), Tab completions included, no credit card required, plus 14-day Pro trial (Pro is $7/mo with frontier models, BYOK, MCPs & cloud agents)",
+      "signup": "email",
+      "card_required": false,
+      "openai_compatible": false,
+      "anthropic_compatible": false,
+      "models_sample": [],
+      "caveat": "Currently in beta; BYOK (Anthropic/OpenAI/Gemini/OpenRouter), cloud agents, MCPs, and frontier model routing require Pro ($7/mo) or higher.",
+      "flagship": true,
+      "stars": 0,
+      "http_status": 200,
+      "verified_at": "2027-01-01",
+      "abuz_score": 49,
+      "abuz_grade": "C",
+      "audit_status": "waf_403",
+      "api_probe_status": "",
+      "latency_ms": 2635
+    },
+    {
+      "id": "bodega-one-code",
+      "name": "Bodega One Code",
+      "department": "03-coding-agents-ide",
+      "subcat": "ides-and-editors",
+      "tier": "permanent",
+      "url": "https://www.bodegaone.ai/pricing",
+      "api_base": "",
+      "anthropic_base": "",
+      "free_offer": "Local-first standalone Monaco AI IDE with AI chat, autonomous coding agent, 34+ built-in tools, QEL verification, and enforced air-gap mode: 100% free forever for personal and commercial use with zero tiers or seat limits",
+      "free_offer_ru": "Локальная автономная Monaco AI IDE с чатом, кодинг-агентом, 34+ инструментами, QEL-верификацией и режимом air-gap: 100% бесплатно для личного и коммерческого использования без тарифов и лимитов",
+      "limits": "$0 free forever (personal & commercial work included), no seat/machine limits, 34+ built-in tools, full memory, air-gap mode, BYOLLM (10+ cloud presets or local Ollama at $0), Windows/macOS/Linux",
+      "signup": "no_account",
+      "card_required": false,
+      "openai_compatible": false,
+      "anthropic_compatible": false,
+      "models_sample": [],
+      "caveat": "Open beta software (expect occasional rough edges) and BYOLLM-only—does not bundle hosted model credits; run local Ollama models for $0 or connect your own cloud API keys at 0% markup.",
+      "flagship": true,
+      "stars": 0,
+      "http_status": 200,
+      "verified_at": "2027-01-01",
+      "abuz_score": 53,
+      "abuz_grade": "C",
+      "audit_status": "waf_403",
+      "api_probe_status": "",
+      "latency_ms": 2635
+    },
+    {
+      "id": "bb-agentic-ide",
+      "name": "bb (Agentic IDE)",
+      "department": "03-coding-agents-ide",
+      "subcat": "ides-and-editors",
+      "tier": "permanent",
+      "url": "https://getbb.app/",
+      "api_base": "",
+      "anthropic_base": "",
+      "free_offer": "Free local-first self-customizable agentic IDE by Terragon Labs (macOS/Windows/Linux + iOS/Android) that orchestrates Claude Code, Codex, Cursor, and 37+ coding agents in parallel with 500+ plugins, scheduled agents, and browser automation",
+      "free_offer_ru": "Бесплатная локальная агентская IDE от Terragon Labs (macOS/Windows/Linux + iOS/Android) для параллельной оркестрации Claude Code, Codex, Cursor и 37+ агентов с 500+ плагинами и автоматизацией браузера",
+      "limits": "$0 free to run on your own machine (`npx bb-app@latest` or native app), 37+ coding agent integrations, 500+ plugins, scheduled agents, mobile remote control, no credit card",
+      "signup": "no_account",
+      "card_required": false,
+      "openai_compatible": false,
+      "anthropic_compatible": false,
+      "models_sample": [
+        "claude-code",
+        "codex",
+        "cursor"
+      ],
+      "caveat": "Bring your own coding-agent subscriptions or API keys; agents run locally on your computer while mobile apps notify you for approvals.",
+      "flagship": true,
+      "stars": 0,
+      "http_status": 200,
+      "verified_at": "2027-01-01",
+      "abuz_score": 65,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 3258
+    },
+    {
+      "id": "codewinger",
+      "name": "CodeWinger",
+      "department": "03-coding-agents-ide",
+      "subcat": "ides-and-editors",
+      "tier": "permanent",
+      "url": "https://codewinger.com/en/",
+      "api_base": "",
+      "anthropic_base": "",
+      "free_offer": "Free local-first BYOK desktop AI IDE (Windows x64 + Web Beta) with project-aware agent editing, hunk-by-hunk inline diff review, integrated terminal, Git, and LSP—zero subscription, zero trial expiry, zero token markup",
+      "free_offer_ru": "Бесплатная локальная BYOK AI IDE (Windows x64 + Web Beta) с проектным агентским редактированием, пошаговым diff-ревью, терминалом, Git и LSP без подписок и наценки на API",
+      "limits": "$0 free desktop IDE download (no subscription, no trial limits, no feature gating), direct BYOK to OpenAI/Anthropic/other providers, local-first privacy, no credit card",
+      "signup": "no_account",
+      "card_required": false,
+      "openai_compatible": false,
+      "anthropic_compatible": false,
+      "models_sample": [],
+      "caveat": "Desktop installer currently targets Windows x64 (plus Web Beta); BYOK-only, so cloud model usage is billed directly by your chosen LLM provider.",
+      "flagship": false,
+      "stars": 0,
+      "http_status": 200,
+      "verified_at": "2027-01-01",
+      "abuz_score": 66,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2587
     }
   ]
 }

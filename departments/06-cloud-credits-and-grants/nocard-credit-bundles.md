@@ -3,7 +3,7 @@
 
 Generous cloud, GPU, and API trial credit packages accessible with zero credit card.
 
-**49 live-verified entries** · **45 no card** · **0 keyless** · Verified `2027-01-01`
+**52 live-verified entries** · **48 no card** · **0 keyless** · Verified `2027-01-01`
 
 [← 🏛️ No-Card Credit Bundles, Startup & OSS Grants](README.md) · [🏠 Home](../../README.md) · [🇷🇺 Русская версия](../../README.ru.md) · [🔑 Flagships](../../providers/README.md)
 
@@ -11,7 +11,6 @@ Generous cloud, GPU, and API trial credit packages accessible with zero credit c
 
 | Provider | Tier | Sign-up | What's Free | Limits / Specs | Caveat |
 |---|---|---|---|---|---|
-| ⭐ **[AceCloud GPU & Cloud Trial](../../providers/acecloud-gpu-cloud-trial.md)** ([site](https://www.acecloud.ai/)) | 🎁 Trial | ✉️ Email | ₹20,000 (~$200) free cloud & GPU trial credits for 30 days, no credit card | 30-day validity; India/Global cloud instances & AI GPU workloads | Credits expire after 30 days. |
 | ⭐ **[Anyscale](../../providers/anyscale.md)** ([site](https://www.anyscale.com/pricing)) | 🎁 Trial | ✉️ Email | $100 free cloud compute credit on signup (+ up to $500 for KubeRay/Ray migration), no card to start | $100 trial credits for distributed Ray & AI inference workloads | Compute credits expire after trial window. |
 | ⭐ **[Nebius AI Builder Program](../../providers/nebius-ai-builder-program.md)** ([site](https://dev.nebius.com/builders)) | 🎁 Trial | ✉️ Email | $125+ no-card AI builder bundle ($25 instant Nebius Cloud + $50 courses/quests + $50 Toloka + partner perks up to $400+) | Applied Nebius credits do not expire; open to individual developers | Full $400+ figure includes partner credits (Tavily, Toloka, etc.). |
 | **[Google TPU Research Cloud (Free Cloud TPUs)](https://sites.research.google/trc/about/)** | 🎁 Trial | 📝 Apply | Бесплатные выделенные квоты Google Cloud TPU (v4/v5e/v6e по одобрению) для открытого ML-исследования и обучения моделей | Временные квоты с возможностью продления при публикации открытых результатов | Только для открытых исследований (академических или независимых) с обязательством публиковать код/с… |
@@ -60,6 +59,10 @@ Generous cloud, GPU, and API trial credit packages accessible with zero credit c
 | **[Frontière AI](https://getfrontiereai.eu/)** | 🎁 Trial | ✉️ Email | No-subscription prepaid pay-per-token from €10 (VAT included) + native MCP URL for coding agents | 32 Live EU-Sovereign Open-Weight LLMs (DeepSeek, Qwen, Mistral, Llama) · OpenAI / MCP | European sovereign OpenAI-compatible gateway where all 32 live open-weight models are strictly EU-h… |
 | **[relaxAI](https://www.relax.ai/)** | 🎁 Trial | ✉️ Email | Developer trial / UK sovereign Model Gateway & Token Factory OS access | Open-Weight Frontier & Enterprise LLMs via Governed Model Gateway · OpenAI | UK sovereign enterprise AI platform owning the full stack from compute and Token Factory OS to gove… |
 | **[Velum Labs (YC W26)](https://velum-labs.com/)** | 🎁 Trial | ✉️ Email | YC W26 developer beta / pilot deployment in your own AWS, GCP, or Azure cloud | Open-Source & Fine-Tuned LLMs on Interruptible Spot GPUs · OpenAI (BYOC Inference Engine) | YC Winter 2026 resumable AI inference engine making spot/interruptible GPUs production-safe for low… |
+| **[Databricks Free Trial ($400) & Free Edition](https://www.databricks.com/try-databricks)** | 🎁 Trial | ✉️ Email | Up to $400 in free Databricks Data + AI credits for 4 weeks (commercial POCs) or perpetually free serverless Databricks Free Edition with LLM Ag… | $400 trial credits (4-week full platform evaluation, auto-pauses with no charge) or 1 forever-free… | Bringing your own AWS/Azure/GCP account on the 4-week trial may incur underlying cloud charges; Fre… |
+| **[Tencent Cloud Free Tier (32 Cloud & AI Products)](https://www.tencentcloud.com/act/pro/FreeTier)** | 🎁 Trial | ✉️ Email | 32 free cloud & AI trials: LightVela AI Agent Cloud (2 vCPU/8 GB + 4,500 AI credits, 1 mo), Agent Dev Platform (10K credits/mo), TokenHub MaaS (… | Per-product trial durations from 14 days to 12 months; TRTC 10,000 free mins/mo & EdgeOne CDN free… | Available only to first-time users of each specific Tencent Cloud product; canceling an unpaid tria… |
+| **[Microsoft Azure for Students ($100/yr No-Card)](https://azure.microsoft.com/en-us/free/students)** | 🔁 Renewable | ✉️ Email | $100 free Azure credit valid for 12 months (renewable annually while enrolled) + 20+ 12-month free services + 65+ always-free services including… | $100/year Azure credit + 750 hrs/mo B1s/B2pts/B2ats VMs (12 mo), 0.5M neural Speech chars/mo, 2M Tr… | Restricted to full-time accredited university students (verified via academic email); non-commercia… |
+| **[Google Developer Program (Builders Hub & GEAR)](https://developers.google.com/program)** | 🔁 Renewable | 🔑 OAuth | No-cost Google Developer Program & Builders Hub with 35 free monthly Google Skills credits for agentic AI learning paths (GEAR), 1,000+ hands-on… | 35 monthly Google Skills cloud lab credits + unlimited free access to 1,000+ codelabs, badges & Gem… | Free standard tier covers 35 monthly Skills lab credits and learning tools; direct recurring Google… |
 
 ---
 <sub>Maintained by <a href="https://t.me/AlStack">иишко (@AlStack)</a> · Found a broken link or changed limit? <a href="../../CONTRIBUTING.md">Open a PR or Issue</a>.</sub>

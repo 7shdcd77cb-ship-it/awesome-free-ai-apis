@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>iishkoRouter v2.0 — Mission Control (@AlStack)</title>
+  <style>
+    :root {
+      --bg:#000; --s1:#09090d; --s2:#121218; --s3:#1a1a22; --b:rgba(255,255,255,.11); --bs:rgba(255,255,255,.32);
+      --ink:#fff; --c:#e4e4e7; --m:#a1a1aa; --d:#71717a;
+    }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body {
+      background:var(--bg); color:var(--ink);
+      font-family:-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",Roboto,sans-serif;
+      min-height:100vh; display:flex;
+      background-image:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1px);
+      background-size:28px 28px;
+    }
+    aside {
+      width:246px; flex-shrink:0; background:rgba(8,8,11,.96); border-right:1px solid var(--b);
+      padding:22px 16px; display:flex; flex-direction:column; gap:8px; position:sticky; top:0; height:100vh;
+    }
+    .logo { font-size:20px; font-weight:900; letter-spacing:-.04em; margin-bottom:2px; }
+    .sub-logo { font-family:ui-monospace,Menlo,monospace; font-size:11px; color:var(--m); margin-bottom:14px; }
+    .nav-btn {
+      width:100%; text-align:left; padding:10px 13px; border-radius:10px; border:1px solid transparent;
+      background:transparent; color:var(--m); font-size:13px; font-weight:600; cursor:pointer;
+      display:flex; justify-content:space-between; align-items:center;
+    }
+    .nav-btn:hover { background:var(--s2); color:var(--ink); }
+    .nav-btn.active { background:#fff; color:#000; border-color:#fff; }
+    .aside-foot { margin-top:auto; padding-top:14px; border-top:1px solid var(--b); display:flex; flex-direction:column; gap:6px; }
+    main { flex:1; padding:26px 28px 80px; max-width:1360px; width:100%; overflow-x:hidden; }
+    @media (max-width:860px) { body{flex-direction:column;} aside{width:100%;height:auto;position:static;flex-direction:row;flex-wrap:wrap;border-right:none;border-bottom:1px solid var(--b);} .aside-foot{display:none;} }
+    .top-bar { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; padding-bottom:18px; border-bottom:1px solid var(--b); margin-bottom:18px; }
+    .kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(168px,1fr)); gap:11px; margin-bottom:18px; }
+    .kpi { background:var(--s1); border:1px solid var(--b); border-radius:14px; padding:15px; }
+    .kpi-v { font-size:26px; font-weight:900; letter-spacing:-.03em; font-variant-numeric:tabular-nums; }
+    .kpi-l { font-family:ui-monospace,Menlo,monospace; font-size:11px; color:var(--m); margin-top:3px; text-transform:uppercase; }
+    .btn {
+      padding:8px 14px; border-radius:9px; border:1px solid var(--bs); background:var(--s2); color:var(--ink);
+      font-family:ui-monospace,Menlo,monospace; font-size:12px; font-weight:600; cursor:pointer;
+      text-decoration:none; display:inline-flex; align-items:center; gap:6px;
+    }
+    .btn:hover { background:var(--s3); border-color:#fff; }
+    .btn.primary { background:#fff; color:#000; border-color:#fff; }
+    .badge {
+      font-family:ui-monospace,Menlo,monospace; font-size:10.5px; font-weight:700;
+      padding:2px 7px; border-radius:5px; border:1px solid var(--b); background:var(--s2); color:var(--c);
+    }
+    .badge.inv { background:#fff; color:#000; border-color:#fff; }
+    .panel { display:none; }
+    .panel.active { display:block; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(335px,1fr)); gap:12px; }
+    .card { background:var(--s1); border:1px solid var(--b); border-radius:14px; padding:16px; display:flex; flex-direction:column; gap:10px; }
+    .card:hover { border-color:var(--bs); }
+    .row { display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; }
+    .mono { font-family:ui-monospace,Menlo,monospace; font-size:12px; color:var(--m); }
+    input, textarea, select {
+      background:var(--s1); color:var(--ink); border:1px solid var(--bs); border-radius:9px;
+      padding:9px 12px; font-size:13px; font-family:inherit; outline:none;
+    }
+    pre {
+      background:#050507; border:1px solid var(--b); border-radius:11px; padding:13px;
+      overflow-x:auto; font-family:ui-monospace,Menlo,monospace; font-size:12px; color:var(--c); white-space:pre-wrap; word-break:break-word;
+    }
+    table { width:100%; border-collapse:collapse; font-size:12.5px; }
+    th, td { text-align:left; padding:9px 10px; border-bottom:1px solid var(--b); }
+    th { font-family:ui-monospace,Menlo,monospace; font-size:11px; color:var(--m); text-transform:uppercase; }
+    .bar-bg { height:5px; background:var(--s3); border-radius:99px; overflow:hidden; margin-top:4px; }
+    .bar-fg { height:100%; background:#fff; }
+    .modal-bg { position:fixed; inset:0; background:rgba(0,0,0,.84); backdrop-filter:blur(7px); display:none; align-items:center; justify-content:center; z-index:50; padding:16px; }
+    .modal-bg.open { display:flex; }
+    .modal { width:100%; max-width:560px; background:var(--s1); border:1px solid var(--bs); border-radius:16px; padding:22px; display:flex; flex-direction:column; gap:12px; }
+  </style>
+</head>
+<body>
+  <aside>
+    <div>
+      <div class="logo">iishkoRouter</div>
+      <div class="sub-logo">v2.0 · BY @AlStack · $0.00</div>
+    </div>
+    <button class="nav-btn active" data-t="deck">Command Deck <span class="badge inv" id="sse-dot">LIVE</span></button>
+    <button class="nav-btn" data-t="podium">Top Abuz 2.0 <span class="badge">0-100</span></button>
+    <button class="nav-btn" data-t="providers">Providers & Vault <span class="badge" id="nav-pcnt">...</span></button>
+    <button class="nav-btn" data-t="combos">Combos (7 Modes)</button>
+    <button class="nav-btn" data-t="playground">Live Playground</button>
+    <button class="nav-btn" data-t="connect">CLI · MCP · Export</button>
+    <div class="aside-foot">
+      <a class="btn" href="https://7shdcd77cb-ship-it.github.io/awesome-free-ai-apis/" target="_blank">Web Catalog ↗</a>
+      <a class="btn" href="https://t.me/Iishkorouterbot" target="_blank">@Iishkorouterbot ↗</a>
+      <a class="btn" href="https://t.me/AlStack" target="_blank">Telegram @AlStack</a>
+    </div>
+  </aside>
+
+  <main>
+    <div class="top-bar">
+      <div>
+        <div class="mono">LOOPBACK GATEWAY · OPENAI + ANTHROPIC + RESPONSES + MCP</div>
+        <h1 style="font-size:24px;font-weight:800;letter-spacing:-.03em;">Mission Control</h1>
+      </div>
+      <div class="row">
+        <span class="badge inv" id="ep-badge">http://127.0.0.1:20128/v1</span>
+        <span class="badge" id="mcp-badge">MCP: /mcp</span>
+      </div>
+    </div>
+
+    <div class="kpis" id="kpis"></div>
+
+    <!-- COMMAND DECK -->
+    <section class="panel active" id="p-deck">
+      <div class="card" style="margin-bottom:14px;">
+        <div class="row"><b>Circuit Breakers &amp; 5h/24h Health</b><button class="btn" onclick="loadTelemetry()">Refresh</button></div>
+        <div id="breakers" class="mono">All breakers CLOSED · healthy.</div>
+      </div>
+      <div class="card">
+        <div class="row"><b>Live Request Waterfall (SSE Stream)</b><span class="mono" id="sse-status">Connecting SSE...</span></div>
+        <div style="overflow-x:auto;">
+          <table>
+            <thead><tr><th>Time</th><th>Combo</th><th>Mode</th><th>Provider / Model</th><th>Status</th><th>Latency</th><th>Saved / Cache</th><th>Decision</th></tr></thead>
+            <tbody id="tel-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABUZ PODIUM -->
+    <section class="panel" id="p-podium">
+      <div class="grid" id="podium-grid"></div>
+    </section>
+
+    <!-- PROVIDERS -->
+    <section class="panel" id="p-providers">
+      <div class="row" style="margin-bottom:14px;">
+        <input id="pq" type="search" placeholder="Search 204+ providers or models (opus, deepseek, gemini, groq, keyless...)" style="flex:1;min-width:240px;" oninput="loadProviders()" />
+        <button class="btn" id="f-keyless" onclick="togglePF('keyless')">Keyless $0</button>
+        <button class="btn" id="f-cfg" onclick="togglePF('configured')">Ready Only</button>
+      </div>
+      <div class="grid" id="prov-grid"></div>
+    </section>
+
+    <!-- COMBOS -->
+    <section class="panel" id="p-combos">
+      <div class="grid" id="combo-grid"></div>
+    </section>
+
+    <!-- PLAYGROUND -->
+    <section class="panel" id="p-playground">
+      <div class="card">
+        <div class="row">
+          <select id="pg-model" style="min-width:250px;"></select>
+          <button class="btn primary" onclick="runPlayground()">Run Prompt</button>
+          <span class="mono" id="pg-meta"></span>
+        </div>
+        <textarea id="pg-prompt" rows="3" placeholder="Test any combo... e.g. Write a 5-line async Python retry decorator."></textarea>
+        <pre id="pg-out">Response will appear here...</pre>
+      </div>
+    </section>
+
+    <!-- CLI & EXPORT -->
+    <section class="panel" id="p-connect">
+      <div class="grid">
+        <div class="card"><b>Claude Code (Native /v1/messages)</b><pre id="c-claude"></pre><button class="btn" onclick="copyPre('c-claude',this)">Copy</button></div>
+        <div class="card"><b>One-Command CLI Auto-Setup</b><pre id="c-cli"></pre><button class="btn" onclick="copyPre('c-cli',this)">Copy</button></div>
+        <div class="card"><b>MCP Server (POST /mcp · 6 Tools)</b><pre id="c-mcp"></pre><button class="btn" onclick="copyPre('c-mcp',this)">Copy</button></div>
+        <div class="card"><b>Cursor / Cline / OpenAI SDK</b><pre id="c-openai"></pre><button class="btn" onclick="copyPre('c-openai',this)">Copy</button></div>
+        <div class="card"><div class="row"><b>Export -> OmniRoute JSON</b><button class="btn" onclick="loadExport('omniroute')">Generate</button></div><pre id="exp-omniroute">Click Generate...</pre><button class="btn" onclick="copyPre('exp-omniroute',this)">Copy</button></div>
+        <div class="card"><div class="row"><b>Export -> 9Router JSON</b><button class="btn" onclick="loadExport('9router')">Generate</button></div><pre id="exp-9router">Click Generate...</pre><button class="btn" onclick="copyPre('exp-9router',this)">Copy</button></div>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal-bg" id="modal-bg" onclick="if(event.target===this)closeModal()">
+    <div class="modal">
+      <div class="row"><b id="m-title">Configure Provider</b><button class="btn" onclick="closeModal()">Close</button></div>
+      <div class="mono" id="m-sub"></div>
+      <label class="mono">API Keys (1 per line for multi-key pool rotation; blank for keyless):</label>
+      <textarea id="m-keys" rows="4" placeholder="sk-...&#10;sk-..."></textarea>
+      <label class="mono">OpenAI Base URL Override:</label>
+      <input id="m-base" type="text" />
+      <label class="mono">Default Model:</label>
+      <input id="m-model" type="text" />
+      <div class="row">
+        <label class="mono"><input type="checkbox" id="m-enabled" checked /> Enabled</label>
+        <div class="row">
+          <button class="btn" onclick="testModalProvider()">Ping Live</button>
+          <button class="btn primary" onclick="saveModalProvider()">Save Vault</button>
+        </div>
+      </div>
+      <pre id="m-test-out" style="display:none;"></pre>
+    </div>
+  </div>
+
+  <script>
+    const origin = window.location.origin.replace('localhost', '127.0.0.1');
+    const $ = s => document.querySelector(s);
+    const esc = s => String(s || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    const pf = { keyless: false, configured: false };
+    let editPid = null;
+
+    $('#ep-badge').textContent = origin + '/v1';
+    $('#c-claude').textContent = `export ANTHROPIC_BASE_URL="${origin}"\nexport ANTHROPIC_AUTH_TOKEN="iishko-local"\nexport ANTHROPIC_MODEL="auto/coding"\nclaude`;
+    $('#c-cli').textContent = `python3 iishkorouter/cli.py setup claude\npython3 iishkorouter/cli.py setup opencode --write\npython3 iishkorouter/cli.py setup codex --write\npython3 iishkorouter/cli.py doctor`;
+    $('#c-mcp').textContent = `URL: ${origin}/mcp (JSON-RPC 2.0)\nTools: search_models, top_abuz, router_health, list_combos, test_provider, recall_context\n\ncurl -s ${origin}/mcp -H "Content-Type: application/json" \\\n  -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}'`;
+    $('#c-openai').textContent = `Base URL: ${origin}/v1\nAPI Key:  iishko-local\nCombos:   auto/abuz | auto/coding | auto/free | auto/keyless | auto/cascade | auto/fusion | auto/swarm`;
+
+    document.querySelectorAll('aside .nav-btn').forEach(btn => {
+      btn.onclick = () => {
+        document.querySelectorAll('aside .nav-btn').forEach(x => x.classList.remove('active'));
+        document.querySelectorAll('.panel').forEach(x => x.classList.remove('active'));
+        btn.classList.add('active');
+        $('#p-' + btn.dataset.t).classList.add('active');
+        if (btn.dataset.t === 'providers') loadProviders();
+        if (btn.dataset.t === 'combos') loadCombos();
+        if (btn.dataset.t === 'deck' || btn.dataset.t === 'podium') loadTelemetry();
+      };
+    });
+
+    function copyPre(id, btn) {
+      navigator.clipboard.writeText($('#' + id).textContent);
+      const old = btn.textContent; btn.textContent = 'Copied'; setTimeout(() => btn.textContent = old, 1000);
+    }
+    function togglePF(k) {
+      pf[k] = !pf[k];
+      $('#f-' + (k === 'keyless' ? 'keyless' : 'cfg')).classList.toggle('primary', pf[k]);
+      loadProviders();
+    }
+
+    function rowHtml(r) {
+      return `<tr>
+        <td class="mono">${new Date((r.ts || Date.now()/1000) * 1000).toLocaleTimeString()}</td>
+        <td class="mono">${esc(r.combo)}</td>
+        <td><span class="badge">${esc(r.strategy)}</span></td>
+        <td class="mono">${esc(r.provider_id)}/${esc(r.model)}</td>
+        <td><span class="badge ${r.ok ? 'inv' : ''}">${r.status_code}</span></td>
+        <td class="mono">${r.latency_ms || 0}ms</td>
+        <td class="mono">${r.cache_hit ? 'CACHE HIT' : (r.saved_tokens || 0) + ' tok'}</td>
+        <td class="mono">${esc(r.decision)}</td>
+      </tr>`;
+    }
+
+    async function loadTelemetry() {
+      const d = await (await fetch('/api/telemetry?limit=40')).json();
+      const s = d.summary || {};
+      $('#nav-pcnt').textContent = s.total_providers || 0;
+      const okRate = s.total_calls ? Math.round((s.ok_calls / s.total_calls) * 100) + '%' : '—';
+      $('#kpis').innerHTML = [
+        [`${s.ready_providers} / ${s.total_providers}`, 'Ready Free Gateways'],
+        [s.combos_count, 'Active Combos'],
+        [(s.total_calls || 0).toLocaleString(), `Requests (${okRate} OK)`],
+        [(s.saved_tokens || 0).toLocaleString(), 'Tokens Saved (Forge)'],
+        [`${s.cache_hits || 0} / ${s.cache_entries || 0}`, 'Cache Hits / Stored'],
+        [Math.round(s.avg_latency_ms || 0) + ' ms', 'Avg Latency'],
+      ].map(([v, l]) => `<div class="kpi"><div class="kpi-v">${esc(v)}</div><div class="kpi-l">${esc(l)}</div></div>`).join('');
+
+      const br = s.open_breakers || [];
+      $('#breakers').innerHTML = br.length
+        ? br.map(b => `<div class="row" style="margin-top:6px;"><span><b>${esc(b.provider)}</b> OPEN (${b.cooldown_sec}s) · ${esc(b.error)}</span><button class="btn" onclick="resetCircuit('${esc(b.provider)}')">Reset</button></div>`).join('')
+        : 'All circuit breakers CLOSED · healthy.';
+
+      $('#tel-body').innerHTML = (d.recent || []).map(rowHtml).join('') || '<tr><td colspan="8" class="mono">Waiting for first request — open Live Playground or connect Claude Code.</td></tr>';
+
+      $('#podium-grid').innerHTML = (d.podium || []).map((p, i) => `<div class="card">
+        <div class="row">
+          <b>#${i + 1} ${esc(p.name)}</b>
+          <span class="badge inv">ABUZ ${p.abuz_score || 0} (${esc(p.abuz_grade || 'B')})</span>
+        </div>
+        <div class="mono">${esc(p.quota_summary || p.free_offer)}</div>
+        <div class="mono">5h: ${p.req_5h || 0} req · 24h: ${p.req_24h || 0}/${p.rpd || 1000} · RPM: ${p.rpm_current || 0}/${p.rpm || 30}</div>
+        <div class="bar-bg"><div class="bar-fg" style="width:${Math.min(100, Math.round(((p.req_24h || 0) / (p.rpd || 1000)) * 100))}%"></div></div>
+        <div class="row">
+          <span class="mono">${p.api_models_count ? p.api_models_count + ' live models' : esc(p.default_model)}</span>
+          <button class="btn" onclick='openModal(${JSON.stringify(p)})'>Configure</button>
+        </div>
+      </div>`).join('');
+    }
+
+    async function resetCircuit(pid) {
+      await fetch('/api/circuit/' + encodeURIComponent(pid) + '/reset', { method: 'POST' });
+      loadTelemetry();
+    }
+
+    async function loadProviders() {
+      const qs = new URLSearchParams({ q: $('#pq').value || '', keyless: pf.keyless, configured: pf.configured });
+      const d = await (await fetch('/api/providers?' + qs)).json();
+      $('#prov-grid').innerHTML = (d.providers || []).slice(0, 90).map(p => `<div class="card">
+        <div class="row">
+          <a href="${esc(p.url)}" target="_blank" style="color:#fff;font-weight:700;text-decoration:none;">${esc(p.name)}</a>
+          <div class="row">
+            <span class="badge inv">${p.abuz_score || 0} ${esc(p.abuz_grade || '')}</span>
+            ${p.ready ? '<span class="badge inv">READY</span>' : '<span class="badge">KEY</span>'}
+            ${p.keyless ? '<span class="badge">KEYLESS</span>' : ''}
+          </div>
+        </div>
+        <div class="mono">${esc(p.quota_summary || p.limits || p.free_offer)}</div>
+        <div class="mono" style="color:#fff;">${esc(p.api_base || p.anthropic_base)}</div>
+        <div class="row">
+          <span class="mono">RPM ${p.rpm_current}/${p.rpm} · 5h ${p.req_5h} · ${esc(p.breaker)}</span>
+          <button class="btn" onclick='openModal(${JSON.stringify(p)})'>Keys / Test</button>
+        </div>
+      </div>`).join('');
+    }
+
+    function openModal(p) {
+      editPid = p.id;
+      $('#m-title').textContent = `${p.name} (Abuz ${p.abuz_score || 0}/100)`;
+      $('#m-sub').textContent = (p.quota_summary || p.free_offer || '') + ' · Env: ' + (p.env_key || '');
+      $('#m-keys').value = '';
+      $('#m-base').value = p.api_base || p.anthropic_base || '';
+      $('#m-model').value = p.default_model || '';
+      $('#m-enabled').checked = p.enabled !== false;
+      $('#m-test-out').style.display = 'none';
+      $('#modal-bg').classList.add('open');
+    }
+    function closeModal() { $('#modal-bg').classList.remove('open'); }
+    async function saveModalProvider() {
+      await fetch('/api/providers/' + encodeURIComponent(editPid), {
+        method: 'POST', headers: {'Content-Type':'application/json'},
+        body: JSON.stringify({ api_keys: $('#m-keys').value, custom_base: $('#m-base').value, custom_model: $('#m-model').value, enabled: $('#m-enabled').checked })
+      });
+      closeModal(); loadProviders(); loadTelemetry();
+    }
+    async function testModalProvider() {
+      $('#m-test-out').style.display = 'block'; $('#m-test-out').textContent = 'Pinging live upstream...';
+      const r = await (await fetch('/api/providers/' + encodeURIComponent(editPid) + '/test', { method: 'POST' })).json();
+      $('#m-test-out').textContent = JSON.stringify(r, null, 2);
+    }
+
+    async function loadCombos() {
+      const d = await (await fetch('/api/combos')).json();
+      const combos = d.combos || {};
+      $('#pg-model').innerHTML = Object.keys(combos).map(k => `<option value="${esc(k)}">${esc(k)} (${esc(combos[k].strategy)})</option>`).join('');
+      $('#combo-grid').innerHTML = Object.entries(combos).map(([name, c]) => `<div class="card">
+        <div class="row">
+          <b>${esc(name)}</b>
+          <div class="row">
+            <span class="badge inv">${esc(c.strategy).toUpperCase()}</span>
+            ${c.token_saver ? '<span class="badge">FORGE</span>' : ''}
+            ${c.cache !== false ? '<span class="badge">CACHE</span>' : ''}
+          </div>
+        </div>
+        <div class="mono">${esc(c.description || '')}</div>
+        <pre>${esc((c.members || []).map((m,i) => `${i+1}. ${m.provider} / ${m.model}${m.role ? '  ['+m.role+']' : ''}`).join('\n'))}</pre>
+      </div>`).join('');
+    }
+
+    async function runPlayground() {
+      const model = $('#pg-model').value || 'auto/keyless';
+      const prompt = $('#pg-prompt').value.trim() || 'Say OK in 3 words.';
+      $('#pg-out').textContent = 'Routing via ' + model + '...'; $('#pg-meta').textContent = '';
+      const r = await fetch('/v1/chat/completions', {
+        method: 'POST', headers: {'Content-Type':'application/json'},
+        body: JSON.stringify({ model, messages: [{ role: 'user', content: prompt }] })
+      });
+      const data = await r.json();
+      if (!r.ok) { $('#pg-out').textContent = 'ERROR ' + r.status + ':\n' + JSON.stringify(data, null, 2); }
+      else {
+        const msg = (((data.choices || [])[0] || {}).message || {}).content || JSON.stringify(data, null, 2);
+        const m = data._iishko || {};
+        $('#pg-meta').textContent = m.provider ? `${m.provider}/${m.model} · ${m.latency_ms || 0}ms · cache=${m.cache || 'MISS'} · saved=${m.saved_tokens || 0} tok` : 'OK';
+        $('#pg-out').textContent = msg;
+      }
+      loadTelemetry();
+    }
+
+    async function loadExport(target) {
+      const d = await (await fetch('/api/export/' + target)).json();
+      $('#exp-' + target).textContent = JSON.stringify(d, null, 2);
+    }
+
+    // Live SSE event stream
+    try {
+      const es = new EventSource('/api/events');
+      es.onopen = () => { $('#sse-status').textContent = 'SSE stream connected'; };
+      es.onmessage = (e) => {
+        const ev = JSON.parse(e.data);
+        if (ev.type === 'hello') return;
+        const tb = $('#tel-body');
+        tb.insertAdjacentHTML('afterbegin', rowHtml(ev));
+      };
+      es.onerror = () => { $('#sse-status').textContent = 'Reconnecting SSE...'; };
+    } catch {}
+
+    loadTelemetry();
+    loadCombos();
+  </script>
+</body>
+</html>

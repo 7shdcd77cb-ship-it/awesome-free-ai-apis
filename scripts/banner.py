@@ -96,7 +96,7 @@ def draw_banner(out_path: Path, width: int, height: int, theme_name: str) -> Non
     k = H / 1120.0
     L = int(130 * k)
 
-    pill_txt = f"TRUTH-AUDITED {VERIFIED}  ·  {N_DEPTS} DEPARTMENTS  ·  BY @AlStack"
+    pill_txt = f"V2.0 HONEST AUDIT {VERIFIED}  ·  iishkoRouter  ·  ABUZ SCORE 0-100"
     f_pill = font(FONT_BOLD, int(23 * k))
     pb = d.textbbox((0, 0), pill_txt, font=f_pill)
     pw = (pb[2] - pb[0]) + int(56 * k)
@@ -113,8 +113,8 @@ def draw_banner(out_path: Path, width: int, height: int, theme_name: str) -> Non
     d.text((L, int(350 * k)), "AI & Dev APIs", font=f_title, fill=th["ink"])
 
     f_sub = font(FONT_REG, int(38 * k))
-    d.text((L, int(510 * k)), f"{N_TOTAL:,}+ live-verified free LLM APIs, web scrapers, SERP,", font=f_sub, fill=th["sub"])
-    d.text((L, int(565 * k)), "coding agents, OSINT, sandboxes, VPS & cloud grants.", font=f_sub, fill=th["sub"])
+    d.text((L, int(510 * k)), f"{N_TOTAL:,}+ live-verified free LLM, photo/video, parsing & dev APIs", font=f_sub, fill=th["sub"])
+    d.text((L, int(565 * k)), "with honest Abuz Score (0-100), iishkoRouter & @Iishkorouterbot.", font=f_sub, fill=th["sub"])
 
     chips = [
         (f"{N_TOTAL:,}", "verified free"),
@@ -137,7 +137,7 @@ def draw_banner(out_path: Path, width: int, height: int, theme_name: str) -> Non
         cx += cw + int(22 * k)
 
     f_foot = font(FONT_MONO, int(25 * k))
-    d.text((L, int(920 * k)), "t.me/AlStack  ·  t.me/iishkoai  ·  9 Departments  ·  EN + RU  ·  JSON", font=f_foot, fill=th["sub"])
+    d.text((L, int(920 * k)), "t.me/AlStack  ·  t.me/Iishkorouterbot  ·  iishkoRouter v2.0", font=f_foot, fill=th["sub"])
 
     term_w = int(1040 * k if width >= 1400 else 860 * k)
     term_h = int(640 * k if width >= 1400 else 590 * k)
@@ -166,7 +166,7 @@ def draw_banner(out_path: Path, width: int, height: int, theme_name: str) -> Non
         br = int(11 * k)
         d.ellipse([bx - br, by - br, bx + br, by + br], fill=col)
     f_tbar = font(FONT_MONO, int(22 * k))
-    d.text((tx + int(165 * k), ty + int(25 * k)), "departments/ — $0.00 AI & parsing stack", font=f_tbar, fill=th["term_dim"])
+    d.text((tx + int(165 * k), ty + int(25 * k)), "iishkoRouter v2.0 — 127.0.0.1:20128 ($0.00)", font=f_tbar, fill=th["term_dim"])
 
     f_code = font(FONT_MONO, int(27 * k if width >= 1400 else 22 * k))
     f_code_b = font(FONT_MONO_B, int(27 * k if width >= 1400 else 22 * k))
@@ -175,14 +175,14 @@ def draw_banner(out_path: Path, width: int, height: int, theme_name: str) -> Non
     lh = int(58 * k if width >= 1400 else 50 * k)
 
     rows = [
-        [("$ ", th["term_accent"], f_code_b), ("curl https://api.free.ai/v1/chat \\", th["term_txt"], f_code)],
-        [("  -H ", th["term_dim"], f_code), ('"Authorization: Bearer free"', th["term_str"], f_code)],
-        [("$ ", th["term_accent"], f_code_b), ("curl https://r.jina.ai/https://...", th["term_txt"], f_code)],
+        [("$ ", th["term_accent"], f_code_b), ("python3 iishkorouter/server.py", th["term_txt"], f_code)],
+        [("$ ", th["term_accent"], f_code_b), ("python3 iishkorouter/cli.py setup claude", th["term_txt"], f_code)],
         [("", th["term_txt"], f_code)],
-        [("✓ ", th["term_accent"], f_code_b), ("LLM APIs ", th["term_txt"], f_code_b), ("WowRouter · Groq · OpenRouter", th["term_dim"], f_code)],
-        [("✓ ", th["term_accent"], f_code_b), ("Parsing  ", th["term_txt"], f_code_b), (f"{N_PARSING:,} search, OCR & scrapers", th["term_dim"], f_code)],
-        [("✓ ", th["term_accent"], f_code_b), ("Failover ", th["term_txt"], f_code_b), ("auto-rotate on 429 · cost ", th["term_dim"], f_code), ("$0.00", th["term_accent2"], f_code_b)],
-        [("✓ ", th["term_accent"], f_code_b), ("Catalog  ", th["term_txt"], f_code_b), (f"{N_TOTAL:,} live endpoints checked", th["term_dim"], f_code)],
+        [("✓ ", th["term_accent"], f_code_b), ("Gateway  ", th["term_txt"], f_code_b), ("204+ providers · 7 combo modes", th["term_dim"], f_code)],
+        [("✓ ", th["term_accent"], f_code_b), ("Forge    ", th["term_txt"], f_code_b), ("-38% tokens · 6h recall + /mcp", th["term_dim"], f_code)],
+        [("✓ ", th["term_accent"], f_code_b), ("Failover ", th["term_txt"], f_code_b), ("429 auto-hop · cost ", th["term_dim"], f_code), ("$0.00", th["term_accent2"], f_code_b)],
+        [("✓ ", th["term_accent"], f_code_b), ("Audit v2 ", th["term_txt"], f_code_b), (f"{N_TOTAL:,} live · Abuz Score 0-100", th["term_dim"], f_code)],
+        [("✓ ", th["term_accent"], f_code_b), ("TG Bot   ", th["term_txt"], f_code_b), ("@Iishkorouterbot live 24/7", th["term_dim"], f_code)],
     ]
     for segs in rows:
         xx = lx

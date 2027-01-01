@@ -3,7 +3,7 @@
 
 Forever-free Postgres, SQLite edge, Redis, Qdrant/Pinecone/Milvus, and agent memory layers.
 
-**86 live-verified entries** · **86 no card** · **8 keyless** · Verified `2027-01-01`
+**90 live-verified entries** · **90 no card** · **8 keyless** · Verified `2027-01-01`
 
 [← 🛠️ Backend, Databases, Vector DBs, Auth, Mail & MCP](README.md) · [🏠 Home](../../README.md) · [🇷🇺 Русская версия](../../README.ru.md) · [🔑 Flagships](../../providers/README.md)
 
@@ -97,6 +97,10 @@ Forever-free Postgres, SQLite edge, Redis, Qdrant/Pinecone/Milvus, and agent mem
 | **[RAWG Video Games Database API](https://rawg.io/apidocs)** | 🔁 Renewable | ✉️ Email | Permanent $0 personal/free API tier (20,000 req/month with free instant API key) | 500,000+ video games across 50+ platforms with Metacritic scores, playtime averages, store links (S… | Rich tagging & store-link metadata; combine with CheapShark for live PC discount hunting. |
 | **[TimeZoneDB](https://timezonedb.com/)** | 🔁 Renewable | ✈️ Telegram | Forever-free tier: 1 request/second (unlimited monthly non-commercial) with free API key + free downloadable CSV/SQL database | IANA timezone lookup by latitude/longitude, city, country, or zone name with current local time, UT… | Super clean pair with Telegram location pins (user shares GPS pin -> bot returns exact local timezo… |
 | **[TMDB (The Movie Database) API](https://developer.themoviedb.org/docs/getting-started)** | 🟢 Permanent | ✉️ Email | Permanent $0 API with free instant read-access token (~40–50 req/sec soft rate limit; free for non-commercial / attribution use) | 1M+ movies, 180k+ TV shows, 3.5M+ actors/crew, trending charts, high-res posters/backdrops, trailer… | Full Russian & Ukrainian localized titles/overviews + JustWatch streaming provider links per countr… |
+| ⭐ **[Cloudflare D1](../../providers/cloudflare-d1.md)** ([site](https://developers.cloudflare.com/d1/platform/pricing/)) | 🟢 Permanent | ✉️ Email | Serverless SQLite database at the edge on Workers Free ($0 forever, no credit card): 5M rows read/day, 100K rows written/day, 5 GB total storage… | 5M rows read/day · 100K rows written/day · 5 GB total storage · up to 10 DBs · resets 00:00 UTC | Exceeding daily read/write caps halts D1 operations until 00:00 UTC unless upgraded to Workers Paid… |
+| ⭐ **[MongoDB Atlas Free Tier (M0)](../../providers/mongodb-atlas-free-tier-m0.md)** ([site](https://www.mongodb.com/pricing)) | 🟢 Permanent | 🔑 OAuth | Forever-free M0 managed MongoDB cloud cluster ($0, no credit card) with 512 MB storage, built-in Atlas Vector Search, Full-Text Search & Aggrega… | 512 MB storage · shared RAM/vCPU · up to 500 concurrent connections · 1 free M0 cluster per project | Shared compute without automated cloud backups; M0 clusters auto-pause after prolonged inactivity (… |
+| **[Redis Cloud Free Tier](https://redis.io/try-free/)** | 🟢 Permanent | 🔑 OAuth | Always-free $0 managed Redis Essentials database (no credit card) with 30 MB memory plus built-in native Vector Search (KNN/range over JSON & ha… | 30 MB RAM · 100 ops/sec · 30 concurrent connections · 5 GB/mo bandwidth · 1 free database | Single-node database with no replication/failover and 100 ops/sec cap; intended for prototypes, cac… |
+| **[Epsilla](https://www.epsilla.com/pricing)** | 🔁 Renewable | ✉️ Email | Managed AI RAG & vector database Free Tier ($0/month, no credit card) with 10 MB vector storage, 1 Knowledge Base, 1 AI Application & 50 hosted… | 10 MB vector storage · 1 project · 1 knowledge base · 1 AI app · 50 messages/mo | Data is cleared after 30 days of inactivity on the Free Tier; 10 MB vector cap and 50 messages/mo l… |
 
 ---
 <sub>Maintained by <a href="https://t.me/AlStack">иишко (@AlStack)</a> · Found a broken link or changed limit? <a href="../../CONTRIBUTING.md">Open a PR or Issue</a>.</sub>

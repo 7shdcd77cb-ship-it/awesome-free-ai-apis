@@ -1,33 +1,8 @@
 {
   "department": "06-cloud-credits-and-grants",
   "verified_at": "2027-01-01",
-  "count": 124,
+  "count": 148,
   "providers": [
-    {
-      "name": "AceCloud GPU & Cloud Trial",
-      "department": "06-cloud-credits-and-grants",
-      "subcat": "nocard-credit-bundles",
-      "tier": "trial",
-      "url": "https://www.acecloud.ai/",
-      "api_base": "",
-      "anthropic_base": "",
-      "free_offer": "₹20,000 (~$200) free cloud & GPU trial credits for 30 days, no credit card",
-      "free_offer_ru": "₹20 000 (~$200) бесплатных кредитов на облако и GPU на 30 дней, без привязки карты",
-      "limits": "30-day validity; India/Global cloud instances & AI GPU workloads",
-      "signup": "email",
-      "card_required": false,
-      "openai_compatible": false,
-      "anthropic_compatible": false,
-      "models_sample": [
-        "gpu-instances"
-      ],
-      "caveat": "Credits expire after 30 days.",
-      "flagship": true,
-      "priority": 100,
-      "http_status": 200,
-      "verified_at": "2027-01-01",
-      "id": "acecloud-gpu-cloud-trial"
-    },
     {
       "name": "Anthropic AI for Science",
       "department": "06-cloud-credits-and-grants",
@@ -52,7 +27,12 @@
       "priority": 100,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "anthropic-ai-for-science"
+      "id": "anthropic-ai-for-science",
+      "abuz_score": 79,
+      "abuz_grade": "A",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 318
     },
     {
       "name": "Anyscale",
@@ -77,7 +57,12 @@
       "priority": 100,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "anyscale"
+      "id": "anyscale",
+      "abuz_score": 78,
+      "abuz_grade": "A",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 968
     },
     {
       "name": "Claude for Open Source (Anthropic)",
@@ -103,7 +88,12 @@
       "priority": 100,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "claude-for-open-source-anthropic"
+      "id": "claude-for-open-source-anthropic",
+      "abuz_score": 76,
+      "abuz_grade": "A",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 918
     },
     {
       "name": "Epochal (Open Source Grant)",
@@ -128,7 +118,12 @@
       "priority": 100,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "epochal-open-source-grant"
+      "id": "epochal-open-source-grant",
+      "abuz_score": 69,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2296
     },
     {
       "name": "Nebius AI Builder Program",
@@ -156,7 +151,12 @@
       "priority": 100,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "nebius-ai-builder-program"
+      "id": "nebius-ai-builder-program",
+      "abuz_score": 78,
+      "abuz_grade": "A",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 1565
     },
     {
       "name": "Datadog for Open Source (Free Observability)",
@@ -179,7 +179,12 @@
       "priority": 95,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "datadog-for-open-source-free-observability"
+      "id": "datadog-for-open-source-free-observability",
+      "abuz_score": 54,
+      "abuz_grade": "C",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 1432
     },
     {
       "name": "GitHub Student Developer Pack (80+ Tools & Credits)",
@@ -202,7 +207,12 @@
       "priority": 95,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "github-student-developer-pack-80-tools-credits"
+      "id": "github-student-developer-pack-80-tools-credits",
+      "abuz_score": 61,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 4141
     },
     {
       "name": "Google TPU Research Cloud (Free Cloud TPUs)",
@@ -225,7 +235,12 @@
       "priority": 95,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "google-tpu-research-cloud-free-cloud-tpus"
+      "id": "google-tpu-research-cloud-free-cloud-tpus",
+      "abuz_score": 54,
+      "abuz_grade": "C",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 1826
     },
     {
       "name": "JetBrains Open Source Licenses (All Products Pack)",
@@ -248,7 +263,12 @@
       "priority": 95,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "jetbrains-open-source-licenses-all-products-pack"
+      "id": "jetbrains-open-source-licenses-all-products-pack",
+      "abuz_score": 60,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 1474
     },
     {
       "name": "Langfuse for Startups & Research ($2,000 Cloud)",
@@ -271,7 +291,12 @@
       "priority": 95,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "langfuse-for-startups-research-2-000-cloud"
+      "id": "langfuse-for-startups-research-2-000-cloud",
+      "abuz_score": 64,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 1752
     },
     {
       "name": "NVIDIA Inception Program (Partner Cloud Credits)",
@@ -294,7 +319,12 @@
       "priority": 95,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "nvidia-inception-program-partner-cloud-credits"
+      "id": "nvidia-inception-program-partner-cloud-credits",
+      "abuz_score": 54,
+      "abuz_grade": "C",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2202
     },
     {
       "name": "OpenAI Codex for Open Source (6 мес ChatGPT Pro + API)",
@@ -317,7 +347,12 @@
       "priority": 95,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "openai-codex-for-open-source-6-chatgpt-pro-api"
+      "id": "openai-codex-for-open-source-6-chatgpt-pro-api",
+      "abuz_score": 66,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 1968
     },
     {
       "name": "Sentry for Open Source (Free Sponsored Monitoring)",
@@ -340,7 +375,12 @@
       "priority": 95,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "sentry-for-open-source-free-sponsored-monitoring"
+      "id": "sentry-for-open-source-free-sponsored-monitoring",
+      "abuz_score": 70,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2409
     },
     {
       "name": "TinyFish Students Program ($35 Web Agent Credits)",
@@ -363,7 +403,12 @@
       "priority": 95,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "tinyfish-students-program-35-web-agent-credits"
+      "id": "tinyfish-students-program-35-web-agent-credits",
+      "abuz_score": 66,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 1771
     },
     {
       "name": "Together AI Startup Accelerator ($15,000–$50,000)",
@@ -386,7 +431,12 @@
       "priority": 95,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "together-ai-startup-accelerator-15-000-50-000"
+      "id": "together-ai-startup-accelerator-15-000-50-000",
+      "abuz_score": 60,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2595
     },
     {
       "name": "Microsoft for Startups (up to $150,000 Azure)",
@@ -409,7 +459,12 @@
       "priority": 95,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "microsoft-for-startups-up-to-150-000-azure"
+      "id": "microsoft-for-startups-up-to-150-000-azure",
+      "abuz_score": 43,
+      "abuz_grade": "D",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 4312
     },
     {
       "name": "MongoDB for Startups (Atlas + Voyage AI Credits)",
@@ -432,7 +487,12 @@
       "priority": 95,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "mongodb-for-startups-atlas-voyage-ai-credits"
+      "id": "mongodb-for-startups-atlas-voyage-ai-credits",
+      "abuz_score": 48,
+      "abuz_grade": "C",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 3984
     },
     {
       "name": "OVHcloud Startup Program (€10,000–€100,000)",
@@ -455,7 +515,12 @@
       "priority": 95,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "ovhcloud-startup-program-10-000-100-000"
+      "id": "ovhcloud-startup-program-10-000-100-000",
+      "abuz_score": 52,
+      "abuz_grade": "C",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2216
     },
     {
       "name": "1517 Fund Medici Project",
@@ -478,7 +543,12 @@
       "priority": 92,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "1517-fund-medici-project"
+      "id": "1517-fund-medici-project",
+      "abuz_score": 67,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 633
     },
     {
       "name": "Alfred P. Sloan Foundation Grants",
@@ -501,7 +571,12 @@
       "priority": 92,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "alfred-p-sloan-foundation-grants"
+      "id": "alfred-p-sloan-foundation-grants",
+      "abuz_score": 60,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2641
     },
     {
       "name": "Algolia DocSearch",
@@ -524,7 +599,12 @@
       "priority": 92,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "algolia-docsearch"
+      "id": "algolia-docsearch",
+      "abuz_score": 60,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 1421
     },
     {
       "name": "AWS Educate",
@@ -547,7 +627,12 @@
       "priority": 92,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "aws-educate"
+      "id": "aws-educate",
+      "abuz_score": 66,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 1996
     },
     {
       "name": "AWS Imagine Grant",
@@ -570,7 +655,12 @@
       "priority": 92,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "aws-imagine-grant"
+      "id": "aws-imagine-grant",
+      "abuz_score": 64,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2141
     },
     {
       "name": "Bpifrance (i-Lab & French Tech)",
@@ -593,7 +683,12 @@
       "priority": 92,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "bpifrance-i-lab-french-tech"
+      "id": "bpifrance-i-lab-french-tech",
+      "abuz_score": 60,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2615
     },
     {
       "name": "BrowserStack Open Source",
@@ -616,7 +711,12 @@
       "priority": 92,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "browserstack-open-source"
+      "id": "browserstack-open-source",
+      "abuz_score": 64,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 1713
     },
     {
       "name": "ClickHouse Cloud Free Trial",
@@ -639,7 +739,12 @@
       "priority": 92,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "clickhouse-cloud-free-trial"
+      "id": "clickhouse-cloud-free-trial",
+      "abuz_score": 70,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2390
     },
     {
       "name": "CloudLab Bare-Metal Research Cloud",
@@ -662,7 +767,12 @@
       "priority": 92,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "cloudlab-bare-metal-research-cloud"
+      "id": "cloudlab-bare-metal-research-cloud",
+      "abuz_score": 62,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2512
     },
     {
       "name": "Confluent Cloud Free Trial",
@@ -685,7 +795,12 @@
       "priority": 92,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "confluent-cloud-free-trial"
+      "id": "confluent-cloud-free-trial",
+      "abuz_score": 70,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 1817
     },
     {
       "name": "Docker-Sponsored Open Source (DSOS)",
@@ -708,7 +823,12 @@
       "priority": 92,
       "http_status": 403,
       "verified_at": "2027-01-01",
-      "id": "docker-sponsored-open-source-dsos"
+      "id": "docker-sponsored-open-source-dsos",
+      "abuz_score": 42,
+      "abuz_grade": "D",
+      "audit_status": "waf_403",
+      "api_probe_status": "",
+      "latency_ms": 2009
     },
     {
       "name": "EuroHPC JU AI Factories",
@@ -731,7 +851,12 @@
       "priority": 92,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "eurohpc-ju-ai-factories"
+      "id": "eurohpc-ju-ai-factories",
+      "abuz_score": 56,
+      "abuz_grade": "C",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2992
     },
     {
       "name": "EXIST Business Start-Up Grant (Germany)",
@@ -754,7 +879,12 @@
       "priority": 92,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "exist-business-start-up-grant-germany"
+      "id": "exist-business-start-up-grant-germany",
+      "abuz_score": 60,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2911
     },
     {
       "name": "Figma for Education",
@@ -777,7 +907,12 @@
       "priority": 92,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "figma-for-education"
+      "id": "figma-for-education",
+      "abuz_score": 66,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 3591
     },
     {
       "name": "Framer for Startups",
@@ -800,7 +935,12 @@
       "priority": 92,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "framer-for-startups"
+      "id": "framer-for-startups",
+      "abuz_score": 60,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2510
     },
     {
       "name": "Google Cloud Research Credits",
@@ -823,7 +963,12 @@
       "priority": 92,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "google-cloud-research-credits"
+      "id": "google-cloud-research-credits",
+      "abuz_score": 60,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2603
     },
     {
       "name": "Huawei Cloud Startup Program",
@@ -846,7 +991,12 @@
       "priority": 92,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "huawei-cloud-startup-program"
+      "id": "huawei-cloud-startup-program",
+      "abuz_score": 60,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2610
     },
     {
       "name": "Hugging Face ZeroGPU",
@@ -869,7 +1019,12 @@
       "priority": 92,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "hugging-face-zerogpu"
+      "id": "hugging-face-zerogpu",
+      "abuz_score": 66,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2214
     },
     {
       "name": "Innovate UK (UKRI)",
@@ -892,7 +1047,12 @@
       "priority": 92,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "innovate-uk-ukri"
+      "id": "innovate-uk-ukri",
+      "abuz_score": 54,
+      "abuz_grade": "C",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 1906
     },
     {
       "name": "Intercom Early Stage Program",
@@ -915,7 +1075,12 @@
       "priority": 92,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "intercom-early-stage-program"
+      "id": "intercom-early-stage-program",
+      "abuz_score": 60,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 3827
     },
     {
       "name": "MacStadium Open Source",
@@ -938,7 +1103,12 @@
       "priority": 92,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "macstadium-open-source"
+      "id": "macstadium-open-source",
+      "abuz_score": 54,
+      "abuz_grade": "C",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2163
     },
     {
       "name": "Microsoft for Nonprofits",
@@ -961,7 +1131,12 @@
       "priority": 92,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "microsoft-for-nonprofits"
+      "id": "microsoft-for-nonprofits",
+      "abuz_score": 66,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2509
     },
     {
       "name": "NAIRR Pilot (National AI Research Resource)",
@@ -984,7 +1159,12 @@
       "priority": 92,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "nairr-pilot-national-ai-research-resource"
+      "id": "nairr-pilot-national-ai-research-resource",
+      "abuz_score": 60,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2301
     },
     {
       "name": "NLnet Foundation Grants",
@@ -1007,7 +1187,12 @@
       "priority": 92,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "nlnet-foundation-grants"
+      "id": "nlnet-foundation-grants",
+      "abuz_score": 70,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2154
     },
     {
       "name": "Notion for Startups",
@@ -1030,7 +1215,12 @@
       "priority": 92,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "notion-for-startups"
+      "id": "notion-for-startups",
+      "abuz_score": 64,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2196
     },
     {
       "name": "NSF CloudBank",
@@ -1053,7 +1243,12 @@
       "priority": 92,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "nsf-cloudbank"
+      "id": "nsf-cloudbank",
+      "abuz_score": 60,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2224
     },
     {
       "name": "NVIDIA Inception",
@@ -1076,7 +1271,12 @@
       "priority": 92,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "nvidia-inception"
+      "id": "nvidia-inception",
+      "abuz_score": 54,
+      "abuz_grade": "C",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2220
     },
     {
       "name": "O'Shaughnessy Fellowships & Grants",
@@ -1099,7 +1299,12 @@
       "priority": 92,
       "http_status": 403,
       "verified_at": "2027-01-01",
-      "id": "o-shaughnessy-fellowships-grants"
+      "id": "o-shaughnessy-fellowships-grants",
+      "abuz_score": 46,
+      "abuz_grade": "C",
+      "audit_status": "waf_403",
+      "api_probe_status": "",
+      "latency_ms": 2231
     },
     {
       "name": "Open Technology Fund (OTF)",
@@ -1122,7 +1327,12 @@
       "priority": 92,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "open-technology-fund-otf"
+      "id": "open-technology-fund-otf",
+      "abuz_score": 64,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2219
     },
     {
       "name": "OpenAI Researcher Access Program",
@@ -1145,7 +1355,12 @@
       "priority": 92,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "openai-researcher-access-program"
+      "id": "openai-researcher-access-program",
+      "abuz_score": 64,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2492
     },
     {
       "name": "OSU Open Source Lab (OSUOSL)",
@@ -1168,7 +1383,12 @@
       "priority": 92,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "osu-open-source-lab-osuosl"
+      "id": "osu-open-source-lab-osuosl",
+      "abuz_score": 50,
+      "abuz_grade": "C",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2778
     },
     {
       "name": "Prototype Fund Germany",
@@ -1191,7 +1411,12 @@
       "priority": 92,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "prototype-fund-germany"
+      "id": "prototype-fund-germany",
+      "abuz_score": 60,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2677
     },
     {
       "name": "Snowflake 30-Day Free Trial",
@@ -1214,7 +1439,12 @@
       "priority": 92,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "snowflake-30-day-free-trial"
+      "id": "snowflake-30-day-free-trial",
+      "abuz_score": 66,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2624
     },
     {
       "name": "Sovereign Tech Agency",
@@ -1237,7 +1467,12 @@
       "priority": 92,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "sovereign-tech-agency"
+      "id": "sovereign-tech-agency",
+      "abuz_score": 64,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2471
     },
     {
       "name": "Startup SG (EnterpriseSG)",
@@ -1260,7 +1495,12 @@
       "priority": 92,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "startup-sg-enterprisesg"
+      "id": "startup-sg-enterprisesg",
+      "abuz_score": 60,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 3557
     },
     {
       "name": "That",
@@ -1283,7 +1523,12 @@
       "priority": 92,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "that"
+      "id": "that",
+      "abuz_score": 56,
+      "abuz_grade": "C",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 3399
     },
     {
       "name": "Tray.ai",
@@ -1306,7 +1551,12 @@
       "priority": 92,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "tray-ai"
+      "id": "tray-ai",
+      "abuz_score": 66,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 3098
     },
     {
       "name": "Ukrainian Startup Fund (USF)",
@@ -1329,7 +1579,12 @@
       "priority": 92,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "ukrainian-startup-fund-usf"
+      "id": "ukrainian-startup-fund-usf",
+      "abuz_score": 60,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 3033
     },
     {
       "name": "US SBIR / STTR Federal Seed Fund",
@@ -1352,7 +1607,12 @@
       "priority": 92,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "us-sbir-sttr-federal-seed-fund"
+      "id": "us-sbir-sttr-federal-seed-fund",
+      "abuz_score": 60,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2790
     },
     {
       "name": "Wafer for Startups",
@@ -1375,7 +1635,12 @@
       "priority": 92,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "wafer-for-startups"
+      "id": "wafer-for-startups",
+      "abuz_score": 66,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2901
     },
     {
       "name": "WarpStream BYOC Free Credits",
@@ -1398,7 +1663,12 @@
       "priority": 92,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "warpstream-byoc-free-credits"
+      "id": "warpstream-byoc-free-credits",
+      "abuz_score": 66,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 3021
     },
     {
       "name": "Y Combinator Startup School",
@@ -1421,7 +1691,12 @@
       "priority": 92,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "y-combinator-startup-school"
+      "id": "y-combinator-startup-school",
+      "abuz_score": 51,
+      "abuz_grade": "C",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 4763
     },
     {
       "name": "YourDigitalWorker (Digital Apex)",
@@ -1444,7 +1719,12 @@
       "priority": 92,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "yourdigitalworker-digital-apex"
+      "id": "yourdigitalworker-digital-apex",
+      "abuz_score": 50,
+      "abuz_grade": "C",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 3673
     },
     {
       "name": "AWS Activate",
@@ -1467,7 +1747,12 @@
       "priority": 92,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "aws-activate"
+      "id": "aws-activate",
+      "abuz_score": 48,
+      "abuz_grade": "C",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 3858
     },
     {
       "name": "AWS Open Source Promotional Credits",
@@ -1490,7 +1775,12 @@
       "priority": 92,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "aws-open-source-promotional-credits"
+      "id": "aws-open-source-promotional-credits",
+      "abuz_score": 33,
+      "abuz_grade": "D",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 4055
     },
     {
       "name": "Civo Cloud $250 Free Credit",
@@ -1513,7 +1803,12 @@
       "priority": 92,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "civo-cloud-250-free-credit"
+      "id": "civo-cloud-250-free-credit",
+      "abuz_score": 48,
+      "abuz_grade": "C",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2942
     },
     {
       "name": "Claude for Startups",
@@ -1536,7 +1831,12 @@
       "priority": 92,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "claude-for-startups"
+      "id": "claude-for-startups",
+      "abuz_score": 48,
+      "abuz_grade": "C",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 3641
     },
     {
       "name": "Cloudflare for Startups",
@@ -1559,7 +1859,12 @@
       "priority": 92,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "cloudflare-for-startups"
+      "id": "cloudflare-for-startups",
+      "abuz_score": 48,
+      "abuz_grade": "C",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 3619
     },
     {
       "name": "Google Cloud Free Trial",
@@ -1582,7 +1887,12 @@
       "priority": 92,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "google-cloud-free-trial"
+      "id": "google-cloud-free-trial",
+      "abuz_score": 48,
+      "abuz_grade": "C",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 3483
     },
     {
       "name": "Google for Startups Cloud Program",
@@ -1605,7 +1915,12 @@
       "priority": 92,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "google-for-startups-cloud-program"
+      "id": "google-for-startups-cloud-program",
+      "abuz_score": 48,
+      "abuz_grade": "C",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 3589
     },
     {
       "name": "Google Gemini for Students",
@@ -1628,7 +1943,12 @@
       "priority": 92,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "google-gemini-for-students"
+      "id": "google-gemini-for-students",
+      "abuz_score": 40,
+      "abuz_grade": "D",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2709
     },
     {
       "name": "Heroku GitHub Student Offer",
@@ -1651,7 +1971,12 @@
       "priority": 92,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "heroku-github-student-offer"
+      "id": "heroku-github-student-offer",
+      "abuz_score": 42,
+      "abuz_grade": "D",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2841
     },
     {
       "name": "Oracle Cloud Free Tier",
@@ -1674,7 +1999,12 @@
       "priority": 92,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "oracle-cloud-free-tier"
+      "id": "oracle-cloud-free-tier",
+      "abuz_score": 48,
+      "abuz_grade": "C",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 3069
     },
     {
       "name": "OVHcloud Public Cloud Free Trial",
@@ -1697,7 +2027,12 @@
       "priority": 92,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "ovhcloud-public-cloud-free-trial"
+      "id": "ovhcloud-public-cloud-free-trial",
+      "abuz_score": 48,
+      "abuz_grade": "C",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 3282
     },
     {
       "name": "a16z Open Source AI Grant",
@@ -1720,7 +2055,12 @@
       "priority": 75,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "a16z-open-source-ai-grant"
+      "id": "a16z-open-source-ai-grant",
+      "abuz_score": 56,
+      "abuz_grade": "C",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 3147
     },
     {
       "name": "Ai2 OLMo Playground",
@@ -1743,7 +2083,12 @@
       "priority": 75,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "ai2-olmo-playground"
+      "id": "ai2-olmo-playground",
+      "abuz_score": 56,
+      "abuz_grade": "C",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2515
     },
     {
       "name": "Anakin",
@@ -1766,7 +2111,12 @@
       "priority": 75,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "anakin"
+      "id": "anakin",
+      "abuz_score": 56,
+      "abuz_grade": "C",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2819
     },
     {
       "name": "Captain (YC W26)",
@@ -1789,7 +2139,12 @@
       "priority": 75,
       "http_status": 403,
       "verified_at": "2027-01-01",
-      "id": "captain-yc-w26"
+      "id": "captain-yc-w26",
+      "abuz_score": 44,
+      "abuz_grade": "D",
+      "audit_status": "waf_403",
+      "api_probe_status": "",
+      "latency_ms": 2864
     },
     {
       "name": "Chameleon Cloud",
@@ -1812,7 +2167,12 @@
       "priority": 75,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "chameleon-cloud"
+      "id": "chameleon-cloud",
+      "abuz_score": 56,
+      "abuz_grade": "C",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2745
     },
     {
       "name": "CloudRift AI Grant",
@@ -1835,7 +2195,12 @@
       "priority": 75,
       "http_status": 403,
       "verified_at": "2027-01-01",
-      "id": "cloudrift-ai-grant"
+      "id": "cloudrift-ai-grant",
+      "abuz_score": 42,
+      "abuz_grade": "D",
+      "audit_status": "waf_403",
+      "api_probe_status": "",
+      "latency_ms": 2619
     },
     {
       "name": "Clowdey AWS Credits Accelerator",
@@ -1858,7 +2223,12 @@
       "priority": 75,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "clowdey-aws-credits-accelerator"
+      "id": "clowdey-aws-credits-accelerator",
+      "abuz_score": 60,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2864
     },
     {
       "name": "Codag (YC S26)",
@@ -1881,7 +2251,12 @@
       "priority": 75,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "codag-yc-s26"
+      "id": "codag-yc-s26",
+      "abuz_score": 56,
+      "abuz_grade": "C",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2724
     },
     {
       "name": "Compresr (YC W26)",
@@ -1904,7 +2279,12 @@
       "priority": 75,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "compresr-yc-w26"
+      "id": "compresr-yc-w26",
+      "abuz_score": 56,
+      "abuz_grade": "C",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 3195
     },
     {
       "name": "Cumulus Labs (YC W26)",
@@ -1927,7 +2307,12 @@
       "priority": 75,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "cumulus-labs-yc-w26"
+      "id": "cumulus-labs-yc-w26",
+      "abuz_score": 56,
+      "abuz_grade": "C",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 3281
     },
     {
       "name": "Databricks for Startups",
@@ -1950,7 +2335,12 @@
       "priority": 75,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "databricks-for-startups"
+      "id": "databricks-for-startups",
+      "abuz_score": 60,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 3756
     },
     {
       "name": "Epho",
@@ -1973,7 +2363,12 @@
       "priority": 75,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "epho"
+      "id": "epho",
+      "abuz_score": 56,
+      "abuz_grade": "C",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 3460
     },
     {
       "name": "FreeLLMAPI.co",
@@ -1996,7 +2391,12 @@
       "priority": 75,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "freellmapi-co"
+      "id": "freellmapi-co",
+      "abuz_score": 62,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 3474
     },
     {
       "name": "Goethe University AI-ToolLab",
@@ -2019,7 +2419,12 @@
       "priority": 75,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "goethe-university-ai-toollab"
+      "id": "goethe-university-ai-toollab",
+      "abuz_score": 57,
+      "abuz_grade": "C",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 4462
     },
     {
       "name": "GWDG / KISSKI Chat AI (SAIA)",
@@ -2042,7 +2447,12 @@
       "priority": 75,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "gwdg-kisski-chat-ai-saia"
+      "id": "gwdg-kisski-chat-ai-saia",
+      "abuz_score": 56,
+      "abuz_grade": "C",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2561
     },
     {
       "name": "Helmholtz Blablador",
@@ -2065,7 +2475,12 @@
       "priority": 75,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "helmholtz-blablador"
+      "id": "helmholtz-blablador",
+      "abuz_score": 56,
+      "abuz_grade": "C",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2842
     },
     {
       "name": "Imagga Vision API",
@@ -2088,7 +2503,12 @@
       "priority": 75,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "imagga-vision-api"
+      "id": "imagga-vision-api",
+      "abuz_score": 57,
+      "abuz_grade": "C",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 4938
     },
     {
       "name": "Interfaze (YC X26)",
@@ -2111,7 +2531,12 @@
       "priority": 75,
       "http_status": 403,
       "verified_at": "2027-01-01",
-      "id": "interfaze-yc-x26"
+      "id": "interfaze-yc-x26",
+      "abuz_score": 33,
+      "abuz_grade": "D",
+      "audit_status": "waf_403",
+      "api_probe_status": "",
+      "latency_ms": 4869
     },
     {
       "name": "isoquant (YC F26)",
@@ -2134,7 +2559,12 @@
       "priority": 75,
       "http_status": 403,
       "verified_at": "2027-01-01",
-      "id": "isoquant-yc-f26"
+      "id": "isoquant-yc-f26",
+      "abuz_score": 33,
+      "abuz_grade": "D",
+      "audit_status": "waf_403",
+      "api_probe_status": "",
+      "latency_ms": 4573
     },
     {
       "name": "Jetstream2 Cloud",
@@ -2157,7 +2587,12 @@
       "priority": 75,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "jetstream2-cloud"
+      "id": "jetstream2-cloud",
+      "abuz_score": 51,
+      "abuz_grade": "C",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 5616
     },
     {
       "name": "Koah Labs Inference",
@@ -2180,7 +2615,12 @@
       "priority": 75,
       "http_status": 403,
       "verified_at": "2027-01-01",
-      "id": "koah-labs-inference"
+      "id": "koah-labs-inference",
+      "abuz_score": 33,
+      "abuz_grade": "D",
+      "audit_status": "waf_403",
+      "api_probe_status": "",
+      "latency_ms": 4076
     },
     {
       "name": "LibreTranslate",
@@ -2203,7 +2643,12 @@
       "priority": 75,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "libretranslate"
+      "id": "libretranslate",
+      "abuz_score": 57,
+      "abuz_grade": "C",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 4012
     },
     {
       "name": "LUMI EuroHPC AI Factory",
@@ -2226,7 +2671,12 @@
       "priority": 75,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "lumi-eurohpc-ai-factory"
+      "id": "lumi-eurohpc-ai-factory",
+      "abuz_score": 45,
+      "abuz_grade": "C",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 4006
     },
     {
       "name": "Miso Labs (YC X26)",
@@ -2249,7 +2699,12 @@
       "priority": 75,
       "http_status": 403,
       "verified_at": "2027-01-01",
-      "id": "miso-labs-yc-x26"
+      "id": "miso-labs-yc-x26",
+      "abuz_score": 38,
+      "abuz_grade": "D",
+      "audit_status": "waf_403",
+      "api_probe_status": "",
+      "latency_ms": 3178
     },
     {
       "name": "ModelRush",
@@ -2272,7 +2727,12 @@
       "priority": 75,
       "http_status": 403,
       "verified_at": "2027-01-01",
-      "id": "modelrush"
+      "id": "modelrush",
+      "abuz_score": 38,
+      "abuz_grade": "D",
+      "audit_status": "waf_403",
+      "api_probe_status": "",
+      "latency_ms": 3206
     },
     {
       "name": "MuiRouter",
@@ -2295,7 +2755,12 @@
       "priority": 75,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "muirouter"
+      "id": "muirouter",
+      "abuz_score": 56,
+      "abuz_grade": "C",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 3308
     },
     {
       "name": "Nirvana Labs Startup Credits",
@@ -2318,7 +2783,12 @@
       "priority": 75,
       "http_status": 403,
       "verified_at": "2027-01-01",
-      "id": "nirvana-labs-startup-credits"
+      "id": "nirvana-labs-startup-credits",
+      "abuz_score": 42,
+      "abuz_grade": "D",
+      "audit_status": "waf_403",
+      "api_probe_status": "",
+      "latency_ms": 3036
     },
     {
       "name": "Numes AI",
@@ -2341,7 +2811,12 @@
       "priority": 75,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "numes-ai"
+      "id": "numes-ai",
+      "abuz_score": 56,
+      "abuz_grade": "C",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 3005
     },
     {
       "name": "OneTriangle (YC S26)",
@@ -2364,7 +2839,12 @@
       "priority": 75,
       "http_status": 403,
       "verified_at": "2027-01-01",
-      "id": "onetriangle-yc-s26"
+      "id": "onetriangle-yc-s26",
+      "abuz_score": 32,
+      "abuz_grade": "D",
+      "audit_status": "waf_403",
+      "api_probe_status": "",
+      "latency_ms": 2865
     },
     {
       "name": "Orchestra (YC S26)",
@@ -2387,7 +2867,12 @@
       "priority": 75,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "orchestra-yc-s26"
+      "id": "orchestra-yc-s26",
+      "abuz_score": 56,
+      "abuz_grade": "C",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2871
     },
     {
       "name": "Parasail for Startups",
@@ -2410,7 +2895,12 @@
       "priority": 75,
       "http_status": 403,
       "verified_at": "2027-01-01",
-      "id": "parasail-for-startups"
+      "id": "parasail-for-startups",
+      "abuz_score": 42,
+      "abuz_grade": "D",
+      "audit_status": "waf_403",
+      "api_probe_status": "",
+      "latency_ms": 3070
     },
     {
       "name": "Perspective API",
@@ -2433,7 +2923,12 @@
       "priority": 75,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "perspective-api"
+      "id": "perspective-api",
+      "abuz_score": 62,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2831
     },
     {
       "name": "Pomerado (YC F26)",
@@ -2456,7 +2951,12 @@
       "priority": 75,
       "http_status": 403,
       "verified_at": "2027-01-01",
-      "id": "pomerado-yc-f26"
+      "id": "pomerado-yc-f26",
+      "abuz_score": 44,
+      "abuz_grade": "D",
+      "audit_status": "waf_403",
+      "api_probe_status": "",
+      "latency_ms": 2990
     },
     {
       "name": "Prime Intellect Compute Grants",
@@ -2479,7 +2979,12 @@
       "priority": 75,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "prime-intellect-compute-grants"
+      "id": "prime-intellect-compute-grants",
+      "abuz_score": 66,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 3860
     },
     {
       "name": "Redis for Startups",
@@ -2502,7 +3007,12 @@
       "priority": 75,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "redis-for-startups"
+      "id": "redis-for-startups",
+      "abuz_score": 55,
+      "abuz_grade": "C",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 4262
     },
     {
       "name": "RunPod Startup Program",
@@ -2525,7 +3035,12 @@
       "priority": 75,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "runpod-startup-program"
+      "id": "runpod-startup-program",
+      "abuz_score": 66,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 3400
     },
     {
       "name": "SaladCloud Startup Credits",
@@ -2548,7 +3063,12 @@
       "priority": 75,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "saladcloud-startup-credits"
+      "id": "saladcloud-startup-credits",
+      "abuz_score": 60,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 3489
     },
     {
       "name": "Scalekit",
@@ -2571,7 +3091,12 @@
       "priority": 75,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "scalekit"
+      "id": "scalekit",
+      "abuz_score": 62,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 3006
     },
     {
       "name": "Seltz",
@@ -2594,7 +3119,12 @@
       "priority": 75,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "seltz"
+      "id": "seltz",
+      "abuz_score": 62,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 3249
     },
     {
       "name": "Speka",
@@ -2617,7 +3147,12 @@
       "priority": 75,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "speka"
+      "id": "speka",
+      "abuz_score": 56,
+      "abuz_grade": "C",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 3148
     },
     {
       "name": "Super Protocol Startup Program",
@@ -2640,7 +3175,12 @@
       "priority": 75,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "super-protocol-startup-program"
+      "id": "super-protocol-startup-program",
+      "abuz_score": 60,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 3309
     },
     {
       "name": "Synthorai",
@@ -2663,7 +3203,12 @@
       "priority": 75,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "synthorai"
+      "id": "synthorai",
+      "abuz_score": 56,
+      "abuz_grade": "C",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2881
     },
     {
       "name": "Tako API",
@@ -2686,7 +3231,12 @@
       "priority": 75,
       "http_status": 403,
       "verified_at": "2027-01-01",
-      "id": "tako-api"
+      "id": "tako-api",
+      "abuz_score": 44,
+      "abuz_grade": "D",
+      "audit_status": "waf_403",
+      "api_probe_status": "",
+      "latency_ms": 2925
     },
     {
       "name": "The Token Company (YC W26)",
@@ -2709,7 +3259,12 @@
       "priority": 75,
       "http_status": 403,
       "verified_at": "2027-01-01",
-      "id": "the-token-company-yc-w26"
+      "id": "the-token-company-yc-w26",
+      "abuz_score": 38,
+      "abuz_grade": "D",
+      "audit_status": "waf_403",
+      "api_probe_status": "",
+      "latency_ms": 2823
     },
     {
       "name": "Vast.ai Startup Program",
@@ -2732,7 +3287,12 @@
       "priority": 75,
       "http_status": 403,
       "verified_at": "2027-01-01",
-      "id": "vast-ai-startup-program"
+      "id": "vast-ai-startup-program",
+      "abuz_score": 42,
+      "abuz_grade": "D",
+      "audit_status": "waf_403",
+      "api_probe_status": "",
+      "latency_ms": 3072
     },
     {
       "name": "Apertus.ai EU Gateway",
@@ -2755,7 +3315,12 @@
       "priority": 55,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "apertus-ai-eu-gateway"
+      "id": "apertus-ai-eu-gateway",
+      "abuz_score": 56,
+      "abuz_grade": "C",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 3078
     },
     {
       "name": "Architect Inference",
@@ -2778,7 +3343,12 @@
       "priority": 55,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "architect-inference"
+      "id": "architect-inference",
+      "abuz_score": 56,
+      "abuz_grade": "C",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 3645
     },
     {
       "name": "Baudwell",
@@ -2801,7 +3371,12 @@
       "priority": 55,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "baudwell"
+      "id": "baudwell",
+      "abuz_score": 56,
+      "abuz_grade": "C",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 3629
     },
     {
       "name": "Frontière AI",
@@ -2824,7 +3399,12 @@
       "priority": 55,
       "http_status": 403,
       "verified_at": "2027-01-01",
-      "id": "fronti-re-ai"
+      "id": "fronti-re-ai",
+      "abuz_score": 40,
+      "abuz_grade": "D",
+      "audit_status": "waf_403",
+      "api_probe_status": "",
+      "latency_ms": 3022
     },
     {
       "name": "relaxAI",
@@ -2847,7 +3427,12 @@
       "priority": 55,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "id": "relaxai"
+      "id": "relaxai",
+      "abuz_score": 56,
+      "abuz_grade": "C",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 3192
     },
     {
       "name": "Velum Labs (YC W26)",
@@ -2870,7 +3455,790 @@
       "priority": 55,
       "http_status": 403,
       "verified_at": "2027-01-01",
-      "id": "velum-labs-yc-w26"
+      "id": "velum-labs-yc-w26",
+      "abuz_score": 38,
+      "abuz_grade": "D",
+      "audit_status": "waf_403",
+      "api_probe_status": "",
+      "latency_ms": 3140
+    },
+    {
+      "id": "databricks-free-trial-free-edition",
+      "name": "Databricks Free Trial ($400) & Free Edition",
+      "department": "06-cloud-credits-and-grants",
+      "subcat": "nocard-credit-bundles",
+      "tier": "trial",
+      "url": "https://www.databricks.com/try-databricks",
+      "api_base": "",
+      "anthropic_base": "",
+      "free_offer": "Up to $400 in free Databricks Data + AI credits for 4 weeks (commercial POCs) or perpetually free serverless Databricks Free Edition with LLM Agent Playground & Genie AI BI — no credit card required",
+      "free_offer_ru": "До $400 бесплатных кредитов Databricks Data + AI на 4 недели (для коммерческих POC) или бессрочный serverless Databricks Free Edition с LLM Playground и Genie AI BI — без привязки карты",
+      "limits": "$400 trial credits (4-week full platform evaluation, auto-pauses with no charge) or 1 forever-free serverless workspace with daily fair-use limits",
+      "signup": "email",
+      "card_required": false,
+      "openai_compatible": false,
+      "anthropic_compatible": false,
+      "models_sample": [
+        "databricks-mosaic-ai",
+        "serverless-spark-sql"
+      ],
+      "caveat": "Bringing your own AWS/Azure/GCP account on the 4-week trial may incur underlying cloud charges; Free Edition is non-commercial only, lacks GPUs, and allows Databricks to train on personal workspace data.",
+      "flagship": false,
+      "stars": 0,
+      "http_status": 200,
+      "verified_at": "2027-01-01",
+      "abuz_score": 70,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2384
+    },
+    {
+      "id": "tencent-cloud-free-tier",
+      "name": "Tencent Cloud Free Tier (32 Cloud & AI Products)",
+      "department": "06-cloud-credits-and-grants",
+      "subcat": "nocard-credit-bundles",
+      "tier": "trial",
+      "url": "https://www.tencentcloud.com/act/pro/FreeTier",
+      "api_base": "",
+      "anthropic_base": "",
+      "free_offer": "32 free cloud & AI trials: LightVela AI Agent Cloud (2 vCPU/8 GB + 4,500 AI credits, 1 mo), Agent Dev Platform (10K credits/mo), TokenHub MaaS (1M free tokens/model, 90d), Hunyuan 3D (200 credits, 1 yr), CVM 2C4G & Lighthouse 2C2G (3 mo), 50 GB COS (6 mo), TRTC (10K min/mo), plus EdgeOne CDN free forever",
+      "free_offer_ru": "32 бесплатных триала облака и ИИ: LightVela AI Agent (2 vCPU/8 ГБ + 4 500 кредитов, 1 мес), Agent Dev Platform (10K кредитов/мес), TokenHub MaaS (1M токенов/модель, 90 дн), Hunyuan 3D (200 кредитов, 1 год), CVM 2C4G и Lighthouse 2C2G (3 мес), 50 ГБ COS (6 мес), TRTC (10K мин/мес) и вечный EdgeOne CDN",
+      "limits": "Per-product trial durations from 14 days to 12 months; TRTC 10,000 free mins/mo & EdgeOne CDN free tier ongoing",
+      "signup": "email",
+      "card_required": false,
+      "openai_compatible": false,
+      "anthropic_compatible": false,
+      "models_sample": [
+        "hunyuan-3d",
+        "tencent-lightvela",
+        "tokenhub-maas"
+      ],
+      "caveat": "Available only to first-time users of each specific Tencent Cloud product; canceling an unpaid trial order consumes eligibility, and select enterprise VM trials may require identity verification.",
+      "flagship": false,
+      "stars": 0,
+      "http_status": 200,
+      "verified_at": "2027-01-01",
+      "abuz_score": 60,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2495
+    },
+    {
+      "id": "microsoft-azure-for-students",
+      "name": "Microsoft Azure for Students ($100/yr No-Card)",
+      "department": "06-cloud-credits-and-grants",
+      "subcat": "nocard-credit-bundles",
+      "tier": "renewable",
+      "url": "https://azure.microsoft.com/en-us/free/students",
+      "api_base": "",
+      "anthropic_base": "",
+      "free_offer": "$100 free Azure credit valid for 12 months (renewable annually while enrolled) + 20+ 12-month free services + 65+ always-free services including Azure OpenAI / Microsoft Foundry (1,700+ models), Speech, Vision, Translator & Cosmos DB — no credit card required",
+      "free_offer_ru": "$100 бесплатных кредитов Azure на 12 месяцев (ежегодное продление для студентов) + 20+ сервисов на год + 65+ вечно бесплатных сервисов включая Azure OpenAI / Microsoft Foundry (1 700+ моделей), Speech, Vision, Translator и Cosmos DB — без привязки карты",
+      "limits": "$100/year Azure credit + 750 hrs/mo B1s/B2pts/B2ats VMs (12 mo), 0.5M neural Speech chars/mo, 2M Translator chars/mo, 1M Azure Functions req/mo, 1,000 RU/s Cosmos DB",
+      "signup": "email",
+      "card_required": false,
+      "openai_compatible": false,
+      "anthropic_compatible": false,
+      "models_sample": [
+        "azure-openai",
+        "microsoft-foundry-models",
+        "phi-open-models"
+      ],
+      "caveat": "Restricted to full-time accredited university students (verified via academic email); non-commercial educational/research use only, 1 account per person, and credits cannot be used on Azure Marketplace.",
+      "flagship": false,
+      "stars": 0,
+      "http_status": 200,
+      "verified_at": "2027-01-01",
+      "abuz_score": 57,
+      "abuz_grade": "C",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 10080
+    },
+    {
+      "id": "google-developer-program-builders-hub",
+      "name": "Google Developer Program (Builders Hub & GEAR)",
+      "department": "06-cloud-credits-and-grants",
+      "subcat": "nocard-credit-bundles",
+      "tier": "renewable",
+      "url": "https://developers.google.com/program",
+      "api_base": "",
+      "anthropic_base": "",
+      "free_offer": "No-cost Google Developer Program & Builders Hub with 35 free monthly Google Skills credits for agentic AI learning paths (GEAR), 1,000+ hands-on codelabs, Gemini coding/docs assistants, and global Build with AI workshops — no credit card required",
+      "free_offer_ru": "Бесплатная программа Google Developer Program (Builders Hub и GEAR): 35 бесплатных кредитов Google Skills каждый месяц на треки по ИИ-агентам, 1 000+ практических codelabs, инструменты Gemini в документации и воркшопы Build with AI — без привязки карты",
+      "limits": "35 monthly Google Skills cloud lab credits + unlimited free access to 1,000+ codelabs, badges & Gemini docs tools on the free standard tier",
+      "signup": "oauth",
+      "card_required": false,
+      "openai_compatible": false,
+      "anthropic_compatible": false,
+      "models_sample": [
+        "gemini-agent-ready-gear",
+        "google-cloud-skills-labs"
+      ],
+      "caveat": "Free standard tier covers 35 monthly Skills lab credits and learning tools; direct recurring Google Cloud billing credits require upgrading to a paid Google AI Pro/Ultra or GDP Premium subscription.",
+      "flagship": false,
+      "stars": 0,
+      "http_status": 200,
+      "verified_at": "2027-01-01",
+      "abuz_score": 66,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2612
+    },
+    {
+      "id": "alibaba-cloud-ai-catalyst-program",
+      "name": "Alibaba Cloud AI Catalyst Program (up to $120K + 2B Tokens)",
+      "department": "06-cloud-credits-and-grants",
+      "subcat": "startup-oss-research-grants",
+      "tier": "grant",
+      "url": "https://www.alibabacloud.com/en/startup/ai",
+      "api_base": "https://dashscope-intl.aliyuncs.com/compatible-mode/v1",
+      "anthropic_base": "",
+      "free_offer": "Up to $120,000 in Alibaba Cloud AI credits + up to 2,000,000,000 (2B) free Model Studio (Qwen) tokens + POC coupons and 1:1 AI expert office hours for AI-core startups",
+      "free_offer_ru": "До $120 000 кредитов Alibaba Cloud на ИИ-инфраструктуру + до 2 млрд бесплатных токенов Model Studio (Qwen) + POC-купоны и 1:1 консультации с ИИ-экспертами для ИИ-стартапов",
+      "limits": "Tiered discretionary award up to $120K cloud credits + up to 2B Model Studio tokens; rolling review within 4–5 business days",
+      "signup": "application",
+      "card_required": false,
+      "openai_compatible": true,
+      "anthropic_compatible": false,
+      "models_sample": [
+        "qwen-max",
+        "qwen-plus",
+        "wan-video"
+      ],
+      "caveat": "For unlisted AI-core companies founded within 10 years with an accessible website and solid Alibaba Cloud proposal; credits exclude domains, CDN, Marketplace, and prepaid services; reseller accounts ineligible.",
+      "flagship": false,
+      "stars": 0,
+      "http_status": 200,
+      "verified_at": "2027-01-01",
+      "abuz_score": 63,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2674
+    },
+    {
+      "id": "datadog-for-startups",
+      "name": "Datadog for Startups (up to $100K)",
+      "department": "06-cloud-credits-and-grants",
+      "subcat": "startup-oss-research-grants",
+      "tier": "grant",
+      "url": "https://www.datadoghq.com/partner/datadog-for-startups/",
+      "api_base": "",
+      "anthropic_base": "",
+      "free_offer": "Up to $100,000 in Datadog credits for 12 months covering the entire platform — including LLM/Agent Observability, GPU Monitoring, APM, Logs, Error Tracking, AI Guard & Cloud Security",
+      "free_offer_ru": "До $100 000 кредитов Datadog на 12 месяцев с доступом ко всей платформе — включая LLM/Agent Observability, мониторинг GPU, APM, логи, AI Guard и Cloud Security",
+      "limits": "12-month validity up to $100K across all GA Datadog products + optional Technical Engagement Manager onboarding",
+      "signup": "application",
+      "card_required": false,
+      "openai_compatible": false,
+      "anthropic_compatible": false,
+      "models_sample": [
+        "llm-observability",
+        "gpu-monitoring"
+      ],
+      "caveat": "Must be Series A or earlier, net-new to Datadog, and referred through an official VC, accelerator, or cloud startup partner; acceptance must be activated within 30 days and accounts inactive for 3 months are removed.",
+      "flagship": false,
+      "stars": 0,
+      "http_status": 200,
+      "verified_at": "2027-01-01",
+      "abuz_score": 64,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2142
+    },
+    {
+      "id": "posthog-for-startups",
+      "name": "PostHog for Startups ($50K + $12K Partner Perks)",
+      "department": "06-cloud-credits-and-grants",
+      "subcat": "startup-oss-research-grants",
+      "tier": "grant",
+      "url": "https://posthog.com/startups",
+      "api_base": "",
+      "anthropic_base": "",
+      "free_offer": "$50,000 in PostHog credits for 12 months (covering ~840M LLM analytics/AI observability events, product analytics, session replays, error tracking & context warehouse) plus $12,000 in partner perks ($5K Depot, $1.5K Incident.io, 50% off Speakeasy)",
+      "free_offer_ru": "$50 000 кредитов PostHog на 12 месяцев (~840 млн событий LLM-аналитики/AI observability, аналитика продукта, реплеи, трекинг ошибок) + $12 000 партнёрских перков ($5K Depot, $1.5K Incident.io, 50% скидка Speakeasy)",
+      "limits": "$50,000 credit valid 12 months across core observability/analytics products; bootstrapped and VC-backed startups eligible",
+      "signup": "application",
+      "card_required": true,
+      "openai_compatible": false,
+      "anthropic_compatible": false,
+      "models_sample": [
+        "llm-analytics-observability"
+      ],
+      "caveat": "Requires company <2 years old, <$5M raised, a custom company email domain, and enrolling in a pay-as-you-go plan (card on file) before credits apply; since Sep 14, 2026 credits exclude token-billed PostHog AI/Desktop/Slack tools.",
+      "flagship": false,
+      "stars": 0,
+      "http_status": 200,
+      "verified_at": "2027-01-01",
+      "abuz_score": 34,
+      "abuz_grade": "D",
+      "audit_status": "waf_403",
+      "api_probe_status": "",
+      "latency_ms": 1867
+    },
+    {
+      "id": "vercel-for-startups",
+      "name": "Vercel for Startups (up to $30K incl. AI Gateway)",
+      "department": "06-cloud-credits-and-grants",
+      "subcat": "startup-oss-research-grants",
+      "tier": "grant",
+      "url": "https://vercel.com/startups",
+      "api_base": "https://ai-gateway.vercel.sh/v1",
+      "anthropic_base": "",
+      "free_offer": "Up to $30,000 in Flexible Commitment Amount credits plus Enterprise-tier access on Vercel — with up to 50% ($15,000) directly usable on Vercel AI Gateway for frontier LLM inference, plus v0 & Fluid Compute",
+      "free_offer_ru": "До $30 000 гибких кредитов и доступ уровня Enterprise на Vercel — причём до 50% ($15 000) можно тратить напрямую на Vercel AI Gateway для инференса frontier-LLM, а также на v0 и Fluid Compute",
+      "limits": "Up to $30,000 platform credits (max 50% / $15K toward Vercel AI Gateway usage) + Enterprise features & startup support",
+      "signup": "application",
+      "card_required": false,
+      "openai_compatible": true,
+      "anthropic_compatible": false,
+      "models_sample": [
+        "vercel-ai-gateway",
+        "v0",
+        "fluid-compute"
+      ],
+      "caveat": "Competitive application typically fast-tracked via VC/accelerator partners; net-new startup credit recipients only, and AI Gateway spend is capped at 50% of the granted commitment amount.",
+      "flagship": false,
+      "stars": 0,
+      "http_status": 200,
+      "verified_at": "2027-01-01",
+      "abuz_score": 49,
+      "abuz_grade": "C",
+      "audit_status": "waf_403",
+      "api_probe_status": "",
+      "latency_ms": 1852
+    },
+    {
+      "id": "baseten-for-startups",
+      "name": "Baseten for Startups (up to $27.5K GPU Inference & Training)",
+      "department": "06-cloud-credits-and-grants",
+      "subcat": "startup-oss-research-grants",
+      "tier": "grant",
+      "url": "https://www.baseten.co/solutions/startups/",
+      "api_base": "https://inference.baseten.co/v1",
+      "anthropic_base": "",
+      "free_offer": "Up to $25,000 in credits for Dedicated GPU Deployments or Model Training plus up to $2,500 for Baseten Model APIs, with direct inference engineering guidance",
+      "free_offer_ru": "До $25 000 кредитов на выделенный GPU-деплой и обучение моделей + до $2 500 на Baseten Model APIs с прямой инженерной поддержкой по инференсу",
+      "limits": "Up to $25K Dedicated Deployments/Training + up to $2.5K Model APIs; credits valid for 6 months from grant",
+      "signup": "application",
+      "card_required": false,
+      "openai_compatible": true,
+      "anthropic_compatible": false,
+      "models_sample": [
+        "dedicated-gpu-deployments",
+        "baseten-model-apis"
+      ],
+      "caveat": "Targeted at AI-first, VC-funded startups from Seed to Series A founded <5 years ago without prior Baseten credits or signed enterprise contracts; stated figures are maximums, not guaranteed awards, and expire after 6 months.",
+      "flagship": false,
+      "stars": 0,
+      "http_status": 200,
+      "verified_at": "2027-01-01",
+      "abuz_score": 49,
+      "abuz_grade": "C",
+      "audit_status": "waf_403",
+      "api_probe_status": "",
+      "latency_ms": 1785
+    },
+    {
+      "id": "assemblyai-startup-program",
+      "name": "AssemblyAI Startup Program ($18K Voice AI Credits)",
+      "department": "06-cloud-credits-and-grants",
+      "subcat": "startup-oss-research-grants",
+      "tier": "grant",
+      "url": "https://www.assemblyai.com/contact/startup-program",
+      "api_base": "https://api.assemblyai.com/v2",
+      "anthropic_base": "",
+      "free_offer": "$1,500/month in recurring Voice AI credits for 12 months ($18,000 total) plus 33% off Speech-to-Text pricing for pre-seed to Series A startups (bootstrapped teams welcome; plus $50 instant no-card starter credits)",
+      "free_offer_ru": "$1 500/мес повторяющихся кредитов Voice AI на 12 месяцев (итого $18 000) + скидка 33% на Speech-to-Text для стартапов от pre-seed до Series A (принимаются и bootstrapped; плюс $50 сразу без карты)",
+      "limits": "$1,500/mo x 12 months across Pre-recorded STT (STT-3.7), Realtime STT, Speech Understanding & TTS + 33% STT discount",
+      "signup": "application",
+      "card_required": false,
+      "openai_compatible": false,
+      "anthropic_compatible": false,
+      "models_sample": [
+        "assemblyai-stt-3.7",
+        "assemblyai-tts-1.1"
+      ],
+      "caveat": "33% startup discount and free credits do not cover LLM Gateway or SSO; YC companies are auto-accepted on identical terms, while other early-stage teams undergo manual review.",
+      "flagship": false,
+      "stars": 0,
+      "http_status": 200,
+      "verified_at": "2027-01-01",
+      "abuz_score": 46,
+      "abuz_grade": "C",
+      "audit_status": "waf_403",
+      "api_probe_status": "",
+      "latency_ms": 1885
+    },
+    {
+      "id": "elevenlabs-startup-grants",
+      "name": "ElevenLabs Startup Grants (33M Chars / $5.5K+ Audio)",
+      "department": "06-cloud-credits-and-grants",
+      "subcat": "startup-oss-research-grants",
+      "tier": "grant",
+      "url": "https://elevenlabs.io/startup-grants",
+      "api_base": "https://api.elevenlabs.io/v1",
+      "anthropic_base": "",
+      "free_offer": "12 months of free full-platform access with 33,000,000 audio characters (>680 hours of Conversational AI Agents, Eleven v4 TTS, STT, Voice Cloning & SFX — $5,500+ value) for early-stage startups",
+      "free_offer_ru": "12 месяцев бесплатного доступа ко всей платформе ElevenLabs с 33 000 000 символов (>680 часов голосовых ИИ-агентов, Eleven v4 TTS, STT, клонирования голоса и SFX — эквивалент $5 500+)",
+      "limits": "33M characters valid for 12 months; rolling applications reviewed within 1 week; auto-reverts to Free plan upon expiry or exhaustion",
+      "signup": "application",
+      "card_required": false,
+      "openai_compatible": false,
+      "anthropic_compatible": false,
+      "models_sample": [
+        "eleven-v4",
+        "eleven-agents",
+        "scribe-stt"
+      ],
+      "caveat": "Restricted to product startups with <25 employees, a valid business email, and a monetized long-term product (no agencies, consultancies, SMBs, one-off campaigns, or products targeting minors under 18).",
+      "flagship": false,
+      "stars": 0,
+      "http_status": 200,
+      "verified_at": "2027-01-01",
+      "abuz_score": 64,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 1936
+    },
+    {
+      "id": "floss-fund",
+      "name": "FLOSS/fund ($1M/yr Direct FOSS Grants)",
+      "department": "06-cloud-credits-and-grants",
+      "subcat": "startup-oss-research-grants",
+      "tier": "grant",
+      "url": "https://floss.fund/",
+      "api_base": "",
+      "anthropic_base": "",
+      "free_offer": "$1,000,000/year equity-free direct cash grant fund (by Zerodha) backing critical, impactful Free/Libre and Open Source software projects globally — open to both individual maintainers and organizations",
+      "free_offer_ru": "Ежегодный грантовый фонд $1 000 000/год от Zerodha без доли в капитале для прямого финансирования значимых Free/Libre и Open Source проектов по всему миру — для соло-мейнтейнеров и команд",
+      "limits": "$1M annual funding pool disbursed in multi-project tranches ($10K–$100K+ typical awards; ~$970K committed in 2025, ongoing 2026–2027)",
+      "signup": "application",
+      "card_required": false,
+      "openai_compatible": false,
+      "anthropic_compatible": false,
+      "models_sample": [
+        "open-source-cash-grant"
+      ],
+      "caveat": "Competitive selection requiring an OSI/FSF-compliant Free/Open Source license and clear public utility; applications are evaluated in periodic funding tranches rather than instant approval.",
+      "flagship": false,
+      "stars": 0,
+      "http_status": 200,
+      "verified_at": "2027-01-01",
+      "abuz_score": 58,
+      "abuz_grade": "C",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2195
+    },
+    {
+      "id": "github-secure-open-source-fund",
+      "name": "GitHub Secure Open Source Fund ($10K Cash + $10K Azure)",
+      "department": "06-cloud-credits-and-grants",
+      "subcat": "startup-oss-research-grants",
+      "tier": "grant",
+      "url": "https://github.com/open-source/github-secure-open-source-fund",
+      "api_base": "",
+      "anthropic_base": "",
+      "free_offer": "$10,000 direct cash grant per OSS project ($6K during program + $2K at 6 mo + $2K at 12 mo) + $10,000 in Azure credits (pathway up to $150K) + free GitHub Copilot & AutoFix + 3-week GitHub Security Lab mentoring",
+      "free_offer_ru": "$10 000 прямого кэш-гранта на OSS-проект ($6K в программе + $2K через 6 мес + $2K через 12 мес) + $10 000 кредитов Azure (с ростом до $150K) + бесплатные GitHub Copilot и AutoFix + менторство GitHub Security Lab",
+      "limits": "$10K cash + $10K Azure credits per accepted project (1–2 maintainers); rolling applications across cohorts",
+      "signup": "application",
+      "card_required": false,
+      "openai_compatible": false,
+      "anthropic_compatible": false,
+      "models_sample": [
+        "github-copilot",
+        "github-autofix",
+        "azure-credits"
+      ],
+      "caveat": "Maintainers must be 18+, located in a GitHub Sponsors-supported region, maintain an OSS project with traction and governance, and commit 15 hrs over 3 weeks (PST schedule) plus 6- and 12-month check-ins.",
+      "flagship": false,
+      "stars": 0,
+      "http_status": 200,
+      "verified_at": "2027-01-01",
+      "abuz_score": 64,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 1778
+    },
+    {
+      "id": "gitlab-for-open-source",
+      "name": "GitLab for Open Source (Ultimate + 50K CI Min/mo)",
+      "department": "06-cloud-credits-and-grants",
+      "subcat": "startup-oss-research-grants",
+      "tier": "renewable",
+      "url": "https://about.gitlab.com/solutions/open-source/",
+      "api_base": "",
+      "anthropic_base": "",
+      "free_offer": "Free GitLab Ultimate tier across an entire open-source namespace (unlimited seats, enterprise DevSecOps, security scanning & compliance) plus 50,000 CI/CD compute minutes/month",
+      "free_offer_ru": "Бесплатный тариф GitLab Ultimate для всего пространства имён open-source проекта (безлимит участников, DevSecOps и сканеры безопасности) + 50 000 минут CI/CD в месяц",
+      "limits": "50,000 monthly compute minutes (at 0.5x public-project cost factor) + full GitLab Ultimate SaaS or self-managed features, renewable annually",
+      "signup": "application",
+      "card_required": false,
+      "openai_compatible": false,
+      "anthropic_compatible": false,
+      "models_sample": [
+        "gitlab-ci-compute",
+        "devsecops-ultimate"
+      ],
+      "caveat": "Every project in the enrolled namespace must use an OSI-approved open-source license and must not seek profit (commercial/open-core companies excluded); requires annual renewal.",
+      "flagship": false,
+      "stars": 0,
+      "http_status": 200,
+      "verified_at": "2027-01-01",
+      "abuz_score": 64,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 1944
+    },
+    {
+      "id": "fastly-fast-forward",
+      "name": "Fastly Fast Forward (Free Enterprise CDN & Edge for OSS)",
+      "department": "06-cloud-credits-and-grants",
+      "subcat": "startup-oss-research-grants",
+      "tier": "permanent",
+      "url": "https://www.fastly.com/fast-forward",
+      "api_base": "",
+      "anthropic_base": "",
+      "free_offer": "Free enterprise Fastly global CDN (622 Tbps network), WebAssembly Compute@Edge serverless runtime, Next-Gen WAF & DDoS protection for qualifying open-source projects and nonprofits (powers PyPI, Rust & PSF)",
+      "free_offer_ru": "Бесплатный корпоративный CDN Fastly (сеть 622 Тбит/с), serverless-рантайм Compute@Edge (WebAssembly), Next-Gen WAF и защита от DDoS для open-source проектов и НКО (обслуживает PyPI, Rust и PSF)",
+      "limits": "Custom high-volume CDN bandwidth, edge compute & security sponsorship tailored to each open-source project's infrastructure needs",
+      "signup": "application",
+      "card_required": false,
+      "openai_compatible": false,
+      "anthropic_compatible": false,
+      "models_sample": [
+        "fastly-cdn",
+        "compute-at-edge-wasm"
+      ],
+      "caveat": "Manual eligibility review focused on community-centered, non-commercial open-source projects and foundations with clear open licenses and security practices.",
+      "flagship": false,
+      "stars": 0,
+      "http_status": 200,
+      "verified_at": "2027-01-01",
+      "abuz_score": 60,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 1896
+    },
+    {
+      "id": "netlify-open-source-plan",
+      "name": "Netlify Open Source Plan (10K Credits/mo Forever)",
+      "department": "06-cloud-credits-and-grants",
+      "subcat": "startup-oss-research-grants",
+      "tier": "permanent",
+      "url": "https://www.netlify.com/open-source/",
+      "api_base": "",
+      "anthropic_base": "",
+      "free_offer": "Free Netlify platform for open-source projects: 10,000 monthly credits, free production deploys, Deploy Previews for every pull request, unlimited team members & sites stay live even if credits run out",
+      "free_offer_ru": "Бесплатный план Netlify Open Source: 10 000 кредитов ежемесячно, бесплатные production-деплои, Deploy Previews для каждого PR, безлимит участников команды и гарантия работы сайта даже при исчерпании кредитов",
+      "limits": "10,000 platform credits/mo + unlimited seats + Deploy Previews (additional credits optional at Pro rates)",
+      "signup": "application",
+      "card_required": false,
+      "openai_compatible": false,
+      "anthropic_compatible": false,
+      "models_sample": [
+        "netlify-edge-hosting",
+        "netlify-agent-runners"
+      ],
+      "caveat": "Non-commercial OSS projects only; requires an OSI-approved or Creative Commons license, a repository Code of Conduct, and displaying a backlink/badge to Netlify on the project site.",
+      "flagship": false,
+      "stars": 0,
+      "http_status": 200,
+      "verified_at": "2027-01-01",
+      "abuz_score": 55,
+      "abuz_grade": "C",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 8307
+    },
+    {
+      "id": "aws-cloud-credit-for-research",
+      "name": "AWS Cloud Credit for Research ($5K Student / Uncapped Faculty)",
+      "department": "06-cloud-credits-and-grants",
+      "subcat": "startup-oss-research-grants",
+      "tier": "grant",
+      "url": "https://aws.amazon.com/government-education/research-and-technical-computing/cloud-credit-for-research/",
+      "api_base": "",
+      "anthropic_base": "",
+      "free_offer": "Rolling AWS Promotional Credit grants up to $5,000 for graduate/PhD students and uncapped grants for full-time university faculty & research staff building cloud-hosted science tools, AI benchmarks, or workshops",
+      "free_offer_ru": "Гранты AWS Promotional Credit на круглогодичной основе: до $5 000 для аспирантов и магистрантов и без верхнего потолка для штатных преподавателей и научных сотрудников вузов (EC2, SageMaker, Bedrock, S3)",
+      "limits": "Up to $5,000 (grad/PhD students) or uncapped proposal-based awards (faculty/research staff), valid for 1 year",
+      "signup": "application",
+      "card_required": false,
+      "openai_compatible": false,
+      "anthropic_compatible": false,
+      "models_sample": [
+        "aws-ec2-gpu",
+        "amazon-bedrock",
+        "amazon-sagemaker"
+      ],
+      "caveat": "Requires accreditation at a degree-granting research institution; EC2 usage is restricted to on-demand and spot instances only, and review cycles take 90–120 days (no expedited reviews).",
+      "flagship": false,
+      "stars": 0,
+      "http_status": 200,
+      "verified_at": "2027-01-01",
+      "abuz_score": 64,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 1845
+    },
+    {
+      "id": "uk-airr-isambard-ai",
+      "name": "UK AI Research Resource (AIRR) — Isambard-AI",
+      "department": "06-cloud-credits-and-grants",
+      "subcat": "startup-oss-research-grants",
+      "tier": "grant",
+      "url": "https://apply.isambard.ac.uk/ukri/",
+      "api_base": "",
+      "anthropic_base": "",
+      "free_offer": "Free national NVIDIA GH200 supercomputer GPU grants via UKRI AIRR: up to 10,000 GPU-hours (Gateway, rolling), up to 20,000 GPU-hours for UK startups/SMEs (Rapid Access, rolling), and 50,000–1,400,000 GPU-hours (AI Open Access)",
+      "free_offer_ru": "Бесплатные гранты GPU-часов на британском суперкомпьютере Isambard-AI (NVIDIA GH200) через UKRI AIRR: до 10 000 GPU-ч (Gateway), до 20 000 GPU-ч для UK-стартапов/SME (Rapid Access) и 50 000–1 400 000 GPU-ч (AI Open Access)",
+      "limits": "10K GPU-hrs/3 mo (Gateway), 20K GPU-hrs/3 mo (Rapid Access SMEs), or 50K–1.4M GPU-hrs over 6–12 mo (AI Open Access)",
+      "signup": "application",
+      "card_required": false,
+      "openai_compatible": false,
+      "anthropic_compatible": false,
+      "models_sample": [
+        "nvidia-gh200-supercomputer"
+      ],
+      "caveat": "Gateway and Rapid Access routes are restricted to UK-based researchers and UK-registered micro/small/medium enterprises; AI Open Access operates on fixed periodic call deadlines aligned with AI for Science priorities.",
+      "flagship": false,
+      "stars": 0,
+      "http_status": 200,
+      "verified_at": "2027-01-01",
+      "abuz_score": 54,
+      "abuz_grade": "C",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 1840
+    },
+    {
+      "id": "modal-for-academics",
+      "name": "Modal for Academics (up to $20K Serverless GPU Grants)",
+      "department": "06-cloud-credits-and-grants",
+      "subcat": "startup-oss-research-grants",
+      "tier": "grant",
+      "url": "https://modal.com/academics",
+      "api_base": "",
+      "anthropic_base": "",
+      "free_offer": "Up to $20,000 in serverless GPU compute credits on Modal with instant access to NVIDIA B200 & H100 GPUs (no quota wait) plus direct support from Modal engineers & PhDs for academic labs",
+      "free_offer_ru": "До $20 000 кредитов на serverless GPU в Modal с мгновенным доступом к NVIDIA B200 и H100 (без ожидания квот) и прямой поддержкой инженеров и PhD Modal для научных лабораторий",
+      "limits": "Up to $20,000 compute credits valid until target conference submission results finalize (covers B200/H100 inference, training, RL & sandboxes)",
+      "signup": "application",
+      "card_required": true,
+      "openai_compatible": false,
+      "anthropic_compatible": false,
+      "models_sample": [
+        "nvidia-b200-serverless",
+        "nvidia-h100-serverless"
+      ],
+      "caveat": "Restricted to graduate students, postdocs, and professors in academic labs targeting research conferences (undergraduates ineligible); requires a payment method on file so workloads are not interrupted after credits expire.",
+      "flagship": false,
+      "stars": 0,
+      "http_status": 200,
+      "verified_at": "2027-01-01",
+      "abuz_score": 52,
+      "abuz_grade": "C",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 1862
+    },
+    {
+      "id": "lambda-research-grant",
+      "name": "Lambda Research Grant (up to $5,000 GPU Cloud Credits)",
+      "department": "06-cloud-credits-and-grants",
+      "subcat": "startup-oss-research-grants",
+      "tier": "grant",
+      "url": "https://lambda.com/research",
+      "api_base": "",
+      "anthropic_base": "",
+      "free_offer": "Up to $5,000 in Lambda GPU cloud credits ($1.3M+ awarded to date) for AI researchers running model training, mechanistic interpretability, multimodal, or benchmark workloads on Lambda GPU instances",
+      "free_offer_ru": "До $5 000 облачных GPU-кредитов Lambda (уже выдано >$1.3 млн) для ИИ-исследователей на обучение моделей, интерпретируемость, мультимодальность и бенчмарки на GPU-инстансах Lambda",
+      "limits": "Up to $5,000 on-demand Lambda GPU cloud credits (H100/A100/B200 instances); select research featured on Lambda's showcase",
+      "signup": "application",
+      "card_required": false,
+      "openai_compatible": false,
+      "anthropic_compatible": false,
+      "models_sample": [
+        "lambda-h100-gpu",
+        "lambda-a100-gpu"
+      ],
+      "caveat": "Competitive research review; requires a concrete AI research proposal intended for publication or public benchmark release.",
+      "flagship": false,
+      "stars": 0,
+      "http_status": 200,
+      "verified_at": "2027-01-01",
+      "abuz_score": 64,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 1515
+    },
+    {
+      "id": "mats-research-ai-safety-fellowship",
+      "name": "MATS Research (AI Safety Fellowship & Residency)",
+      "department": "06-cloud-credits-and-grants",
+      "subcat": "startup-oss-research-grants",
+      "tier": "grant",
+      "url": "https://www.matsprogram.org/",
+      "api_base": "",
+      "anthropic_base": "",
+      "free_offer": "Funded AI alignment & safety research tracks (Summer 2027 open): Fellowship provides $6,400/mo stipend + up to $16,000/mo compute & research budget + 12-week housing/office; Residency provides $155K–$285K/yr + uncapped compute budget for 6–24 months",
+      "free_offer_ru": "Полностью финансируемые программы исследований AI Safety (открыт набор Summer 2027): Fellowship — стипендия $6 400/мес + до $16 000/мес на compute и исследования + жильё на 12 нед; Residency — $155K–$285K/год + бюджет на compute без фиксированного лимита",
+      "limits": "Fellowship: $6.4K/mo stipend + up to $16K/mo compute (12 wks, extensible 6–12 mo); Residency: $155K–$285K/yr + uncapped compute (6–24 mo)",
+      "signup": "application",
+      "card_required": false,
+      "openai_compatible": false,
+      "anthropic_compatible": false,
+      "models_sample": [
+        "ai-safety-research-compute"
+      ],
+      "caveat": "Highly selective cohort-based fellowship and senior residency focused specifically on empirical/theoretical AI alignment, systems security, biosecurity, and AI governance; requires in-person participation in Berkeley/London hubs.",
+      "flagship": false,
+      "stars": 0,
+      "http_status": 200,
+      "verified_at": "2027-01-01",
+      "abuz_score": 64,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 1637
+    },
+    {
+      "id": "microsoft-imagine-cup-2027",
+      "name": "Microsoft Imagine Cup 2027 ($250K Cash + $1M Azure Credits)",
+      "department": "06-cloud-credits-and-grants",
+      "subcat": "startup-oss-research-grants",
+      "tier": "grant",
+      "url": "https://imaginecup.microsoft.com/en-us/compete",
+      "api_base": "",
+      "anthropic_base": "",
+      "free_offer": "Global non-dilutive AI & software startup competition open until Feb 28, 2027: $250,000 cash + $1,000,000 Azure Startup Credits (Champion), $50K/$25K + $350K credits (2nd/3rd), and $25,000 cash + $250,000 credits (Top Student Startup), plus Microsoft for Startups entry benefits",
+      "free_offer_ru": "Глобальный конкурс без доли в капитале (приём заявок до 28 фев 2027): $250 000 кэш + $1 000 000 кредитов Azure (1 место), $50K/$25K + $350K кредитов (2–3 места), $25 000 + $250 000 кредитов (лучший студенческий стартап) + стартовые кредиты Microsoft for Startups",
+      "limits": "Non-dilutive cash + Azure Startup Credits across 7 tracks (Dev Tools, Cybersecurity, Healthcare, Deep Tech/Physical AI, Student Startup, etc.); Stage 1 deadline Feb 28, 2027",
+      "signup": "application",
+      "card_required": false,
+      "openai_compatible": false,
+      "anthropic_compatible": false,
+      "models_sample": [
+        "azure-openai",
+        "microsoft-foundry"
+      ],
+      "caveat": "Open to privately held for-profit startups founded on or after Nov 2, 2024 (pre-seed to Series B) and eligible student-led startups; requires a valid Azure Subscription ID and building on Azure services before Feb 28, 2027.",
+      "flagship": false,
+      "stars": 0,
+      "http_status": 200,
+      "verified_at": "2027-01-01",
+      "abuz_score": 60,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 2625
+    },
+    {
+      "id": "aws-community-builders",
+      "name": "AWS Community Builders ($500/yr AWS Credits)",
+      "department": "06-cloud-credits-and-grants",
+      "subcat": "startup-oss-research-grants",
+      "tier": "renewable",
+      "url": "https://builder.aws.com/community/community-builders",
+      "api_base": "",
+      "anthropic_base": "",
+      "free_offer": "Global 1-year AWS technical builder program awarding $500/year in AWS Promotional Credits for prototyping & experimentation, AWS certification exam vouchers, and direct weekly sessions with AWS service teams",
+      "free_offer_ru": "Глобальная годовая программа AWS для технических авторов и билдеров: $500/год кредитов AWS на прототипирование и эксперименты, ваучеры на сертификацию AWS и еженедельные закрытые сессии с продуктовыми командами AWS",
+      "limits": "$500/year AWS Promotional Credits + exam vouchers + early service previews, renewable annually based on community activity",
+      "signup": "application",
+      "card_required": false,
+      "openai_compatible": false,
+      "anthropic_compatible": false,
+      "models_sample": [
+        "amazon-bedrock",
+        "aws-cloud-credits"
+      ],
+      "caveat": "Annual selective intake (18+); applicants must demonstrate public AWS technical content (blogs, OSS repos, talks, or tutorials) and join the waitlist between application windows.",
+      "flagship": false,
+      "stars": 0,
+      "http_status": 200,
+      "verified_at": "2027-01-01",
+      "abuz_score": 54,
+      "abuz_grade": "C",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 1970
+    },
+    {
+      "id": "starfield-labs-ai-hackathons",
+      "name": "Starfield Labs (ex-lablab.ai) Global AI Hackathons",
+      "department": "06-cloud-credits-and-grants",
+      "subcat": "startup-oss-research-grants",
+      "tier": "renewable",
+      "url": "https://starfieldlabs.ai/ai-hackathons",
+      "api_base": "",
+      "anthropic_base": "",
+      "free_offer": "Continuous free global online AI hackathons (active Nov 2026–Jan 2027 Ultimate AI Game Hackathon & 2027 NYSE Wired Physical AI Hackathon) providing free sponsor API/cloud credits, early model access, hardware/cash prizes & accelerator fast-tracks",
+      "free_offer_ru": "Непрерывные бесплатные глобальные онлайн ИИ-хакатоны (бывший lablab.ai; активны Ultimate AI Game до 31 янв 2027 и Physical AI Hackathon 2027) с бесплатными спонсорскими API/облачными кредитами, ранним доступом к моделям, денежными призами и фаст-треком в акселератор",
+      "limits": "Free entry worldwide (solo or teams of 1–6); sponsor API/cloud credits and $5K–$25K+ prize pools per hackathon",
+      "signup": "email",
+      "card_required": false,
+      "openai_compatible": false,
+      "anthropic_compatible": false,
+      "models_sample": [
+        "multi-sponsor-hackathon-apis"
+      ],
+      "caveat": "Sponsored API and compute credits are time-limited to each hackathon window and typically require registering a team and submitting a working project.",
+      "flagship": false,
+      "stars": 0,
+      "http_status": 200,
+      "verified_at": "2027-01-01",
+      "abuz_score": 66,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 1416
+    },
+    {
+      "id": "cerebral-valley-ai-hackathons",
+      "name": "Cerebral Valley AI Hackathons",
+      "department": "06-cloud-credits-and-grants",
+      "subcat": "startup-oss-research-grants",
+      "tier": "renewable",
+      "url": "https://cerebralvalley.ai/hackathons",
+      "api_base": "",
+      "anthropic_base": "",
+      "free_offer": "Continuous flagship AI hackathons co-hosted with OpenAI, Anthropic, Google DeepMind, Meta, Mistral, MongoDB & fal (remote & global hubs active through late 2026 / 2027) supplying builder API credits, early frontier model access & cash/credit prizes",
+      "free_offer_ru": "Регулярные флагманские ИИ-хакатоны совместно с OpenAI, Anthropic, Google DeepMind, Meta, Mistral, MongoDB и fal (онлайн и офлайн-хабы, активны в конце 2026 / 2027) с бесплатными API-кредитами, ранним доступом к frontier-моделям и призами",
+      "limits": "Free application per event; accepted teams receive event-specific frontier API/cloud credits and compete for cash & compute prizes",
+      "signup": "application",
+      "card_required": false,
+      "openai_compatible": false,
+      "anthropic_compatible": false,
+      "models_sample": [
+        "openai-frontier",
+        "anthropic-claude",
+        "google-gemini"
+      ],
+      "caveat": "Individual hackathons are curated with selective admission and fixed event dates; many in-person sprints run in SF/NYC/London/Paris while major lab events (Meta, Anthropic, fal, GLM) run globally remote.",
+      "flagship": false,
+      "stars": 0,
+      "http_status": 200,
+      "verified_at": "2027-01-01",
+      "abuz_score": 42,
+      "abuz_grade": "D",
+      "audit_status": "waf_403",
+      "api_probe_status": "",
+      "latency_ms": 1338
     }
   ]
 }

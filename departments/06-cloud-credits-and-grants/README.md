@@ -3,7 +3,7 @@
 
 High-value $25–$500 no-card starter credit bundles plus $1,000–$150,000 official startup, open-source, student & research grants.
 
-**124 live-verified entries** · **110 no credit card** · **0 keyless** · Last verified `2027-01-01`
+**148 live-verified entries** · **132 no credit card** · **0 keyless** · Last verified `2027-01-01`
 
 [🏠 Home](../../README.md) · [🇷🇺 Русская версия](../../README.ru.md) · [🔑 Flagships](../../providers/README.md) · [🪦 Graveyard](../../changelog/graveyard.md)
 
@@ -13,14 +13,13 @@ High-value $25–$500 no-card starter credit bundles plus $1,000–$150,000 offi
 
 | Section | Live Entries | No Card | Keyless | What's Inside |
 |---|---:|---:|---:|---|
-| **[No-Card Credit Bundles & Cloud Trials](nocard-credit-bundles.md)** | **49** | 45 | 0 | Generous cloud, GPU, and API trial credit packages accessible with zero credit card. |
-| **[Startup, OSS, Student & Research Grants](startup-oss-research-grants.md)** | **75** | 65 | 0 | Official compute and frontier-model grants from Anthropic, Azure, OVH, GCP, AWS, GitHub & more. |
+| **[No-Card Credit Bundles & Cloud Trials](nocard-credit-bundles.md)** | **52** | 48 | 0 | Generous cloud, GPU, and API trial credit packages accessible with zero credit card. |
+| **[Startup, OSS, Student & Research Grants](startup-oss-research-grants.md)** | **96** | 84 | 0 | Official compute and frontier-model grants from Anthropic, Azure, OVH, GCP, AWS, GitHub & more. |
 
-## ⭐ Top Flagship Picks (6)
+## ⭐ Top Flagship Picks (5)
 
 | Provider | Sign-up | What's Free | Limits |
 |---|---|---|---|
-| **[AceCloud GPU & Cloud Trial](../../providers/acecloud-gpu-cloud-trial.md)** | ✉️ Email | ₹20,000 (~$200) free cloud & GPU trial credits for 30 days, no credit card | 30-day validity; India/Global cloud instances & AI GPU workloads |
 | **[Anyscale](../../providers/anyscale.md)** | ✉️ Email | $100 free cloud compute credit on signup (+ up to $500 for KubeRay/Ray migration), no card to start | $100 trial credits for distributed Ray & AI inference workloads |
 | **[Nebius AI Builder Program](../../providers/nebius-ai-builder-program.md)** | ✉️ Email | $125+ no-card AI builder bundle ($25 instant Nebius Cloud + $50 courses/quests + $50 Toloka + partner perks up to $400+) | Applied Nebius credits do not expire; open to individual developers |
 | **[Anthropic AI for Science](../../providers/anthropic-ai-for-science.md)** | 📝 Apply | Up to $20,000 in free official Anthropic API credits for high-impact scientific research teams | Up to $20,000 API credits over 6 months |

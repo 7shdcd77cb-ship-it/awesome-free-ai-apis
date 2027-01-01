@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Awesome Free AI &amp; Dev APIs — Model, Quota &amp; Gateway Explorer (@AlStack)</title>
-  <meta name="description" content="Search 3,992 live truth-audited free AI APIs by model, inspect exact RPM/RPD/credit limits, and generate 1-click configs for AlStack Router, OmniRoute, 9Router & Claude Code." />
+  <title>iishkoRouter v2.0 &amp; Awesome Free AI APIs — Abuz Score, Models &amp; Gateway Explorer (@AlStack)</title>
+  <meta name="description" content="Search 4,000+ live truth-audited free AI APIs with honest Abuz Score (0–100), inspect exact RPM/RPD/credit limits, and generate 1-click configs for iishkoRouter, OmniRoute, 9Router & Claude Code." />
   <style>
     :root {
       --bg: #000000;
@@ -125,6 +125,7 @@
       background: var(--surface-2); white-space: nowrap;
     }
     .badge.inv { background: #fff; color: #000; border-color: #fff; }
+    .badge.warn { background: #18181b; color: #a1a1aa; border-style: dashed; border-color: #52525b; }
     .offer { font-size: 13px; color: var(--chrome); }
     .quota-box {
       background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px;
@@ -195,15 +196,16 @@
   <div class="wrap">
     <header>
       <div>
-        <div class="eyebrow">TRUTH-AUDITED LIVE · MODEL QUOTAS + GATEWAY BUILDER · BY иишко (@AlStack)</div>
+        <div class="eyebrow">V2.0 HONEST TRUTH AUDIT · ABUZ SCORE 0–100 · iishkoRouter · BY иишко (@AlStack)</div>
         <h1>Awesome Free AI &amp; Dev APIs</h1>
       </div>
       <div class="links">
         <a class="btn primary" href="https://github.com/7shdcd77cb-ship-it/awesome-free-ai-apis" target="_blank">★ GitHub Repo</a>
-        <a class="btn" href="./demo.html">▶ HD Video Demo</a>
-        <a class="btn" href="https://github.com/7shdcd77cb-ship-it/awesome-free-ai-apis/tree/main/router" target="_blank">AlStack Router</a>
+        <a class="btn" href="./demo.html">▶ iishkoRouter Demo</a>
+        <a class="btn" href="https://github.com/7shdcd77cb-ship-it/awesome-free-ai-apis/blob/main/TOP-FOR-ABUZ.md" target="_blank">Top for Abuz 2.0</a>
+        <a class="btn" href="https://github.com/7shdcd77cb-ship-it/awesome-free-ai-apis/tree/main/iishkorouter" target="_blank">iishkoRouter</a>
+        <a class="btn" href="https://t.me/Iishkorouterbot" target="_blank">@Iishkorouterbot</a>
         <a class="btn" href="https://t.me/AlStack" target="_blank">@AlStack</a>
-        <a class="btn" href="https://t.me/iishkoai" target="_blank">@iishkoai</a>
       </div>
     </header>
 
@@ -211,7 +213,7 @@
       <div class="mode-tabs" id="mode-tabs">
         <button class="mode-tab active" data-mode="models">Models &amp; Quotas <span class="cnt" id="cnt-models">...</span></button>
         <button class="mode-tab" data-mode="catalog">All APIs (9 Depts) <span class="cnt" id="cnt-all">...</span></button>
-        <button class="mode-tab" data-mode="gateway">Gateway Builder <span class="cnt" id="cnt-gw">0</span></button>
+        <button class="mode-tab" data-mode="gateway">iishkoRouter Builder <span class="cnt" id="cnt-gw">0</span></button>
       </div>
       <div class="sub" id="verified">Loading live index...</div>
     </div>
@@ -222,6 +224,7 @@
         <div class="search-row">
           <input id="mq" class="search-input" type="search" placeholder="Search by model, limit, or provider... (e.g. opus 5.6, astra, deepseek, gemini, qwen, kimi, flux, whisper, 1000 rpd)" autocomplete="off" />
           <select id="m-sort">
+            <option value="abuz">Sort: Highest Abuz Score (0–100)</option>
             <option value="default">Sort: Best Ranked</option>
             <option value="credits">Sort: Max Free Credits ($)</option>
             <option value="models">Sort: Most Live /v1/models</option>
@@ -231,6 +234,8 @@
           <button class="btn" id="m-view-btn" onclick="toggleModelView()">View: Wide Table</button>
         </div>
         <div class="chips" id="m-toggles">
+          <button class="chip" data-f="top_abuz">Top for Abuz 2.0 (S/A ≥ 75)</button>
+          <button class="chip active" data-f="no403">Hide 403 / WAF</button>
           <button class="chip" data-f="keyless">Keyless $0</button>
           <button class="chip" data-f="nocard">No Card</button>
           <button class="chip" data-f="anthropic">Claude Code / Anthropic</button>
@@ -244,20 +249,27 @@
 
       <div class="meta-bar">
         <span id="m-status">Loading models index...</span>
-        <span>Tip: Click <b>Inspect</b> for full limits &amp; code snippets, or <b>+ Gateway</b> to build an AlStack Router / OmniRoute / 9Router stack.</span>
+        <span>Tip: Click <b>Inspect</b> for Abuz Score breakdown &amp; curl snippets, or <b>+ Gateway</b> to build an iishkoRouter / OmniRoute / 9Router stack.</span>
       </div>
 
       <div id="m-container"></div>
       <button id="m-more" class="btn load-more" style="display:none;">Load 50 more</button>
     </section>
 
-    <!-- ==================== MODE 2: ALL 3,992 APIS CATALOG ==================== -->
+    <!-- ==================== MODE 2: ALL 4,000+ APIS CATALOG ==================== -->
     <section class="section" id="sec-catalog">
       <div class="controls">
         <div class="search-row">
-          <input id="q" class="search-input" type="search" placeholder="Search all 3,992+ APIs... (e.g. ocr, viktor, scraping, proxy, postgres, pdf, vps, grant)" autocomplete="off" />
+          <input id="q" class="search-input" type="search" placeholder="Search all 4,000+ live APIs... (e.g. ocr, viktor, scraping, proxy, postgres, pdf, vps, grant)" autocomplete="off" />
+          <select id="c-sort">
+            <option value="abuz">Sort: Highest Abuz Score (0–100)</option>
+            <option value="default">Sort: Catalog Order</option>
+            <option value="latency">Sort: Lowest Latency (ms)</option>
+          </select>
         </div>
         <div class="chips" id="toggles">
+          <button class="chip" data-f="top_abuz">Top for Abuz 2.0 (S/A ≥ 75)</button>
+          <button class="chip active" data-f="no403">Hide 403 / WAF</button>
           <button class="chip" data-f="flagship">★ Flagships</button>
           <button class="chip" data-f="keyless">Keyless $0</button>
           <button class="chip" data-f="nocard">No Card</button>
@@ -269,7 +281,7 @@
 
       <div class="meta-bar">
         <span id="status">Loading catalog...</span>
-        <span id="cat-tip">Click any card's <b>Inspect</b> button for full quotas, endpoints &amp; snippets.</span>
+        <span id="cat-tip">Click any card's <b>Inspect</b> button for Abuz Score, quotas, endpoints &amp; snippets.</span>
       </div>
 
       <div class="grid" id="grid"></div>
@@ -285,14 +297,16 @@
             <h2 style="font-size:19px;">Your Free AI Gateway Chain</h2>
           </div>
           <div class="chips">
+            <button class="chip" onclick="loadPreset('abuz')">Preset: Top for Abuz 2.0 (S-Tier)</button>
             <button class="chip" onclick="loadPreset('keyless')">Preset: Keyless $0 Instant</button>
             <button class="chip" onclick="loadPreset('claudecode')">Preset: Claude Code Free</button>
             <button class="chip" onclick="loadPreset('coding')">Preset: Max Coding Waterfall</button>
             <button class="chip" onclick="loadPreset('frontier')">Preset: Frontier Multi-Model</button>
           </div>
           <div class="search-row" style="margin:0;">
-            <input id="gw-combo-name" class="search-input" style="padding:9px 12px;font-size:13px;" value="auto/my-free-stack" placeholder="Combo name" />
+            <input id="gw-combo-name" class="search-input" style="padding:9px 12px;font-size:13px;" value="auto/abuz" placeholder="Combo name" />
             <select id="gw-strategy" onchange="renderGatewayExport()">
+              <option value="abuz-rank">Strategy: abuz-rank (v2.0)</option>
               <option value="fallback">Strategy: fallback</option>
               <option value="smart-routing">Strategy: smart-routing</option>
               <option value="round-robin">Strategy: round-robin</option>
@@ -302,7 +316,7 @@
             </select>
           </div>
           <div class="chips" style="margin-top:0;">
-            <label class="sub" style="display:flex;align-items:center;gap:6px;"><input type="checkbox" id="gw-saver" checked onchange="renderGatewayExport()" /> Token Compactor (save 20-45% TPM)</label>
+            <label class="sub" style="display:flex;align-items:center;gap:6px;"><input type="checkbox" id="gw-saver" checked onchange="renderGatewayExport()" /> Token Forge + Reversible Context Compactor</label>
             <label class="sub" style="display:flex;align-items:center;gap:6px;"><input type="checkbox" id="gw-terse" onchange="renderGatewayExport()" /> Terse Output Mode</label>
           </div>
           <div id="gw-stack" style="display:flex;flex-direction:column;gap:8px;"></div>
@@ -313,7 +327,7 @@
           <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
             <div>
               <div class="eyebrow">2. EXPORT READY-TO-RUN GATEWAY CONFIG</div>
-              <h2 style="font-size:19px;">AlStack Router · OmniRoute · 9Router · CLI</h2>
+              <h2 style="font-size:19px;">iishkoRouter · OmniRoute · 9Router · CLI</h2>
             </div>
             <div style="display:flex;gap:6px;">
               <button class="btn sm primary" onclick="copyGatewayExport(this)">Copy Config</button>
@@ -321,15 +335,15 @@
             </div>
           </div>
           <div class="chips" id="gw-targets" style="margin-top:0;">
-            <button class="chip active" data-target="alstack">AlStack Router (providers.json)</button>
+            <button class="chip active" data-target="iishkorouter">iishkoRouter (providers.json)</button>
             <button class="chip" data-target="omniroute">OmniRoute (Custom Nodes + Combo)</button>
             <button class="chip" data-target="9router">9Router (Custom Providers + Combo)</button>
             <button class="chip" data-target="claudecode">Claude Code / OpenCode / Codex</button>
           </div>
           <pre id="gw-out"></pre>
           <div class="quota-box" style="justify-content:space-between;">
-            <span>Run our self-hosted gateway locally: <b><code>pip install -r router/requirements.txt &amp;&amp; python3 router/alstack_router.py</code></b></span>
-            <a class="btn sm" href="https://github.com/7shdcd77cb-ship-it/awesome-free-ai-apis/tree/main/router" target="_blank">Router Docs</a>
+            <span>Run our self-hosted gateway locally: <b><code>pip install -r iishkorouter/requirements.txt &amp;&amp; python3 iishkorouter/server.py</code></b></span>
+            <a class="btn sm" href="https://github.com/7shdcd77cb-ship-it/awesome-free-ai-apis/tree/main/iishkorouter" target="_blank">iishkoRouter Docs</a>
           </div>
         </div>
       </div>
@@ -356,17 +370,27 @@
     ];
 
     let allCatalog = [], filteredCatalog = [], shownCatalog = 60, activeDept = 'all';
-    const catFlags = { flagship: false, keyless: false, nocard: false, anthropic: false, openai: false };
+    const catFlags = { top_abuz: false, no403: true, flagship: false, keyless: false, nocard: false, anthropic: false, openai: false };
 
     let modelEntries = [], filteredModels = [], shownModels = 50, activeFamily = 'all', modelView = 'table';
-    const mFlags = { keyless: false, nocard: false, anthropic: false, openai: false, verified_models: false, daily: false, unlimited: false };
+    const mFlags = { top_abuz: false, no403: true, keyless: false, nocard: false, anthropic: false, openai: false, verified_models: false, daily: false, unlimited: false };
 
     let byId = {};
     let gwStack = [];
-    let gwTarget = 'alstack';
+    let gwTarget = 'iishkorouter';
 
     const $ = (s) => document.querySelector(s);
     const esc = (s) => String(s || '').replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    const isBlockedStatus = (p) => p.audit_status === 'waf_403' || p.audit_status === 'api_401_needs_key';
+    const scoreBadge = (p) => {
+      const sc = typeof p.abuz_score === 'number' ? p.abuz_score : 55;
+      const gr = p.abuz_grade || (sc >= 88 ? 'S' : sc >= 75 ? 'A' : sc >= 60 ? 'B' : sc >= 45 ? 'C' : 'D');
+      const cls = sc >= 85 ? 'badge inv' : (sc < 55 ? 'badge warn' : 'badge');
+      let extra = '';
+      if (p.audit_status === 'waf_403') extra = ' <span class="badge warn">403 WAF</span>';
+      else if (p.audit_status === 'api_401_needs_key') extra = ' <span class="badge warn">401 KEY</span>';
+      return `<span class="${cls}">ABUZ ${sc} · ${esc(gr)}</span>${extra}`;
+    };
 
     // Mode tabs
     document.querySelectorAll('#mode-tabs .mode-tab').forEach(btn => {
@@ -403,6 +427,7 @@
       };
     });
     $('#q').addEventListener('input', () => applyCatalog());
+    $('#c-sort').addEventListener('change', () => applyCatalog());
     $('#more').onclick = () => { shownCatalog += 60; renderCatalog(); };
 
     $('#m-toggles').querySelectorAll('.chip').forEach((b) => {
@@ -455,6 +480,8 @@
           keyless: p.signup === 'no_account',
           openai_compatible: !!p.openai_compatible,
           anthropic_compatible: !!p.anthropic_compatible,
+          abuz_score: typeof p.abuz_score === 'number' ? p.abuz_score : 70,
+          abuz_grade: p.abuz_grade || 'B',
           model: (p.models_sample && p.models_sample[0]) || 'auto',
           models: p.models_sample || [],
           quota: (p.quota && p.quota.summary) || p.limits || p.free_offer || '',
@@ -468,16 +495,20 @@
     }
 
     function loadPreset(kind) {
-      const pool = modelEntries.filter(p => p.department === '01-llm-inference' && (p.api_base || p.anthropic_base));
+      const pool = modelEntries.filter(p => p.department === '01-llm-inference' && (p.api_base || p.anthropic_base) && !isBlockedStatus(p));
       let chosen = [];
-      if (kind === 'keyless') {
+      if (kind === 'abuz') {
+        $('#gw-combo-name').value = 'auto/abuz';
+        $('#gw-strategy').value = 'abuz-rank';
+        chosen = [...pool].sort((a, b) => (b.abuz_score || 0) - (a.abuz_score || 0)).slice(0, 8);
+      } else if (kind === 'keyless') {
         $('#gw-combo-name').value = 'auto/keyless';
         $('#gw-strategy').value = 'fallback';
-        chosen = pool.filter(p => p.signup === 'no_account').slice(0, 6);
+        chosen = pool.filter(p => p.signup === 'no_account').sort((a, b) => (b.abuz_score || 0) - (a.abuz_score || 0)).slice(0, 6);
       } else if (kind === 'claudecode') {
         $('#gw-combo-name').value = 'auto/claude-code';
         $('#gw-strategy').value = 'fallback';
-        chosen = pool.filter(p => p.anthropic_compatible && !p.card_required).slice(0, 7);
+        chosen = pool.filter(p => p.anthropic_compatible && !p.card_required).sort((a, b) => (b.abuz_score || 0) - (a.abuz_score || 0)).slice(0, 7);
       } else if (kind === 'coding') {
         $('#gw-combo-name').value = 'auto/coding';
         $('#gw-strategy').value = 'smart-routing';
@@ -486,7 +517,7 @@
       } else {
         $('#gw-combo-name').value = 'auto/frontier';
         $('#gw-strategy').value = 'cascade';
-        chosen = pool.filter(p => p.flagship && !p.card_required).slice(0, 8);
+        chosen = pool.filter(p => p.flagship && !p.card_required).sort((a, b) => (b.abuz_score || 0) - (a.abuz_score || 0)).slice(0, 8);
       }
       gwStack = [];
       chosen.forEach(p => addToGateway(p.id));
@@ -517,7 +548,7 @@
       } else {
         el.innerHTML = gwStack.map((item, i) => `<div class="stack-item">
           <div style="flex:1;min-width:0;">
-            <div><b>${i + 1}. ${esc(item.name)}</b> ${item.keyless ? '<span class="badge inv">KEYLESS</span>' : ''} ${item.anthropic_compatible ? '<span class="badge">CLAUDE</span>' : ''}</div>
+            <div><b>${i + 1}. ${esc(item.name)}</b> <span class="badge inv">ABUZ ${item.abuz_score} · ${esc(item.abuz_grade)}</span> ${item.keyless ? '<span class="badge inv">KEYLESS</span>' : ''} ${item.anthropic_compatible ? '<span class="badge">CLAUDE</span>' : ''}</div>
             <div class="sub" style="margin-top:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(item.api_base || item.anthropic_base || item.url)} · ${esc(item.quota.slice(0, 56))}</div>
             <div style="margin-top:6px;display:flex;gap:6px;align-items:center;">
               <span class="sub">Model:</span>
@@ -535,12 +566,12 @@
     }
 
     function buildGatewayPayload() {
-      const cname = ($('#gw-combo-name').value || 'auto/my-free-stack').trim();
+      const cname = ($('#gw-combo-name').value || 'auto/abuz').trim();
       const strategy = $('#gw-strategy').value;
       const tokenSaver = $('#gw-saver').checked;
       const terse = $('#gw-terse').checked;
 
-      if (gwTarget === 'alstack') {
+      if (gwTarget === 'iishkorouter') {
         const provs = {};
         gwStack.forEach(p => {
           provs[p.id] = {
@@ -549,14 +580,16 @@
             anthropic_base: p.anthropic_base,
             api_keys: p.keyless ? [] : ['PASTE_YOUR_FREE_KEY_HERE'],
             keyless: p.keyless,
+            abuz_score: p.abuz_score,
             models: p.models.length ? p.models : [p.model],
             quota_summary: p.quota,
             enabled: true,
           };
         });
         return JSON.stringify({
-          gateway: 'AlStack Router',
+          gateway: 'iishkoRouter v2.0',
           listen: 'http://127.0.0.1:20128/v1',
+          mcp_endpoint: 'http://127.0.0.1:20128/mcp',
           combos: {
             [cname]: {
               strategy,
@@ -580,7 +613,7 @@
             baseUrl: isAnth ? p.anthropic_base : (p.api_base || p.url),
             apiKey: p.keyless ? '' : '${' + p.id.toUpperCase().replace(/[^A-Z0-9]+/g, '_') + '_API_KEY}',
             models: p.models.length ? p.models : [p.model],
-            notes: p.quota,
+            notes: `Abuz ${p.abuz_score}/100 · ${p.quota}`,
           };
         });
         return JSON.stringify({
@@ -617,7 +650,7 @@
               baseUrl: isAnth ? p.anthropic_base : (p.api_base || p.url),
               apiKey: p.keyless ? 'free' : 'PASTE_FREE_API_KEY',
               models: p.models.length ? p.models : [p.model],
-              limits: p.quota,
+              limits: `Abuz ${p.abuz_score}/100 · ${p.quota}`,
             };
           }),
           combos: [{
@@ -629,22 +662,19 @@
       }
 
       return [
-        `# 1. Start AlStack Router locally (or OmniRoute / 9Router on :20128)`,
-        `python3 router/alstack_router.py --port 20128`,
+        `# 1. Start iishkoRouter v2.0 locally (with Token Forge, MCP & Obsidian UI on :20128)`,
+        `pip install -r iishkorouter/requirements.txt && python3 iishkorouter/server.py`,
         ``,
-        `# 2. Claude Code (Native /v1/messages + automatic OpenAI<->Anthropic translation)`,
+        `# 2. One-command auto-setup for Claude Code / OpenCode / Codex / Cursor / Cline`,
+        `python3 iishkorouter/cli.py setup claude`,
+        ``,
+        `# Or export env directly for Claude Code:`,
         `export ANTHROPIC_BASE_URL="http://127.0.0.1:20128"`,
-        `export ANTHROPIC_AUTH_TOKEN="alstack-local"`,
+        `export ANTHROPIC_AUTH_TOKEN="iishko-local"`,
         `export ANTHROPIC_MODEL="${cname}"`,
         `claude`,
         ``,
-        `# 3. Codex CLI (~/.codex/config.toml)`,
-        `model = "${cname}"`,
-        `model_provider = "alstack"`,
-        `[model_providers.alstack]`,
-        `base_url = "http://127.0.0.1:20128/v1"`,
-        ``,
-        `# 4. Smoke test via curl`,
+        `# 3. Smoke test via curl`,
         `curl http://127.0.0.1:20128/v1/chat/completions \\`,
         `  -H "Content-Type: application/json" \\`,
         `  -d '{"model":"${cname}","messages":[{"role":"user","content":"Say OK"}]}'`,
@@ -657,7 +687,7 @@
     function copyGatewayExport(btn) { copyText(buildGatewayPayload(), btn, 'Copy Config'); }
     function downloadGatewayExport() {
       const txt = buildGatewayPayload();
-      const fname = gwTarget === 'alstack' ? 'providers.json' : (gwTarget === 'claudecode' ? 'gateway-setup.sh' : `${gwTarget}-config.json`);
+      const fname = gwTarget === 'iishkorouter' ? 'providers.json' : (gwTarget === 'claudecode' ? 'iishkorouter-setup.sh' : `${gwTarget}-config.json`);
       const a = document.createElement('a');
       a.href = URL.createObjectURL(new Blob([txt], { type: 'text/plain' }));
       a.download = fname;
@@ -670,19 +700,18 @@
       if (!p) return;
       const q = p.quota || {};
       const model0 = (p.models_sample && p.models_sample[0]) || 'auto';
-      const ep = p.api_base || p.anthropic_base || p.url;
       const curlCmd = p.api_base
         ? `curl ${p.api_base.replace(/\/$/, '')}/chat/completions \\\n  -H "Content-Type: application/json"${p.signup === 'no_account' ? '' : ' \\\n  -H "Authorization: Bearer $API_KEY"'} \\\n  -d '{"model":"${model0}","messages":[{"role":"user","content":"Hello"}]}'`
         : `curl -s "${p.url}"`;
       const ccCmd = p.anthropic_base
         ? `export ANTHROPIC_BASE_URL="${p.anthropic_base}"\nexport ANTHROPIC_AUTH_TOKEN="YOUR_FREE_KEY"\nexport ANTHROPIC_MODEL="${model0}"\nclaude`
-        : `export ANTHROPIC_BASE_URL="http://127.0.0.1:20128"\nexport ANTHROPIC_AUTH_TOKEN="alstack-local"\nexport ANTHROPIC_MODEL="${p.id}/${model0}"\nclaude`;
+        : `export ANTHROPIC_BASE_URL="http://127.0.0.1:20128"\nexport ANTHROPIC_AUTH_TOKEN="iishko-local"\nexport ANTHROPIC_MODEL="${p.id}/${model0}"\nclaude`;
 
       $('#modal-body').innerHTML = `
         <div class="card-top">
           <div>
-            <div class="eyebrow">${esc(p.department)} / ${esc(p.subcat)} · ${esc(p.tier || 'free')}</div>
-            <h2 style="font-size:24px;letter-spacing:-0.03em;">${esc(p.name)}</h2>
+            <div class="eyebrow">${esc(p.department)} / ${esc(p.subcat)} · ${esc(p.tier || 'free')} · ${esc(p.audit_status || 'live')}</div>
+            <h2 style="font-size:24px;letter-spacing:-0.03em;">${esc(p.name)} &nbsp; ${scoreBadge(p)}</h2>
           </div>
           <div style="display:flex;gap:6px;flex-wrap:wrap;">
             <button class="btn sm primary" onclick="addToGateway('${esc(p.id)}', this)">+ Add to Gateway</button>
@@ -695,13 +724,13 @@
         ${p.free_offer_ru ? `<div class="sub" style="color:var(--chrome);">${esc(p.free_offer_ru)}</div>` : ''}
 
         <div class="kv-grid">
+          <div class="kv"><div class="kv-k">Abuz Score (0–100)</div><div class="kv-v">${typeof p.abuz_score === 'number' ? p.abuz_score + '/100 (' + esc(p.abuz_grade || '?') + ')' : '—'}</div></div>
+          <div class="kv"><div class="kv-k">Honest Probe Status</div><div class="kv-v">${esc(p.api_probe_status || p.audit_status || 'live')}</div></div>
           <div class="kv"><div class="kv-k">Free Credits / Bonus</div><div class="kv-v">${esc(q.credits_text || (p.signup === 'no_account' ? '$0 Keyless' : 'Free Tier'))}</div></div>
           <div class="kv"><div class="kv-k">Requests / Min (RPM)</div><div class="kv-v">${esc(q.rpm_text || 'Fair-use')}</div></div>
           <div class="kv"><div class="kv-k">Daily / Period Quota</div><div class="kv-v">${esc(q.rpd_text || q.tpm_text || q.reset || 'See limits')}</div></div>
-          <div class="kv"><div class="kv-k">Reset / Cadence</div><div class="kv-v">${esc((q.reset || p.tier || 'free').toUpperCase())}</div></div>
           <div class="kv"><div class="kv-k">Live /v1/models</div><div class="kv-v">${p.api_models_count ? p.api_models_count.toLocaleString() + ' verified' : '—'}</div></div>
           <div class="kv"><div class="kv-k">Auth / Card</div><div class="kv-v">${esc(p.signup === 'no_account' ? 'Keyless (No Signup)' : (p.signup || 'Email'))} · ${p.card_required ? 'Card req' : 'No card'}</div></div>
-          <div class="kv"><div class="kv-k">Protocols</div><div class="kv-v">${p.openai_compatible ? 'OpenAI /v1' : 'REST'}${p.anthropic_compatible ? ' + Anthropic' : ''}</div></div>
           <div class="kv"><div class="kv-k">Measured Latency</div><div class="kv-v">${p.latency_ms ? p.latency_ms + ' ms' : 'Live HTTP 200'}</div></div>
         </div>
 
@@ -732,7 +761,7 @@
         ${(p.openai_compatible || p.anthropic_compatible) ? `
         <div>
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
-            <span class="sub">Claude Code / Gateway Env (${p.anthropic_base ? 'Direct Native Anthropic' : 'Via Local AlStack Router'})</span>
+            <span class="sub">Claude Code / Gateway Env (${p.anthropic_base ? 'Direct Native Anthropic' : 'Via Local iishkoRouter'})</span>
             <button class="btn sm" onclick="copyText(this.parentElement.nextElementSibling.textContent, this, 'Copy')">Copy</button>
           </div>
           <pre>${esc(ccCmd)}</pre>
@@ -749,6 +778,8 @@
       const sort = $('#m-sort').value;
       filteredModels = modelEntries.filter(p => {
         if (activeFamily !== 'all' && !(p.model_families || []).includes(activeFamily)) return false;
+        if (mFlags.no403 && isBlockedStatus(p)) return false;
+        if (mFlags.top_abuz && (p.abuz_score || 0) < 75) return false;
         if (mFlags.keyless && p.signup !== 'no_account') return false;
         if (mFlags.nocard && p.card_required) return false;
         if (mFlags.anthropic && !p.anthropic_compatible) return false;
@@ -762,7 +793,9 @@
         return true;
       });
 
-      if (sort === 'credits') {
+      if (sort === 'abuz') {
+        filteredModels.sort((a, b) => (b.abuz_score || 0) - (a.abuz_score || 0) || (a.latency_ms || 99999) - (b.latency_ms || 99999));
+      } else if (sort === 'credits') {
         filteredModels.sort((a, b) => ((b.quota && b.quota.credits_usd) || 0) - ((a.quota && a.quota.credits_usd) || 0));
       } else if (sort === 'models') {
         filteredModels.sort((a, b) => (b.api_models_count || 0) - (a.api_models_count || 0));
@@ -784,10 +817,10 @@
         wrap.innerHTML = `<div class="table-wrap"><table>
           <thead>
             <tr>
-              <th style="min-width:185px;">Provider</th>
-              <th style="min-width:210px;">Models &amp; Live Catalog</th>
-              <th style="min-width:230px;">Exact Limits / Requests / Credits</th>
-              <th style="min-width:260px;">Free Offer</th>
+              <th style="min-width:205px;">Provider &amp; Abuz Score</th>
+              <th style="min-width:200px;">Models &amp; Live Catalog</th>
+              <th style="min-width:220px;">Exact Limits / Requests / Credits</th>
+              <th style="min-width:240px;">Free Offer</th>
               <th style="min-width:130px;">Protocol &amp; Auth</th>
               <th style="min-width:155px;">Actions</th>
             </tr>
@@ -802,8 +835,8 @@
                   <a class="card-name" href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.name)}</a>
                   <div class="sub" style="margin-top:4px;">${esc(p.subcat)}${p.latency_ms ? ' · ' + p.latency_ms + 'ms' : ''}</div>
                   <div class="badges" style="justify-content:flex-start;margin-top:5px;">
-                    ${p.flagship ? '<span class="badge inv">★ FLAGSHIP</span>' : ''}
-                    ${p.api_models_count ? `<span class="badge inv">${p.api_models_count} MODELS</span>` : ''}
+                    ${scoreBadge(p)}
+                    ${p.api_models_count ? `<span class="badge">${p.api_models_count} MODELS</span>` : ''}
                   </div>
                 </td>
                 <td>
@@ -843,11 +876,11 @@
     function renderCardHtml(p) {
       const q = p.quota || {};
       const inGw = gwStack.some(x => x.id === p.id);
-      const b = [];
+      const b = [scoreBadge(p)];
       if (p.signup === 'no_account') b.push('<span class="badge inv">KEYLESS</span>');
       if (!p.card_required) b.push('<span class="badge">NO CARD</span>');
       if (p.anthropic_compatible) b.push('<span class="badge inv">CLAUDE</span>');
-      if (p.api_models_count) b.push(`<span class="badge inv">${p.api_models_count} MODELS</span>`);
+      if (p.api_models_count) b.push(`<span class="badge">${p.api_models_count} MODELS</span>`);
       const copyTarget = p.api_base || p.url;
       return `<div class="card">
         <div>
@@ -870,11 +903,14 @@
       </div>`;
     }
 
-    // Apply & Render All 3,992 Catalog
+    // Apply & Render All 4,000+ Catalog
     function applyCatalog() {
       const terms = $('#q').value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+      const sort = $('#c-sort').value;
       filteredCatalog = allCatalog.filter((p) => {
         if (activeDept !== 'all' && p.department !== activeDept) return false;
+        if (catFlags.no403 && isBlockedStatus(p)) return false;
+        if (catFlags.top_abuz && (p.abuz_score || 0) < 75) return false;
         if (catFlags.flagship && !p.flagship) return false;
         if (catFlags.keyless && p.signup !== 'no_account') return false;
         if (catFlags.nocard && p.card_required) return false;
@@ -885,6 +921,11 @@
         }
         return true;
       });
+      if (sort === 'abuz') {
+        filteredCatalog.sort((a, b) => (b.abuz_score || 0) - (a.abuz_score || 0) || (a.latency_ms || 99999) - (b.latency_ms || 99999));
+      } else if (sort === 'latency') {
+        filteredCatalog.sort((a, b) => (a.latency_ms || 999999) - (b.latency_ms || 999999));
+      }
       shownCatalog = 60;
       renderCatalog();
     }
@@ -955,7 +996,11 @@
             ...p,
             quota: enriched ? enriched.quota : null,
             api_models_count: enriched ? enriched.api_models_count : null,
-            latency_ms: enriched ? enriched.latency_ms : null,
+            latency_ms: enriched ? enriched.latency_ms : (p.latency_ms || null),
+            abuz_score: typeof p.abuz_score === 'number' ? p.abuz_score : (enriched ? enriched.abuz_score : 55),
+            abuz_grade: p.abuz_grade || (enriched ? enriched.abuz_grade : 'C'),
+            audit_status: p.audit_status || (enriched ? enriched.audit_status : 'live'),
+            api_probe_status: p.api_probe_status || (enriched ? enriched.api_probe_status : ''),
             model_families: enriched ? enriched.model_families : [],
             _hay: [p.name, p.free_offer, p.free_offer_ru, p.limits, p.url, p.api_base, p.department, p.subcat, ...(p.models_sample || []), ...(enriched ? enriched.model_families : [])].join(' ').toLowerCase(),
           };
@@ -963,12 +1008,12 @@
           return obj;
         });
         $('#cnt-all').textContent = allCatalog.length.toLocaleString();
-        $('#verified').textContent = `Verified ${cData.verified_at || '2027-01-01'} · Daily Auto-Audit`;
+        $('#verified').textContent = `v2.0 Honest Audit ${cData.verified_at || '2027-01-01'} · Daily Auto-Audit`;
       }
 
       applyModels();
       applyCatalog();
-      loadPreset('coding');
+      loadPreset('abuz');
     })();
   </script>
 </body>

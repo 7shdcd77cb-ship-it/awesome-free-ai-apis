@@ -3,7 +3,7 @@
 
 AI-native editors and VS Code / JetBrains extensions with permanent free tiers.
 
-**27 live-verified entries** · **26 no card** · **7 keyless** · Verified `2027-01-01`
+**31 live-verified entries** · **30 no card** · **10 keyless** · Verified `2027-01-01`
 
 [← 💻 Coding Agents, AI Coworkers, CLIs & IDEs](README.md) · [🏠 Home](../../README.md) · [🇷🇺 Русская версия](../../README.ru.md) · [🔑 Flagships](../../providers/README.md)
 
@@ -38,6 +38,10 @@ AI-native editors and VS Code / JetBrains extensions with permanent free tiers.
 | **[Codacy](https://www.codacy.com/)** | 🎁 Trial | 🔑 OAuth | Open-source AI Reviewer: Reviews allowance: amount not published (period not published); scope not published Sign in with a Git provider, grant… | Регион: Global | AI pull-request reviews for public open-source GitHub repositories, with a separate no-card trial f… |
 | **[Qoder CN (formerly Lingma)](https://qoder.cn/)** | 🔁 Renewable | ✉️ Email | Pro trial: 300 credits once per account (Valid for 2 weeks) Claimable trial or paid-plan bonus: 100 credits/day per account (During trial, on an… | Регион: Global | Alibaba Cloud's coding apps for China, formerly Tongyi Lingma, with limited free usage and an intro… |
 | **[AtomCode](https://atomcode.atomgit.com/)** | 🎁 Trial | ✉️ Email | Claimed Lite plan: Rolling 5-hour usage allowance: amount not published per account (Valid for 30 days) Claimed Lite lasts 30 days; claims have… | deepseek-v4-flash, glm-5.2, qwen3-vl-8b-instruct | Open-source terminal coding agent from AtomGit, the code host run by CSDN and the Open Atom Foundat… |
+| ⭐ **[Vyre IDE](../../providers/vyre-ide.md)** ([site](https://www.usevyre.app/pricing)) | 🔁 Renewable | ✉️ Email | AI-native desktop IDE with autonomous Agent mode and Tab completions: $0 Free plan with 15 agent requests per day (daily reset) and no credit ca… | 15 agent requests/day (resets daily), Tab completions included, no credit card required, plus 14-da… | Currently in beta; BYOK (Anthropic/OpenAI/Gemini/OpenRouter), cloud agents, MCPs, and frontier mode… |
+| ⭐ **[Bodega One Code](../../providers/bodega-one-code.md)** ([site](https://www.bodegaone.ai/pricing)) | 🟢 Permanent | 🔓 No account | Local-first standalone Monaco AI IDE with AI chat, autonomous coding agent, 34+ built-in tools, QEL verification, and enforced air-gap mode: 100… | $0 free forever (personal & commercial work included), no seat/machine limits, 34+ built-in tools,… | Open beta software (expect occasional rough edges) and BYOLLM-only—does not bundle hosted model cre… |
+| ⭐ **[bb (Agentic IDE)](../../providers/bb-agentic-ide.md)** ([site](https://getbb.app/)) | 🟢 Permanent | 🔓 No account | Free local-first self-customizable agentic IDE by Terragon Labs (macOS/Windows/Linux + iOS/Android) that orchestrates Claude Code, Codex, Cursor… | $0 free to run on your own machine (`npx bb-app@latest` or native app), 37+ coding agent integratio… | Bring your own coding-agent subscriptions or API keys; agents run locally on your computer while mo… |
+| **[CodeWinger](https://codewinger.com/en/)** | 🟢 Permanent | 🔓 No account | Free local-first BYOK desktop AI IDE (Windows x64 + Web Beta) with project-aware agent editing, hunk-by-hunk inline diff review, integrated term… | $0 free desktop IDE download (no subscription, no trial limits, no feature gating), direct BYOK to… | Desktop installer currently targets Windows x64 (plus Web Beta); BYOK-only, so cloud model usage is… |
 
 ---
 <sub>Maintained by <a href="https://t.me/AlStack">иишко (@AlStack)</a> · Found a broken link or changed limit? <a href="../../CONTRIBUTING.md">Open a PR or Issue</a>.</sub>

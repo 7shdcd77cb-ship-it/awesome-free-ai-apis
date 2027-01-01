@@ -2,7 +2,7 @@
 
 Free AI tiers die, shrink, or add card/QQ walls fast. We track ended and blocked offers honestly here — with live replacements — so the main catalog stays clean.
 
-**36 confirmed ended / blocked entries** · Last updated: `2027-01-01`
+**42 confirmed ended / blocked entries** · Last updated: `2027-01-01`
 
 [🏠 Home](../README.md) · [🇷🇺 Русская версия](../README.ru.md) · [🔑 Live Flagships](../providers/README.md)
 
@@ -46,3 +46,9 @@ Free AI tiers die, shrink, or add card/QQ walls fast. We track ended and blocked
 | **Google Tenor GIF API / Odesli (Song.link) / Hashnode GraphQL** | `2026-06` | Tenor API shut down June 2026; Odesli deprecated public access; Hashnode GraphQL paywalled May 2026. | KLIPY API (100% free GIF/sticker drop-in), MusicBrainz, or Dev.to / Ghost Content API |
 | **GoCardless Bank Account Data / Viber Bot Free / LINE Notify** | `2026-07` | Free Open Banking and messaging bots discontinued or moved to paid commercial plans. | Enable Banking (2,700 EU banks), Teller (100 live US banks), or Telegram Bot API (unlimited free) |
 | **SafePrompt / WhyLabs / Edamam Free Recipe Tier / Webflow Startups** | `2026-11` | Guardrail/observability platforms wound down or closed free startup tiers in late 2026. | LockLLM (unlimited safe checks), Portweights Gyde Guard (10K/day), AI TrustGuard (100K/mo), or Health Canada CNF |
+| **AceCloud GPU & Cloud Trial** | `2027-01-01` | Auto-pruned by truth_audit v2 (06-cloud-credits-and-grants): ERR:ConnectError | See TOP-FOR-ABUZ.md & live departments/ |
+| **Forward Email** | `2027-01-01` | Auto-pruned by truth_audit v2 (07-backend-data-infra): TIMEOUT | See TOP-FOR-ABUZ.md & live departments/ |
+| **FreeDNS.my** | `2027-01-01` | Auto-pruned by truth_audit v2 (07-backend-data-infra): HTTP_523 | See TOP-FOR-ABUZ.md & live departments/ |
+| **TimeAPI.io** | `2027-01-01` | Auto-pruned by truth_audit v2 (08-public-data-osint-finance): HTTP_502 | See TOP-FOR-ABUZ.md & live departments/ |
+| **T-Bank Dev Portal (T-Tech AI Ecosystem)** | `2027-01-01` | Auto-pruned by truth_audit v2 (05-compute-vps-sandboxes): TIMEOUT | See TOP-FOR-ABUZ.md & live departments/ |
+| **Unsplash API** | `2027-01-01` | Auto-pruned by truth_audit v2 (04-multimodal-media): HTTP_403_BLOCKED | See TOP-FOR-ABUZ.md & live departments/ |

@@ -26,9 +26,9 @@ jobs:
         run: |
           python3 scripts/build.py
           python3 scripts/build_models_index.py
-          git diff --exit-code README.md README.ru.md llms.txt departments/ providers/ changelog/ data/models_index.json router/presets.json
-      - name: Syntax-check Python scripts, router and examples
-        run: python3 -m py_compile scripts/*.py router/*.py examples/python/*.py
+          git diff --exit-code README.md README.ru.md llms.txt departments/ providers/ changelog/ data/models_index.json router/presets.json iishkorouter/presets.json
+      - name: Syntax-check Python scripts, iishkoRouter, router and examples
+        run: python3 -m py_compile scripts/*.py iishkorouter/*.py router/*.py examples/python/*.py
 
   auto-truth-audit:
     if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
@@ -42,21 +42,21 @@ jobs:
           python-version: "3.12"
       - name: Install audit & banner dependencies
         run: pip install httpx pillow
-      - name: Run full anti-BS live truth audit with auto-prune
-        run: python3 scripts/truth_audit.py --all --workers 60 --timeout 10 --prune --write-report
-      - name: Rebuild markdown, models index, router presets, banners & validate
+      - name: Run full anti-BS live truth audit v2 with Abuz Score stamping & auto-prune
+        run: python3 scripts/truth_audit.py --all --workers 60 --timeout 10 --prune --stamp-scores --write-report
+      - name: Rebuild markdown, models index, iishkoRouter presets, banners & validate
         run: |
           python3 scripts/build.py
           python3 scripts/build_models_index.py
           python3 scripts/banner.py
           python3 scripts/validate.py
-      - name: Auto-commit & push self-healed catalog and VERIFICATION.md
+      - name: Auto-commit & push self-healed catalog, TOP-FOR-ABUZ.md & VERIFICATION.md
         run: |
           git config user.name "AlStack Truth Auditor"
           git config user.email "actions@users.noreply.github.com"
           if ! git diff --quiet; then
             git add -A
-            git commit -m "chore(auto-audit): daily live truth verification & dead-link prune ($(date -u +%Y-%m-%d))"
+            git commit -m "chore(auto-audit): daily truth audit v2, Abuz Scores & Top 2.0 ($(date -u +%Y-%m-%d))"
             git push origin HEAD:main
           else
             echo "Catalog 100% healthy — no changes to commit."
