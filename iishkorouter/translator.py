@@ -212,6 +212,7 @@ async def openai_sse_to_anthropic_sse(lines: AsyncIterator[str], requested_model
         },
     )
 
+    thinking_block_open = False
     text_block_open = False
     block_idx = 0
     tool_blocks: dict[int, int] = {}
@@ -219,7 +220,7 @@ async def openai_sse_to_anthropic_sse(lines: AsyncIterator[str], requested_model
     out_tokens = 0
 
     async for raw in lines:
-        line = raw.strip()
+        line = (raw.decode("utf-8", errors="ignore") if isinstance(raw, (bytes, bytearray)) else str(raw)).strip()
         if not line or not line.startswith("data:"):
             continue
         data_str = line[5:].strip()
@@ -233,7 +234,21 @@ async def openai_sse_to_anthropic_sse(lines: AsyncIterator[str], requested_model
         choice = (chunk.get("choices") or [{}])[0]
         delta = choice.get("delta") or {}
 
+        reasoning_tok = delta.get("reasoning_content") or delta.get("reasoning")
+        if reasoning_tok:
+            if not thinking_block_open and not text_block_open and not tool_blocks:
+                yield _ev("content_block_start", {"type": "content_block_start", "index": block_idx, "content_block": {"type": "thinking", "thinking": ""}})
+                thinking_block_open = True
+            if thinking_block_open:
+                rt = str(reasoning_tok)
+                out_tokens += max(1, len(rt) // 4)
+                yield _ev("content_block_delta", {"type": "content_block_delta", "index": block_idx, "delta": {"type": "thinking_delta", "thinking": rt}})
+
         if delta.get("content"):
+            if thinking_block_open:
+                yield _ev("content_block_stop", {"type": "content_block_stop", "index": block_idx})
+                block_idx += 1
+                thinking_block_open = False
             if not text_block_open:
                 yield _ev("content_block_start", {"type": "content_block_start", "index": block_idx, "content_block": {"type": "text", "text": ""}})
                 text_block_open = True
@@ -244,6 +259,10 @@ async def openai_sse_to_anthropic_sse(lines: AsyncIterator[str], requested_model
         for tc in delta.get("tool_calls") or []:
             tc_i = int(tc.get("index", 0))
             if tc_i not in tool_blocks:
+                if thinking_block_open:
+                    yield _ev("content_block_stop", {"type": "content_block_stop", "index": block_idx})
+                    block_idx += 1
+                    thinking_block_open = False
                 if text_block_open:
                     yield _ev("content_block_stop", {"type": "content_block_stop", "index": block_idx})
                     block_idx += 1
@@ -275,6 +294,8 @@ async def openai_sse_to_anthropic_sse(lines: AsyncIterator[str], requested_model
         if fr:
             stop_reason = {"stop": "end_turn", "length": "max_tokens", "tool_calls": "tool_use"}.get(fr, "end_turn")
 
+    if thinking_block_open:
+        yield _ev("content_block_stop", {"type": "content_block_stop", "index": block_idx})
     if text_block_open:
         yield _ev("content_block_stop", {"type": "content_block_stop", "index": block_idx})
     for idx in sorted(tool_blocks.values()):
@@ -296,29 +317,244 @@ def responses_to_chat_request(payload: dict[str, Any]) -> dict[str, Any]:
             if isinstance(item, str):
                 messages.append({"role": "user", "content": item})
             elif isinstance(item, dict):
+                itype = item.get("type", "")
+                if itype == "function_call":
+                    messages.append({
+                        "role": "assistant",
+                        "content": None,
+                        "tool_calls": [{
+                            "id": item.get("call_id") or item.get("id") or f"call_{uuid.uuid4().hex[:10]}",
+                            "type": "function",
+                            "function": {
+                                "name": str(item.get("name") or "tool"),
+                                "arguments": item.get("arguments") if isinstance(item.get("arguments"), str) else json.dumps(item.get("arguments") or {}),
+                            },
+                        }],
+                    })
+                    continue
+                if itype == "function_call_output":
+                    messages.append({
+                        "role": "tool",
+                        "tool_call_id": str(item.get("call_id") or item.get("id") or "call_0"),
+                        "content": item.get("output") if isinstance(item.get("output"), str) else json.dumps(item.get("output") or ""),
+                    })
+                    continue
                 c = item.get("content", "")
                 if isinstance(c, list):
-                    c = "\n".join(x.get("text", "") for x in c if isinstance(x, dict))
-                messages.append({"role": item.get("role", "user"), "content": str(c)})
-    req: dict[str, Any] = {"model": payload.get("model", "auto/coding"), "messages": messages, "stream": bool(payload.get("stream", False))}
+                    c = "\n".join(str(x.get("text") or x.get("output_text") or "") for x in c if isinstance(x, dict))
+                role = item.get("role", "user")
+                if role == "developer":
+                    role = "system"
+                messages.append({"role": role, "content": str(c)})
+    req: dict[str, Any] = {
+        "model": payload.get("model", "auto/coding"),
+        "messages": messages or [{"role": "user", "content": "Hello"}],
+        "stream": bool(payload.get("stream", False)),
+    }
     if payload.get("max_output_tokens"):
         req["max_tokens"] = int(payload["max_output_tokens"])
     if payload.get("temperature") is not None:
         req["temperature"] = float(payload["temperature"])
+    if isinstance(payload.get("tools"), list) and payload["tools"]:
+        oai_tools = []
+        for t in payload["tools"]:
+            if not isinstance(t, dict):
+                continue
+            if t.get("type") == "function" and "function" in t:
+                oai_tools.append(t)
+            elif t.get("type") == "function" and t.get("name"):
+                oai_tools.append({
+                    "type": "function",
+                    "function": {
+                        "name": t["name"],
+                        "description": t.get("description", ""),
+                        "parameters": t.get("parameters") or {"type": "object", "properties": {}},
+                    },
+                })
+        if oai_tools:
+            req["tools"] = oai_tools
+            if payload.get("tool_choice") is not None:
+                req["tool_choice"] = payload["tool_choice"]
     return req
 
 
 def chat_to_responses_response(oai: dict[str, Any], requested_model: str) -> dict[str, Any]:
     choice = (oai.get("choices") or [{}])[0]
-    text = (choice.get("message") or {}).get("content") or ""
+    msg = choice.get("message") or {}
+    text = str(msg.get("content") or "")
     usage = oai.get("usage") or {}
+    output: list[dict[str, Any]] = []
+    if text or not msg.get("tool_calls"):
+        output.append({
+            "type": "message",
+            "id": f"msg_{uuid.uuid4().hex[:16]}",
+            "role": "assistant",
+            "status": "completed",
+            "content": [{"type": "output_text", "text": text, "annotations": []}],
+        })
+    for tc in msg.get("tool_calls") or []:
+        fn = tc.get("function") or {}
+        cid = tc.get("id") or f"call_{uuid.uuid4().hex[:12]}"
+        output.append({
+            "type": "function_call",
+            "id": f"fc_{uuid.uuid4().hex[:14]}",
+            "call_id": cid,
+            "name": str(fn.get("name") or "tool"),
+            "arguments": fn.get("arguments") if isinstance(fn.get("arguments"), str) else json.dumps(fn.get("arguments") or {}),
+            "status": "completed",
+        })
     return {
         "id": f"resp_{uuid.uuid4().hex[:20]}",
         "object": "response",
         "created_at": int(time.time()),
         "status": "completed",
         "model": requested_model,
-        "output": [{"type": "message", "id": f"msg_{uuid.uuid4().hex[:16]}", "role": "assistant", "status": "completed", "content": [{"type": "output_text", "text": str(text)}]}],
-        "output_text": str(text),
-        "usage": {"input_tokens": int(usage.get("prompt_tokens") or 0), "output_tokens": int(usage.get("completion_tokens") or 0), "total_tokens": int(usage.get("total_tokens") or 0)},
+        "output": output,
+        "output_text": text,
+        "usage": {
+            "input_tokens": int(usage.get("prompt_tokens") or 0),
+            "output_tokens": int(usage.get("completion_tokens") or 0),
+            "total_tokens": int(usage.get("total_tokens") or 0),
+        },
     }
+
+
+async def openai_sse_to_responses_sse(lines: AsyncIterator[str], requested_model: str) -> AsyncIterator[bytes]:
+    """Translate OpenAI Chat Completions SSE chunks into native Codex CLI Responses API SSE events."""
+    resp_id = f"resp_{uuid.uuid4().hex[:20]}"
+    msg_item_id = f"msg_{uuid.uuid4().hex[:16]}"
+    created_at = int(time.time())
+
+    def _ev(name: str, data: dict[str, Any]) -> bytes:
+        return f"event: {name}\ndata: {json.dumps(data, ensure_ascii=False)}\n\n".encode("utf-8")
+
+    base_resp = {"id": resp_id, "object": "response", "created_at": created_at, "status": "in_progress", "model": requested_model, "output": []}
+    yield _ev("response.created", {"type": "response.created", "response": base_resp})
+    yield _ev("response.in_progress", {"type": "response.in_progress", "response": base_resp})
+
+    text_buf: list[str] = []
+    msg_started = False
+    fc_items: dict[int, dict[str, Any]] = {}
+
+    async for raw in lines:
+        chunk_txt = raw.decode("utf-8", errors="ignore") if isinstance(raw, (bytes, bytearray)) else str(raw)
+        for sub in chunk_txt.splitlines():
+            line = sub.strip()
+            if not line or not line.startswith("data:"):
+                continue
+            data_str = line[5:].strip()
+            if data_str == "[DONE]":
+                break
+            try:
+                chunk = json.loads(data_str)
+            except Exception:
+                continue
+            delta = ((chunk.get("choices") or [{}])[0].get("delta") or {})
+
+            if delta.get("content"):
+                if not msg_started:
+                    msg_started = True
+                    yield _ev("response.output_item.added", {
+                        "type": "response.output_item.added",
+                        "output_index": 0,
+                        "item": {"id": msg_item_id, "type": "message", "role": "assistant", "status": "in_progress", "content": []},
+                    })
+                    yield _ev("response.content_part.added", {
+                        "type": "response.content_part.added",
+                        "item_id": msg_item_id,
+                        "output_index": 0,
+                        "content_index": 0,
+                        "part": {"type": "output_text", "text": "", "annotations": []},
+                    })
+                tok = str(delta["content"])
+                text_buf.append(tok)
+                yield _ev("response.output_text.delta", {
+                    "type": "response.output_text.delta",
+                    "item_id": msg_item_id,
+                    "output_index": 0,
+                    "content_index": 0,
+                    "delta": tok,
+                })
+
+            for tc in delta.get("tool_calls") or []:
+                idx = int(tc.get("index", 0))
+                fn = tc.get("function") or {}
+                if idx not in fc_items:
+                    out_idx = (1 if msg_started else 0) + len(fc_items)
+                    fc_id = f"fc_{uuid.uuid4().hex[:14]}"
+                    call_id = tc.get("id") or f"call_{uuid.uuid4().hex[:12]}"
+                    fc_items[idx] = {"id": fc_id, "call_id": call_id, "name": str(fn.get("name") or "tool"), "args": [], "output_index": out_idx}
+                    yield _ev("response.output_item.added", {
+                        "type": "response.output_item.added",
+                        "output_index": out_idx,
+                        "item": {"id": fc_id, "type": "function_call", "call_id": call_id, "name": fc_items[idx]["name"], "arguments": "", "status": "in_progress"},
+                    })
+                if fn.get("arguments"):
+                    fc_items[idx]["args"].append(str(fn["arguments"]))
+                    yield _ev("response.function_call_arguments.delta", {
+                        "type": "response.function_call_arguments.delta",
+                        "item_id": fc_items[idx]["id"],
+                        "output_index": fc_items[idx]["output_index"],
+                        "delta": str(fn["arguments"]),
+                    })
+
+    full_text = "".join(text_buf)
+    final_output: list[dict[str, Any]] = []
+    if msg_started:
+        yield _ev("response.output_text.done", {"type": "response.output_text.done", "item_id": msg_item_id, "output_index": 0, "content_index": 0, "text": full_text})
+        msg_done = {"id": msg_item_id, "type": "message", "role": "assistant", "status": "completed", "content": [{"type": "output_text", "text": full_text, "annotations": []}]}
+        yield _ev("response.output_item.done", {"type": "response.output_item.done", "output_index": 0, "item": msg_done})
+        final_output.append(msg_done)
+    for idx in sorted(fc_items.keys()):
+        fc = fc_items[idx]
+        full_args = "".join(fc["args"])
+        yield _ev("response.function_call_arguments.done", {"type": "response.function_call_arguments.done", "item_id": fc["id"], "output_index": fc["output_index"], "arguments": full_args})
+        fc_done = {"id": fc["id"], "type": "function_call", "call_id": fc["call_id"], "name": fc["name"], "arguments": full_args, "status": "completed"}
+        yield _ev("response.output_item.done", {"type": "response.output_item.done", "output_index": fc["output_index"], "item": fc_done})
+        final_output.append(fc_done)
+
+    yield _ev("response.completed", {
+        "type": "response.completed",
+        "response": {
+            "id": resp_id,
+            "object": "response",
+            "created_at": created_at,
+            "status": "completed",
+            "model": requested_model,
+            "output": final_output,
+            "output_text": full_text,
+            "usage": {"input_tokens": 0, "output_tokens": max(1, len(full_text) // 4), "total_tokens": max(1, len(full_text) // 4)},
+        },
+    })
+
+
+async def openai_sse_to_gemini_sse(lines: AsyncIterator[Any]) -> AsyncIterator[bytes]:
+    """Translate OpenAI Chat Completions SSE chunks into Gemini v1beta :streamGenerateContent SSE."""
+    sent_finish = False
+    async for raw in lines:
+        chunk_txt = raw.decode("utf-8", errors="ignore") if isinstance(raw, (bytes, bytearray)) else str(raw)
+        for sub in chunk_txt.splitlines():
+            line = sub.strip()
+            if not line or not line.startswith("data:"):
+                continue
+            data_str = line[5:].strip()
+            if data_str == "[DONE]":
+                break
+            try:
+                chunk = json.loads(data_str)
+            except Exception:
+                continue
+            choice = (chunk.get("choices") or [{}])[0]
+            delta = choice.get("delta") or {}
+            tok = delta.get("content")
+            fr = choice.get("finish_reason")
+            if tok:
+                ev = {"candidates": [{"content": {"role": "model", "parts": [{"text": str(tok)}]}, "index": 0}]}
+                yield f"data: {json.dumps(ev, ensure_ascii=False)}\n\n".encode("utf-8")
+            if fr:
+                sent_finish = True
+                ev = {"candidates": [{"content": {"role": "model", "parts": [{"text": ""}]}, "finishReason": "STOP", "index": 0}]}
+                yield f"data: {json.dumps(ev, ensure_ascii=False)}\n\n".encode("utf-8")
+    if not sent_finish:
+        ev = {"candidates": [{"content": {"role": "model", "parts": [{"text": ""}]}, "finishReason": "STOP", "index": 0}]}
+        yield f"data: {json.dumps(ev, ensure_ascii=False)}\n\n".encode("utf-8")

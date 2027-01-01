@@ -37,13 +37,28 @@ from features import (
     scan_local_environment,
 )
 from token_compactor import ContextRecallStore, compact_anthropic_payload, compact_openai_messages, estimate_tokens
-from translator import anthropic_to_openai_request, openai_sse_to_anthropic_sse, openai_to_anthropic_response
+from translator import (
+    anthropic_to_openai_request,
+    openai_sse_to_anthropic_sse,
+    openai_sse_to_gemini_sse,
+    openai_to_anthropic_response,
+)
 from v34_tools import apply_prompt_policy, evaluate_guardrails, evaluate_routing_rules
 
 ROUTER_DIR = Path(__file__).resolve().parent
 PRESETS_PATH = ROUTER_DIR / "presets.json"
 USER_PROVIDERS_PATH = ROUTER_DIR / "providers.json"
 DB_PATH = Path(os.environ.get("IISHKO_DB_PATH") or (ROUTER_DIR / "iishko_state.db"))
+
+# Live-verified 200 OK keyless gateways surfaced first on fresh install
+VERIFIED_KEYLESS_PRIORITY: tuple[str, ...] = (
+    "kilo-ai-gateway",
+    "vireonix",
+    "flm-stonechat",
+    "tensornet-app",
+    "pollinations",
+    "derouter",
+)
 
 
 @dataclass
@@ -171,6 +186,7 @@ class IishkoRouterEngine:
             if keys:
                 self.key_pools[pid] = [KeySlot(k) for k in keys]
 
+        user_file_combos: dict[str, dict[str, Any]] = {}
         if USER_PROVIDERS_PATH.exists():
             try:
                 ucfg = json.loads(USER_PROVIDERS_PATH.read_text(encoding="utf-8"))
@@ -207,7 +223,7 @@ class IishkoRouterEngine:
                     if raw_keys:
                         self.key_pools[pid] = [KeySlot(k) for k in raw_keys]
                 for cname, ccfg in (ucfg.get("combos") or {}).items():
-                    self.combos[cname] = ccfg
+                    user_file_combos[cname] = ccfg
             except Exception:
                 pass
 
@@ -403,12 +419,14 @@ class IishkoRouterEngine:
                     {"provider": "derouter", "model": "coder3101/gemma-4-31B-it-heretic-TEE"},
                 ],
             }
+            base_combos.update(user_file_combos)
             for cname, cjson in conn.execute("SELECT name, config_json FROM custom_combos"):
                 try:
-                    base_combos[cname] = json.loads(cjson)
+                    loaded_c = json.loads(cjson)
+                    loaded_c["custom"] = True
+                    base_combos[cname] = loaded_c
                 except Exception:
                     pass
-            base_combos.update(self.combos)
             self.combos = base_combos
 
             loaded_aliases: dict[str, str] = {}
@@ -491,14 +509,17 @@ class IishkoRouterEngine:
     def save_provider_config(
         self,
         provider_id: str,
-        api_keys: list[str],
+        api_keys: list[str] | None = None,
         enabled: bool = True,
         custom_base: str = "",
         custom_model: str = "",
     ) -> dict[str, Any]:
         if provider_id not in self.providers:
             raise KeyError(f"Unknown provider: {provider_id}")
-        cleaned = [k.strip() for k in api_keys if k and k.strip()]
+        if api_keys is None:
+            cleaned = [s.key for s in (self.key_pools.get(provider_id) or [])]
+        else:
+            cleaned = [k.strip() for k in api_keys if k and k.strip()]
         with sqlite3.connect(self.db_path) as conn:
             conn.execute(
                 """INSERT INTO provider_keys (provider_id, api_keys_json, enabled, custom_base, custom_model, updated_at)
@@ -538,6 +559,7 @@ class IishkoRouterEngine:
             "terse": bool(config.get("terse", False)),
             "cache": bool(config.get("cache", True)),
             "members": config.get("members") or [],
+            "custom": True,
         }
         with sqlite3.connect(self.db_path) as conn:
             conn.execute(
@@ -549,6 +571,17 @@ class IishkoRouterEngine:
             conn.commit()
         self.combos[name] = clean
         return clean
+
+    def delete_combo(self, name: str) -> bool:
+        cname = name.strip()
+        if not cname:
+            return False
+        with sqlite3.connect(self.db_path) as conn:
+            cur = conn.execute("DELETE FROM custom_combos WHERE name=?", (cname,))
+            conn.commit()
+        deleted = cur.rowcount > 0
+        self.reload()
+        return deleted
 
     def reset_circuit(self, provider_id: str) -> None:
         self.breakers[provider_id] = BreakerState()
@@ -757,7 +790,25 @@ class IishkoRouterEngine:
                 if ql not in hay:
                     continue
             out.append(v)
-        out.sort(key=lambda x: (0 if x["ready"] else 1, -(x.get("abuz_score") or 0), 0 if x["keyless"] else 1, x["name"].lower()))
+        verified_rank = {pid: idx for idx, pid in enumerate(VERIFIED_KEYLESS_PRIORITY)}
+
+        def _sort_key(x: dict[str, Any]) -> tuple[Any, ...]:
+            pid = x["id"]
+            if x["ready"] and x.get("key_count", 0) > 0:
+                tier = 0
+                sub = -(x.get("abuz_score") or 0)
+            elif x["ready"] and pid in verified_rank:
+                tier = 1
+                sub = verified_rank[pid]
+            elif x["ready"]:
+                tier = 2
+                sub = -(x.get("abuz_score") or 0)
+            else:
+                tier = 3
+                sub = -(x.get("abuz_score") or 0)
+            return (tier, sub, 0 if x["keyless"] else 1, x["name"].lower())
+
+        out.sort(key=_sort_key)
         return out
 
     def get_telemetry(self, limit: int = 50) -> dict[str, Any]:
@@ -1647,8 +1698,31 @@ class IishkoRouterEngine:
             raise KeyError(pid)
         p = self.providers[pid]
         mid = p.get("default_model") or "auto"
-        st, data, err, lat = await self._call_openai_upstream(pid, mid, {"messages": [{"role": "user", "content": "Reply with OK"}], "max_tokens": 12})
-        reply = (((data.get("choices") or [{}])[0].get("message") or {}).get("content") or "")[:120] if (st == 200 and data) else ""
+        if not p.get("api_base") and p.get("anthropic_base"):
+            abase = p["anthropic_base"].rstrip("/")
+            url = abase if abase.endswith("/v1/messages") else f"{abase}/v1/messages"
+            slot = self._pick_key(pid)
+            headers = {"Content-Type": "application/json", "anthropic-version": "2023-06-01", "User-Agent": "iishkoRouter/3.8"}
+            if slot and slot.key:
+                headers["x-api-key"] = slot.key
+                headers["Authorization"] = f"Bearer {slot.key}"
+            t0 = time.perf_counter()
+            try:
+                r = await self.client.post(url, headers=headers, json={"model": mid, "max_tokens": 64, "messages": [{"role": "user", "content": "Reply with OK"}]})
+                lat = int((time.perf_counter() - t0) * 1000)
+                if r.status_code == 200:
+                    data = r.json()
+                    reply = " ".join(str(b.get("text") or b.get("thinking") or "") for b in (data.get("content") or []) if isinstance(b, dict)).strip()[:120]
+                    return {"provider": pid, "model": mid, "ok": True, "status": 200, "latency_ms": lat, "reply": reply or "OK", "error": ""}
+                return {"provider": pid, "model": mid, "ok": False, "status": r.status_code, "latency_ms": lat, "reply": "", "error": r.text[:200]}
+            except Exception as exc:
+                return {"provider": pid, "model": mid, "ok": False, "status": 502, "latency_ms": int((time.perf_counter() - t0) * 1000), "reply": "", "error": str(exc)[:200]}
+
+        st, data, err, lat = await self._call_openai_upstream(pid, mid, {"messages": [{"role": "user", "content": "Reply with OK"}], "max_tokens": 64})
+        reply = ""
+        if st == 200 and data:
+            msg = ((data.get("choices") or [{}])[0].get("message") or {})
+            reply = str(msg.get("content") or msg.get("reasoning_content") or msg.get("reasoning") or "").strip()[:120]
         return {"provider": pid, "model": mid, "ok": st == 200, "status": st, "latency_ms": lat, "reply": reply, "error": err[:200]}
 
     # ==========================================================================
@@ -1701,8 +1775,9 @@ class IishkoRouterEngine:
                 imported.append({"provider_id": pid, "name": self.providers[pid]["name"], "source": item["source"]})
         # Also detect local Ollama on 127.0.0.1:11434 if running
         ollama_models: list[str] = []
+        local_engines: list[dict[str, Any]] = []
         try:
-            r = httpx.get("http://127.0.0.1:11434/api/tags", timeout=1.2)
+            r = httpx.get("http://127.0.0.1:11434/api/tags", timeout=0.8)
             if r.status_code == 200:
                 ollama_models = [m.get("name", "") for m in (r.json().get("models") or []) if m.get("name")]
                 if ollama_models:
@@ -1718,9 +1793,45 @@ class IishkoRouterEngine:
                         }
                     )
                     imported.append({"provider_id": "ollama-local", "name": "Ollama Local", "source": "http://127.0.0.1:11434"})
+                    local_engines.append({"id": "ollama-local", "models": len(ollama_models)})
         except Exception:
             pass
-        return {"ok": True, "imported": imported, "imported_count": len(imported), "scanned_candidates": len(found), "ollama_models": ollama_models}
+
+        # Detect local OpenAI-compatible inference servers (LM Studio, vLLM, llama.cpp)
+        for lid, lname, lbase in (
+            ("lmstudio-local", "LM Studio Local (Auto-Detected)", "http://127.0.0.1:1234/v1"),
+            ("vllm-local", "vLLM Local (Auto-Detected)", "http://127.0.0.1:8000/v1"),
+            ("llamacpp-local", "llama.cpp Server (Auto-Detected)", "http://127.0.0.1:8080/v1"),
+        ):
+            try:
+                r = httpx.get(f"{lbase}/models", timeout=0.6)
+                if r.status_code == 200:
+                    data = r.json()
+                    models = [str(m.get("id") or "") for m in (data.get("data") or []) if isinstance(m, dict) and m.get("id")]
+                    if models:
+                        self.add_custom_provider(
+                            {
+                                "id": lid,
+                                "name": lname,
+                                "api_base": lbase,
+                                "keyless": True,
+                                "uncensored": any("abliterated" in m.lower() or "dolphin" in m.lower() or "heretic" in m.lower() for m in models),
+                                "models": models[:12],
+                                "quota_summary": f"Local Server · {len(models)} models",
+                            }
+                        )
+                        imported.append({"provider_id": lid, "name": lname, "source": lbase})
+                        local_engines.append({"id": lid, "models": len(models)})
+            except Exception:
+                pass
+        return {
+            "ok": True,
+            "imported": imported,
+            "imported_count": len(imported),
+            "scanned_candidates": len(found),
+            "ollama_models": ollama_models,
+            "local_engines": local_engines,
+        }
 
     def enable_all_keyless(self) -> dict[str, Any]:
         enabled_ids: list[str] = []

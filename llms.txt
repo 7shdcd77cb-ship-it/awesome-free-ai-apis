@@ -1,5 +1,5 @@
 # Awesome Free AI & Dev APIs v2.0 (by иишко / @AlStack)
-> 4,491 live-verified free AI APIs, web scrapers, SERP, OCR, coding agents, sandboxes, free VPS/GPU, backend infra, public datasets, and OSS tools with deterministic Abuz Score (0-100) and self-hosted iishkoRouter v2.0 (verified 2027-01-01).
+> 4,494 live-verified free AI APIs, web scrapers, SERP, OCR, coding agents, sandboxes, free VPS/GPU, backend infra, public datasets, and OSS tools with deterministic Abuz Score (0-100) and self-hosted iishkoRouter v2.0 (verified 2027-01-01).
 
 ## Machine-Readable Data & Tools
 - Top for Abuz 2.0 leaderboard (S/A-tier, zero 403): TOP-FOR-ABUZ.md
@@ -12,7 +12,7 @@
 - 24/7 Telegram helper bot: https://t.me/Iishkorouterbot
 
 ## 9 Departments
-- departments/01-llm-inference/README.md: 🧠 LLM Inference & Multi-Model Gateways (628 entries) — OpenAI & Anthropic-compatible inference APIs, keyless endpoints, `:free` routers, permanent free tiers, and embeddings.
+- departments/01-llm-inference/README.md: 🧠 LLM Inference & Multi-Model Gateways (630 entries) — OpenAI & Anthropic-compatible inference APIs, keyless endpoints, `:free` routers, permanent free tiers, and embeddings.
   - departments/01-llm-inference/keyless-and-permanent.md: Keyless & Permanent Free LLM APIs
   - departments/01-llm-inference/renewable-and-gateways.md: Renewable Credits & Multi-Model Gateways
   - departments/01-llm-inference/trials-and-regional.md: Trial Credits & Sovereign / Regional Clouds
@@ -31,7 +31,7 @@
   - departments/04-multimodal-media/audio-tts-stt-music.md: Audio, TTS, STT, Voice Agents & Music
   - departments/04-multimodal-media/image-and-vision.md: Image Generation, Upscalers, Vision & Stock
   - departments/04-multimodal-media/video-and-3d.md: Video Generation, Lip-Sync, Avatars & 3D
-- departments/05-compute-vps-sandboxes/README.md: 🖥️ Compute, Agent Sandboxes, VPS & GPU Cloud (355 entries) — Isolated Firecracker/Docker sandboxes for AI agents, cloud browsers, always-free VPS/PaaS hosting, and free GPU notebooks/serverless.
+- departments/05-compute-vps-sandboxes/README.md: 🖥️ Compute, Agent Sandboxes, VPS & GPU Cloud (356 entries) — Isolated Firecracker/Docker sandboxes for AI agents, cloud browsers, always-free VPS/PaaS hosting, and free GPU notebooks/serverless.
   - departments/05-compute-vps-sandboxes/agent-sandboxes-microvms.md: Agent Sandboxes, MicroVMs & Computer-Use
   - departments/05-compute-vps-sandboxes/free-vps-and-paas.md: Always-Free VPS, Docker PaaS & Edge Hosting
   - departments/05-compute-vps-sandboxes/gpu-and-serverless-compute.md: Free GPUs, Notebooks & Serverless Compute

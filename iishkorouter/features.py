@@ -907,13 +907,14 @@ def parse_quick_add_input(raw_text: str, providers_map: dict[str, dict[str, Any]
 
 
 def scan_local_environment(providers_map: dict[str, dict[str, Any]]) -> list[dict[str, Any]]:
-    """Scan OS environment & common .env files for provider API keys (never exposes secrets outside local router)."""
+    """Scan OS environment, .env files & standard CLI configs for API keys (stays 100% local)."""
     found: list[dict[str, Any]] = []
     seen: set[tuple[str, str]] = set()
+    skip_tokens = {"iishko-local", "sk-iishko", "local", "dummy", "none", "test", "null"}
 
     def _add(pid: str, key: str, source: str) -> None:
         val = (key or "").strip().strip('"').strip("'")
-        if not val or len(val) < 10 or val.startswith(("PASTE_", "YOUR_", "sk-YOUR")):
+        if not val or len(val) < 10 or val.lower() in skip_tokens or val.startswith(("PASTE_", "YOUR_", "sk-YOUR", "iishko-")):
             return
         if (pid, val) in seen:
             return
@@ -929,8 +930,8 @@ def scan_local_environment(providers_map: dict[str, dict[str, Any]]) -> list[dic
         if ek and os.getenv(ek):
             _add(pid, os.getenv(ek, ""), f"env:{ek}")
 
-    # 2. ~/.env and ./.env
-    for candidate in (Path.home() / ".env", Path.cwd() / ".env"):
+    # 2. ~/.env, ./.env and ~/.gemini/.env
+    for candidate in (Path.home() / ".env", Path.cwd() / ".env", Path.home() / ".gemini" / ".env"):
         if not candidate.is_file():
             continue
         try:
@@ -947,6 +948,59 @@ def scan_local_environment(providers_map: dict[str, dict[str, Any]]) -> list[dic
                     _add(pid, v, f"file:{candidate.name}")
         except Exception:
             pass
+
+    # 3. ~/.claude/settings.json (only if not already pointing at localhost iishkoRouter)
+    claude_cfg = Path.home() / ".claude" / "settings.json"
+    if claude_cfg.is_file():
+        try:
+            cdata = json.loads(claude_cfg.read_text(encoding="utf-8"))
+            cenv = cdata.get("env") or {}
+            cbase = str(cenv.get("ANTHROPIC_BASE_URL") or "")
+            if "127.0.0.1" not in cbase and "localhost" not in cbase:
+                for ek in ("ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN"):
+                    if cenv.get(ek) and "anthropic" in providers_map:
+                        _add("anthropic", str(cenv[ek]), "cli:~/.claude/settings.json")
+        except Exception:
+            pass
+
+    # 4. ~/.codex/auth.json
+    codex_auth = Path.home() / ".codex" / "auth.json"
+    if codex_auth.is_file():
+        try:
+            adata = json.loads(codex_auth.read_text(encoding="utf-8"))
+            if adata.get("OPENAI_API_KEY") and "openai" in providers_map:
+                _add("openai", str(adata["OPENAI_API_KEY"]), "cli:~/.codex/auth.json")
+        except Exception:
+            pass
+
+    # 5. ~/.config/opencode/opencode.json
+    oc_cfg = Path.home() / ".config" / "opencode" / "opencode.json"
+    if oc_cfg.is_file():
+        try:
+            odata = json.loads(oc_cfg.read_text(encoding="utf-8"))
+            for pname, pval in (odata.get("provider") or {}).items():
+                if not isinstance(pval, dict):
+                    continue
+                opts = pval.get("options") or {}
+                burl = str(opts.get("baseURL") or "")
+                akey = str(opts.get("apiKey") or "")
+                if akey and "127.0.0.1" not in burl and "localhost" not in burl:
+                    pid = pname.lower().strip()
+                    if pid in providers_map:
+                        _add(pid, akey, "cli:opencode.json")
+        except Exception:
+            pass
+
+    # 6. GitHub CLI `gh auth token` -> GitHub Models (free GPT/DeepSeek/Llama tier)
+    if "github-models" in providers_map and shutil.which("gh"):
+        try:
+            proc = subprocess.run(["gh", "auth", "token"], capture_output=True, text=True, timeout=2.0)
+            tok = (proc.stdout or "").strip()
+            if proc.returncode == 0 and tok.startswith(("ghp_", "gho_", "github_pat_")):
+                _add("github-models", tok, "cli:gh-auth")
+        except Exception:
+            pass
+
     return found
 
 

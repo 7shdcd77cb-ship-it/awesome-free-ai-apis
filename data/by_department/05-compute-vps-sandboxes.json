@@ -1,7 +1,7 @@
 {
   "department": "05-compute-vps-sandboxes",
   "verified_at": "2027-01-01",
-  "count": 355,
+  "count": 356,
   "providers": [
     {
       "name": "Droneship",
@@ -9963,6 +9963,29 @@
       "anthropic_base": "",
       "caveat": "",
       "flagship": false
+    },
+    {
+      "id": "aetherhub-gpu",
+      "name": "AetherHub: как собрать бесплатные облачные GPU в один пул Если желез",
+      "department": "05-compute-vps-sandboxes",
+      "subcat": "agent-sandboxes-microvms",
+      "tier": "renewable",
+      "url": "https://github.com/mingzi206-gh/AetherHub",
+      "api_base": "",
+      "anthropic_base": "",
+      "free_offer": "льные модели, забирай опенсорсный AetherHub. Он просто собирает бесплатные видяхи со всех щелей в единый кластер. В пуле лежат ModelSco",
+      "free_offer_ru": "",
+      "limits": "See official dashboard",
+      "signup": "email",
+      "card_required": false,
+      "openai_compatible": false,
+      "anthropic_compatible": false,
+      "models_sample": [],
+      "caveat": "Verify current free limits on provider site.",
+      "flagship": false,
+      "priority": 88,
+      "http_status": 200,
+      "verified_at": "2027-01-01"
     }
   ]
 }

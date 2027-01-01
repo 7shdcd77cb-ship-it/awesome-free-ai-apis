@@ -3,7 +3,7 @@
 
 Daily/weekly/monthly renewing allowances and multi-model gateways behind one key.
 
-**205 live-verified entries** · **196 no card** · **0 keyless** · Verified `2027-01-01`
+**207 live-verified entries** · **198 no card** · **0 keyless** · Verified `2027-01-01`
 
 [← 🧠 LLM Inference & Multi-Model Gateways](README.md) · [🏠 Home](../../README.md) · [🇷🇺 Русская версия](../../README.ru.md) · [🔑 Flagships](../../providers/README.md)
 
@@ -216,6 +216,8 @@ Daily/weekly/monthly renewing allowances and multi-model gateways behind one key
 | **[Бесплатный API для ИИ: модели, за которые не нужно платить](https://anubisrouter.com/ru/articles/free-ai-api-models)** | 🔁 Renewable | ✉️ Email | аккаунт, выпускаете ключ и обращаетесь к ним через тот же API, что и к платным, без карты и Создайте аккаунт, выпустите ключ в разделе API-ключи… | See official dashboard | Verify current free limits on provider site. |
 | **[Free AI API for developers - Enrai Dev](https://enrai.web.id/)** | 🔁 Renewable | ✉️ Email | # A free AI API for developers. Sign up, get a key, start building. Enrai gives you access to LLM models through an OpenAI-compatible endpoint.… | See official dashboard | Verify current free limits on provider site. |
 | **[Little Mungbean: общий локальный шлюз для Codex, Claude и Antigravit](https://github.com/znnz-api/Little-Mungbean)** | 🔁 Renewable | ✉️ Email | стольное приложение на Rust подключает разные API-провайдеры к нескольким агентам. Что внутри Управление несколькими API-провайдерами и | See official dashboard | Verify current free limits on provider site. |
+| **[API 1:1 GPT-6.3 Astra 0.06× 50 ID ¥3 (aimoxt.com)](https://www.aimoxt.com/)** | 🔁 Renewable | ✉️ Email | бесплатный AI API-шлюз (проверен) | See official dashboard | Verify current free limits on provider site. |
+| **[Beep](https://usebeep.dev/)** | 🔁 Renewable | ✉️ Email | [Beep](https://usebeep.dev) Deploys web services from Git. 200 compute hours/month, 0.25 shared vCPU, 512 MB RAM, 5 GB temporary storag | See official dashboard | Verify current free limits on provider site. |
 
 ---
 <sub>Maintained by <a href="https://t.me/AlStack">иишко (@AlStack)</a> · Found a broken link or changed limit? <a href="../../CONTRIBUTING.md">Open a PR or Issue</a>.</sub>
