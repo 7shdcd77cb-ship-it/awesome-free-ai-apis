@@ -3,7 +3,7 @@
 
 Speech-to-text, expressive TTS, voice agents, music, FLUX/SDXL image generation, vision, video synthesis, avatars & 3D models.
 
-**649 live-verified entries** · **644 no credit card** · **159 keyless** · Last verified `2027-01-01`
+**655 live-verified entries** · **650 no credit card** · **159 keyless** · Last verified `2027-01-01`
 
 [🏠 Home](../../README.md) · [🇷🇺 Русская версия](../../README.ru.md) · [🔑 Flagships](../../providers/README.md) · [🪦 Graveyard](../../changelog/graveyard.md)
 
@@ -13,9 +13,9 @@ Speech-to-text, expressive TTS, voice agents, music, FLUX/SDXL image generation,
 
 | Section | Live Entries | No Card | Keyless | What's Inside |
 |---|---:|---:|---:|---|
-| **[Audio, TTS, STT, Voice Agents & Music](audio-tts-stt-music.md)** | **239** | 237 | 30 | Whisper/Nova transcription, realistic TTS, voice cloning, real-time voice agents, and AI music. |
-| **[Image Generation, Upscalers, Vision & Stock](image-and-vision.md)** | **260** | 257 | 120 | FLUX/SDXL APIs, background removal, upscaling, object detection, avatars, and free stock media. |
-| **[Video Generation, Lip-Sync, Avatars & 3D](video-and-3d.md)** | **150** | 150 | 9 | Text-to-video, image-to-video, AI avatars, video understanding, and 3D mesh generation. |
+| **[Audio, TTS, STT, Voice Agents & Music](audio-tts-stt-music.md)** | **243** | 241 | 30 | Whisper/Nova transcription, realistic TTS, voice cloning, real-time voice agents, and AI music. |
+| **[Image Generation, Upscalers, Vision & Stock](image-and-vision.md)** | **261** | 258 | 120 | FLUX/SDXL APIs, background removal, upscaling, object detection, avatars, and free stock media. |
+| **[Video Generation, Lip-Sync, Avatars & 3D](video-and-3d.md)** | **151** | 151 | 9 | Text-to-video, image-to-video, AI avatars, video understanding, and 3D mesh generation. |
 
 ## ⭐ Top Flagship Picks (39)
 

@@ -3,7 +3,7 @@
 
 Whisper/Nova transcription, realistic TTS, voice cloning, real-time voice agents, and AI music.
 
-**239 live-verified entries** · **237 no card** · **30 keyless** · Verified `2027-01-01`
+**243 live-verified entries** · **241 no card** · **30 keyless** · Verified `2027-01-01`
 
 [← 🎨 Multimodal Media (Audio, Image, Video & 3D)](README.md) · [🏠 Home](../../README.md) · [🇷🇺 Русская версия](../../README.ru.md) · [🔑 Flagships](../../providers/README.md)
 
@@ -250,6 +250,10 @@ Whisper/Nova transcription, realistic TTS, voice cloning, real-time voice agents
 | **[SaluteSpeech Bot (@smartspeech_sber_bot)](https://t.me/smartspeech_sber_bot)** | 🟢 Permanent | ✈️ Telegram | Official verified Sber SaluteSpeech (SmartSpeech) ASR bot (524K+ MAU) for instant free Russian & English voice-message transcription in Telegram. | Officially free in Telegram with no published minute/message cap (audio files up to 20–30 MB) | Optimized primarily for Russian and English speech; Telegram bot interface only (developer API has… |
 | **[Potok Transcription Bot (@potok_now_bot)](https://t.me/potok_now_bot)** | 🔁 Renewable | ✈️ Telegram | Free monthly Russian/multilingual ASR bot & Mini App with speaker diarization, timestamps, AI summaries, and YouTube/VK/RuTube link transcriptio… | 60 free transcription minutes/month renewing every month, no card required | Large files (>20 MB) upload through the integrated Telegram Mini App (potok.now). |
 | **[Memo AI Voice Bot (@VoiceTextAI_bot)](https://t.me/VoiceTextAI_bot)** | 🔁 Renewable | ✈️ Telegram | Memo AI Telegram bot & web platform (memoai.tech) for 99-language voice, audio, video, and YouTube transcription with AI summaries and DOCX/PDF/… | 50 free transcription minutes/month (files up to 500 MB on Free plan, no card) | 50 min/month quota is shared across Telegram bot and memoai.tech web/desktop uploads; REST API & MC… |
+| **[Palabra AI](https://palabra.ai)** | 🎁 Trial | ✉️ Email | Real-time speech-to-speech translation API with free developer minutes | Real-time speech-to-speech translation API with free developer minutes | — |
+| **[Speechify Audio API](https://speechify.com/api)** | 🎁 Trial | ✉️ Email | Free TTS API developer credits (50,000+ chars, no card) | Free TTS API developer credits (50,000+ chars, no card) | — |
+| **[Gladia AI](https://www.gladia.io)** | 🎁 Trial | ✉️ Email | 10 free hours/month Whisper-Zero fast STT & diarization API (no card) | 10 free hours/month Whisper-Zero fast STT & diarization API (no card) | — |
+| **[DeepL API Free](https://www.deepl.com/en/pro-api)** | 🎁 Trial | ✉️ Email | 500,000 free characters/month neural translation API | 500,000 free characters/month neural translation API | — |
 
 ---
 <sub>Maintained by <a href="https://t.me/AlStack">иишко (@AlStack)</a> · Found a broken link or changed limit? <a href="../../CONTRIBUTING.md">Open a PR or Issue</a>.</sub>

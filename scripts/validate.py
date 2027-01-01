@@ -18,6 +18,8 @@ FORBIDDEN_URL_PARAMS = {"aff", "ref", "referral", "utm_source", "utm_medium", "u
 FORBIDDEN_TEXT_PATTERNS = [
     r"t\.me/c/\d+",
     r"gothbreach",
+    r"gothfeed",
+    r"goth[ _-]?intel",
     r"ritonchain",
     r"hft\.md",
     r"quants\.md",
@@ -106,8 +108,9 @@ def main() -> None:
         + list((ROOT / "router").glob("*.html"))
         + list((ROOT / "iishkorouter").glob("*.py"))
         + list((ROOT / "iishkorouter").glob("*.html"))
+        + list((ROOT / "mcp_server").glob("*.py"))
         + list((ROOT / "docs").glob("*.html"))
-        + [ROOT / "llms.txt"]
+        + [ROOT / "llms.txt", ROOT / ".mcp.json"]
     ):
         if not fpath.exists() or fpath.name == "validate.py":
             continue

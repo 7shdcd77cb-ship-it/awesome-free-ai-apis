@@ -2,7 +2,7 @@
 
 Hand-audited flagship LLM gateways, keyless APIs, web search/OCR platforms, coding agents & major grants.
 
-**321 live-verified entries** · Last verified: `2027-01-01`
+**322 live-verified entries** · Last verified: `2027-01-01`
 
 [🏠 Home](../README.md) · [🔑 All Flagships](README.md) · [🔓 Keyless](keyless.md) · [💳 No Card](no-card.md) · [🤖 Anthropic / Claude Code](anthropic-compatible.md) · [🟢 Permanent Free](permanent-free.md)
 
@@ -331,3 +331,4 @@ Hand-audited flagship LLM gateways, keyless APIs, web search/OCR platforms, codi
 | ⭐ **[OpenViking](volcengine-openviking.md)** ([site](https://github.com/volcengine/OpenViking)) | [`09-local-and-selfhosted-oss`](../departments/09-local-and-selfhosted-oss/README.md) | 🛠️ OSS | 🔓 No account | — | Self-evolving open-source context database for AI agents by Volcengine unifying long-term agent memory, knowledge RAG & reusable skill… |
 | ⭐ **[Langfuse (Self-Hosted OSS)](langfuse-oss.md)** ([site](https://github.com/langfuse/langfuse)) | [`09-local-and-selfhosted-oss`](../departments/09-local-and-selfhosted-oss/README.md) | 🛠️ OSS | 🔓 No account | — | Self-hostable open-source AI engineering platform combining OpenTelemetry LLM observability & agent tracing, prompt/skill management,… |
 | ⭐ **[Zvec](alibaba-zvec.md)** ([site](https://github.com/alibaba/zvec)) | [`09-local-and-selfhosted-oss`](../departments/09-local-and-selfhosted-oss/README.md) | 🛠️ OSS | 🔓 No account | — | Lightweight, lightning-fast open-source in-process vector database by Alibaba designed for embedded RAG, semantic search & local AI ag… |
+| ⭐ **[Chutes AI](chutes-ai.md)** ([site](https://chutes.ai)) | [`01-llm-inference`](../departments/01-llm-inference/README.md) | 🔁 Renewable | ✉️ Email | `https://llm.chutes.ai/v1` | Decentralized Bittensor serverless raw open-weights (DeepSeek V3/R1, Hermes, Dolphin — free dev tier) |

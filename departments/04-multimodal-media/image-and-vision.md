@@ -3,7 +3,7 @@
 
 FLUX/SDXL APIs, background removal, upscaling, object detection, avatars, and free stock media.
 
-**260 live-verified entries** · **257 no card** · **120 keyless** · Verified `2027-01-01`
+**261 live-verified entries** · **258 no card** · **120 keyless** · Verified `2027-01-01`
 
 [← 🎨 Multimodal Media (Audio, Image, Video & 3D)](README.md) · [🏠 Home](../../README.md) · [🇷🇺 Русская версия](../../README.ru.md) · [🔑 Flagships](../../providers/README.md)
 
@@ -271,6 +271,7 @@ FLUX/SDXL APIs, background removal, upscaling, object detection, avatars, and fr
 | **[Mage.space Bot (@magespacebot)](https://t.me/magespacebot)** | 🔁 Renewable | ✈️ Telegram | Official Mage.space Telegram bot for AI image generation (Mango 4, Nano Banana 3, GPT Image 2.6, Seedream 5.5), photo editing, 4K upscaling, vid… | Free Mage starter Gems & basic generations via connected free Mage account; optional Telegram Stars… | Requires linking a free mage.space account on first launch; fast/video models consume Gems. |
 | **[Stable Diffusion XL Bot (@StableDiffusion_robot)](https://t.me/StableDiffusion_robot)** | 🔁 Renewable | ✈️ Telegram | Free daily Stable Diffusion XL 1.0 text-to-image generation directly inside Telegram with zero external signup. | 11 free SDXL 1.0 image generations/day per Telegram account | Telegram chat interface only; SDXL 1.0 baseline (no FLUX/Midjourney v7 on free quota). |
 | **[Dreamforge AI Bot (@dreamforgeofficial_bot)](https://t.me/dreamforgeofficial_bot)** | 🔁 Renewable | ✈️ Telegram | Free daily FLUX & Z Image Turbo AI image generator directly inside Telegram. | 2 free credits/day renewing automatically (stated in bot bio) | Modest 2 credits/day free quota; Telegram bot interface only. |
+| **[PixRouter](https://pixrouter.com)** | 🔁 Renewable | ✉️ Email | Free image & multimodal generation API router credits on signup | Free image & multimodal generation API router credits on signup | — |
 
 ---
 <sub>Maintained by <a href="https://t.me/AlStack">иишко (@AlStack)</a> · Found a broken link or changed limit? <a href="../../CONTRIBUTING.md">Open a PR or Issue</a>.</sub>

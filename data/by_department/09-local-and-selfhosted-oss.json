@@ -361,7 +361,8 @@
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2345
+      "latency_ms": 2345,
+      "uncensored": true
     },
     {
       "name": "OpenCode (OSS)",
@@ -601,7 +602,8 @@
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2383
+      "latency_ms": 2383,
+      "uncensored": true
     },
     {
       "name": "prompts.chat (Open-Source AI Prompt Library, CLI & MCP Server)",
@@ -661,7 +663,8 @@
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2220
+      "latency_ms": 2220,
+      "uncensored": true
     },
     {
       "name": "claude-code",
@@ -751,7 +754,8 @@
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 1935
+      "latency_ms": 1935,
+      "uncensored": true
     },
     {
       "name": "free-for.dev (Master Directory of Free Dev & Cloud APIs)",
@@ -811,7 +815,8 @@
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2223
+      "latency_ms": 2223,
+      "uncensored": true
     },
     {
       "name": "openai/codex",
@@ -1171,7 +1176,8 @@
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2145
+      "latency_ms": 2145,
+      "uncensored": true
     },
     {
       "name": "Awesome MCP Servers",
@@ -1531,7 +1537,8 @@
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2583
+      "latency_ms": 2583,
+      "uncensored": true
     },
     {
       "name": "Unsloth (2x Faster, 70% Less VRAM Open-Source LLM/VLM Fine-Tuning)",
@@ -1561,7 +1568,8 @@
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2199
+      "latency_ms": 2199,
+      "uncensored": true
     },
     {
       "name": "usestrix/strix",
@@ -2041,7 +2049,8 @@
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 1287
+      "latency_ms": 1287,
+      "uncensored": true
     },
     {
       "name": "Chrome DevTools MCP",
@@ -2281,7 +2290,8 @@
       "abuz_grade": "C",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 5155
+      "latency_ms": 5155,
+      "uncensored": true
     },
     {
       "name": "New-API",
@@ -2461,7 +2471,8 @@
       "abuz_grade": "C",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 6631
+      "latency_ms": 6631,
+      "uncensored": true
     },
     {
       "name": "Paperless-ngx (Self-Hosted OCR Document Management & Archival API)",
@@ -2551,7 +2562,8 @@
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 1985
+      "latency_ms": 1985,
+      "uncensored": true
     },
     {
       "name": "freefall",
@@ -3031,7 +3043,8 @@
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2219
+      "latency_ms": 2219,
+      "uncensored": true
     },
     {
       "name": "Marker",
@@ -3241,7 +3254,8 @@
       "abuz_grade": "C",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 8080
+      "latency_ms": 8080,
+      "uncensored": true
     },
     {
       "name": "Vane (formerly Perplexica)",
@@ -3271,7 +3285,8 @@
       "abuz_grade": "C",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 8820
+      "latency_ms": 8820,
+      "uncensored": true
     },
     {
       "name": "Anthropic-Cybersecurity-Skills",
@@ -3451,7 +3466,8 @@
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 1455
+      "latency_ms": 1455,
+      "uncensored": true
     },
     {
       "name": "Web-Check (All-in-One OSINT Website & Domain Analyzer)",
@@ -3871,7 +3887,8 @@
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 3133
+      "latency_ms": 3133,
+      "uncensored": true
     },
     {
       "name": "SkillSpector",
@@ -6181,7 +6198,8 @@
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 1689
+      "latency_ms": 1689,
+      "uncensored": true
     },
     {
       "name": "Instaloader (Instagram Data & Media Extractor)",
@@ -6631,7 +6649,8 @@
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 1913
+      "latency_ms": 1913,
+      "uncensored": true
     },
     {
       "name": "jason5ng32/MyIP",
@@ -8251,7 +8270,8 @@
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2022
+      "latency_ms": 2022,
+      "uncensored": true
     },
     {
       "name": "curl_cffi",
@@ -9181,7 +9201,8 @@
       "abuz_grade": "C",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 8964
+      "latency_ms": 8964,
+      "uncensored": true
     },
     {
       "name": "kevoreilly/CAPEv2",
@@ -10111,7 +10132,8 @@
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 702
+      "latency_ms": 702,
+      "uncensored": true
     },
     {
       "name": "open-reverselab",
@@ -10321,7 +10343,8 @@
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2556
+      "latency_ms": 2556,
+      "uncensored": true
     },
     {
       "name": "Newspaper4k (News Article Scraping & NLP Curation)",
@@ -11311,7 +11334,8 @@
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2152
+      "latency_ms": 2152,
+      "uncensored": true
     },
     {
       "name": "simeronAI/marlin",
@@ -12151,7 +12175,8 @@
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 3034
+      "latency_ms": 3034,
+      "uncensored": true
     },
     {
       "name": "context-mode",
@@ -12601,7 +12626,8 @@
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2947
+      "latency_ms": 2947,
+      "uncensored": true
     },
     {
       "name": "Rowboat (Open-Source Multi-Agent Workspace & IDE)",
@@ -12721,7 +12747,8 @@
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 3400
+      "latency_ms": 3400,
+      "uncensored": true
     },
     {
       "name": "codeburn",
@@ -13752,7 +13779,8 @@
       "abuz_grade": "A",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 1453
+      "latency_ms": 1453,
+      "uncensored": true
     },
     {
       "id": "fosrl-pangolin",
@@ -13892,7 +13920,8 @@
       "abuz_grade": "A",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 1291
+      "latency_ms": 1291,
+      "uncensored": true
     },
     {
       "id": "manifest-llm-gateway",
@@ -14116,7 +14145,8 @@
       "abuz_grade": "A",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 1175
+      "latency_ms": 1175,
+      "uncensored": true
     },
     {
       "id": "firecrawl-pdf-inspector",
@@ -14340,7 +14370,8 @@
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 1544
+      "latency_ms": 1544,
+      "uncensored": true
     },
     {
       "id": "omnivoice-k2-fsa",
@@ -14564,7 +14595,8 @@
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 1211
+      "latency_ms": 1211,
+      "uncensored": true
     },
     {
       "id": "volcengine-openviking",

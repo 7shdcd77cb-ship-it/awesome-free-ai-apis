@@ -23,6 +23,7 @@ from typing import Any, AsyncIterator
 
 import httpx
 
+from features import ControlPlaneStore, LOCAL_UNCENSORED_RECIPES, UNCENSORED_HOSTED, build_starter_pack
 from token_compactor import ContextRecallStore, compact_anthropic_payload, compact_openai_messages, estimate_tokens
 from translator import anthropic_to_openai_request, openai_sse_to_anthropic_sse, openai_to_anthropic_response
 
@@ -53,9 +54,11 @@ class IishkoRouterEngine:
     def __init__(self, db_path: Path = DB_PATH) -> None:
         self.db_path = db_path
         self.recall_store = ContextRecallStore(db_path)
+        self.cp = ControlPlaneStore(db_path)
         self.presets = json.loads(PRESETS_PATH.read_text(encoding="utf-8")) if PRESETS_PATH.exists() else {"providers": [], "combos": {}}
         self.providers: dict[str, dict[str, Any]] = {}
         self.combos: dict[str, dict[str, Any]] = {}
+        self.aliases: dict[str, str] = {}
         self.key_pools: dict[str, list[KeySlot]] = {}
         self.breakers: dict[str, BreakerState] = {}
         self.rr_cursor: dict[str, int] = {}
@@ -83,6 +86,13 @@ class IishkoRouterEngine:
                 """CREATE TABLE IF NOT EXISTS custom_combos (
                     name TEXT PRIMARY KEY,
                     config_json TEXT NOT NULL,
+                    updated_at REAL NOT NULL
+                )"""
+            )
+            conn.execute(
+                """CREATE TABLE IF NOT EXISTS model_aliases (
+                    alias TEXT PRIMARY KEY,
+                    target TEXT NOT NULL,
                     updated_at REAL NOT NULL
                 )"""
             )
@@ -178,6 +188,59 @@ class IishkoRouterEngine:
             except Exception:
                 pass
 
+        for up in UNCENSORED_HOSTED:
+            pid = up["id"]
+            if pid not in self.providers:
+                self.providers[pid] = {
+                    "id": pid,
+                    "name": up["name"],
+                    "url": up["url"],
+                    "api_base": up["api_base"],
+                    "anthropic_base": "",
+                    "openai_compatible": True,
+                    "anthropic_compatible": False,
+                    "keyless": bool(up.get("keyless")),
+                    "flagship": True,
+                    "uncensored": True,
+                    "abuz_score": int(up.get("abuz_score", 80)),
+                    "abuz_grade": "S" if up.get("abuz_score", 80) >= 88 else "A",
+                    "default_model": up["models"][0],
+                    "models": list(up["models"]),
+                    "model_families": ["uncensored", "abliterated", "dolphin", "hermes"],
+                    "quota_summary": up["quota"],
+                    "free_offer": up["quota"],
+                    "env_key": pid.upper().replace("-", "_") + "_API_KEY",
+                    "enabled": True,
+                }
+                self.breakers.setdefault(pid, BreakerState())
+            else:
+                self.providers[pid]["uncensored"] = True
+
+        for pid, ccfg in self.cp.load_custom_providers().items():
+            self.providers[pid] = {
+                "id": pid,
+                "name": ccfg.get("name", pid),
+                "url": ccfg.get("url", ccfg.get("api_base", "")),
+                "api_base": (ccfg.get("api_base") or "").rstrip("/"),
+                "anthropic_base": (ccfg.get("anthropic_base") or "").rstrip("/"),
+                "openai_compatible": bool(ccfg.get("api_base")),
+                "anthropic_compatible": bool(ccfg.get("anthropic_base")),
+                "keyless": bool(ccfg.get("keyless", False)),
+                "uncensored": bool(ccfg.get("uncensored", False)),
+                "flagship": False,
+                "abuz_score": int(ccfg.get("abuz_score", 78)),
+                "abuz_grade": "A",
+                "default_model": (ccfg.get("models") or [ccfg.get("default_model", "auto")])[0],
+                "models": ccfg.get("models") or [ccfg.get("default_model", "auto")],
+                "quota_summary": ccfg.get("quota_summary", "Custom provider"),
+                "env_key": pid.upper().replace("-", "_") + "_API_KEY",
+                "enabled": True,
+                "custom": True,
+            }
+            self.breakers.setdefault(pid, BreakerState())
+            if ccfg.get("api_keys"):
+                self.key_pools[pid] = [KeySlot(k) for k in ccfg["api_keys"] if k]
+
         with sqlite3.connect(self.db_path) as conn:
             for pid, keys_json, enabled, cbase, cmodel in conn.execute(
                 "SELECT provider_id, api_keys_json, enabled, custom_base, custom_model FROM provider_keys"
@@ -211,6 +274,23 @@ class IishkoRouterEngine:
                     "cache": True,
                     "members": [{"provider": p["id"], "model": p.get("default_model", "auto")} for p in top_abuz],
                 }
+            if "auto/uncensored" not in base_combos:
+                base_combos["auto/uncensored"] = {
+                    "strategy": "fallback",
+                    "description": "Zero-refusal / abliterated / raw open-weights failover chain (Dolphin Venice :free, Pollinations, Venice, Chutes, Nous Hermes, Mancer, HF).",
+                    "token_saver": True,
+                    "terse": False,
+                    "cache": True,
+                    "members": [
+                        {"provider": "openrouter", "model": "cognitivecomputations/dolphin-mistral-24b-venice-edition:free"},
+                        {"provider": "venice-ai", "model": "venice-uncensored"},
+                        {"provider": "chutes-ai", "model": "NousResearch/Hermes-3-Llama-3.1-70B"},
+                        {"provider": "nous-research", "model": "Hermes-3-Llama-3.1-70B"},
+                        {"provider": "mancer-tech", "model": "mytholite"},
+                        {"provider": "pollinations", "model": "evil"},
+                        {"provider": "pollinations", "model": "mistral"},
+                    ],
+                }
             for cname, cjson in conn.execute("SELECT name, config_json FROM custom_combos"):
                 try:
                     base_combos[cname] = json.loads(cjson)
@@ -218,6 +298,35 @@ class IishkoRouterEngine:
                     pass
             base_combos.update(self.combos)
             self.combos = base_combos
+
+            loaded_aliases: dict[str, str] = {}
+            for a_name, a_target in conn.execute("SELECT alias, target FROM model_aliases"):
+                if a_name and a_target:
+                    loaded_aliases[a_name.strip().lower()] = a_target.strip()
+            self.aliases = loaded_aliases
+
+    def save_alias(self, alias: str, target: str) -> dict[str, str]:
+        al = alias.strip().lower()
+        tg = target.strip()
+        if not al or not tg:
+            raise ValueError("Alias and target are required")
+        with sqlite3.connect(self.db_path) as conn:
+            conn.execute(
+                "INSERT INTO model_aliases(alias, target, updated_at) VALUES(?,?,?) "
+                "ON CONFLICT(alias) DO UPDATE SET target=excluded.target, updated_at=excluded.updated_at",
+                (al, tg, time.time()),
+            )
+            conn.commit()
+        self.aliases[al] = tg
+        return {"alias": al, "target": tg}
+
+    def delete_alias(self, alias: str) -> bool:
+        al = alias.strip().lower()
+        with sqlite3.connect(self.db_path) as conn:
+            cur = conn.execute("DELETE FROM model_aliases WHERE alias=?", (al,))
+            conn.commit()
+        self.aliases.pop(al, None)
+        return cur.rowcount > 0
 
     def _emit_event(self, ev: dict[str, Any]) -> None:
         dead: list[asyncio.Queue[dict[str, Any]]] = []
@@ -359,9 +468,11 @@ class IishkoRouterEngine:
         if not pool:
             return None
         now = time.time()
-        avail = [s for s in pool if s.cooldown_until <= now] or sorted(pool, key=lambda s: s.cooldown_until)
-        avail.sort(key=lambda s: (s.uses, s.failures))
-        return avail[0]
+        avail = [s for s in pool if s.cooldown_until <= now]
+        if avail:
+            avail.sort(key=lambda s: (s.uses, s.failures))
+            return avail[0]
+        return min(pool, key=lambda s: (s.cooldown_until, s.failures))
 
     def _record_success(self, pid: str, slot: KeySlot | None) -> None:
         br = self.breakers.setdefault(pid, BreakerState())
@@ -381,13 +492,16 @@ class IishkoRouterEngine:
         now = time.time()
         if slot:
             slot.failures += 1
-            slot.cooldown_until = now + (60 if status == 429 else (300 if status in (401, 402, 403) else 30))
+            if status == 429:
+                slot.cooldown_until = now + 60
+            elif status in (401, 402, 403):
+                slot.cooldown_until = now + 300
         br = self.breakers.setdefault(pid, BreakerState())
         br.failures += 1
         br.last_error = f"HTTP {status}: {err[:160]}"
         pool = self.key_pools.get(pid) or []
         all_cool = bool(pool) and all(s.cooldown_until > now for s in pool)
-        if all_cool or br.failures >= 2 or status in (401, 402):
+        if all_cool or br.failures >= 3 or (status in (401, 402) and len(pool) <= 1):
             br.state = "OPEN"
             br.open_until = now + (120 if status in (401, 402) else 45)
 
@@ -524,11 +638,18 @@ class IishkoRouterEngine:
         }
 
     def _resolve_targets(self, model_req: str, messages: list[dict[str, Any]], has_tools: bool) -> tuple[str, str, bool, bool, bool, list[dict[str, Any]], str]:
-        if model_req in self.combos:
-            c = self.combos[model_req]
+        req_clean = model_req.strip()
+        # 1. Persistent user-configured model alias
+        aliased = self.aliases.get(req_clean.lower())
+        if aliased and aliased.lower() != req_clean.lower():
+            return self._resolve_targets(aliased, messages, has_tools)
+
+        # 2. Named combo
+        if req_clean in self.combos:
+            c = self.combos[req_clean]
             strategy = c.get("strategy", "fallback")
             members = list(c.get("members") or [])
-            decision = f"combo={model_req} strategy={strategy}"
+            decision = f"combo={req_clean} strategy={strategy}"
 
             if strategy == "smart-routing":
                 last_txt = " ".join(str(m.get("content", "")) for m in messages[-2:])
@@ -546,8 +667,8 @@ class IishkoRouterEngine:
                 )
                 decision = "abuz-rank score x speed"
             elif strategy == "round-robin" and members:
-                idx = self.rr_cursor.get(model_req, 0) % len(members)
-                self.rr_cursor[model_req] = idx + 1
+                idx = self.rr_cursor.get(req_clean, 0) % len(members)
+                self.rr_cursor[req_clean] = idx + 1
                 members = members[idx:] + members[:idx]
                 decision = f"round-robin offset={idx}"
 
@@ -557,25 +678,40 @@ class IishkoRouterEngine:
                 if fallback_m["provider"] not in seen_p and self.is_provider_ready(fallback_m["provider"]):
                     ready_members.append(fallback_m)
                     seen_p.add(fallback_m["provider"])
-            return model_req, strategy, bool(c.get("token_saver", True)), bool(c.get("terse", False)), bool(c.get("cache", True)), ready_members, decision
+            return req_clean, strategy, bool(c.get("token_saver", True)), bool(c.get("terse", False)), bool(c.get("cache", True)), ready_members, decision
 
-        if "/" in model_req:
-            pid, mid = model_req.split("/", 1)
+        # 3. Direct provider/model route
+        if "/" in req_clean:
+            pid, mid = req_clean.split("/", 1)
             if pid in self.providers:
-                return model_req, "direct", True, False, True, [{"provider": pid, "model": mid}], f"direct={pid}/{mid}"
+                return req_clean, "direct", True, False, True, [{"provider": pid, "model": mid}], f"direct={pid}/{mid}"
 
-        ml = model_req.lower()
+        # 4. Exact or fuzzy match across ready providers
+        ml = req_clean.lower()
+        family_tokens = [tok for tok in re.split(r"[-_./:\s]+", ml) if len(tok) >= 3 and tok not in {"latest", "preview", "chat", "instruct"}]
         matched: list[dict[str, Any]] = []
         for pid, p in self.providers.items():
             if not self.is_provider_ready(pid):
                 continue
-            if any(ml in m.lower() for m in (p.get("models") or [])) or any(ml in f for f in (p.get("model_families") or [])):
-                chosen_m = next((m for m in (p.get("models") or []) if ml in m.lower()), model_req)
-                matched.append({"provider": pid, "model": chosen_m})
+            pmodels = p.get("models") or []
+            pfams = [f.lower() for f in (p.get("model_families") or [])]
+            exact_m = next((m for m in pmodels if ml in m.lower()), None)
+            if exact_m:
+                matched.append({"provider": pid, "model": exact_m, "_match": 2})
+                continue
+            if any(ml in f for f in pfams) or (family_tokens and any(tok in pfams for tok in family_tokens[:2])):
+                chosen_m = next((m for m in pmodels if any(tok in m.lower() for tok in family_tokens)), p.get("default_model") or req_clean)
+                matched.append({"provider": pid, "model": chosen_m, "_match": 1})
         if matched:
-            matched.sort(key=lambda m: -((self.providers.get(m["provider"]) or {}).get("abuz_score") or 50))
-            return model_req, "abuz-rank", True, False, True, matched[:8], f"model-match={model_req} ({len(matched)} ready)"
+            matched.sort(key=lambda m: (-m["_match"], -((self.providers.get(m["provider"]) or {}).get("abuz_score") or 50)))
+            clean_matched = [{"provider": m["provider"], "model": m["model"]} for m in matched[:8]]
+            return req_clean, "abuz-rank", True, False, True, clean_matched, f"model-match={req_clean} ({len(matched)} ready)"
 
+        # 5. Smart client-model intent routing (e.g. Claude Code / Cursor / Codex sending claude-opus-4-6 or gpt-5)
+        if any(k in ml for k in ("opus", "o3", "o1", "r1", "reason")):
+            return self._resolve_targets("auto/abuz" if "auto/abuz" in self.combos else "auto/free", messages, has_tools)
+        if any(k in ml for k in ("claude", "sonnet", "codex", "gpt-5", "gpt-4", "qwen3-coder", "deepseek-v3")):
+            return self._resolve_targets("auto/coding" if "auto/coding" in self.combos else "auto/free", messages, has_tools)
         return self._resolve_targets("auto/free", messages, has_tools)
 
     async def _call_openai_upstream(self, pid: str, model: str, oai_payload: dict[str, Any]) -> tuple[int, dict[str, Any] | None, str, int]:
@@ -585,29 +721,45 @@ class IishkoRouterEngine:
             return 400, None, "Provider has no OpenAI api_base", 0
         url = base if base.endswith("/chat/completions") else f"{base}/chat/completions"
 
-        slot = self._pick_key(pid)
-        headers = {"Content-Type": "application/json", "User-Agent": "iishkoRouter/2.0"}
-        if slot and slot.key:
-            headers["Authorization"] = f"Bearer {slot.key}"
-        elif not p.get("keyless"):
-            return 401, None, "No API key configured", 0
+        pool_len = len(self.key_pools.get(pid) or [])
+        max_key_tries = min(max(pool_len, 1), 3)
+        last_st, last_err, last_lat = 401, "No API key configured", 0
 
-        body = {**oai_payload, "model": model, "stream": False}
-        t0 = time.perf_counter()
-        try:
-            r = await self.client.post(url, headers=headers, json=body)
-            lat = int((time.perf_counter() - t0) * 1000)
-            if r.status_code == 200:
-                data = r.json()
-                self._record_success(pid, slot)
-                return 200, data, "", lat
-            err = r.text[:240]
-            self._record_failure(pid, slot, r.status_code, err)
-            return r.status_code, None, err, lat
-        except Exception as exc:
-            lat = int((time.perf_counter() - t0) * 1000)
-            self._record_failure(pid, slot, 502, str(exc))
-            return 502, None, str(exc), lat
+        for _attempt in range(max_key_tries):
+            slot = self._pick_key(pid)
+            headers = {"Content-Type": "application/json", "User-Agent": "iishkoRouter/2.0"}
+            if slot and slot.key:
+                headers["Authorization"] = f"Bearer {slot.key}"
+            elif not p.get("keyless"):
+                return 401, None, "No API key configured", 0
+
+            body = {**oai_payload, "model": model, "stream": False}
+            t0 = time.perf_counter()
+            try:
+                r = await self.client.post(url, headers=headers, json=body)
+                lat = int((time.perf_counter() - t0) * 1000)
+                if r.status_code == 200:
+                    data = r.json()
+                    if isinstance(data, dict) and data.get("error") and not data.get("choices"):
+                        err = str(data.get("error"))[:240]
+                        self._record_failure(pid, slot, 502, err)
+                        last_st, last_err, last_lat = 502, err, lat
+                        continue
+                    self._record_success(pid, slot)
+                    return 200, data, "", lat
+                err = r.text[:240]
+                self._record_failure(pid, slot, r.status_code, err)
+                last_st, last_err, last_lat = r.status_code, err, lat
+                # Rotate to next key in pool on auth/rate-limit errors
+                if r.status_code in (401, 403, 429) and pool_len > 1:
+                    continue
+                return r.status_code, None, err, lat
+            except Exception as exc:
+                lat = int((time.perf_counter() - t0) * 1000)
+                self._record_failure(pid, slot, 502, str(exc))
+                return 502, None, str(exc), lat
+
+        return last_st, None, last_err, last_lat
 
     async def _stream_openai_upstream(self, pid: str, model: str, oai_payload: dict[str, Any]) -> tuple[int, AsyncIterator[str] | None, str]:
         p = self.providers[pid]
@@ -616,35 +768,141 @@ class IishkoRouterEngine:
             return 400, None, "Provider has no OpenAI api_base"
         url = base if base.endswith("/chat/completions") else f"{base}/chat/completions"
 
-        slot = self._pick_key(pid)
-        headers = {"Content-Type": "application/json", "User-Agent": "iishkoRouter/2.0"}
-        if slot and slot.key:
-            headers["Authorization"] = f"Bearer {slot.key}"
-        elif not p.get("keyless"):
-            return 401, None, "No API key configured"
+        pool_len = len(self.key_pools.get(pid) or [])
+        max_key_tries = min(max(pool_len, 1), 3)
+        last_st, last_err = 401, "No API key configured"
 
-        body = {**oai_payload, "model": model, "stream": True}
-        req = self.client.build_request("POST", url, headers=headers, json=body)
-        try:
-            resp = await self.client.send(req, stream=True)
-            if resp.status_code != 200:
-                err_txt = (await resp.aread()).decode("utf-8", errors="ignore")[:240]
-                await resp.aclose()
-                self._record_failure(pid, slot, resp.status_code, err_txt)
-                return resp.status_code, None, err_txt
+        for _attempt in range(max_key_tries):
+            slot = self._pick_key(pid)
+            headers = {"Content-Type": "application/json", "User-Agent": "iishkoRouter/2.0"}
+            if slot and slot.key:
+                headers["Authorization"] = f"Bearer {slot.key}"
+            elif not p.get("keyless"):
+                return 401, None, "No API key configured"
 
-            async def _gen() -> AsyncIterator[str]:
-                try:
-                    async for line in resp.aiter_lines():
-                        yield line
-                    self._record_success(pid, slot)
-                finally:
+            body = {**oai_payload, "model": model, "stream": True}
+            req = self.client.build_request("POST", url, headers=headers, json=body)
+            try:
+                resp = await self.client.send(req, stream=True)
+                if resp.status_code != 200:
+                    err_txt = (await resp.aread()).decode("utf-8", errors="ignore")[:240]
                     await resp.aclose()
+                    self._record_failure(pid, slot, resp.status_code, err_txt)
+                    last_st, last_err = resp.status_code, err_txt
+                    if resp.status_code in (401, 403, 429) and pool_len > 1:
+                        continue
+                    return resp.status_code, None, err_txt
 
-            return 200, _gen(), ""
-        except Exception as exc:
-            self._record_failure(pid, slot, 502, str(exc))
-            return 502, None, str(exc)
+                # Pre-first-chunk validation: peek first non-empty line to catch empty/JSON-error 200 streams
+                aiter = resp.aiter_lines()
+                first_lines: list[str] = []
+                first_non_empty = ""
+                try:
+                    async for ln in aiter:
+                        first_lines.append(ln)
+                        if ln.strip():
+                            first_non_empty = ln.strip()
+                            break
+                except Exception as exc:
+                    await resp.aclose()
+                    self._record_failure(pid, slot, 502, str(exc))
+                    return 502, None, str(exc)
+
+                if not first_non_empty:
+                    await resp.aclose()
+                    self._record_failure(pid, slot, 502, "Empty SSE stream")
+                    return 502, None, "Empty SSE stream"
+                if first_non_empty.startswith("{") and '"error"' in first_non_empty and '"choices"' not in first_non_empty:
+                    await resp.aclose()
+                    self._record_failure(pid, slot, 502, first_non_empty[:200])
+                    return 502, None, first_non_empty[:200]
+
+                async def _gen(_resp=resp, _aiter=aiter, _first=first_lines, _slot=slot) -> AsyncIterator[str]:
+                    try:
+                        for fl in _first:
+                            yield fl
+                        async for line in _aiter:
+                            yield line
+                        self._record_success(pid, _slot)
+                    finally:
+                        await _resp.aclose()
+
+                return 200, _gen(), ""
+            except Exception as exc:
+                self._record_failure(pid, slot, 502, str(exc))
+                return 502, None, str(exc)
+
+        return last_st, None, last_err
+
+    async def _stream_anthropic_upstream(self, pid: str, model: str, anth_payload: dict[str, Any]) -> tuple[int, AsyncIterator[bytes] | None, str]:
+        p = self.providers[pid]
+        abase = (p.get("anthropic_base") or "").rstrip("/")
+        if not abase:
+            return 400, None, "Provider has no anthropic_base"
+        url = abase if abase.endswith("/v1/messages") else f"{abase}/v1/messages"
+
+        pool_len = len(self.key_pools.get(pid) or [])
+        max_key_tries = min(max(pool_len, 1), 3)
+        last_st, last_err = 401, "No API key configured"
+
+        for _attempt in range(max_key_tries):
+            slot = self._pick_key(pid)
+            headers = {"Content-Type": "application/json", "anthropic-version": "2023-06-01", "User-Agent": "iishkoRouter/2.0"}
+            if slot and slot.key:
+                headers["x-api-key"] = slot.key
+                headers["Authorization"] = f"Bearer {slot.key}"
+            elif not p.get("keyless"):
+                return 401, None, "No API key configured"
+
+            body = {**anth_payload, "model": model, "stream": True}
+            req = self.client.build_request("POST", url, headers=headers, json=body)
+            try:
+                resp = await self.client.send(req, stream=True)
+                if resp.status_code != 200:
+                    err_txt = (await resp.aread()).decode("utf-8", errors="ignore")[:240]
+                    await resp.aclose()
+                    self._record_failure(pid, slot, resp.status_code, err_txt)
+                    last_st, last_err = resp.status_code, err_txt
+                    if resp.status_code in (401, 403, 429) and pool_len > 1:
+                        continue
+                    return resp.status_code, None, err_txt
+
+                aiter = resp.aiter_lines()
+                first_lines: list[str] = []
+                first_non_empty = ""
+                try:
+                    async for ln in aiter:
+                        first_lines.append(ln)
+                        if ln.strip():
+                            first_non_empty = ln.strip()
+                            break
+                except Exception as exc:
+                    await resp.aclose()
+                    self._record_failure(pid, slot, 502, str(exc))
+                    return 502, None, str(exc)
+
+                if not first_non_empty or (first_non_empty.startswith("{") and '"error"' in first_non_empty):
+                    await resp.aclose()
+                    self._record_failure(pid, slot, 502, first_non_empty[:200] or "Empty Anthropic SSE stream")
+                    last_st, last_err = 502, first_non_empty[:200] or "Empty Anthropic SSE stream"
+                    continue
+
+                async def _bgen(_resp=resp, _aiter=aiter, _first=first_lines, _slot=slot) -> AsyncIterator[bytes]:
+                    try:
+                        for fl in _first:
+                            yield (fl + "\n").encode("utf-8")
+                        async for line in _aiter:
+                            yield (line + "\n").encode("utf-8")
+                        self._record_success(pid, _slot)
+                    finally:
+                        await _resp.aclose()
+
+                return 200, _bgen(), ""
+            except Exception as exc:
+                self._record_failure(pid, slot, 502, str(exc))
+                return 502, None, str(exc)
+
+        return last_st, None, last_err
 
     async def _run_fusion(self, targets: list[dict[str, Any]], oai_payload: dict[str, Any], combo: str, saved: int) -> dict[str, Any]:
         panel = targets[:3]
@@ -724,16 +982,24 @@ class IishkoRouterEngine:
         if not targets:
             raise RuntimeError("No ready providers available. Add a free API key in iishkoRouter dashboard or reset circuit breakers.")
 
+        settings = self.cp.get_settings()
+        eff_token_saver = bool(token_saver and settings.get("token_saver", True))
+        eff_terse = bool(terse or settings.get("terse_mode", False))
+        eff_yagni = bool(settings.get("yagni_mode", False))
+        eff_cache = bool(use_cache and settings.get("cache_enabled", True))
+        max_out_cap = int(settings.get("max_output_tokens") or 0)
+
         compacted_msgs, saved_tokens = compact_openai_messages(
             raw_messages,
-            enable_tool_compact=token_saver,
-            terse=terse,
+            enable_tool_compact=eff_token_saver,
+            terse=eff_terse,
+            yagni=eff_yagni,
             recall_store=self.recall_store,
         )
 
         # Tenant-isolated direct hash cache (never hits on streaming or tool calls)
         ckey = None
-        if use_cache and not stream and not has_tools:
+        if eff_cache and not stream and not has_tools:
             ckey = self._make_cache_key(tenant_id, combo, compacted_msgs, payload.get("temperature"))
             cached = self._cache_get(ckey)
             if cached:
@@ -744,6 +1010,8 @@ class IishkoRouterEngine:
                 return cached
 
         oai_req = {**payload, "messages": compacted_msgs}
+        if max_out_cap > 0 and (not oai_req.get("max_tokens") or int(oai_req["max_tokens"]) > max_out_cap):
+            oai_req["max_tokens"] = max_out_cap
 
         if not stream and strategy == "fusion":
             return await self._run_fusion(targets, oai_req, combo, saved_tokens)
@@ -751,6 +1019,7 @@ class IishkoRouterEngine:
             return await self._run_swarm(targets, oai_req, combo, saved_tokens)
 
         errors: list[str] = []
+        last_user_preview = next((str(m.get("content", "")) for m in reversed(raw_messages) if m.get("role") == "user"), "")
         for idx, target in enumerate(targets):
             pid, mid = target["provider"], target["model"]
             if stream:
@@ -778,6 +1047,12 @@ class IishkoRouterEngine:
                         latency_ms=lat, prompt_tokens=int(usage.get("prompt_tokens") or estimate_tokens(json.dumps(compacted_msgs))),
                         completion_tokens=int(usage.get("completion_tokens") or estimate_tokens(txt)), saved_tokens=saved_tokens, decision=f"{decision} try={idx+1}",
                     )
+                    if settings.get("enable_request_logs"):
+                        self.cp.add_request_log(
+                            protocol="openai", model_req=req_model, provider_id=pid, model_used=mid,
+                            status_code=200, latency_ms=lat, saved_tokens=saved_tokens,
+                            req_preview=last_user_preview, resp_preview=txt,
+                        )
                     data["_iishko"] = {"provider": pid, "model": mid, "strategy": strategy, "latency_ms": lat, "saved_tokens": saved_tokens, "cache": "MISS", "decision": decision}
                     if ckey:
                         self._cache_put(ckey, data, pid, mid)
@@ -800,30 +1075,43 @@ class IishkoRouterEngine:
         for idx, target in enumerate(targets):
             pid, mid = target["provider"], target["model"]
             p = self.providers[pid]
-            if p.get("anthropic_compatible") and p.get("anthropic_base") and not stream:
-                slot = self._pick_key(pid)
-                if slot or p.get("keyless"):
-                    abase = p["anthropic_base"].rstrip("/")
-                    url = abase if abase.endswith("/v1/messages") else f"{abase}/v1/messages"
-                    headers = {"Content-Type": "application/json", "anthropic-version": "2023-06-01", "User-Agent": "iishkoRouter/2.0"}
-                    if slot and slot.key:
-                        headers["x-api-key"] = slot.key
-                        headers["Authorization"] = f"Bearer {slot.key}"
-                    t0 = time.perf_counter()
-                    try:
-                        r = await self.client.post(url, headers=headers, json={**compacted_anth, "model": mid, "stream": False})
-                        lat = int((time.perf_counter() - t0) * 1000)
-                        if r.status_code == 200:
-                            self._record_success(pid, slot)
-                            self._log_telemetry(combo=combo, strategy=strategy, provider_id=pid, model=mid, protocol="anthropic-native", status_code=200, ok=True, latency_ms=lat, saved_tokens=saved_tokens, decision=f"{decision} native try={idx+1}")
-                            return r.json()
-                        self._record_failure(pid, slot, r.status_code, r.text[:160])
-                        errors.append(f"{pid}/{mid}: HTTP {r.status_code}")
-                        continue
-                    except Exception as exc:
-                        self._record_failure(pid, slot, 502, str(exc))
-                        errors.append(f"{pid}/{mid}: {exc}")
-                        continue
+            if p.get("anthropic_compatible") and p.get("anthropic_base"):
+                if stream:
+                    st, bstream, err = await self._stream_anthropic_upstream(pid, mid, compacted_anth)
+                    if st == 200 and bstream is not None:
+                        self._log_telemetry(combo=combo, strategy=strategy, provider_id=pid, model=mid, protocol="anthropic-native-sse", status_code=200, ok=True, latency_ms=0, saved_tokens=saved_tokens, decision=f"{decision} native-sse try={idx+1}")
+                        return bstream, {"X-Iishko-Provider": pid, "X-Iishko-Model": mid, "X-Iishko-Translated": "native"}
+                    errors.append(f"{pid}/{mid}: native-sse HTTP {st}")
+                else:
+                    pool_len = len(self.key_pools.get(pid) or [])
+                    max_key_tries = min(max(pool_len, 1), 3)
+                    for _attempt in range(max_key_tries):
+                        slot = self._pick_key(pid)
+                        if not (slot or p.get("keyless")):
+                            break
+                        abase = p["anthropic_base"].rstrip("/")
+                        url = abase if abase.endswith("/v1/messages") else f"{abase}/v1/messages"
+                        headers = {"Content-Type": "application/json", "anthropic-version": "2023-06-01", "User-Agent": "iishkoRouter/2.0"}
+                        if slot and slot.key:
+                            headers["x-api-key"] = slot.key
+                            headers["Authorization"] = f"Bearer {slot.key}"
+                        t0 = time.perf_counter()
+                        try:
+                            r = await self.client.post(url, headers=headers, json={**compacted_anth, "model": mid, "stream": False})
+                            lat = int((time.perf_counter() - t0) * 1000)
+                            if r.status_code == 200:
+                                self._record_success(pid, slot)
+                                self._log_telemetry(combo=combo, strategy=strategy, provider_id=pid, model=mid, protocol="anthropic-native", status_code=200, ok=True, latency_ms=lat, saved_tokens=saved_tokens, decision=f"{decision} native try={idx+1}")
+                                return r.json()
+                            self._record_failure(pid, slot, r.status_code, r.text[:160])
+                            errors.append(f"{pid}/{mid}: HTTP {r.status_code}")
+                            if r.status_code in (401, 403, 429) and pool_len > 1:
+                                continue
+                            break
+                        except Exception as exc:
+                            self._record_failure(pid, slot, 502, str(exc))
+                            errors.append(f"{pid}/{mid}: {exc}")
+                            break
 
             if p.get("api_base"):
                 if stream:
@@ -840,6 +1128,130 @@ class IishkoRouterEngine:
                     errors.append(f"{pid}/{mid}: HTTP {st}")
 
         raise RuntimeError("All providers failed for /v1/messages: " + " | ".join(errors[:5]))
+
+    async def embeddings(self, payload: dict[str, Any]) -> dict[str, Any]:
+        req_model = str(payload.get("model") or "text-embedding-3-small")
+        candidates: list[tuple[str, str]] = []
+        if "/" in req_model:
+            pid, mid = req_model.split("/", 1)
+            if pid in self.providers and self.providers[pid].get("api_base"):
+                candidates.append((pid, mid))
+        if not candidates:
+            emb_keywords = ("embed", "jina", "voyage", "mistral", "nvidia", "together", "siliconflow", "cloudflare", "openrouter", "cohere")
+            ready = [p for p in self.list_providers(only_configured=True) if p.get("ready") and p.get("api_base")]
+            ready.sort(key=lambda p: (0 if any(k in (p["id"] + " " + " ".join(p.get("models") or [])).lower() for k in emb_keywords) else 1, -(p.get("abuz_score") or 0)))
+            for p in ready[:8]:
+                candidates.append((p["id"], req_model))
+        if not candidates:
+            raise RuntimeError("No ready OpenAI-compatible providers available for /v1/embeddings.")
+
+        errors: list[str] = []
+        for pid, mid in candidates:
+            p = self.providers[pid]
+            base = (p.get("api_base") or "").rstrip("/")
+            url = base if base.endswith("/embeddings") else f"{base}/embeddings"
+            slot = self._pick_key(pid)
+            headers = {"Content-Type": "application/json", "User-Agent": "iishkoRouter/2.0"}
+            if slot and slot.key:
+                headers["Authorization"] = f"Bearer {slot.key}"
+            elif not p.get("keyless"):
+                continue
+            t0 = time.perf_counter()
+            try:
+                r = await self.client.post(url, headers=headers, json={**payload, "model": mid})
+                lat = int((time.perf_counter() - t0) * 1000)
+                if r.status_code == 200:
+                    data = r.json()
+                    if isinstance(data, dict) and data.get("data"):
+                        self._record_success(pid, slot)
+                        self._log_telemetry(combo="embeddings", strategy="fallback", provider_id=pid, model=mid, protocol="openai-embed", status_code=200, ok=True, latency_ms=lat, decision=f"embed={pid}/{mid}")
+                        data["_iishko"] = {"provider": pid, "model": mid, "latency_ms": lat}
+                        return data
+                errors.append(f"{pid}: HTTP {r.status_code}")
+                self._record_failure(pid, slot, r.status_code, r.text[:160])
+            except Exception as exc:
+                errors.append(f"{pid}: {exc}")
+                self._record_failure(pid, slot, 502, str(exc))
+        raise RuntimeError("All embedding providers failed: " + " | ".join(errors[:5]))
+
+    def add_custom_provider(self, payload: dict[str, Any]) -> dict[str, Any]:
+        pid = re.sub(r"[^a-z0-9_-]+", "-", str(payload.get("id") or payload.get("name") or "").strip().lower()).strip("-")
+        if not pid:
+            raise ValueError("Provider id or name is required")
+        api_base = str(payload.get("api_base") or "").strip().rstrip("/")
+        anthropic_base = str(payload.get("anthropic_base") or "").strip().rstrip("/")
+        if not api_base and not anthropic_base:
+            raise ValueError("Specify api_base (OpenAI) or anthropic_base (Anthropic)")
+        models = payload.get("models") or []
+        if isinstance(models, str):
+            models = [m.strip() for m in re.split(r"[\n,]+", models) if m.strip()]
+        keys = payload.get("api_keys") or []
+        if isinstance(keys, str):
+            keys = [k.strip() for k in re.split(r"[\n,]+", keys) if k.strip()]
+        cfg = {
+            "id": pid,
+            "name": str(payload.get("name") or pid).strip(),
+            "url": str(payload.get("url") or api_base or anthropic_base).strip(),
+            "api_base": api_base,
+            "anthropic_base": anthropic_base,
+            "keyless": bool(payload.get("keyless", False)),
+            "uncensored": bool(payload.get("uncensored", False)),
+            "models": models or ["auto"],
+            "default_model": (models or ["auto"])[0],
+            "quota_summary": str(payload.get("quota_summary") or "Custom OpenAI/Anthropic gateway"),
+            "api_keys": keys,
+        }
+        self.cp.save_custom_provider(cfg)
+        self.reload()
+        return self.provider_view(pid)
+
+    def get_uncensored_hub(self) -> dict[str, Any]:
+        hosted = []
+        for item in UNCENSORED_HOSTED:
+            pid = item["id"]
+            v = self.provider_view(pid) if pid in self.providers else {}
+            hosted.append(
+                {
+                    **item,
+                    "configured": bool(v.get("configured", item.get("keyless"))),
+                    "ready": bool(v.get("ready", item.get("keyless"))),
+                    "key_count": int(v.get("key_count", 0)),
+                    "breaker": v.get("breaker", "CLOSED"),
+                }
+            )
+        return {
+            "combo": "auto/uncensored",
+            "combo_config": self.combos.get("auto/uncensored", {}),
+            "hosted": hosted,
+            "local_recipes": LOCAL_UNCENSORED_RECIPES,
+        }
+
+    def get_starter_pack(self, role: str = "vibecoder", port: int = 20128) -> dict[str, Any]:
+        return build_starter_pack(role, self.providers, self.key_pools, port=port)
+
+    async def ab_compare(self, prompt: str, targets: list[str], max_tokens: int = 256) -> dict[str, Any]:
+        clean_targets = [t.strip() for t in targets if t and t.strip()][:3]
+        if not clean_targets:
+            clean_targets = ["auto/abuz", "auto/coding"]
+
+        async def _run_one(model_id: str) -> dict[str, Any]:
+            t0 = time.perf_counter()
+            try:
+                res = await self.chat_completions(
+                    {"model": model_id, "messages": [{"role": "user", "content": prompt}], "max_tokens": max_tokens, "stream": False},
+                    tenant_id="ab_lab",
+                )
+                lat = int((time.perf_counter() - t0) * 1000)
+                if isinstance(res, dict):
+                    meta = res.get("_iishko") or {}
+                    txt = ((res.get("choices") or [{}])[0].get("message") or {}).get("content") or ""
+                    return {"target": model_id, "ok": True, "provider": meta.get("provider", ""), "model": meta.get("model", model_id), "latency_ms": lat, "saved_tokens": meta.get("saved_tokens", 0), "cache": meta.get("cache", "MISS"), "output": txt}
+                return {"target": model_id, "ok": False, "error": "Unexpected stream"}
+            except Exception as exc:
+                return {"target": model_id, "ok": False, "latency_ms": int((time.perf_counter() - t0) * 1000), "error": str(exc)[:220]}
+
+        results = await asyncio.gather(*(_run_one(t) for t in clean_targets))
+        return {"prompt": prompt, "results": list(results)}
 
     async def test_provider(self, pid: str) -> dict[str, Any]:
         if pid not in self.providers:

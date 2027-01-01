@@ -3,7 +3,7 @@
 
 Autonomous cloud-computer AI coworkers ($50–$100 free credits), terminal coding agents, AI IDEs, app builders & PR review bots.
 
-**262 live-verified entries** · **250 no credit card** · **60 keyless** · Last verified `2027-01-01`
+**265 live-verified entries** · **253 no credit card** · **60 keyless** · Last verified `2027-01-01`
 
 [🏠 Home](../../README.md) · [🇷🇺 Русская версия](../../README.ru.md) · [🔑 Flagships](../../providers/README.md) · [🪦 Graveyard](../../changelog/graveyard.md)
 
@@ -15,7 +15,7 @@ Autonomous cloud-computer AI coworkers ($50–$100 free credits), terminal codin
 |---|---:|---:|---:|---|
 | **[Terminal & CLI Coding Agents](cli-and-terminal.md)** | **62** | 57 | 19 | Autonomous coding agents running straight in your terminal with free daily/monthly quotas. |
 | **[AI IDEs, Editors & Autocomplete Extensions](ides-and-editors.md)** | **31** | 30 | 10 | AI-native editors and VS Code / JetBrains extensions with permanent free tiers. |
-| **[AI Coworkers, App Builders & PR Review](app-builders-and-review.md)** | **169** | 163 | 31 | Autonomous AI coworkers with cloud computers (Viktor, Lindy, Manus, Dust, Tasklet), full-stack app generators & PR review bots. |
+| **[AI Coworkers, App Builders & PR Review](app-builders-and-review.md)** | **172** | 166 | 31 | Autonomous AI coworkers with cloud computers (Viktor, Lindy, Manus, Dust, Tasklet), full-stack app generators & PR review bots. |
 
 ## ⭐ Top Flagship Picks (35)
 

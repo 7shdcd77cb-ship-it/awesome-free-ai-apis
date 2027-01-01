@@ -3,7 +3,7 @@
 
 Serverless Postgres/SQLite/Redis, vector databases, AI agent memory, transactional email, auth, object storage, observability & remote MCP.
 
-**647 live-verified entries** · **643 no credit card** · **98 keyless** · Last verified `2027-01-01`
+**649 live-verified entries** · **645 no credit card** · **98 keyless** · Last verified `2027-01-01`
 
 [🏠 Home](../../README.md) · [🇷🇺 Русская версия](../../README.ru.md) · [🔑 Flagships](../../providers/README.md) · [🪦 Graveyard](../../changelog/graveyard.md)
 
@@ -14,7 +14,7 @@ Serverless Postgres/SQLite/Redis, vector databases, AI agent memory, transaction
 | Section | Live Entries | No Card | Keyless | What's Inside |
 |---|---:|---:|---:|---|
 | **[Serverless SQL/NoSQL, Vector DBs & AI Memory](databases-and-vectors.md)** | **90** | 90 | 8 | Forever-free Postgres, SQLite edge, Redis, Qdrant/Pinecone/Milvus, and agent memory layers. |
-| **[Email, Inbound Mail, Auth, SMS & Realtime](email-auth-and-messaging.md)** | **143** | 143 | 17 | Transactional email APIs, temp/inbound agent mail, auth providers, push notifications & WebRTC. |
+| **[Email, Inbound Mail, Auth, SMS & Realtime](email-auth-and-messaging.md)** | **145** | 145 | 17 | Transactional email APIs, temp/inbound agent mail, auth providers, push notifications & WebRTC. |
 | **[Object Storage, CDN, DNS, SSL & Media Pipelines](storage-cdn-and-edge.md)** | **81** | 80 | 21 | Zero-egress S3 storage, dynamic DNS, ACME SSL, file/PDF conversion, and media CDNs. |
 | **[Hosted MCP, Observability, Secrets, Security & Utils](monitoring-mcp-and-utils.md)** | **333** | 330 | 52 | Remote MCP servers, LLM tracing, error tracking, analytics, secrets vaults, webhooks & testing APIs. |
 

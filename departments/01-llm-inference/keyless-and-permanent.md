@@ -3,7 +3,7 @@
 
 Zero-account endpoints and ongoing free LLM tiers whose quotas reset automatically.
 
-**119 live-verified entries** · **119 no card** · **33 keyless** · Verified `2027-01-01`
+**123 live-verified entries** · **123 no card** · **33 keyless** · Verified `2027-01-01`
 
 [← 🧠 LLM Inference & Multi-Model Gateways](README.md) · [🏠 Home](../../README.md) · [🇷🇺 Русская версия](../../README.ru.md) · [🔑 Flagships](../../providers/README.md)
 
@@ -130,6 +130,10 @@ Zero-account endpoints and ongoing free LLM tiers whose quotas reset automatical
 | ⭐ **[DeepSeek Janus-Pro-7B Multimodal LLM (HF Space)](../../providers/hf-space-deepseek-janus-pro-7b.md)** ([site](https://huggingface.co/spaces/deepseek-ai/Janus-Pro-7B)) | 🔓 Keyless | 🔓 No account | Official DeepSeek Janus-Pro-7B ZeroGPU Space — $0 keyless unified multimodal understanding (VQA/reasoning) and text-to-image generation in one S… | ZeroGPU (zero-a10g) fair-use daily GPU-second quota per IP · gradio_client Client('deepseek-ai/Janu… | Gradio API (not OpenAI /v1 compatible); runs on HuggingFace ZeroGPU with anonymous per-IP daily fai… |
 | ⭐ **[APIsFreeLLM](../../providers/apisfreellm.md)** ([site](https://apisfreellm.com/)) | 🔓 Keyless | 🔓 No account | Keyless OpenAI-compatible inference (no account, no API key, no card): 10M tokens/day or 10,000 requests/day per IP on hosted ~35B open-weight m… | 10M tokens/day or 10K req/day per IP (resets 00:00 UTC); 1 RPS, 2 concurrent; 32K context / 16K out… | Single hosted open-weight route (`free-ai`); IP-scoped fair-use limits and placeholder Bearer key a… |
 | ⭐ **[FLM (flm.stonech.at)](../../providers/flm-stonechat.md)** ([site](https://flm.stonech.at/)) | 🔓 Keyless | 🔓 No account | Permanent keyless OpenAI-compatible chat completions API with zero signup and zero API key: 10M tokens/day and 20,000 requests/day per IP at 60… | 10M tokens/day, 20,000 req/day, 60 RPM per IP (resets 00:00 UTC); max 65,536 input / 8,192 output t… | Backend model is selected automatically (`auto`; custom model names are ignored); community-operate… |
+| **[SovInfra AI](https://sovinfra.ai)** | 🔁 Renewable | ✉️ Email | Free sovereign open-weights inference tier (no card) | Free sovereign open-weights inference tier (no card) | — |
+| **[IndicStack AI](https://indicstack.ai)** | 🔁 Renewable | ✉️ Email | Multilingual & Indic LLM/voice inference API with free credits | Multilingual & Indic LLM/voice inference API with free credits | — |
+| **[Munito AI](https://munito.ai)** | 🔁 Renewable | ✉️ Email | EU-hosted OpenAI-compatible AI inference API with free tier | EU-hosted OpenAI-compatible AI inference API with free tier | — |
+| **[Telnyx AI](https://telnyx.com)** | 🔁 Renewable | ✉️ Email | Free starter credits for Telnyx Voice, STT & OpenAI-compatible AI inference | Free starter credits for Telnyx Voice, STT & OpenAI-compatible AI inference | — |
 
 ---
 <sub>Maintained by <a href="https://t.me/AlStack">иишко (@AlStack)</a> · Found a broken link or changed limit? <a href="../../CONTRIBUTING.md">Open a PR or Issue</a>.</sub>

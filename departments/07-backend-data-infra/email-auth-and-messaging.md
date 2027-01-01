@@ -3,7 +3,7 @@
 
 Transactional email APIs, temp/inbound agent mail, auth providers, push notifications & WebRTC.
 
-**143 live-verified entries** · **143 no card** · **17 keyless** · Verified `2027-01-01`
+**145 live-verified entries** · **145 no card** · **17 keyless** · Verified `2027-01-01`
 
 [← 🛠️ Backend, Databases, Vector DBs, Auth, Mail & MCP](README.md) · [🏠 Home](../../README.md) · [🇷🇺 Русская версия](../../README.ru.md) · [🔑 Flagships](../../providers/README.md)
 
@@ -154,6 +154,8 @@ Transactional email APIs, temp/inbound agent mail, auth providers, push notifica
 | **[Maildrop (Keyless GraphQL Disposable Email API)](https://docs.maildrop.cc/)** | 🔓 Keyless | 🔓 No account | Zero-signup disposable email inbox service (`*@maildrop.cc`) with an open keyless GraphQL API (`https://api.maildrop.cc/graphql`) to query inbox… | Always free, zero account/API key, up to 10 messages per inbox (24h retention), full GraphQL schema | Inboxes are public without passwords, hold up to 10 messages max (500 KB limit, attachments strippe… |
 | **[WorkStation Mail Email API (Resend-Compatible)](https://wsmailpro.com/email-api)** | 🔁 Renewable | ✉️ Email | Resend-compatible transactional & inbound email REST API with a Free plan: 3,000 emails/month (up to 100/day), 1 verified sending domain, 1 webh… | 3,000 emails/month (100/day max), 1 sending domain, 1 webhook endpoint, inbound receive webhooks, s… | Before verifying a custom domain, test sends go only to your own account address; new verified doma… |
 | **[SMTP.dev (Free Email Sandbox & Custom MX API)](https://smtp.dev/pricing/)** | 🟢 Permanent | ✉️ Email | Developer email testing sandbox with a permanent Lite Free tier ($0/mo, no card): 1 custom MX domain, 50 test accounts, 7-day retention, standar… | 1 domain, 50 accounts, 7-day message retention, SMTP + IMAP + POP3 + REST API, email audit, no cred… | Sandbox only (outbound mail is captured rather than delivered to real recipients); catch-all domain… |
+| **[Calljmp](https://calljmp.com)** | 🎁 Trial | ✉️ Email | Free mobile/AI backend-as-a-service with built-in AI & database | Free mobile/AI backend-as-a-service with built-in AI & database | — |
+| **[Virex / PastDev](https://past.dev)** | 🎁 Trial | ✉️ Email | Free persistent AI coding memory & MCP context store | Free persistent AI coding memory & MCP context store | — |
 
 ---
 <sub>Maintained by <a href="https://t.me/AlStack">иишко (@AlStack)</a> · Found a broken link or changed limit? <a href="../../CONTRIBUTING.md">Open a PR or Issue</a>.</sub>

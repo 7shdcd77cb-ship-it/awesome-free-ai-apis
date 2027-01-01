@@ -213,6 +213,7 @@
       <div class="mode-tabs" id="mode-tabs">
         <button class="mode-tab active" data-mode="models">Models &amp; Quotas <span class="cnt" id="cnt-models">...</span></button>
         <button class="mode-tab" data-mode="catalog">All APIs (9 Depts) <span class="cnt" id="cnt-all">...</span></button>
+        <button class="mode-tab" data-mode="uncensored">🔓 Uncensored / Raw <span class="cnt" id="cnt-unc">...</span></button>
         <button class="mode-tab" data-mode="gateway">iishkoRouter Builder <span class="cnt" id="cnt-gw">0</span></button>
       </div>
       <div class="sub" id="verified">Loading live index...</div>
@@ -222,7 +223,7 @@
     <section class="section active" id="sec-models">
       <div class="controls">
         <div class="search-row">
-          <input id="mq" class="search-input" type="search" placeholder="Search by model, limit, or provider... (e.g. opus 5.6, astra, deepseek, gemini, qwen, kimi, flux, whisper, 1000 rpd)" autocomplete="off" />
+          <input id="mq" class="search-input" type="search" placeholder="Search by model, limit, or provider... (e.g. opus 5.6, astra, deepseek, gemini, qwen, dolphin, flux, whisper, 1000 rpd)" autocomplete="off" />
           <select id="m-sort">
             <option value="abuz">Sort: Highest Abuz Score (0–100)</option>
             <option value="default">Sort: Best Ranked</option>
@@ -240,6 +241,7 @@
           <button class="chip" data-f="nocard">No Card</button>
           <button class="chip" data-f="anthropic">Claude Code / Anthropic</button>
           <button class="chip" data-f="openai">OpenAI /v1</button>
+          <button class="chip" data-f="uncensored">🔓 Uncensored / Raw</button>
           <button class="chip" data-f="verified_models">Live /v1/models Verified</button>
           <button class="chip" data-f="daily">Daily Reset</button>
           <button class="chip" data-f="unlimited">Unlimited</button>
@@ -288,6 +290,34 @@
       <button id="more" class="btn load-more" style="display:none;">Load 60 more</button>
     </section>
 
+    <!-- ==================== MODE 2.5: UNCENSORED / RAW MODELS HUB ==================== -->
+    <section class="section" id="sec-uncensored">
+      <div class="panel-box" style="margin-bottom:16px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+          <div>
+            <div class="eyebrow">DEDICATED ZERO-REFUSAL · ABLITERATED · RAW OPEN-WEIGHTS ($0)</div>
+            <h2 style="font-size:20px;">🔓 Uncensored &amp; Raw Open-Weights Free APIs</h2>
+            <div class="sub" style="margin-top:4px;">Live HTTP-200 hosted APIs (Dolphin Venice 24B :free, Pollinations Keyless, Venice, Chutes, Nous Hermes, Mancer, Featherless, AI Horde, HF Router) + local Ollama abliterated recipes. Pre-wired into <code>iishkoRouter</code> as <code>auto/uncensored</code>.</div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn primary" onclick="loadPreset('uncensored'); document.querySelector('[data-mode=gateway]').click();">⚡ Build auto/uncensored Gateway</button>
+            <a class="btn" href="https://github.com/7shdcd77cb-ship-it/awesome-free-ai-apis/blob/main/guides/uncensored-free-models.md" target="_blank">Full Guide ↗</a>
+          </div>
+        </div>
+        <div class="search-row" style="margin-top:4px;margin-bottom:0;">
+          <input id="uq" class="search-input" type="search" placeholder="Filter uncensored models & providers (dolphin, venice, hermes, abliterated, keyless, ollama)..." oninput="renderUncensored()" />
+        </div>
+      </div>
+      <div class="grid" id="u-grid"></div>
+      <div class="panel-box" style="margin-top:16px;">
+        <div class="eyebrow">100% LOCAL &amp; UNLIMITED (OLLAMA / GGUF — ZERO CENSORSHIP, OFFLINE, $0)</div>
+        <pre>ollama run huihui_ai/qwen3-abliterated:8b                         # 6 GB VRAM · Fast coding &amp; general
+ollama run huihui_ai/deepseek-r1-abliterated:14b                  # 10 GB VRAM · Uncensored reasoning
+ollama run cognitivecomputations/dolphin-mistral-24b-venice-edition # 16 GB VRAM · Gold-standard 24B uncensored
+ollama run dolphin3                                               # 6 GB VRAM · Fast tool-capable instruct</pre>
+      </div>
+    </section>
+
     <!-- ==================== MODE 3: GATEWAY BUILDER ==================== -->
     <section class="section" id="sec-gateway">
       <div class="gw-layout">
@@ -301,6 +331,7 @@
             <button class="chip" onclick="loadPreset('keyless')">Preset: Keyless $0 Instant</button>
             <button class="chip" onclick="loadPreset('claudecode')">Preset: Claude Code Free</button>
             <button class="chip" onclick="loadPreset('coding')">Preset: Max Coding Waterfall</button>
+            <button class="chip" onclick="loadPreset('uncensored')">🔓 Preset: Uncensored / Raw</button>
             <button class="chip" onclick="loadPreset('frontier')">Preset: Frontier Multi-Model</button>
           </div>
           <div class="search-row" style="margin:0;">
@@ -373,7 +404,7 @@
     const catFlags = { top_abuz: false, no403: true, flagship: false, keyless: false, nocard: false, anthropic: false, openai: false };
 
     let modelEntries = [], filteredModels = [], shownModels = 50, activeFamily = 'all', modelView = 'table';
-    const mFlags = { top_abuz: false, no403: true, keyless: false, nocard: false, anthropic: false, openai: false, verified_models: false, daily: false, unlimited: false };
+    const mFlags = { top_abuz: false, no403: true, keyless: false, nocard: false, anthropic: false, openai: false, uncensored: false, verified_models: false, daily: false, unlimited: false };
 
     let byId = {};
     let gwStack = [];
@@ -382,6 +413,7 @@
     const $ = (s) => document.querySelector(s);
     const esc = (s) => String(s || '').replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
     const isBlockedStatus = (p) => p.audit_status === 'waf_403' || p.audit_status === 'api_401_needs_key';
+    const isUncensored = (p) => !!(p.uncensored || /uncensor|abliterat|dolphin|venice|hermes|chutes|arliai|mancer|featherless|aihorde|kobold|electronhub|pollinations/i.test(p._hay || ''));
     const scoreBadge = (p) => {
       const sc = typeof p.abuz_score === 'number' ? p.abuz_score : 55;
       const gr = p.abuz_grade || (sc >= 88 ? 'S' : sc >= 75 ? 'A' : sc >= 60 ? 'B' : sc >= 45 ? 'C' : 'D');
@@ -400,6 +432,7 @@
         btn.classList.add('active');
         $('#sec-' + btn.dataset.mode).classList.add('active');
         if (btn.dataset.mode === 'gateway') renderGateway();
+        if (btn.dataset.mode === 'uncensored') renderUncensored();
       };
     });
 
@@ -514,6 +547,10 @@
         $('#gw-strategy').value = 'smart-routing';
         const wanted = ['aclide', 'silvr-ai', 'grexlabs', 'openrouter', 'google-ai-studio-gemini-api', 'groq', 'github-models', 'free-ai-api'];
         chosen = wanted.map(id => byId[id]).filter(Boolean);
+      } else if (kind === 'uncensored') {
+        $('#gw-combo-name').value = 'auto/uncensored';
+        $('#gw-strategy').value = 'fallback';
+        chosen = allCatalog.filter(p => isUncensored(p) && p.api_base && !isBlockedStatus(p)).sort((a, b) => (b.abuz_score || 0) - (a.abuz_score || 0)).slice(0, 8);
       } else {
         $('#gw-combo-name').value = 'auto/frontier';
         $('#gw-strategy').value = 'cascade';
@@ -784,6 +821,7 @@
         if (mFlags.nocard && p.card_required) return false;
         if (mFlags.anthropic && !p.anthropic_compatible) return false;
         if (mFlags.openai && !p.openai_compatible) return false;
+        if (mFlags.uncensored && !isUncensored(p)) return false;
         if (mFlags.verified_models && !(p.api_models_count > 0)) return false;
         if (mFlags.daily && (p.quota || {}).reset !== 'daily') return false;
         if (mFlags.unlimited && (p.quota || {}).reset !== 'unlimited') return false;
@@ -1011,8 +1049,42 @@
         $('#verified').textContent = `v2.0 Honest Audit ${cData.verified_at || '2027-01-01'} · Daily Auto-Audit`;
       }
 
+      function renderUncensored() {
+        const q = ($('#uq') && $('#uq').value || '').trim().toLowerCase();
+        const items = allCatalog.filter(p => isUncensored(p) && !isBlockedStatus(p) && (!q || (p._hay || '').includes(q)))
+          .sort((a, b) => (b.abuz_score || 0) - (a.abuz_score || 0));
+        $('#cnt-unc').textContent = allCatalog.filter(p => isUncensored(p) && !isBlockedStatus(p)).length;
+        const grid = $('#u-grid');
+        if (!grid) return;
+        grid.innerHTML = items.map(p => {
+          const inGw = gwStack.some(x => x.id === p.id);
+          return `<article class="card">
+            <div class="card-head">
+              <div>
+                <a class="card-name" href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.name)}</a>
+                <div class="sub" style="margin-top:3px;">${esc(p.subcat)}${p.api_base ? ' · ' + esc(p.api_base) : ''}</div>
+              </div>
+              <div class="badges">
+                ${scoreBadge(p)}
+                ${p.signup === 'no_account' ? '<span class="badge inv">KEYLESS $0</span>' : '<span class="badge">NO CARD</span>'}
+              </div>
+            </div>
+            <div class="offer">${esc((p.free_offer || '').slice(0, 170))}</div>
+            <div class="card-foot">
+              <div class="sub">${(p.models || p.models_sample || []).slice(0, 3).map(m => esc(m)).join(' · ') || 'Raw open-weights'}</div>
+              <div style="display:flex;gap:6px;">
+                <button class="btn sm" onclick="openInspector('${esc(p.id)}')">Inspect</button>
+                ${(p.api_base || p.anthropic_base) ? `<button class="btn sm ${inGw ? 'primary' : ''}" onclick="addToGateway('${esc(p.id)}', this)">${inGw ? 'In Stack ✓' : '+ Gateway'}</button>` : ''}
+              </div>
+            </div>
+          </article>`;
+        }).join('') || '<div class="sub">No matching uncensored providers.</div>';
+      }
+      window.renderUncensored = renderUncensored;
+
       applyModels();
       applyCatalog();
+      renderUncensored();
       loadPreset('abuz');
     })();
   </script>

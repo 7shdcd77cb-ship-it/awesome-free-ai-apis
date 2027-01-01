@@ -2,14 +2,14 @@
 
 ## v2.0.0 (Catalog v3.3) — 2027-01-01
 
-- **Honest Deep Truth Validator v2 + `Abuz Score (0–100)` + [`TOP-FOR-ABUZ.md`](TOP-FOR-ABUZ.md):** Upgraded `scripts/truth_audit.py` to dual-probe landing `url` AND direct `api_base`, explicitly separating direct `200 OK JSON`, `403`/WAF, `401` key-gated endpoints, and local OSS repos; stamps deterministic `0–100` (`S/A/B/C/D`) scores on all `4,451` live services and builds `TOP-FOR-ABUZ.md` with zero `403`s.
+- **Honest Deep Truth Validator v2 + `Abuz Score (0–100)` + [`TOP-FOR-ABUZ.md`](TOP-FOR-ABUZ.md):** Upgraded `scripts/truth_audit.py` to dual-probe landing `url` AND direct `api_base`, explicitly separating direct `200 OK JSON`, `403`/WAF, `401` key-gated endpoints, and local OSS repos; stamps deterministic `0–100` (`S/A/B/C/D`) scores on all `4,482` live services and builds `TOP-FOR-ABUZ.md` with zero `403`s.
 - **`iishkoRouter` v2.0 ([`iishkorouter/`](iishkorouter/README.md)):** Full self-hosted free AI gateway with 204+ pre-wired providers, 7 combo strategies (`abuz-rank`, `fallback`, `smart-routing`, `cascade`, `fusion`, `swarm`, `round-robin`), Token Forge + 6h Reversible Context Compaction, tenant-isolated SQLite WAL cache, built-in `/mcp` JSON-RPC 2.0 server, 1-command CLI setup (`cli.py setup claude|opencode|codex|cursor|cline`), OmniRoute/9Router interop export, Obsidian Mission Control SPA, and silent monochrome Remotion demo (`assets/iishkorouter-preview.gif` + `docs/iishkorouter-demo.mp4`).
 - **24/7 Telegram Helper Bot ([`@Iishkorouterbot`](https://t.me/Iishkorouterbot)):** Interactive Top for Abuz 2.0, model & quota search, real-time URL/API auditor (`/check`), 1-tap router config generator, guides & personal SQLite favorites.
 - **Wave 5 Deep Research Expansion:** Added 250+ freshly verified HTTP-200 free APIs across Frontier LLMs, true 200-OK keyless endpoints, photo/video/voice/3D gen, AI coworkers, parsing/OCR/SERP, microVM sandboxes/GPUs, grants, remote MCPs, OSINT & viral OSS repos.
 
 ## v3.1.0 — 2027-01-01
 
-- **Free Photo, Image, Video, Audio, Music & 3D Expansion (`649` live entries):** Added 170+ verified zero-card image/FLUX generators, 4K upscalers, background removers, vector/SVG tools, video/voice/music/3D studios & [`guides/free-photo-and-media-gen.md`](guides/free-photo-and-media-gen.md).
+- **Free Photo, Image, Video, Audio, Music & 3D Expansion (`655` live entries):** Added 170+ verified zero-card image/FLUX generators, 4K upscalers, background removers, vector/SVG tools, video/voice/music/3D studios & [`guides/free-photo-and-media-gen.md`](guides/free-photo-and-media-gen.md).
 - **Daily Automatic Anti-BS Truth Auditor (`.github/workflows/checks.yml`):** Automated daily `04:00 UTC` GitHub Actions job runs `scripts/truth_audit.py --all --prune --stamp-scores --write-report`.
 
 ## v3.0.0 — 2027-01-01

@@ -3,7 +3,7 @@
 
 Live web search, Google/Bing SERP JSON, grounding APIs, and SEO/keyword data.
 
-**116 live-verified entries** · **115 no card** · **33 keyless** · Verified `2027-01-01`
+**118 live-verified entries** · **117 no card** · **33 keyless** · Verified `2027-01-01`
 
 [← 🔎 Parsing, Web Scraping, SERP, OCR & Proxies](README.md) · [🏠 Home](../../README.md) · [🇷🇺 Русская версия](../../README.ru.md) · [🔑 Flagships](../../providers/README.md)
 
@@ -127,6 +127,8 @@ Live web search, Google/Bing SERP JSON, grounding APIs, and SEO/keyword data.
 | **[Honeyb AI Search API](https://www.honeyb.ai/platform/api/pricing)** | 🎁 Trial | ✉️ Email | 1,000 free raw AI search answers ($1.10 starter credit) across standard AI answer engines & Google rank checks (or 200 answers on Claude, Perple… | 1,000 standard raw answers or 200 premium-engine answers from $1.10 starter credit; no subscription… | One-time $1.10 starter credit (not recurring monthly); enriched brand analytics endpoints cost more… |
 | **[Datafuel SERP & Scraping API](https://datafuel.ai/scraping/serp)** | 🎁 Trial | ✉️ Email | 1,000 free credits (valid 1 year, no card) across Google SERP API, Web Scraping, Crawl, and LLM Answer Scraper APIs plus MCP; failed or blocked… | 1,000 one-time credits valid 12 months (1 credit/base scrape or 10 credits/SERP page = 100 Google S… | Google SERP calls consume 10 credits per page (100 SERP queries from the 1,000-credit grant), while… |
 | **[Perplexity Telegram Bot (@askplexbot)](https://t.me/askplexbot)** | 🔁 Renewable | ✈️ Telegram | Official verified Perplexity AI real-time web search and cited answer engine directly inside Telegram. | Up to 5 free cited web search queries/day without a Perplexity subscription | Telegram chat interface only; higher daily limits require linking a paid Perplexity Pro account. |
+| **[Yep Search Platform](https://platform.yep.com)** | 🎁 Trial | ✉️ Email | Independent web search & RAG API by Yep with free developer quota | Independent web search & RAG API by Yep with free developer quota | — |
+| **[You.com API](https://api.you.com)** | 🎁 Trial | ✉️ Email | Free developer tier for live web search, RAG & news API | Free developer tier for live web search, RAG & news API | — |
 
 ---
 <sub>Maintained by <a href="https://t.me/AlStack">иишко (@AlStack)</a> · Found a broken link or changed limit? <a href="../../CONTRIBUTING.md">Open a PR or Issue</a>.</sub>

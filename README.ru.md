@@ -1,7 +1,7 @@
 <div align="center">
 
 <a href="https://7shdcd77cb-ship-it.github.io/awesome-free-ai-apis/demo.html">
-  <img alt="iishkoRouter v2.0 и Awesome Free AI APIs от иишко (@AlStack): 4,451 проверенных бесплатных AI API с Abuz Score (0-100)" src="assets/iishkorouter-preview.gif" width="100%">
+  <img alt="iishkoRouter v2.0 и Awesome Free AI APIs от иишко (@AlStack): 4,482 проверенных бесплатных AI API с Abuz Score (0-100)" src="assets/iishkorouter-preview.gif" width="100%">
 </a>
 
 <sub>▶ <a href="https://7shdcd77cb-ship-it.github.io/awesome-free-ai-apis/demo.html"><b>Смотреть HD MP4 (iishkoRouter + каталог, без звука)</b></a> &nbsp;·&nbsp; <a href="TOP-FOR-ABUZ.md"><b>🏆 Топ для абуза 2.0</b></a> &nbsp;·&nbsp; <a href="iishkorouter/README.md"><b>⚡ iishkoRouter v2.0</b></a> &nbsp;·&nbsp; <a href="https://t.me/Iishkorouterbot"><b>🤖 @Iishkorouterbot</b></a> &nbsp;·&nbsp; <a href="VERIFICATION.md">Честный аудит</a></sub>
@@ -9,12 +9,12 @@
 <br/><br/>
 
 [![Stars](https://img.shields.io/github/stars/7shdcd77cb-ship-it/awesome-free-ai-apis?style=flat-square&logo=github&labelColor=09090B&color=27272A)](https://github.com/7shdcd77cb-ship-it/awesome-free-ai-apis/stargazers)
-[![Verified Free](https://img.shields.io/badge/живых_API-4,451-09090B?style=flat-square&labelColor=18181B)](#-9-отделов--полный-каталог)
-[![No Card](https://img.shields.io/badge/без_карты-4,374-09090B?style=flat-square&labelColor=18181B)](providers/no-card.md)
+[![Verified Free](https://img.shields.io/badge/живых_API-4,482-09090B?style=flat-square&labelColor=18181B)](#-9-отделов--полный-каталог)
+[![No Card](https://img.shields.io/badge/без_карты-4,405-09090B?style=flat-square&labelColor=18181B)](providers/no-card.md)
 [![Keyless](https://img.shields.io/badge/без_ключа_$0-1,559-09090B?style=flat-square&labelColor=18181B)](providers/keyless.md)
 [![Top for Abuz 2.0](https://img.shields.io/badge/Abuz_Score-0--100-09090B?style=flat-square&labelColor=18181B)](TOP-FOR-ABUZ.md)
-[![Photo & Media](https://img.shields.io/badge/фото_и_медиа-649-09090B?style=flat-square&labelColor=18181B)](departments/04-multimodal-media/README.md)
-[![Parsing](https://img.shields.io/badge/парсинг_и_SERP-639-09090B?style=flat-square&labelColor=18181B)](departments/02-parsing-scraping-search/README.md)
+[![Photo & Media](https://img.shields.io/badge/фото_и_медиа-655-09090B?style=flat-square&labelColor=18181B)](departments/04-multimodal-media/README.md)
+[![Parsing](https://img.shields.io/badge/парсинг_и_SERP-643-09090B?style=flat-square&labelColor=18181B)](departments/02-parsing-scraping-search/README.md)
 [![Claude Code](https://img.shields.io/badge/Claude_Code-117-09090B?style=flat-square&labelColor=18181B)](providers/anthropic-compatible.md)
 [![Auto-Audit](https://img.shields.io/github/actions/workflow/status/7shdcd77cb-ship-it/awesome-free-ai-apis/checks.yml?branch=main&style=flat-square&label=авто--валидатор&labelColor=09090B&color=27272A&logo=github)](https://github.com/7shdcd77cb-ship-it/awesome-free-ai-apis/actions/workflows/checks.yml)
 
@@ -28,12 +28,11 @@
 <br/>
 
 **[🏆 Топ для абуза 2.0](TOP-FOR-ABUZ.md)** &nbsp;·&nbsp;
-**[⚡ iishkoRouter v2.0](iishkorouter/README.md)** &nbsp;·&nbsp;
+**[⚡ iishkoRouter v2.5](iishkorouter/README.md)** &nbsp;·&nbsp;
+**[🔌 MCP-сервер](mcp_server/README.md)** &nbsp;·&nbsp;
+**[🔓 Модели без цензуры](guides/uncensored-free-models.md)** &nbsp;·&nbsp;
 **[🤖 @Iishkorouterbot](https://t.me/Iishkorouterbot)** &nbsp;·&nbsp;
-**[🧠 Поиск по моделям и лимитам](https://7shdcd77cb-ship-it.github.io/awesome-free-ai-apis/)** &nbsp;·&nbsp;
-**[📂 9 отделов](#-9-отделов--полный-каталог)** &nbsp;·&nbsp;
-**[🎨 Фото и медиа (649)](guides/free-photo-and-media-gen.md)** &nbsp;·&nbsp;
-**[🔎 Парсинг (639)](guides/parsing-and-scraping-stack.md)** &nbsp;·&nbsp;
+**[🧠 Веб-поиск](https://7shdcd77cb-ship-it.github.io/awesome-free-ai-apis/)** &nbsp;·&nbsp;
 **[✅ Честный аудит v2](VERIFICATION.md)**
 
 <sub>⭐ Поставь звезду репозиторию, если база экономит тебе деньги на API и серверах · Собрано и проверяется каждый день командой <a href="https://t.me/AlStack"><b>иишко (@AlStack)</b></a></sub>
@@ -42,18 +41,26 @@
 
 ---
 
-## ⚡ Версия 2.0: `iishkoRouter`, честный `Abuz Score (0–100)`, `Топ для абуза 2.0` и `@Iishkorouterbot`
+## ⚡ Версия 2.5: `iishkoRouter`, `MCP-сервер`, `Пак для работы`, `Без цензуры` и `@Iishkorouterbot`
 
-Самая большая **честно прогнанная вживую база бесплатных AI, фото/видео-генераторов, парсинга, AI-сотрудников, песочниц, VPS/GPU, dev-утилит и грантов** — **`4,451` сервисов** (`4,374` без карты · `1,559` keyless `$0` · `117` под Claude Code). Теперь с **двухслойным валидатором v2** (без накрутки: честно ловит `403`/WAF и `401`, ставит каждому сайту **`Abuz Score 0–100`**), нашим локальным шлюзом **`iishkoRouter` v2.0** и ботом-помощником **`@Iishkorouterbot`**.
+Самая большая **честно прогнанная вживую база бесплатных AI, фото/видео-генераторов, парсинга, AI-сотрудников, моделей без цензуры, песочниц, VPS/GPU и грантов** — **`4,482` сервисов** (`4,405` без карты · `1,559` keyless `$0` · `117` под Claude Code). Теперь с **двухслойным валидатором v2** (`Abuz Score 0–100`), нашим локальным шлюзом **`iishkoRouter` v2.5**, **MCP-сервером для AI-агентов** и ботом-помощником **`@Iishkorouterbot`**.
 
 | Как пользоваться | Команда / ссылка |
 |---|---|
 | **🏆 Топ для абуза 2.0 (S/A-тир без 403)** | **[`TOP-FOR-ABUZ.md`](TOP-FOR-ABUZ.md)** — плотный рейтинг лучших живых сервисов по оценке `Abuz Score (0–100)`, все `403`/WAF и `401` выкинуты из топа |
-| **⚡ Свой локальный шлюз (`iishkoRouter` v2.0)** | `pip install -r iishkorouter/requirements.txt && python3 iishkorouter/server.py` — 204+ бесплатных провайдера, **7 стратегий комбо** (`abuz-rank`, `fallback`, `smart-routing`, `cascade`, `fusion`, `swarm`, `round-robin`), **Token Forge + обратимая компрессия контекста (6 ч)**, **встроенный `/mcp`**, **автонастройка CLI** (`python3 iishkorouter/cli.py setup claude`) и чёрная панель на `:20128` ([гайд](iishkorouter/README.md)) |
-| **🤖 Telegram-бот помощник (`@Iishkorouterbot`)** | **[t.me/Iishkorouterbot](https://t.me/Iishkorouterbot)** — Топ для абуза 2.0, поиск по моделям и лимитам, **живая проверка любого URL/API** (`/check <url>`), генератор конфигов под `iishkoRouter` / `OmniRoute` / `9Router`, гайды и избранное |
-| **🖤 Живой веб-поиск с `Abuz Score`** | **[7shdcd77cb-ship-it.github.io/awesome-free-ai-apis](https://7shdcd77cb-ship-it.github.io/awesome-free-ai-apis/)** — фильтр `Top for Abuz 2.0`, кнопка `Hide 403 / WAF`, сравнение RPM/RPD/кредитов и конструктор шлюзов в 1 клик |
-| **🔎 Поиск, валидация и экспорт из терминала** | `python3 scripts/find.py --model deepseek --sort abuz --no-403` &nbsp;·&nbsp; `python3 scripts/truth_audit.py --single https://api.groq.com` &nbsp;·&nbsp; `python3 scripts/find.py --model claude --export iishkorouter` (или `omniroute` / `9router`) |
-| **🤖 Для ИИ-агентов** | [`llms.txt`](llms.txt) &nbsp;·&nbsp; [`data/models_index.json`](data/models_index.json) &nbsp;·&nbsp; [`data/catalog.json`](data/catalog.json) &nbsp;·&nbsp; [`iishkorouter/presets.json`](iishkorouter/presets.json) |
+| **⚡ Свой локальный шлюз (`iishkoRouter` v2.5)** | `bash iishkorouter/install.sh` (или `python3 iishkorouter/cli.py start --open`) — **275+ провайдеров**, **8 комбо** (`auto/abuz`, `auto/coding`, `auto/uncensored`, `auto/keyless`, `cascade`, `fusion`, `swarm`), **Пак для работы за 5 мин**, **Token Savers** (`Compactor`, `Terse`, `YAGNI`), **алиасы моделей**, **A/B Lab**, **Per-Key Model ACL** и обсидиановый дашборд на `:20128` ([гайд](iishkorouter/README.md)) |
+| **🔌 MCP-сервер для агентов (Claude Code / Cursor)** | `claude mcp add iishko-abuz -- python3 mcp_server/iishko_mcp.py` — агент сам подберёт `$0` стек (`recommend_stack`, `build_starter_pack`, `find_abuz`, `live_validate_api`, `list_hf_spaces`) ([гайд](mcp_server/README.md)) |
+| **🔓 Модели без цензуры (`$0` + локально)** | **[`guides/uncensored-free-models.md`](guides/uncensored-free-models.md)** + отдельная вкладка **Без цензуры** в `iishkoRouter`, на сайте и в `@Iishkorouterbot` (`auto/uncensored` + Ollama abliterated) |
+| **🤖 Telegram-бот помощник (`@Iishkorouterbot`)** | **[t.me/Iishkorouterbot](https://t.me/Iishkorouterbot)** — `/match` подбор стека под тебя, `/pack` пак что регнуть в роутер, `/uncensored`, `/alerts` уведомления о новых абузах, `/check <url>` живой валидатор и 1-tap конфиги |
+| **🖤 Живой веб-поиск с `Abuz Score`** | **[7shdcd77cb-ship-it.github.io/awesome-free-ai-apis](https://7shdcd77cb-ship-it.github.io/awesome-free-ai-apis/)** — фильтр `Top for Abuz 2.0`, вкладка `🔓 Uncensored / Raw`, кнопка `Hide 403 / WAF`, сравнение RPM/RPD и экспорт |
+| **🤖 Для ИИ-агентов** | [`llms.txt`](llms.txt) &nbsp;·&nbsp; [`.mcp.json`](.mcp.json) &nbsp;·&nbsp; [`data/models_index.json`](data/models_index.json) &nbsp;·&nbsp; [`data/catalog.json`](data/catalog.json) &nbsp;·&nbsp; [`iishkorouter/presets.json`](iishkorouter/presets.json) |
+
+<details>
+<summary><b>🖥️ Превью: Дашборд iishkoRouter v2.5 (Obsidian Control Plane)</b></summary>
+
+<img alt="iishkoRouter v2.5 Obsidian Control Plane Dashboard" src="assets/iishkorouter-dashboard.png" width="100%">
+
+</details>
 
 ---
 
@@ -61,29 +68,29 @@
 
 | Что нужно прямо сейчас | Куда идти | Топ-находки внутри |
 |---|---|---|
-| 🧠 **Бесплатный LLM API (OpenAI / Claude Code)** | [Отдел LLM (606)](departments/01-llm-inference/README.md) · [Гайд Claude Code](guides/claude-code-with-free-models.md) | Opper (1 215), SilvR (`$3.50/день`), OpenRouter `:free`, Groq, Google AI Studio, Z.AI |
-| 🎨 **Фри фото-ген, видео, голос, музыка и 3D** | [Гайд по фото/медиа](guides/free-photo-and-media-gen.md) · [Отдел медиа (649)](departments/04-multimodal-media/README.md) | Qwen-Image, Raphael AI (FLUX), Veida AI, PixelAPI, WithoutBG, NoBG, Photopea, HeyGen |
-| 🔎 **Парсинг, SERP, OCR и прокси за `$0`** | [Гайд по парсингу](guides/parsing-and-scraping-stack.md) · [Отдел парсинга (639)](departments/02-parsing-scraping-search/README.md) | Keenable (100K/мес), FreeSERP, url2md, Crawl4AI, ScrapingAnt, TextIn OCR, StructOCR |
-| 🧑‍💻 **AI-сотрудники типа Viktor (`$100` без карты)** | [Гайд по AI-сотрудникам](guides/autonomous-ai-coworkers.md) · [Отдел агентов (262)](departments/03-coding-agents-ide/README.md) | Viktor (`$100`), Dash (`$100`), Appy.AI (`$100`), Tray.ai (`$100`), Siteglade (3 ПК), Gemini CLI |
-| 🖥️ **Бесплатные песочницы, Linux VPS и GPU** | [Отдел Compute (354)](departments/05-compute-vps-sandboxes/README.md) | Vercel Sandbox, Docker Sandboxes (`$50`), WarpBuild (`$50`), Momentic (`$50/мес`), Oracle Free |
-| 🛠️ **Аналитика, формы, PDF, иконки, БД и MCP** | [Отдел Backend (647)](departments/07-backend-data-infra/README.md) | Cloudflare D1, Remote MCPs, Descope, PropelAuth, Clarity, Tally, BentoPDF, VERT.sh |
+| 🧠 **Бесплатный LLM API (OpenAI / Claude Code)** | [Отдел LLM (621)](departments/01-llm-inference/README.md) · [Гайд Claude Code](guides/claude-code-with-free-models.md) | Opper (1 215), SilvR (`$3.50/день`), OpenRouter `:free`, Groq, Google AI Studio, Z.AI |
+| 🎨 **Фри фото-ген, видео, голос, музыка и 3D** | [Гайд по фото/медиа](guides/free-photo-and-media-gen.md) · [Отдел медиа (655)](departments/04-multimodal-media/README.md) | Qwen-Image, Raphael AI (FLUX), Veida AI, PixelAPI, WithoutBG, NoBG, Photopea, HeyGen |
+| 🔎 **Парсинг, SERP, OCR и прокси за `$0`** | [Гайд по парсингу](guides/parsing-and-scraping-stack.md) · [Отдел парсинга (643)](departments/02-parsing-scraping-search/README.md) | Keenable (100K/мес), FreeSERP, url2md, Crawl4AI, ScrapingAnt, TextIn OCR, StructOCR |
+| 🧑‍💻 **AI-сотрудники типа Viktor (`$100` без карты)** | [Гайд по AI-сотрудникам](guides/autonomous-ai-coworkers.md) · [Отдел агентов (265)](departments/03-coding-agents-ide/README.md) | Viktor (`$100`), Dash (`$100`), Appy.AI (`$100`), Tray.ai (`$100`), Siteglade (3 ПК), Gemini CLI |
+| 🖥️ **Бесплатные песочницы, Linux VPS и GPU** | [Отдел Compute (355)](departments/05-compute-vps-sandboxes/README.md) | Vercel Sandbox, Docker Sandboxes (`$50`), WarpBuild (`$50`), Momentic (`$50/мес`), Oracle Free |
+| 🛠️ **Аналитика, формы, PDF, иконки, БД и MCP** | [Отдел Backend (649)](departments/07-backend-data-infra/README.md) | Cloudflare D1, Remote MCPs, Descope, PropelAuth, Clarity, Tally, BentoPDF, VERT.sh |
 | 🌍 **Keyless финансы, OSINT, наука и госданные** | [Отдел данных (643)](departments/08-public-data-osint-finance/README.md) | DBnomics (800M), GoPlus, RugCheck, Ransomware.live, CVE.org, Envio HyperSync, DefiLlama |
 | 🏛️ **Кредитные бандлы без карты и гранты** | [Отдел грантов (155)](departments/06-cloud-credits-and-grants/README.md) | Wafer (`$10K`), Router by Ramp (`$500`), Intercom, Framer, Prototype Fund, Bpifrance |
 | 🔓 **Локальные движки и Self-Hosted OSS** | [Отдел OSS (496)](departments/09-local-and-selfhosted-oss/README.md) | `iishkoRouter`, Strata, Paperclip, World Monitor, MemPalace, Obscura, PageIndex, Open WebUI |
 
 ---
 
-## 📂 9 отделов — полный каталог (4,451 проверенных записей)
+## 📂 9 отделов — полный каталог (4,482 проверенных записей)
 
 | Отдел | Живых | Без карты | Keyless | Подразделы внутри папки |
 |---|---:|---:|---:|---|
-| **[🧠 LLM API и мультимодельные шлюзы](departments/01-llm-inference/README.md)** | **606** | 592 | 38 | [Keyless и постоянные бесплатные LLM API](departments/01-llm-inference/keyless-and-permanent.md) · [Обновляемые кредиты и мультимодельные роутеры](departments/01-llm-inference/renewable-and-gateways.md) · [Стартовые триалы и региональные AI-облака](departments/01-llm-inference/trials-and-regional.md) · [Эмбеддинги](departments/01-llm-inference/embeddings-and-rerank.md) |
-| **[🔎 Парсинг, скрапинг, SERP, OCR и прокси](departments/02-parsing-scraping-search/README.md)** | **639** | 631 | 219 | [AI-поиск](departments/02-parsing-scraping-search/ai-search-and-serp.md) · [Скраперы](departments/02-parsing-scraping-search/scrapers-and-headless.md) · [Парсинг PDF](departments/02-parsing-scraping-search/pdf-ocr-and-documents.md) · [Соцсети](departments/02-parsing-scraping-search/social-news-and-feeds.md) · [Бесплатные прокси](departments/02-parsing-scraping-search/proxies-and-unblockers.md) |
-| **[💻 Кодинг-агенты, AI-сотрудники (типа Viktor), CLI и IDE](departments/03-coding-agents-ide/README.md)** | **262** | 250 | 60 | [Терминальные и CLI кодинг-агенты](departments/03-coding-agents-ide/cli-and-terminal.md) · [AI-IDE](departments/03-coding-agents-ide/ides-and-editors.md) · [AI-сотрудники (типа Viktor)](departments/03-coding-agents-ide/app-builders-and-review.md) |
-| **[🎨 Мультимодалка (Аудио, Картинки, Видео и 3D)](departments/04-multimodal-media/README.md)** | **649** | 644 | 159 | [Аудио](departments/04-multimodal-media/audio-tts-stt-music.md) · [Генерация картинок](departments/04-multimodal-media/image-and-vision.md) · [Генерация видео](departments/04-multimodal-media/video-and-3d.md) |
-| **[🖥️ Вычисления, песочницы, VPS и GPU-облака](departments/05-compute-vps-sandboxes/README.md)** | **354** | 337 | 44 | [Песочницы для агентов](departments/05-compute-vps-sandboxes/agent-sandboxes-microvms.md) · [Бесплатные VPS](departments/05-compute-vps-sandboxes/free-vps-and-paas.md) · [Бесплатные GPU](departments/05-compute-vps-sandboxes/gpu-and-serverless-compute.md) |
+| **[🧠 LLM API и мультимодельные шлюзы](departments/01-llm-inference/README.md)** | **621** | 607 | 38 | [Keyless и постоянные бесплатные LLM API](departments/01-llm-inference/keyless-and-permanent.md) · [Обновляемые кредиты и мультимодельные роутеры](departments/01-llm-inference/renewable-and-gateways.md) · [Стартовые триалы и региональные AI-облака](departments/01-llm-inference/trials-and-regional.md) · [Эмбеддинги](departments/01-llm-inference/embeddings-and-rerank.md) |
+| **[🔎 Парсинг, скрапинг, SERP, OCR и прокси](departments/02-parsing-scraping-search/README.md)** | **643** | 635 | 219 | [AI-поиск](departments/02-parsing-scraping-search/ai-search-and-serp.md) · [Скраперы](departments/02-parsing-scraping-search/scrapers-and-headless.md) · [Парсинг PDF](departments/02-parsing-scraping-search/pdf-ocr-and-documents.md) · [Соцсети](departments/02-parsing-scraping-search/social-news-and-feeds.md) · [Бесплатные прокси](departments/02-parsing-scraping-search/proxies-and-unblockers.md) |
+| **[💻 Кодинг-агенты, AI-сотрудники (типа Viktor), CLI и IDE](departments/03-coding-agents-ide/README.md)** | **265** | 253 | 60 | [Терминальные и CLI кодинг-агенты](departments/03-coding-agents-ide/cli-and-terminal.md) · [AI-IDE](departments/03-coding-agents-ide/ides-and-editors.md) · [AI-сотрудники (типа Viktor)](departments/03-coding-agents-ide/app-builders-and-review.md) |
+| **[🎨 Мультимодалка (Аудио, Картинки, Видео и 3D)](departments/04-multimodal-media/README.md)** | **655** | 650 | 159 | [Аудио](departments/04-multimodal-media/audio-tts-stt-music.md) · [Генерация картинок](departments/04-multimodal-media/image-and-vision.md) · [Генерация видео](departments/04-multimodal-media/video-and-3d.md) |
+| **[🖥️ Вычисления, песочницы, VPS и GPU-облака](departments/05-compute-vps-sandboxes/README.md)** | **355** | 338 | 44 | [Песочницы для агентов](departments/05-compute-vps-sandboxes/agent-sandboxes-microvms.md) · [Бесплатные VPS](departments/05-compute-vps-sandboxes/free-vps-and-paas.md) · [Бесплатные GPU](departments/05-compute-vps-sandboxes/gpu-and-serverless-compute.md) |
 | **[🏛️ Триал-бандлы без карты и гранты ($1K–$150K)](departments/06-cloud-credits-and-grants/README.md)** | **155** | 139 | 0 | [Кредитные бандлы и облачные триалы без карты](departments/06-cloud-credits-and-grants/nocard-credit-bundles.md) · [Гранты для стартапов](departments/06-cloud-credits-and-grants/startup-oss-research-grants.md) |
-| **[🛠️ Бэкенд, БД, векторки, Auth, почта и MCP](departments/07-backend-data-infra/README.md)** | **647** | 643 | 98 | [Serverless БД](departments/07-backend-data-infra/databases-and-vectors.md) · [Почта](departments/07-backend-data-infra/email-auth-and-messaging.md) · [Объектное хранилище](departments/07-backend-data-infra/storage-cdn-and-edge.md) · [Hosted MCP](departments/07-backend-data-infra/monitoring-mcp-and-utils.md) |
+| **[🛠️ Бэкенд, БД, векторки, Auth, почта и MCP](departments/07-backend-data-infra/README.md)** | **649** | 645 | 98 | [Serverless БД](departments/07-backend-data-infra/databases-and-vectors.md) · [Почта](departments/07-backend-data-infra/email-auth-and-messaging.md) · [Объектное хранилище](departments/07-backend-data-infra/storage-cdn-and-edge.md) · [Hosted MCP](departments/07-backend-data-infra/monitoring-mcp-and-utils.md) |
 | **[🌍 Открытые данные, финансы, крипта, карты, наука и OSINT](departments/08-public-data-osint-finance/README.md)** | **643** | 642 | 445 | [Крипта](departments/08-public-data-osint-finance/finance-crypto-and-markets.md) · [Карты](departments/08-public-data-osint-finance/geo-maps-weather-and-osint.md) · [Наука](departments/08-public-data-osint-finance/academic-science-and-gov.md) · [Каталоги API](departments/08-public-data-osint-finance/directories-and-trackers.md) |
 | **[🔓 Локальные движки и Self-Hosted OSS шлюзы/парсеры](departments/09-local-and-selfhosted-oss/README.md)** | **496** | 496 | 496 | [Локальные серверы LLM](departments/09-local-and-selfhosted-oss/local-runners.md) · [OSS-роутеры](departments/09-local-and-selfhosted-oss/oss-gateways-and-tools.md) |
 
@@ -141,7 +148,7 @@
 
 </details>
 
-### Обновляемые кредиты и шлюзы (Топ-10 из 55)
+### Обновляемые кредиты и шлюзы (Топ-10 из 56)
 
 | Сервис | Что дают бесплатно | Лимиты | Вход | OpenAI | Anthropic |
 |---|---|---|---|---|---|
@@ -157,7 +164,7 @@
 | **[Calibrated Agents (Ground)](providers/calibrated-agents-ground.md)** | Free daily RAG hallucination detection API returning calibrated scores, sentence/claim contradiction reasons, sour… | 1,000,000 tokens checked/day per organization (resets 00:00 UTC, shared… | ✉️ Почта | ✅ | — |
 
 <details>
-<summary><b>Показать ещё 45 обновляемых шлюзов и триалов…</b></summary>
+<summary><b>Показать ещё 46 обновляемых шлюзов и триалов…</b></summary>
 
 | Сервис | Что дают бесплатно | Лимиты | Вход | OpenAI | Anthropic |
 |---|---|---|---|---|---|
@@ -206,10 +213,11 @@
 | **[One AI API Key](providers/one-ai-api-key.md)** | $10 стартового бонуса при регистрации плюс 19 бесплатных `:free` моделей с общей квотой 100 API-запросов и 5 млн т… | 100 API req/day & 5M tokens/day across 19 `:free` models (resets 00:00… | 🔑 OAuth | ✅ | ✅ |
 | **[Dots API (Xiaohongshu Dots Studio)](providers/dots-api-xiaohongshu.md)** | Официальное APAC API от Xiaohongshu Dots Studio (`dots3-note-prev`, контекст 512K): полностью бесплатно в превью с… | 60 RPM & 1,500,000 TPM per API key; 512K token context window | ✉️ Почта | ✅ | ✅ |
 | **[Batchrate](providers/batchrate-ai.md)** | 10 000 000 бесплатных токенов после подтверждения почты (без карты, бессрочно) для асинхронного OpenAI-совместимог… | 10M one-time free tokens (never expires); async 24h batch completion wi… | ✉️ Почта | ✅ | — |
+| **[Chutes AI](providers/chutes-ai.md)** | Decentralized Bittensor serverless raw open-weights (DeepSeek V3/R1, Hermes, Dolphin — free dev tier) | Decentralized Bittensor serverless raw open-weights (DeepSeek V3/R1, He… | ✉️ Почта | ✅ | — |
 
 </details>
 
-<sub>Полный рейтинг по **`Abuz Score (0–100)`** лежит в [`TOP-FOR-ABUZ.md`](TOP-FOR-ABUZ.md), все **321 карточек флагманов** с примерами кода — в [`providers/README.md`](providers/README.md).</sub>
+<sub>Полный рейтинг по **`Abuz Score (0–100)`** лежит в [`TOP-FOR-ABUZ.md`](TOP-FOR-ABUZ.md), все **322 карточек флагманов** с примерами кода — в [`providers/README.md`](providers/README.md).</sub>
 
 ---
 

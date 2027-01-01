@@ -1,7 +1,7 @@
 {
   "department": "05-compute-vps-sandboxes",
   "verified_at": "2027-01-01",
-  "count": 354,
+  "count": 355,
   "providers": [
     {
       "name": "Droneship",
@@ -9934,6 +9934,35 @@
       "audit_status": "verified",
       "api_probe_status": "",
       "latency_ms": 1100
+    },
+    {
+      "id": "flex-ai",
+      "name": "Flex AI",
+      "url": "https://flex.ai",
+      "api_base": "",
+      "department": "05-compute-vps-sandboxes",
+      "subcat": "gpu-and-serverless-compute",
+      "signup": "email",
+      "no_card": true,
+      "tier": "trial",
+      "free_offer": "Free AI compute / GPU inference starter tier",
+      "quota_summary": "Free AI compute / GPU inference starter tier",
+      "models": [],
+      "openai_compatible": false,
+      "anthropic_compatible": false,
+      "audit_status": "verified_200",
+      "http_status": 200,
+      "latency_ms": 78,
+      "abuz_score": 76,
+      "abuz_grade": "A",
+      "verified_at": "2027-01-01",
+      "card_required": false,
+      "models_sample": [],
+      "limits": "Free AI compute / GPU inference starter tier",
+      "free_offer_ru": "Free AI compute / GPU inference starter tier",
+      "anthropic_base": "",
+      "caveat": "",
+      "flagship": false
     }
   ]
 }

@@ -3,7 +3,7 @@
 
 Turn complex PDFs, scanned invoices, charts, and office docs into clean RAG-ready JSON/Markdown.
 
-**96 live-verified entries** · **93 no card** · **28 keyless** · Verified `2027-01-01`
+**97 live-verified entries** · **94 no card** · **28 keyless** · Verified `2027-01-01`
 
 [← 🔎 Parsing, Web Scraping, SERP, OCR & Proxies](README.md) · [🏠 Home](../../README.md) · [🇷🇺 Русская версия](../../README.ru.md) · [🔑 Flagships](../../providers/README.md)
 
@@ -107,6 +107,7 @@ Turn complex PDFs, scanned invoices, charts, and office docs into clean RAG-read
 | **[PDF Bot (@pdfbot)](https://t.me/pdfbot)** | 🟢 Permanent | ✈️ Telegram | Free all-in-one Telegram PDF toolkit (14K+ MAU): add OCR text layer, extract text/images, merge, split, compress, encrypt, watermark, and conver… | Free unlimited basic PDF & OCR operations within Telegram Bot API file size limits (20 MB) | Bounded by standard Telegram bot upload size (20 MB); interactive Telegram bot only. |
 | **[PDF Toolkit (@PDFSmithBot)](https://t.me/PDFSmithBot)** | 🔁 Renewable | ✈️ Telegram | Privacy-focused Telegram PDF bot to compress, merge, split, rotate PDFs, and convert images into PDF with zero server file retention. | Free daily quota per Telegram account; files deleted immediately after processing | Daily operation cap on Free tier; English, Spanish, and Russian UI. |
 | **[IMG2TEXT OCR Bot (@IMG2TEXTBot)](https://t.me/IMG2TEXTBot)** | 🟢 Permanent | ✈️ Telegram | Free instant Optical Character Recognition (OCR) Telegram bot that extracts clean text from sent photos and screenshots in DMs and group chats. | Free unlimited casual OCR usage in DMs & groups, no registration or card | Optimized for printed text images rather than dense multi-page scanned PDFs or handwriting. |
+| **[VLM Run](https://vlm.run)** | 🎁 Trial | ✉️ Email | Free visual & document structured extraction API credits (no card) | Free visual & document structured extraction API credits (no card) | — |
 
 ---
 <sub>Maintained by <a href="https://t.me/AlStack">иишко (@AlStack)</a> · Found a broken link or changed limit? <a href="../../CONTRIBUTING.md">Open a PR or Issue</a>.</sub>

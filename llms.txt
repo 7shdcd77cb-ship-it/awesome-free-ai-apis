@@ -1,5 +1,5 @@
 # Awesome Free AI & Dev APIs v2.0 (by иишко / @AlStack)
-> 4,451 live-verified free AI APIs, web scrapers, SERP, OCR, coding agents, sandboxes, free VPS/GPU, backend infra, public datasets, and OSS tools with deterministic Abuz Score (0-100) and self-hosted iishkoRouter v2.0 (verified 2027-01-01).
+> 4,482 live-verified free AI APIs, web scrapers, SERP, OCR, coding agents, sandboxes, free VPS/GPU, backend infra, public datasets, and OSS tools with deterministic Abuz Score (0-100) and self-hosted iishkoRouter v2.0 (verified 2027-01-01).
 
 ## Machine-Readable Data & Tools
 - Top for Abuz 2.0 leaderboard (S/A-tier, zero 403): TOP-FOR-ABUZ.md
@@ -12,33 +12,33 @@
 - 24/7 Telegram helper bot: https://t.me/Iishkorouterbot
 
 ## 9 Departments
-- departments/01-llm-inference/README.md: 🧠 LLM Inference & Multi-Model Gateways (606 entries) — OpenAI & Anthropic-compatible inference APIs, keyless endpoints, `:free` routers, permanent free tiers, and embeddings.
+- departments/01-llm-inference/README.md: 🧠 LLM Inference & Multi-Model Gateways (621 entries) — OpenAI & Anthropic-compatible inference APIs, keyless endpoints, `:free` routers, permanent free tiers, and embeddings.
   - departments/01-llm-inference/keyless-and-permanent.md: Keyless & Permanent Free LLM APIs
   - departments/01-llm-inference/renewable-and-gateways.md: Renewable Credits & Multi-Model Gateways
   - departments/01-llm-inference/trials-and-regional.md: Trial Credits & Sovereign / Regional Clouds
   - departments/01-llm-inference/embeddings-and-rerank.md: Embeddings, Rerankers & Moderation
-- departments/02-parsing-scraping-search/README.md: 🔎 Parsing, Web Scraping, SERP, OCR & Proxies (639 entries) — Everything needed for $0 web data pipelines: AI search, SERP JSON, anti-bot scrapers, headless browsers, PDF/OCR, social feeds, proxies & WHOIS/DNS.
+- departments/02-parsing-scraping-search/README.md: 🔎 Parsing, Web Scraping, SERP, OCR & Proxies (643 entries) — Everything needed for $0 web data pipelines: AI search, SERP JSON, anti-bot scrapers, headless browsers, PDF/OCR, social feeds, proxies & WHOIS/DNS.
   - departments/02-parsing-scraping-search/ai-search-and-serp.md: AI Web Search, Grounding & SERP APIs
   - departments/02-parsing-scraping-search/scrapers-and-headless.md: Web Scrapers, Anti-Bot & Headless Browsers
   - departments/02-parsing-scraping-search/pdf-ocr-and-documents.md: PDF, OCR, Tables & Document Parsing
   - departments/02-parsing-scraping-search/social-news-and-feeds.md: Social, News, Jobs, Transcripts & RSS APIs
   - departments/02-parsing-scraping-search/proxies-and-unblockers.md: Free Proxies, Tunnels, IP, DNS & WHOIS
-- departments/03-coding-agents-ide/README.md: 💻 Coding Agents, AI Coworkers, CLIs & IDEs (262 entries) — Autonomous cloud-computer AI coworkers ($50–$100 free credits), terminal coding agents, AI IDEs, app builders & PR review bots.
+- departments/03-coding-agents-ide/README.md: 💻 Coding Agents, AI Coworkers, CLIs & IDEs (265 entries) — Autonomous cloud-computer AI coworkers ($50–$100 free credits), terminal coding agents, AI IDEs, app builders & PR review bots.
   - departments/03-coding-agents-ide/cli-and-terminal.md: Terminal & CLI Coding Agents
   - departments/03-coding-agents-ide/ides-and-editors.md: AI IDEs, Editors & Autocomplete Extensions
   - departments/03-coding-agents-ide/app-builders-and-review.md: AI Coworkers, App Builders & PR Review
-- departments/04-multimodal-media/README.md: 🎨 Multimodal Media (Audio, Image, Video & 3D) (649 entries) — Speech-to-text, expressive TTS, voice agents, music, FLUX/SDXL image generation, vision, video synthesis, avatars & 3D models.
+- departments/04-multimodal-media/README.md: 🎨 Multimodal Media (Audio, Image, Video & 3D) (655 entries) — Speech-to-text, expressive TTS, voice agents, music, FLUX/SDXL image generation, vision, video synthesis, avatars & 3D models.
   - departments/04-multimodal-media/audio-tts-stt-music.md: Audio, TTS, STT, Voice Agents & Music
   - departments/04-multimodal-media/image-and-vision.md: Image Generation, Upscalers, Vision & Stock
   - departments/04-multimodal-media/video-and-3d.md: Video Generation, Lip-Sync, Avatars & 3D
-- departments/05-compute-vps-sandboxes/README.md: 🖥️ Compute, Agent Sandboxes, VPS & GPU Cloud (354 entries) — Isolated Firecracker/Docker sandboxes for AI agents, cloud browsers, always-free VPS/PaaS hosting, and free GPU notebooks/serverless.
+- departments/05-compute-vps-sandboxes/README.md: 🖥️ Compute, Agent Sandboxes, VPS & GPU Cloud (355 entries) — Isolated Firecracker/Docker sandboxes for AI agents, cloud browsers, always-free VPS/PaaS hosting, and free GPU notebooks/serverless.
   - departments/05-compute-vps-sandboxes/agent-sandboxes-microvms.md: Agent Sandboxes, MicroVMs & Computer-Use
   - departments/05-compute-vps-sandboxes/free-vps-and-paas.md: Always-Free VPS, Docker PaaS & Edge Hosting
   - departments/05-compute-vps-sandboxes/gpu-and-serverless-compute.md: Free GPUs, Notebooks & Serverless Compute
 - departments/06-cloud-credits-and-grants/README.md: 🏛️ No-Card Credit Bundles, Startup & OSS Grants (155 entries) — High-value $25–$500 no-card starter credit bundles plus $1,000–$150,000 official startup, open-source, student & research grants.
   - departments/06-cloud-credits-and-grants/nocard-credit-bundles.md: No-Card Credit Bundles & Cloud Trials
   - departments/06-cloud-credits-and-grants/startup-oss-research-grants.md: Startup, OSS, Student & Research Grants
-- departments/07-backend-data-infra/README.md: 🛠️ Backend, Databases, Vector DBs, Auth, Mail & MCP (647 entries) — Serverless Postgres/SQLite/Redis, vector databases, AI agent memory, transactional email, auth, object storage, observability & remote MCP.
+- departments/07-backend-data-infra/README.md: 🛠️ Backend, Databases, Vector DBs, Auth, Mail & MCP (649 entries) — Serverless Postgres/SQLite/Redis, vector databases, AI agent memory, transactional email, auth, object storage, observability & remote MCP.
   - departments/07-backend-data-infra/databases-and-vectors.md: Serverless SQL/NoSQL, Vector DBs & AI Memory
   - departments/07-backend-data-infra/email-auth-and-messaging.md: Email, Inbound Mail, Auth, SMS & Realtime
   - departments/07-backend-data-infra/storage-cdn-and-edge.md: Object Storage, CDN, DNS, SSL & Media Pipelines
@@ -374,3 +374,4 @@
 - OpenViking (https://github.com/volcengine/OpenViking) | abuz_score=72/B: Self-evolving open-source context database for AI agents by Volcengine unifying long-term agent memory, knowledge RAG & reusable skills behind a single filesystem abstraction [dept=09-local-and-selfhosted-oss, card=False, signup=no_account]
 - Langfuse (Self-Hosted OSS) (https://github.com/langfuse/langfuse) | abuz_score=79/A: Self-hostable open-source AI engineering platform combining OpenTelemetry LLM observability & agent tracing, prompt/skill management, automated evals & AI Gateway via Docker Compose or Helm [dept=09-local-and-selfhosted-oss, card=False, signup=no_account]
 - Zvec (https://github.com/alibaba/zvec) | abuz_score=72/B: Lightweight, lightning-fast open-source in-process vector database by Alibaba designed for embedded RAG, semantic search & local AI agent memory with zero external database server overhead [dept=09-local-and-selfhosted-oss, card=False, signup=no_account]
+- Chutes AI (https://chutes.ai) | base_url=https://llm.chutes.ai/v1 | abuz_score=86/A: Decentralized Bittensor serverless raw open-weights (DeepSeek V3/R1, Hermes, Dolphin — free dev tier) [dept=01-llm-inference, card=False, signup=email]

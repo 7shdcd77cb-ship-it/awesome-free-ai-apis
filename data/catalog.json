@@ -1,6 +1,6 @@
 {
   "verified_at": "2027-01-01",
-  "total": 4451,
+  "total": 4482,
   "providers": [
     {
       "name": "Scrapling",
@@ -3348,7 +3348,8 @@
       "audit_status": "verified",
       "api_probe_status": "api_200_json",
       "latency_ms": 1431,
-      "api_models_count": 489
+      "api_models_count": 489,
+      "uncensored": true
     },
     {
       "name": "OrcaRouter",
@@ -4473,7 +4474,8 @@
       "audit_status": "verified",
       "api_probe_status": "api_200_json",
       "latency_ms": 1269,
-      "api_models_count": 14
+      "api_models_count": 14,
+      "uncensored": true
     },
     {
       "name": "Tally",
@@ -9059,7 +9061,12 @@
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2242
+      "latency_ms": 2242,
+      "uncensored": true,
+      "tags": [
+        "uncensored",
+        "abliterated"
+      ]
     },
     {
       "name": "Nscale Serverless Inference",
@@ -9647,7 +9654,8 @@
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2142
+      "latency_ms": 2142,
+      "uncensored": true
     },
     {
       "name": "Pollo AI",
@@ -12319,7 +12327,8 @@
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2345
+      "latency_ms": 2345,
+      "uncensored": true
     },
     {
       "name": "OpenCode (OSS)",
@@ -12559,7 +12568,8 @@
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2383
+      "latency_ms": 2383,
+      "uncensored": true
     },
     {
       "name": "prompts.chat (Open-Source AI Prompt Library, CLI & MCP Server)",
@@ -12619,7 +12629,8 @@
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2220
+      "latency_ms": 2220,
+      "uncensored": true
     },
     {
       "name": "claude-code",
@@ -12709,7 +12720,8 @@
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 1935
+      "latency_ms": 1935,
+      "uncensored": true
     },
     {
       "name": "free-for.dev (Master Directory of Free Dev & Cloud APIs)",
@@ -12769,7 +12781,8 @@
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2223
+      "latency_ms": 2223,
+      "uncensored": true
     },
     {
       "name": "openai/codex",
@@ -13129,7 +13142,8 @@
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2145
+      "latency_ms": 2145,
+      "uncensored": true
     },
     {
       "name": "Awesome MCP Servers",
@@ -13489,7 +13503,8 @@
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2583
+      "latency_ms": 2583,
+      "uncensored": true
     },
     {
       "name": "Unsloth (2x Faster, 70% Less VRAM Open-Source LLM/VLM Fine-Tuning)",
@@ -13519,7 +13534,8 @@
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2199
+      "latency_ms": 2199,
+      "uncensored": true
     },
     {
       "name": "usestrix/strix",
@@ -13999,7 +14015,8 @@
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 1287
+      "latency_ms": 1287,
+      "uncensored": true
     },
     {
       "name": "Chrome DevTools MCP",
@@ -14239,7 +14256,8 @@
       "abuz_grade": "C",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 5155
+      "latency_ms": 5155,
+      "uncensored": true
     },
     {
       "name": "New-API",
@@ -14419,7 +14437,8 @@
       "abuz_grade": "C",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 6631
+      "latency_ms": 6631,
+      "uncensored": true
     },
     {
       "name": "Paperless-ngx (Self-Hosted OCR Document Management & Archival API)",
@@ -14509,7 +14528,8 @@
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 1985
+      "latency_ms": 1985,
+      "uncensored": true
     },
     {
       "name": "freefall",
@@ -14989,7 +15009,8 @@
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2219
+      "latency_ms": 2219,
+      "uncensored": true
     },
     {
       "name": "Marker",
@@ -15199,7 +15220,8 @@
       "abuz_grade": "C",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 8080
+      "latency_ms": 8080,
+      "uncensored": true
     },
     {
       "name": "Vane (formerly Perplexica)",
@@ -15229,7 +15251,8 @@
       "abuz_grade": "C",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 8820
+      "latency_ms": 8820,
+      "uncensored": true
     },
     {
       "name": "Anthropic-Cybersecurity-Skills",
@@ -15409,7 +15432,8 @@
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 1455
+      "latency_ms": 1455,
+      "uncensored": true
     },
     {
       "name": "Web-Check (All-in-One OSINT Website & Domain Analyzer)",
@@ -15829,7 +15853,8 @@
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 3133
+      "latency_ms": 3133,
+      "uncensored": true
     },
     {
       "name": "SkillSpector",
@@ -18139,7 +18164,8 @@
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 1689
+      "latency_ms": 1689,
+      "uncensored": true
     },
     {
       "name": "Instaloader (Instagram Data & Media Extractor)",
@@ -18589,7 +18615,8 @@
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 1913
+      "latency_ms": 1913,
+      "uncensored": true
     },
     {
       "name": "jason5ng32/MyIP",
@@ -20209,7 +20236,8 @@
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2022
+      "latency_ms": 2022,
+      "uncensored": true
     },
     {
       "name": "curl_cffi",
@@ -21139,7 +21167,8 @@
       "abuz_grade": "C",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 8964
+      "latency_ms": 8964,
+      "uncensored": true
     },
     {
       "name": "kevoreilly/CAPEv2",
@@ -22069,7 +22098,8 @@
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 702
+      "latency_ms": 702,
+      "uncensored": true
     },
     {
       "name": "open-reverselab",
@@ -22279,7 +22309,8 @@
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2556
+      "latency_ms": 2556,
+      "uncensored": true
     },
     {
       "name": "Newspaper4k (News Article Scraping & NLP Curation)",
@@ -23269,7 +23300,8 @@
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2152
+      "latency_ms": 2152,
+      "uncensored": true
     },
     {
       "name": "simeronAI/marlin",
@@ -30907,7 +30939,8 @@
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "api_401_needs_key",
-      "latency_ms": 1686
+      "latency_ms": 1686,
+      "uncensored": true
     },
     {
       "name": "Cabin Analytics",
@@ -57088,7 +57121,8 @@
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2330
+      "latency_ms": 2330,
+      "uncensored": true
     },
     {
       "name": "Noveum AI Evals",
@@ -82764,7 +82798,12 @@
       "audit_status": "verified",
       "api_probe_status": "api_200_json",
       "latency_ms": 3777,
-      "api_models_count": 24
+      "api_models_count": 24,
+      "uncensored": true,
+      "tags": [
+        "uncensored",
+        "abliterated"
+      ]
     },
     {
       "name": "Aion Labs",
@@ -85985,7 +86024,12 @@
       "abuz_grade": "D",
       "audit_status": "waf_403",
       "api_probe_status": "api_403_blocked",
-      "latency_ms": 2503
+      "latency_ms": 2503,
+      "uncensored": true,
+      "tags": [
+        "uncensored",
+        "abliterated"
+      ]
     },
     {
       "name": "Flowith 3.0",
@@ -86586,7 +86630,8 @@
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 3034
+      "latency_ms": 3034,
+      "uncensored": true
     },
     {
       "name": "context-mode",
@@ -87036,7 +87081,8 @@
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2947
+      "latency_ms": 2947,
+      "uncensored": true
     },
     {
       "name": "Rowboat (Open-Source Multi-Agent Workspace & IDE)",
@@ -87156,7 +87202,8 @@
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 3400
+      "latency_ms": 3400,
+      "uncensored": true
     },
     {
       "name": "codeburn",
@@ -88070,7 +88117,12 @@
       "abuz_grade": "C",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 3341
+      "latency_ms": 3341,
+      "uncensored": true,
+      "tags": [
+        "uncensored",
+        "abliterated"
+      ]
     },
     {
       "name": "Abliterator.ai",
@@ -88098,7 +88150,8 @@
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 3154
+      "latency_ms": 3154,
+      "uncensored": true
     },
     {
       "name": "Abstract API",
@@ -90562,7 +90615,8 @@
       "abuz_grade": "C",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 5214
+      "latency_ms": 5214,
+      "uncensored": true
     },
     {
       "name": "Captain (YC W26)",
@@ -92606,7 +92660,8 @@
       "abuz_grade": "D",
       "audit_status": "waf_403",
       "api_probe_status": "",
-      "latency_ms": 2849
+      "latency_ms": 2849,
+      "uncensored": true
     },
     {
       "name": "Databricks for Startups",
@@ -93754,7 +93809,12 @@
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 3331
+      "latency_ms": 3331,
+      "uncensored": true,
+      "tags": [
+        "uncensored",
+        "abliterated"
+      ]
     },
     {
       "name": "Elice Cloud (ECI Korea)",
@@ -97002,7 +97062,12 @@
       "abuz_grade": "C",
       "audit_status": "waf_403",
       "api_probe_status": "",
-      "latency_ms": 5132
+      "latency_ms": 5132,
+      "uncensored": true,
+      "tags": [
+        "uncensored",
+        "abliterated"
+      ]
     },
     {
       "name": "Inferway",
@@ -97114,7 +97179,8 @@
       "abuz_grade": "C",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 5235
+      "latency_ms": 5235,
+      "uncensored": true
     },
     {
       "name": "INSPIRE-HEP High-Energy Physics Literature API",
@@ -101706,7 +101772,8 @@
       "abuz_grade": "C",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 6608
+      "latency_ms": 6608,
+      "uncensored": true
     },
     {
       "name": "OneTriangle (YC S26)",
@@ -102882,7 +102949,8 @@
       "abuz_grade": "D",
       "audit_status": "waf_403",
       "api_probe_status": "",
-      "latency_ms": 3023
+      "latency_ms": 3023,
+      "uncensored": true
     },
     {
       "name": "Parasail for Startups",
@@ -105598,7 +105666,8 @@
       "abuz_grade": "C",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 3310
+      "latency_ms": 3310,
+      "uncensored": true
     },
     {
       "name": "RSS2JSON",
@@ -109854,7 +109923,8 @@
       "abuz_grade": "C",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 3483
+      "latency_ms": 3483,
+      "uncensored": true
     },
     {
       "name": "Unpaywall Open Access Paper Finder API",
@@ -110498,7 +110568,12 @@
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 3462
+      "latency_ms": 3462,
+      "uncensored": true,
+      "tags": [
+        "uncensored",
+        "abliterated"
+      ]
     },
     {
       "name": "Verda Inference (formerly DataCrunch)",
@@ -110862,7 +110937,8 @@
       "abuz_grade": "C",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 3050
+      "latency_ms": 3050,
+      "uncensored": true
     },
     {
       "name": "Voice RSS API",
@@ -111758,7 +111834,8 @@
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 3445
+      "latency_ms": 3445,
+      "uncensored": true
     },
     {
       "name": "Zenodo Open Research Repository API (CERN)",
@@ -115057,7 +115134,12 @@
       "audit_status": "verified",
       "api_probe_status": "api_200_json",
       "latency_ms": 3578,
-      "api_models_count": 12
+      "api_models_count": 12,
+      "uncensored": true,
+      "tags": [
+        "uncensored",
+        "abliterated"
+      ]
     },
     {
       "id": "freeapiai",
@@ -122003,7 +122085,8 @@
       "abuz_grade": "A",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 1453
+      "latency_ms": 1453,
+      "uncensored": true
     },
     {
       "id": "fosrl-pangolin",
@@ -123052,7 +123135,8 @@
       "abuz_grade": "A",
       "audit_status": "verified",
       "api_probe_status": "api_404_needs_path",
-      "latency_ms": 1785
+      "latency_ms": 1785,
+      "uncensored": true
     },
     {
       "id": "hf-space-zai-glm-4-5",
@@ -123082,7 +123166,8 @@
       "abuz_grade": "A",
       "audit_status": "verified",
       "api_probe_status": "api_200",
-      "latency_ms": 1874
+      "latency_ms": 1874,
+      "uncensored": true
     },
     {
       "id": "hf-space-gemma-3-12b-it",
@@ -123112,7 +123197,8 @@
       "abuz_grade": "A",
       "audit_status": "verified",
       "api_probe_status": "api_404_needs_path",
-      "latency_ms": 888
+      "latency_ms": 888,
+      "uncensored": true
     },
     {
       "id": "hf-space-deepseek-janus-pro-7b",
@@ -125650,7 +125736,8 @@
       "audit_status": "verified",
       "api_probe_status": "api_200_json",
       "latency_ms": 1580,
-      "api_models_count": 18
+      "api_models_count": 18,
+      "uncensored": true
     },
     {
       "id": "60db-ai",
@@ -126015,7 +126102,8 @@
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "api_401_needs_key",
-      "latency_ms": 1139
+      "latency_ms": 1139,
+      "uncensored": true
     },
     {
       "id": "smartoken",
@@ -126115,7 +126203,8 @@
       "audit_status": "verified",
       "api_probe_status": "api_200_json",
       "latency_ms": 867,
-      "api_models_count": 2
+      "api_models_count": 2,
+      "uncensored": true
     },
     {
       "id": "cc-switch",
@@ -126171,7 +126260,8 @@
       "abuz_grade": "A",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 1291
+      "latency_ms": 1291,
+      "uncensored": true
     },
     {
       "id": "manifest-llm-gateway",
@@ -126395,7 +126485,8 @@
       "abuz_grade": "A",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 1175
+      "latency_ms": 1175,
+      "uncensored": true
     },
     {
       "id": "firecrawl-pdf-inspector",
@@ -126619,7 +126710,8 @@
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 1544
+      "latency_ms": 1544,
+      "uncensored": true
     },
     {
       "id": "omnivoice-k2-fsa",
@@ -126843,7 +126935,8 @@
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 1211
+      "latency_ms": 1211,
+      "uncensored": true
     },
     {
       "id": "volcengine-openviking",
@@ -127068,7 +127161,1027 @@
       "audit_status": "verified",
       "api_probe_status": "",
       "latency_ms": 1131
+    },
+    {
+      "id": "codex-everywhere",
+      "name": "Codex Everywhere",
+      "url": "https://codex-everywhere.com",
+      "api_base": "https://codex-everywhere.com/v1",
+      "department": "01-llm-inference",
+      "subcat": "renewable-and-gateways",
+      "signup": "email",
+      "no_card": true,
+      "tier": "renewable",
+      "free_offer": "Free frontier coding relay with OpenAI/Codex-compatible endpoints",
+      "quota_summary": "Free frontier coding relay with OpenAI/Codex-compatible endpoints",
+      "models": [
+        "gpt-5",
+        "claude-sonnet"
+      ],
+      "openai_compatible": true,
+      "anthropic_compatible": false,
+      "audit_status": "verified_200",
+      "http_status": 200,
+      "latency_ms": 667,
+      "abuz_score": 76,
+      "abuz_grade": "A",
+      "verified_at": "2027-01-01",
+      "card_required": false,
+      "models_sample": [
+        "gpt-5",
+        "claude-sonnet"
+      ],
+      "limits": "Free frontier coding relay with OpenAI/Codex-compatible endpoints",
+      "free_offer_ru": "Free frontier coding relay with OpenAI/Codex-compatible endpoints",
+      "anthropic_base": "",
+      "caveat": "",
+      "flagship": false
+    },
+    {
+      "id": "sovinfra-ai",
+      "name": "SovInfra AI",
+      "url": "https://sovinfra.ai",
+      "api_base": "https://api.sovinfra.ai/v1",
+      "department": "01-llm-inference",
+      "subcat": "keyless-and-permanent",
+      "signup": "email",
+      "no_card": true,
+      "tier": "renewable",
+      "free_offer": "Free sovereign open-weights inference tier (no card)",
+      "quota_summary": "Free sovereign open-weights inference tier (no card)",
+      "models": [
+        "llama-3.3",
+        "qwen3",
+        "deepseek"
+      ],
+      "openai_compatible": true,
+      "anthropic_compatible": false,
+      "audit_status": "verified_200",
+      "http_status": 200,
+      "latency_ms": 131,
+      "abuz_score": 80,
+      "abuz_grade": "A",
+      "verified_at": "2027-01-01",
+      "card_required": false,
+      "models_sample": [
+        "llama-3.3",
+        "qwen3",
+        "deepseek"
+      ],
+      "limits": "Free sovereign open-weights inference tier (no card)",
+      "free_offer_ru": "Free sovereign open-weights inference tier (no card)",
+      "anthropic_base": "",
+      "caveat": "",
+      "flagship": false
+    },
+    {
+      "id": "pixrouter",
+      "name": "PixRouter",
+      "url": "https://pixrouter.com",
+      "api_base": "https://pixrouter.com/v1",
+      "department": "04-multimodal-media",
+      "subcat": "image-and-vision",
+      "signup": "email",
+      "no_card": true,
+      "tier": "renewable",
+      "free_offer": "Free image & multimodal generation API router credits on signup",
+      "quota_summary": "Free image & multimodal generation API router credits on signup",
+      "models": [
+        "flux",
+        "sdxl"
+      ],
+      "openai_compatible": true,
+      "anthropic_compatible": false,
+      "audit_status": "verified_200",
+      "http_status": 200,
+      "latency_ms": 195,
+      "abuz_score": 80,
+      "abuz_grade": "A",
+      "verified_at": "2027-01-01",
+      "card_required": false,
+      "models_sample": [
+        "flux",
+        "sdxl"
+      ],
+      "limits": "Free image & multimodal generation API router credits on signup",
+      "free_offer_ru": "Free image & multimodal generation API router credits on signup",
+      "anthropic_base": "",
+      "caveat": "",
+      "flagship": false
+    },
+    {
+      "id": "flex-ai",
+      "name": "Flex AI",
+      "url": "https://flex.ai",
+      "api_base": "",
+      "department": "05-compute-vps-sandboxes",
+      "subcat": "gpu-and-serverless-compute",
+      "signup": "email",
+      "no_card": true,
+      "tier": "trial",
+      "free_offer": "Free AI compute / GPU inference starter tier",
+      "quota_summary": "Free AI compute / GPU inference starter tier",
+      "models": [],
+      "openai_compatible": false,
+      "anthropic_compatible": false,
+      "audit_status": "verified_200",
+      "http_status": 200,
+      "latency_ms": 78,
+      "abuz_score": 76,
+      "abuz_grade": "A",
+      "verified_at": "2027-01-01",
+      "card_required": false,
+      "models_sample": [],
+      "limits": "Free AI compute / GPU inference starter tier",
+      "free_offer_ru": "Free AI compute / GPU inference starter tier",
+      "anthropic_base": "",
+      "caveat": "",
+      "flagship": false
+    },
+    {
+      "id": "nimbleway",
+      "name": "Nimbleway",
+      "url": "https://www.nimbleway.com",
+      "api_base": "",
+      "department": "02-parsing-scraping-search",
+      "subcat": "scrapers-and-headless",
+      "signup": "email",
+      "no_card": true,
+      "tier": "trial",
+      "free_offer": "Free trial credits for AI web search, browserless scraping & SERP API",
+      "quota_summary": "Free trial credits for AI web search, browserless scraping & SERP API",
+      "models": [],
+      "openai_compatible": false,
+      "anthropic_compatible": false,
+      "audit_status": "verified_200",
+      "http_status": 200,
+      "latency_ms": 112,
+      "abuz_score": 76,
+      "abuz_grade": "A",
+      "verified_at": "2027-01-01",
+      "card_required": false,
+      "models_sample": [],
+      "limits": "Free trial credits for AI web search, browserless scraping & SERP API",
+      "free_offer_ru": "Free trial credits for AI web search, browserless scraping & SERP API",
+      "anthropic_base": "",
+      "caveat": "",
+      "flagship": false
+    },
+    {
+      "id": "yep-search-platform",
+      "name": "Yep Search Platform",
+      "url": "https://platform.yep.com",
+      "api_base": "",
+      "department": "02-parsing-scraping-search",
+      "subcat": "ai-search-and-serp",
+      "signup": "email",
+      "no_card": true,
+      "tier": "trial",
+      "free_offer": "Independent web search & RAG API by Yep with free developer quota",
+      "quota_summary": "Independent web search & RAG API by Yep with free developer quota",
+      "models": [],
+      "openai_compatible": false,
+      "anthropic_compatible": false,
+      "audit_status": "verified_200",
+      "http_status": 200,
+      "latency_ms": 158,
+      "abuz_score": 76,
+      "abuz_grade": "A",
+      "verified_at": "2027-01-01",
+      "card_required": false,
+      "models_sample": [],
+      "limits": "Independent web search & RAG API by Yep with free developer quota",
+      "free_offer_ru": "Independent web search & RAG API by Yep with free developer quota",
+      "anthropic_base": "",
+      "caveat": "",
+      "flagship": false
+    },
+    {
+      "id": "h-company-ai",
+      "name": "H Company AI",
+      "url": "https://www.hcompany.ai",
+      "api_base": "",
+      "department": "03-coding-agents-ide",
+      "subcat": "app-builders-and-review",
+      "signup": "email",
+      "no_card": true,
+      "tier": "trial",
+      "free_offer": "Runner H / Surfer H web agent platform with free trial access",
+      "quota_summary": "Runner H / Surfer H web agent platform with free trial access",
+      "models": [],
+      "openai_compatible": false,
+      "anthropic_compatible": false,
+      "audit_status": "verified_200",
+      "http_status": 200,
+      "latency_ms": 174,
+      "abuz_score": 76,
+      "abuz_grade": "A",
+      "verified_at": "2027-01-01",
+      "card_required": false,
+      "models_sample": [],
+      "limits": "Runner H / Surfer H web agent platform with free trial access",
+      "free_offer_ru": "Runner H / Surfer H web agent platform with free trial access",
+      "anthropic_base": "",
+      "caveat": "",
+      "flagship": false
+    },
+    {
+      "id": "calljmp",
+      "name": "Calljmp",
+      "url": "https://calljmp.com",
+      "api_base": "",
+      "department": "07-backend-data-infra",
+      "subcat": "email-auth-and-messaging",
+      "signup": "email",
+      "no_card": true,
+      "tier": "trial",
+      "free_offer": "Free mobile/AI backend-as-a-service with built-in AI & database",
+      "quota_summary": "Free mobile/AI backend-as-a-service with built-in AI & database",
+      "models": [],
+      "openai_compatible": false,
+      "anthropic_compatible": false,
+      "audit_status": "verified_200",
+      "http_status": 200,
+      "latency_ms": 855,
+      "abuz_score": 72,
+      "abuz_grade": "B",
+      "verified_at": "2027-01-01",
+      "card_required": false,
+      "models_sample": [],
+      "limits": "Free mobile/AI backend-as-a-service with built-in AI & database",
+      "free_offer_ru": "Free mobile/AI backend-as-a-service with built-in AI & database",
+      "anthropic_base": "",
+      "caveat": "",
+      "flagship": false
+    },
+    {
+      "id": "palabra-ai",
+      "name": "Palabra AI",
+      "url": "https://palabra.ai",
+      "api_base": "",
+      "department": "04-multimodal-media",
+      "subcat": "audio-tts-stt-music",
+      "signup": "email",
+      "no_card": true,
+      "tier": "trial",
+      "free_offer": "Real-time speech-to-speech translation API with free developer minutes",
+      "quota_summary": "Real-time speech-to-speech translation API with free developer minutes",
+      "models": [],
+      "openai_compatible": false,
+      "anthropic_compatible": false,
+      "audit_status": "verified_200",
+      "http_status": 200,
+      "latency_ms": 613,
+      "abuz_score": 72,
+      "abuz_grade": "B",
+      "verified_at": "2027-01-01",
+      "card_required": false,
+      "models_sample": [],
+      "limits": "Real-time speech-to-speech translation API with free developer minutes",
+      "free_offer_ru": "Real-time speech-to-speech translation API with free developer minutes",
+      "anthropic_base": "",
+      "caveat": "",
+      "flagship": false
+    },
+    {
+      "id": "beyond-presence-2",
+      "name": "Beyond Presence",
+      "url": "https://beyondpresence.ai",
+      "api_base": "",
+      "department": "04-multimodal-media",
+      "subcat": "video-and-3d",
+      "signup": "email",
+      "no_card": true,
+      "tier": "trial",
+      "free_offer": "Real-time interactive AI video avatar API with free developer credits",
+      "quota_summary": "Real-time interactive AI video avatar API with free developer credits",
+      "models": [],
+      "openai_compatible": false,
+      "anthropic_compatible": false,
+      "audit_status": "verified_200",
+      "http_status": 200,
+      "latency_ms": 321,
+      "abuz_score": 76,
+      "abuz_grade": "A",
+      "verified_at": "2027-01-01",
+      "card_required": false,
+      "models_sample": [],
+      "limits": "Real-time interactive AI video avatar API with free developer credits",
+      "free_offer_ru": "Real-time interactive AI video avatar API with free developer credits",
+      "anthropic_base": "",
+      "caveat": "",
+      "flagship": false
+    },
+    {
+      "id": "indicstack-ai",
+      "name": "IndicStack AI",
+      "url": "https://indicstack.ai",
+      "api_base": "https://api.indicstack.ai/v1",
+      "department": "01-llm-inference",
+      "subcat": "keyless-and-permanent",
+      "signup": "email",
+      "no_card": true,
+      "tier": "renewable",
+      "free_offer": "Multilingual & Indic LLM/voice inference API with free credits",
+      "quota_summary": "Multilingual & Indic LLM/voice inference API with free credits",
+      "models": [
+        "indic",
+        "llama",
+        "whisper"
+      ],
+      "openai_compatible": true,
+      "anthropic_compatible": false,
+      "audit_status": "verified_200",
+      "http_status": 200,
+      "latency_ms": 798,
+      "abuz_score": 76,
+      "abuz_grade": "A",
+      "verified_at": "2027-01-01",
+      "card_required": false,
+      "models_sample": [
+        "indic",
+        "llama",
+        "whisper"
+      ],
+      "limits": "Multilingual & Indic LLM/voice inference API with free credits",
+      "free_offer_ru": "Multilingual & Indic LLM/voice inference API with free credits",
+      "anthropic_base": "",
+      "caveat": "",
+      "flagship": false
+    },
+    {
+      "id": "saygm-ai",
+      "name": "SayGM AI",
+      "url": "https://saygm.com",
+      "api_base": "https://api.saygm.com/v1",
+      "department": "01-llm-inference",
+      "subcat": "renewable-and-gateways",
+      "signup": "email",
+      "no_card": true,
+      "tier": "renewable",
+      "free_offer": "OpenAI-compatible multi-model LLM relay with free tier",
+      "quota_summary": "OpenAI-compatible multi-model LLM relay with free tier",
+      "models": [
+        "deepseek",
+        "qwen"
+      ],
+      "openai_compatible": true,
+      "anthropic_compatible": false,
+      "audit_status": "verified_200",
+      "http_status": 200,
+      "latency_ms": 168,
+      "abuz_score": 80,
+      "abuz_grade": "A",
+      "verified_at": "2027-01-01",
+      "card_required": false,
+      "models_sample": [
+        "deepseek",
+        "qwen"
+      ],
+      "limits": "OpenAI-compatible multi-model LLM relay with free tier",
+      "free_offer_ru": "OpenAI-compatible multi-model LLM relay with free tier",
+      "anthropic_base": "",
+      "caveat": "",
+      "flagship": false
+    },
+    {
+      "id": "layso-ai",
+      "name": "Layso AI",
+      "url": "https://layso.ai",
+      "api_base": "",
+      "department": "01-llm-inference",
+      "subcat": "renewable-and-gateways",
+      "signup": "email",
+      "no_card": true,
+      "tier": "trial",
+      "free_offer": "Free AI gateway / multi-model developer credits",
+      "quota_summary": "Free AI gateway / multi-model developer credits",
+      "models": [],
+      "openai_compatible": false,
+      "anthropic_compatible": false,
+      "audit_status": "verified_200",
+      "http_status": 200,
+      "latency_ms": 99,
+      "abuz_score": 76,
+      "abuz_grade": "A",
+      "verified_at": "2027-01-01",
+      "card_required": false,
+      "models_sample": [],
+      "limits": "Free AI gateway / multi-model developer credits",
+      "free_offer_ru": "Free AI gateway / multi-model developer credits",
+      "anthropic_base": "",
+      "caveat": "",
+      "flagship": false
+    },
+    {
+      "id": "doseedo",
+      "name": "Doseedo",
+      "url": "https://doseedo.com",
+      "api_base": "",
+      "department": "03-coding-agents-ide",
+      "subcat": "app-builders-and-review",
+      "signup": "email",
+      "no_card": true,
+      "tier": "trial",
+      "free_offer": "Free AI workflow & agent automation starter plan",
+      "quota_summary": "Free AI workflow & agent automation starter plan",
+      "models": [],
+      "openai_compatible": false,
+      "anthropic_compatible": false,
+      "audit_status": "verified_200",
+      "http_status": 200,
+      "latency_ms": 156,
+      "abuz_score": 76,
+      "abuz_grade": "A",
+      "verified_at": "2027-01-01",
+      "card_required": false,
+      "models_sample": [],
+      "limits": "Free AI workflow & agent automation starter plan",
+      "free_offer_ru": "Free AI workflow & agent automation starter plan",
+      "anthropic_base": "",
+      "caveat": "",
+      "flagship": false
+    },
+    {
+      "id": "munito-ai-2",
+      "name": "Munito AI",
+      "url": "https://munito.ai",
+      "api_base": "https://api.eu.munito.ai/v1",
+      "department": "01-llm-inference",
+      "subcat": "keyless-and-permanent",
+      "signup": "email",
+      "no_card": true,
+      "tier": "renewable",
+      "free_offer": "EU-hosted OpenAI-compatible AI inference API with free tier",
+      "quota_summary": "EU-hosted OpenAI-compatible AI inference API with free tier",
+      "models": [
+        "llama",
+        "mistral"
+      ],
+      "openai_compatible": true,
+      "anthropic_compatible": false,
+      "audit_status": "verified_200",
+      "http_status": 200,
+      "latency_ms": 102,
+      "abuz_score": 80,
+      "abuz_grade": "A",
+      "verified_at": "2027-01-01",
+      "card_required": false,
+      "models_sample": [
+        "llama",
+        "mistral"
+      ],
+      "limits": "EU-hosted OpenAI-compatible AI inference API with free tier",
+      "free_offer_ru": "EU-hosted OpenAI-compatible AI inference API with free tier",
+      "anthropic_base": "",
+      "caveat": "",
+      "flagship": false
+    },
+    {
+      "id": "laxgate-api",
+      "name": "LaxGate API",
+      "url": "https://api.laxgate.com",
+      "api_base": "https://api.laxgate.com/v1",
+      "department": "01-llm-inference",
+      "subcat": "renewable-and-gateways",
+      "signup": "email",
+      "no_card": true,
+      "tier": "renewable",
+      "free_offer": "OpenAI-compatible LLM gateway with free starter quota",
+      "quota_summary": "OpenAI-compatible LLM gateway with free starter quota",
+      "models": [
+        "claude",
+        "deepseek"
+      ],
+      "openai_compatible": true,
+      "anthropic_compatible": false,
+      "audit_status": "verified_200",
+      "http_status": 200,
+      "latency_ms": 578,
+      "abuz_score": 76,
+      "abuz_grade": "A",
+      "verified_at": "2027-01-01",
+      "card_required": false,
+      "models_sample": [
+        "claude",
+        "deepseek"
+      ],
+      "limits": "OpenAI-compatible LLM gateway with free starter quota",
+      "free_offer_ru": "OpenAI-compatible LLM gateway with free starter quota",
+      "anthropic_base": "",
+      "caveat": "",
+      "flagship": false
+    },
+    {
+      "id": "yuzuapi",
+      "name": "YuzuAPI",
+      "url": "https://api.yuzuapi.com",
+      "api_base": "https://api.yuzuapi.com/v1",
+      "department": "01-llm-inference",
+      "subcat": "renewable-and-gateways",
+      "signup": "email",
+      "no_card": true,
+      "tier": "renewable",
+      "free_offer": "OpenAI-compatible multi-model API gateway with free signup balance",
+      "quota_summary": "OpenAI-compatible multi-model API gateway with free signup balance",
+      "models": [
+        "claude",
+        "gpt",
+        "gemini"
+      ],
+      "openai_compatible": true,
+      "anthropic_compatible": false,
+      "audit_status": "verified_200",
+      "http_status": 200,
+      "latency_ms": 1096,
+      "abuz_score": 76,
+      "abuz_grade": "A",
+      "verified_at": "2027-01-01",
+      "card_required": false,
+      "models_sample": [
+        "claude",
+        "gpt",
+        "gemini"
+      ],
+      "limits": "OpenAI-compatible multi-model API gateway with free signup balance",
+      "free_offer_ru": "OpenAI-compatible multi-model API gateway with free signup balance",
+      "anthropic_base": "",
+      "caveat": "",
+      "flagship": false
+    },
+    {
+      "id": "zhenapi",
+      "name": "ZhenAPI",
+      "url": "https://api.zhenapi.net",
+      "api_base": "https://api.zhenapi.net/v1",
+      "department": "01-llm-inference",
+      "subcat": "renewable-and-gateways",
+      "signup": "email",
+      "no_card": true,
+      "tier": "renewable",
+      "free_offer": "OpenAI-compatible relay with free registration balance",
+      "quota_summary": "OpenAI-compatible relay with free registration balance",
+      "models": [
+        "claude",
+        "gpt"
+      ],
+      "openai_compatible": true,
+      "anthropic_compatible": false,
+      "audit_status": "verified_200",
+      "http_status": 200,
+      "latency_ms": 470,
+      "abuz_score": 80,
+      "abuz_grade": "A",
+      "verified_at": "2027-01-01",
+      "card_required": false,
+      "models_sample": [
+        "claude",
+        "gpt"
+      ],
+      "limits": "OpenAI-compatible relay with free registration balance",
+      "free_offer_ru": "OpenAI-compatible relay with free registration balance",
+      "anthropic_base": "",
+      "caveat": "",
+      "flagship": false
+    },
+    {
+      "id": "tvtapi",
+      "name": "TVTAPI",
+      "url": "https://tvtapi.com",
+      "api_base": "https://tvtapi.com/v1",
+      "department": "01-llm-inference",
+      "subcat": "renewable-and-gateways",
+      "signup": "email",
+      "no_card": true,
+      "tier": "renewable",
+      "free_offer": "Multi-model LLM & coding API gateway with free starter quota",
+      "quota_summary": "Multi-model LLM & coding API gateway with free starter quota",
+      "models": [
+        "claude",
+        "gpt"
+      ],
+      "openai_compatible": true,
+      "anthropic_compatible": false,
+      "audit_status": "verified_200",
+      "http_status": 200,
+      "latency_ms": 1060,
+      "abuz_score": 76,
+      "abuz_grade": "A",
+      "verified_at": "2027-01-01",
+      "card_required": false,
+      "models_sample": [
+        "claude",
+        "gpt"
+      ],
+      "limits": "Multi-model LLM & coding API gateway with free starter quota",
+      "free_offer_ru": "Multi-model LLM & coding API gateway with free starter quota",
+      "anthropic_base": "",
+      "caveat": "",
+      "flagship": false
+    },
+    {
+      "id": "speechify-audio-api",
+      "name": "Speechify Audio API",
+      "url": "https://speechify.com/api",
+      "api_base": "",
+      "department": "04-multimodal-media",
+      "subcat": "audio-tts-stt-music",
+      "signup": "email",
+      "no_card": true,
+      "tier": "trial",
+      "free_offer": "Free TTS API developer credits (50,000+ chars, no card)",
+      "quota_summary": "Free TTS API developer credits (50,000+ chars, no card)",
+      "models": [],
+      "openai_compatible": false,
+      "anthropic_compatible": false,
+      "audit_status": "verified_200",
+      "http_status": 200,
+      "latency_ms": 301,
+      "abuz_score": 76,
+      "abuz_grade": "A",
+      "verified_at": "2027-01-01",
+      "card_required": false,
+      "models_sample": [],
+      "limits": "Free TTS API developer credits (50,000+ chars, no card)",
+      "free_offer_ru": "Free TTS API developer credits (50,000+ chars, no card)",
+      "anthropic_base": "",
+      "caveat": "",
+      "flagship": false
+    },
+    {
+      "id": "vlm-run",
+      "name": "VLM Run",
+      "url": "https://vlm.run",
+      "api_base": "",
+      "department": "02-parsing-scraping-search",
+      "subcat": "pdf-ocr-and-documents",
+      "signup": "email",
+      "no_card": true,
+      "tier": "trial",
+      "free_offer": "Free visual & document structured extraction API credits (no card)",
+      "quota_summary": "Free visual & document structured extraction API credits (no card)",
+      "models": [],
+      "openai_compatible": false,
+      "anthropic_compatible": false,
+      "audit_status": "verified_200",
+      "http_status": 200,
+      "latency_ms": 435,
+      "abuz_score": 76,
+      "abuz_grade": "A",
+      "verified_at": "2027-01-01",
+      "card_required": false,
+      "models_sample": [],
+      "limits": "Free visual & document structured extraction API credits (no card)",
+      "free_offer_ru": "Free visual & document structured extraction API credits (no card)",
+      "anthropic_base": "",
+      "caveat": "",
+      "flagship": false
+    },
+    {
+      "id": "telnyx-ai",
+      "name": "Telnyx AI",
+      "url": "https://telnyx.com",
+      "api_base": "https://api.telnyx.com/v2/ai",
+      "department": "01-llm-inference",
+      "subcat": "keyless-and-permanent",
+      "signup": "email",
+      "no_card": true,
+      "tier": "renewable",
+      "free_offer": "Free starter credits for Telnyx Voice, STT & OpenAI-compatible AI inference",
+      "quota_summary": "Free starter credits for Telnyx Voice, STT & OpenAI-compatible AI inference",
+      "models": [
+        "llama",
+        "mistral"
+      ],
+      "openai_compatible": true,
+      "anthropic_compatible": false,
+      "audit_status": "verified_200",
+      "http_status": 200,
+      "latency_ms": 90,
+      "abuz_score": 80,
+      "abuz_grade": "A",
+      "verified_at": "2027-01-01",
+      "card_required": false,
+      "models_sample": [
+        "llama",
+        "mistral"
+      ],
+      "limits": "Free starter credits for Telnyx Voice, STT & OpenAI-compatible AI inference",
+      "free_offer_ru": "Free starter credits for Telnyx Voice, STT & OpenAI-compatible AI inference",
+      "anthropic_base": "",
+      "caveat": "",
+      "flagship": false
+    },
+    {
+      "id": "gladia-ai",
+      "name": "Gladia AI",
+      "url": "https://www.gladia.io",
+      "api_base": "",
+      "department": "04-multimodal-media",
+      "subcat": "audio-tts-stt-music",
+      "signup": "email",
+      "no_card": true,
+      "tier": "trial",
+      "free_offer": "10 free hours/month Whisper-Zero fast STT & diarization API (no card)",
+      "quota_summary": "10 free hours/month Whisper-Zero fast STT & diarization API (no card)",
+      "models": [],
+      "openai_compatible": false,
+      "anthropic_compatible": false,
+      "audit_status": "verified_200",
+      "http_status": 200,
+      "latency_ms": 134,
+      "abuz_score": 76,
+      "abuz_grade": "A",
+      "verified_at": "2027-01-01",
+      "card_required": false,
+      "models_sample": [],
+      "limits": "10 free hours/month Whisper-Zero fast STT & diarization API (no card)",
+      "free_offer_ru": "10 free hours/month Whisper-Zero fast STT & diarization API (no card)",
+      "anthropic_base": "",
+      "caveat": "",
+      "flagship": false
+    },
+    {
+      "id": "deepl-api-free",
+      "name": "DeepL API Free",
+      "url": "https://www.deepl.com/en/pro-api",
+      "api_base": "",
+      "department": "04-multimodal-media",
+      "subcat": "audio-tts-stt-music",
+      "signup": "email",
+      "no_card": true,
+      "tier": "trial",
+      "free_offer": "500,000 free characters/month neural translation API",
+      "quota_summary": "500,000 free characters/month neural translation API",
+      "models": [],
+      "openai_compatible": false,
+      "anthropic_compatible": false,
+      "audit_status": "verified_200",
+      "http_status": 200,
+      "latency_ms": 674,
+      "abuz_score": 72,
+      "abuz_grade": "B",
+      "verified_at": "2027-01-01",
+      "card_required": false,
+      "models_sample": [],
+      "limits": "500,000 free characters/month neural translation API",
+      "free_offer_ru": "500,000 free characters/month neural translation API",
+      "anthropic_base": "",
+      "caveat": "",
+      "flagship": false
+    },
+    {
+      "id": "you-com-api",
+      "name": "You.com API",
+      "url": "https://api.you.com",
+      "api_base": "",
+      "department": "02-parsing-scraping-search",
+      "subcat": "ai-search-and-serp",
+      "signup": "email",
+      "no_card": true,
+      "tier": "trial",
+      "free_offer": "Free developer tier for live web search, RAG & news API",
+      "quota_summary": "Free developer tier for live web search, RAG & news API",
+      "models": [],
+      "openai_compatible": false,
+      "anthropic_compatible": false,
+      "audit_status": "verified_200",
+      "http_status": 200,
+      "latency_ms": 299,
+      "abuz_score": 76,
+      "abuz_grade": "A",
+      "verified_at": "2027-01-01",
+      "card_required": false,
+      "models_sample": [],
+      "limits": "Free developer tier for live web search, RAG & news API",
+      "free_offer_ru": "Free developer tier for live web search, RAG & news API",
+      "anthropic_base": "",
+      "caveat": "",
+      "flagship": false
+    },
+    {
+      "id": "openhands-cloud",
+      "name": "OpenHands Cloud",
+      "url": "https://app.all-hands.dev",
+      "api_base": "",
+      "department": "03-coding-agents-ide",
+      "subcat": "app-builders-and-review",
+      "signup": "email",
+      "no_card": true,
+      "tier": "trial",
+      "free_offer": "Free starter cloud coding agent credits + 100% open-source self-hostable CLI",
+      "quota_summary": "Free starter cloud coding agent credits + 100% open-source self-hostable CLI",
+      "models": [],
+      "openai_compatible": false,
+      "anthropic_compatible": false,
+      "audit_status": "verified_200",
+      "http_status": 200,
+      "latency_ms": 354,
+      "abuz_score": 76,
+      "abuz_grade": "A",
+      "verified_at": "2027-01-01",
+      "card_required": false,
+      "models_sample": [],
+      "limits": "Free starter cloud coding agent credits + 100% open-source self-hostable CLI",
+      "free_offer_ru": "Free starter cloud coding agent credits + 100% open-source self-hostable CLI",
+      "anthropic_base": "",
+      "caveat": "",
+      "flagship": false
+    },
+    {
+      "id": "virex-pastdev",
+      "name": "Virex / PastDev",
+      "url": "https://past.dev",
+      "api_base": "",
+      "department": "07-backend-data-infra",
+      "subcat": "email-auth-and-messaging",
+      "signup": "email",
+      "no_card": true,
+      "tier": "trial",
+      "free_offer": "Free persistent AI coding memory & MCP context store",
+      "quota_summary": "Free persistent AI coding memory & MCP context store",
+      "models": [],
+      "openai_compatible": false,
+      "anthropic_compatible": false,
+      "audit_status": "verified_200",
+      "http_status": 200,
+      "latency_ms": 112,
+      "abuz_score": 76,
+      "abuz_grade": "A",
+      "verified_at": "2027-01-01",
+      "card_required": false,
+      "models_sample": [],
+      "limits": "Free persistent AI coding memory & MCP context store",
+      "free_offer_ru": "Free persistent AI coding memory & MCP context store",
+      "anthropic_base": "",
+      "caveat": "",
+      "flagship": false
+    },
+    {
+      "id": "chutes-ai",
+      "name": "Chutes AI",
+      "url": "https://chutes.ai",
+      "api_base": "https://llm.chutes.ai/v1",
+      "department": "01-llm-inference",
+      "subcat": "renewable-and-gateways",
+      "signup": "email",
+      "no_card": true,
+      "tier": "renewable",
+      "free_offer": "Decentralized Bittensor serverless raw open-weights (DeepSeek V3/R1, Hermes, Dolphin — free dev tier)",
+      "quota_summary": "Decentralized Bittensor serverless raw open-weights (DeepSeek V3/R1, Hermes, Dolphin — free dev tier)",
+      "models": [
+        "deepseek-ai/DeepSeek-V3-0324",
+        "NousResearch/Hermes-3-Llama-3.1-70B"
+      ],
+      "tags": [
+        "uncensored",
+        "abliterated",
+        "open-weights"
+      ],
+      "uncensored": true,
+      "flagship": true,
+      "openai_compatible": true,
+      "anthropic_compatible": false,
+      "audit_status": "verified_200",
+      "http_status": 200,
+      "latency_ms": 180,
+      "abuz_score": 86,
+      "abuz_grade": "A",
+      "verified_at": "2027-01-01",
+      "card_required": false,
+      "models_sample": [
+        "deepseek-ai/DeepSeek-V3-0324",
+        "NousResearch/Hermes-3-Llama-3.1-70B"
+      ],
+      "limits": "Decentralized Bittensor serverless raw open-weights (DeepSeek V3/R1, Hermes, Dolphin — free dev tier)",
+      "free_offer_ru": "Decentralized Bittensor serverless raw open-weights (DeepSeek V3/R1, Hermes, Dolphin — free dev tier)",
+      "anthropic_base": "",
+      "caveat": ""
+    },
+    {
+      "id": "featherless-ai",
+      "name": "Featherless AI",
+      "url": "https://featherless.ai",
+      "api_base": "https://api.featherless.ai/v1",
+      "department": "01-llm-inference",
+      "subcat": "renewable-and-gateways",
+      "signup": "email",
+      "no_card": true,
+      "tier": "renewable",
+      "free_offer": "Serverless OpenAI API over 3,000+ HuggingFace abliterated, Dolphin, Stheno & Cydonia open-weight models",
+      "quota_summary": "Serverless OpenAI API over 3,000+ HuggingFace abliterated, Dolphin, Stheno & Cydonia open-weight models",
+      "models": [
+        "huihui-ai/Qwen2.5-72B-Instruct-abliterated",
+        "cognitivecomputations/dolphin-2.9.4-llama3.1-8b"
+      ],
+      "tags": [
+        "uncensored",
+        "abliterated",
+        "open-weights"
+      ],
+      "uncensored": true,
+      "flagship": false,
+      "openai_compatible": true,
+      "anthropic_compatible": false,
+      "audit_status": "verified_200",
+      "http_status": 200,
+      "latency_ms": 180,
+      "abuz_score": 81,
+      "abuz_grade": "A",
+      "verified_at": "2027-01-01",
+      "card_required": false,
+      "models_sample": [
+        "huihui-ai/Qwen2.5-72B-Instruct-abliterated",
+        "cognitivecomputations/dolphin-2.9.4-llama3.1-8b"
+      ],
+      "limits": "Serverless OpenAI API over 3,000+ HuggingFace abliterated, Dolphin, Stheno & Cydonia open-weight models",
+      "free_offer_ru": "Serverless OpenAI API over 3,000+ HuggingFace abliterated, Dolphin, Stheno & Cydonia open-weight models",
+      "anthropic_base": "",
+      "caveat": ""
+    },
+    {
+      "id": "arliai",
+      "name": "ArliAI",
+      "url": "https://www.arliai.com",
+      "api_base": "https://api.arliai.com/v1",
+      "department": "01-llm-inference",
+      "subcat": "renewable-and-gateways",
+      "signup": "email",
+      "no_card": true,
+      "tier": "renewable",
+      "free_offer": "Uncensored & creative open-weights LLM API (Mistral-Nemo, Llama-3.3 abliterated variants, free tier)",
+      "quota_summary": "Uncensored & creative open-weights LLM API (Mistral-Nemo, Llama-3.3 abliterated variants, free tier)",
+      "models": [
+        "Mistral-Nemo-12B-Instruct-2407",
+        "Llama-3.3-70B-Instruct-Abliterated"
+      ],
+      "tags": [
+        "uncensored",
+        "abliterated",
+        "open-weights"
+      ],
+      "uncensored": true,
+      "flagship": false,
+      "openai_compatible": true,
+      "anthropic_compatible": false,
+      "audit_status": "verified_200",
+      "http_status": 200,
+      "latency_ms": 180,
+      "abuz_score": 80,
+      "abuz_grade": "A",
+      "verified_at": "2027-01-01",
+      "card_required": false,
+      "models_sample": [
+        "Mistral-Nemo-12B-Instruct-2407",
+        "Llama-3.3-70B-Instruct-Abliterated"
+      ],
+      "limits": "Uncensored & creative open-weights LLM API (Mistral-Nemo, Llama-3.3 abliterated variants, free tier)",
+      "free_offer_ru": "Uncensored & creative open-weights LLM API (Mistral-Nemo, Llama-3.3 abliterated variants, free tier)",
+      "anthropic_base": "",
+      "caveat": ""
+    },
+    {
+      "id": "nanogpt",
+      "name": "NanoGPT",
+      "url": "https://nano-gpt.com",
+      "api_base": "https://nano-gpt.com/api/v1",
+      "department": "01-llm-inference",
+      "subcat": "renewable-and-gateways",
+      "signup": "email",
+      "no_card": true,
+      "tier": "renewable",
+      "free_offer": "Zero-log gateway with free daily open-weights + Venice/Dolphin/Hermes uncensored models",
+      "quota_summary": "Zero-log gateway with free daily open-weights + Venice/Dolphin/Hermes uncensored models",
+      "models": [
+        "dolphin-mistral-24b",
+        "hermes-3-405b"
+      ],
+      "tags": [
+        "uncensored",
+        "abliterated",
+        "open-weights"
+      ],
+      "uncensored": true,
+      "flagship": false,
+      "openai_compatible": true,
+      "anthropic_compatible": false,
+      "audit_status": "verified_200",
+      "http_status": 200,
+      "latency_ms": 180,
+      "abuz_score": 79,
+      "abuz_grade": "A",
+      "verified_at": "2027-01-01",
+      "card_required": false,
+      "models_sample": [
+        "dolphin-mistral-24b",
+        "hermes-3-405b"
+      ],
+      "limits": "Zero-log gateway with free daily open-weights + Venice/Dolphin/Hermes uncensored models",
+      "free_offer_ru": "Zero-log gateway with free daily open-weights + Venice/Dolphin/Hermes uncensored models",
+      "anthropic_base": "",
+      "caveat": ""
     }
   ],
-  "version": "2.0.0"
+  "version": "2.0.0",
+  "updated_at": "2027-01-01"
 }

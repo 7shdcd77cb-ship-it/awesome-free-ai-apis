@@ -488,12 +488,11 @@ def build_readme_en(providers: list[dict[str, Any]], graveyard: list[dict[str, s
 <br/>
 
 **[🏆 Top for Abuz 2.0](TOP-FOR-ABUZ.md)** &nbsp;·&nbsp;
-**[⚡ iishkoRouter v2.0](iishkorouter/README.md)** &nbsp;·&nbsp;
+**[⚡ iishkoRouter v2.5](iishkorouter/README.md)** &nbsp;·&nbsp;
+**[🔌 MCP Server](mcp_server/README.md)** &nbsp;·&nbsp;
+**[🔓 Uncensored Hub](guides/uncensored-free-models.md)** &nbsp;·&nbsp;
 **[🤖 @Iishkorouterbot](https://t.me/Iishkorouterbot)** &nbsp;·&nbsp;
-**[🧠 Model & Quota Explorer](https://7shdcd77cb-ship-it.github.io/awesome-free-ai-apis/)** &nbsp;·&nbsp;
-**[📂 9 Departments](#-9-departments--full-directory)** &nbsp;·&nbsp;
-**[🎨 Photo & Media ({n_media})](guides/free-photo-and-media-gen.md)** &nbsp;·&nbsp;
-**[🔎 Parsing ({n_parsing})](guides/parsing-and-scraping-stack.md)** &nbsp;·&nbsp;
+**[🧠 Live Explorer](https://7shdcd77cb-ship-it.github.io/awesome-free-ai-apis/)** &nbsp;·&nbsp;
 **[✅ Honest Audit v2](VERIFICATION.md)**
 
 <sub>⭐ Star this repo if it cuts your API &amp; cloud bills to $0 · Curated &amp; truth-audited daily by <a href="https://t.me/AlStack"><b>иишко (@AlStack)</b></a></sub>
@@ -502,18 +501,26 @@ def build_readme_en(providers: list[dict[str, Any]], graveyard: list[dict[str, s
 
 ---
 
-## ⚡ v2.0: `iishkoRouter`, Honest `Abuz Score (0–100)`, `Top for Abuz 2.0` & `@Iishkorouterbot`
+## ⚡ v2.5: `iishkoRouter`, `MCP Server`, `Work Starter Pack`, `Uncensored Hub` & `@Iishkorouterbot`
 
-The largest **brutally honest, dual-probed** open-source catalog of **`{n_total:,}` free AI, Photo/Video Gen, Parsing/SERP, AI Coworker, Sandbox, Dev & Grant APIs** (`{n_nocard:,}` no-card · `{n_keyless:,}` keyless `$0` · `{n_anth}` native Claude Code) — now powered by our own **self-hosted `iishkoRouter` v2.0**, **Truth Audit v2** (explicitly flagging `403`/WAF & `401` traps and grading every site **`0–100` `S/A/B/C/D`**), and 24/7 Telegram bot **`@Iishkorouterbot`**.
+The largest **brutally honest, dual-probed** open-source catalog of **`{n_total:,}` free AI, Photo/Video Gen, Parsing/SERP, AI Coworker, Uncensored, Sandbox, Dev & Grant APIs** (`{n_nocard:,}` no-card · `{n_keyless:,}` keyless `$0` · `{n_anth}` native Claude Code) — powered by our own **self-hosted `iishkoRouter` v2.5**, **standalone + built-in MCP Server**, **Truth Audit v2** (`Abuz Score 0–100`), and 24/7 Telegram bot **`@Iishkorouterbot`**.
 
 | How you want to use it | Instant command / link |
 |---|---|
 | **🏆 Top for Abuz 2.0 (S/A-Tier, Zero 403)** | **[`TOP-FOR-ABUZ.md`](TOP-FOR-ABUZ.md)** — ranked leaderboard across all categories using live `Abuz Score (0–100)` with 403/WAF/401 sites strictly excluded |
-| **⚡ Run Our Self-Hosted Gateway (`iishkoRouter` v2.0)** | `pip install -r iishkorouter/requirements.txt && python3 iishkorouter/server.py` — 204+ pre-wired free providers, **7 combo strategies** (`abuz-rank`, `fallback`, `smart-routing`, `cascade`, `fusion`, `swarm`, `round-robin`), **Token Forge + 6h Reversible Context Compaction**, **built-in `/mcp` server**, **1-command CLI auto-setup** (`python3 iishkorouter/cli.py setup claude`), & obsidian Mission Control UI on `:20128` ([docs](iishkorouter/README.md)) |
-| **🤖 24/7 Telegram Helper Bot (`@Iishkorouterbot`)** | **[t.me/Iishkorouterbot](https://t.me/Iishkorouterbot)** — browse Top for Abuz 2.0, search by model & limits, **live-validate any URL/API** (`/check <url>`), download 1-tap `iishkoRouter` / `OmniRoute` / `9Router` configs & guides |
-| **🖤 Live Web Explorer (Models, Quotas & Abuz Score)** | **[7shdcd77cb-ship-it.github.io/awesome-free-ai-apis](https://7shdcd77cb-ship-it.github.io/awesome-free-ai-apis/)** — filter by `Top for Abuz 2.0`, `Hide 403/WAF`, model (`Opus 5.6`, `Astra`, `DeepSeek`, `Gemini`, `Qwen`, `FLUX`), compare exact RPM/RPD/credits, & build configs in 1 click |
-| **🔎 Terminal Finder, Validator & Exporter** | `python3 scripts/find.py --model deepseek --sort abuz --no-403` &nbsp;·&nbsp; `python3 scripts/truth_audit.py --single https://api.groq.com` &nbsp;·&nbsp; `python3 scripts/find.py --model claude --export iishkorouter` (or `omniroute` / `9router` / `claudecode`) |
-| **🤖 AI Agents & Machine-Readable Data** | [`llms.txt`](llms.txt) &nbsp;·&nbsp; [`data/models_index.json`](data/models_index.json) &nbsp;·&nbsp; [`data/catalog.json`](data/catalog.json) &nbsp;·&nbsp; [`iishkorouter/presets.json`](iishkorouter/presets.json) |
+| **⚡ Run Self-Hosted Gateway (`iishkoRouter` v2.5)** | `bash iishkorouter/install.sh` (or `python3 iishkorouter/cli.py start --open`) — **275+ pre-wired free providers**, **8 combos** (`auto/abuz`, `auto/coding`, `auto/uncensored`, `auto/keyless`, `cascade`, `fusion`, `swarm`), **Work Starter Pack Builder**, **Token Savers** (`Compactor`, `Terse`, `YAGNI`), **Model Aliases**, **A/B Lab**, **Per-Key Model ACL**, **Native Anthropic SSE + Embeddings**, & Obsidian Control Plane on `:20128` ([docs](iishkorouter/README.md)) |
+| **🔌 Connect Any AI Agent via MCP** | `claude mcp add iishko-abuz -- python3 mcp_server/iishko_mcp.py` — zero-dependency stdio + HTTP MCP exposing **`recommend_stack`**, **`build_starter_pack`**, **`find_abuz`**, **`live_validate_api`**, **`generate_router_config`**, & **`list_hf_spaces`** ([docs](mcp_server/README.md)) |
+| **🔓 Uncensored & Abliterated Models (`$0`)** | **[`guides/uncensored-free-models.md`](guides/uncensored-free-models.md)** + dedicated **Uncensored tab** in `iishkoRouter`, Web Explorer & `@Iishkorouterbot` (`auto/uncensored` + local Ollama abliterated recipes) |
+| **🤖 24/7 Telegram Helper Bot (`@Iishkorouterbot`)** | **[t.me/Iishkorouterbot](https://t.me/Iishkorouterbot)** — personal `/match` stack profiler, `/pack` 5-min signup pack, `/uncensored`, `/alerts` live drop notifications, `/check <url>` live validator & 1-tap router configs |
+| **🖤 Live Web Explorer (Models, Quotas & Abuz Score)** | **[7shdcd77cb-ship-it.github.io/awesome-free-ai-apis](https://7shdcd77cb-ship-it.github.io/awesome-free-ai-apis/)** — filter by `Top for Abuz 2.0`, `🔓 Uncensored / Raw`, `Hide 403/WAF`, compare exact RPM/RPD/credits & export configs |
+| **🤖 Machine-Readable Data** | [`llms.txt`](llms.txt) &nbsp;·&nbsp; [`.mcp.json`](.mcp.json) &nbsp;·&nbsp; [`data/models_index.json`](data/models_index.json) &nbsp;·&nbsp; [`data/catalog.json`](data/catalog.json) &nbsp;·&nbsp; [`iishkorouter/presets.json`](iishkorouter/presets.json) |
+
+<details>
+<summary><b>🖥️ Preview: iishkoRouter v2.5 Obsidian Control Plane Dashboard</b></summary>
+
+<img alt="iishkoRouter v2.5 Obsidian Control Plane Dashboard" src="assets/iishkorouter-dashboard.png" width="100%">
+
+</details>
 
 ---
 
@@ -723,12 +730,11 @@ def build_readme_ru(providers: list[dict[str, Any]], graveyard: list[dict[str, s
 <br/>
 
 **[🏆 Топ для абуза 2.0](TOP-FOR-ABUZ.md)** &nbsp;·&nbsp;
-**[⚡ iishkoRouter v2.0](iishkorouter/README.md)** &nbsp;·&nbsp;
+**[⚡ iishkoRouter v2.5](iishkorouter/README.md)** &nbsp;·&nbsp;
+**[🔌 MCP-сервер](mcp_server/README.md)** &nbsp;·&nbsp;
+**[🔓 Модели без цензуры](guides/uncensored-free-models.md)** &nbsp;·&nbsp;
 **[🤖 @Iishkorouterbot](https://t.me/Iishkorouterbot)** &nbsp;·&nbsp;
-**[🧠 Поиск по моделям и лимитам](https://7shdcd77cb-ship-it.github.io/awesome-free-ai-apis/)** &nbsp;·&nbsp;
-**[📂 9 отделов](#-9-отделов--полный-каталог)** &nbsp;·&nbsp;
-**[🎨 Фото и медиа ({n_media})](guides/free-photo-and-media-gen.md)** &nbsp;·&nbsp;
-**[🔎 Парсинг ({n_parsing})](guides/parsing-and-scraping-stack.md)** &nbsp;·&nbsp;
+**[🧠 Веб-поиск](https://7shdcd77cb-ship-it.github.io/awesome-free-ai-apis/)** &nbsp;·&nbsp;
 **[✅ Честный аудит v2](VERIFICATION.md)**
 
 <sub>⭐ Поставь звезду репозиторию, если база экономит тебе деньги на API и серверах · Собрано и проверяется каждый день командой <a href="https://t.me/AlStack"><b>иишко (@AlStack)</b></a></sub>
@@ -737,18 +743,26 @@ def build_readme_ru(providers: list[dict[str, Any]], graveyard: list[dict[str, s
 
 ---
 
-## ⚡ Версия 2.0: `iishkoRouter`, честный `Abuz Score (0–100)`, `Топ для абуза 2.0` и `@Iishkorouterbot`
+## ⚡ Версия 2.5: `iishkoRouter`, `MCP-сервер`, `Пак для работы`, `Без цензуры` и `@Iishkorouterbot`
 
-Самая большая **честно прогнанная вживую база бесплатных AI, фото/видео-генераторов, парсинга, AI-сотрудников, песочниц, VPS/GPU, dev-утилит и грантов** — **`{n_total:,}` сервисов** (`{n_nocard:,}` без карты · `{n_keyless:,}` keyless `$0` · `{n_anth}` под Claude Code). Теперь с **двухслойным валидатором v2** (без накрутки: честно ловит `403`/WAF и `401`, ставит каждому сайту **`Abuz Score 0–100`**), нашим локальным шлюзом **`iishkoRouter` v2.0** и ботом-помощником **`@Iishkorouterbot`**.
+Самая большая **честно прогнанная вживую база бесплатных AI, фото/видео-генераторов, парсинга, AI-сотрудников, моделей без цензуры, песочниц, VPS/GPU и грантов** — **`{n_total:,}` сервисов** (`{n_nocard:,}` без карты · `{n_keyless:,}` keyless `$0` · `{n_anth}` под Claude Code). Теперь с **двухслойным валидатором v2** (`Abuz Score 0–100`), нашим локальным шлюзом **`iishkoRouter` v2.5**, **MCP-сервером для AI-агентов** и ботом-помощником **`@Iishkorouterbot`**.
 
 | Как пользоваться | Команда / ссылка |
 |---|---|
 | **🏆 Топ для абуза 2.0 (S/A-тир без 403)** | **[`TOP-FOR-ABUZ.md`](TOP-FOR-ABUZ.md)** — плотный рейтинг лучших живых сервисов по оценке `Abuz Score (0–100)`, все `403`/WAF и `401` выкинуты из топа |
-| **⚡ Свой локальный шлюз (`iishkoRouter` v2.0)** | `pip install -r iishkorouter/requirements.txt && python3 iishkorouter/server.py` — 204+ бесплатных провайдера, **7 стратегий комбо** (`abuz-rank`, `fallback`, `smart-routing`, `cascade`, `fusion`, `swarm`, `round-robin`), **Token Forge + обратимая компрессия контекста (6 ч)**, **встроенный `/mcp`**, **автонастройка CLI** (`python3 iishkorouter/cli.py setup claude`) и чёрная панель на `:20128` ([гайд](iishkorouter/README.md)) |
-| **🤖 Telegram-бот помощник (`@Iishkorouterbot`)** | **[t.me/Iishkorouterbot](https://t.me/Iishkorouterbot)** — Топ для абуза 2.0, поиск по моделям и лимитам, **живая проверка любого URL/API** (`/check <url>`), генератор конфигов под `iishkoRouter` / `OmniRoute` / `9Router`, гайды и избранное |
-| **🖤 Живой веб-поиск с `Abuz Score`** | **[7shdcd77cb-ship-it.github.io/awesome-free-ai-apis](https://7shdcd77cb-ship-it.github.io/awesome-free-ai-apis/)** — фильтр `Top for Abuz 2.0`, кнопка `Hide 403 / WAF`, сравнение RPM/RPD/кредитов и конструктор шлюзов в 1 клик |
-| **🔎 Поиск, валидация и экспорт из терминала** | `python3 scripts/find.py --model deepseek --sort abuz --no-403` &nbsp;·&nbsp; `python3 scripts/truth_audit.py --single https://api.groq.com` &nbsp;·&nbsp; `python3 scripts/find.py --model claude --export iishkorouter` (или `omniroute` / `9router`) |
-| **🤖 Для ИИ-агентов** | [`llms.txt`](llms.txt) &nbsp;·&nbsp; [`data/models_index.json`](data/models_index.json) &nbsp;·&nbsp; [`data/catalog.json`](data/catalog.json) &nbsp;·&nbsp; [`iishkorouter/presets.json`](iishkorouter/presets.json) |
+| **⚡ Свой локальный шлюз (`iishkoRouter` v2.5)** | `bash iishkorouter/install.sh` (или `python3 iishkorouter/cli.py start --open`) — **275+ провайдеров**, **8 комбо** (`auto/abuz`, `auto/coding`, `auto/uncensored`, `auto/keyless`, `cascade`, `fusion`, `swarm`), **Пак для работы за 5 мин**, **Token Savers** (`Compactor`, `Terse`, `YAGNI`), **алиасы моделей**, **A/B Lab**, **Per-Key Model ACL** и обсидиановый дашборд на `:20128` ([гайд](iishkorouter/README.md)) |
+| **🔌 MCP-сервер для агентов (Claude Code / Cursor)** | `claude mcp add iishko-abuz -- python3 mcp_server/iishko_mcp.py` — агент сам подберёт `$0` стек (`recommend_stack`, `build_starter_pack`, `find_abuz`, `live_validate_api`, `list_hf_spaces`) ([гайд](mcp_server/README.md)) |
+| **🔓 Модели без цензуры (`$0` + локально)** | **[`guides/uncensored-free-models.md`](guides/uncensored-free-models.md)** + отдельная вкладка **Без цензуры** в `iishkoRouter`, на сайте и в `@Iishkorouterbot` (`auto/uncensored` + Ollama abliterated) |
+| **🤖 Telegram-бот помощник (`@Iishkorouterbot`)** | **[t.me/Iishkorouterbot](https://t.me/Iishkorouterbot)** — `/match` подбор стека под тебя, `/pack` пак что регнуть в роутер, `/uncensored`, `/alerts` уведомления о новых абузах, `/check <url>` живой валидатор и 1-tap конфиги |
+| **🖤 Живой веб-поиск с `Abuz Score`** | **[7shdcd77cb-ship-it.github.io/awesome-free-ai-apis](https://7shdcd77cb-ship-it.github.io/awesome-free-ai-apis/)** — фильтр `Top for Abuz 2.0`, вкладка `🔓 Uncensored / Raw`, кнопка `Hide 403 / WAF`, сравнение RPM/RPD и экспорт |
+| **🤖 Для ИИ-агентов** | [`llms.txt`](llms.txt) &nbsp;·&nbsp; [`.mcp.json`](.mcp.json) &nbsp;·&nbsp; [`data/models_index.json`](data/models_index.json) &nbsp;·&nbsp; [`data/catalog.json`](data/catalog.json) &nbsp;·&nbsp; [`iishkorouter/presets.json`](iishkorouter/presets.json) |
+
+<details>
+<summary><b>🖥️ Превью: Дашборд iishkoRouter v2.5 (Obsidian Control Plane)</b></summary>
+
+<img alt="iishkoRouter v2.5 Obsidian Control Plane Dashboard" src="assets/iishkorouter-dashboard.png" width="100%">
+
+</details>
 
 ---
 

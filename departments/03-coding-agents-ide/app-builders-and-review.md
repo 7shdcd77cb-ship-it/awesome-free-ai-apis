@@ -3,7 +3,7 @@
 
 Autonomous AI coworkers with cloud computers (Viktor, Lindy, Manus, Dust, Tasklet), full-stack app generators & PR review bots.
 
-**169 live-verified entries** · **163 no card** · **31 keyless** · Verified `2027-01-01`
+**172 live-verified entries** · **166 no card** · **31 keyless** · Verified `2027-01-01`
 
 [← 💻 Coding Agents, AI Coworkers, CLIs & IDEs](README.md) · [🏠 Home](../../README.md) · [🇷🇺 Русская версия](../../README.ru.md) · [🔑 Flagships](../../providers/README.md)
 
@@ -180,6 +180,9 @@ Autonomous AI coworkers with cloud computers (Viktor, Lindy, Manus, Dust, Taskle
 | **[Wainscot (Hob)](https://github.com/FrigadeHQ/wainscot)** | 🛠️ OSS | 🔓 No account | Show HN (Oct 2026 — 180 pts, ⭐ 673; launched as Hob) free open-source, on-device alternative to Claude Cowork & desktop AI assistants running di… | Unlimited free open-source local usage; bring your own API key or local Ollama/llama.cpp server | Requires your own upstream LLM key or local inference runtime; originally launched on HN under the… |
 | **[Gamut (Agentic OS)](https://gamut.so/)** | 🎁 Trial | ✉️ Email | Autonomous AI coworker & agentic operating system for teams with $100 in free trial usage credits (all Plus capabilities unlocked, no credit car… | $100 free trial credits (all Plus features unlocked, no card required) | One-time $100 trial allowance; ongoing team Plus plans start at $30/user/month. |
 | **[OAIZ](https://oaiz.io/)** | 🎁 Trial | ✉️ Email | AI workflow builder & multi-model chat platform giving €10 free Starter usage credits (no credit card) across GPT-6.3 Astra (922K ctx), Claude O… | €10 free Starter usage credits on signup, no credit card required | One-time €10 starter balance on the free Starter plan; web workspace/workflow interface. |
+| **[H Company AI](https://www.hcompany.ai)** | 🎁 Trial | ✉️ Email | Runner H / Surfer H web agent platform with free trial access | Runner H / Surfer H web agent platform with free trial access | — |
+| **[Doseedo](https://doseedo.com)** | 🎁 Trial | ✉️ Email | Free AI workflow & agent automation starter plan | Free AI workflow & agent automation starter plan | — |
+| **[OpenHands Cloud](https://app.all-hands.dev)** | 🎁 Trial | ✉️ Email | Free starter cloud coding agent credits + 100% open-source self-hostable CLI | Free starter cloud coding agent credits + 100% open-source self-hostable CLI | — |
 
 ---
 <sub>Maintained by <a href="https://t.me/AlStack">иишко (@AlStack)</a> · Found a broken link or changed limit? <a href="../../CONTRIBUTING.md">Open a PR or Issue</a>.</sub>

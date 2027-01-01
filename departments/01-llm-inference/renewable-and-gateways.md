@@ -3,7 +3,7 @@
 
 Daily/weekly/monthly renewing allowances and multi-model gateways behind one key.
 
-**187 live-verified entries** · **178 no card** · **0 keyless** · Verified `2027-01-01`
+**198 live-verified entries** · **189 no card** · **0 keyless** · Verified `2027-01-01`
 
 [← 🧠 LLM Inference & Multi-Model Gateways](README.md) · [🏠 Home](../../README.md) · [🇷🇺 Русская версия](../../README.ru.md) · [🔑 Flagships](../../providers/README.md)
 
@@ -198,6 +198,17 @@ Daily/weekly/monthly renewing allowances and multi-model gateways behind one key
 | **[FreeAIapikey](https://freeaiapikey.com/)** | 🔁 Renewable | ✉️ Email | Permanent free tier with 100K tokens/day (500K tokens/week, 20 RPD) across 14 live frontier model routes (Claude Opus 5.5, Sonnet 5, GPT-6 Astra… | 100K tokens/day, 500K tokens/week, 20 requests/day on Free plan | Third-party relay with strict 20 RPD cap on the free plan; verify active promo models before automa… |
 | **[Flux Router](https://fluxrouter.ai/pricing)** | 🔁 Renewable | ✉️ Email | Smart-routing LLM gateway (`flux-auto`, 88+ models) with a Free forever $0/mo tier providing up to $1/month of Fast-lane inference at 60 RPM ove… | Up to $1/month free usage (hard stop) at 60 RPM on Fast-lane routing | Hard stops at $1/month on Free tier (Fast lane only); paid PAYG adds a 12% routing fee. |
 | **[Frenix](https://frenix.sh/)** | 🔁 Renewable | ✉️ Email | Open-registration NewAPI gateway (`register_enabled: true`, email/password + Telegram sign-in, no Linux.do/QQ lock) offering 500 free requests/d… | 500 free requests/day per account | Small community NewAPI relay; requires email verification (or Telegram login) and available model p… |
+| **[Codex Everywhere](https://codex-everywhere.com)** | 🔁 Renewable | ✉️ Email | Free frontier coding relay with OpenAI/Codex-compatible endpoints | Free frontier coding relay with OpenAI/Codex-compatible endpoints | — |
+| **[SayGM AI](https://saygm.com)** | 🔁 Renewable | ✉️ Email | OpenAI-compatible multi-model LLM relay with free tier | OpenAI-compatible multi-model LLM relay with free tier | — |
+| **[Layso AI](https://layso.ai)** | 🎁 Trial | ✉️ Email | Free AI gateway / multi-model developer credits | Free AI gateway / multi-model developer credits | — |
+| **[LaxGate API](https://api.laxgate.com)** | 🔁 Renewable | ✉️ Email | OpenAI-compatible LLM gateway with free starter quota | OpenAI-compatible LLM gateway with free starter quota | — |
+| **[YuzuAPI](https://api.yuzuapi.com)** | 🔁 Renewable | ✉️ Email | OpenAI-compatible multi-model API gateway with free signup balance | OpenAI-compatible multi-model API gateway with free signup balance | — |
+| **[ZhenAPI](https://api.zhenapi.net)** | 🔁 Renewable | ✉️ Email | OpenAI-compatible relay with free registration balance | OpenAI-compatible relay with free registration balance | — |
+| **[TVTAPI](https://tvtapi.com)** | 🔁 Renewable | ✉️ Email | Multi-model LLM & coding API gateway with free starter quota | Multi-model LLM & coding API gateway with free starter quota | — |
+| ⭐ **[Chutes AI](../../providers/chutes-ai.md)** ([site](https://chutes.ai)) | 🔁 Renewable | ✉️ Email | Decentralized Bittensor serverless raw open-weights (DeepSeek V3/R1, Hermes, Dolphin — free dev tier) | Decentralized Bittensor serverless raw open-weights (DeepSeek V3/R1, Hermes, Dolphin — free dev tie… | — |
+| **[Featherless AI](https://featherless.ai)** | 🔁 Renewable | ✉️ Email | Serverless OpenAI API over 3,000+ HuggingFace abliterated, Dolphin, Stheno & Cydonia open-weight models | Serverless OpenAI API over 3,000+ HuggingFace abliterated, Dolphin, Stheno & Cydonia open-weight mo… | — |
+| **[ArliAI](https://www.arliai.com)** | 🔁 Renewable | ✉️ Email | Uncensored & creative open-weights LLM API (Mistral-Nemo, Llama-3.3 abliterated variants, free tier) | Uncensored & creative open-weights LLM API (Mistral-Nemo, Llama-3.3 abliterated variants, free tier) | — |
+| **[NanoGPT](https://nano-gpt.com)** | 🔁 Renewable | ✉️ Email | Zero-log gateway with free daily open-weights + Venice/Dolphin/Hermes uncensored models | Zero-log gateway with free daily open-weights + Venice/Dolphin/Hermes uncensored models | — |
 
 ---
 <sub>Maintained by <a href="https://t.me/AlStack">иишко (@AlStack)</a> · Found a broken link or changed limit? <a href="../../CONTRIBUTING.md">Open a PR or Issue</a>.</sub>

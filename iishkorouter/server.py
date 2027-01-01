@@ -94,6 +94,7 @@ async def health() -> dict[str, Any]:
         "providers_total": len(e.providers),
         "providers_ready": sum(1 for pid in e.providers if e.is_provider_ready(pid)),
         "combos": list(e.combos.keys()),
+        "aliases": e.aliases,
     }
 
 
@@ -104,6 +105,8 @@ async def list_models() -> dict[str, Any]:
     data: list[dict[str, Any]] = []
     for cname, cfg in e.combos.items():
         data.append({"id": cname, "object": "model", "created": now, "owned_by": f"iishkorouter:{cfg.get('strategy', 'fallback')}"})
+    for alias, target in e.aliases.items():
+        data.append({"id": alias, "object": "model", "created": now, "owned_by": f"alias:{target}"})
     for pid, p in e.providers.items():
         if not e.is_provider_ready(pid):
             continue
@@ -112,10 +115,21 @@ async def list_models() -> dict[str, Any]:
     return {"object": "list", "data": data}
 
 
+def _raw_auth_token(request: Request) -> str:
+    return request.headers.get("authorization") or request.headers.get("x-api-key") or ""
+
+
+def _check_acl(e: IishkoRouterEngine, request: Request, model_req: str) -> None:
+    ok, reason = e.cp.verify_acl(_raw_auth_token(request), model_req)
+    if not ok:
+        raise HTTPException(status_code=403, detail=reason)
+
+
 @app.post("/v1/chat/completions")
 async def chat_completions(request: Request):
     e = _eng()
     payload = await request.json()
+    _check_acl(e, request, str(payload.get("model") or "auto/abuz"))
     try:
         res = await e.chat_completions(payload, tenant_id=_tenant_from_request(request))
     except Exception as exc:
@@ -127,10 +141,23 @@ async def chat_completions(request: Request):
     return JSONResponse(res, headers={"X-Iishko-Cache": str(cache_hdr)})
 
 
+@app.post("/v1/embeddings")
+async def openai_embeddings(request: Request):
+    e = _eng()
+    payload = await request.json()
+    _check_acl(e, request, str(payload.get("model") or "text-embedding-3-small"))
+    try:
+        res = await e.embeddings(payload)
+    except Exception as exc:
+        raise HTTPException(status_code=502, detail=str(exc)) from exc
+    return JSONResponse(res)
+
+
 @app.post("/v1/messages")
 async def anthropic_messages(request: Request):
     e = _eng()
     payload = await request.json()
+    _check_acl(e, request, str(payload.get("model") or "auto/coding"))
     try:
         res = await e.anthropic_messages(payload)
     except Exception as exc:
@@ -151,6 +178,7 @@ async def anthropic_count_tokens(request: Request) -> dict[str, int]:
 async def openai_responses(request: Request):
     e = _eng()
     payload = await request.json()
+    _check_acl(e, request, str(payload.get("model") or "auto/coding"))
     chat_req = responses_to_chat_request(payload)
     chat_req["stream"] = False
     try:
@@ -209,6 +237,15 @@ async def api_providers(q: str = "", configured: bool = False, keyless: bool = F
     return {"total": len(items), "providers": items}
 
 
+@app.post("/api/providers/custom")
+async def api_add_custom_provider(request: Request) -> dict[str, Any]:
+    try:
+        prov = _eng().add_custom_provider(await request.json())
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+    return {"ok": True, "provider": prov}
+
+
 @app.post("/api/providers/{provider_id}")
 async def api_save_provider(provider_id: str, request: Request) -> dict[str, Any]:
     body = await request.json()
@@ -256,9 +293,85 @@ async def api_save_combo(combo_name: str, request: Request) -> dict[str, Any]:
     return {"ok": True, "name": combo_name, "combo": saved}
 
 
+@app.get("/api/aliases")
+async def api_aliases() -> dict[str, Any]:
+    return {"aliases": _eng().aliases}
+
+
+@app.post("/api/aliases")
+async def api_save_alias(request: Request) -> dict[str, Any]:
+    body = await request.json()
+    try:
+        saved = _eng().save_alias(str(body.get("alias", "")), str(body.get("target", "")))
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+    return {"ok": True, **saved}
+
+
+@app.delete("/api/aliases/{alias:path}")
+async def api_delete_alias(alias: str) -> dict[str, Any]:
+    return {"ok": True, "deleted": _eng().delete_alias(alias)}
+
+
 @app.get("/api/telemetry")
 async def api_telemetry(limit: int = 50) -> dict[str, Any]:
     return _eng().get_telemetry(limit=min(max(1, limit), 200))
+
+
+@app.get("/api/starter-pack")
+async def api_starter_pack(role: str = "vibecoder") -> dict[str, Any]:
+    return _eng().get_starter_pack(role=role)
+
+
+@app.get("/api/uncensored")
+async def api_uncensored() -> dict[str, Any]:
+    return _eng().get_uncensored_hub()
+
+
+@app.get("/api/settings")
+async def api_get_settings() -> dict[str, Any]:
+    return {"settings": _eng().cp.get_settings()}
+
+
+@app.post("/api/settings")
+async def api_update_settings(request: Request) -> dict[str, Any]:
+    body = await request.json()
+    return {"ok": True, "settings": _eng().cp.update_settings(body)}
+
+
+@app.get("/api/acl-keys")
+async def api_list_acl_keys() -> dict[str, Any]:
+    return {"keys": _eng().cp.list_acl_keys(), "require_api_key": bool(_eng().cp.get_settings().get("require_api_key"))}
+
+
+@app.post("/api/acl-keys")
+async def api_create_acl_key(request: Request) -> dict[str, Any]:
+    body = await request.json()
+    allowed = body.get("allowed_models") or ["*"]
+    if isinstance(allowed, str):
+        allowed = [x.strip() for x in allowed.replace("\n", ",").split(",") if x.strip()]
+    created = _eng().cp.create_acl_key(str(body.get("label") or "Client Key"), allowed)
+    return {"ok": True, "key": created}
+
+
+@app.delete("/api/acl-keys/{key_id}")
+async def api_delete_acl_key(key_id: str) -> dict[str, Any]:
+    return {"ok": True, "deleted": _eng().cp.delete_acl_key(key_id)}
+
+
+@app.get("/api/logs")
+async def api_request_logs(limit: int = 40) -> dict[str, Any]:
+    return {"logs": _eng().cp.get_request_logs(limit=limit), "enabled": bool(_eng().cp.get_settings().get("enable_request_logs"))}
+
+
+@app.post("/api/ab-compare")
+async def api_ab_compare(request: Request) -> dict[str, Any]:
+    body = await request.json()
+    prompt = str(body.get("prompt") or "").strip()
+    if not prompt:
+        raise HTTPException(status_code=400, detail="prompt is required")
+    targets = body.get("targets") or ["auto/abuz", "auto/coding"]
+    return await _eng().ab_compare(prompt, list(targets), max_tokens=int(body.get("max_tokens") or 256))
 
 
 @app.get("/api/export/{target}")
