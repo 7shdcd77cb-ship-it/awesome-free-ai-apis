@@ -81,7 +81,12 @@ class IishkoRouterEngine:
         self.rr_cursor: dict[str, int] = {}
         self.req_timestamps: dict[str, list[float]] = {}
         self.sse_subscribers: list[asyncio.Queue[dict[str, Any]]] = []
-        self.client = httpx.AsyncClient(timeout=httpx.Timeout(90.0, connect=12.0), follow_redirects=True)
+        self.started_at = time.time()
+        self.client = httpx.AsyncClient(
+            timeout=httpx.Timeout(90.0, connect=12.0),
+            limits=httpx.Limits(max_connections=120, max_keepalive_connections=40, keepalive_expiry=30.0),
+            follow_redirects=True,
+        )
         self._init_db()
         self.reload()
 
@@ -364,7 +369,7 @@ class IishkoRouterEngine:
                 }
             base_combos["auto/uncensored"] = {
                 "strategy": "fallback",
-                "description": "Флагманы без цензуры: Venice Uncensored 1.2 → DeepSeek V4.1 Raw → GLM-5.4 Heretic → Hermes 4 405B → Dolphin Venice.",
+                "description": "Флагманы без цензуры: Venice Uncensored 1.2 → DeepSeek V4.1 Raw → GLM-5.4 Heretic → Hermes 4 405B → Gemma 4 31B Heretic TEE ($0).",
                 "token_saver": True,
                 "terse": False,
                 "cache": True,
@@ -375,7 +380,7 @@ class IishkoRouterEngine:
                     {"provider": "chutes-ai", "model": "NousResearch/Hermes-4-405B"},
                     {"provider": "nous-research", "model": "Hermes-4-405B"},
                     {"provider": "mancer-tech", "model": "mytholite"},
-                    {"provider": "pollinations", "model": "evil"},
+                    {"provider": "derouter", "model": "coder3101/gemma-4-31B-it-heretic-TEE"},
                 ],
             }
             for cname, cjson in conn.execute("SELECT name, config_json FROM custom_combos"):

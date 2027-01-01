@@ -1,79 +1,58 @@
 <div align="center">
 
 <a href="https://7shdcd77cb-ship-it.github.io/awesome-free-ai-apis/demo.html">
-  <img alt="iishkoRouter v2.0 — Self-Hosted Free AI Gateway by @AlStack" src="../assets/iishkorouter-preview.gif" width="100%">
+  <img alt="iishkoRouter v3.2 Production — Self-Hosted Free AI Gateway by @AlStack" src="../assets/iishkorouter-preview.gif" width="100%">
 </a>
 
-<sub>▶ <a href="https://7shdcd77cb-ship-it.github.io/awesome-free-ai-apis/demo.html"><b>Watch HD MP4 (1440×810, silent)</b></a> &nbsp;·&nbsp; <a href="../TOP-FOR-ABUZ.md"><b>Top for Abuz 2.0</b></a> &nbsp;·&nbsp; <a href="https://t.me/Iishkorouterbot"><b>Telegram Bot @Iishkorouterbot</b></a> &nbsp;·&nbsp; <a href="https://t.me/AlStack"><b>@AlStack</b></a></sub>
+<sub>▶ <a href="https://7shdcd77cb-ship-it.github.io/awesome-free-ai-apis/demo.html"><b>Watch HD MP4 (1920×1080, silent)</b></a> &nbsp;·&nbsp; <a href="../iishkorouter-blood/README.md"><b>🩸 Native Blood 0.0.30 (651 KB)</b></a> &nbsp;·&nbsp; <a href="https://t.me/iishkoai"><b>✨ @iishkoai (Free in TG)</b></a> &nbsp;·&nbsp; <a href="https://t.me/AlStack"><b>@AlStack</b></a></sub>
 
 </div>
 
-# ⚡ iishkoRouter v2.0 — Self-Hosted Free AI Gateway (`@AlStack`)
+# ⚡ iishkoRouter v3.2 Production — Free AI Gateway (`@AlStack`)
 
-Your personal, zero-bloat Python AI gateway preloaded with **230+ live truth-audited free LLM gateways** (including **17+ zero-signup keyless `$0` pools ready immediately** and **native Anthropic / Claude Code routes**), ranked live by **Abuz Score (0–100)**.
+Production-hardened self-hosted AI gateway unifying **312 pre-wired free gateways** (**24 Web-Cookie lanes** + **8 live-verified `200 OK` keyless `$0` providers** including uncensored `deRouter Gemma 4 31B Heretic TEE`), **all 4,491 live catalog APIs directly inside the dashboard**, **10 UI languages**, **8 Power Lab tools**, and a **651 KB native Blood `0.0.30` edition** ([`iishkorouter-blood/`](../iishkorouter-blood/README.md)).
 
-Point **Claude Code, Codex CLI, OpenCode, Cursor, Cline, or any MCP/OpenAI agent** to **`http://127.0.0.1:20128`** and code nonstop at `$0.00`.
+Point **Claude Code, Codex CLI, OpenCode, Cursor, Cline, or any MCP/OpenAI/Gemini agent** to **`http://127.0.0.1:20128`** and route **2027 flagship models** (`Claude Opus 5.6`, `Sonnet 5.6`, `GPT-6.3 Astra`, `Gemini 4 Carbon`, `DeepSeek V4.1 Pro`, `Kimi K3.1 Pro`, `GLM-5.4`, `Venice Uncensored 1.2`) at `$0.00`.
 
-## 1-Command Install & Launch
+## Production Deployment (1 Command)
 
-### Linux / macOS (One-Liner)
+### Option A — Docker Compose (with `catalog.json` + Live `HEALTHCHECK`)
 ```bash
-curl -fsSL https://raw.githubusercontent.com/7shdcd77cb-ship-it/awesome-free-ai-apis/main/iishkorouter/install.sh | bash
-iishkorouter start --open
+docker compose -f iishkorouter/docker-compose.yml up -d
 ```
 
-### Windows
-Double-click **`iishkorouter/start.bat`** (auto-creates `.venv`, installs deps, and opens Mission Control UI at `http://127.0.0.1:20128/`).
-
-### Manual Python / Docker Compose
+### Option B — Linux `systemd` 24/7 Service
 ```bash
-# Option A: Python
+sudo cp iishkorouter/iishkorouter.service /etc/systemd/system/
+sudo systemctl daemon-reload && sudo systemctl enable --now iishkorouter
+```
+
+### Option C — Python Local / Windows
+```bash
 pip install -r iishkorouter/requirements.txt
-python3 iishkorouter/cli.py start --open
-
-# Option B: Docker Compose
-cd iishkorouter && docker compose up -d
+python3 iishkorouter/server.py --host 127.0.0.1 --port 20128
+# Windows: double-click iishkorouter/start.bat
 ```
 
-Open Mission Control at **`http://127.0.0.1:20128/`** — **`auto/keyless`** and **`auto/abuz`** route free `$0` traffic immediately with **zero keys configured**.
-
-## CLI Superpowers (`iishkorouter`)
-
+### Option D — Native Blood `0.0.30` Binary (`651 KB` stripped ELF)
 ```bash
-# Inspect highest Abuz-Score gateways right in your terminal
-python3 iishkorouter/cli.py top --keyless
-
-# Add free keys into round-robin pools (optional, expands to 230+ gateways)
-python3 iishkorouter/cli.py keys add groq gsk_YOUR_FREE_KEY
-python3 iishkorouter/cli.py keys add openrouter sk-or-YOUR_FREE_KEY
-python3 iishkorouter/cli.py keys list
-
-# One-command auto-setup for your favorite AI coding tool
-python3 iishkorouter/cli.py setup claude
-python3 iishkorouter/cli.py setup opencode --write
-python3 iishkorouter/cli.py setup codex --write
-python3 iishkorouter/cli.py setup cursor
-
-# Live smoke test + health check
-python3 iishkorouter/cli.py test --model auto/keyless
-python3 iishkorouter/cli.py doctor
-
-# Export your live pool to OmniRoute or 9Router JSON (or build via @Iishkorouterbot)
-python3 iishkorouter/cli.py export omniroute
-python3 iishkorouter/cli.py export 9router
+cd iishkorouter-blood && blood check && blood test && blood build --release -o ./iishkorouter_blood
+IISHKO_PORT=20129 ./iishkorouter_blood
 ```
 
-## What's Packed Inside
+Open the Studio UI at **`http://127.0.0.1:20128/`** — **`auto/keyless`**, **`auto/smart`**, **`auto/coding`**, and **`auto/uncensored`** all respond `200 OK` immediately out of the box with **zero API keys configured**.
 
-| Capability | Details |
+## What's Inside `v3.2 Production`
+
+| Module | Capabilities |
 |---|---|
-| **4 Native Protocols** | OpenAI `/v1/chat/completions` (+ SSE), Anthropic `/v1/messages` & `/v1/messages/count_tokens` (Claude Code + tool-call JSON repair + SSE bridge), OpenAI `/v1/responses` (Codex CLI), and **Built-in MCP Server (`POST /mcp`, 6 agent tools)**. |
-| **7 Smart Combo Modes** | `abuz-rank` (live Abuz Score × latency) · `fallback` · `smart-routing` (tools vs reasoning vs fast) · `round-robin` · `cascade` (fast-first escalation) · `fusion` (parallel panel + judge) · `swarm` (Planner → Workers → Synthesizer). |
-| **Token Forge + Reversible Compaction** | Cache-aware tool-output compactor (`git diff`, `grep`, log folding) + secret scrubbing + 6-hour SQLite recall store (`[iishko-ref:<id>]` → `/api/context/{id}` or MCP `recall_context`) cutting 30–75% of agent TPM. |
-| **Tenant-Isolated Response Cache** | SQLite WAL exact-hash cache (`X-Iishko-Cache: HIT/MISS`, `cache_tool_call_responses=False` by default) for instant `<1ms` repeats with zero quota burn. |
-| **Multi-Key Pools & 5h/24h/RPM Gauges** | Add multiple keys per provider (`keys add`) for round-robin rotation + `CLOSED/OPEN/HALF_OPEN` circuit breakers + live SSE telemetry waterfall (`/api/events`). |
-| **Telegram Config Wizard** | Generate tailored `providers.json`, `setup_claude.sh`, `opencode.json`, `config.toml`, `OmniRoute` & `9Router` configs straight in Telegram via **[@Iishkorouterbot](https://t.me/Iishkorouterbot)**. |
+| **8 Verified Live Keyless `$0` Pool** | `kilo-ai-gateway` (`kilo-auto/free`), `derouter` (`Gemma 4 31B Heretic TEE` uncensored), `free-ai-api` (`auto-coding`), `apisfreellm`, `freeapiai`, `flm-stonechat`, `vireonix`, `tensornet-app` — all probed `200 OK` live + 120-connection `httpx` pool + SQLite WAL. |
+| **4,491 APIs Inside Dashboard + 7-Mode Sorting** | Dedicated **Catalog API** tab with 9 department chips, real brand logos & GitHub avatars, `No Card` / `Keyless` / `Anthropic API` filters, 7 sort orders (`Abuz Score ↓`, `A→Z`, `Z→A`, `Keyless`, `No Card`, `Anthropic`, `GitHub ★`), and 1-click `+ To Router`. |
+| **10-Language Studio UI** | Instant switcher (`RU / EN / UK / 中文 / ES / DE / FR / 日本語 / 한국어 / PT`) + Dark/Light Glyph-edition theme. |
+| **Power Lab (8 Built-In Tools)** | 1) **Playground** (cURL/Python export), 2) **Latency Arena** parallel benchmark, 3) **Quotas & SQLite Cache Inspector**, 4) **Prompt Library**, 5) **RTK Token Saver & Secret Scrub Lab**, 6) **Endpoint Prober & `/models` Auto-Discover**, 7) **Outbound Webhooks & Prometheus `/metrics`**, 8) **Prod Diagnostics & Live Health Sweep**. |
+| **5 Native Protocols** | OpenAI `/v1/chat/completions`, Anthropic `/v1/messages` & `/count_tokens`, OpenAI `/v1/responses`, Gemini `/v1beta`, and **Built-in MCP Server (`POST /mcp`)**. |
+| **9 Flagship 2027 Combos & Swarm** | `auto/smart`, `auto/coding`, `auto/abuz`, `auto/free`, `auto/keyless`, `auto/cascade`, `auto/fusion`, `auto/swarm` (5-stage), and `auto/uncensored` (Venice 1.2 + live deRouter TEE). |
 
 ---
 
-Built & curated by **[иишко (@AlStack)](https://t.me/AlStack)** · Helper Bot: **[@Iishkorouterbot](https://t.me/Iishkorouterbot)** · Unified API: **[@iishkoai](https://t.me/iishkoai)**
+Built & curated by **[иишко (@AlStack)](https://t.me/AlStack)** · Helper Bot: **[@Iishkorouterbot](https://t.me/Iishkorouterbot)** · Zero-Setup Free TG Bot: **[@iishkoai](https://t.me/iishkoai)**

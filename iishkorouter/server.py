@@ -31,6 +31,8 @@ ROUTER_DIR = Path(__file__).resolve().parent
 if str(ROUTER_DIR) not in sys.path:
     sys.path.insert(0, str(ROUTER_DIR))
 
+import os
+import httpx
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import HTMLResponse, JSONResponse, Response, StreamingResponse
@@ -38,7 +40,7 @@ import uvicorn
 
 from engine import IishkoRouterEngine
 from mcp_server import handle_mcp_rpc
-from token_compactor import estimate_tokens
+from token_compactor import compact_text, estimate_tokens, scrub_secrets
 from translator import chat_to_responses_response, responses_to_chat_request
 
 DASHBOARD_PATH = ROUTER_DIR / "dashboard.html"
@@ -56,7 +58,7 @@ async def lifespan(_app: FastAPI):
             await engine.close()
 
 
-app = FastAPI(title="iishkoRouter", version="2.0.0", lifespan=lifespan)
+app = FastAPI(title="iishkoRouter", version="3.2.0", lifespan=lifespan)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],
@@ -109,11 +111,13 @@ async def health() -> dict[str, Any]:
     return {
         "ok": True,
         "service": "iishkoRouter",
-        "version": "3.0.0",
+        "version": "3.2.0",
         "runtime": "python-fastapi",
+        "uptime_sec": int(time.time() - getattr(e, "started_at", time.time())),
         "providers_total": len(e.providers),
         "catalog_total": len(_load_full_catalog()),
         "providers_ready": sum(1 for pid in e.providers if e.is_provider_ready(pid)),
+        "keyless_ready": sum(1 for pid, p in e.providers.items() if p.get("keyless") and e.is_provider_ready(pid)),
         "combos": list(e.combos.keys()),
         "aliases": e.aliases,
     }
@@ -918,17 +922,193 @@ async def api_export(target: str, combo: str = "auto/coding") -> dict[str, Any]:
     raise HTTPException(status_code=400, detail="Supported targets: omniroute, 9router")
 
 
+# --- Production Diagnostics, RTK Token Tester, Endpoint Prober & Auto-Model Discovery ---
+
+@app.post("/api/tools/token-test")
+async def api_tools_token_test(request: Request) -> dict[str, Any]:
+    body = await request.json()
+    raw = str(body.get("text") or "")
+    max_chars = max(400, min(int(body.get("max_chars") or 2400), 20000))
+    scrub = bool(body.get("scrub", True))
+    before_tok = estimate_tokens(raw)
+    compacted, _saved = compact_text(raw, max_chars=max_chars, scrub=scrub)
+    after_tok = estimate_tokens(compacted)
+    saved_tok = max(0, before_tok - after_tok)
+    saved_pct = round((saved_tok / before_tok * 100.0), 1) if before_tok > 0 else 0.0
+    scrubbed_count = compacted.count("[REDACTED")
+    # Paid API cost comparison (USD per 1M input tokens)
+    rates = [
+        ("Claude Opus 5.6", 15.0),
+        ("GPT-6.3 Astra", 10.0),
+        ("Gemini 4 Carbon", 3.5),
+        ("DeepSeek V4.1 Pro", 0.55),
+    ]
+    pricing = [
+        {
+            "model": name,
+            "cost_before_usd": round(before_tok * rate / 1_000_000.0, 5),
+            "cost_after_usd": round(after_tok * rate / 1_000_000.0, 5),
+            "saved_per_1k_calls_usd": round(saved_tok * rate / 1000.0, 2),
+        }
+        for name, rate in rates
+    ]
+    return {
+        "ok": True,
+        "chars_before": len(raw),
+        "chars_after": len(compacted),
+        "tokens_before": before_tok,
+        "tokens_after": after_tok,
+        "tokens_saved": saved_tok,
+        "saved_pct": saved_pct,
+        "secrets_scrubbed": scrubbed_count,
+        "pricing": pricing,
+        "compacted_preview": compacted[:3000],
+    }
+
+
+@app.post("/api/tools/probe-url")
+async def api_tools_probe_url(request: Request) -> dict[str, Any]:
+    body = await request.json()
+    base = str(body.get("base_url") or "").strip().rstrip("/")
+    api_key = str(body.get("api_key") or "").strip()
+    if not base.startswith(("http://", "https://")):
+        raise HTTPException(status_code=400, detail="Valid http(s) base_url is required")
+    headers: dict[str, str] = {"User-Agent": "iishkoRouter/3.2"}
+    if api_key:
+        headers["Authorization"] = f"Bearer {api_key}"
+        headers["x-api-key"] = api_key
+    t0 = time.perf_counter()
+    models: list[str] = []
+    status_code = 0
+    protocol = "openai"
+    note = ""
+    try:
+        async with httpx.AsyncClient(timeout=8.0, follow_redirects=True) as client:
+            r = await client.get(f"{base}/models", headers=headers)
+            status_code = r.status_code
+            if r.status_code == 200:
+                j = r.json()
+                arr = j.get("data") if isinstance(j, dict) else (j if isinstance(j, list) else [])
+                models = [str(m.get("id") if isinstance(m, dict) else m) for m in arr if m][:50]
+                note = f"Discovered {len(models)} live models via /models"
+            else:
+                note = r.text[:160]
+    except Exception as exc:
+        note = str(exc)[:160]
+    lat_ms = int((time.perf_counter() - t0) * 1000)
+    if "anthropic" in base.lower() or any("claude" in m.lower() for m in models[:3]):
+        protocol = "anthropic+openai" if models else "anthropic"
+    return {
+        "ok": status_code == 200,
+        "base_url": base,
+        "status_code": status_code,
+        "latency_ms": lat_ms,
+        "protocol": protocol,
+        "models_count": len(models),
+        "models": models,
+        "note": note,
+    }
+
+
+@app.post("/api/providers/{provider_id}/discover")
+async def api_discover_provider_models(provider_id: str) -> dict[str, Any]:
+    e = _eng()
+    p = e.providers.get(provider_id)
+    if not p:
+        raise HTTPException(status_code=404, detail=f"Provider {provider_id} not found")
+    base = (p.get("api_base") or p.get("anthropic_base") or "").strip().rstrip("/")
+    if not base:
+        raise HTTPException(status_code=400, detail="Provider has no API base URL")
+    headers: dict[str, str] = {"User-Agent": "iishkoRouter/3.2"}
+    pool = e.key_pools.get(provider_id) or []
+    if pool:
+        headers["Authorization"] = f"Bearer {pool[0].key}"
+    t0 = time.perf_counter()
+    try:
+        r = await e.client.get(f"{base}/models", headers=headers, timeout=8.0)
+        lat = int((time.perf_counter() - t0) * 1000)
+        if r.status_code == 200:
+            j = r.json()
+            arr = j.get("data") if isinstance(j, dict) else (j if isinstance(j, list) else [])
+            models = [str(m.get("id") if isinstance(m, dict) else m) for m in arr if m][:60]
+            if models:
+                p["models"] = models
+                p["api_models_count"] = len(models)
+            return {"ok": True, "provider_id": provider_id, "latency_ms": lat, "models_count": len(models), "models": models}
+        return {"ok": False, "provider_id": provider_id, "status_code": r.status_code, "latency_ms": lat, "error": r.text[:160]}
+    except Exception as exc:
+        return {"ok": False, "provider_id": provider_id, "latency_ms": int((time.perf_counter() - t0) * 1000), "error": str(exc)[:160]}
+
+
+@app.post("/api/health-sweep")
+async def api_health_sweep() -> dict[str, Any]:
+    e = _eng()
+    ready = [pid for pid in e.providers if e.is_provider_ready(pid)][:16]
+
+    async def _one(pid: str) -> dict[str, Any]:
+        p = e.providers[pid]
+        t0 = time.perf_counter()
+        try:
+            r = await asyncio.wait_for(e.test_provider(pid), timeout=8.0)
+            ok = bool(r.get("ok"))
+            lat = int(r.get("latency_ms") or ((time.perf_counter() - t0) * 1000))
+            return {"provider_id": pid, "name": p.get("name", pid), "ok": ok, "latency_ms": lat, "model": p.get("default_model", "auto"), "note": r.get("message") or r.get("error") or "OK"}
+        except Exception as exc:
+            return {"provider_id": pid, "name": p.get("name", pid), "ok": False, "latency_ms": int((time.perf_counter() - t0) * 1000), "model": p.get("default_model", "auto"), "note": str(exc)[:100]}
+
+    res = await asyncio.gather(*(_one(pid) for pid in ready))
+    res.sort(key=lambda x: (0 if x["ok"] else 1, x["latency_ms"]))
+    ok_cnt = sum(1 for x in res if x["ok"])
+    return {"ok": True, "checked": len(res), "healthy": ok_cnt, "failed": len(res) - ok_cnt, "results": res}
+
+
+@app.get("/api/prod-status")
+async def api_prod_status() -> dict[str, Any]:
+    e = _eng()
+    db_file = Path(e.db_path)
+    db_kb = round(db_file.stat().st_size / 1024.0, 1) if db_file.exists() else 0.0
+    blood_dir = Path(__file__).resolve().parent.parent / "iishkorouter-blood"
+    rss_mb = 0.0
+    try:
+        with open("/proc/self/status", "r", encoding="utf-8") as fh:
+            for line in fh:
+                if line.startswith("VmRSS:"):
+                    rss_mb = round(int(line.split()[1]) / 1024.0, 1)
+                    break
+    except Exception:
+        pass
+    ready = [pid for pid in e.providers if e.is_provider_ready(pid)]
+    keyless_live = [pid for pid in ready if e.providers[pid].get("keyless")]
+    return {
+        "ok": True,
+        "version": "3.2.0",
+        "uptime_sec": int(time.time() - getattr(e, "started_at", time.time())),
+        "memory_rss_mb": rss_mb,
+        "sqlite_wal_kb": db_kb,
+        "providers_total": len(e.providers),
+        "providers_ready": len(ready),
+        "keyless_live_count": len(keyless_live),
+        "catalog_total": len(_load_full_catalog()),
+        "combos_count": len(e.combos),
+        "docker_ready": (ROUTER_DIR / "Dockerfile").exists(),
+        "systemd_ready": (ROUTER_DIR / "iishkorouter.service").exists(),
+        "blood_edition_ready": (blood_dir / "main.blood").exists(),
+        "pool_limits": {"max_connections": 120, "max_keepalive": 40},
+    }
+
+
 def main() -> None:
-    ap = argparse.ArgumentParser(description="iishkoRouter v3.0 — Self-Hosted Free AI Gateway by @AlStack")
-    ap.add_argument("--host", default="127.0.0.1", help="Bind host (default loopback 127.0.0.1)")
-    ap.add_argument("--port", type=int, default=20128, help="Bind port (default 20128)")
+    ap = argparse.ArgumentParser(description="iishkoRouter v3.2 — Production Free AI Gateway by @AlStack")
+    ap.add_argument("--host", default=os.environ.get("IISHKO_HOST", "127.0.0.1"), help="Bind host (default loopback 127.0.0.1)")
+    ap.add_argument("--port", type=int, default=int(os.environ.get("IISHKO_PORT", "20128")), help="Bind port (default 20128)")
     args = ap.parse_args()
-    print(f"\n  iishkoRouter v3.0 (@AlStack) live on http://{args.host}:{args.port}")
+    print(f"\n  iishkoRouter v3.2 Production (@AlStack) live on http://{args.host}:{args.port}")
     print(f"  Dashboard:   http://{args.host}:{args.port}/")
     print(f"  OpenAI /v1:  http://{args.host}:{args.port}/v1/chat/completions")
     print(f"  Claude Code: ANTHROPIC_BASE_URL=http://{args.host}:{args.port} ANTHROPIC_AUTH_TOKEN=iishko-local claude")
     print(f"  Gemini API:  http://{args.host}:{args.port}/v1beta/models/auto/smart:generateContent")
-    print(f"  MCP Server:  http://{args.host}:{args.port}/mcp\n")
+    print(f"  MCP Server:  http://{args.host}:{args.port}/mcp")
+    print(f"  Metrics:     http://{args.host}:{args.port}/metrics\n")
     uvicorn.run(app, host=args.host, port=args.port, log_level="info")
 
 
