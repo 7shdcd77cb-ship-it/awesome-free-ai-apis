@@ -1,0 +1,38 @@
+name: Validate & Check Catalog
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    # Weekly Monday 06:00 UTC live link check on flagship endpoints
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run catalog & markdown validator
+        run: python3 scripts/validate.py
+      - name: Verify build output is up to date
+        run: |
+          python3 scripts/build.py
+          git diff --exit-code README.md README.ru.md llms.txt categories/ providers/ changelog/
+      - name: Syntax-check Python scripts and examples
+        run: python3 -m py_compile scripts/*.py examples/python/*.py
+
+  live-flagship-probe:
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Probe flagship endpoints
+        run: python3 scripts/verify_links.py --flagships-only

@@ -1,0 +1,120 @@
+{
+  "updated_at": "2027-01-01",
+  "total": 19,
+  "entries": [
+    {
+      "name": "Hetzner Inference API",
+      "ended": "2026-12-08",
+      "reason": "Free Inference Experiment officially shut down.",
+      "replacement": "OVHcloud AI Endpoints or Scaleway Generative APIs"
+    },
+    {
+      "name": "Mistral La Plateforme (1B tokens/mo)",
+      "ended": "2026-11-21",
+      "reason": "Legacy 1B free tokens/month experiment discontinued; replaced by tighter Experiment limits + phone check.",
+      "replacement": "OpenRouter `:free`, Groq, or Google AI Studio"
+    },
+    {
+      "name": "Cerebras Keyless 1M Tokens/Day",
+      "ended": "2026-12",
+      "reason": "Permanent no-card 1M tokens/day tier replaced by $5 credit (30-day expiry) requiring a verified payment method.",
+      "replacement": "Groq, Cloudflare Workers AI, or SambaNova"
+    },
+    {
+      "name": "Atlassian Rovo Dev CLI (20M tok/day)",
+      "ended": "2026-04",
+      "reason": "Free 20M tokens/day beta ended; standalone CLI reaching EOL.",
+      "replacement": "Google Gemini CLI (1,000 req/day) or Kilo AI Gateway"
+    },
+    {
+      "name": "Ollama Cloud Free Tier",
+      "ended": "2026-11-21",
+      "reason": "Hosted free cloud tier ended.",
+      "replacement": "Local Ollama + Groq / OpenRouter failover"
+    },
+    {
+      "name": "Chutes Free Tier",
+      "ended": "2026-12",
+      "reason": "Free unlimited inference tier gated behind paid/staked balance.",
+      "replacement": "WowRouter `:free`, UnoRouter `:free`, or AetherAPI"
+    },
+    {
+      "name": "Eden AI Free Credits",
+      "ended": "2026-12",
+      "reason": "Free signup credits removed from public pricing page (now PAYG deposit required).",
+      "replacement": "OpenRouter, Vercel AI Gateway ($5/mo), or Langdock (€10)"
+    },
+    {
+      "name": "Arli AI",
+      "ended": "2026-11-28",
+      "reason": "Free inference tier shut down.",
+      "replacement": "Groq or NVIDIA NIM"
+    },
+    {
+      "name": "Inferaft",
+      "ended": "2026-11-26",
+      "reason": "Free endpoint discontinued.",
+      "replacement": "FreeInference or OpenRouter"
+    },
+    {
+      "name": "IteraCompute",
+      "ended": "2026-11-25",
+      "reason": "Free serverless tier ended.",
+      "replacement": "Scaleway Generative APIs or Regolo.ai"
+    },
+    {
+      "name": "Inferbase",
+      "ended": "2026-12",
+      "reason": "Free managed quota heavily restricted / unstable.",
+      "replacement": "WowRouter or Requesty"
+    },
+    {
+      "name": "OakLM",
+      "ended": "2026-12",
+      "reason": "Free tier removed / unreliable upstream.",
+      "replacement": "AetherAPI or UTIM.DEV"
+    },
+    {
+      "name": "Logfare",
+      "ended": "2026-12",
+      "reason": "Free tier availability degraded / gated.",
+      "replacement": "Z.AI (GLM) or Free AI Pool"
+    },
+    {
+      "name": "CheapLLM",
+      "ended": "2026-12",
+      "reason": "Free daily tier removed or dead upstream.",
+      "replacement": "Free AI Pool (100M DeepSeek/mo)"
+    },
+    {
+      "name": "EvoLink ($0.15 crumb)",
+      "ended": "2026-12",
+      "reason": "Effectively $0.15 starter crumb — below minimum useful threshold.",
+      "replacement": "SponsoredTokens ($5-$130/wk) or GrexLabs ($5 + 30 :free)"
+    },
+    {
+      "name": "HollowAPI",
+      "ended": "2026-12-31",
+      "reason": "Advertised frontier models missing from live catalog (only small models left).",
+      "replacement": "WowRouter (244 :free) or UnoRouter (128 :free)"
+    },
+    {
+      "name": "Kapibala API",
+      "ended": "2026-12-31",
+      "reason": "Domain unreachable / dead.",
+      "replacement": "AetherAPI or UTIM.DEV"
+    },
+    {
+      "name": "Yutou / Velunqi / EazyData / GemAI / EchoAPI / Krisphyn / YJS / Nisaka",
+      "ended": "2026-12-31",
+      "reason": "Third-party CN NewAPI relays with silent server-side email whitelists blocking Gmail/global domains or fake disabled OAuth.",
+      "replacement": "Only use verified no-whitelist gateways listed in `categories/01-llm-apis-and-gateways.md`"
+    },
+    {
+      "name": "Hajimi / StraitAPI / SudoFlow / Lunora",
+      "ended": "2026-12-31",
+      "reason": "QQ-only or Linux.do-only signup/check-in gates (inaccessible to global developers).",
+      "replacement": "UnoRouter (GitHub/Discord), WowRouter, or OpenRouter"
+    }
+  ]
+}

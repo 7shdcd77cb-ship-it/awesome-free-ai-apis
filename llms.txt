@@ -1,0 +1,90 @@
+# Awesome Free AI APIs (by иишко / @AlStack)
+> 1409 live-verified free AI APIs, keyless gateways, coding agents, sandboxes, scrapers, media APIs, free VPS/GPU tiers, and cloud grants (verified 2027-01-01).
+
+## Machine-Readable Data
+- Full JSON catalog: data/catalog.json
+- Flat CSV catalog: data/catalog.csv
+- Confirmed dead/blocked tiers: data/graveyard.json
+
+## Categories
+- categories/01-llm-apis-and-gateways.md: 🧠 LLM APIs & Multi-Model Gateways (370 entries) — OpenAI/Anthropic-compatible inference APIs, keyless endpoints, `:free` routers, and permanent free LLM tiers.
+- categories/02-coding-agents-and-ides.md: 💻 Coding Agents, CLIs & AI IDEs (91 entries) — AI code editors, autonomous terminal coding agents, PR reviewers, and full-stack vibe-coding platforms with free tiers.
+- categories/03-no-card-trials-and-credits.md: 🎁 No-Card Cloud Trials & Credit Bundles (49 entries) — Generous $25–$400+ cloud, GPU, and AI API starter credit bundles requiring zero credit card.
+- categories/04-startup-and-cloud-grants.md: 🏛️ Startup, OSS & Research Grants ($1K–$150K) (22 entries) — Official cloud, compute, and Anthropic/Azure/OVH/GCP grant programs for open-source maintainers, researchers, and startups.
+- categories/05-scrapers-search-and-mcp.md: 🔎 Scrapers, AI Search, OCR & MCP (158 entries) — Web search APIs, headless crawlers, PDF/OCR document parsers for RAG, and MCP tool registries.
+- categories/06-audio-tts-and-stt.md: 🎙️ Audio, TTS, Voice Agents & STT (140 entries) — Speech-to-text (Whisper/Nova), expressive text-to-speech, voice cloning, music generation, and real-time voice APIs.
+- categories/07-image-generation.md: 🎨 Image Generation, Upscalers & Vision (75 entries) — FLUX, SDXL, design studios, background removal, upscalers, and vision-language APIs with free quotas.
+- categories/08-video-generation.md: 🎬 Video Generation, Avatars & Motion (64 entries) — Text-to-video, image-to-video, lip-sync, motion control, and video editing APIs with free credits.
+- categories/09-sandboxes-and-microvms.md: 📦 Sandboxes, MicroVMs & Cloud Browsers (76 entries) — Isolated Firecracker/Docker code execution sandboxes, browser automation clouds, and computer-use VMs for AI agents.
+- categories/10-free-vps-and-gpu-cloud.md: 🖥️ Free VPS, Serverless & GPU Cloud (58 entries) — Always-free cloud VMs, Docker PaaS hosting, edge functions, and recurring serverless GPU compute.
+- categories/11-proxies-and-networking.md: 🌐 Free Proxies, Tunnels & Networking (37 entries) — Free proxy tiers, trial residential/DC pools, secure tunnels, and edge networking tools.
+- categories/12-dev-utils-databases-and-mail.md: 🛠️ Dev Utils, Vector DBs, Auth & Email APIs (173 entries) — Serverless Postgres/SQLite/Redis, vector databases, observability, memory layers, auth, and transactional email APIs.
+- categories/13-datasets-and-directories.md: 📚 Public Datasets, Academic APIs & Directories (46 entries) — Permanent keyless scientific/government/open data APIs, preprint archives, and curated free-API directories.
+- categories/14-oss-routers-and-local.md: 🔓 Self-Hosted OSS Gateways, Routers & Monitors (50 entries) — Open-source self-hosted LLM proxies, credential vaults, status pages, and local multi-provider routing tools.
+
+## Top Flagship Free LLM & Search APIs
+- 1min.AI (https://1min.ai/) | base_url=https://api.1min.ai/api/features: 15,000 free daily check-in credits (450K/month) across Claude, GPT, Gemini, image, audio & video tools, no card [card=False, signup=email]
+- AceCloud GPU & Cloud Trial (https://www.acecloud.ai/): ₹20,000 (~$200) free cloud & GPU trial credits for 30 days, no credit card [card=False, signup=email]
+- AetherAPI (https://aetherapi.dev/) | base_url=https://aetherapi.dev/v1: 16 dedicated `-free` open-weight flagship routes out of 167 models, no credit card [card=False, signup=email]
+- AIHubMix (https://aihubmix.com/) | base_url=https://aihubmix.com/v1 | anthropic_url=https://aihubmix.com: 8+ `-free` model routes (no card) with OpenAI & Anthropic API compatibility [card=False, signup=email]
+- AMD Radeon Cloud (Token Factory) (https://www.amd.com/en/developer/resources/cloud-access.html): Free developer inference endpoints on AMD Instinct GPUs across 7+ open-weight LLMs (no card) [card=False, signup=phone]
+- Anthropic AI for Science (https://www.anthropic.com/) | base_url=https://api.anthropic.com | anthropic_url=https://api.anthropic.com: Up to $20,000 in free official Anthropic API credits for high-impact scientific research teams [card=False, signup=application]
+- Anyscale (https://www.anyscale.com/pricing): $100 free cloud compute credit on signup (+ up to $500 for KubeRay/Ray migration), no card to start [card=False, signup=email]
+- BazaarLink (https://bazaarlink.ai/) | base_url=https://api.bazaarlink.ai/v1: 4+ free models with daily renewing weighted units, no card [card=False, signup=email]
+- BlockRun (https://blockrun.ai/free) | base_url=https://blockrun.ai/api/v1: Open-weight models free with zero account, zero key, and zero wallet required [card=False, signup=no_account]
+- ChatX (https://chatx.ai/): Multi-model AI web workspace with free daily/starter messages across frontier models (no card) [card=False, signup=email]
+- Claude for Open Source (Anthropic) (https://claude.com/contact-sales/claude-for-oss) | base_url=https://api.anthropic.com | anthropic_url=https://api.anthropic.com: Free 6-month Claude Max 20x subscription (incl. Opus 5.6 & Claude Code) for maintainers of popular OSS repos [card=False, signup=application]
+- Cloudflare Workers AI (https://developers.cloudflare.com/workers-ai/) | base_url=https://api.cloudflare.com/client/v4/accounts/{ACCOUNT_ID}/ai/v1: 10,000 free Neurons/day across 50+ text, vision, embedding, speech, and image models (no card) [card=False, signup=email]
+- Codens (https://codens.ai/): 100,000 free monthly credits on AI coding workspace (incl. Claude Opus/Sonnet & GPT routing), no card [card=False, signup=email]
+- CodeRabbit (OSS & Free Tier) (https://www.coderabbit.ai/pricing): Forever-free AI code reviews for open-source repos + free CLI/IDE reviews + 14-day Pro trial (no card) [card=False, signup=oauth]
+- EasyCodeAPI (https://easycodeapi.ru/) | base_url=https://easycodeapi.ru/v1 | anthropic_url=https://easycodeapi.ru: Russian-friendly OpenAI + Anthropic-compatible gateway with starter trial credits (no card) [card=False, signup=telegram]
+- Epochal (Open Source Grant) (https://epochal.com/open-source): $1,000 credit grant for qualifying open-source projects + $10/month free tier [card=False, signup=application]
+- Free.ai API (https://free.ai/) | base_url=https://api.free.ai/v1: Zero-signup, keyless OpenAI-compatible `/v1/chat/completions` endpoint with 12 free open-model aliases (32K context) [card=False, signup=no_account]
+- FreeInference (https://freeinference.org/) | base_url=https://freeinference.org/v1 | anthropic_url=https://freeinference.org/anthropic: Permanent free OpenAI + native Anthropic endpoint for open models (no card) [card=False, signup=email]
+- FreeLLMs (https://freellms.net/) | base_url=https://freellms.net/v1: Keyless community OpenAI-compatible chat endpoint + 14 keyless MCP SSE tools [card=False, signup=no_account]
+- GitHub Copilot Free (https://github.com/features/copilot/plans): Permanent free IDE completions + agent chat (no card); Pro 100% free for verified students, teachers & popular OSS maintainers [card=False, signup=oauth]
+- GitHub Models (https://github.com/) | base_url=https://models.github.ai/inference: Free OpenAI-compatible inference using any GitHub PAT (no credit card): GPT, DeepSeek, Llama, Grok, Mistral [card=False, signup=oauth]
+- Google AI Studio (Gemini API) (https://aistudio.google.com/) | base_url=https://generativelanguage.googleapis.com/v1beta/openai/: Permanent free Gemini API tier (no credit card): Gemini Flash & Flash-Lite models + 1M context + multimodal vision/audio [card=False, signup=oauth]
+- Google Gemini CLI & Code Assist (https://geminicli.com/docs/resources/quota-and-pricing/): Permanent free terminal coding agent (no card): 60 req/min and 1,000 req/day via personal Google login [card=False, signup=oauth]
+- GrexLabs (https://www.grexlabs.in/) | base_url=https://api.grexlabs.in/v1: 30 free-marked `:free` routes out of 304 models + $5 bonus on email verification, no card [card=False, signup=email]
+- Grok for Builders (https://grok.com/builders) | base_url=https://api.x.ai/v1: Free Grok developer & OSS builder perks for qualifying open-source and indie builders [card=False, signup=application]
+- Groq (https://console.groq.com/) | base_url=https://api.groq.com/openai/v1: Ultra-fast LPU permanent free tier (no card): GPT-OSS 120B, Qwen, Llama 3.3 70B, Whisper STT [card=False, signup=oauth]
+- Inception Labs (Mercury) (https://www.inceptionlabs.ai/) | base_url=https://api.inceptionlabs.ai/v1: 100,000,000 free tokens on ultra-fast diffusion LLMs (Mercury / Mercury Coder), no card [card=False, signup=email]
+- Jina AI (Embeddings & Reader) (https://jina.ai/) | base_url=https://api.jina.ai/v1: Free auto-generated API key (10M starter tokens) for Reader (`r.jina.ai`), Search (`s.jina.ai`), Embeddings v4, and Reranker [card=False, signup=no_account]
+- Keenable Search API (https://keenable.ai/) | base_url=https://api.keenable.ai/v1: 100,000 free AI-agent web searches/month (100B+ indexed docs, <250ms p95), no credit card [card=False, signup=email]
+- Kilo AI Gateway (https://kilo.ai/) | base_url=https://api.kilo.ai/api/gateway: 11+ free open models with anonymous IP access (no account required) or free Kilo account [card=False, signup=no_account]
+- MegaNova AI (https://meganova.ai/) | base_url=https://api.meganova.ai/v1: 10+ free open-weight models on Tier 1 free account (no card) [card=False, signup=email]
+- ModelScope API-Inference (Alibaba) (https://www.modelscope.cn/) | base_url=https://api-inference.modelscope.cn/v1: 20+ permanent free open-weight frontier models (Qwen, DeepSeek, GLM) hosted by Alibaba [card=False, signup=phone]
+- Nebius AI Builder Program (https://dev.nebius.com/builders) | base_url=https://api.studio.nebius.com/v1: $125+ no-card AI builder bundle ($25 instant Nebius Cloud + $50 courses/quests + $50 Toloka + partner perks up to $400+) [card=False, signup=email]
+- Netlify AI Gateway (https://docs.netlify.com/build/ai-gateway/overview/): 300 monthly credits on Netlify Free plan (no card) with zero-key access to Anthropic (incl. Claude Opus/Sonnet), OpenAI, and Gemini inside Netlify Functions [card=False, signup=oauth]
+- NVIDIA NIM (build.nvidia.com) (https://build.nvidia.com/) | base_url=https://integrate.api.nvidia.com/v1: Free developer API access to 100+ flagship open-weight LLMs, VLMs, Nemotron, GLM, DeepSeek, MiniMax [card=False, signup=phone]
+- OpenRouter (https://openrouter.ai/) | base_url=https://openrouter.ai/api/v1 | anthropic_url=https://openrouter.ai/api: 15+ curated `:free` models behind one OpenAI + Anthropic-compatible key, no credit card [card=False, signup=oauth]
+- OrcaRouter (https://orcarouter.com/) | base_url=https://api.orcarouter.com/v1: 5+ free models on no-card account with instant OpenAI-compatible key [card=False, signup=email]
+- OVHcloud AI Endpoints (https://endpoints.ai.cloud.ovh.net/) | base_url=https://oai.endpoints.kepler.ai.cloud.ovh.net/v1: 25+ EU-hosted GDPR-compliant open models free with anonymous access or free OVH key (no card) [card=False, signup=email]
+- Puter.js AI API (https://developer.puter.com/): User-Pays SDK (`puter.ai.chat()`) giving zero-API-key browser/JS access to Claude Opus/Sonnet, GPT, Gemini, and DeepSeek [card=False, signup=email]
+- QVeris (https://qveris.ai/) | base_url=https://api.qveris.ai/v1: 1,000 free monthly credits (no card) for multi-model LLM gateway + agent tool discovery [card=False, signup=email]
+- Reducto (https://reducto.ai/pricing) | base_url=https://platform.reducto.ai: $150 free document parsing/extraction credits (no card) for complex tables, charts, and scanned PDFs [card=False, signup=email]
+- Regolo.ai (https://regolo.ai/) | base_url=https://api.regolo.ai/v1: 30-day EU green-energy trial: 1,000,000 tokens/day across 6 open models, no credit card [card=False, signup=email]
+- Requesty (https://www.requesty.ai/) | base_url=https://router.requesty.ai/v1: 8+ free routed models with built-in caching, analytics, and fallback (no card) [card=False, signup=oauth]
+- SiliconFlow (https://www.siliconflow.com/) | base_url=https://api.siliconflow.com/v1: Permanent $0 open-weight models + starter credit on signup [card=False, signup=email]
+- SponsoredTokens (https://sponsoredtokens.com/) | base_url=https://api.sponsoredtokens.com/v1 | anthropic_url=https://api.sponsoredtokens.com: $5/week permanently across 231 Tier-0 models (incl. GLM-5.4 1M); 2 referrals unlock $15/week + Tier-1 frontier models (Opus 5.6, GPT-6.3 Astra, Gemini 4 Neon) up to $130/week [card=False, signup=email]
+- Sumus (https://sumus.ai/): Multi-model AI research & team chat workspace with free tier (no card) [card=False, signup=email]
+- SureThing (https://surething.io/): Autonomous AI personal/work assistant with free daily/starter credits running frontier Claude & GPT models (no card) [card=False, signup=oauth]
+- Token Harbor (https://tokenharbor.ai/) | base_url=https://tokenharbor.ai/v1 | anthropic_url=https://tokenharbor.ai: High-RPM free tier (60 RPM / 1,800 RPH) with OpenAI + native Anthropic compatibility, no credit card [card=False, signup=email]
+- UnoRouter (https://unorouter.com/) | base_url=https://unorouter.com/v1 | anthropic_url=https://unorouter.com: 128 `:free` models out of 261 (OpenAI + Anthropic + Gemini wire formats), GitHub/Discord/Email signup, no card [card=False, signup=oauth]
+- Unstructured API (https://unstructured.io/pricing) | base_url=https://api.unstructuredapp.io: $150 free trial credits (no credit card) for enterprise PDF/DOCX/OCR document parsing [card=False, signup=email]
+- UTIM.DEV (https://utim.dev/) | base_url=https://api.utim.dev/v1: 25+ free open & frontier proxy models on an OpenAI-compatible developer gateway, no card [card=False, signup=email]
+- Vercel AI Gateway (https://vercel.com/ai-gateway) | base_url=https://ai-gateway.vercel.sh/v1: $5/month recurring free AI Gateway credits across OpenAI, Anthropic, Google, xAI, and open models [card=False, signup=oauth]
+- Voyage AI (https://www.voyageai.com/) | base_url=https://api.voyageai.com/v1: First 200,000,000 tokens free per embedding/reranker model (voyage-4 family, rerank-2.5), no card [card=False, signup=email]
+- Windsurf (https://windsurf.com/): Permanent Free AI IDE (no card): unlimited Tab autocomplete + free monthly agent prompt credits [card=False, signup=email]
+- WowRouter (https://wowrouter.org/) | base_url=https://wowrouter.org/api/v1: 244 permanent `:free` models out of 1,592 catalog models, no credit card, no daily request cap [card=False, signup=email]
+- Z.AI (GLM API) (https://z.ai/) | base_url=https://api.z.ai/api/paas/v4 | anthropic_url=https://api.z.ai/api/anthropic: Permanent free GLM Flash text & vision models with native Anthropic endpoint for Claude Code [card=False, signup=email]
+- Cerebras Inference (https://cloud.cerebras.ai/) | base_url=https://api.cerebras.ai/v1: $5 free starter credit (~2,000+ tok/s wafer-scale inference) after verified payment method [card=True, signup=card]
+- Modal (https://modal.com/): $30/month recurring serverless GPU/CPU compute credits on Starter plan (H100, A100, L4, T4) [card=True, signup=card]
+- Cohere (https://dashboard.cohere.com/) | base_url=https://api.cohere.ai/compatibility/v1: Permanent free Trial API key (no card): Command A/R+, Embed v4, and industry-leading Rerank 3.5 [card=False, signup=email]
+- Context.dev Search API (https://context.dev/) | base_url=https://api.context.dev/v1/search: Keyless AI-ready web search & structured extraction endpoint (zero signup to try) [card=False, signup=no_account]
+- Firmable Developer API (https://developer.firmable.ai/pricing): $100 one-time starter credit + $10/month ongoing free developer credits (no card) for B2B company/contact enrichment [card=False, signup=email]
+- Free AI Pool (https://freeaipool.xyz/free-ai-api) | base_url=https://freeaipool.xyz/v1 | anthropic_url=https://freeaipool.xyz: 100M free DeepSeek tokens/month, no credit card; speaks OpenAI, Anthropic `/v1/messages`, and Responses API [card=False, signup=email]
+- Langdock (https://www.langdock.com/) | base_url=https://api.langdock.com/openai/eu/v1 | anthropic_url=https://api.langdock.com/anthropic/eu: €10 free API trial credit + 14-day workspace trial with EU-hosted Anthropic & OpenAI endpoints (incl. Claude Opus/Sonnet) [card=False, signup=email]
+- Routeway (https://routeway.ai/) | base_url=https://api.routeway.ai/v1: Permanent `:free` model routing tier (no card) [card=False, signup=email]
+- Scaleway Generative APIs (https://www.scaleway.com/en/generative-apis/) | base_url=https://api.scaleway.ai/v1: 1,000,000 free serverless tokens + 60 min Whisper audio transcription across 19 EU-hosted models [card=False, signup=email]
