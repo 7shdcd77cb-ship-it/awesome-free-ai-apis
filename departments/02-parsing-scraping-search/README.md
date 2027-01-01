@@ -3,7 +3,7 @@
 
 Everything needed for $0 web data pipelines: AI search, SERP JSON, anti-bot scrapers, headless browsers, PDF/OCR, social feeds, proxies & WHOIS/DNS.
 
-**558 live-verified entries** · **549 no credit card** · **177 keyless** · Last verified `2027-01-01`
+**567 live-verified entries** · **559 no credit card** · **189 keyless** · Last verified `2027-01-01`
 
 [🏠 Home](../../README.md) · [🇷🇺 Русская версия](../../README.ru.md) · [🔑 Flagships](../../providers/README.md) · [🪦 Graveyard](../../changelog/graveyard.md)
 
@@ -14,12 +14,12 @@ Everything needed for $0 web data pipelines: AI search, SERP JSON, anti-bot scra
 | Section | Live Entries | No Card | Keyless | What's Inside |
 |---|---:|---:|---:|---|
 | **[AI Web Search, Grounding & SERP APIs](ai-search-and-serp.md)** | **108** | 107 | 32 | Live web search, Google/Bing SERP JSON, grounding APIs, and SEO/keyword data. |
-| **[Web Scrapers, Anti-Bot & Headless Browsers](scrapers-and-headless.md)** | **173** | 173 | 46 | HTML-to-Markdown extractors, JS-rendering scrapers, cloud browsers, screenshots & web-to-JSON. |
-| **[PDF, OCR, Tables & Document Parsing](pdf-ocr-and-documents.md)** | **74** | 70 | 10 | Turn complex PDFs, scanned invoices, charts, and office docs into clean RAG-ready JSON/Markdown. |
+| **[Web Scrapers, Anti-Bot & Headless Browsers](scrapers-and-headless.md)** | **172** | 172 | 46 | HTML-to-Markdown extractors, JS-rendering scrapers, cloud browsers, screenshots & web-to-JSON. |
+| **[PDF, OCR, Tables & Document Parsing](pdf-ocr-and-documents.md)** | **80** | 77 | 17 | Turn complex PDFs, scanned invoices, charts, and office docs into clean RAG-ready JSON/Markdown. |
 | **[Social, News, Jobs, Transcripts & RSS APIs](social-news-and-feeds.md)** | **106** | 106 | 61 | Keyless & free APIs for X/Twitter, Reddit, Bluesky, HN, YouTube transcripts, news, remote jobs & archives. |
-| **[Free Proxies, Tunnels, IP, DNS & WHOIS](proxies-and-unblockers.md)** | **97** | 93 | 28 | Free proxy pools, local-to-public tunnels, IP geolocation, ASN, WHOIS/RDAP, and cert transparency. |
+| **[Free Proxies, Tunnels, IP, DNS & WHOIS](proxies-and-unblockers.md)** | **101** | 97 | 33 | Free proxy pools, local-to-public tunnels, IP geolocation, ASN, WHOIS/RDAP, and cert transparency. |
 
-## ⭐ Top Flagship Picks (28)
+## ⭐ Top Flagship Picks (29)
 
 | Provider | Sign-up | What's Free | Limits |
 |---|---|---|---|
@@ -34,14 +34,14 @@ Everything needed for $0 web data pipelines: AI search, SERP JSON, anti-bot scra
 | **[Crawl4AI Cloud & OSS](../../providers/crawl4ai-cloud-oss.md)** | ✉️ Email | Free $0/month cloud plan with 1,000 credits/month (up to 10,000 plain pages at 0.1 credit/page), no card, across 185 scrape/extract/SE… | 1,000 credits/month, 10 req/min (plain page 0.1 cr, browser page 0.8 cr, hard site 3… |
 | **[DeepWiki MCP](../../providers/deepwiki-mcp.md)** | 🔓 No account | 100% keyless, unauthenticated remote MCP server to read AI-generated architecture wikis and ask deep codebase questions on any public… | Free for all public GitHub repos; subject to fair-use rate limits; no API key or OAu… |
 | **[Defuddle](../../providers/defuddle.md)** | 🔓 No account | 1,000 free keyless URL-to-Markdown extractions/month per IP (`https://defuddle.md/<url>`) with YAML frontmatter | 1,000 req/month per IP unauthenticated; MIT open-source CLI/library for unlimited lo… |
+| **[Dust](../../providers/dust.md)** | ✉️ Email | Free plan: 500 credits (lifetime, not monthly) | Регион: Global |
 | **[Firmable Developer API](../../providers/firmable-developer-api.md)** | ✉️ Email | $100 one-time starter credit + $10/month ongoing free developer credits (no card) for B2B company/contact enrichment | $100 signup + $10/month recurring |
 | **[Lyrenth](../../providers/lyrenth.md)** | ✉️ Email | 2,000 free URL-to-Markdown reads/month backed by an independent 1.9B+ page web index | 2,000 reads/month; batch up to 20 URLs/call with token-count & machine-readable righ… |
 | **[Markdown.new](../../providers/markdown-new.md)** | 🔓 No account | Free keyless Cloudflare-powered URL-to-Markdown proxy (`https://markdown.new/<url>`) | No signup required; fair-use IP rate limiting on public edge proxy |
-| **[Dust](../../providers/dust.md)** | ✉️ Email | Free plan: 500 credits (lifetime, not monthly) | Регион: Global |
 | **[AWS Knowledge MCP Server](../../providers/aws-knowledge-mcp-server.md)** | 🔓 No account | Official keyless AWS remote Streamable HTTP MCP server providing live search and retrieval across AWS documentation, API references, b… | Free public access with no AWS account or credentials required; standard AWS rate li… |
 | **[DeepRead](../../providers/deepread.md)** | ✉️ Email | 2,000 free pages/month AI OCR & document extraction (scans, PDFs, handwriting to JSON/Markdown), no card | 2,000 pages/month, up to 50 pages/document, 15 MB max file size; identical re-upload… |
 | **[Reducto](../../providers/reducto.md)** | ✉️ Email | $150 free document parsing/extraction credits (no card) for complex tables, charts, and scanned PDFs | $150 starter balance (15,000+ standard pages) |
+| **[Stirling-PDF](../../providers/stirling-pdf.md)** | 🔓 No account | 100% free open-source self-hosted PDF server exposing 50+ REST endpoints (OCR, text/table extraction, merge, split, compress, convert) | Unlimited (self-hosted Docker/JAR) |
 | **[TextIn xParse](../../providers/textin-xparse.md)** | ✉️ Email | 1,000 free pages/day PDF & image-to-Markdown/JSON parsing (tables, formulas, multi-column reading order), no card | 1,000 pages/day, max 10 MB/file on free API (PDF, JPG, PNG, BMP, TIFF, WebP) |
-| **[Unstructured API](../../providers/unstructured-api.md)** | ✉️ Email | $150 free trial credits (no credit card) for enterprise PDF/DOCX/OCR document parsing | $150 one-time credits on signup |
 
 📦 Machine-readable export for this department: [`data/by_department/02-parsing-scraping-search.json`](../../data/by_department/02-parsing-scraping-search.json)

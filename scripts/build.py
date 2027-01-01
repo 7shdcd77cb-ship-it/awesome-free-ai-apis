@@ -550,6 +550,7 @@ Full setup including LiteLLM bridge, OSS grants & offline mode: **[guides/claude
 |---|---|
 | [🚀 Quickstart](guides/quickstart.md) | First free API call in 2 minutes (curl, Python, Node.js) |
 | [🔎 Parsing & Scraping Playbook](guides/parsing-and-scraping-stack.md) | 5-layer `$0` search, anti-bot scraping, OCR, social & proxy architecture |
+| [🎨 Free Photo, Video, Audio & 3D Gen](guides/free-photo-and-media-gen.md) | Zero-card image/FLUX gen, 4K upscalers, bg-remove, SVG, video, voice & 3D |
 | [🧑‍💻 Autonomous AI Coworkers (Viktor-Style)](guides/autonomous-ai-coworkers.md) | `$100` no-card credit bundles & cloud-computer AI employees (Viktor, Dash, Appy, Tray, Siteglade) |
 | [🤖 Claude Code with Free Models](guides/claude-code-with-free-models.md) | Native `/v1/messages` endpoints, LiteLLM proxy & official grants |
 | [🛠️ Coding Tools Setup](guides/coding-tools.md) | Ready configs for OpenCode, Cline, Cursor, Codex CLI & Aider |
@@ -664,10 +665,11 @@ def build_readme_ru(providers: list[dict[str, Any]], graveyard: list[dict[str, s
 
 - 🔑 **`{n_total:,}` живых сервисов** — **`{n_nocard:,}` без карты**, **`{n_keyless:,}` keyless (вообще без регистрации и ключа)**.
 - 🔎 **Прокачанный отдел парсинга (`{n_parsing}` живых API):** AI-поиск, SERP, антибот-скраперы, headless-браузеры, OCR/PDF, парсинг соцсетей/новостей/вакансий/транскриптов, бесплатные прокси, DNS/WHOIS и GeoIP + [`Гайд по парсингу за $0`](guides/parsing-and-scraping-stack.md) и готовый скрипт [`free_web_scraper.py`](examples/python/free_web_scraper.py).
+- 🎨 **Фри фото-ген, видео, голос, музыка и 3D (`{len(by_dept.get("04-multimodal-media", []))} живых API`):** FLUX, Qwen-Image, Raphael AI, WithoutBG, NoBG, IOPaint, Photopea, vtracer, wsrv.nl, Kling, Hailuo, Deepgram, Gladia, Suno, Tripo3D → [`Гайд по фото и медиа за $0`](guides/free-photo-and-media-gen.md).
 - 🧑‍💻 **Автономные AI-сотрудники (типа Viktor):** `$100` стартовых кредитов без карты и облачные ПК для агентов (Viktor, Dash, Appy.AI, Tray.ai, Siteglade, OpenAssistant, Archeus, Simular, Dexto) → [`Гайд по AI-сотрудникам`](guides/autonomous-ai-coworkers.md).
 - ⭐ **`{n_flag}` карточек флагманов** с точными Base URL, моделями, лимитами и кодом (`curl`, Python, Claude Code).
 - 🤖 **`{n_anth}` провайдеров с нативным Anthropic API** — втыкаются напрямую в **Claude Code**.
-- ✅ **Анти-фейк валидатор (`scripts/truth_audit.py`):** каждый URL проверен живым проходом с детектом парковок, закрытых free-тарифов, живых `/v1/models` и QQ/Linux.do-ловушек → полный отчёт в [`VERIFICATION.md`](VERIFICATION.md), а всё мёртвое вынесено на [кладбище](changelog/graveyard.md).
+- ✅ **Автоматический анти-фейк валидатор (`scripts/truth_audit.py` + GitHub Actions Daily Cron):** каждый день в 04:00 UTC сам прогоняет все URL вживую, вычищает парковки/закрытые free-тарифы/QQ-ловушки на [кладбище](changelog/graveyard.md), обновляет [`VERIFICATION.md`](VERIFICATION.md) и авто-коммитит в `main`.
 - 📦 **Удобно агентам:** полные JSON/CSV (`data/catalog.json`, `data/by_department/*.json`, `data/catalog.csv`) и `llms.txt`.
 
 ---
@@ -846,14 +848,16 @@ def main() -> None:
     CL_DIR.mkdir(parents=True, exist_ok=True)
     (CL_DIR / "graveyard.md").write_text(build_graveyard_md(graveyard, verified_at), encoding="utf-8")
     (ROOT / "CHANGELOG.md").write_text(
-        f"# Changelog\n\n## v3.0.0 — {verified_at}\n\n"
+        f"# Changelog\n\n## v3.1.0 — {verified_at}\n\n"
+        f"- **Free Photo, Image, Video, Audio, Music & 3D Expansion (`{len(by_dept['04-multimodal-media']):,}` live entries):** Added 170+ verified zero-card image/FLUX generators, 4K upscalers, background removers, vector/SVG tools, video/voice/music/3D studios & [`guides/free-photo-and-media-gen.md`](guides/free-photo-and-media-gen.md).\n"
+        f"- **Diverse Indie & Dev Freebies Expansion:** Added free design/icon/font/Lottie APIs, PDF/diagram/QR utilities, unlimited free analytics/forms/scheduling, webhook/cron/mocking & security/SSL/OSINT tools (`{len(providers):,}` total live verified APIs).\n"
+        f"- **Daily Automatic Anti-BS Truth Auditor (`.github/workflows/checks.yml`):** Automated daily `04:00 UTC` GitHub Actions job runs `scripts/truth_audit.py --all --prune --write-report`, rebuilds docs & banners, validates hygiene, and auto-commits self-healed updates to `main`.\n\n"
+        f"## v3.0.0 — {verified_at}\n\n"
         f"- **Anti-BS Live Truth Validator (`scripts/truth_audit.py` + [`VERIFICATION.md`](VERIFICATION.md)):** Multi-layer live audit across every catalog URL with parked-domain detection, sunset/free-tier-ended scanning, live OpenAI `/v1/models` probing, NewAPI QQ/invite/closed-registration trap detection, and automatic dead-link quarantine into [`changelog/graveyard.md`](changelog/graveyard.md).\n"
-        f"- **Expanded to `{len(providers):,}` live truth-audited APIs** (`{sum(not p.get('card_required', False) for p in providers):,}` no-card, `{sum(p.get('signup') == 'no_account' for p in providers):,}` keyless, `{len(by_dept['02-parsing-scraping-search']):,}` in Parsing & Scraping, `{len(by_dept['01-llm-inference']):,}` in LLM Inference, `{len(by_dept['03-coding-agents-ide']):,}` in Coding Agents & AI Coworkers).\n"
-        f"- **Viktor-Style Autonomous AI Coworkers Expansion:** Added 55+ live-verified cloud-computer AI coworker platforms (`$100` no-card credit bundles & permanent tiers) plus [`guides/autonomous-ai-coworkers.md`](guides/autonomous-ai-coworkers.md).\n"
-        f"- **Continuous Auto-Sync Pipeline (`scripts/sync_from_parser.py`):** Upstream verified discoveries are live-audited via `truth_audit.py`, deduplicated, rebuilt, and synced automatically.\n"
-        f"- **{len(flagships)} flagship setup cards**, bilingual `README.md` + `README.ru.md`, refreshed banners, and strict hygiene checks.\n\n"
+        f"- **Viktor-Style Autonomous AI Coworkers Expansion:** Added 58 live-verified cloud-computer AI coworker platforms (`$100` no-card credit bundles & permanent tiers) plus [`guides/autonomous-ai-coworkers.md`](guides/autonomous-ai-coworkers.md).\n"
+        f"- **Continuous Auto-Sync Pipeline (`scripts/sync_from_parser.py`):** Upstream verified discoveries are live-audited via `truth_audit.py`, deduplicated, rebuilt, and synced automatically.\n\n"
         f"## v2.0.0 — {verified_at}\n\n"
-        f"- **9-Department Folder Restructure (`departments/01-..` to `09-..`)** across **29 focused sub-catalogs** + per-department JSON exports under `data/by_department/`.\n"
+        f"- **9-Department Folder Restructure (`departments/01-..` to `09-..`)** across **30 focused sub-catalogs** + per-department JSON exports under `data/by_department/`.\n"
         f"- Expanded to `2,581` live-verified APIs with `457` parsing/scraping tools, [`guides/parsing-and-scraping-stack.md`](guides/parsing-and-scraping-stack.md), and [`examples/python/free_web_scraper.py`](examples/python/free_web_scraper.py).\n\n"
         f"## v1.0.0 — {verified_at}\n\n"
         f"- Initial public release with 1,409 live-verified providers curated by **[иишко (@AlStack)](https://t.me/AlStack)**.\n",

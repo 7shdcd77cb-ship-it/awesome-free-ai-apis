@@ -1,7 +1,7 @@
 {
   "department": "06-cloud-credits-and-grants",
   "verified_at": "2027-01-01",
-  "count": 125,
+  "count": 124,
   "providers": [
     {
       "name": "AceCloud GPU & Cloud Trial",
@@ -269,7 +269,7 @@
       "caveat": "Только для новых платных клиентов; базовый Hobby-тариф (50k units/мес) бесплатен бессрочно и без карты.",
       "flagship": false,
       "priority": 95,
-      "http_status": 403,
+      "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "langfuse-for-startups-research-2-000-cloud"
     },
@@ -315,7 +315,7 @@
       "caveat": "Жёсткий ручной отбор OpenAI — в приоритете широко используемые библиотеки и инфраструктурные репозитории.",
       "flagship": false,
       "priority": 95,
-      "http_status": 403,
+      "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "openai-codex-for-open-source-6-chatgpt-pro-api"
     },
@@ -361,7 +361,7 @@
       "caveat": "Личные домены (Gmail/Yahoo) не принимаются — $35 начисляются только после регистрации с почтой учебного заведения.",
       "flagship": false,
       "priority": 95,
-      "http_status": 403,
+      "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "tinyfish-students-program-35-web-agent-credits"
     },
@@ -939,29 +939,6 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "macstadium-open-source"
-    },
-    {
-      "name": "Microsoft Azure for Students",
-      "department": "06-cloud-credits-and-grants",
-      "subcat": "nocard-credit-bundles",
-      "tier": "grant",
-      "url": "https://azure.microsoft.com/en-us/free/students/",
-      "api_base": "https://management.azure.com",
-      "anthropic_base": "",
-      "free_offer": "$100 in Azure cloud & AI credits for 12 months plus 25+ always-free services",
-      "free_offer_ru": "",
-      "limits": "$100 credit renewable annually while enrolled; includes Azure OpenAI/AI Foundry access, App Service, Functions, and Cosmos DB free tiers",
-      "signup": "oauth",
-      "card_required": false,
-      "openai_compatible": false,
-      "anthropic_compatible": false,
-      "models_sample": [],
-      "caveat": "Subscription is automatically disabled when the $100 credit or 12-month term ends; open to full-time accredited university students aged 18+ across 140+ countries.",
-      "flagship": false,
-      "priority": 92,
-      "http_status": 200,
-      "verified_at": "2027-01-01",
-      "id": "microsoft-azure-for-students"
     },
     {
       "name": "Microsoft for Nonprofits",

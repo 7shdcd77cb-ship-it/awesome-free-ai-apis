@@ -1,13 +1,16 @@
-name: Validate & Check Catalog
+name: Validate & Daily Auto-Audit
 
 on:
   push:
     branches: [main]
   pull_request:
   schedule:
-    # Weekly Monday 06:00 UTC live link check on flagship endpoints
-    - cron: "0 6 * * 1"
+    # Daily automatic full anti-BS live truth audit + auto-prune + rebuild + commit
+    - cron: "0 4 * * *"
   workflow_dispatch:
+
+permissions:
+  contents: write
 
 jobs:
   validate:
@@ -17,7 +20,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Run catalog & markdown validator
+      - name: Run catalog & markdown hygiene validator
         run: python3 scripts/validate.py
       - name: Verify build output is up to date
         run: |
@@ -26,15 +29,33 @@ jobs:
       - name: Syntax-check Python scripts and examples
         run: python3 -m py_compile scripts/*.py examples/python/*.py
 
-  live-truth-audit:
+  auto-truth-audit:
     if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Install httpx
-        run: pip install httpx
-      - name: Run anti-BS live truth audit on flagships
-        run: python3 scripts/truth_audit.py --flagships-only --workers 30 --write-report --strict --max-failures 5
+      - name: Install audit & banner dependencies
+        run: pip install httpx pillow
+      - name: Run full anti-BS live truth audit with auto-prune
+        run: python3 scripts/truth_audit.py --all --workers 60 --timeout 10 --prune --write-report
+      - name: Rebuild markdown, JSON slices, banners & validate
+        run: |
+          python3 scripts/build.py
+          python3 scripts/banner.py
+          python3 scripts/validate.py
+      - name: Auto-commit & push self-healed catalog and VERIFICATION.md
+        run: |
+          git config user.name "AlStack Truth Auditor"
+          git config user.email "actions@users.noreply.github.com"
+          if ! git diff --quiet; then
+            git add -A
+            git commit -m "chore(auto-audit): daily live truth verification & dead-link prune ($(date -u +%Y-%m-%d))"
+            git push origin HEAD:main
+          else
+            echo "Catalog 100% healthy — no changes to commit."
+          fi

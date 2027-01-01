@@ -3,7 +3,7 @@
 
 Generous cloud, GPU, and API trial credit packages accessible with zero credit card.
 
-**50 live-verified entries** · **46 no card** · **0 keyless** · Verified `2027-01-01`
+**49 live-verified entries** · **45 no card** · **0 keyless** · Verified `2027-01-01`
 
 [← 🏛️ No-Card Credit Bundles, Startup & OSS Grants](README.md) · [🏠 Home](../../README.md) · [🇷🇺 Русская версия](../../README.ru.md) · [🔑 Flagships](../../providers/README.md)
 
@@ -18,7 +18,6 @@ Generous cloud, GPU, and API trial credit packages accessible with zero credit c
 | **[ClickHouse Cloud Free Trial](https://clickhouse.com/cloud)** | 🎁 Trial | 🔑 OAuth | $300 in serverless ClickHouse Cloud OLAP & vector analytics credits for 30 days | $300 credit pool valid for 30 days on AWS, GCP, or Azure regions with auto-scaling and idle pause | Services pause and are scheduled for deletion after the 30-day trial expires unless upgraded to a p… |
 | **[Confluent Cloud Free Trial](https://www.confluent.io/confluent-cloud/tryfree/)** | 🎁 Trial | 🔑 OAuth | $400 in managed Apache Kafka & Apache Flink cloud credits for 30 days | One-time $400 credit valid for 30 days; Basic clusters start at $0/mo base with metered eCKU and GB… | Unused credits expire after 30 days; adding a billing method is required to keep clusters running p… |
 | **[Hugging Face ZeroGPU](https://huggingface.co/zero-gpu-explorers)** | 🟢 Permanent | ✉️ Email | Free dynamic shared NVIDIA H200 / Blackwell GPU allocation for Gradio AI Spaces | Daily free account GPU quota (~3.5 min/day for free accounts, 2 min unauthenticated, 8x quota on $9… | Designed for interactive Gradio inference demos rather than long training runs; free accounts no lo… |
-| **[Microsoft Azure for Students](https://azure.microsoft.com/en-us/free/students/)** | 🏛️ Grant | 🔑 OAuth | $100 in Azure cloud & AI credits for 12 months plus 25+ always-free services | $100 credit renewable annually while enrolled; includes Azure OpenAI/AI Foundry access, App Service… | Subscription is automatically disabled when the $100 credit or 12-month term ends; open to full-tim… |
 | **[Snowflake 30-Day Free Trial](https://signup.snowflake.com/)** | 🎁 Trial | ✉️ Email | $400 in Snowflake Data Cloud & Cortex AI compute/storage credits for 30 days | 30-day window or $400 credit cap across Standard, Enterprise, or Business Critical editions on AWS,… | Trial accounts suspend automatically when credits or the 30-day limit expire unless converted to pa… |
 | **[Tray.ai](https://tray.ai/)** | 🎁 Trial | ✉️ Email | Tray Free ($0 forever with no time limit) plus a one-time $100 starter credit for building AI agents, integrations, AI-built apps, and MCP tools | Unlimited builders and end users; connects to 12,000+ apps/APIs with official MCP Agent Gateway; pa… | The $100 starter credit is one-time (not recurring), and the jump from Free/top-ups to Pro ($500/mo… |
 | **[WarpStream BYOC Free Credits](https://www.warpstream.com/pricing)** | 🎁 Trial | ✉️ Email | $400 in non-expiring Kafka-compatible BYOC streaming & Tableflow credits | Non-expiring $400 control-plane credit; write throughput starts at $0.01/GiB (Kafka) and $0.04/GiB… | BYOC architecture runs the data plane inside your own AWS, GCP, or Azure account, so underlying clo… |
