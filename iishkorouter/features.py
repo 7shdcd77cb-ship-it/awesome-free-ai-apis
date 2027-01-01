@@ -1,15 +1,21 @@
-"""iishkoRouter v2.5 — Control Plane Extensions:
+"""iishkoRouter v3.0 — Control Plane Extensions:
   - Work Starter Pack Generator (5-minute signup & key-setup packs by role)
   - Dedicated Uncensored / Abliterated / Raw Open-Weights Hub
-  - Runtime Token Saver & Security Settings (SQLite WAL)
-  - Per-Key Model ACL Gatekeeper (`isk_...` keys with allowed_models whitelist)
-  - Custom OpenAI/Anthropic Provider Persistence & Scrubbed Request Inspector
+  - Web-Cookie / Browser-Session Provider Catalog (with capability gating)
+  - 1-Click Quick-Add (auto-detect key prefix, .env bulk import, URL|key, cookies)
+  - 1-Click Local Auto-Import & 1-Click CLI Tool Config Writer (+ backup restore)
+  - Cloudflare Quick Tunnel / Tailscale Manager & Cross-Device Sync
+  - Smart Routing Telemetry, Hierarchical Swarm Run Store & Combo Budgets (SQLite WAL)
 """
 from __future__ import annotations
 
 import json
+import os
+import re
 import secrets
+import shutil
 import sqlite3
+import subprocess
 import time
 from pathlib import Path
 from typing import Any
@@ -22,10 +28,91 @@ DEFAULT_SETTINGS: dict[str, Any] = {
     "yagni_mode": False,
     "secret_scrub": True,
     "cache_enabled": True,
+    "json_unwrap": True,
+    "smart_exclude_cookies_on_tools": True,
     "enable_request_logs": False,
     "require_api_key": False,
     "max_output_tokens": 0,
+    "max_concurrency_per_key": 6,
+    "headroom_url": "",
 }
+
+WEB_COOKIE_PROVIDERS: list[dict[str, Any]] = [
+    {"id": "qwen-web", "name": "Qwen Web (Cookie)", "api_base": "https://chat.qwen.ai/api/v1", "url": "https://chat.qwen.ai", "models": ["qwen3-235b-a22b", "qwen3-coder-plus", "qwq-32b"], "abuz_score": 85, "quota": "Free browser session · Unlimited Qwen3 web", "notes": "Paste browser cookie (token=...) for zero-cost research & chat."},
+    {"id": "deepseek-web", "name": "DeepSeek Web (Cookie)", "api_base": "https://chat.deepseek.com/api/v0", "url": "https://chat.deepseek.com", "models": ["deepseek-chat", "deepseek-reasoner"], "abuz_score": 86, "quota": "Free browser session · DeepSeek V3/R1 web", "notes": "Browser session lane for research queries (excluded from tool-calling)."},
+    {"id": "kimi-web", "name": "Kimi Web (Cookie)", "api_base": "https://kimi.moonshot.cn/api", "url": "https://www.kimi.com", "models": ["kimi-k2", "kimi-k2-thinking"], "abuz_score": 84, "quota": "Free browser session · Long-context web chat", "notes": "Paste refresh_token / cookie from Kimi web session."},
+    {"id": "grok-web", "name": "Grok Web (Cookie)", "api_base": "https://grok.com/rest/app-chat", "url": "https://grok.com", "models": ["grok-3", "grok-3-mini"], "abuz_score": 83, "quota": "Free X/Grok web session · Real-time search", "notes": "Paste sso / sso-rw cookie from DevTools."},
+    {"id": "claude-web", "name": "Claude Web (Cookie)", "api_base": "https://claude.ai/api", "url": "https://claude.ai", "models": ["claude-sonnet-4-6", "claude-haiku-4-5"], "abuz_score": 82, "quota": "Free Claude web tier · sessionKey cookie", "notes": "Best-effort browser session lane; auto-excluded from tool calls."},
+    {"id": "chatgpt-web", "name": "ChatGPT Web (Cookie)", "api_base": "https://chatgpt.com/backend-api", "url": "https://chatgpt.com", "models": ["gpt-4o-mini", "gpt-5-mini"], "abuz_score": 81, "quota": "Free ChatGPT web session · access token", "notes": "Paste session token from DevTools."},
+    {"id": "gemini-web", "name": "Gemini Web (Cookie)", "api_base": "https://gemini.google.com/u/0/_/BardChatUi", "url": "https://gemini.google.com", "models": ["gemini-2.5-flash", "gemini-2.5-pro"], "abuz_score": 83, "quota": "Free Google web session · __Secure-1PSID", "notes": "Long-context research lane via browser cookie."},
+    {"id": "duckduckgo-web", "name": "Duck.ai Web (Free)", "api_base": "https://duckduckgo.com/duckchat/v1", "url": "https://duck.ai", "models": ["gpt-4o-mini", "claude-3-haiku", "llama-3.3-70b", "mistral-small"], "abuz_score": 84, "quota": "Zero signup · Private anonymous web chat", "notes": "No login required; privacy-first research lane."},
+    {"id": "meta-muse-web", "name": "Meta AI / Muse Web (Cookie)", "api_base": "https://www.meta.ai/api", "url": "https://www.meta.ai", "models": ["llama-4-maverick", "llama-4-scout"], "abuz_score": 82, "quota": "Free Meta web session · Llama 4 models", "notes": "Browser session lane for Llama 4 research."},
+    {"id": "venice-web", "name": "Venice Web (Cookie / Uncensored)", "api_base": "https://venice.ai/api", "url": "https://venice.ai", "models": ["venice-uncensored", "dolphin-mistral-24b"], "abuz_score": 85, "quota": "Free private web session · Zero logging", "notes": "Uncensored browser-session fallback."},
+    {"id": "perplexity-web", "name": "Perplexity Web (Cookie)", "api_base": "https://www.perplexity.ai/rest", "url": "https://www.perplexity.ai", "models": ["sonar", "sonar-pro"], "abuz_score": 83, "quota": "Free web search synthesis · session cookie", "notes": "Grounded web-search answers for research prompts."},
+    {"id": "blackbox-web", "name": "Blackbox AI Web (Free)", "api_base": "https://www.blackbox.ai/api/chat", "url": "https://www.blackbox.ai", "models": ["blackbox-coder", "deepseek-r1", "claude-sonnet"], "abuz_score": 80, "quota": "Free coding web endpoint", "notes": "Fast web-session coding fallback."},
+    {"id": "poe-web", "name": "Poe Web (Cookie)", "api_base": "https://poe.com/api", "url": "https://poe.com", "models": ["claude-sonnet", "gpt-4o", "gemini-pro"], "abuz_score": 79, "quota": "Daily free compute points · p-b cookie", "notes": "Multi-model web aggregator via p-b session cookie."},
+    {"id": "v0-web", "name": "v0 Web (Cookie)", "api_base": "https://v0.dev/api", "url": "https://v0.dev", "models": ["v0-1.5-md"], "abuz_score": 78, "quota": "Free monthly UI generation credits", "notes": "Frontend React/Tailwind web lane."},
+    {"id": "notion-ai-web", "name": "Notion AI Web (Cookie)", "api_base": "https://www.notion.so/api/v3", "url": "https://www.notion.so", "models": ["notion-ai-claude", "notion-ai-gpt"], "abuz_score": 76, "quota": "Workspace session token_v2 lane", "notes": "Document & writing research lane."},
+    {"id": "copilot-web", "name": "Copilot Web (Cookie)", "api_base": "https://copilot.microsoft.com/c/api", "url": "https://copilot.microsoft.com", "models": ["copilot-think-deeper", "gpt-4o"], "abuz_score": 80, "quota": "Free daily Think Deeper web session", "notes": "Browser session lane for reasoning."},
+    {"id": "huggingchat-web", "name": "HuggingChat Web (Cookie)", "api_base": "https://huggingface.co/chat/api", "url": "https://huggingface.co/chat", "models": ["qwen3-235b", "llama-3.3-70b", "command-r-plus"], "abuz_score": 82, "quota": "Free open-weights web chat · hf-chat cookie", "notes": "Open-weights web session with web search."},
+    {"id": "mistral-lechat-web", "name": "Mistral Le Chat Web (Cookie)", "api_base": "https://chat.mistral.ai/api", "url": "https://chat.mistral.ai", "models": ["mistral-large", "codestral", "magistral"], "abuz_score": 82, "quota": "Free fast Flash Answers web session", "notes": "1,000 tok/s web session lane."},
+    {"id": "t3-web", "name": "T3 Chat Web (Cookie)", "api_base": "https://t3.chat/api", "url": "https://t3.chat", "models": ["gemini-2.5-flash", "deepseek-v3"], "abuz_score": 77, "quota": "Free tier web chat session", "notes": "Fast web chat fallback."},
+    {"id": "hailuo-web", "name": "MiniMax / Hailuo Web (Cookie)", "api_base": "https://chat.minimax.io/api", "url": "https://chat.minimax.io", "models": ["minimax-m2", "minimax-text-01"], "abuz_score": 80, "quota": "Free 1M context web session", "notes": "Long-context browser session lane."},
+    {"id": "doubao-web", "name": "Doubao Web (Cookie)", "api_base": "https://www.doubao.com/samantha/chat", "url": "https://www.doubao.com", "models": ["doubao-1.5-pro", "doubao-thinking"], "abuz_score": 78, "quota": "Free ByteDance web session", "notes": "High-speed research lane."},
+    {"id": "you-web", "name": "You.com Web (Cookie)", "api_base": "https://you.com/api", "url": "https://you.com", "models": ["you-research", "smart"], "abuz_score": 78, "quota": "Free daily research web session", "notes": "Search-augmented browser session."},
+    {"id": "cohere-coral-web", "name": "Cohere Coral Web (Cookie)", "api_base": "https://coral.cohere.com/api", "url": "https://coral.cohere.com", "models": ["command-a-03-2025", "command-r-plus"], "abuz_score": 79, "quota": "Free RAG & multilingual web session", "notes": "Strong Russian & RAG browser lane."},
+    {"id": "arena-web", "name": "LM Arena Web (Cookie)", "api_base": "https://lmarena.ai/api", "url": "https://lmarena.ai", "models": ["frontier-arena-auto"], "abuz_score": 81, "quota": "Free direct-chat web session", "notes": "Frontier model evaluation lane."},
+]
+
+KEY_PREFIX_HINTS: list[tuple[str, str, str]] = [
+    ("gsk_", "groq", "Groq Cloud"),
+    ("sk-or-v1-", "openrouter", "OpenRouter"),
+    ("sk-or-", "openrouter", "OpenRouter"),
+    ("nvapi-", "nvidia-nim", "NVIDIA NIM"),
+    ("AIza", "google-ai-studio", "Google AI Studio"),
+    ("csk-", "cerebras", "Cerebras Inference"),
+    ("hf_", "huggingface", "HuggingFace Router"),
+    ("sk-ant-", "anthropic", "Anthropic"),
+    ("fw_", "fireworks", "Fireworks AI"),
+    ("xai-", "xai", "xAI Grok"),
+    ("pplx-", "perplexity", "Perplexity"),
+    ("sk-proj-", "openai", "OpenAI"),
+    ("r8_", "replicate", "Replicate"),
+]
+
+ENV_NAME_TO_PROVIDER: dict[str, str] = {
+    "GROQ_API_KEY": "groq",
+    "OPENROUTER_API_KEY": "openrouter",
+    "NVIDIA_API_KEY": "nvidia-nim",
+    "NVIDIA_NIM_API_KEY": "nvidia-nim",
+    "GEMINI_API_KEY": "google-ai-studio",
+    "GOOGLE_API_KEY": "google-ai-studio",
+    "GOOGLE_AI_STUDIO_API_KEY": "google-ai-studio",
+    "CEREBRAS_API_KEY": "cerebras",
+    "MISTRAL_API_KEY": "mistral-la-plateforme",
+    "DEEPSEEK_API_KEY": "deepseek",
+    "HF_TOKEN": "huggingface",
+    "HUGGINGFACE_API_KEY": "huggingface",
+    "HUGGINGFACEHUB_API_TOKEN": "huggingface",
+    "VENICE_API_KEY": "venice-ai",
+    "CHUTES_API_KEY": "chutes-ai",
+    "TOGETHER_API_KEY": "together",
+    "FIREWORKS_API_KEY": "fireworks",
+    "XAI_API_KEY": "xai",
+    "OPENAI_API_KEY": "openai",
+    "ANTHROPIC_API_KEY": "anthropic",
+    "SAMBANOVA_API_KEY": "sambanova",
+    "COHERE_API_KEY": "cohere",
+    "PERPLEXITY_API_KEY": "perplexity",
+    "CLOUDFLARE_API_TOKEN": "cloudflare-workers-ai",
+    "KEENABLE_API_KEY": "keenable",
+    "TAVILY_API_KEY": "tavily",
+    "MANCER_API_KEY": "mancer-tech",
+    "FEATHERLESS_API_KEY": "featherless-ai",
+    "ARLIAI_API_KEY": "arliai",
+    "ELECTRONHUB_API_KEY": "electronhub",
+}
+
 
 UNCENSORED_HOSTED: list[dict[str, Any]] = [
     {
@@ -371,6 +458,46 @@ class ControlPlaneStore:
                     resp_preview TEXT
                 )"""
             )
+            conn.execute(
+                """CREATE TABLE IF NOT EXISTS smart_routing_logs (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    ts REAL NOT NULL,
+                    combo TEXT,
+                    task_type TEXT,
+                    reason TEXT,
+                    selected_pool TEXT,
+                    excluded_lanes_json TEXT,
+                    provider_id TEXT,
+                    model TEXT,
+                    latency_ms INTEGER,
+                    ok INTEGER
+                )"""
+            )
+            conn.execute(
+                """CREATE TABLE IF NOT EXISTS swarm_runs (
+                    run_id TEXT PRIMARY KEY,
+                    ts REAL NOT NULL,
+                    combo TEXT,
+                    prompt_preview TEXT,
+                    complexity TEXT,
+                    worker_count INTEGER,
+                    stages_json TEXT,
+                    final_provider TEXT,
+                    latency_ms INTEGER,
+                    ok INTEGER
+                )"""
+            )
+            conn.execute(
+                """CREATE TABLE IF NOT EXISTS combo_budgets (
+                    combo_name TEXT PRIMARY KEY,
+                    max_calls_day INTEGER DEFAULT 0,
+                    max_output_tokens INTEGER DEFAULT 0,
+                    max_cost_usd_day REAL DEFAULT 0,
+                    manager_thinking TEXT DEFAULT 'high',
+                    worker_thinking TEXT DEFAULT 'medium',
+                    updated_at REAL NOT NULL
+                )"""
+            )
             conn.commit()
 
     def get_settings(self) -> dict[str, Any]:
@@ -528,3 +655,528 @@ class ControlPlaneStore:
             conn.row_factory = sqlite3.Row
             rows = conn.execute("SELECT * FROM request_logs ORDER BY id DESC LIMIT ?", (min(max(limit, 1), 150),)).fetchall()
         return [dict(r) for r in rows]
+
+    # --- Smart Routing Persisted Telemetry ---
+    def add_smart_routing_log(
+        self,
+        *,
+        combo: str,
+        task_type: str,
+        reason: str,
+        selected_pool: str,
+        excluded_lanes: list[str],
+        provider_id: str,
+        model: str,
+        latency_ms: int,
+        ok: bool,
+    ) -> None:
+        with sqlite3.connect(self.db_path) as conn:
+            conn.execute(
+                """INSERT INTO smart_routing_logs(ts, combo, task_type, reason, selected_pool, excluded_lanes_json, provider_id, model, latency_ms, ok)
+                   VALUES(?,?,?,?,?,?,?,?,?,?)""",
+                (
+                    time.time(),
+                    combo,
+                    task_type,
+                    reason[:200],
+                    selected_pool,
+                    json.dumps(excluded_lanes[:12]),
+                    provider_id,
+                    model,
+                    latency_ms,
+                    1 if ok else 0,
+                ),
+            )
+            conn.execute("DELETE FROM smart_routing_logs WHERE id NOT IN (SELECT id FROM smart_routing_logs ORDER BY id DESC LIMIT 300)")
+            conn.commit()
+
+    def get_smart_routing_logs(self, limit: int = 40, task_type: str = "") -> list[dict[str, Any]]:
+        with sqlite3.connect(self.db_path) as conn:
+            conn.row_factory = sqlite3.Row
+            if task_type:
+                rows = conn.execute(
+                    "SELECT * FROM smart_routing_logs WHERE task_type=? ORDER BY id DESC LIMIT ?",
+                    (task_type, min(max(limit, 1), 200)),
+                ).fetchall()
+            else:
+                rows = conn.execute(
+                    "SELECT * FROM smart_routing_logs ORDER BY id DESC LIMIT ?",
+                    (min(max(limit, 1), 200),),
+                ).fetchall()
+        out = []
+        for r in rows:
+            d = dict(r)
+            try:
+                d["excluded_lanes"] = json.loads(d.pop("excluded_lanes_json") or "[]")
+            except Exception:
+                d["excluded_lanes"] = []
+            d["ok"] = bool(d.get("ok"))
+            out.append(d)
+        return out
+
+    # --- Hierarchical Swarm Runs ---
+    def save_swarm_run(
+        self,
+        *,
+        run_id: str,
+        combo: str,
+        prompt_preview: str,
+        complexity: str,
+        worker_count: int,
+        stages: list[dict[str, Any]],
+        final_provider: str,
+        latency_ms: int,
+        ok: bool,
+    ) -> None:
+        with sqlite3.connect(self.db_path) as conn:
+            conn.execute(
+                """INSERT INTO swarm_runs(run_id, ts, combo, prompt_preview, complexity, worker_count, stages_json, final_provider, latency_ms, ok)
+                   VALUES(?,?,?,?,?,?,?,?,?,?)
+                   ON CONFLICT(run_id) DO UPDATE SET stages_json=excluded.stages_json, final_provider=excluded.final_provider, latency_ms=excluded.latency_ms, ok=excluded.ok""",
+                (
+                    run_id,
+                    time.time(),
+                    combo,
+                    scrub_secrets(prompt_preview)[:300],
+                    complexity,
+                    worker_count,
+                    json.dumps(stages, ensure_ascii=False),
+                    final_provider,
+                    latency_ms,
+                    1 if ok else 0,
+                ),
+            )
+            conn.execute("DELETE FROM swarm_runs WHERE run_id NOT IN (SELECT run_id FROM swarm_runs ORDER BY ts DESC LIMIT 60)")
+            conn.commit()
+
+    def get_swarm_runs(self, limit: int = 20) -> list[dict[str, Any]]:
+        with sqlite3.connect(self.db_path) as conn:
+            conn.row_factory = sqlite3.Row
+            rows = conn.execute("SELECT * FROM swarm_runs ORDER BY ts DESC LIMIT ?", (min(max(limit, 1), 60),)).fetchall()
+        out = []
+        for r in rows:
+            d = dict(r)
+            try:
+                d["stages"] = json.loads(d.pop("stages_json") or "[]")
+            except Exception:
+                d["stages"] = []
+            d["ok"] = bool(d.get("ok"))
+            out.append(d)
+        return out
+
+    # --- Per-Combo Budgets & Thinking Overrides ---
+    def get_combo_budgets(self) -> dict[str, dict[str, Any]]:
+        out: dict[str, dict[str, Any]] = {}
+        with sqlite3.connect(self.db_path) as conn:
+            conn.row_factory = sqlite3.Row
+            for r in conn.execute("SELECT * FROM combo_budgets"):
+                d = dict(r)
+                out[d["combo_name"]] = d
+        return out
+
+    def save_combo_budget(self, combo_name: str, cfg: dict[str, Any]) -> dict[str, Any]:
+        now = time.time()
+        max_calls = max(0, int(cfg.get("max_calls_day") or 0))
+        max_out = max(0, int(cfg.get("max_output_tokens") or 0))
+        max_cost = max(0.0, float(cfg.get("max_cost_usd_day") or 0.0))
+        mgr_th = str(cfg.get("manager_thinking") or "high")[:16]
+        wrk_th = str(cfg.get("worker_thinking") or "medium")[:16]
+        with sqlite3.connect(self.db_path) as conn:
+            conn.execute(
+                """INSERT INTO combo_budgets(combo_name, max_calls_day, max_output_tokens, max_cost_usd_day, manager_thinking, worker_thinking, updated_at)
+                   VALUES(?,?,?,?,?,?,?)
+                   ON CONFLICT(combo_name) DO UPDATE SET
+                     max_calls_day=excluded.max_calls_day, max_output_tokens=excluded.max_output_tokens,
+                     max_cost_usd_day=excluded.max_cost_usd_day, manager_thinking=excluded.manager_thinking,
+                     worker_thinking=excluded.worker_thinking, updated_at=excluded.updated_at""",
+                (combo_name, max_calls, max_out, max_cost, mgr_th, wrk_th, now),
+            )
+            conn.commit()
+        return {
+            "combo_name": combo_name,
+            "max_calls_day": max_calls,
+            "max_output_tokens": max_out,
+            "max_cost_usd_day": max_cost,
+            "manager_thinking": mgr_th,
+            "worker_thinking": wrk_th,
+        }
+
+
+# ==============================================================================
+# 1-Click Quick-Add Auto-Detector & Local Environment Scanner
+# ==============================================================================
+
+def parse_quick_add_input(raw_text: str, providers_map: dict[str, dict[str, Any]]) -> list[dict[str, Any]]:
+    """Parse 1-click pasted text into provider credentials / custom endpoints.
+    Supports:
+      - Bare API keys with automatic prefix detection (gsk_, sk-or-v1-, nvapi-, AIza, csk-, hf_, sk-ant-, fw_, xai-, ...)
+      - .env / export KEY=VALUE blocks (multi-line)
+      - Custom endpoint lines: https://api.example.com/v1 | sk-123 [| model]
+      - Explicit provider:secret lines (e.g. qwen-web:session=..., openrouter:sk-or-...)
+    """
+    results: list[dict[str, Any]] = []
+    for raw_line in (raw_text or "").splitlines():
+        line = raw_line.strip()
+        if not line or line.startswith("#"):
+            continue
+        if line.startswith("export "):
+            line = line[7:].strip()
+
+        # 1. Pipe-delimited custom endpoint: [name |] https://... | key [| model]
+        if "|" in line and "http" in line:
+            parts = [p.strip() for p in line.split("|") if p.strip()]
+            if len(parts) >= 2:
+                if parts[0].startswith("http"):
+                    url, key = parts[0], parts[1]
+                    model = parts[2] if len(parts) >= 3 else "gpt-4o-mini"
+                    host = re.sub(r"^https?://", "", url).split("/")[0].split(":")[0]
+                    pid = re.sub(r"[^a-z0-9-]+", "-", host.lower()).strip("-") or f"custom-{secrets.token_hex(2)}"
+                    name = host
+                else:
+                    name, url = parts[0], parts[1]
+                    key = parts[2] if len(parts) >= 3 else ""
+                    model = parts[3] if len(parts) >= 4 else "gpt-4o-mini"
+                    pid = re.sub(r"[^a-z0-9-]+", "-", name.lower()).strip("-") or f"custom-{secrets.token_hex(2)}"
+                results.append({"kind": "custom", "provider_id": pid, "name": name, "api_base": url, "key": key, "default_model": model, "source": "quick-url"})
+                continue
+
+        # 2. ENV_VAR=VALUE line
+        if "=" in line and not line.startswith("http") and " " not in line.split("=", 1)[0]:
+            k, v = line.split("=", 1)
+            k_up = k.strip().upper()
+            val = v.strip().strip('"').strip("'")
+            if not val or val.startswith("PASTE_") or val.startswith("YOUR_"):
+                continue
+            pid = ENV_NAME_TO_PROVIDER.get(k_up)
+            if not pid:
+                for p_id, p_meta in providers_map.items():
+                    if (p_meta.get("env_key") or "").upper() == k_up:
+                        pid = p_id
+                        break
+            if pid:
+                results.append({"kind": "key", "provider_id": pid, "key": val, "source": f"env:{k_up}"})
+                continue
+
+        # 3. Explicit provider_id:secret (supports cookies with '=' inside value)
+        if ":" in line and not line.startswith("http"):
+            maybe_pid, maybe_val = line.split(":", 1)
+            mp = maybe_pid.strip().lower()
+            mv = maybe_val.strip()
+            if mp in providers_map and mv:
+                results.append({"kind": "key", "provider_id": mp, "key": mv, "source": "explicit"})
+                continue
+
+        # 4. Bare URL (keyless custom OpenAI endpoint)
+        if line.startswith("http://") or line.startswith("https://"):
+            host = re.sub(r"^https?://", "", line).split("/")[0].split(":")[0]
+            pid = re.sub(r"[^a-z0-9-]+", "-", host.lower()).strip("-") or f"custom-{secrets.token_hex(2)}"
+            results.append({"kind": "custom", "provider_id": pid, "name": host, "api_base": line, "key": "", "default_model": "auto", "source": "url-keyless"})
+            continue
+
+        # 5. Bare API key — auto-detect by known prefix
+        matched_pid = ""
+        for prefix, pid, _label in KEY_PREFIX_HINTS:
+            if line.startswith(prefix):
+                matched_pid = pid
+                break
+        if matched_pid:
+            results.append({"kind": "key", "provider_id": matched_pid, "key": line, "source": "auto-prefix"})
+        elif len(line) >= 16:
+            results.append({"kind": "unknown", "raw": line[:12] + "...", "error": "Не удалось определить провайдера по префиксу. Укажите формат provider:KEY или https://api/v1 | KEY"})
+    return results
+
+
+def scan_local_environment(providers_map: dict[str, dict[str, Any]]) -> list[dict[str, Any]]:
+    """Scan OS environment & common .env files for provider API keys (never exposes secrets outside local router)."""
+    found: list[dict[str, Any]] = []
+    seen: set[tuple[str, str]] = set()
+
+    def _add(pid: str, key: str, source: str) -> None:
+        val = (key or "").strip().strip('"').strip("'")
+        if not val or len(val) < 10 or val.startswith(("PASTE_", "YOUR_", "sk-YOUR")):
+            return
+        if (pid, val) in seen:
+            return
+        seen.add((pid, val))
+        found.append({"provider_id": pid, "key": val, "source": source})
+
+    # 1. Process env
+    for env_k, pid in ENV_NAME_TO_PROVIDER.items():
+        if os.getenv(env_k):
+            _add(pid, os.getenv(env_k, ""), f"env:{env_k}")
+    for pid, meta in providers_map.items():
+        ek = meta.get("env_key") or ""
+        if ek and os.getenv(ek):
+            _add(pid, os.getenv(ek, ""), f"env:{ek}")
+
+    # 2. ~/.env and ./.env
+    for candidate in (Path.home() / ".env", Path.cwd() / ".env"):
+        if not candidate.is_file():
+            continue
+        try:
+            for raw in candidate.read_text(encoding="utf-8", errors="ignore").splitlines():
+                ln = raw.strip()
+                if not ln or ln.startswith("#") or "=" not in ln:
+                    continue
+                if ln.startswith("export "):
+                    ln = ln[7:].strip()
+                k, v = ln.split("=", 1)
+                k_up = k.strip().upper()
+                pid = ENV_NAME_TO_PROVIDER.get(k_up)
+                if pid:
+                    _add(pid, v, f"file:{candidate.name}")
+        except Exception:
+            pass
+    return found
+
+
+# ==============================================================================
+# 1-Click CLI Tool Config Writer & Backup Restore
+# ==============================================================================
+
+class CLIToolManager:
+    """Safely writes & restores local config files for Claude Code, Codex, OpenCode, Aider, etc."""
+
+    def __init__(self, port: int = 20128) -> None:
+        self.port = port
+
+    def _base_v1(self) -> str:
+        return f"http://127.0.0.1:{self.port}/v1"
+
+    def _base_root(self) -> str:
+        return f"http://127.0.0.1:{self.port}"
+
+    def _tool_defs(self) -> list[dict[str, Any]]:
+        home = Path.home()
+        return [
+            {
+                "id": "claude-code",
+                "name": "Claude Code",
+                "protocol": "Anthropic Messages",
+                "path": str(home / ".claude" / "settings.json"),
+                "binary": "claude",
+                "writable": True,
+                "desc": "Направляет Claude Code через iishkoRouter с авто-фоллбеком и RTK-сжатием",
+            },
+            {
+                "id": "codex",
+                "name": "Codex CLI",
+                "protocol": "OpenAI / Responses",
+                "path": str(home / ".codex" / "config.toml"),
+                "binary": "codex",
+                "writable": True,
+                "desc": "Записывает локальный профиль iishkorouter в ~/.codex/config.toml",
+            },
+            {
+                "id": "opencode",
+                "name": "OpenCode",
+                "protocol": "OpenAI /v1",
+                "path": str(home / ".config" / "opencode" / "opencode.json"),
+                "binary": "opencode",
+                "writable": True,
+                "desc": "Добавляет провайдер iishkoRouter в конфиг OpenCode",
+            },
+            {
+                "id": "aider",
+                "name": "Aider",
+                "protocol": "OpenAI /v1",
+                "path": str(home / ".aider.conf.yml"),
+                "binary": "aider",
+                "writable": True,
+                "desc": "Прописывает openai-api-base и модель в ~/.aider.conf.yml",
+            },
+            {
+                "id": "cursor",
+                "name": "Cursor / Cline / Roo / Zed",
+                "protocol": "OpenAI /v1",
+                "path": "",
+                "binary": "cursor",
+                "writable": False,
+                "desc": f"В настройках OpenAI Base URL вставьте {self._base_v1()} и ключ iishko-local",
+            },
+        ]
+
+    def status(self) -> list[dict[str, Any]]:
+        out: list[dict[str, Any]] = []
+        for t in self._tool_defs():
+            p = Path(t["path"]) if t["path"] else None
+            bak = Path(t["path"] + ".iishko.bak") if t["path"] else None
+            configured = False
+            if p and p.is_file():
+                try:
+                    txt = p.read_text(encoding="utf-8", errors="ignore")
+                    configured = f":{self.port}" in txt or "iishko" in txt.lower()
+                except Exception:
+                    pass
+            out.append(
+                {
+                    **t,
+                    "installed": bool(shutil.which(t["binary"])),
+                    "configured": configured,
+                    "has_backup": bool(bak and bak.is_file()),
+                }
+            )
+        return out
+
+    def apply(self, tool_id: str, combo: str = "auto/coding", api_key: str = "iishko-local") -> dict[str, Any]:
+        defs = {t["id"]: t for t in self._tool_defs()}
+        if tool_id not in defs or not defs[tool_id]["writable"]:
+            return {"ok": False, "error": f"Инструмент '{tool_id}' настраивается вручную через Base URL {self._base_v1()}"}
+        target = Path(defs[tool_id]["path"])
+        target.parent.mkdir(parents=True, exist_ok=True)
+        bak = Path(str(target) + ".iishko.bak")
+        if target.is_file() and not bak.is_file():
+            shutil.copy2(target, bak)
+
+        if tool_id == "claude-code":
+            cur: dict[str, Any] = {}
+            if target.is_file():
+                try:
+                    cur = json.loads(target.read_text(encoding="utf-8"))
+                except Exception:
+                    cur = {}
+            env = dict(cur.get("env") or {})
+            env["ANTHROPIC_BASE_URL"] = self._base_root()
+            env["ANTHROPIC_AUTH_TOKEN"] = api_key or "iishko-local"
+            env["ANTHROPIC_MODEL"] = combo or "auto/coding"
+            cur["env"] = env
+            target.write_text(json.dumps(cur, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        elif tool_id == "opencode":
+            cur = {}
+            if target.is_file():
+                try:
+                    cur = json.loads(target.read_text(encoding="utf-8"))
+                except Exception:
+                    cur = {}
+            provs = dict(cur.get("provider") or {})
+            provs["iishkorouter"] = {
+                "npm": "@ai-sdk/openai-compatible",
+                "name": "iishkoRouter",
+                "options": {"baseURL": self._base_v1(), "apiKey": api_key or "iishko-local"},
+                "models": {
+                    combo or "auto/coding": {"name": f"iishkoRouter ({combo or 'auto/coding'})"},
+                    "auto/smart": {"name": "iishkoRouter Smart Routing"},
+                    "auto/uncensored": {"name": "iishkoRouter Uncensored"},
+                },
+            }
+            cur["provider"] = provs
+            target.write_text(json.dumps(cur, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        elif tool_id == "codex":
+            block = (
+                f'model_provider = "iishkorouter"\n'
+                f'model = "{combo or "auto/coding"}"\n\n'
+                f'[model_providers.iishkorouter]\n'
+                f'name = "iishkoRouter"\n'
+                f'base_url = "{self._base_v1()}"\n'
+                f'env_key = "OPENAI_API_KEY"\n'
+            )
+            target.write_text(block, encoding="utf-8")
+        elif tool_id == "aider":
+            block = (
+                f"openai-api-base: {self._base_v1()}\n"
+                f"openai-api-key: {api_key or 'iishko-local'}\n"
+                f"model: openai/{combo or 'auto/coding'}\n"
+            )
+            target.write_text(block, encoding="utf-8")
+
+        return {"ok": True, "tool": tool_id, "path": str(target), "backup": str(bak) if bak.is_file() else ""}
+
+    def restore(self, tool_id: str) -> dict[str, Any]:
+        defs = {t["id"]: t for t in self._tool_defs()}
+        if tool_id not in defs or not defs[tool_id]["path"]:
+            return {"ok": False, "error": "Unknown tool"}
+        target = Path(defs[tool_id]["path"])
+        bak = Path(str(target) + ".iishko.bak")
+        if bak.is_file():
+            shutil.move(str(bak), str(target))
+            return {"ok": True, "restored": str(target)}
+        if target.is_file():
+            target.unlink()
+            return {"ok": True, "removed": str(target)}
+        return {"ok": False, "error": "Бэкап не найден"}
+
+
+# ==============================================================================
+# 1-Click Cloudflare Quick Tunnel & Tailscale Manager
+# ==============================================================================
+
+class TunnelManager:
+    """Manages optional Cloudflare Quick Tunnel & Tailscale inspection from dashboard."""
+
+    def __init__(self) -> None:
+        self._proc: subprocess.Popen[str] | None = None
+        self._url: str = ""
+        self._kind: str = ""
+        self._started_at: float = 0.0
+        self._last_err: str = ""
+
+    def status(self) -> dict[str, Any]:
+        running = bool(self._proc and self._proc.poll() is None)
+        if not running:
+            self._proc = None
+        cf_bin = shutil.which("cloudflared") or ""
+        ts_bin = shutil.which("tailscale") or ""
+        ts_ip = ""
+        if ts_bin:
+            try:
+                out = subprocess.check_output([ts_bin, "ip", "-4"], text=True, timeout=1.5, stderr=subprocess.DEVNULL).strip()
+                ts_ip = out.splitlines()[0] if out else ""
+            except Exception:
+                ts_ip = ""
+        return {
+            "running": running,
+            "kind": self._kind if running else "",
+            "public_url": self._url if running else "",
+            "uptime_sec": int(time.time() - self._started_at) if running and self._started_at else 0,
+            "cloudflared_installed": bool(cf_bin),
+            "tailscale_installed": bool(ts_bin),
+            "tailscale_ip": ts_ip,
+            "last_error": self._last_err,
+        }
+
+    def start_cloudflare(self, port: int = 20128) -> dict[str, Any]:
+        cf_bin = shutil.which("cloudflared")
+        if not cf_bin:
+            self._last_err = "cloudflared не установлен (установите: https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/downloads/)"
+            return {"ok": False, "error": self._last_err}
+        self.stop()
+        self._last_err = ""
+        try:
+            self._proc = subprocess.Popen(
+                [cf_bin, "tunnel", "--url", f"http://127.0.0.1:{port}", "--no-autoupdate"],
+                stdout=subprocess.PIPE,
+                stderr=subprocess.STDOUT,
+                text=True,
+            )
+            self._kind = "cloudflare"
+            self._started_at = time.time()
+            self._url = ""
+            deadline = time.time() + 8.0
+            while time.time() < deadline and self._proc.stdout:
+                line = self._proc.stdout.readline()
+                if not line:
+                    break
+                m = re.search(r"https://[a-z0-9-]+\.trycloudflare\.com", line)
+                if m:
+                    self._url = m.group(0)
+                    break
+            return {"ok": True, **self.status()}
+        except Exception as exc:
+            self._last_err = str(exc)
+            return {"ok": False, "error": self._last_err}
+
+    def stop(self) -> dict[str, Any]:
+        if self._proc and self._proc.poll() is None:
+            try:
+                self._proc.terminate()
+                self._proc.wait(timeout=3)
+            except Exception:
+                try:
+                    self._proc.kill()
+                except Exception:
+                    pass
+        self._proc = None
+        self._url = ""
+        self._kind = ""
+        return {"ok": True, **self.status()}
+

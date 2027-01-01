@@ -1,12 +1,12 @@
-"""iishkoRouter v2.0 — Core Gateway Engine.
+"""iishkoRouter v3.0 — Core Gateway Engine.
 
 Clean-room high-performance Python async AI gateway featuring:
-  - 204+ preloaded live-audited free LLM providers from iishkorouter/presets.json
-  - 7 Combo Strategies: fallback, round-robin, smart-routing, abuz-rank, cascade, fusion, swarm
-  - SQLite WAL persistence + Tenant-Isolated Exact-Hash Response Cache (cache_tool_call_responses=False)
-  - Reversible Context Compaction + Cache-Aware Token Forge
-  - Multi-Key Pools + 5h/24h/RPM Quota Gauges + Circuit Breakers (CLOSED/OPEN/HALF_OPEN)
-  - Live SSE Telemetry Event Bus for Mission Control dashboard
+  - 310+ preloaded live-audited free LLM + Web-Cookie + Uncensored providers
+  - 7 Combo Strategies: smart-routing, swarm (5-stage hierarchical), fusion, cascade, abuz-rank, fallback, round-robin
+  - Capability Gating, Per-Combo Budgets & Admission Control, Sliding-Window Health Monitor + Circuit Breakers
+  - Structured Output JSON Fence Unwrapper, Reversible Context Compaction & Token Savers (RTK / Caveman / Ponytail)
+  - Multi-Protocol & Multimodal: OpenAI /v1, Anthropic /v1/messages, Responses, Gemini /v1beta, Embeddings, Images, Audio STT/TTS, Search & Web Fetch
+  - 1-Click Quick-Add, Local Auto-Import, CLI Tool Config Writer, Cloudflare/Tailscale Tunnels & Config Sync
 """
 from __future__ import annotations
 
@@ -15,15 +15,27 @@ import hashlib
 import json
 import os
 import re
+import secrets
 import sqlite3
 import time
+from collections import deque
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, AsyncIterator
 
 import httpx
 
-from features import ControlPlaneStore, LOCAL_UNCENSORED_RECIPES, UNCENSORED_HOSTED, build_starter_pack
+from features import (
+    CLIToolManager,
+    ControlPlaneStore,
+    LOCAL_UNCENSORED_RECIPES,
+    TunnelManager,
+    UNCENSORED_HOSTED,
+    WEB_COOKIE_PROVIDERS,
+    build_starter_pack,
+    parse_quick_add_input,
+    scan_local_environment,
+)
 from token_compactor import ContextRecallStore, compact_anthropic_payload, compact_openai_messages, estimate_tokens
 from translator import anthropic_to_openai_request, openai_sse_to_anthropic_sse, openai_to_anthropic_response
 
@@ -51,16 +63,21 @@ class KeySlot:
 
 
 class IishkoRouterEngine:
-    def __init__(self, db_path: Path = DB_PATH) -> None:
+    def __init__(self, db_path: Path = DB_PATH, port: int = 20128) -> None:
         self.db_path = db_path
+        self.port = port
         self.recall_store = ContextRecallStore(db_path)
         self.cp = ControlPlaneStore(db_path)
+        self.cli_tools = CLIToolManager(port=port)
+        self.tunnels = TunnelManager()
         self.presets = json.loads(PRESETS_PATH.read_text(encoding="utf-8")) if PRESETS_PATH.exists() else {"providers": [], "combos": {}}
         self.providers: dict[str, dict[str, Any]] = {}
         self.combos: dict[str, dict[str, Any]] = {}
         self.aliases: dict[str, str] = {}
         self.key_pools: dict[str, list[KeySlot]] = {}
         self.breakers: dict[str, BreakerState] = {}
+        self.health_windows: dict[str, deque[tuple[float, bool, int, int]]] = {}
+        self.active_inflight: dict[str, int] = {}
         self.rr_cursor: dict[str, int] = {}
         self.req_timestamps: dict[str, list[float]] = {}
         self.sse_subscribers: list[asyncio.Queue[dict[str, Any]]] = []
@@ -202,6 +219,8 @@ class IishkoRouterEngine:
                     "keyless": bool(up.get("keyless")),
                     "flagship": True,
                     "uncensored": True,
+                    "auth_mode": "keyless" if up.get("keyless") else "api_key",
+                    "supports_tools": True,
                     "abuz_score": int(up.get("abuz_score", 80)),
                     "abuz_grade": "S" if up.get("abuz_score", 80) >= 88 else "A",
                     "default_model": up["models"][0],
@@ -216,6 +235,35 @@ class IishkoRouterEngine:
             else:
                 self.providers[pid]["uncensored"] = True
 
+        for wc in WEB_COOKIE_PROVIDERS:
+            pid = wc["id"]
+            if pid not in self.providers:
+                self.providers[pid] = {
+                    "id": pid,
+                    "name": wc["name"],
+                    "url": wc["url"],
+                    "api_base": wc["api_base"],
+                    "anthropic_base": "",
+                    "openai_compatible": True,
+                    "anthropic_compatible": False,
+                    "keyless": False,
+                    "flagship": False,
+                    "uncensored": "uncensored" in wc["name"].lower() or "venice" in pid,
+                    "auth_mode": "cookie",
+                    "supports_tools": False,
+                    "abuz_score": int(wc.get("abuz_score", 80)),
+                    "abuz_grade": "A",
+                    "default_model": wc["models"][0],
+                    "models": list(wc["models"]),
+                    "model_families": ["web-cookie", "research"],
+                    "quota_summary": wc["quota"],
+                    "free_offer": wc["quota"],
+                    "notes": wc.get("notes", ""),
+                    "env_key": pid.upper().replace("-", "_") + "_COOKIE",
+                    "enabled": True,
+                }
+                self.breakers.setdefault(pid, BreakerState())
+
         for pid, ccfg in self.cp.load_custom_providers().items():
             self.providers[pid] = {
                 "id": pid,
@@ -227,6 +275,8 @@ class IishkoRouterEngine:
                 "anthropic_compatible": bool(ccfg.get("anthropic_base")),
                 "keyless": bool(ccfg.get("keyless", False)),
                 "uncensored": bool(ccfg.get("uncensored", False)),
+                "auth_mode": ccfg.get("auth_mode") or ("keyless" if ccfg.get("keyless") else "api_key"),
+                "supports_tools": bool(ccfg.get("supports_tools", True)),
                 "flagship": False,
                 "abuz_score": int(ccfg.get("abuz_score", 78)),
                 "abuz_grade": "A",
@@ -261,9 +311,27 @@ class IishkoRouterEngine:
                         pass
 
             base_combos = dict(self.presets.get("combos", {}))
+            if "auto/smart" not in base_combos:
+                base_combos["auto/smart"] = {
+                    "strategy": "smart-routing",
+                    "description": "Task-aware routing: tool/code -> API models (cookie lanes excluded), research -> fast/free, raw -> uncensored.",
+                    "token_saver": True,
+                    "terse": False,
+                    "cache": True,
+                    "members": [
+                        {"provider": "groq", "model": "llama-3.3-70b-versatile", "role": "tools"},
+                        {"provider": "cerebras", "model": "qwen-3-32b", "role": "tools"},
+                        {"provider": "openrouter", "model": "deepseek/deepseek-r1:free", "role": "reasoning"},
+                        {"provider": "nvidia-nim", "model": "deepseek-ai/deepseek-r1", "role": "reasoning"},
+                        {"provider": "google-ai-studio", "model": "gemini-2.5-flash", "role": "research"},
+                        {"provider": "qwen-web", "model": "qwen3-235b-a22b", "role": "research"},
+                        {"provider": "vireonix", "model": "auto", "role": "keyless"},
+                        {"provider": "pollinations", "model": "mistral", "role": "keyless"},
+                    ],
+                }
             if "auto/abuz" not in base_combos:
                 top_abuz = sorted(
-                    [p for p in self.providers.values() if p.get("api_base")],
+                    [p for p in self.providers.values() if p.get("api_base") and p.get("auth_mode") != "cookie"],
                     key=lambda x: (-(x.get("abuz_score") or 0), -(x.get("api_models_count") or 0)),
                 )[:8]
                 base_combos["auto/abuz"] = {
@@ -474,7 +542,15 @@ class IishkoRouterEngine:
             return avail[0]
         return min(pool, key=lambda s: (s.cooldown_until, s.failures))
 
-    def _record_success(self, pid: str, slot: KeySlot | None) -> None:
+    def _record_health_sample(self, pid: str, ok: bool, latency_ms: int, status: int) -> None:
+        win = self.health_windows.setdefault(pid, deque(maxlen=20))
+        win.append((time.time(), ok, latency_ms, status))
+        if len(win) >= 3:
+            rate = sum(1 for _, o, _, _ in win if o) / len(win)
+            if not ok and rate < 0.6:
+                self._emit_event({"type": "health_degraded", "ts": time.time(), "provider_id": pid, "success_rate": round(rate * 100, 1), "status": status})
+
+    def _record_success(self, pid: str, slot: KeySlot | None, latency_ms: int = 0) -> None:
         br = self.breakers.setdefault(pid, BreakerState())
         br.state = "CLOSED"
         br.failures = 0
@@ -487,8 +563,9 @@ class IishkoRouterEngine:
         ts = [t for t in self.req_timestamps.get(pid, []) if now - t < 86400]
         ts.append(now)
         self.req_timestamps[pid] = ts
+        self._record_health_sample(pid, True, latency_ms, 200)
 
-    def _record_failure(self, pid: str, slot: KeySlot | None, status: int, err: str) -> None:
+    def _record_failure(self, pid: str, slot: KeySlot | None, status: int, err: str, latency_ms: int = 0) -> None:
         now = time.time()
         if slot:
             slot.failures += 1
@@ -504,6 +581,43 @@ class IishkoRouterEngine:
         if all_cool or br.failures >= 3 or (status in (401, 402) and len(pool) <= 1):
             br.state = "OPEN"
             br.open_until = now + (120 if status in (401, 402) else 45)
+        self._record_health_sample(pid, False, latency_ms, status)
+
+    def get_health_monitor(self) -> dict[str, Any]:
+        now = time.time()
+        items: list[dict[str, Any]] = []
+        for pid, p in self.providers.items():
+            br = self.breakers.get(pid) or BreakerState()
+            win = list(self.health_windows.get(pid) or [])
+            if not win and br.state == "CLOSED" and not (self.key_pools.get(pid) or p.get("keyless")):
+                continue
+            total = len(win)
+            ok_cnt = sum(1 for _, o, _, _ in win if o)
+            avg_lat = int(sum(lat for _, o, lat, _ in win if o) / ok_cnt) if ok_cnt else int(p.get("latency_ms") or 0)
+            rate = round((ok_cnt / total) * 100, 1) if total else (100.0 if br.state == "CLOSED" else 0.0)
+            status_lbl = "open" if br.state == "OPEN" else ("degraded" if (total >= 2 and rate < 75.0) or br.state == "HALF_OPEN" else "healthy")
+            items.append(
+                {
+                    "provider_id": pid,
+                    "name": p.get("name", pid),
+                    "auth_mode": p.get("auth_mode") or ("keyless" if p.get("keyless") else "api_key"),
+                    "breaker": br.state,
+                    "status": status_lbl,
+                    "samples": total,
+                    "success_rate": rate,
+                    "avg_latency_ms": avg_lat,
+                    "cooldown_sec": max(0, int(br.open_until - now)) if br.state == "OPEN" else 0,
+                    "last_error": br.last_error,
+                    "ready": self.is_provider_ready(pid),
+                }
+            )
+        items.sort(key=lambda x: (0 if x["status"] == "open" else (1 if x["status"] == "degraded" else 2), -x["samples"], x["name"].lower()))
+        return {
+            "healthy": sum(1 for i in items if i["status"] == "healthy"),
+            "degraded": sum(1 for i in items if i["status"] == "degraded"),
+            "open": sum(1 for i in items if i["status"] == "open"),
+            "items": items[:40],
+        }
 
     def _log_telemetry(
         self,
@@ -563,14 +677,19 @@ class IishkoRouterEngine:
         rpm_now = sum(1 for t in hist if now - t < 60)
         win_5h = sum(1 for t in hist if now - t < 18000)
         win_24h = sum(1 for t in hist if now - t < 86400)
+        hw = list(self.health_windows.get(pid) or [])
+        health_rate = round(100.0 * sum(1 for _, o, _, _ in hw if o) / len(hw), 1) if hw else 100.0
         return {
             **p,
+            "auth_mode": p.get("auth_mode") or ("keyless" if p.get("keyless") else "api_key"),
+            "supports_tools": bool(p.get("supports_tools", p.get("auth_mode") != "cookie")),
             "configured": bool(keys) or bool(p.get("keyless")),
             "key_count": len(keys),
             "ready": self.is_provider_ready(pid),
             "breaker": br.state,
             "breaker_error": br.last_error,
             "breaker_cooldown_sec": max(0, int(br.open_until - now)) if br.state == "OPEN" else 0,
+            "health_rate": health_rate,
             "rpm_current": rpm_now,
             "req_5h": win_5h,
             "req_24h": win_24h,
@@ -588,6 +707,7 @@ class IishkoRouterEngine:
             if ql:
                 hay = " ".join([
                     v["id"], v["name"], v.get("free_offer", ""), v.get("quota_summary", ""),
+                    v.get("auth_mode", ""),
                     " ".join(v.get("models") or []), " ".join(v.get("model_families") or []),
                 ]).lower()
                 if ql not in hay:
@@ -614,12 +734,17 @@ class IishkoRouterEngine:
             )
             cache_rows = conn.execute("SELECT COUNT(*) FROM response_cache").fetchone()[0]
         ready_count = sum(1 for pid in self.providers if self.is_provider_ready(pid))
+        cookie_count = sum(1 for p in self.providers.values() if p.get("auth_mode") == "cookie")
         open_breakers = [
             {"provider": pid, "error": b.last_error, "cooldown_sec": max(0, int(b.open_until - time.time()))}
             for pid, b in self.breakers.items()
             if b.state == "OPEN" and b.open_until > time.time()
         ]
-        # Top S-tier podium
+        # Estimated paid API cost saved ($3/1M input + $15/1M output equivalent)
+        pt = int(agg.get("prompt_tokens") or 0)
+        ct = int(agg.get("completion_tokens") or 0)
+        st = int(agg.get("saved_tokens") or 0)
+        saved_usd = round(((pt + st) * 3.0 + ct * 15.0) / 1_000_000.0, 2)
         podium = sorted(
             [self.provider_view(pid) for pid in self.providers],
             key=lambda x: (-(x.get("abuz_score") or 0), -(x.get("api_models_count") or 0), x.get("latency_ms") or 99999),
@@ -627,15 +752,29 @@ class IishkoRouterEngine:
         return {
             "summary": {
                 **agg,
+                "saved_usd_est": saved_usd,
                 "cache_entries": cache_rows,
                 "total_providers": len(self.providers),
                 "ready_providers": ready_count,
+                "cookie_providers": cookie_count,
                 "combos_count": len(self.combos),
                 "open_breakers": open_breakers,
             },
             "podium": podium,
             "recent": rows,
         }
+
+    def _classify_task(self, messages: list[dict[str, Any]], has_tools: bool) -> dict[str, Any]:
+        last_txt = " ".join(str(m.get("content", "")) for m in messages[-3:])
+        if has_tools:
+            return {"task_type": "tool_calling", "desired_role": "tools", "exclude_cookies": True, "reason": "Request contains tools/functions -> API-only tool-capable lane"}
+        if re.search(r"```|\b(def |class |function |import |SELECT |traceback|bug|refactor|patch|typescript|dockerfile)\b", last_txt, re.I):
+            return {"task_type": "coding", "desired_role": "tools", "exclude_cookies": True, "reason": "Code / patch prompt -> high-throughput coding API pool"}
+        if re.search(r"\b(uncensored|roleplay|raw|unfiltered|без цензуры|ролеплей)\b", last_txt, re.I):
+            return {"task_type": "uncensored", "desired_role": "uncensored", "exclude_cookies": False, "reason": "Unfiltered prompt -> uncensored open-weights pool"}
+        if len(last_txt) > 900 or re.search(r"\b(analyz|architect|prove|compare|plan|step by step|почему|разбери|сравни|архитектур)\b", last_txt, re.I):
+            return {"task_type": "reasoning", "desired_role": "reasoning", "exclude_cookies": False, "reason": "Complex reasoning / architecture -> flagship reasoning pool"}
+        return {"task_type": "research", "desired_role": "research", "exclude_cookies": False, "reason": "Research / general query -> fast free & web-cookie pool"}
 
     def _resolve_targets(self, model_req: str, messages: list[dict[str, Any]], has_tools: bool) -> tuple[str, str, bool, bool, bool, list[dict[str, Any]], str]:
         req_clean = model_req.strip()
@@ -650,14 +789,26 @@ class IishkoRouterEngine:
             strategy = c.get("strategy", "fallback")
             members = list(c.get("members") or [])
             decision = f"combo={req_clean} strategy={strategy}"
+            settings = self.cp.get_settings()
+            excluded_lanes: list[str] = []
 
             if strategy == "smart-routing":
-                last_txt = " ".join(str(m.get("content", "")) for m in messages[-2:])
-                is_code_or_tools = has_tools or bool(re.search(r"```|\b(def |class |function |import |SELECT |bug|refactor|patch)\b", last_txt, re.I))
-                is_reasoning = len(last_txt) > 900 or bool(re.search(r"\b(analyz|architect|prove|compare|plan|research|step by step|почему|разбери|сравни)\b", last_txt, re.I))
-                desired = "tools" if is_code_or_tools else ("reasoning" if is_reasoning else "fast")
+                cls = self._classify_task(messages, has_tools)
+                desired = cls["desired_role"]
+                if desired == "uncensored" and "auto/uncensored" in self.combos:
+                    members = list(self.combos["auto/uncensored"].get("members") or []) + members
+                if cls["exclude_cookies"] and settings.get("smart_exclude_cookies_on_tools", True):
+                    kept = []
+                    for m in members:
+                        p = self.providers.get(m["provider"]) or {}
+                        if p.get("auth_mode") == "cookie" or p.get("supports_tools") is False:
+                            excluded_lanes.append(m["provider"])
+                        else:
+                            kept.append(m)
+                    members = kept
                 members.sort(key=lambda m: (0 if m.get("role") == desired else (1 if m.get("role") != "keyless" else 2)))
-                decision = f"smart-routing intent={desired} tools={has_tools}"
+                decision = f"smart-routing task={cls['task_type']} pool={desired} excl={len(excluded_lanes)}"
+                self._last_smart_meta = {**cls, "combo": req_clean, "excluded_lanes": excluded_lanes}
             elif strategy == "abuz-rank":
                 members.sort(
                     key=lambda m: (
@@ -727,9 +878,12 @@ class IishkoRouterEngine:
 
         for _attempt in range(max_key_tries):
             slot = self._pick_key(pid)
-            headers = {"Content-Type": "application/json", "User-Agent": "iishkoRouter/2.0"}
+            headers = {"Content-Type": "application/json", "User-Agent": "iishkoRouter/3.0"}
             if slot and slot.key:
-                headers["Authorization"] = f"Bearer {slot.key}"
+                if p.get("auth_mode") == "cookie":
+                    headers["Cookie"] = slot.key
+                else:
+                    headers["Authorization"] = f"Bearer {slot.key}"
             elif not p.get("keyless"):
                 return 401, None, "No API key configured", 0
 
@@ -742,13 +896,13 @@ class IishkoRouterEngine:
                     data = r.json()
                     if isinstance(data, dict) and data.get("error") and not data.get("choices"):
                         err = str(data.get("error"))[:240]
-                        self._record_failure(pid, slot, 502, err)
+                        self._record_failure(pid, slot, 502, err, latency_ms=lat)
                         last_st, last_err, last_lat = 502, err, lat
                         continue
-                    self._record_success(pid, slot)
+                    self._record_success(pid, slot, latency_ms=lat)
                     return 200, data, "", lat
                 err = r.text[:240]
-                self._record_failure(pid, slot, r.status_code, err)
+                self._record_failure(pid, slot, r.status_code, err, latency_ms=lat)
                 last_st, last_err, last_lat = r.status_code, err, lat
                 # Rotate to next key in pool on auth/rate-limit errors
                 if r.status_code in (401, 403, 429) and pool_len > 1:
@@ -756,7 +910,7 @@ class IishkoRouterEngine:
                 return r.status_code, None, err, lat
             except Exception as exc:
                 lat = int((time.perf_counter() - t0) * 1000)
-                self._record_failure(pid, slot, 502, str(exc))
+                self._record_failure(pid, slot, 502, str(exc), latency_ms=lat)
                 return 502, None, str(exc), lat
 
         return last_st, None, last_err, last_lat
@@ -774,9 +928,12 @@ class IishkoRouterEngine:
 
         for _attempt in range(max_key_tries):
             slot = self._pick_key(pid)
-            headers = {"Content-Type": "application/json", "User-Agent": "iishkoRouter/2.0"}
+            headers = {"Content-Type": "application/json", "User-Agent": "iishkoRouter/3.0"}
             if slot and slot.key:
-                headers["Authorization"] = f"Bearer {slot.key}"
+                if p.get("auth_mode") == "cookie":
+                    headers["Cookie"] = slot.key
+                else:
+                    headers["Authorization"] = f"Bearer {slot.key}"
             elif not p.get("keyless"):
                 return 401, None, "No API key configured"
 
@@ -847,7 +1004,7 @@ class IishkoRouterEngine:
 
         for _attempt in range(max_key_tries):
             slot = self._pick_key(pid)
-            headers = {"Content-Type": "application/json", "anthropic-version": "2023-06-01", "User-Agent": "iishkoRouter/2.0"}
+            headers = {"Content-Type": "application/json", "anthropic-version": "2023-06-01", "User-Agent": "iishkoRouter/3.0"}
             if slot and slot.key:
                 headers["x-api-key"] = slot.key
                 headers["Authorization"] = f"Bearer {slot.key}"
@@ -904,6 +1061,48 @@ class IishkoRouterEngine:
 
         return last_st, None, last_err
 
+    @staticmethod
+    def _unwrap_json_fence(data: dict[str, Any]) -> None:
+        choices = data.get("choices") or []
+        if not choices or not isinstance(choices[0], dict):
+            return
+        msg = choices[0].get("message")
+        if not isinstance(msg, dict) or not isinstance(msg.get("content"), str):
+            return
+        txt = msg["content"].strip()
+        m = re.match(r"^```(?:json)?\s*\n(.*?)\n```$", txt, re.S | re.I)
+        if m:
+            inner = m.group(1).strip()
+            try:
+                json.loads(inner)
+                msg["content"] = inner
+            except Exception:
+                pass
+
+    def _check_combo_admission(self, combo: str, tenant_id: str) -> tuple[bool, str, dict[str, Any]]:
+        settings = self.cp.get_settings()
+        max_conc = int(settings.get("max_concurrency_per_key") or 0)
+        if max_conc > 0 and self.active_inflight.get(tenant_id, 0) >= max_conc:
+            return False, f"Concurrency limit exceeded ({max_conc} active requests for key)", {}
+        budgets = self.cp.get_combo_budgets()
+        b = budgets.get(combo) or {}
+        max_calls = int(b.get("max_calls_day") or 0)
+        max_cost = float(b.get("max_cost_usd_day") or 0.0)
+        if max_calls > 0 or max_cost > 0:
+            since = time.time() - 86400
+            with sqlite3.connect(self.db_path) as conn:
+                row = conn.execute(
+                    "SELECT COUNT(*), COALESCE(SUM(prompt_tokens),0), COALESCE(SUM(completion_tokens),0) FROM telemetry WHERE combo=? AND ts>=?",
+                    (combo, since),
+                ).fetchone()
+            calls_today = int(row[0] or 0)
+            est_cost = (int(row[1] or 0) * 3.0 + int(row[2] or 0) * 15.0) / 1_000_000.0
+            if max_calls > 0 and calls_today >= max_calls:
+                return False, f"Combo '{combo}' daily call ceiling reached ({calls_today}/{max_calls})", b
+            if max_cost > 0 and est_cost >= max_cost:
+                return False, f"Combo '{combo}' daily cost ceiling reached (${est_cost:.2f}/${max_cost:.2f})", b
+        return True, "", b
+
     async def _run_fusion(self, targets: list[dict[str, Any]], oai_payload: dict[str, Any], combo: str, saved: int) -> dict[str, Any]:
         panel = targets[:3]
         results = await asyncio.gather(*(self._call_openai_upstream(m["provider"], m["model"], oai_payload) for m in panel))
@@ -933,16 +1132,45 @@ class IishkoRouterEngine:
             return jdata
         return good[0][2]
 
-    async def _run_swarm(self, targets: list[dict[str, Any]], oai_payload: dict[str, Any], combo: str, saved: int) -> dict[str, Any]:
+    async def _run_swarm(self, targets: list[dict[str, Any]], oai_payload: dict[str, Any], combo: str, saved: int, budget_cfg: dict[str, Any] | None = None) -> dict[str, Any]:
+        """5-Stage Hierarchical Swarm: Gatekeeper (AutoScale) -> Manager -> Parallel Workers -> Audit -> Synthesis."""
         if len(targets) < 2:
             return await self.chat_completions({**oai_payload, "model": "auto/free", "stream": False})  # type: ignore[return-value]
+        t_start = time.perf_counter()
+        run_id = f"sw_{secrets.token_hex(4)}"
         manager = next((m for m in targets if m.get("role") == "manager"), targets[0])
         workers = [m for m in targets if m is not manager][:3] or [manager]
+        auditor = workers[-1]
         user_q = next((str(m.get("content", "")) for m in reversed(oai_payload.get("messages", [])) if m.get("role") == "user"), "")
+        mgr_thinking = (budget_cfg or {}).get("manager_thinking", "high")
+        wrk_thinking = (budget_cfg or {}).get("worker_thinking", "medium")
+        stages: list[dict[str, Any]] = []
 
+        def _stage(name: str, status: str, detail: str, ms: int = 0) -> None:
+            item = {"stage": name, "status": status, "detail": detail, "ms": ms}
+            stages.append(item)
+            self._emit_event({"type": "swarm_stage", "run_id": run_id, "combo": combo, **item})
+
+        # Stage 1: Gatekeeper (AutoScale complexity triage)
+        q_len = len(user_q)
+        if q_len < 120 and not re.search(r"\b(and|also|compare|architect|full|multiple|step|сравни|архитектур|и еще)\b", user_q, re.I):
+            complexity, target_workers = "simple", 1
+        elif q_len < 420:
+            complexity, target_workers = "medium", 2
+        else:
+            complexity, target_workers = "hard", 3
+        _stage("gatekeeper", "ok", f"complexity={complexity} autoscale_workers={target_workers}", 1)
+
+        # Stage 2: Manager (plan & split subtasks)
         st, pdata, _, plat = await self._call_openai_upstream(
             manager["provider"], manager["model"],
-            {"messages": [{"role": "system", "content": "Split the request into 2-3 independent subtasks as a JSON array of strings. Output ONLY JSON."}, {"role": "user", "content": user_q}], "temperature": 0.2},
+            {
+                "messages": [
+                    {"role": "system", "content": f"You are Swarm Manager (thinking={mgr_thinking}). Split the request into exactly {target_workers} independent, concise subtasks as a JSON array of strings. Output ONLY JSON."},
+                    {"role": "user", "content": user_q},
+                ],
+                "temperature": 0.2,
+            },
         )
         subtasks: list[str] = []
         if st == 200 and pdata:
@@ -952,24 +1180,78 @@ class IishkoRouterEngine:
                 try:
                     parsed = json.loads(m_arr.group(0))
                     if isinstance(parsed, list):
-                        subtasks = [str(x) for x in parsed[:3] if str(x).strip()]
+                        subtasks = [str(x) for x in parsed[:target_workers] if str(x).strip()]
                 except Exception:
                     pass
         if not subtasks:
-            subtasks = [f"Solve core technical aspect: {user_q}", f"Check edge cases and verification for: {user_q}"]
+            subtasks = [user_q] if target_workers == 1 else [f"Core solution: {user_q}", f"Edge cases & checks: {user_q}"][:target_workers]
+        _stage("manager", "ok", f"planned {len(subtasks)} subtasks via {manager['provider']} (thinking={mgr_thinking})", plat)
 
+        # Stage 3: Parallel Workers
+        w_t0 = time.perf_counter()
         w_res = await asyncio.gather(
-            *(self._call_openai_upstream(workers[i % len(workers)]["provider"], workers[i % len(workers)]["model"], {"messages": [{"role": "user", "content": sub}], "temperature": 0.3}) for i, sub in enumerate(subtasks))
+            *(
+                self._call_openai_upstream(
+                    workers[i % len(workers)]["provider"],
+                    workers[i % len(workers)]["model"],
+                    {
+                        "messages": [
+                            {"role": "system", "content": f"Swarm Worker #{i+1} (thinking={wrk_thinking}). Solve your assigned subtask accurately."},
+                            {"role": "user", "content": sub},
+                        ],
+                        "temperature": 0.3,
+                    },
+                )
+                for i, sub in enumerate(subtasks)
+            )
         )
-        notes = [f"## Subtask {i+1}: {sub}\n{((d.get('choices') or [{}])[0].get('message') or {}).get('content', '')}" for i, (sub, (wst, d, _, _)) in enumerate(zip(subtasks, w_res)) if wst == 200 and d]
+        w_lat = int((time.perf_counter() - w_t0) * 1000)
+        notes = [f"## Worker #{i+1} ({workers[i % len(workers)]['provider']}): {sub}\n{((d.get('choices') or [{}])[0].get('message') or {}).get('content', '')}" for i, (sub, (wst, d, _, _)) in enumerate(zip(subtasks, w_res)) if wst == 200 and d]
+        _stage("workers", "ok" if notes else "err", f"{len(notes)}/{len(subtasks)} workers succeeded", w_lat)
+
+        # Stage 4: Audit (review worker notes for gaps/errors when >1 worker)
+        audit_note = ""
+        if len(notes) >= 2:
+            ast, adata, _, alat = await self._call_openai_upstream(
+                auditor["provider"], auditor["model"],
+                {
+                    "messages": [
+                        {"role": "system", "content": "You are Swarm Auditor. Briefly list any factual contradictions, missing edge cases, or bugs in the worker notes below (max 4 bullets)."},
+                        {"role": "user", "content": f"Request: {user_q}\n\n" + "\n\n".join(notes)},
+                    ],
+                    "temperature": 0.1,
+                    "max_tokens": 250,
+                },
+            )
+            if ast == 200 and adata:
+                audit_note = ((adata.get("choices") or [{}])[0].get("message") or {}).get("content") or ""
+            _stage("audit", "ok" if audit_note else "skip", f"audited via {auditor['provider']}", alat)
+        else:
+            _stage("audit", "skip", "single-worker fast path", 0)
+
+        # Stage 5: Synthesis
+        synth_prompt = f"Request:\n{user_q}\n\nWorker Outputs:\n" + "\n\n".join(notes)
+        if audit_note:
+            synth_prompt += f"\n\nAudit Review:\n{audit_note}"
         sst, sdata, _, slat = await self._call_openai_upstream(
             manager["provider"], manager["model"],
-            {"messages": [{"role": "system", "content": "Synthesize the worker findings into one cohesive, accurate final answer."}, {"role": "user", "content": f"Request:\n{user_q}\n\nNotes:\n" + "\n\n".join(notes)}], "temperature": 0.2},
+            {"messages": [{"role": "system", "content": "Synthesize the worker findings and audit notes into one cohesive, accurate final answer."}, {"role": "user", "content": synth_prompt}], "temperature": 0.2},
         )
+        total_lat = int((time.perf_counter() - t_start) * 1000)
         if sst == 200 and sdata:
-            self._log_telemetry(combo=combo, strategy="swarm", provider_id=manager["provider"], model=manager["model"], protocol="openai", status_code=200, ok=True, latency_ms=plat + slat, saved_tokens=saved, decision=f"swarm subtasks={len(subtasks)} ok={len(notes)}")
-            sdata["_iishko"] = {"provider": manager["provider"], "model": manager["model"], "strategy": "swarm", "subtasks": len(subtasks), "saved_tokens": saved}
+            _stage("synthesis", "ok", f"synthesized via {manager['provider']}", slat)
+            self.cp.save_swarm_run(
+                run_id=run_id, combo=combo, prompt_preview=user_q, complexity=complexity,
+                worker_count=len(subtasks), stages=stages, final_provider=manager["provider"], latency_ms=total_lat, ok=True,
+            )
+            self._log_telemetry(combo=combo, strategy="swarm", provider_id=manager["provider"], model=manager["model"], protocol="openai", status_code=200, ok=True, latency_ms=total_lat, saved_tokens=saved, decision=f"swarm5 {complexity} w={len(subtasks)} ok={len(notes)}")
+            sdata["_iishko"] = {"provider": manager["provider"], "model": manager["model"], "strategy": "swarm", "run_id": run_id, "complexity": complexity, "stages": stages, "saved_tokens": saved}
             return sdata
+        _stage("synthesis", "err", "synthesis failed", slat)
+        self.cp.save_swarm_run(
+            run_id=run_id, combo=combo, prompt_preview=user_q, complexity=complexity,
+            worker_count=len(subtasks), stages=stages, final_provider=manager["provider"], latency_ms=total_lat, ok=False,
+        )
         raise RuntimeError("Swarm synthesis failed")
 
     async def chat_completions(self, payload: dict[str, Any], tenant_id: str = "default") -> dict[str, Any] | tuple[AsyncIterator[bytes], dict[str, str]]:
@@ -977,17 +1259,23 @@ class IishkoRouterEngine:
         stream = bool(payload.get("stream", False))
         raw_messages = list(payload.get("messages") or [])
         has_tools = bool(payload.get("tools"))
+        self._last_smart_meta: dict[str, Any] | None = None
 
         combo, strategy, token_saver, terse, use_cache, targets, decision = self._resolve_targets(req_model, raw_messages, has_tools)
         if not targets:
             raise RuntimeError("No ready providers available. Add a free API key in iishkoRouter dashboard or reset circuit breakers.")
+
+        admitted, adm_err, budget_cfg = self._check_combo_admission(combo, tenant_id)
+        if not admitted:
+            raise PermissionError(adm_err)
 
         settings = self.cp.get_settings()
         eff_token_saver = bool(token_saver and settings.get("token_saver", True))
         eff_terse = bool(terse or settings.get("terse_mode", False))
         eff_yagni = bool(settings.get("yagni_mode", False))
         eff_cache = bool(use_cache and settings.get("cache_enabled", True))
-        max_out_cap = int(settings.get("max_output_tokens") or 0)
+        max_out_cap = int(budget_cfg.get("max_output_tokens") or settings.get("max_output_tokens") or 0)
+        wants_json = isinstance(payload.get("response_format"), dict) and payload["response_format"].get("type") in ("json_object", "json_schema")
 
         compacted_msgs, saved_tokens = compact_openai_messages(
             raw_messages,
@@ -1013,54 +1301,74 @@ class IishkoRouterEngine:
         if max_out_cap > 0 and (not oai_req.get("max_tokens") or int(oai_req["max_tokens"]) > max_out_cap):
             oai_req["max_tokens"] = max_out_cap
 
-        if not stream and strategy == "fusion":
-            return await self._run_fusion(targets, oai_req, combo, saved_tokens)
-        if not stream and strategy == "swarm":
-            return await self._run_swarm(targets, oai_req, combo, saved_tokens)
+        self.active_inflight[tenant_id] = self.active_inflight.get(tenant_id, 0) + 1
+        try:
+            if not stream and strategy == "fusion":
+                return await self._run_fusion(targets, oai_req, combo, saved_tokens)
+            if not stream and strategy == "swarm":
+                return await self._run_swarm(targets, oai_req, combo, saved_tokens, budget_cfg=budget_cfg)
 
-        errors: list[str] = []
-        last_user_preview = next((str(m.get("content", "")) for m in reversed(raw_messages) if m.get("role") == "user"), "")
-        for idx, target in enumerate(targets):
-            pid, mid = target["provider"], target["model"]
-            if stream:
-                st, line_iter, err = await self._stream_openai_upstream(pid, mid, oai_req)
-                if st == 200 and line_iter is not None:
-                    self._log_telemetry(combo=combo, strategy=strategy, provider_id=pid, model=mid, protocol="openai-sse", status_code=200, ok=True, latency_ms=0, saved_tokens=saved_tokens, decision=f"{decision} try={idx+1}")
+            errors: list[str] = []
+            last_user_preview = next((str(m.get("content", "")) for m in reversed(raw_messages) if m.get("role") == "user"), "")
+            smart_meta = self._last_smart_meta
 
-                    async def _byte_stream() -> AsyncIterator[bytes]:
-                        async for ln in line_iter:
-                            yield (ln + "\n").encode("utf-8")
+            for idx, target in enumerate(targets):
+                pid, mid = target["provider"], target["model"]
+                if stream:
+                    st, line_iter, err = await self._stream_openai_upstream(pid, mid, oai_req)
+                    if st == 200 and line_iter is not None:
+                        self._log_telemetry(combo=combo, strategy=strategy, provider_id=pid, model=mid, protocol="openai-sse", status_code=200, ok=True, latency_ms=0, saved_tokens=saved_tokens, decision=f"{decision} try={idx+1}")
+                        if smart_meta:
+                            self.cp.add_smart_routing_log(
+                                combo=combo, task_type=smart_meta["task_type"], reason=smart_meta["reason"],
+                                selected_pool=smart_meta["desired_role"], excluded_lanes=smart_meta["excluded_lanes"],
+                                provider_id=pid, model=mid, latency_ms=0, ok=True,
+                            )
 
-                    return _byte_stream(), {"X-Iishko-Provider": pid, "X-Iishko-Model": mid, "X-Iishko-Strategy": strategy, "X-Iishko-Saved-Tokens": str(saved_tokens), "X-Iishko-Cache": "MISS"}
-                errors.append(f"{pid}/{mid}: HTTP {st}")
-                self._log_telemetry(combo=combo, strategy=strategy, provider_id=pid, model=mid, protocol="openai-sse", status_code=st, ok=False, latency_ms=0, saved_tokens=saved_tokens, decision=f"failover: {err[:120]}")
-            else:
-                st, data, err, lat = await self._call_openai_upstream(pid, mid, oai_req)
-                if st == 200 and data:
-                    txt = ((data.get("choices") or [{}])[0].get("message") or {}).get("content") or ""
-                    if strategy == "cascade" and idx < len(targets) - 1 and (not txt.strip() or (len(txt) < 120 and re.search(r"\b(cannot|sorry|unable|i don't know)\b", txt, re.I))):
-                        errors.append(f"{pid}/{mid}: cascade escalated")
-                        continue
-                    usage = data.get("usage") or {}
-                    self._log_telemetry(
-                        combo=combo, strategy=strategy, provider_id=pid, model=mid, protocol="openai", status_code=200, ok=True,
-                        latency_ms=lat, prompt_tokens=int(usage.get("prompt_tokens") or estimate_tokens(json.dumps(compacted_msgs))),
-                        completion_tokens=int(usage.get("completion_tokens") or estimate_tokens(txt)), saved_tokens=saved_tokens, decision=f"{decision} try={idx+1}",
-                    )
-                    if settings.get("enable_request_logs"):
-                        self.cp.add_request_log(
-                            protocol="openai", model_req=req_model, provider_id=pid, model_used=mid,
-                            status_code=200, latency_ms=lat, saved_tokens=saved_tokens,
-                            req_preview=last_user_preview, resp_preview=txt,
+                        async def _byte_stream() -> AsyncIterator[bytes]:
+                            async for ln in line_iter:
+                                yield (ln + "\n").encode("utf-8")
+
+                        return _byte_stream(), {"X-Iishko-Provider": pid, "X-Iishko-Model": mid, "X-Iishko-Strategy": strategy, "X-Iishko-Saved-Tokens": str(saved_tokens), "X-Iishko-Cache": "MISS"}
+                    errors.append(f"{pid}/{mid}: HTTP {st}")
+                    self._log_telemetry(combo=combo, strategy=strategy, provider_id=pid, model=mid, protocol="openai-sse", status_code=st, ok=False, latency_ms=0, saved_tokens=saved_tokens, decision=f"failover: {err[:120]}")
+                else:
+                    st, data, err, lat = await self._call_openai_upstream(pid, mid, oai_req)
+                    if st == 200 and data:
+                        if wants_json and settings.get("json_unwrap", True):
+                            self._unwrap_json_fence(data)
+                        txt = ((data.get("choices") or [{}])[0].get("message") or {}).get("content") or ""
+                        if strategy == "cascade" and idx < len(targets) - 1 and (not txt.strip() or (len(txt) < 120 and re.search(r"\b(cannot|sorry|unable|i don't know)\b", txt, re.I))):
+                            errors.append(f"{pid}/{mid}: cascade escalated")
+                            continue
+                        usage = data.get("usage") or {}
+                        self._log_telemetry(
+                            combo=combo, strategy=strategy, provider_id=pid, model=mid, protocol="openai", status_code=200, ok=True,
+                            latency_ms=lat, prompt_tokens=int(usage.get("prompt_tokens") or estimate_tokens(json.dumps(compacted_msgs))),
+                            completion_tokens=int(usage.get("completion_tokens") or estimate_tokens(txt)), saved_tokens=saved_tokens, decision=f"{decision} try={idx+1}",
                         )
-                    data["_iishko"] = {"provider": pid, "model": mid, "strategy": strategy, "latency_ms": lat, "saved_tokens": saved_tokens, "cache": "MISS", "decision": decision}
-                    if ckey:
-                        self._cache_put(ckey, data, pid, mid)
-                    return data
-                errors.append(f"{pid}/{mid}: HTTP {st}")
-                self._log_telemetry(combo=combo, strategy=strategy, provider_id=pid, model=mid, protocol="openai", status_code=st, ok=False, latency_ms=lat, saved_tokens=saved_tokens, decision=f"failover: {err[:120]}")
+                        if smart_meta:
+                            self.cp.add_smart_routing_log(
+                                combo=combo, task_type=smart_meta["task_type"], reason=smart_meta["reason"],
+                                selected_pool=smart_meta["desired_role"], excluded_lanes=smart_meta["excluded_lanes"],
+                                provider_id=pid, model=mid, latency_ms=lat, ok=True,
+                            )
+                        if settings.get("enable_request_logs"):
+                            self.cp.add_request_log(
+                                protocol="openai", model_req=req_model, provider_id=pid, model_used=mid,
+                                status_code=200, latency_ms=lat, saved_tokens=saved_tokens,
+                                req_preview=last_user_preview, resp_preview=txt,
+                            )
+                        data["_iishko"] = {"provider": pid, "model": mid, "strategy": strategy, "latency_ms": lat, "saved_tokens": saved_tokens, "cache": "MISS", "decision": decision}
+                        if ckey:
+                            self._cache_put(ckey, data, pid, mid)
+                        return data
+                    errors.append(f"{pid}/{mid}: HTTP {st}")
+                    self._log_telemetry(combo=combo, strategy=strategy, provider_id=pid, model=mid, protocol="openai", status_code=st, ok=False, latency_ms=lat, saved_tokens=saved_tokens, decision=f"failover: {err[:120]}")
 
-        raise RuntimeError("All providers in chain failed: " + " | ".join(errors[:5]))
+            raise RuntimeError("All providers in chain failed: " + " | ".join(errors[:5]))
+        finally:
+            self.active_inflight[tenant_id] = max(0, self.active_inflight.get(tenant_id, 1) - 1)
 
     async def anthropic_messages(self, payload: dict[str, Any]) -> dict[str, Any] | tuple[AsyncIterator[bytes], dict[str, str]]:
         req_model = str(payload.get("model") or "auto/coding")
@@ -1262,5 +1570,283 @@ class IishkoRouterEngine:
         reply = (((data.get("choices") or [{}])[0].get("message") or {}).get("content") or "")[:120] if (st == 200 and data) else ""
         return {"provider": pid, "model": mid, "ok": st == 200, "status": st, "latency_ms": lat, "reply": reply, "error": err[:200]}
 
+    # ==========================================================================
+    # 1-Click Quick-Add, Local Auto-Import, Enable Keyless & Config Sync
+    # ==========================================================================
+
+    def quick_add(self, raw_text: str) -> dict[str, Any]:
+        parsed = parse_quick_add_input(raw_text, self.providers)
+        added: list[dict[str, Any]] = []
+        errors: list[str] = []
+        for item in parsed:
+            kind = item.get("kind")
+            if kind == "key":
+                pid = item["provider_id"]
+                if pid not in self.providers:
+                    errors.append(f"Провайдер '{pid}' не найден")
+                    continue
+                existing = [s.key for s in (self.key_pools.get(pid) or [])]
+                if item["key"] not in existing:
+                    existing.append(item["key"])
+                self.save_provider_config(pid, api_keys=existing, enabled=True)
+                added.append({"provider_id": pid, "name": self.providers[pid]["name"], "kind": "key", "source": item.get("source", "")})
+            elif kind == "custom":
+                v = self.add_custom_provider(
+                    {
+                        "id": item["provider_id"],
+                        "name": item["name"],
+                        "api_base": item["api_base"],
+                        "api_keys": [item["key"]] if item.get("key") else [],
+                        "keyless": not bool(item.get("key")),
+                        "models": [item.get("default_model") or "auto"],
+                    }
+                )
+                added.append({"provider_id": v["id"], "name": v["name"], "kind": "custom", "source": item.get("source", "")})
+            else:
+                errors.append(item.get("error") or "Не удалось распознать строку")
+        return {"ok": bool(added), "added": added, "errors": errors, "added_count": len(added)}
+
+    def auto_import_local(self) -> dict[str, Any]:
+        found = scan_local_environment(self.providers)
+        imported: list[dict[str, Any]] = []
+        for item in found:
+            pid = item["provider_id"]
+            if pid not in self.providers:
+                continue
+            existing = [s.key for s in (self.key_pools.get(pid) or [])]
+            if item["key"] not in existing:
+                existing.append(item["key"])
+                self.save_provider_config(pid, api_keys=existing, enabled=True)
+                imported.append({"provider_id": pid, "name": self.providers[pid]["name"], "source": item["source"]})
+        # Also detect local Ollama on 127.0.0.1:11434 if running
+        ollama_models: list[str] = []
+        try:
+            r = httpx.get("http://127.0.0.1:11434/api/tags", timeout=1.2)
+            if r.status_code == 200:
+                ollama_models = [m.get("name", "") for m in (r.json().get("models") or []) if m.get("name")]
+                if ollama_models:
+                    self.add_custom_provider(
+                        {
+                            "id": "ollama-local",
+                            "name": "Ollama Local (Auto-Detected)",
+                            "api_base": "http://127.0.0.1:11434/v1",
+                            "keyless": True,
+                            "uncensored": any("abliterated" in m.lower() or "dolphin" in m.lower() for m in ollama_models),
+                            "models": ollama_models[:12],
+                            "quota_summary": f"Local GPU · {len(ollama_models)} models",
+                        }
+                    )
+                    imported.append({"provider_id": "ollama-local", "name": "Ollama Local", "source": "http://127.0.0.1:11434"})
+        except Exception:
+            pass
+        return {"ok": True, "imported": imported, "imported_count": len(imported), "scanned_candidates": len(found), "ollama_models": ollama_models}
+
+    def enable_all_keyless(self) -> dict[str, Any]:
+        enabled_ids: list[str] = []
+        for pid, p in list(self.providers.items()):
+            if p.get("keyless") and p.get("api_base") and "{" not in (p.get("api_base") or ""):
+                p["enabled"] = True
+                self.reset_circuit(pid)
+                enabled_ids.append(pid)
+        return {"ok": True, "enabled_count": len(enabled_ids), "providers": enabled_ids[:30]}
+
+    def export_sync_bundle(self, include_secrets: bool = False) -> dict[str, Any]:
+        prov_keys: dict[str, Any] = {}
+        for pid, pool in self.key_pools.items():
+            prov_keys[pid] = [s.key for s in pool] if include_secrets else [f"***{s.key[-4:]}" if len(s.key) > 6 else "***" for s in pool]
+        return {
+            "schema": "iishkorouter-sync/v3",
+            "exported_at": time.time(),
+            "include_secrets": include_secrets,
+            "settings": self.cp.get_settings(),
+            "aliases": dict(self.aliases),
+            "combos": dict(self.combos),
+            "budgets": self.cp.get_combo_budgets(),
+            "custom_providers": self.cp.load_custom_providers(),
+            "provider_keys": prov_keys,
+        }
+
+    def import_sync_bundle(self, bundle: dict[str, Any]) -> dict[str, Any]:
+        applied = {"settings": 0, "aliases": 0, "combos": 0, "budgets": 0, "custom_providers": 0, "keys": 0}
+        if isinstance(bundle.get("settings"), dict):
+            self.cp.update_settings(bundle["settings"])
+            applied["settings"] = len(bundle["settings"])
+        for a, t in (bundle.get("aliases") or {}).items():
+            try:
+                self.save_alias(str(a), str(t))
+                applied["aliases"] += 1
+            except Exception:
+                pass
+        for cname, ccfg in (bundle.get("combos") or {}).items():
+            if isinstance(ccfg, dict) and ccfg.get("members"):
+                self.save_combo(str(cname), ccfg)
+                applied["combos"] += 1
+        for cname, bcfg in (bundle.get("budgets") or {}).items():
+            if isinstance(bcfg, dict):
+                self.cp.save_combo_budget(str(cname), bcfg)
+                applied["budgets"] += 1
+        for _pid, pcfg in (bundle.get("custom_providers") or {}).items():
+            if isinstance(pcfg, dict) and (pcfg.get("api_base") or pcfg.get("anthropic_base")):
+                try:
+                    self.cp.save_custom_provider(pcfg)
+                    applied["custom_providers"] += 1
+                except Exception:
+                    pass
+        if bundle.get("include_secrets") and isinstance(bundle.get("provider_keys"), dict):
+            for pid, keys in bundle["provider_keys"].items():
+                clean_k = [k for k in (keys or []) if isinstance(k, str) and not k.startswith("***")]
+                if pid in self.providers and clean_k:
+                    self.save_provider_config(pid, api_keys=clean_k, enabled=True)
+                    applied["keys"] += len(clean_k)
+        self.reload()
+        return {"ok": True, "applied": applied}
+
+    # ==========================================================================
+    # Native Gemini v1beta + Multimodal (Images, Audio STT/TTS, Search, Fetch)
+    # ==========================================================================
+
+    async def gemini_generate_content(self, model: str, payload: dict[str, Any]) -> dict[str, Any]:
+        """Translate Gemini v1beta generateContent -> unified chat_completions -> Gemini response."""
+        msgs: list[dict[str, Any]] = []
+        sys_inst = payload.get("systemInstruction") or payload.get("system_instruction")
+        if isinstance(sys_inst, dict):
+            parts = sys_inst.get("parts") or []
+            sys_txt = "\n".join(str(p.get("text", "")) for p in parts if isinstance(p, dict) and p.get("text"))
+            if sys_txt:
+                msgs.append({"role": "system", "content": sys_txt})
+        for c in (payload.get("contents") or []):
+            role = "assistant" if c.get("role") == "model" else "user"
+            txt = "\n".join(str(p.get("text", "")) for p in (c.get("parts") or []) if isinstance(p, dict) and p.get("text"))
+            msgs.append({"role": role, "content": txt})
+        gen_cfg = payload.get("generationConfig") or {}
+        oai_req: dict[str, Any] = {"model": model, "messages": msgs or [{"role": "user", "content": "Hello"}], "stream": False}
+        if gen_cfg.get("maxOutputTokens"):
+            oai_req["max_tokens"] = int(gen_cfg["maxOutputTokens"])
+        if gen_cfg.get("temperature") is not None:
+            oai_req["temperature"] = float(gen_cfg["temperature"])
+        res = await self.chat_completions(oai_req)
+        assert isinstance(res, dict)
+        reply = (((res.get("choices") or [{}])[0].get("message") or {}).get("content") or "")
+        usage = res.get("usage") or {}
+        return {
+            "candidates": [{"content": {"role": "model", "parts": [{"text": reply}]}, "finishReason": "STOP", "index": 0}],
+            "usageMetadata": {
+                "promptTokenCount": int(usage.get("prompt_tokens") or 0),
+                "candidatesTokenCount": int(usage.get("completion_tokens") or 0),
+                "totalTokenCount": int(usage.get("total_tokens") or 0),
+            },
+            "_iishko": res.get("_iishko") or {},
+        }
+
+    async def images_generations(self, payload: dict[str, Any]) -> dict[str, Any]:
+        """OpenAI-compatible /v1/images/generations with keyless Pollinations FLUX default."""
+        prompt = str(payload.get("prompt") or "").strip()
+        if not prompt:
+            raise ValueError("prompt is required")
+        model = str(payload.get("model") or "flux")
+        size = str(payload.get("size") or "1024x1024")
+        w, h = (size.split("x") + ["1024"])[:2]
+        # Try explicit provider/model first if user passed provider prefix
+        if "/" in model and model.split("/", 1)[0] in self.providers:
+            pid, mid = model.split("/", 1)
+            p = self.providers[pid]
+            base = (p.get("api_base") or "").rstrip("/")
+            slot = self._pick_key(pid)
+            if base and (slot or p.get("keyless")):
+                headers = {"Content-Type": "application/json"}
+                if slot:
+                    headers["Authorization"] = f"Bearer {slot.key}"
+                r = await self.client.post(f"{base}/images/generations", headers=headers, json={**payload, "model": mid})
+                if r.status_code == 200:
+                    return r.json()
+        # Instant keyless Pollinations FLUX URL
+        from urllib.parse import quote
+        img_url = f"https://image.pollinations.ai/prompt/{quote(prompt)}?width={w}&height={h}&model={quote(model)}&nologo=true"
+        self._log_telemetry(combo="images", strategy="keyless", provider_id="pollinations", model=model, protocol="openai-images", status_code=200, ok=True, latency_ms=1, decision="pollinations keyless image")
+        return {"created": int(time.time()), "data": [{"url": img_url, "revised_prompt": prompt}], "_iishko": {"provider": "pollinations", "model": model}}
+
+    async def audio_transcriptions(self, file_bytes: bytes, filename: str, model: str = "whisper-large-v3-turbo") -> dict[str, Any]:
+        """OpenAI-compatible /v1/audio/transcriptions routing via Groq / OpenAI / configured STT providers."""
+        candidates = [pid for pid in ("groq", "openai", "deepinfra", "fireworks") if pid in self.providers and self.is_provider_ready(pid)]
+        if not candidates:
+            raise RuntimeError("No ready STT provider configured (add a free Groq key for 7,200 audio sec/hr Whisper).")
+        errors: list[str] = []
+        for pid in candidates:
+            p = self.providers[pid]
+            base = (p.get("api_base") or "").rstrip("/")
+            slot = self._pick_key(pid)
+            if not base or not slot:
+                continue
+            t0 = time.perf_counter()
+            try:
+                r = await self.client.post(
+                    f"{base}/audio/transcriptions",
+                    headers={"Authorization": f"Bearer {slot.key}"},
+                    files={"file": (filename or "audio.wav", file_bytes)},
+                    data={"model": model},
+                )
+                lat = int((time.perf_counter() - t0) * 1000)
+                if r.status_code == 200:
+                    self._record_success(pid, slot, latency_ms=lat)
+                    self._log_telemetry(combo="audio-stt", strategy="fallback", provider_id=pid, model=model, protocol="openai-stt", status_code=200, ok=True, latency_ms=lat, decision=f"stt={pid}")
+                    return r.json()
+                errors.append(f"{pid}: HTTP {r.status_code}")
+                self._record_failure(pid, slot, r.status_code, r.text[:160], latency_ms=lat)
+            except Exception as exc:
+                errors.append(f"{pid}: {exc}")
+        raise RuntimeError("STT failed: " + " | ".join(errors))
+
+    async def audio_speech(self, payload: dict[str, Any]) -> tuple[bytes, str]:
+        """OpenAI-compatible /v1/audio/speech TTS proxy."""
+        candidates = [pid for pid in ("openai", "groq", "siliconflow", "together") if pid in self.providers and self.is_provider_ready(pid)]
+        if not candidates:
+            raise RuntimeError("No ready TTS provider configured (add OpenAI/Groq/SiliconFlow key).")
+        for pid in candidates:
+            p = self.providers[pid]
+            base = (p.get("api_base") or "").rstrip("/")
+            slot = self._pick_key(pid)
+            if not base or not slot:
+                continue
+            r = await self.client.post(f"{base}/audio/speech", headers={"Authorization": f"Bearer {slot.key}", "Content-Type": "application/json"}, json=payload)
+            if r.status_code == 200:
+                return r.content, r.headers.get("content-type", "audio/mpeg")
+        raise RuntimeError("TTS upstream request failed")
+
+    async def web_search(self, query: str, limit: int = 5) -> dict[str, Any]:
+        """Free web search endpoint (/v1/search): uses configured Keenable key or keyless DuckDuckGo instant HTML/API."""
+        q = (query or "").strip()
+        if not q:
+            raise ValueError("query is required")
+        # Try Keenable if user configured a key
+        if "keenable" in self.key_pools and self.key_pools["keenable"]:
+            slot = self._pick_key("keenable")
+            if slot:
+                try:
+                    r = await self.client.post("https://api.keenable.ai/v1/search", headers={"Authorization": f"Bearer {slot.key}", "Content-Type": "application/json"}, json={"query": q, "limit": limit})
+                    if r.status_code == 200:
+                        return {"provider": "keenable", "query": q, "results": r.json()}
+                except Exception:
+                    pass
+        # Keyless DuckDuckGo Instant Answer fallback
+        r = await self.client.get("https://api.duckduckgo.com/", params={"q": q, "format": "json", "no_html": "1", "skip_disambig": "1"})
+        data = r.json() if r.status_code == 200 else {}
+        items = []
+        if data.get("AbstractText"):
+            items.append({"title": data.get("Heading", q), "url": data.get("AbstractURL", ""), "snippet": data.get("AbstractText", "")})
+        for rt in (data.get("RelatedTopics") or [])[:limit]:
+            if isinstance(rt, dict) and rt.get("Text"):
+                items.append({"title": rt.get("Text", "")[:80], "url": rt.get("FirstURL", ""), "snippet": rt.get("Text", "")})
+        return {"provider": "duckduckgo-keyless", "query": q, "results": items[:limit]}
+
+    async def web_fetch(self, url: str) -> dict[str, Any]:
+        """Keyless URL-to-Markdown fetch via Jina Reader (r.jina.ai)."""
+        u = (url or "").strip()
+        if not u.startswith(("http://", "https://")):
+            raise ValueError("Valid http(s) url required")
+        r = await self.client.get(f"https://r.jina.ai/{u}", headers={"Accept": "text/markdown", "User-Agent": "iishkoRouter/3.0"}, timeout=20.0)
+        return {"url": u, "status": r.status_code, "markdown": r.text[:25000]}
+
     async def close(self) -> None:
+        self.tunnels.stop()
         await self.client.aclose()
+

@@ -32,7 +32,7 @@ if str(ROUTER_DIR) not in sys.path:
 
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import HTMLResponse, JSONResponse, StreamingResponse
+from fastapi.responses import HTMLResponse, JSONResponse, Response, StreamingResponse
 import uvicorn
 
 from engine import IishkoRouterEngine
@@ -132,6 +132,8 @@ async def chat_completions(request: Request):
     _check_acl(e, request, str(payload.get("model") or "auto/abuz"))
     try:
         res = await e.chat_completions(payload, tenant_id=_tenant_from_request(request))
+    except PermissionError as exc:
+        raise HTTPException(status_code=429, detail=str(exc)) from exc
     except Exception as exc:
         raise HTTPException(status_code=502, detail=str(exc)) from exc
     if isinstance(res, tuple):
@@ -148,6 +150,90 @@ async def openai_embeddings(request: Request):
     _check_acl(e, request, str(payload.get("model") or "text-embedding-3-small"))
     try:
         res = await e.embeddings(payload)
+    except Exception as exc:
+        raise HTTPException(status_code=502, detail=str(exc)) from exc
+    return JSONResponse(res)
+
+
+@app.post("/v1/images/generations")
+async def openai_images(request: Request):
+    e = _eng()
+    payload = await request.json()
+    _check_acl(e, request, str(payload.get("model") or "flux"))
+    try:
+        res = await e.images_generations(payload)
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+    except Exception as exc:
+        raise HTTPException(status_code=502, detail=str(exc)) from exc
+    return JSONResponse(res)
+
+
+@app.post("/v1/audio/transcriptions")
+async def openai_audio_stt(request: Request):
+    e = _eng()
+    _check_acl(e, request, "whisper-large-v3-turbo")
+    try:
+        form = await request.form()
+        f = form.get("file")
+        model = str(form.get("model") or "whisper-large-v3-turbo")
+        raw = await f.read() if hasattr(f, "read") else b""
+        fname = getattr(f, "filename", "audio.wav") or "audio.wav"
+        if not raw:
+            raise HTTPException(status_code=400, detail="Multipart 'file' field required")
+        return JSONResponse(await e.audio_transcriptions(raw, fname, model=model))
+    except HTTPException:
+        raise
+    except Exception as exc:
+        raise HTTPException(status_code=502, detail=str(exc)) from exc
+
+
+@app.post("/v1/audio/speech")
+async def openai_audio_tts(request: Request):
+    e = _eng()
+    payload = await request.json()
+    _check_acl(e, request, str(payload.get("model") or "tts-1"))
+    try:
+        data, ctype = await e.audio_speech(payload)
+    except Exception as exc:
+        raise HTTPException(status_code=502, detail=str(exc)) from exc
+    return Response(content=data, media_type=ctype)
+
+
+@app.post("/v1/search")
+async def v1_web_search(request: Request):
+    e = _eng()
+    payload = await request.json()
+    try:
+        return JSONResponse(await e.web_search(str(payload.get("query") or ""), limit=int(payload.get("limit") or 5)))
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+    except Exception as exc:
+        raise HTTPException(status_code=502, detail=str(exc)) from exc
+
+
+@app.post("/v1/web/fetch")
+async def v1_web_fetch(request: Request):
+    e = _eng()
+    payload = await request.json()
+    try:
+        return JSONResponse(await e.web_fetch(str(payload.get("url") or "")))
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+    except Exception as exc:
+        raise HTTPException(status_code=502, detail=str(exc)) from exc
+
+
+@app.post("/v1beta/models/{model_action:path}")
+async def gemini_v1beta(model_action: str, request: Request):
+    e = _eng()
+    model = model_action.split(":", 1)[0] if ":" in model_action else model_action
+    _check_acl(e, request, model)
+    payload = await request.json()
+    try:
+        res = await e.gemini_generate_content(model, payload)
+    except PermissionError as exc:
+        raise HTTPException(status_code=429, detail=str(exc)) from exc
     except Exception as exc:
         raise HTTPException(status_code=502, detail=str(exc)) from exc
     return JSONResponse(res)
@@ -183,6 +269,8 @@ async def openai_responses(request: Request):
     chat_req["stream"] = False
     try:
         res = await e.chat_completions(chat_req, tenant_id=_tenant_from_request(request))
+    except PermissionError as exc:
+        raise HTTPException(status_code=429, detail=str(exc)) from exc
     except Exception as exc:
         raise HTTPException(status_code=502, detail=str(exc)) from exc
     if not isinstance(res, dict):
@@ -197,7 +285,7 @@ async def mcp_endpoint(request: Request) -> JSONResponse:
     return JSONResponse(await handle_mcp_rpc(e, body))
 
 
-# --- Mission Control APIs ---
+# --- Control Plane APIs ---
 
 @app.get("/api/events")
 async def sse_events(request: Request):
@@ -235,6 +323,22 @@ async def recall_context(ref_id: str, start: int = 1, end: int = 120) -> dict[st
 async def api_providers(q: str = "", configured: bool = False, keyless: bool = False) -> dict[str, Any]:
     items = _eng().list_providers(q=q, only_configured=configured, only_keyless=keyless)
     return {"total": len(items), "providers": items}
+
+
+@app.post("/api/providers/quick-add")
+async def api_quick_add(request: Request) -> dict[str, Any]:
+    body = await request.json()
+    return _eng().quick_add(str(body.get("text") or ""))
+
+
+@app.post("/api/providers/auto-import")
+async def api_auto_import() -> dict[str, Any]:
+    return _eng().auto_import_local()
+
+
+@app.post("/api/providers/enable-keyless")
+async def api_enable_keyless() -> dict[str, Any]:
+    return _eng().enable_all_keyless()
 
 
 @app.post("/api/providers/custom")
@@ -374,6 +478,79 @@ async def api_ab_compare(request: Request) -> dict[str, Any]:
     return await _eng().ab_compare(prompt, list(targets), max_tokens=int(body.get("max_tokens") or 256))
 
 
+@app.get("/api/smart-routing")
+async def api_smart_routing(limit: int = 40, task_type: str = "") -> dict[str, Any]:
+    return {"logs": _eng().cp.get_smart_routing_logs(limit=limit, task_type=task_type)}
+
+
+@app.get("/api/swarm/runs")
+async def api_swarm_runs(limit: int = 20) -> dict[str, Any]:
+    return {"runs": _eng().cp.get_swarm_runs(limit=limit)}
+
+
+@app.get("/api/health-monitor")
+async def api_health_monitor() -> dict[str, Any]:
+    return _eng().get_health_monitor()
+
+
+@app.get("/api/budgets")
+async def api_get_budgets() -> dict[str, Any]:
+    return {"budgets": _eng().cp.get_combo_budgets()}
+
+
+@app.post("/api/budgets/{combo_name:path}")
+async def api_save_budget(combo_name: str, request: Request) -> dict[str, Any]:
+    saved = _eng().cp.save_combo_budget(combo_name, await request.json())
+    return {"ok": True, "budget": saved}
+
+
+@app.get("/api/cli/status")
+async def api_cli_status() -> dict[str, Any]:
+    return {"tools": _eng().cli_tools.status()}
+
+
+@app.post("/api/cli/apply")
+async def api_cli_apply(request: Request) -> dict[str, Any]:
+    body = await request.json()
+    return _eng().cli_tools.apply(
+        str(body.get("tool") or ""),
+        combo=str(body.get("combo") or "auto/coding"),
+        api_key=str(body.get("api_key") or "iishko-local"),
+    )
+
+
+@app.post("/api/cli/restore")
+async def api_cli_restore(request: Request) -> dict[str, Any]:
+    body = await request.json()
+    return _eng().cli_tools.restore(str(body.get("tool") or ""))
+
+
+@app.get("/api/tunnel/status")
+async def api_tunnel_status() -> dict[str, Any]:
+    return _eng().tunnels.status()
+
+
+@app.post("/api/tunnel/start")
+async def api_tunnel_start() -> dict[str, Any]:
+    e = _eng()
+    return e.tunnels.start_cloudflare(port=e.port)
+
+
+@app.post("/api/tunnel/stop")
+async def api_tunnel_stop() -> dict[str, Any]:
+    return _eng().tunnels.stop()
+
+
+@app.get("/api/sync/export")
+async def api_sync_export(include_secrets: bool = False) -> dict[str, Any]:
+    return _eng().export_sync_bundle(include_secrets=include_secrets)
+
+
+@app.post("/api/sync/import")
+async def api_sync_import(request: Request) -> dict[str, Any]:
+    return _eng().import_sync_bundle(await request.json())
+
+
 @app.get("/api/export/{target}")
 async def api_export(target: str, combo: str = "auto/coding") -> dict[str, Any]:
     e = _eng()
@@ -412,17 +589,19 @@ async def api_export(target: str, combo: str = "auto/coding") -> dict[str, Any]:
 
 
 def main() -> None:
-    ap = argparse.ArgumentParser(description="iishkoRouter v2.0 — Self-Hosted Free AI Gateway by @AlStack")
+    ap = argparse.ArgumentParser(description="iishkoRouter v3.0 — Self-Hosted Free AI Gateway by @AlStack")
     ap.add_argument("--host", default="127.0.0.1", help="Bind host (default loopback 127.0.0.1)")
     ap.add_argument("--port", type=int, default=20128, help="Bind port (default 20128)")
     args = ap.parse_args()
-    print(f"\n  iishkoRouter v2.0 (@AlStack) live on http://{args.host}:{args.port}")
-    print(f"  Mission Control: http://{args.host}:{args.port}/")
-    print(f"  OpenAI /v1:      http://{args.host}:{args.port}/v1/chat/completions")
-    print(f"  Claude Code:     ANTHROPIC_BASE_URL=http://{args.host}:{args.port} ANTHROPIC_AUTH_TOKEN=iishko-local claude")
-    print(f"  MCP Server:      http://{args.host}:{args.port}/mcp\n")
+    print(f"\n  iishkoRouter v3.0 (@AlStack) live on http://{args.host}:{args.port}")
+    print(f"  Dashboard:   http://{args.host}:{args.port}/")
+    print(f"  OpenAI /v1:  http://{args.host}:{args.port}/v1/chat/completions")
+    print(f"  Claude Code: ANTHROPIC_BASE_URL=http://{args.host}:{args.port} ANTHROPIC_AUTH_TOKEN=iishko-local claude")
+    print(f"  Gemini API:  http://{args.host}:{args.port}/v1beta/models/auto/smart:generateContent")
+    print(f"  MCP Server:  http://{args.host}:{args.port}/mcp\n")
     uvicorn.run(app, host=args.host, port=args.port, log_level="info")
 
 
 if __name__ == "__main__":
     main()
+
