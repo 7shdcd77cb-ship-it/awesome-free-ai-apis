@@ -38,7 +38,7 @@ from features import (
 )
 from token_compactor import ContextRecallStore, compact_anthropic_payload, compact_openai_messages, estimate_tokens
 from translator import anthropic_to_openai_request, openai_sse_to_anthropic_sse, openai_to_anthropic_response
-from v34_tools import evaluate_guardrails, evaluate_routing_rules
+from v34_tools import apply_prompt_policy, evaluate_guardrails, evaluate_routing_rules
 
 ROUTER_DIR = Path(__file__).resolve().parent
 PRESETS_PATH = ROUTER_DIR / "presets.json"
@@ -1331,7 +1331,7 @@ class IishkoRouterEngine:
         gr = evaluate_guardrails(raw_messages, settings.get("guardrails") or {})
         if gr["blocked"]:
             raise PermissionError(gr["reason"])
-        safe_messages = gr["messages"]
+        safe_messages, payload, _pp_actions = apply_prompt_policy(gr["messages"], payload, settings.get("prompt_policy") or {})
         eff_token_saver = bool(token_saver and settings.get("token_saver", True))
         eff_terse = bool(terse or settings.get("terse_mode", False))
         eff_yagni = bool(settings.get("yagni_mode", False))

@@ -596,3 +596,353 @@ def generate_ide_configs(base_url: str = "http://127.0.0.1:20128", api_key: str 
             "code": json.dumps({"mcpServers": {"iishkorouter": {"url": f"{b}/mcp"}, "iishko-abuz-catalog": {"command": "python3", "args": ["mcp_server/iishko_mcp.py"]}}}, indent=2),
         },
     ]
+
+
+# ---------------------------------------------------------------------------
+# 5. Protocol Translator Playground (OpenAI <-> Anthropic <-> Gemini <-> Responses)
+# ---------------------------------------------------------------------------
+
+def _normalize_to_canonical(payload: dict[str, Any], source_fmt: str) -> dict[str, Any]:
+    fmt = (source_fmt or "openai").strip().lower()
+    model = str(payload.get("model") or "claude-opus-5-6")
+    temperature = payload.get("temperature")
+    max_tokens = payload.get("max_tokens") or payload.get("max_output_tokens") or 1024
+    system_parts: list[str] = []
+    messages: list[dict[str, Any]] = []
+    tools: list[dict[str, Any]] = []
+    thinking_tokens = 0
+
+    if fmt == "anthropic":
+        sys_raw = payload.get("system")
+        if isinstance(sys_raw, str) and sys_raw.strip():
+            system_parts.append(sys_raw.strip())
+        elif isinstance(sys_raw, list):
+            for blk in sys_raw:
+                if isinstance(blk, dict) and blk.get("text"):
+                    system_parts.append(str(blk["text"]))
+        for m in payload.get("messages") or []:
+            role = m.get("role", "user")
+            c = m.get("content", "")
+            if isinstance(c, list):
+                txt = "\n".join(str(b.get("text") or b.get("content") or "") for b in c if isinstance(b, dict)).strip()
+            else:
+                txt = str(c)
+            messages.append({"role": role, "content": txt})
+        for t in payload.get("tools") or []:
+            if isinstance(t, dict):
+                tools.append({
+                    "name": t.get("name", "tool"),
+                    "description": t.get("description", ""),
+                    "parameters": t.get("input_schema") or {"type": "object", "properties": {}},
+                })
+        th = payload.get("thinking")
+        if isinstance(th, dict) and th.get("type") == "enabled":
+            thinking_tokens = int(th.get("budget_tokens") or 4096)
+
+    elif fmt == "gemini":
+        sys_inst = payload.get("systemInstruction") or payload.get("system_instruction")
+        if isinstance(sys_inst, dict):
+            for part in sys_inst.get("parts") or []:
+                if isinstance(part, dict) and part.get("text"):
+                    system_parts.append(str(part["text"]))
+        for item in payload.get("contents") or []:
+            role = "assistant" if item.get("role") == "model" else "user"
+            txt = "\n".join(str(p.get("text") or "") for p in (item.get("parts") or []) if isinstance(p, dict)).strip()
+            messages.append({"role": role, "content": txt})
+        gc = payload.get("generationConfig") or {}
+        if gc.get("maxOutputTokens"):
+            max_tokens = int(gc["maxOutputTokens"])
+        if gc.get("temperature") is not None:
+            temperature = gc["temperature"]
+        tc = gc.get("thinkingConfig") or {}
+        if tc.get("thinkingBudget"):
+            thinking_tokens = int(tc["thinkingBudget"])
+        for grp in payload.get("tools") or []:
+            for fd in (grp.get("functionDeclarations") or []):
+                tools.append({
+                    "name": fd.get("name", "tool"),
+                    "description": fd.get("description", ""),
+                    "parameters": fd.get("parameters") or {"type": "object", "properties": {}},
+                })
+
+    elif fmt == "responses":
+        if payload.get("instructions"):
+            system_parts.append(str(payload["instructions"]))
+        inp = payload.get("input")
+        if isinstance(inp, str):
+            messages.append({"role": "user", "content": inp})
+        elif isinstance(inp, list):
+            for item in inp:
+                if isinstance(item, dict):
+                    role = item.get("role", "user")
+                    c = item.get("content", "")
+                    if isinstance(c, list):
+                        c = "\n".join(str(x.get("text") or "") for x in c if isinstance(x, dict))
+                    messages.append({"role": role, "content": str(c)})
+        for t in payload.get("tools") or []:
+            if isinstance(t, dict) and t.get("name"):
+                tools.append({"name": t["name"], "description": t.get("description", ""), "parameters": t.get("parameters") or {"type": "object", "properties": {}}})
+        reas = payload.get("reasoning") or {}
+        eff = str(reas.get("effort") or "").lower()
+        thinking_tokens = {"low": 2048, "medium": 6144, "high": 16384}.get(eff, 0)
+
+    else:  # openai chat completions
+        for m in payload.get("messages") or []:
+            role = m.get("role", "user")
+            c = m.get("content", "")
+            if isinstance(c, list):
+                c = "\n".join(str(b.get("text") or "") for b in c if isinstance(b, dict))
+            if role == "system":
+                system_parts.append(str(c))
+            else:
+                messages.append({"role": role, "content": str(c)})
+        for t in payload.get("tools") or []:
+            fn = t.get("function") if isinstance(t, dict) else None
+            if isinstance(fn, dict):
+                tools.append({"name": fn.get("name", "tool"), "description": fn.get("description", ""), "parameters": fn.get("parameters") or {"type": "object", "properties": {}}})
+        eff = str(payload.get("reasoning_effort") or "").lower()
+        thinking_tokens = {"low": 2048, "medium": 6144, "high": 16384}.get(eff, 0)
+
+    return {
+        "model": model,
+        "system": "\n\n".join(s for s in system_parts if s),
+        "messages": messages or [{"role": "user", "content": "Hello"}],
+        "tools": tools,
+        "max_tokens": int(max_tokens),
+        "temperature": temperature,
+        "thinking_tokens": thinking_tokens,
+    }
+
+
+def translate_protocol_payload(payload: dict[str, Any], source_fmt: str, target_fmt: str, base_url: str = "http://127.0.0.1:20128") -> dict[str, Any]:
+    """Translate request JSON between OpenAI Chat, Anthropic Messages, Gemini generateContent, and OpenAI Responses."""
+    canon = _normalize_to_canonical(payload, source_fmt)
+    tgt = (target_fmt or "anthropic").strip().lower()
+    b = base_url.rstrip("/")
+    notes: list[str] = []
+
+    if tgt == "anthropic":
+        out: dict[str, Any] = {
+            "model": canon["model"],
+            "max_tokens": canon["max_tokens"],
+            "messages": [{"role": ("assistant" if m["role"] == "assistant" else "user"), "content": m["content"]} for m in canon["messages"]],
+        }
+        if canon["system"]:
+            out["system"] = canon["system"]
+            notes.append("Moved system role -> top-level Anthropic `system` string")
+        if canon["temperature"] is not None:
+            out["temperature"] = canon["temperature"]
+        if canon["tools"]:
+            out["tools"] = [{"name": t["name"], "description": t["description"], "input_schema": t["parameters"]} for t in canon["tools"]]
+            notes.append(f"Converted {len(canon['tools'])} tool schema(s) -> Anthropic `input_schema`")
+        if canon["thinking_tokens"] > 0:
+            out["thinking"] = {"type": "enabled", "budget_tokens": canon["thinking_tokens"]}
+            notes.append(f"Mapped reasoning budget -> `thinking.budget_tokens={canon['thinking_tokens']}`")
+        endpoint = f"{b}/v1/messages"
+        curl = f"curl -X POST '{endpoint}' \\\n  -H 'x-api-key: iishko-local' \\\n  -H 'anthropic-version: 2023-06-01' \\\n  -H 'Content-Type: application/json' \\\n  -d '{json.dumps(out, ensure_ascii=False)}'"
+
+    elif tgt == "gemini":
+        gen_cfg: dict[str, Any] = {"maxOutputTokens": canon["max_tokens"]}
+        if canon["temperature"] is not None:
+            gen_cfg["temperature"] = canon["temperature"]
+        if canon["thinking_tokens"] > 0:
+            gen_cfg["thinkingConfig"] = {"thinkingBudget": canon["thinking_tokens"]}
+            notes.append(f"Mapped reasoning -> Gemini `thinkingConfig.thinkingBudget={canon['thinking_tokens']}`")
+        out = {
+            "contents": [{"role": ("model" if m["role"] == "assistant" else "user"), "parts": [{"text": m["content"]}]} for m in canon["messages"]],
+            "generationConfig": gen_cfg,
+        }
+        if canon["system"]:
+            out["systemInstruction"] = {"parts": [{"text": canon["system"]}]}
+            notes.append("Mapped system prompt -> Gemini `systemInstruction.parts`")
+        if canon["tools"]:
+            out["tools"] = [{"functionDeclarations": [{"name": t["name"], "description": t["description"], "parameters": t["parameters"]} for t in canon["tools"]]}]
+            notes.append(f"Converted {len(canon['tools'])} tool(s) -> `functionDeclarations`")
+        endpoint = f"{b}/v1beta/models/{canon['model']}:generateContent"
+        curl = f"curl -X POST '{endpoint}' \\\n  -H 'x-goog-api-key: iishko-local' \\\n  -H 'Content-Type: application/json' \\\n  -d '{json.dumps(out, ensure_ascii=False)}'"
+
+    elif tgt == "responses":
+        out = {
+            "model": canon["model"],
+            "input": [{"role": m["role"], "content": [{"type": "input_text", "text": m["content"]}]} for m in canon["messages"]],
+            "max_output_tokens": canon["max_tokens"],
+        }
+        if canon["system"]:
+            out["instructions"] = canon["system"]
+            notes.append("Mapped system prompt -> Responses API `instructions`")
+        if canon["tools"]:
+            out["tools"] = [{"type": "function", "name": t["name"], "description": t["description"], "parameters": t["parameters"]} for t in canon["tools"]]
+            notes.append(f"Flattened {len(canon['tools'])} tool(s) -> Responses API format")
+        if canon["thinking_tokens"] > 0:
+            eff = "high" if canon["thinking_tokens"] >= 10000 else ("medium" if canon["thinking_tokens"] >= 4000 else "low")
+            out["reasoning"] = {"effort": eff}
+            notes.append(f"Mapped thinking tokens -> `reasoning.effort={eff}`")
+        endpoint = f"{b}/v1/responses"
+        curl = f"curl -X POST '{endpoint}' \\\n  -H 'Authorization: Bearer iishko-local' \\\n  -H 'Content-Type: application/json' \\\n  -d '{json.dumps(out, ensure_ascii=False)}'"
+
+    else:  # openai
+        msgs = []
+        if canon["system"]:
+            msgs.append({"role": "system", "content": canon["system"]})
+            notes.append("Injected top-level system prompt -> `messages[0]` role=system")
+        msgs.extend(canon["messages"])
+        out = {"model": canon["model"], "messages": msgs, "max_tokens": canon["max_tokens"]}
+        if canon["temperature"] is not None:
+            out["temperature"] = canon["temperature"]
+        if canon["tools"]:
+            out["tools"] = [{"type": "function", "function": t} for t in canon["tools"]]
+            notes.append(f"Wrapped {len(canon['tools'])} tool(s) -> OpenAI `tools[].function`")
+        if canon["thinking_tokens"] > 0:
+            eff = "high" if canon["thinking_tokens"] >= 10000 else ("medium" if canon["thinking_tokens"] >= 4000 else "low")
+            out["reasoning_effort"] = eff
+            notes.append(f"Mapped thinking budget -> OpenAI `reasoning_effort={eff}`")
+        endpoint = f"{b}/v1/chat/completions"
+        curl = f"curl -X POST '{endpoint}' \\\n  -H 'Authorization: Bearer iishko-local' \\\n  -H 'Content-Type: application/json' \\\n  -d '{json.dumps(out, ensure_ascii=False)}'"
+
+    return {
+        "ok": True,
+        "source_format": source_fmt,
+        "target_format": tgt,
+        "endpoint": endpoint,
+        "notes": notes or ["Clean 1:1 wire translation"],
+        "translated": out,
+        "curl": curl,
+    }
+
+
+# ---------------------------------------------------------------------------
+# 6. Global System Prompt & Thinking Budget Injector (Live Engine Middleware)
+# ---------------------------------------------------------------------------
+
+DEFAULT_PROMPT_POLICY: dict[str, Any] = {
+    "enabled": False,
+    "global_system_prompt": "",
+    "system_mode": "prepend",  # prepend | append | override
+    "thinking_budget": "passthrough",  # passthrough | off | low | medium | high | custom
+    "custom_thinking_tokens": 4096,
+    "force_language": "",  # "" | "ru" | "en"
+    "strip_thinking_tags": False,
+}
+
+
+def apply_prompt_policy(messages: list[dict[str, Any]], payload: dict[str, Any], raw_policy: dict[str, Any] | None) -> tuple[list[dict[str, Any]], dict[str, Any], list[str]]:
+    cfg = dict(DEFAULT_PROMPT_POLICY)
+    if isinstance(raw_policy, dict):
+        cfg.update(raw_policy)
+    if not cfg.get("enabled"):
+        return messages, payload, []
+
+    actions: list[str] = []
+    out_msgs = [dict(m) for m in messages]
+    out_payload = dict(payload)
+
+    extra_sys = str(cfg.get("global_system_prompt") or "").strip()
+    lang = str(cfg.get("force_language") or "").strip().lower()
+    if lang == "ru":
+        extra_sys = (extra_sys + "\nОтвечай строго на русском языке, чётко и по делу.").strip()
+        actions.append("force_language=ru")
+    elif lang == "en":
+        extra_sys = (extra_sys + "\nAnswer strictly in concise English.").strip()
+        actions.append("force_language=en")
+
+    if extra_sys:
+        mode = str(cfg.get("system_mode") or "prepend").lower()
+        sys_idx = next((i for i, m in enumerate(out_msgs) if m.get("role") == "system"), None)
+        if sys_idx is None:
+            out_msgs.insert(0, {"role": "system", "content": extra_sys})
+            actions.append("system_injected")
+        elif mode == "override":
+            out_msgs[sys_idx] = {"role": "system", "content": extra_sys}
+            actions.append("system_overridden")
+        elif mode == "append":
+            out_msgs[sys_idx] = {"role": "system", "content": f"{out_msgs[sys_idx].get('content','')}\n\n{extra_sys}".strip()}
+            actions.append("system_appended")
+        else:
+            out_msgs[sys_idx] = {"role": "system", "content": f"{extra_sys}\n\n{out_msgs[sys_idx].get('content','')}".strip()}
+            actions.append("system_prepended")
+
+    tb = str(cfg.get("thinking_budget") or "passthrough").lower()
+    if tb == "off":
+        out_payload.pop("reasoning_effort", None)
+        out_payload.pop("thinking", None)
+        actions.append("thinking=off")
+    elif tb in ("low", "medium", "high"):
+        out_payload["reasoning_effort"] = tb
+        actions.append(f"reasoning_effort={tb}")
+    elif tb == "custom":
+        tok = max(1024, min(32768, int(cfg.get("custom_thinking_tokens") or 4096)))
+        out_payload["thinking"] = {"type": "enabled", "budget_tokens": tok}
+        actions.append(f"thinking_tokens={tok}")
+
+    return out_msgs, out_payload, actions
+
+
+# ---------------------------------------------------------------------------
+# 7. Live Telemetry & p50/p95/p99 Error Console Aggregator
+# ---------------------------------------------------------------------------
+
+def _percentile(sorted_vals: list[int], pct: float) -> int:
+    if not sorted_vals:
+        return 0
+    idx = min(len(sorted_vals) - 1, max(0, int(round((pct / 100.0) * (len(sorted_vals) - 1)))))
+    return int(sorted_vals[idx])
+
+
+def compute_telemetry_summary(logs: list[dict[str, Any]], cache_stats: dict[str, Any] | None = None) -> dict[str, Any]:
+    lats = sorted(int(r.get("latency_ms") or 0) for r in logs if int(r.get("latency_ms") or 0) > 0)
+    total = len(logs)
+    by_prov: dict[str, dict[str, Any]] = {}
+    errors = 0
+    console: list[dict[str, Any]] = []
+
+    for r in logs:
+        prov = str(r.get("provider_id") or "unknown")
+        model = str(r.get("model") or "")
+        lat = int(r.get("latency_ms") or 0)
+        resp_txt = str(r.get("response_preview") or "")
+        is_err = resp_txt.lower().startswith("error:") or "http 429" in resp_txt.lower() or "http 5" in resp_txt.lower()
+        if is_err:
+            errors += 1
+        bucket = by_prov.setdefault(prov, {"provider": prov, "calls": 0, "errors": 0, "lats": []})
+        bucket["calls"] += 1
+        if is_err:
+            bucket["errors"] += 1
+        if lat > 0:
+            bucket["lats"].append(lat)
+        console.append({
+            "id": r.get("id"),
+            "ts": r.get("ts"),
+            "level": "ERR" if is_err else "OK",
+            "provider": prov,
+            "model": model,
+            "latency_ms": lat,
+            "prompt": str(r.get("prompt_preview") or "")[:110],
+            "response": resp_txt[:110],
+        })
+
+    prov_rows = []
+    for p, b in sorted(by_prov.items(), key=lambda kv: -kv[1]["calls"]):
+        ls = sorted(b["lats"])
+        ok_rate = round(100.0 * (b["calls"] - b["errors"]) / max(1, b["calls"]), 1)
+        prov_rows.append({
+            "provider": p,
+            "calls": b["calls"],
+            "errors": b["errors"],
+            "success_rate": ok_rate,
+            "p50_ms": _percentile(ls, 50),
+            "p95_ms": _percentile(ls, 95),
+        })
+
+    return {
+        "ok": True,
+        "total_calls": total,
+        "error_calls": errors,
+        "success_rate": round(100.0 * (total - errors) / max(1, total), 1) if total else 100.0,
+        "p50_ms": _percentile(lats, 50),
+        "p95_ms": _percentile(lats, 95),
+        "p99_ms": _percentile(lats, 99),
+        "cache": cache_stats or {},
+        "providers": prov_rows[:12],
+        "console": console[:40],
+    }
+

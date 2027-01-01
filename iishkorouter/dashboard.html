@@ -108,12 +108,12 @@ a{color:inherit;text-decoration:none}
 .brand-ver{font-family:var(--mono);font-size:11px;color:var(--text-3)}
 
 .nav-wrap{flex:1;overflow-y:auto;padding:4px 10px 12px}
-.nav-sec{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--text-3);padding:16px 10px 6px}
+.nav-sec{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--text-3);padding:10px 10px 4px}
 .nav-item{
-  width:100%;display:flex;align-items:center;gap:10px;
-  padding:8.5px 11px;margin-bottom:2px;border-radius:10px;
+  width:100%;display:flex;align-items:center;gap:9px;
+  padding:6.5px 10px;margin-bottom:1px;border-radius:9px;
   border:1px solid transparent;background:transparent;
-  color:var(--text-2);font-size:13px;font-weight:500;cursor:pointer;
+  color:var(--text-2);font-size:12.5px;font-weight:500;cursor:pointer;
   text-align:left;position:relative;transition:all 160ms var(--ease);
 }
 .nav-item:hover{background:color-mix(in srgb,var(--surface) 75%,transparent);color:var(--text)}
@@ -496,7 +496,7 @@ table.tbl tr:hover td{background:var(--surface-hover)}
         </div>
         <div>
           <div class="brand-name">iishkoRouter</div>
-          <div class="brand-ver">v3.4 · @AlStack</div>
+          <div class="brand-ver">v3.5 · @AlStack</div>
         </div>
       </div>
     </div>
@@ -533,10 +533,50 @@ table.tbl tr:hover td{background:var(--surface-hover)}
       </button>
 
       <div class="nav-sec" data-i18n="nav_tools_sec">Инструменты</div>
+      <button class="nav-item" data-tool="authprobe" onclick="openTool('authprobe')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+        <span>Чекер оригинала</span>
+        <span class="nav-badge">6L</span>
+      </button>
+      <button class="nav-item" data-tool="arena" onclick="openTool('arena')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+        <span>Арена моделей</span>
+        <span class="nav-badge">$0</span>
+      </button>
+      <button class="nav-item" data-tool="translator" onclick="openTool('translator')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 16V4m0 0L3 8m4-4 4 4M17 8v12m0 0 4-4m-4 4-4-4"/></svg>
+        <span>Транслятор API</span>
+        <span class="nav-badge">4x</span>
+      </button>
+      <button class="nav-item" data-tool="guardrails" onclick="openTool('guardrails')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9 9h6v6H9z"/></svg>
+        <span>Guardrails &amp; PII</span>
+        <span class="nav-badge">FW</span>
+      </button>
+      <button class="nav-item" data-tool="promptpolicy" onclick="openTool('promptpolicy')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6h16M4 12h10M4 18h14"/><circle cx="19" cy="12" r="2"/></svg>
+        <span>Промпт &amp; Thinking</span>
+        <span class="nav-badge">SYS</span>
+      </button>
+      <button class="nav-item" data-tool="telemetry" onclick="openTool('telemetry')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg>
+        <span>Логи и p50/p95</span>
+        <span class="nav-badge">LIVE</span>
+      </button>
+      <button class="nav-item" data-tool="rotation" onclick="openTool('rotation')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
+        <span>Ротация и Правила</span>
+        <span class="nav-badge">7x</span>
+      </button>
+      <button class="nav-item" data-tool="configs" onclick="openTool('configs')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></svg>
+        <span>Конфиги IDE &amp; MCP</span>
+        <span class="nav-badge">12</span>
+      </button>
       <button class="nav-item" data-view="lab" onclick="switchView('lab')">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3"/></svg>
-        <span data-i18n="nav_lab">Лаборатория / Lab</span>
-        <span class="nav-badge">14</span>
+        <span data-i18n="nav_lab">Вся Лаборатория</span>
+        <span class="nav-badge">17</span>
       </button>
       <button class="nav-item" data-view="settings" onclick="switchView('settings')">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 17l6-6-6-6M12 19h8"/></svg>
@@ -875,15 +915,18 @@ table.tbl tr:hover td{background:var(--surface-hover)}
         </div>
       </section>
 
-      <!-- VIEW 5B: POWER TOOLS LAB (14 Ultimate OSS Gateway Tools) -->
+      <!-- VIEW 5B: POWER TOOLS LAB (17 Ultimate OSS Gateway Tools) -->
       <section class="view" id="view-lab">
         <div class="subtabs">
           <button class="subtab active" data-lab="playground" onclick="switchLab('playground')" data-i18n="lab_play">Playground</button>
           <button class="subtab" data-lab="authprobe" onclick="switchLab('authprobe')">Чекер оригинала</button>
-          <button class="subtab" data-lab="rotation" onclick="switchLab('rotation')">Ротация и Правила</button>
           <button class="subtab" data-lab="arena" onclick="switchLab('arena')">Арена моделей</button>
+          <button class="subtab" data-lab="translator" onclick="switchLab('translator')">Транслятор API</button>
           <button class="subtab" data-lab="guardrails" onclick="switchLab('guardrails')">Guardrails / PII</button>
+          <button class="subtab" data-lab="promptpolicy" onclick="switchLab('promptpolicy')">Промпт и Thinking</button>
+          <button class="subtab" data-lab="telemetry" onclick="switchLab('telemetry')">Логи и p50/p95</button>
           <button class="subtab" data-lab="inspector" onclick="switchLab('inspector')">Инспектор и Replay</button>
+          <button class="subtab" data-lab="rotation" onclick="switchLab('rotation')">Ротация и Правила</button>
           <button class="subtab" data-lab="configs" onclick="switchLab('configs')">Конфиги IDE & MCP</button>
           <button class="subtab" data-lab="benchmark" onclick="switchLab('benchmark')" data-i18n="lab_bench">Бенчмарк</button>
           <button class="subtab" data-lab="quotas" onclick="switchLab('quotas')" data-i18n="lab_quotas">Квоты и Кэш</button>
@@ -1406,6 +1449,164 @@ ERROR 2027-01-01 upstream 429 rate limit -> failover to kilo-ai-gateway (200 OK)
             <div class="codebox" id="mcpInspOut" style="max-height:200px;overflow-y:auto"></div>
           </div>
         </div>
+
+        <!-- LAB 15: PROTOCOL TRANSLATOR PLAYGROUND (4 FORMATS) -->
+        <div id="lab-translator" class="lab-pane" style="display:none">
+          <div class="tile-grid-2">
+            <div class="panel" style="margin:0">
+              <div class="panel-head" style="margin-bottom:10px">
+                <div>
+                  <div class="panel-title">Транслятор протоколов (4 формата)</div>
+                  <div class="panel-sub">Живой перевод JSON между OpenAI Chat, Anthropic /messages, Gemini /v1beta и Responses API</div>
+                </div>
+                <button class="btn btn-primary" onclick="runProtocolTranslate()">Перевести</button>
+              </div>
+              <div style="display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center;margin-bottom:10px">
+                <select class="select" id="trSrcFmt" style="height:34px;border-radius:var(--r-md)">
+                  <option value="openai" selected>Из: OpenAI Chat Completions</option>
+                  <option value="anthropic">Из: Anthropic /v1/messages</option>
+                  <option value="gemini">Из: Gemini /v1beta</option>
+                  <option value="responses">Из: OpenAI /v1/responses</option>
+                </select>
+                <span class="mono" style="color:var(--text-3)">→</span>
+                <select class="select" id="trTgtFmt" style="height:34px;border-radius:var(--r-md)" onchange="runProtocolTranslate()">
+                  <option value="anthropic" selected>В: Anthropic /v1/messages</option>
+                  <option value="gemini">В: Gemini /v1beta</option>
+                  <option value="responses">В: OpenAI /v1/responses</option>
+                  <option value="openai">В: OpenAI Chat Completions</option>
+                </select>
+              </div>
+              <textarea class="textarea mono" id="trInput" style="min-height:230px;font-size:11.5px">{
+  "model": "claude-opus-5-6",
+  "reasoning_effort": "high",
+  "max_tokens": 1024,
+  "messages": [
+    {"role": "system", "content": "You are a senior systems engineer. Answer concisely."},
+    {"role": "user", "content": "Show how to prevent HTTP 429 bursts with token bucket."}
+  ],
+  "tools": [
+    {"type": "function", "function": {"name": "search_docs", "description": "Search API docs", "parameters": {"type": "object", "properties": {"query": {"type": "string"}}}}}
+  ]
+}</textarea>
+            </div>
+            <div class="panel" style="margin:0">
+              <div class="panel-head" style="margin-bottom:10px">
+                <div>
+                  <div class="panel-title">Результат трансляции + готовый cURL</div>
+                  <div class="panel-sub" id="trEndpoint">Endpoint: http://127.0.0.1:20128/v1/messages</div>
+                </div>
+                <div style="display:flex;gap:6px">
+                  <button class="btn btn-sm" onclick="copyText(document.getElementById('trOutJson').textContent,'JSON скопирован')">Copy JSON</button>
+                  <button class="btn btn-sm btn-primary" onclick="copyText(window._trCurl||'','cURL скопирован')">Copy cURL</button>
+                </div>
+              </div>
+              <div id="trNotes" style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px"></div>
+              <div class="codebox" id="trOutJson" style="min-height:215px;max-height:290px;overflow-y:auto;white-space:pre-wrap;font-size:11.5px">// Нажмите «Перевести» для конвертации JSON</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- LAB 16: GLOBAL SYSTEM PROMPT & THINKING BUDGET INJECTOR -->
+        <div id="lab-promptpolicy" class="lab-pane" style="display:none">
+          <div class="tile-grid-2">
+            <div class="panel" style="margin:0">
+              <div class="panel-head" style="margin-bottom:10px">
+                <div>
+                  <div class="panel-title">Глобальный System Prompt и Thinking Budget</div>
+                  <div class="panel-sub">Живой middleware в engine.py — единый промпт, язык ответа и лимит reasoning-токенов для всех IDE</div>
+                </div>
+                <button class="btn btn-primary" onclick="savePromptPolicy()">Сохранить</button>
+              </div>
+              <div class="list-row">
+                <div class="lr-main"><div class="lr-title">Включить Prompt &amp; Thinking Injector</div><div class="lr-sub">Применяется ко всем входящим /v1/chat/completions и /v1/messages</div></div>
+                <label class="switch"><input type="checkbox" id="ppEnabled"><span class="slider"></span></label>
+              </div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px">
+                <div class="field">
+                  <label>Режим System Prompt</label>
+                  <select class="select" id="ppMode" style="width:100%;height:34px;border-radius:var(--r-md)">
+                    <option value="prepend">Prepend (добавить в начало)</option>
+                    <option value="append">Append (добавить в конец)</option>
+                    <option value="override">Override (заменить полностью)</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label>Принудительный язык ответа</label>
+                  <select class="select" id="ppLang" style="width:100%;height:34px;border-radius:var(--r-md)">
+                    <option value="">Без ограничений (авто)</option>
+                    <option value="ru">Строго на русском (RU)</option>
+                    <option value="en">Strictly concise English (EN)</option>
+                  </select>
+                </div>
+              </div>
+              <div class="field" style="margin-top:8px">
+                <label>Глобальный System Prompt</label>
+                <textarea class="textarea" id="ppSystem" style="min-height:92px" placeholder="Например: Всегда пиши чистый production-код без воды, комментариев-заглушек и лишних вступлений…"></textarea>
+              </div>
+            </div>
+            <div class="panel" style="margin:0">
+              <div class="panel-head" style="margin-bottom:10px">
+                <div>
+                  <div class="panel-title">Контроль Thinking / Reasoning токенов</div>
+                  <div class="panel-sub">Экономит квоту на reasoning-моделях (Opus 5.6, DeepSeek V4.1, Astra)</div>
+                </div>
+                <span class="pill-mini" id="ppBadge">passthrough</span>
+              </div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+                <div class="field">
+                  <label>Режим Thinking Budget</label>
+                  <select class="select" id="ppThinking" style="width:100%;height:34px;border-radius:var(--r-md)" onchange="document.getElementById('ppBadge').textContent=this.value">
+                    <option value="passthrough">Passthrough (как прислал клиент)</option>
+                    <option value="off">Off (отключить reasoning)</option>
+                    <option value="low">Low (быстрый ответ, 2K tok)</option>
+                    <option value="medium">Medium (баланс, 6K tok)</option>
+                    <option value="high">High (глубокий анализ, 16K tok)</option>
+                    <option value="custom">Custom budget_tokens</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label>Custom budget_tokens</label>
+                  <input class="input mono" id="ppCustomTok" type="number" min="1024" max="32768" value="4096">
+                </div>
+              </div>
+              <div class="codebox" style="margin-top:10px;font-size:11.5px;line-height:1.55">Полезно когда Claude Code / Cursor шлёт разные system-промпты или сжигает бесплатную квоту на 32K thinking tokens. Включите режим <b>low</b> или <b>medium</b> — шлюз сам подставит нужный budget перед отправкой провайдеру.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- LAB 17: LIVE TELEMETRY & p50/p95/p99 ERROR CONSOLE -->
+        <div id="lab-telemetry" class="lab-pane" style="display:none">
+          <div class="kpi-strip" style="grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:14px">
+            <div class="kpi-card"><div class="kpi-k">Успешных вызовов</div><div class="kpi-v c-ok" id="telOkRate">100%</div></div>
+            <div class="kpi-card"><div class="kpi-k">Задержка p50</div><div class="kpi-v mono" id="telP50">0ms</div></div>
+            <div class="kpi-card"><div class="kpi-k">Задержка p95</div><div class="kpi-v c-blue mono" id="telP95">0ms</div></div>
+            <div class="kpi-card"><div class="kpi-k">Задержка p99</div><div class="kpi-v mono" id="telP99">0ms</div></div>
+          </div>
+          <div class="tile-grid-2">
+            <div class="panel" style="margin:0">
+              <div class="panel-head" style="margin-bottom:10px">
+                <div><div class="panel-title">Живая консоль логов шлюза</div><div class="panel-sub" id="telSub">Поток вызовов и ошибок в реальном времени</div></div>
+                <div style="display:flex;gap:6px">
+                  <select class="select" id="telFilter" style="height:30px;border-radius:var(--r-md)" onchange="renderTelConsole()">
+                    <option value="ALL">Все</option>
+                    <option value="OK">Только OK</option>
+                    <option value="ERR">Только ошибки</option>
+                  </select>
+                  <button class="btn btn-sm" onclick="loadTelemetryConsole()">Обновить</button>
+                </div>
+              </div>
+              <div id="telConsole" style="max-height:290px;overflow-y:auto;font-family:var(--mono);font-size:11.5px;display:flex;flex-direction:column;gap:5px"></div>
+            </div>
+            <div class="panel" style="margin:0">
+              <div class="panel-head" style="margin-bottom:10px">
+                <div><div class="panel-title">Разбивка по провайдерам (SLA / p50 / p95)</div><div class="panel-sub">Сравнение реальной стабильности и скорости каждого канала</div></div>
+              </div>
+              <div class="tbl-wrap">
+                <table class="tbl"><thead><tr><th>Провайдер</th><th>Вызовы</th><th>SLA</th><th>p50</th><th>p95</th></tr></thead><tbody id="telProvBody"></tbody></table>
+              </div>
+            </div>
+          </div>
+        </div>
       </section>
 
       <!-- VIEW 6: CLI TOOLS, TOKEN SAVER & ACL -->
@@ -1816,7 +2017,7 @@ const I18N = {
     v_pack:['Пак для работы','Сборка бесплатного стека под Claude Opus 5.6, GPT-6.3 Astra, Gemini 4 и DeepSeek V4.1'],
     v_uncensored:['Модели без цензуры','Прямой пул auto/uncensored: Venice 1.2, DeepSeek V4.1 Raw, GLM-5.4 Heretic, Hermes 4 405B'],
     v_routing:['Комбо, Smart Routing и Swarm','9 каскадов с бюджетами, 5-стадийный Swarm, мониторинг здоровья и A/B-тест'],
-    v_lab:['Лаборатория и инструменты (14)','Чекер оригинала 6-Layer, Fraud A vs B, Ротация + Правила, Арена, Guardrails/PII, Inspector/Replay и 12 IDE-конфигов'],
+    v_lab:['Инструменты и Лаборатория (17)','Чекер оригинала 6L, Арена $0, Транслятор 4x, Guardrails PII, Промпт/Thinking, Логи p50/p95, Ротация и 12 IDE'],
     v_settings:['CLI, Token Saver и ACL','Подключение Claude Code / Codex / OpenCode в 1 клик, RTK, туннель и MCP']
   },
   en: {
@@ -2007,7 +2208,7 @@ function toggleTheme(){
 
 function switchView(v){
   S.view=v;
-  document.querySelectorAll('.nav-item').forEach(b=>b.classList.toggle('active',b.dataset.view===v));
+  document.querySelectorAll('.nav-item').forEach(b=>b.classList.toggle('active',!b.dataset.tool && b.dataset.view===v));
   document.querySelectorAll('.view').forEach(s=>s.classList.toggle('active',s.id==='view-'+v));
   const vm=t('v_'+v);
   document.getElementById('topTitle').textContent=Array.isArray(vm)?vm[0]:'iishkoRouter';
@@ -2020,6 +2221,11 @@ function switchView(v){
   if(v==='settings'){loadCli();loadSettings();loadAcl();loadTunnel()}
 }
 
+function openTool(tab){
+  switchView('lab');
+  switchLab(tab);
+}
+
 function switchRt(tab){
   document.querySelectorAll('#view-routing .subtab').forEach(b=>b.classList.toggle('active',b.dataset.rt===tab));
   document.querySelectorAll('.rt-pane').forEach(p=>p.style.display=p.id==='rt-'+tab?'block':'none');
@@ -2027,6 +2233,11 @@ function switchRt(tab){
 function switchLab(tab){
   document.querySelectorAll('#view-lab .subtab').forEach(b=>b.classList.toggle('active',b.dataset.lab===tab));
   document.querySelectorAll('.lab-pane').forEach(p=>p.style.display=p.id==='lab-'+tab?'block':'none');
+  const sideTool=document.querySelector('.nav-item[data-tool="'+tab+'"]');
+  document.querySelectorAll('.nav-item').forEach(b=>{
+    if(sideTool){b.classList.toggle('active',b===sideTool)}
+    else{b.classList.toggle('active',b.dataset.view==='lab')}
+  });
   if(tab==='quotas')loadQuotasAndCache();
   if(tab==='prompts')loadPrompts();
   if(tab==='webhooks')loadWebhooksAndMetrics();
@@ -2036,6 +2247,9 @@ function switchLab(tab){
   if(tab==='guardrails')loadGuardrails();
   if(tab==='inspector')loadInspector();
   if(tab==='configs')loadConfigSnippets();
+  if(tab==='translator')runProtocolTranslate();
+  if(tab==='promptpolicy')loadPromptPolicy();
+  if(tab==='telemetry')loadTelemetryConsole();
 }
 function openModal(id){document.getElementById(id).classList.add('open')}
 function closeModal(id){document.getElementById(id).classList.remove('open')}
@@ -3261,6 +3475,73 @@ async function runMcpInspect(){
     document.getElementById('mcpInspSub').textContent=`Активно MCP-инструментов: ${tools.length} (JSON-RPC 2.0 on /mcp)`;
     document.getElementById('mcpInspOut').textContent=JSON.stringify(tools.map(t=>({name:t.name,description:t.description})),null,2);
   }catch(e){document.getElementById('mcpInspOut').textContent='Ошибка: '+e.message}
+}
+
+async function runProtocolTranslate(){
+  const src=document.getElementById('trSrcFmt')?.value||'openai';
+  const tgt=document.getElementById('trTgtFmt')?.value||'anthropic';
+  const raw=document.getElementById('trInput')?.value||'{}';
+  const out=document.getElementById('trOutJson');
+  try{
+    const parsed=JSON.parse(raw);
+    const r=await api('/api/tools/translate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({source_format:src,target_format:tgt,payload:parsed})});
+    window._trCurl=r.curl||'';
+    document.getElementById('trEndpoint').textContent='Endpoint: '+(r.endpoint||'');
+    document.getElementById('trNotes').innerHTML=(r.notes||[]).map(n=>`<span class="pill-mini" style="color:var(--accent)">${esc(n)}</span>`).join('');
+    out.textContent=JSON.stringify(r.translated||{},null,2);
+  }catch(e){out.textContent='Ошибка JSON / перевода: '+e.message}
+}
+async function loadPromptPolicy(){
+  try{
+    const d=await api('/api/prompt-policy');
+    const p=d.policy||{};
+    document.getElementById('ppEnabled').checked=!!p.enabled;
+    document.getElementById('ppMode').value=p.system_mode||'prepend';
+    document.getElementById('ppLang').value=p.force_language||'';
+    document.getElementById('ppSystem').value=p.global_system_prompt||'';
+    document.getElementById('ppThinking').value=p.thinking_budget||'passthrough';
+    document.getElementById('ppCustomTok').value=p.custom_thinking_tokens||4096;
+    document.getElementById('ppBadge').textContent=p.thinking_budget||'passthrough';
+  }catch(_){}
+}
+async function savePromptPolicy(){
+  const body={
+    enabled:!!document.getElementById('ppEnabled').checked,
+    system_mode:document.getElementById('ppMode').value,
+    force_language:document.getElementById('ppLang').value,
+    global_system_prompt:document.getElementById('ppSystem').value,
+    thinking_budget:document.getElementById('ppThinking').value,
+    custom_thinking_tokens:Number(document.getElementById('ppCustomTok').value)||4096,
+  };
+  await api('/api/prompt-policy',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+  toast('Политика System Prompt & Thinking сохранена в engine.py');
+}
+let _telConsoleRows=[];
+function renderTelConsole(){
+  const flt=document.getElementById('telFilter')?.value||'ALL';
+  const rows=_telConsoleRows.filter(r=>flt==='ALL'||r.level===flt);
+  const el=document.getElementById('telConsole');
+  if(!rows.length){el.innerHTML='<div style="color:var(--text-3);padding:12px">Логи появятся после первых вызовов через /v1 или Арену</div>';return}
+  el.innerHTML=rows.map(r=>{
+    const ts=r.ts?new Date(r.ts*1000).toTimeString().slice(0,8):'--:--:--';
+    const col=r.level==='ERR'?'var(--err)':'var(--ok)';
+    return `<div style="display:flex;gap:8px;align-items:baseline;padding:5px 8px;border-radius:6px;background:var(--surface-2);border:1px solid var(--border)"><span style="color:var(--text-3)">${ts}</span><span style="font-weight:700;color:${col}">${r.level}</span><span style="color:var(--text)">${esc(r.provider)}</span><span style="color:var(--accent)">${r.latency_ms}ms</span><span style="color:var(--text-3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(r.prompt||r.model)}</span></div>`;
+  }).join('');
+}
+async function loadTelemetryConsole(){
+  try{
+    const d=await api('/api/tools/telemetry?limit=80');
+    document.getElementById('telOkRate').textContent=(d.success_rate??100)+'%';
+    document.getElementById('telP50').textContent=(d.p50_ms||0)+'ms';
+    document.getElementById('telP95').textContent=(d.p95_ms||0)+'ms';
+    document.getElementById('telP99').textContent=(d.p99_ms||0)+'ms';
+    document.getElementById('telSub').textContent=`Всего вызовов: ${d.total_calls||0} · Ошибок: ${d.error_calls||0}`;
+    _telConsoleRows=d.console||[];
+    renderTelConsole();
+    const tb=document.getElementById('telProvBody');
+    const prs=d.providers||[];
+    tb.innerHTML=prs.length?prs.map(p=>`<tr><td class="td-strong">${esc(p.provider)}</td><td class="mono">${p.calls}</td><td class="mono" style="color:${p.success_rate>=90?'var(--ok)':'var(--warn)'}">${p.success_rate}%</td><td class="mono">${p.p50_ms}ms</td><td class="mono">${p.p95_ms}ms</td></tr>`).join(''):'<tr><td colspan="5" style="color:var(--text-3)">Пока нет вызовов</td></tr>';
+  }catch(_){}
 }
 
 /* BOOTSTRAP */

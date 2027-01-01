@@ -47,9 +47,12 @@ from v34_tools import (
     DEFAULT_GUARDRAILS,
     DEFAULT_ROUTING_RULES,
     evaluate_guardrails,
+    DEFAULT_PROMPT_POLICY,
+    compute_telemetry_summary,
     generate_ide_configs,
     run_cross_model_fraud_check,
     run_deep_authenticity_probe,
+    translate_protocol_payload,
 )
 
 DASHBOARD_PATH = ROUTER_DIR / "dashboard.html"
@@ -67,7 +70,7 @@ async def lifespan(_app: FastAPI):
             await engine.close()
 
 
-app = FastAPI(title="iishkoRouter", version="3.4.0", lifespan=lifespan)
+app = FastAPI(title="iishkoRouter", version="3.5.0", lifespan=lifespan)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],
@@ -120,7 +123,7 @@ async def health() -> dict[str, Any]:
     return {
         "ok": True,
         "service": "iishkoRouter",
-        "version": "3.4.0",
+        "version": "3.5.0",
         "runtime": "python-fastapi",
         "uptime_sec": int(time.time() - getattr(e, "started_at", time.time())),
         "providers_total": len(e.providers),
@@ -1090,7 +1093,7 @@ async def api_prod_status() -> dict[str, Any]:
     keyless_live = [pid for pid in ready if e.providers[pid].get("keyless")]
     return {
         "ok": True,
-        "version": "3.4.0",
+        "version": "3.5.0",
         "uptime_sec": int(time.time() - getattr(e, "started_at", time.time())),
         "memory_rss_mb": rss_mb,
         "sqlite_wal_kb": db_kb,
@@ -1572,12 +1575,66 @@ async def api_connect_local(request: Request) -> dict[str, Any]:
     return {"ok": True, "live": live, "models": discovered, "provider": prov}
 
 
+# --- Protocol Translator Playground (4 Formats) ---
+
+@app.post("/api/tools/translate")
+async def api_tools_translate(request: Request) -> dict[str, Any]:
+    body = await request.json()
+    src_fmt = str(body.get("source_format") or "openai")
+    tgt_fmt = str(body.get("target_format") or "anthropic")
+    raw_payload = body.get("payload")
+    if isinstance(raw_payload, str):
+        try:
+            raw_payload = json.loads(raw_payload)
+        except Exception as exc:
+            raise HTTPException(status_code=400, detail=f"Invalid JSON payload: {exc}")
+    if not isinstance(raw_payload, dict):
+        raise HTTPException(status_code=400, detail="payload must be a JSON object")
+    base = str(request.base_url).rstrip("/")
+    return translate_protocol_payload(raw_payload, src_fmt, tgt_fmt, base_url=base)
+
+
+# --- Global System Prompt & Thinking Budget Injector ---
+
+@app.get("/api/prompt-policy")
+async def api_get_prompt_policy() -> dict[str, Any]:
+    cfg = dict(DEFAULT_PROMPT_POLICY)
+    saved = _eng().cp.get_settings().get("prompt_policy") or {}
+    if isinstance(saved, dict):
+        cfg.update(saved)
+    return {"ok": True, "policy": cfg}
+
+
+@app.post("/api/prompt-policy")
+async def api_set_prompt_policy(request: Request) -> dict[str, Any]:
+    body = await request.json()
+    cfg = dict(DEFAULT_PROMPT_POLICY)
+    saved = _eng().cp.get_settings().get("prompt_policy") or {}
+    if isinstance(saved, dict):
+        cfg.update(saved)
+    for k in DEFAULT_PROMPT_POLICY:
+        if k in body:
+            cfg[k] = body[k]
+    _eng().cp.update_settings({"prompt_policy": cfg})
+    return {"ok": True, "policy": cfg}
+
+
+# --- Live Telemetry & p50/p95/p99 Error Console ---
+
+@app.get("/api/tools/telemetry")
+async def api_tools_telemetry(limit: int = 80) -> dict[str, Any]:
+    e = _eng()
+    logs = e.cp.get_request_logs(limit=limit)
+    cstats = e.cache_stats() if hasattr(e, "cache_stats") else {}
+    return compute_telemetry_summary(logs, cache_stats=cstats)
+
+
 def main() -> None:
-    ap = argparse.ArgumentParser(description="iishkoRouter v3.4 Ultimate — Production Free AI Gateway by @AlStack")
+    ap = argparse.ArgumentParser(description="iishkoRouter v3.5 Ultimate — Production Free AI Gateway by @AlStack")
     ap.add_argument("--host", default=os.environ.get("IISHKO_HOST", "127.0.0.1"), help="Bind host (default loopback 127.0.0.1)")
     ap.add_argument("--port", type=int, default=int(os.environ.get("IISHKO_PORT", "20128")), help="Bind port (default 20128)")
     args = ap.parse_args()
-    print(f"\n  iishkoRouter v3.4 Ultimate (@AlStack) live on http://{args.host}:{args.port}")
+    print(f"\n  iishkoRouter v3.5 Ultimate (@AlStack) live on http://{args.host}:{args.port}")
     print(f"  Dashboard:   http://{args.host}:{args.port}/")
     print(f"  OpenAI /v1:  http://{args.host}:{args.port}/v1/chat/completions")
     print(f"  Claude Code: ANTHROPIC_BASE_URL=http://{args.host}:{args.port} ANTHROPIC_AUTH_TOKEN=iishko-local claude")

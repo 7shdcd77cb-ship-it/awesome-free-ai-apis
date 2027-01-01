@@ -42,6 +42,7 @@ DEFAULT_SETTINGS: dict[str, Any] = {
     "webhooks": [],
     "guardrails": {},
     "routing_rules": None,
+    "prompt_policy": {},
 }
 
 WEB_COOKIE_PROVIDERS: list[dict[str, Any]] = [
