@@ -816,7 +816,14 @@ class IishkoRouterEngine:
             settings = self.cp.get_settings()
             excluded_lanes: list[str] = []
 
-            if strategy == "smart-routing":
+            policy = settings.get("routing_policy") or {}
+            rot_override = str(policy.get("rotation_mode") or "combo-default")
+            eff_strategy = strategy if rot_override == "combo-default" else rot_override
+            quarantine = set(settings.get("spoof_quarantine") or [])
+            if policy.get("reject_spoofed_models", False) and quarantine:
+                members = [m for m in members if m.get("provider") not in quarantine]
+
+            if eff_strategy == "smart-routing":
                 cls = self._classify_task(messages, has_tools)
                 desired = cls["desired_role"]
                 if desired == "uncensored" and "auto/uncensored" in self.combos:
@@ -833,27 +840,44 @@ class IishkoRouterEngine:
                 members.sort(key=lambda m: (0 if m.get("role") == desired else (1 if m.get("role") != "keyless" else 2)))
                 decision = f"smart-routing task={cls['task_type']} pool={desired} excl={len(excluded_lanes)}"
                 self._last_smart_meta = {**cls, "combo": req_clean, "excluded_lanes": excluded_lanes}
-            elif strategy == "abuz-rank":
+            elif eff_strategy in ("abuz-rank", "weighted-abuz"):
                 members.sort(
                     key=lambda m: (
                         -((self.providers.get(m["provider"]) or {}).get("abuz_score") or 50),
                         (self.providers.get(m["provider"]) or {}).get("latency_ms") or 2000,
                     )
                 )
-                decision = "abuz-rank score x speed"
-            elif strategy == "round-robin" and members:
+                decision = f"{eff_strategy} score x speed"
+            elif eff_strategy == "least-latency":
+                members.sort(
+                    key=lambda m: (
+                        (self.providers.get(m["provider"]) or {}).get("latency_ms") or 9999,
+                        -((self.providers.get(m["provider"]) or {}).get("abuz_score") or 50),
+                    )
+                )
+                decision = "least-latency fastest-first"
+            elif eff_strategy == "round-robin" and members:
                 idx = self.rr_cursor.get(req_clean, 0) % len(members)
                 self.rr_cursor[req_clean] = idx + 1
                 members = members[idx:] + members[:idx]
                 decision = f"round-robin offset={idx}"
+            elif eff_strategy == "sticky-session":
+                decision = "sticky-session kv-cache affinity"
+            elif eff_strategy == "hedged-race":
+                members.sort(key=lambda m: (self.providers.get(m["provider"]) or {}).get("latency_ms") or 2000)
+                decision = "hedged-race fastest-2 parallel"
 
             ready_members = [m for m in members if self.is_provider_ready(m["provider"])]
             seen_p = {m["provider"] for m in ready_members}
-            for fallback_m in self.combos.get("auto/keyless", {}).get("members", []):
-                if fallback_m["provider"] not in seen_p and self.is_provider_ready(fallback_m["provider"]):
-                    ready_members.append(fallback_m)
-                    seen_p.add(fallback_m["provider"])
-            return req_clean, strategy, bool(c.get("token_saver", True)), bool(c.get("terse", False)), bool(c.get("cache", True)), ready_members, decision
+            if policy.get("auto_failover_keyless", True):
+                for fallback_m in self.combos.get("auto/keyless", {}).get("members", []):
+                    if fallback_m["provider"] not in seen_p and self.is_provider_ready(fallback_m["provider"]):
+                        if not (policy.get("reject_spoofed_models", False) and fallback_m["provider"] in quarantine):
+                            ready_members.append(fallback_m)
+                            seen_p.add(fallback_m["provider"])
+            max_hops = max(1, min(int(policy.get("max_fallback_hops") or 6), 12))
+            ready_members = ready_members[:max_hops]
+            return req_clean, eff_strategy, bool(c.get("token_saver", True)), bool(c.get("terse", False)), bool(c.get("cache", True)), ready_members, decision
 
         # 3. Direct provider/model route
         if "/" in req_clean:

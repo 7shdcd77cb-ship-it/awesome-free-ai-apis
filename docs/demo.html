@@ -3,23 +3,28 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>iishkoRouter v2.0 & Awesome Free AI APIs — HD Demo (@AlStack)</title>
-  <meta name="description" content="iishkoRouter v2.0 self-hosted free AI gateway & 4,000+ truth-audited free AI APIs with Abuz Score (0-100). Silent monochrome HD demo." />
+  <title>iishkoRouter v3.3 Production &amp; Awesome Free AI APIs — HD Demo (@AlStack)</title>
+  <meta name="description" content="iishkoRouter v3.3 self-hosted free AI gateway with 4-Signal Authenticity Probe, 6 Rotation Modes, 5-Tab Connect Hub &amp; 4,491 truth-audited APIs. Silent 1080p HD demo." />
   <meta property="og:type" content="video.other" />
-  <meta property="og:title" content="iishkoRouter v2.0 + Awesome Free AI & Dev APIs (@AlStack)" />
-  <meta property="og:description" content="Self-hosted $0 AI gateway (7 combos, Token Forge, MCP, auto-failover) + Abuz Score 0–100 catalog + @Iishkorouterbot." />
+  <meta property="og:title" content="iishkoRouter v3.3 Production + Awesome Free AI &amp; Dev APIs (@AlStack)" />
+  <meta property="og:description" content="Self-hosted $0 AI gateway (Authenticity Probe, 6 Rotation Modes, 5-Tab Connect Hub, 10 Power Lab tools, Blood 0.0.30) + 4,491 API catalog." />
   <meta property="og:image" content="https://7shdcd77cb-ship-it.github.io/awesome-free-ai-apis/poster.png" />
   <meta property="og:video" content="https://7shdcd77cb-ship-it.github.io/awesome-free-ai-apis/iishkorouter-demo.mp4" />
   <meta property="og:video:secure_url" content="https://7shdcd77cb-ship-it.github.io/awesome-free-ai-apis/iishkorouter-demo.mp4" />
   <meta property="og:video:type" content="video/mp4" />
-  <meta property="og:video:width" content="1440" />
-  <meta property="og:video:height" content="810" />
+  <meta property="og:video:width" content="1920" />
+  <meta property="og:video:height" content="1080" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <style>
     :root { --bg:#000; --card:#0a0a0c; --line:#27272a; --ink:#fff; --dim:#a1a1aa; }
     * { box-sizing:border-box; margin:0; padding:0; }
     body {
       background:var(--bg); color:var(--ink);
-      font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+      font-family:'Inter',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+      font-feature-settings:"cv02","cv03","cv04","cv11";
+      letter-spacing:-0.011em;
       min-height:100vh; display:flex; flex-direction:column; align-items:center; justify-content:center;
       padding:24px 16px;
     }
@@ -28,7 +33,7 @@
       display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px;
       margin-bottom:14px;
     }
-    .brand { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:13px; color:var(--dim); letter-spacing:.08em; text-transform:uppercase; }
+    .brand { font-family:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace; font-size:13px; color:var(--dim); letter-spacing:.06em; text-transform:uppercase; }
     .brand b { color:var(--ink); }
     .actions { display:flex; flex-wrap:wrap; gap:8px; }
     .btn {
@@ -42,7 +47,7 @@
     .tabs { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px; }
     .tab {
       padding:7px 14px; border-radius:8px; border:1px solid var(--line); background:var(--card);
-      color:var(--dim); font-size:12px; font-weight:600; font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+      color:var(--dim); font-size:12px; font-weight:600; font-family:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
       cursor:pointer; transition:all .15s;
     }
     .tab.active { background:#fff; color:#000; border-color:#fff; }
@@ -53,7 +58,7 @@
     video { display:block; width:100%; height:auto; background:#000; }
     .foot {
       margin-top:14px; display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px;
-      font-size:12px; color:var(--dim); font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+      font-size:12px; color:var(--dim); font-family:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
     }
     .foot a { color:var(--ink); text-decoration:none; border-bottom:1px solid var(--line); }
   </style>
@@ -61,17 +66,16 @@
 <body>
   <div class="wrap">
     <div class="top">
-      <div class="brand"><b>@AlStack (иишко)</b> / iishkoRouter v2.0 · 1440×810 HD · silent</div>
+      <div class="brand"><b>@AlStack (иишко)</b> / iishkoRouter v3.3 · 1920×1080 HD · silent</div>
       <div class="actions">
         <a class="btn primary" href="./index.html">Live Web Explorer</a>
-        <a class="btn" id="dlBtn" href="./iishkorouter-demo.mp4" download="iishkorouter-demo.mp4">Download MP4 (1.1 MB)</a>
-        <a class="btn" href="./iishkorouter-preview.gif">Instant GIF (960 KB)</a>
+        <a class="btn" id="dlBtn" href="./iishkorouter-demo.mp4" download="iishkorouter-demo.mp4">Download HD MP4</a>
         <a class="btn" href="https://t.me/Iishkorouterbot">Bot @Iishkorouterbot</a>
         <a class="btn" href="https://github.com/7shdcd77cb-ship-it/awesome-free-ai-apis">GitHub Repo</a>
       </div>
     </div>
     <div class="tabs">
-      <button class="tab active" data-src="./iishkorouter-demo.mp4" data-name="iishkorouter-demo.mp4">01 · iishkoRouter v2.0 Architecture (12s)</button>
+      <button class="tab active" data-src="./iishkorouter-demo.mp4" data-name="iishkorouter-demo.mp4">01 · iishkoRouter v3.3 Production Showcase (18s)</button>
       <button class="tab" data-src="./alstack-demo.mp4" data-name="alstack-demo.mp4">02 · Full Catalog &amp; Departments Overview (15s)</button>
     </div>
     <div class="player">
@@ -80,7 +84,7 @@
       </video>
     </div>
     <div class="foot">
-      <span>iishkoRouter v2.0 · Abuz Score 0–100 · Top for Abuz 2.0 · Daily Auto-Audit</span>
+      <span>iishkoRouter v3.3 · Authenticity Probe · 6 Rotation Modes · 5-Tab Connect Hub · Blood 0.0.30</span>
       <span>Curated daily by <a href="https://t.me/AlStack">иишко (@AlStack)</a> · <a href="https://t.me/Iishkorouterbot">@Iishkorouterbot</a> · <a href="https://t.me/iishkoai">@iishkoai</a></span>
     </div>
   </div>

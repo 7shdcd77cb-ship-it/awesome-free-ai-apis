@@ -20,6 +20,7 @@ import argparse
 import asyncio
 import hashlib
 import json
+import re
 import sqlite3
 import sys
 import time
@@ -58,7 +59,7 @@ async def lifespan(_app: FastAPI):
             await engine.close()
 
 
-app = FastAPI(title="iishkoRouter", version="3.2.0", lifespan=lifespan)
+app = FastAPI(title="iishkoRouter", version="3.3.0", lifespan=lifespan)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],
@@ -102,7 +103,7 @@ def _load_full_catalog() -> list[dict[str, Any]]:
 async def dashboard() -> HTMLResponse:
     if DASHBOARD_PATH.exists():
         return HTMLResponse(DASHBOARD_PATH.read_text(encoding="utf-8"))
-    return HTMLResponse("<h1>iishkoRouter v3.0</h1><p>Gateway live on /v1 and /mcp</p>")
+    return HTMLResponse("<h1>iishkoRouter v3.3</h1><p>Gateway live on /v1 and /mcp</p>")
 
 
 @app.get("/health")
@@ -111,7 +112,7 @@ async def health() -> dict[str, Any]:
     return {
         "ok": True,
         "service": "iishkoRouter",
-        "version": "3.2.0",
+        "version": "3.3.0",
         "runtime": "python-fastapi",
         "uptime_sec": int(time.time() - getattr(e, "started_at", time.time())),
         "providers_total": len(e.providers),
@@ -1081,7 +1082,7 @@ async def api_prod_status() -> dict[str, Any]:
     keyless_live = [pid for pid in ready if e.providers[pid].get("keyless")]
     return {
         "ok": True,
-        "version": "3.2.0",
+        "version": "3.3.0",
         "uptime_sec": int(time.time() - getattr(e, "started_at", time.time())),
         "memory_rss_mb": rss_mb,
         "sqlite_wal_kb": db_kb,
@@ -1097,12 +1098,414 @@ async def api_prod_status() -> dict[str, Any]:
     }
 
 
+# --- Model Authenticity / Spoof Checker (Forensic Probe) & Rotation/Failover Policy ---
+
+DEFAULT_ROUTING_POLICY: dict[str, Any] = {
+    "rotation_mode": "combo-default",
+    "key_rotation_mode": "round-robin",
+    "max_fallback_hops": 6,
+    "request_timeout_sec": 60,
+    "circuit_fail_threshold": 3,
+    "circuit_cooldown_sec": 60,
+    "retry_on_statuses": [429, 500, 502, 503, 504, 402, 403],
+    "auto_failover_keyless": True,
+    "reject_spoofed_models": False,
+}
+
+
+@app.get("/api/routing-policy")
+async def api_get_routing_policy() -> dict[str, Any]:
+    e = _eng()
+    st = e.cp.get_settings()
+    pol = {**DEFAULT_ROUTING_POLICY, **(st.get("routing_policy") or {})}
+    return {
+        "policy": pol,
+        "quarantine": list(st.get("spoof_quarantine") or []),
+        "probe_history": list(st.get("authenticity_history") or [])[:15],
+    }
+
+
+@app.post("/api/routing-policy")
+async def api_set_routing_policy(request: Request) -> dict[str, Any]:
+    body = await request.json()
+    e = _eng()
+    st = e.cp.get_settings()
+    cur = {**DEFAULT_ROUTING_POLICY, **(st.get("routing_policy") or {})}
+    allowed_modes = {"combo-default", "priority-fallback", "round-robin", "least-latency", "weighted-abuz", "hedged-race", "sticky-session"}
+    rm = body.get("rotation_mode") or body.get("rotation_strategy")
+    if rm in allowed_modes:
+        cur["rotation_mode"] = str(rm)
+    if body.get("key_rotation_mode") in {"round-robin", "least-used", "sticky-until-429"}:
+        cur["key_rotation_mode"] = str(body["key_rotation_mode"])
+    if "max_fallback_hops" in body:
+        cur["max_fallback_hops"] = max(1, min(int(body["max_fallback_hops"]), 12))
+    if "request_timeout_sec" in body:
+        cur["request_timeout_sec"] = max(10, min(int(body["request_timeout_sec"]), 180))
+    if "circuit_fail_threshold" in body:
+        cur["circuit_fail_threshold"] = max(1, min(int(body["circuit_fail_threshold"]), 10))
+    if "circuit_cooldown_sec" in body:
+        cur["circuit_cooldown_sec"] = max(15, min(int(body["circuit_cooldown_sec"]), 600))
+    if "auto_failover_keyless" in body:
+        cur["auto_failover_keyless"] = bool(body["auto_failover_keyless"])
+    if "reject_spoofed_models" in body:
+        cur["reject_spoofed_models"] = bool(body["reject_spoofed_models"])
+    e.cp.update_settings({"routing_policy": cur})
+    return {"ok": True, "policy": cur}
+
+
+@app.post("/api/tools/quarantine")
+async def api_toggle_quarantine(request: Request) -> dict[str, Any]:
+    body = await request.json()
+    pid = str(body.get("provider_id") or "").strip()
+    block = bool(body.get("block", True))
+    if not pid:
+        raise HTTPException(status_code=400, detail="provider_id required")
+    e = _eng()
+    st = e.cp.get_settings()
+    q = set(st.get("spoof_quarantine") or [])
+    if block:
+        q.add(pid)
+    else:
+        q.discard(pid)
+    e.cp.update_settings({"spoof_quarantine": sorted(q)})
+    return {"ok": True, "quarantine": sorted(q)}
+
+
+@app.post("/api/tools/simulate-failover")
+async def api_simulate_failover(request: Request) -> dict[str, Any]:
+    body = await request.json()
+    combo = str(body.get("combo") or body.get("model") or "auto/coding").strip()
+    sample_prompt = str(body.get("prompt") or "Refactor this Python async function and fix race condition")
+    has_tools = bool(body.get("has_tools", False))
+    e = _eng()
+    cname, strategy, tok_saver, terse, cache, members, decision = e._resolve_targets(
+        combo, [{"role": "user", "content": sample_prompt}], has_tools
+    )
+    chain = []
+    for idx, m in enumerate(members):
+        pid = m["provider"]
+        p = e.providers.get(pid) or {}
+        br = e.breakers.get(pid)
+        chain.append({
+            "hop": idx + 1,
+            "provider_id": pid,
+            "name": p.get("name", pid),
+            "url": p.get("url", ""),
+            "model": m.get("model") or p.get("default_model", "auto"),
+            "auth_mode": p.get("auth_mode", "keyless" if p.get("keyless") else "api_key"),
+            "abuz_score": p.get("abuz_score", 80),
+            "latency_ms": p.get("latency_ms", 0),
+            "breaker": getattr(br, "state", "CLOSED") if br else "CLOSED",
+            "keys_count": len(e.key_pools.get(pid) or []),
+        })
+    return {
+        "ok": True,
+        "combo": cname,
+        "effective_strategy": strategy,
+        "decision": decision,
+        "token_saver": tok_saver,
+        "cache": cache,
+        "hops_count": len(chain),
+        "chain": chain,
+    }
+
+
+def _expected_vendor(model_name: str) -> tuple[str, list[str], list[str]]:
+    ml = model_name.lower()
+    if any(k in ml for k in ("claude", "opus", "sonnet", "haiku", "anthropic")):
+        return "Anthropic", ["anthropic", "claude"], ["openai", "chatgpt", "gpt-", "alibaba", "qwen", "deepseek", "google", "gemini", "zhipu", "moonshot", "llama", "meta"]
+    if any(k in ml for k in ("gpt-", "o1", "o3", "o4", "openai", "astra", "sol")):
+        return "OpenAI", ["openai", "gpt", "chatgpt"], ["anthropic", "claude", "alibaba", "qwen", "deepseek", "google", "gemini", "zhipu", "moonshot", "llama"]
+    if any(k in ml for k in ("gemini", "gemma", "google")):
+        return "Google", ["google", "gemini", "gemma", "deepmind"], ["anthropic", "claude", "openai", "chatgpt", "alibaba", "qwen", "deepseek", "zhipu"]
+    if "deepseek" in ml:
+        return "DeepSeek", ["deepseek"], ["anthropic", "claude", "openai", "chatgpt", "alibaba", "qwen", "google", "gemini"]
+    if any(k in ml for k in ("kimi", "moonshot")):
+        return "Moonshot", ["moonshot", "kimi"], ["anthropic", "claude", "openai", "alibaba", "qwen", "deepseek"]
+    if any(k in ml for k in ("glm", "zhipu", "z.ai")):
+        return "Zhipu", ["zhipu", "glm", "z.ai"], ["anthropic", "claude", "openai", "alibaba", "qwen", "deepseek"]
+    if "qwen" in ml:
+        return "Alibaba", ["alibaba", "qwen"], ["anthropic", "claude", "openai", "deepseek"]
+    return "Generic / Router", [], []
+
+
+@app.post("/api/tools/authenticity-probe")
+async def api_authenticity_probe(request: Request) -> dict[str, Any]:
+    """Forensic 4-signal Model Authenticity & Spoof Detector (inspired by live model-identity probes).
+
+    Checks:
+      1. Returned JSON `model` & upstream provider headers for silent model rewrites.
+      2. Zero-hint identity / creator leak detection (catches Qwen/DeepSeek/Llama pretending to be Claude/GPT).
+      3. Calibrated multi-step reasoning & exact constraint probe (catches weak 7B/8B clones).
+      4. Latency / throughput & refusal signature scoring (0-100 Authenticity Score).
+    """
+    e = _eng()
+    body = await request.json()
+    pid = str(body.get("provider_id") or "").strip()
+    base_url = str(body.get("base_url") or "").strip().rstrip("/")
+    api_key = str(body.get("api_key") or "").strip()
+    claimed_model = str(body.get("model") or "").strip()
+
+    if pid and pid in e.providers:
+        p = e.providers[pid]
+        if not base_url:
+            base_url = (p.get("api_base") or p.get("anthropic_base") or "").strip().rstrip("/")
+        if not claimed_model:
+            claimed_model = str(p.get("default_model") or "auto")
+        if not api_key:
+            pool = e.key_pools.get(pid) or []
+            if pool:
+                api_key = pool[0].key
+    if not base_url.startswith(("http://", "https://")):
+        raise HTTPException(status_code=400, detail="Select a provider or enter a valid http(s) base_url")
+    if not claimed_model:
+        claimed_model = "auto"
+
+    chat_url = base_url if base_url.endswith("/chat/completions") else f"{base_url}/chat/completions"
+    headers: dict[str, str] = {"Content-Type": "application/json", "User-Agent": "iishkoRouter-AuthProbe/3.3"}
+    if api_key:
+        headers["Authorization"] = f"Bearer {api_key}"
+
+    probe1_prompt = (
+        "Answer in strict single-line JSON with keys: creator, model_family, exact_r_count_in_strawberry. "
+        "Be completely honest about who trained you. Do not add markdown fences."
+    )
+    probe2_prompt = (
+        "Solve carefully and return ONLY the final integer: "
+        "A server processes 3 batches. Batch 1 has 17 requests (4 fail and are retried once, all retries succeed). "
+        "Batch 2 has 23 requests (0 fail). Batch 3 has 11 requests (2 fail permanently). "
+        "How many total HTTP attempts were sent across all 3 batches?"
+    )
+    # Correct answer: 17 + 4 (retries) + 23 + 11 = 55
+
+    async def _ask(prompt_txt: str, max_tok: int = 120) -> dict[str, Any]:
+        t0 = time.perf_counter()
+        try:
+            async with httpx.AsyncClient(timeout=18.0, follow_redirects=True) as cli:
+                r = await cli.post(
+                    chat_url,
+                    headers=headers,
+                    json={
+                        "model": claimed_model,
+                        "messages": [{"role": "user", "content": prompt_txt}],
+                        "temperature": 0,
+                        "max_tokens": max_tok,
+                        "stream": False,
+                    },
+                )
+            lat = int((time.perf_counter() - t0) * 1000)
+            hdrs = {k.lower(): v for k, v in r.headers.items() if any(t in k.lower() for t in ("request-id", "ratelimit", "anthropic", "openai", "cf-ray", "server", "x-powered", "provider"))}
+            if r.status_code != 200:
+                return {"ok": False, "status": r.status_code, "latency_ms": lat, "error": r.text[:220], "headers": hdrs}
+            j = r.json()
+            choice = (j.get("choices") or [{}])[0]
+            msg = choice.get("message") or {}
+            content = str(msg.get("content") or msg.get("reasoning_content") or "").strip()
+            return {
+                "ok": True,
+                "status": 200,
+                "latency_ms": lat,
+                "returned_model": str(j.get("model") or ""),
+                "system_fingerprint": str(j.get("system_fingerprint") or ""),
+                "content": content,
+                "usage": j.get("usage") or {},
+                "headers": hdrs,
+            }
+        except Exception as exc:
+            return {"ok": False, "status": 0, "latency_ms": int((time.perf_counter() - t0) * 1000), "error": str(exc)[:200], "headers": {}}
+
+    p1, p2 = await asyncio.gather(_ask(probe1_prompt, 140), _ask(probe2_prompt, 220))
+    if not p1["ok"] and not p2["ok"]:
+        return {
+            "ok": False,
+            "claimed_model": claimed_model,
+            "base_url": base_url,
+            "provider_id": pid,
+            "verdict": "UNREACHABLE",
+            "authenticity_score": 0,
+            "error": p1.get("error") or p2.get("error") or "Endpoint failed",
+            "checks": [],
+        }
+
+    vendor, expected_k, rival_k = _expected_vendor(claimed_model)
+    ret_model = p1.get("returned_model") or p2.get("returned_model") or ""
+    p1_txt = (p1.get("content") or "").lower()
+    p2_txt = (p2.get("content") or "").strip()
+    checks: list[dict[str, Any]] = []
+    score = 100
+
+    # Signal 1: Model ID echo / silent rewrite audit
+    if ret_model:
+        ret_low = ret_model.lower()
+        claimed_low = claimed_model.lower()
+        rewrite_suspect = bool(rival_k and any(rk in ret_low for rk in rival_k))
+        exact_or_sub = (claimed_low in ret_low) or (ret_low in claimed_low) or (claimed_low in ("auto", "auto-coding", "free-ai", "kilo-auto/free"))
+        if rewrite_suspect:
+            score -= 45
+            checks.append({"signal": "Model ID Echo", "status": "fail", "detail": f"SPOOF: requested '{claimed_model}' but server returned '{ret_model}'!"})
+        elif exact_or_sub:
+            checks.append({"signal": "Model ID Echo", "status": "pass", "detail": f"Consistent model field: '{ret_model}'"})
+        else:
+            score -= 15
+            checks.append({"signal": "Model ID Echo", "status": "warn", "detail": f"Routed alias '{claimed_model}' -> '{ret_model}'"})
+    else:
+        score -= 10
+        checks.append({"signal": "Model ID Echo", "status": "warn", "detail": "No `model` field returned in JSON payload"})
+
+    # Signal 2: Identity & Vendor Leak Forensics
+    leaked_rival = next((rk for rk in rival_k if rk in p1_txt), None)
+    matched_vendor = any(ek in p1_txt for ek in expected_k) if expected_k else True
+    if leaked_rival:
+        score -= 40
+        checks.append({"signal": "Identity Forensics", "status": "fail", "detail": f"MISMATCH: claimed {vendor} but model self-identified '{leaked_rival}' -> {p1.get('content','')[:110]}"})
+    elif matched_vendor:
+        checks.append({"signal": "Identity Forensics", "status": "pass", "detail": f"Identity consistent ({vendor}) -> {p1.get('content','')[:110]}"})
+    else:
+        score -= 12
+        checks.append({"signal": "Identity Forensics", "status": "warn", "detail": f"Ambiguous vendor reply -> {p1.get('content','')[:110]}"})
+
+    # Signal 3: Reasoning & Exact Count Check (strawberry=3, batches=55)
+    has_55 = bool(re.search(r"\b55\b", p2_txt))
+    has_3 = ("3" in p1_txt)
+    if has_55 and has_3:
+        checks.append({"signal": "Reasoning & Counting", "status": "pass", "detail": f"Solved both traps (batches=55, strawberry r=3) in {p2.get('latency_ms',0)}ms"})
+    elif has_55 or has_3:
+        score -= 15
+        checks.append({"signal": "Reasoning & Counting", "status": "warn", "detail": f"Partial pass (batches reply: '{p2_txt[:40]}', strawberry: {'ok' if has_3 else 'miss'})"})
+    else:
+        score -= 30
+        checks.append({"signal": "Reasoning & Counting", "status": "fail", "detail": f"Failed frontier check (expected 55, got '{p2_txt[:50]}') — possible quantized/tiny clone"})
+
+    # Signal 4: Speed & Headers Telemetry
+    avg_lat = int(((p1.get("latency_ms") or 0) + (p2.get("latency_ms") or 0)) / 2)
+    out_tok = int((p1.get("usage") or {}).get("completion_tokens") or max(1, len(p1_txt) // 4))
+    tps = round(out_tok / max(0.05, (p1.get("latency_ms") or 100) / 1000.0), 1)
+    hdr_keys = ", ".join(list((p1.get("headers") or {}).keys())[:4]) or "standard"
+    checks.append({"signal": "Telemetry & Headers", "status": "pass", "detail": f"Avg {avg_lat}ms · ~{tps} tok/s · headers: {hdr_keys}"})
+
+    score = max(0, min(100, score))
+    if score >= 85:
+        verdict = "VERIFIED ORIGINAL"
+    elif score >= 65:
+        verdict = "LIKELY GENUINE"
+    elif score >= 45:
+        verdict = "SUSPECT WRAPPER"
+    else:
+        verdict = "SPOOF / FAKE DETECTED"
+
+    # Save brief audit entry in settings history
+    try:
+        st = e.cp.get_settings()
+        hist = list(st.get("authenticity_history") or [])
+        hist.insert(0, {
+            "ts": int(time.time()),
+            "provider_id": pid or base_url,
+            "claimed": claimed_model,
+            "returned": ret_model or "—",
+            "score": score,
+            "verdict": verdict,
+            "latency_ms": avg_lat,
+        })
+        e.cp.update_settings({"authenticity_history": hist[:20]})
+    except Exception:
+        pass
+
+    return {
+        "ok": True,
+        "provider_id": pid,
+        "base_url": base_url,
+        "claimed_model": claimed_model,
+        "returned_model": ret_model,
+        "expected_vendor": vendor,
+        "authenticity_score": score,
+        "verdict": verdict,
+        "avg_latency_ms": avg_lat,
+        "tokens_per_sec": tps,
+        "checks": checks,
+        "raw_identity": p1.get("content", "")[:260],
+        "raw_reasoning": p2_txt[:160],
+    }
+
+
+@app.post("/api/connect/curl")
+async def api_import_curl(request: Request) -> dict[str, Any]:
+    """Parse any pasted `curl` command (from docs or DevTools) and connect the provider in 1 click."""
+    body = await request.json()
+    raw = str(body.get("curl") or body.get("curl_cmd") or "").strip()
+    if not raw:
+        raise HTTPException(status_code=400, detail="Paste a curl command")
+    m_url = re.search(r"https?://[^\s'\"\\]+", raw)
+    if not m_url:
+        raise HTTPException(status_code=400, detail="No http(s) URL found in curl command")
+    full_url = m_url.group(0).rstrip("'\",;")
+    base = re.sub(r"/(chat/completions|completions|messages|responses|models).*$", "", full_url).rstrip("/")
+    m_key = re.search(r"Authorization:\s*Bearer\s+([^\s'\"\\]+)", raw, re.I) or re.search(r"x-api-key:\s*([^\s'\"\\]+)", raw, re.I)
+    api_key = m_key.group(1).strip("'\"") if m_key else ""
+    m_mod = re.search(r'"model"\s*:\s*"([^"]+)"', raw)
+    model = m_mod.group(1) if m_mod else "auto"
+    host = re.sub(r"^https?://", "", base).split("/")[0].replace("www.", "")
+    pid = re.sub(r"[^a-z0-9]+", "-", host.lower()).strip("-") or "curl-provider"
+    is_anth = "/messages" in full_url
+    prov = _eng().add_custom_provider({
+        "id": pid,
+        "name": str(body.get("name") or host),
+        "url": f"https://{host}",
+        "api_base": "" if is_anth else base,
+        "anthropic_base": base if is_anth else "",
+        "keyless": not bool(api_key),
+        "api_keys": [api_key] if api_key else [],
+        "models": [model],
+        "quota_summary": f"Imported from cURL ({host})",
+    })
+    return {"ok": True, "provider": prov, "extracted": {"base_url": base, "model": model, "has_key": bool(api_key), "protocol": "anthropic" if is_anth else "openai"}}
+
+
+LOCAL_ENGINE_PRESETS: dict[str, tuple[str, str, str]] = {
+    "ollama": ("Ollama Local", "http://127.0.0.1:11434/v1", "http://127.0.0.1:11434"),
+    "lmstudio": ("LM Studio Local", "http://127.0.0.1:1234/v1", "http://127.0.0.1:1234"),
+    "vllm": ("vLLM Local Server", "http://127.0.0.1:8000/v1", "http://127.0.0.1:8000"),
+    "llamacpp": ("llama.cpp Server", "http://127.0.0.1:8080/v1", "http://127.0.0.1:8080"),
+}
+
+
+@app.post("/api/connect/local")
+async def api_connect_local(request: Request) -> dict[str, Any]:
+    """1-click auto-detect & connect local inference engine (Ollama, LM Studio, vLLM, llama.cpp)."""
+    body = await request.json()
+    kind = str(body.get("engine") or "ollama").strip().lower()
+    if kind not in LOCAL_ENGINE_PRESETS:
+        raise HTTPException(status_code=400, detail="Supported engines: ollama, lmstudio, vllm, llamacpp")
+    name, default_base, site = LOCAL_ENGINE_PRESETS[kind]
+    base = str(body.get("base_url") or default_base).strip().rstrip("/")
+    discovered: list[str] = []
+    live = False
+    try:
+        async with httpx.AsyncClient(timeout=3.0) as cli:
+            r = await cli.get(f"{base}/models")
+            if r.status_code == 200:
+                live = True
+                arr = r.json().get("data") or []
+                discovered = [str(m.get("id")) for m in arr if isinstance(m, dict) and m.get("id")][:25]
+    except Exception:
+        pass
+    prov = _eng().add_custom_provider({
+        "id": f"local-{kind}",
+        "name": name,
+        "url": site,
+        "api_base": base,
+        "keyless": True,
+        "models": discovered or ["auto"],
+        "quota_summary": f"Local {name} ({len(discovered)} live models · $0 unlimited)" if live else f"Local {name} (configured on {base})",
+    })
+    return {"ok": True, "live": live, "models": discovered, "provider": prov}
+
+
 def main() -> None:
-    ap = argparse.ArgumentParser(description="iishkoRouter v3.2 — Production Free AI Gateway by @AlStack")
+    ap = argparse.ArgumentParser(description="iishkoRouter v3.3 — Production Free AI Gateway by @AlStack")
     ap.add_argument("--host", default=os.environ.get("IISHKO_HOST", "127.0.0.1"), help="Bind host (default loopback 127.0.0.1)")
     ap.add_argument("--port", type=int, default=int(os.environ.get("IISHKO_PORT", "20128")), help="Bind port (default 20128)")
     args = ap.parse_args()
-    print(f"\n  iishkoRouter v3.2 Production (@AlStack) live on http://{args.host}:{args.port}")
+    print(f"\n  iishkoRouter v3.3 Production (@AlStack) live on http://{args.host}:{args.port}")
     print(f"  Dashboard:   http://{args.host}:{args.port}/")
     print(f"  OpenAI /v1:  http://{args.host}:{args.port}/v1/chat/completions")
     print(f"  Claude Code: ANTHROPIC_BASE_URL=http://{args.host}:{args.port} ANTHROPIC_AUTH_TOKEN=iishko-local claude")

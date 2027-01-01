@@ -35,6 +35,11 @@ DEFAULT_SETTINGS: dict[str, Any] = {
     "max_output_tokens": 0,
     "max_concurrency_per_key": 6,
     "headroom_url": "",
+    "routing_policy": {},
+    "spoof_quarantine": [],
+    "authenticity_history": [],
+    "prompt_library": [],
+    "webhooks": [],
 }
 
 WEB_COOKIE_PROVIDERS: list[dict[str, Any]] = [
