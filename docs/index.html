@@ -541,7 +541,7 @@ function siteLogoHtml(name,url){
   }catch(_){}
   const mon=esc(((name||'AI').replace(/[^A-Za-zА-Яа-я0-9 ]/g,' ').trim().split(/\s+/).slice(0,2).map(x=>x[0]).join('')||'AI').toUpperCase());
   if(ghOwner){
-    const src=`https://github.com/${encodeURIComponent(ghOwner)}.png?size=64`;
+    const src=`https://avatars.githubusercontent.com/${encodeURIComponent(ghOwner)}?s=64`;
     return `<span class="logo-sm"><img src="${src}" alt="" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span style="display:none">${mon}</span></span>`;
   }
   if(!host)return `<span class="logo-sm"><span>${mon}</span></span>`;

@@ -1003,7 +1003,7 @@ function providerLogoHtml(p){
     try{
       const owner = new URL(rawUrl).pathname.split('/').filter(Boolean)[0];
       if(owner){
-        const av = `https://github.com/${encodeURIComponent(owner)}.png?size=64`;
+        const av = `https://avatars.githubusercontent.com/${encodeURIComponent(owner)}?s=64`;
         return `<div class="logo-box light-pad"><img src="${av}" alt="" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.remove('light-pad');this.nextElementSibling.style.display='grid'"><span class="logo-fb" style="display:none">${mon}</span></div>`;
       }
     }catch(_){}
