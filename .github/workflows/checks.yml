@@ -26,7 +26,7 @@ jobs:
       - name: Syntax-check Python scripts and examples
         run: python3 -m py_compile scripts/*.py examples/python/*.py
 
-  live-flagship-probe:
+  live-truth-audit:
     if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     steps:
@@ -34,5 +34,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Probe flagship endpoints
-        run: python3 scripts/verify_links.py --flagships-only
+      - name: Install httpx
+        run: pip install httpx
+      - name: Run anti-BS live truth audit on flagships
+        run: python3 scripts/truth_audit.py --flagships-only --workers 30 --write-report --strict --max-failures 5

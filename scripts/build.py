@@ -59,13 +59,13 @@ DEPARTMENTS: list[tuple[str, str, str, str, list[tuple[str, str, str, str]]]] = 
     ),
     (
         "03-coding-agents-ide",
-        "💻 Coding Agents, CLIs & AI IDEs",
-        "💻 Кодинг-агенты, CLI и AI-IDE",
-        "Terminal coding agents, AI code editors, full-stack vibe-coding builders, and automated PR security/review bots.",
+        "💻 Coding Agents, AI Coworkers, CLIs & IDEs",
+        "💻 Кодинг-агенты, AI-сотрудники (типа Viktor), CLI и IDE",
+        "Autonomous cloud-computer AI coworkers ($50–$100 free credits), terminal coding agents, AI IDEs, app builders & PR review bots.",
         [
             ("cli-and-terminal", "Terminal & CLI Coding Agents", "Терминальные и CLI кодинг-агенты", "Autonomous coding agents running straight in your terminal with free daily/monthly quotas."),
             ("ides-and-editors", "AI IDEs, Editors & Autocomplete Extensions", "AI-IDE, редакторы и плагины автодополнения", "AI-native editors and VS Code / JetBrains extensions with permanent free tiers."),
-            ("app-builders-and-review", "App Builders, PR Review & Security Bots", "Билдеры приложений, AI-ревью PR и AppSec", "Full-stack app generators, AI code review tools, and workflow automation builders."),
+            ("app-builders-and-review", "AI Coworkers, App Builders & PR Review", "AI-сотрудники (типа Viktor), билдеры и PR-ревью", "Autonomous AI coworkers with cloud computers (Viktor, Lindy, Manus, Dust, Tasklet), full-stack app generators & PR review bots."),
         ],
     ),
     (
@@ -446,7 +446,8 @@ def build_readme_en(providers: list[dict[str, Any]], graveyard: list[dict[str, s
 [![Parsing & SERP](https://img.shields.io/badge/parsing_%26_SERP-{n_parsing:,}-06B6D4?style=flat-square)](departments/02-parsing-scraping-search/README.md)
 [![Keyless](https://img.shields.io/badge/keyless_$0-{n_keyless:,}-06B6D4?style=flat-square)](providers/keyless.md)
 [![Claude Code](https://img.shields.io/badge/Claude_Code-{n_anth}-D97757?style=flat-square)](providers/anthropic-compatible.md)
-[![Last Verified](https://img.shields.io/badge/verified-{verified_at.replace('-', '--')}-0F766E?style=flat-square)](CHANGELOG.md)
+[![Last Verified](https://img.shields.io/badge/verified-{verified_at.replace('-', '--')}-0F766E?style=flat-square)](VERIFICATION.md)
+[![Truth Audit](https://img.shields.io/badge/anti--BS_audit-VERIFICATION.md-10B981?style=flat-square)](VERIFICATION.md)
 [![Checks](https://img.shields.io/github/actions/workflow/status/{REPO_SLUG}/checks.yml?branch=main&style=flat-square&label=checks&logo=github)]({REPO_URL}/actions/workflows/checks.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-1E293B?style=flat-square)](LICENSE)
 
@@ -457,9 +458,9 @@ def build_readme_en(providers: list[dict[str, Any]], graveyard: list[dict[str, s
 **[📂 9 Departments](#-9-departments--full-directory)** &nbsp;·&nbsp;
 **[🔎 Parsing & SERP ({n_parsing})](departments/02-parsing-scraping-search/README.md)** &nbsp;·&nbsp;
 **[🔑 Flagships ({n_flag})](providers/README.md)** &nbsp;·&nbsp;
+**[✅ Truth Audit](VERIFICATION.md)** &nbsp;·&nbsp;
 **[🔓 Keyless ({n_keyless})](providers/keyless.md)** &nbsp;·&nbsp;
 **[🤖 Claude Code](guides/claude-code-with-free-models.md)** &nbsp;·&nbsp;
-**[🔁 Failover](guides/failover-and-rate-limits.md)** &nbsp;·&nbsp;
 **[💻 Local & OSS](departments/09-local-and-selfhosted-oss/README.md)** &nbsp;·&nbsp;
 **[🪦 Graveyard](changelog/graveyard.md)**
 
@@ -549,6 +550,7 @@ Full setup including LiteLLM bridge, OSS grants & offline mode: **[guides/claude
 |---|---|
 | [🚀 Quickstart](guides/quickstart.md) | First free API call in 2 minutes (curl, Python, Node.js) |
 | [🔎 Parsing & Scraping Playbook](guides/parsing-and-scraping-stack.md) | 5-layer `$0` search, anti-bot scraping, OCR, social & proxy architecture |
+| [🧑‍💻 Autonomous AI Coworkers (Viktor-Style)](guides/autonomous-ai-coworkers.md) | `$100` no-card credit bundles & cloud-computer AI employees (Viktor, Dash, Appy, Tray, Siteglade) |
 | [🤖 Claude Code with Free Models](guides/claude-code-with-free-models.md) | Native `/v1/messages` endpoints, LiteLLM proxy & official grants |
 | [🛠️ Coding Tools Setup](guides/coding-tools.md) | Ready configs for OpenCode, Cline, Cursor, Codex CLI & Aider |
 | [🔁 Failover & Rate Limits](guides/failover-and-rate-limits.md) | Multi-layer rotation strategy to eliminate HTTP 429 stalls |
@@ -634,7 +636,8 @@ def build_readme_ru(providers: list[dict[str, Any]], graveyard: list[dict[str, s
 [![Parsing](https://img.shields.io/badge/парсинг_и_SERP-{n_parsing:,}-06B6D4?style=flat-square)](departments/02-parsing-scraping-search/README.md)
 [![Keyless](https://img.shields.io/badge/без_ключа_$0-{n_keyless:,}-06B6D4?style=flat-square)](providers/keyless.md)
 [![Claude Code](https://img.shields.io/badge/Claude_Code-{n_anth}-D97757?style=flat-square)](providers/anthropic-compatible.md)
-[![Verified](https://img.shields.io/badge/проверено-{verified_at.replace('-', '--')}-0F766E?style=flat-square)](CHANGELOG.md)
+[![Verified](https://img.shields.io/badge/проверено-{verified_at.replace('-', '--')}-0F766E?style=flat-square)](VERIFICATION.md)
+[![Truth Audit](https://img.shields.io/badge/анти--фейк_аудит-VERIFICATION.md-10B981?style=flat-square)](VERIFICATION.md)
 
 [![Канал @AlStack](https://img.shields.io/badge/Telegram-@AlStack_(иишко)-26A5E4?style=for-the-badge&logo=telegram&logoColor=white)](https://t.me/AlStack)
 [![Бот @iishkoai](https://img.shields.io/badge/Бесплатное_API-@iishkoai-10B981?style=for-the-badge&logo=telegram&logoColor=white)](https://t.me/iishkoai)
@@ -643,6 +646,7 @@ def build_readme_ru(providers: list[dict[str, Any]], graveyard: list[dict[str, s
 **[📂 9 отделов](#-9-отделов--полный-каталог)** &nbsp;·&nbsp;
 **[🔎 Парсинг и скрапинг ({n_parsing})](departments/02-parsing-scraping-search/README.md)** &nbsp;·&nbsp;
 **[🔑 Флагманы ({n_flag})](providers/README.md)** &nbsp;·&nbsp;
+**[✅ Аудит ссылок](VERIFICATION.md)** &nbsp;·&nbsp;
 **[🔓 Без ключа ({n_keyless})](providers/keyless.md)** &nbsp;·&nbsp;
 **[🤖 Claude Code](guides/claude-code-with-free-models.md)** &nbsp;·&nbsp;
 **[💻 Local и OSS](departments/09-local-and-selfhosted-oss/README.md)** &nbsp;·&nbsp;
@@ -660,9 +664,10 @@ def build_readme_ru(providers: list[dict[str, Any]], graveyard: list[dict[str, s
 
 - 🔑 **`{n_total:,}` живых сервисов** — **`{n_nocard:,}` без карты**, **`{n_keyless:,}` keyless (вообще без регистрации и ключа)**.
 - 🔎 **Прокачанный отдел парсинга (`{n_parsing}` живых API):** AI-поиск, SERP, антибот-скраперы, headless-браузеры, OCR/PDF, парсинг соцсетей/новостей/вакансий/транскриптов, бесплатные прокси, DNS/WHOIS и GeoIP + [`Гайд по парсингу за $0`](guides/parsing-and-scraping-stack.md) и готовый скрипт [`free_web_scraper.py`](examples/python/free_web_scraper.py).
+- 🧑‍💻 **Автономные AI-сотрудники (типа Viktor):** `$100` стартовых кредитов без карты и облачные ПК для агентов (Viktor, Dash, Appy.AI, Tray.ai, Siteglade, OpenAssistant, Archeus, Simular, Dexto) → [`Гайд по AI-сотрудникам`](guides/autonomous-ai-coworkers.md).
 - ⭐ **`{n_flag}` карточек флагманов** с точными Base URL, моделями, лимитами и кодом (`curl`, Python, Claude Code).
 - 🤖 **`{n_anth}` провайдеров с нативным Anthropic API** — втыкаются напрямую в **Claude Code**.
-- 🧹 **Жёсткая проверка ({verified_at}):** каждый URL прошёл живой HTTP-чекер. Мёртвые сайты, парковки, платные без триала, рефки и китайские QQ/Linux.do-релеи с тихим белым списком почт вычищены и честно вынесены на [кладбище](changelog/graveyard.md).
+- ✅ **Анти-фейк валидатор (`scripts/truth_audit.py`):** каждый URL проверен живым проходом с детектом парковок, закрытых free-тарифов, живых `/v1/models` и QQ/Linux.do-ловушек → полный отчёт в [`VERIFICATION.md`](VERIFICATION.md), а всё мёртвое вынесено на [кладбище](changelog/graveyard.md).
 - 📦 **Удобно агентам:** полные JSON/CSV (`data/catalog.json`, `data/by_department/*.json`, `data/catalog.csv`) и `llms.txt`.
 
 ---
@@ -841,11 +846,15 @@ def main() -> None:
     CL_DIR.mkdir(parents=True, exist_ok=True)
     (CL_DIR / "graveyard.md").write_text(build_graveyard_md(graveyard, verified_at), encoding="utf-8")
     (ROOT / "CHANGELOG.md").write_text(
-        f"# Changelog\n\n## v2.0.0 — {verified_at}\n\n"
+        f"# Changelog\n\n## v3.0.0 — {verified_at}\n\n"
+        f"- **Anti-BS Live Truth Validator (`scripts/truth_audit.py` + [`VERIFICATION.md`](VERIFICATION.md)):** Multi-layer live audit across every catalog URL with parked-domain detection, sunset/free-tier-ended scanning, live OpenAI `/v1/models` probing, NewAPI QQ/invite/closed-registration trap detection, and automatic dead-link quarantine into [`changelog/graveyard.md`](changelog/graveyard.md).\n"
+        f"- **Expanded to `{len(providers):,}` live truth-audited APIs** (`{sum(not p.get('card_required', False) for p in providers):,}` no-card, `{sum(p.get('signup') == 'no_account' for p in providers):,}` keyless, `{len(by_dept['02-parsing-scraping-search']):,}` in Parsing & Scraping, `{len(by_dept['01-llm-inference']):,}` in LLM Inference, `{len(by_dept['03-coding-agents-ide']):,}` in Coding Agents & AI Coworkers).\n"
+        f"- **Viktor-Style Autonomous AI Coworkers Expansion:** Added 55+ live-verified cloud-computer AI coworker platforms (`$100` no-card credit bundles & permanent tiers) plus [`guides/autonomous-ai-coworkers.md`](guides/autonomous-ai-coworkers.md).\n"
+        f"- **Continuous Auto-Sync Pipeline (`scripts/sync_from_parser.py`):** Upstream verified discoveries are live-audited via `truth_audit.py`, deduplicated, rebuilt, and synced automatically.\n"
+        f"- **{len(flagships)} flagship setup cards**, bilingual `README.md` + `README.ru.md`, refreshed banners, and strict hygiene checks.\n\n"
+        f"## v2.0.0 — {verified_at}\n\n"
         f"- **9-Department Folder Restructure (`departments/01-..` to `09-..`)** across **29 focused sub-catalogs** + per-department JSON exports under `data/by_department/`.\n"
-        f"- **Expanded to `{len(providers):,}` live HTTP-verified** free AI APIs, web scrapers, SERP, OCR, OSINT, coding agents, sandboxes, free VPS/GPU, backend infra, public datasets, and OSS self-hosted tools.\n"
-        f"- **Supercharged Parsing Department (`{len(by_dept['02-parsing-scraping-search']):,}` entries)** + new [`guides/parsing-and-scraping-stack.md`](guides/parsing-and-scraping-stack.md) and [`examples/python/free_web_scraper.py`](examples/python/free_web_scraper.py).\n"
-        f"- **{len(flagships)} flagship setup cards**, bilingual `README.md` + `README.ru.md`, regenerated dark/light/social banners, and strict hygiene validation.\n\n"
+        f"- Expanded to `2,581` live-verified APIs with `457` parsing/scraping tools, [`guides/parsing-and-scraping-stack.md`](guides/parsing-and-scraping-stack.md), and [`examples/python/free_web_scraper.py`](examples/python/free_web_scraper.py).\n\n"
         f"## v1.0.0 — {verified_at}\n\n"
         f"- Initial public release with 1,409 live-verified providers curated by **[иишко (@AlStack)](https://t.me/AlStack)**.\n",
         encoding="utf-8",

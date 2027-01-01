@@ -3,7 +3,7 @@
 
 Zero-cost, unlimited open-source GitHub repositories: local LLM/audio servers, multi-provider free-key rotators, stealth browsers & OCR.
 
-**165 live-verified entries** · **165 no credit card** · **165 keyless** · Last verified `2027-01-01`
+**447 live-verified entries** · **447 no credit card** · **447 keyless** · Last verified `2027-01-01`
 
 [🏠 Home](../../README.md) · [🇷🇺 Русская версия](../../README.ru.md) · [🔑 Flagships](../../providers/README.md) · [🪦 Graveyard](../../changelog/graveyard.md)
 
@@ -13,8 +13,8 @@ Zero-cost, unlimited open-source GitHub repositories: local LLM/audio servers, m
 
 | Section | Live Entries | No Card | Keyless | What's Inside |
 |---|---:|---:|---:|---|
-| **[Local LLM, VLM, TTS, STT & Image Servers](local-runners.md)** | **27** | 27 | 27 | Run frontier open models privately on your GPU or Apple Silicon with OpenAI-compatible localhost APIs. |
-| **[OSS Multi-Provider Routers, Scrapers, OCR & Monitors](oss-gateways-and-tools.md)** | **138** | 138 | 138 | Self-hosted LLM proxies, free-key rotators, Crawl4AI/Scrapling/Camoucat, Docling/MinerU, SearXNG & status pages. |
+| **[Local LLM, VLM, TTS, STT & Image Servers](local-runners.md)** | **50** | 50 | 50 | Run frontier open models privately on your GPU or Apple Silicon with OpenAI-compatible localhost APIs. |
+| **[OSS Multi-Provider Routers, Scrapers, OCR & Monitors](oss-gateways-and-tools.md)** | **397** | 397 | 397 | Self-hosted LLM proxies, free-key rotators, Crawl4AI/Scrapling/Camoucat, Docling/MinerU, SearXNG & status pages. |
 
 ## ⭐ Top Flagship Picks (6)
 

@@ -1,6 +1,6 @@
 # Codens
 
-**Department:** [💻 Coding Agents, CLIs & AI IDEs](../departments/03-coding-agents-ide/README.md) &nbsp;·&nbsp; **Tier:** 🔁 Renewable &nbsp;·&nbsp; **Sign-up:** ✉️ Email &nbsp;·&nbsp; **Last verified:** `2027-01-01`
+**Department:** [💻 Coding Agents, AI Coworkers, CLIs & IDEs](../departments/03-coding-agents-ide/README.md) &nbsp;·&nbsp; **Tier:** 🔁 Renewable &nbsp;·&nbsp; **Sign-up:** ✉️ Email &nbsp;·&nbsp; **Last verified:** `2027-01-01`
 
 ## Overview
 
@@ -17,4 +17,4 @@
 > **Honest caveat:** Opus calls consume credits significantly faster than Sonnet/Flash.
 
 ---
-[← All Flagships](README.md) · [💻 Coding Agents, CLIs & AI IDEs](../departments/03-coding-agents-ide/README.md) · [🏠 Home](../README.md)
+[← All Flagships](README.md) · [💻 Coding Agents, AI Coworkers, CLIs & IDEs](../departments/03-coding-agents-ide/README.md) · [🏠 Home](../README.md)

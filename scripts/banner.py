@@ -92,7 +92,7 @@ def draw_banner(out_path: Path, width: int, height: int, theme_name: str) -> Non
     k = H / 1120.0
     L = int(130 * k)
 
-    pill_txt = f"LIVE VERIFIED {VERIFIED}  ·  {N_DEPTS} DEPARTMENTS  ·  BY @AlStack"
+    pill_txt = f"TRUTH-AUDITED {VERIFIED}  ·  {N_DEPTS} DEPARTMENTS  ·  BY @AlStack"
     f_pill = font(FONT_BOLD, int(23 * k))
     pb = d.textbbox((0, 0), pill_txt, font=f_pill)
     pw = (pb[2] - pb[0]) + int(56 * k)

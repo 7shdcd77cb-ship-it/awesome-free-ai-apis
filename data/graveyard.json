@@ -1,6 +1,6 @@
 {
   "updated_at": "2027-01-01",
-  "total": 28,
+  "total": 36,
   "entries": [
     {
       "name": "Hetzner Inference API",
@@ -169,6 +169,54 @@
       "ended": "2026-12",
       "reason": "PatentsView shut down Mar 2026; AISStream closed Dec 31, 2026; Arctic Shift observed HTTP 301 loop.",
       "replacement": "USPTO Open Data Portal (5M/wk), Open Waters AIS, Monid (200/day Reddit), or Treg Social API"
+    },
+    {
+      "name": "Supermaven / Tabnine Free / Amazon Q Developer / Continue",
+      "ended": "2026-05",
+      "reason": "Acquired, sunset, or moved to paid-only plans (Continue acquired by Cursor).",
+      "replacement": "Windsurf Free, Refact.ai Free, GitHub Copilot Free, or Gemini CLI"
+    },
+    {
+      "name": "Roo Code (RooCodeInc) / Chatterbox / TensorZero / TabbyML / AutoGen",
+      "ended": "2026-08",
+      "reason": "Repositories archived, superseded, or shut down in 2026.",
+      "replacement": "Cline, OpenCode, Kokoro-FastAPI, LiteLLM / OmniRoute / Bifrost, or Microsoft Agent Framework"
+    },
+    {
+      "name": "Koyeb Free Tier / Shuttle.dev / ClawCloud Run / DoubleCloud",
+      "ended": "2026-05",
+      "reason": "Free tiers discontinued or platforms shut down in 2026 (Koyeb post-acquisition, Shuttle Jan 2026, ClawCloud May 2026).",
+      "replacement": "Oracle Cloud Always Free, Railway ($5/mo), Render, Fly.io, or Hoody"
+    },
+    {
+      "name": "SendGrid Free Plan / Chroma Cloud / HCP Vault Secrets / Highlight.io / QuestDB Cloud",
+      "ended": "2026-12",
+      "reason": "Free tiers retired, acquired, or wound down during 2026.",
+      "replacement": "Resend (3K/mo), Brevo (300/day), Mailtrap (4K/mo), Qdrant Cloud, Infisical, or InfluxDB Cloud Serverless"
+    },
+    {
+      "name": "Arctic Shift Reddit Archive / PatentsView / AISStream / iDigBio",
+      "ended": "2026-12",
+      "reason": "PatentsView shut down Mar 2026; AISStream closed Dec 31, 2026; iDigBio returned HTTP 410; Arctic Shift redirect loop.",
+      "replacement": "USPTO Open Data Portal (5M/wk), Open Waters AIS, Monid (200/day Reddit), or Treg Social API"
+    },
+    {
+      "name": "Google Tenor GIF API / Odesli (Song.link) / Hashnode GraphQL",
+      "ended": "2026-06",
+      "reason": "Tenor API shut down June 2026; Odesli deprecated public access; Hashnode GraphQL paywalled May 2026.",
+      "replacement": "KLIPY API (100% free GIF/sticker drop-in), MusicBrainz, or Dev.to / Ghost Content API"
+    },
+    {
+      "name": "GoCardless Bank Account Data / Viber Bot Free / LINE Notify",
+      "ended": "2026-07",
+      "reason": "Free Open Banking and messaging bots discontinued or moved to paid commercial plans.",
+      "replacement": "Enable Banking (2,700 EU banks), Teller (100 live US banks), or Telegram Bot API (unlimited free)"
+    },
+    {
+      "name": "SafePrompt / WhyLabs / Edamam Free Recipe Tier / Webflow Startups",
+      "ended": "2026-11",
+      "reason": "Guardrail/observability platforms wound down or closed free startup tiers in late 2026.",
+      "replacement": "LockLLM (unlimited safe checks), Portweights Gyde Guard (10K/day), AI TrustGuard (100K/mo), or Health Canada CNF"
     }
   ]
 }

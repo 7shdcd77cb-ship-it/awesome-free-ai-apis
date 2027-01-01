@@ -27,6 +27,8 @@ FORBIDDEN_TEXT_PATTERNS = [
     r"TELEGRAM_BOT_TOKEN\s*=",
     r"mailcatch",
     r"iishko\.dpdns\.org",
+    r"bozdrop",
+    r"no_agi_group",
 ]
 ALLOWED_DEPARTMENTS = {
     "01-llm-inference",

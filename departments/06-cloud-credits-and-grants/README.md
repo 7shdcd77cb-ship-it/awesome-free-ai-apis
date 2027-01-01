@@ -3,7 +3,7 @@
 
 High-value $25–$500 no-card starter credit bundles plus $1,000–$150,000 official startup, open-source, student & research grants.
 
-**107 live-verified entries** · **93 no credit card** · **0 keyless** · Last verified `2027-01-01`
+**125 live-verified entries** · **111 no credit card** · **0 keyless** · Last verified `2027-01-01`
 
 [🏠 Home](../../README.md) · [🇷🇺 Русская версия](../../README.ru.md) · [🔑 Flagships](../../providers/README.md) · [🪦 Graveyard](../../changelog/graveyard.md)
 
@@ -13,8 +13,8 @@ High-value $25–$500 no-card starter credit bundles plus $1,000–$150,000 offi
 
 | Section | Live Entries | No Card | Keyless | What's Inside |
 |---|---:|---:|---:|---|
-| **[No-Card Credit Bundles & Cloud Trials](nocard-credit-bundles.md)** | **48** | 44 | 0 | Generous cloud, GPU, and API trial credit packages accessible with zero credit card. |
-| **[Startup, OSS, Student & Research Grants](startup-oss-research-grants.md)** | **59** | 49 | 0 | Official compute and frontier-model grants from Anthropic, Azure, OVH, GCP, AWS, GitHub & more. |
+| **[No-Card Credit Bundles & Cloud Trials](nocard-credit-bundles.md)** | **50** | 46 | 0 | Generous cloud, GPU, and API trial credit packages accessible with zero credit card. |
+| **[Startup, OSS, Student & Research Grants](startup-oss-research-grants.md)** | **75** | 65 | 0 | Official compute and frontier-model grants from Anthropic, Azure, OVH, GCP, AWS, GitHub & more. |
 
 ## ⭐ Top Flagship Picks (6)
 

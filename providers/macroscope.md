@@ -1,6 +1,6 @@
 # Macroscope
 
-**Department:** [💻 Coding Agents, CLIs & AI IDEs](../departments/03-coding-agents-ide/README.md) &nbsp;·&nbsp; **Tier:** 🎁 Trial &nbsp;·&nbsp; **Sign-up:** 🔑 OAuth &nbsp;·&nbsp; **Last verified:** `2027-01-01`
+**Department:** [💻 Coding Agents, AI Coworkers, CLIs & IDEs](../departments/03-coding-agents-ide/README.md) &nbsp;·&nbsp; **Tier:** 🎁 Trial &nbsp;·&nbsp; **Sign-up:** 🔑 OAuth &nbsp;·&nbsp; **Last verified:** `2027-01-01`
 
 ## Overview
 
@@ -15,4 +15,4 @@
 > **Honest caveat:** After the $100 starter credit, standard reviews cost $0.05/KB of diff ($0.50 minimum); GitHub-only.
 
 ---
-[← All Flagships](README.md) · [💻 Coding Agents, CLIs & AI IDEs](../departments/03-coding-agents-ide/README.md) · [🏠 Home](../README.md)
+[← All Flagships](README.md) · [💻 Coding Agents, AI Coworkers, CLIs & IDEs](../departments/03-coding-agents-ide/README.md) · [🏠 Home](../README.md)

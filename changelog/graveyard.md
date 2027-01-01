@@ -2,7 +2,7 @@
 
 Free AI tiers die, shrink, or add card/QQ walls fast. We track ended and blocked offers honestly here — with live replacements — so the main catalog stays clean.
 
-**28 confirmed ended / blocked entries** · Last updated: `2027-01-01`
+**36 confirmed ended / blocked entries** · Last updated: `2027-01-01`
 
 [🏠 Home](../README.md) · [🇷🇺 Русская версия](../README.ru.md) · [🔑 Live Flagships](../providers/README.md)
 
@@ -38,3 +38,11 @@ Free AI tiers die, shrink, or add card/QQ walls fast. We track ended and blocked
 | **Remove.bg / PlayHT / LMNT / HeyGen Async Free API** | `2026-12` | Remove.bg shut down Dec 2026 (redirects to Canva); PlayHT & LMNT shut down; HeyGen dropped free async API credits. | Deepgram ($200), Gladia (€50 / 10h/mo), Noiz AI, LiveAvatar by HeyGen, or Photoroom/Clipdrop |
 | **SendGrid Free Plan / Chroma Cloud / HCP Vault Secrets / Highlight.io** | `2026-12` | Free tiers retired, acquired, or wound down during 2026. | Resend (3K/mo), Brevo (300/day), Mailtrap (4K/mo), Qdrant Cloud, Infisical, or LaunchDarkly/Axiom |
 | **Arctic Shift Reddit Archive / PatentsView / AISStream** | `2026-12` | PatentsView shut down Mar 2026; AISStream closed Dec 31, 2026; Arctic Shift observed HTTP 301 loop. | USPTO Open Data Portal (5M/wk), Open Waters AIS, Monid (200/day Reddit), or Treg Social API |
+| **Supermaven / Tabnine Free / Amazon Q Developer / Continue** | `2026-05` | Acquired, sunset, or moved to paid-only plans (Continue acquired by Cursor). | Windsurf Free, Refact.ai Free, GitHub Copilot Free, or Gemini CLI |
+| **Roo Code (RooCodeInc) / Chatterbox / TensorZero / TabbyML / AutoGen** | `2026-08` | Repositories archived, superseded, or shut down in 2026. | Cline, OpenCode, Kokoro-FastAPI, LiteLLM / OmniRoute / Bifrost, or Microsoft Agent Framework |
+| **Koyeb Free Tier / Shuttle.dev / ClawCloud Run / DoubleCloud** | `2026-05` | Free tiers discontinued or platforms shut down in 2026 (Koyeb post-acquisition, Shuttle Jan 2026, ClawCloud May 2026). | Oracle Cloud Always Free, Railway ($5/mo), Render, Fly.io, or Hoody |
+| **SendGrid Free Plan / Chroma Cloud / HCP Vault Secrets / Highlight.io / QuestDB Cloud** | `2026-12` | Free tiers retired, acquired, or wound down during 2026. | Resend (3K/mo), Brevo (300/day), Mailtrap (4K/mo), Qdrant Cloud, Infisical, or InfluxDB Cloud Serverless |
+| **Arctic Shift Reddit Archive / PatentsView / AISStream / iDigBio** | `2026-12` | PatentsView shut down Mar 2026; AISStream closed Dec 31, 2026; iDigBio returned HTTP 410; Arctic Shift redirect loop. | USPTO Open Data Portal (5M/wk), Open Waters AIS, Monid (200/day Reddit), or Treg Social API |
+| **Google Tenor GIF API / Odesli (Song.link) / Hashnode GraphQL** | `2026-06` | Tenor API shut down June 2026; Odesli deprecated public access; Hashnode GraphQL paywalled May 2026. | KLIPY API (100% free GIF/sticker drop-in), MusicBrainz, or Dev.to / Ghost Content API |
+| **GoCardless Bank Account Data / Viber Bot Free / LINE Notify** | `2026-07` | Free Open Banking and messaging bots discontinued or moved to paid commercial plans. | Enable Banking (2,700 EU banks), Teller (100 live US banks), or Telegram Bot API (unlimited free) |
+| **SafePrompt / WhyLabs / Edamam Free Recipe Tier / Webflow Startups** | `2026-11` | Guardrail/observability platforms wound down or closed free startup tiers in late 2026. | LockLLM (unlimited safe checks), Portweights Gyde Guard (10K/day), AI TrustGuard (100K/mo), or Health Canada CNF |
