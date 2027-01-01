@@ -3,7 +3,7 @@
 
 Curated public-API trackers, live LLM leaderboards, books, movies, anime, games, and museum APIs.
 
-**96 live-verified entries** · **96 no card** · **71 keyless** · Verified `2027-01-01`
+**97 live-verified entries** · **97 no card** · **72 keyless** · Verified `2027-01-01`
 
 [← 🌍 Public Data, Finance, Crypto, Maps, Science & OSINT](README.md) · [🏠 Home](../../README.md) · [🇷🇺 Русская версия](../../README.ru.md) · [🔑 Flagships](../../providers/README.md)
 
@@ -107,6 +107,7 @@ Curated public-API trackers, live LLM leaderboards, books, movies, anime, games,
 | **[DOAJ (Directory of Open Access Journals) API](https://doaj.org/api/docs)** | 🟢 Permanent | ✉️ Email | Permanent $0 keyless public REST API (Swagger/OpenAPI documented, no signup for search/read) | 21,000+ peer-reviewed open-access journals and 10M+ open-access articles across 135+ countries and… | Ideal complement to arXiv/PubMed for humanities, social sciences, law, and international peer-revie… |
 | **[Open Library Books API (Internet Archive)](https://openlibrary.org/developers/api)** | 🟢 Permanent | ✉️ Email | Permanent $0 keyless REST API (no registration required; 100 req/5min cover API, generous search limits with User-Agent) | 30M+ book editions & works metadata, ISBN/LCCN/OCLC lookup, author bibliographies, subject/genre se… | Covers API at covers.openlibrary.org serves S/M/L book cover JPEGs directly by ISBN or OLID. |
 | **[Zenodo Open Research Repository API (CERN)](https://developers.zenodo.org/)** | 🟢 Permanent | ✉️ Email | Permanent $0 keyless read/search API (60 req/min guest, 100 req/min with free token; free 50GB dataset publishing) | Millions of open-science datasets, papers, posters, software releases (GitHub DOI snapshots), and M… | Searchable by community, license, file type, or ORCID; ideal for finding open ML datasets and suppl… |
+| **[AOB Free AI Credits & Deals Radar](https://aob.cc/deals)** | 🔓 Keyless | 🔓 No account | Live human-audited tracker (circulated on NodeSeek & deal forums) cataloging 285+ verified $0 AI API credit drops, daily UTC free-token reset ch… | Free keyless web browsing of 285+ audited deals & daily UTC free-token reset radar | Primary interface is in Chinese (with EN toggle); individual third-party promos change frequently a… |
 
 ---
 <sub>Maintained by <a href="https://t.me/AlStack">иишко (@AlStack)</a> · Found a broken link or changed limit? <a href="../../CONTRIBUTING.md">Open a PR or Issue</a>.</sub>

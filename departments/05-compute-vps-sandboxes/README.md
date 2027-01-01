@@ -3,7 +3,7 @@
 
 Isolated Firecracker/Docker sandboxes for AI agents, cloud browsers, always-free VPS/PaaS hosting, and free GPU notebooks/serverless.
 
-**347 live-verified entries** · **330 no credit card** · **41 keyless** · Last verified `2027-01-01`
+**354 live-verified entries** · **337 no credit card** · **44 keyless** · Last verified `2027-01-01`
 
 [🏠 Home](../../README.md) · [🇷🇺 Русская версия](../../README.ru.md) · [🔑 Flagships](../../providers/README.md) · [🪦 Graveyard](../../changelog/graveyard.md)
 
@@ -14,10 +14,10 @@ Isolated Firecracker/Docker sandboxes for AI agents, cloud browsers, always-free
 | Section | Live Entries | No Card | Keyless | What's Inside |
 |---|---:|---:|---:|---|
 | **[Agent Sandboxes, MicroVMs & Computer-Use](agent-sandboxes-microvms.md)** | **149** | 141 | 20 | Fast isolated code execution sandboxes, compilers, and cloud desktop environments. |
-| **[Always-Free VPS, Docker PaaS & Edge Hosting](free-vps-and-paas.md)** | **156** | 151 | 19 | Permanent free VMs, container hosting, serverless functions, and static/edge platforms. |
-| **[Free GPUs, Notebooks & Serverless Compute](gpu-and-serverless-compute.md)** | **42** | 38 | 2 | Recurring GPU credits, T4/P100/H200 notebook runtimes, and serverless GPU inference hosts. |
+| **[Always-Free VPS, Docker PaaS & Edge Hosting](free-vps-and-paas.md)** | **162** | 157 | 22 | Permanent free VMs, container hosting, serverless functions, and static/edge platforms. |
+| **[Free GPUs, Notebooks & Serverless Compute](gpu-and-serverless-compute.md)** | **43** | 39 | 2 | Recurring GPU credits, T4/P100/H200 notebook runtimes, and serverless GPU inference hosts. |
 
-## ⭐ Top Flagship Picks (23)
+## ⭐ Top Flagship Picks (24)
 
 | Provider | Sign-up | What's Free | Limits |
 |---|---|---|---|
@@ -40,6 +40,6 @@ Isolated Firecracker/Docker sandboxes for AI agents, cloud browsers, always-free
 | **[FastAPI Cloud](../../providers/fastapi-cloud.md)** | 🔑 OAuth | Official Python/FastAPI container PaaS by FastAPI Labs (public beta 2026) with zero-downtime deploys, horizontal autoscaling, scale-to… | 3 apps, 1 custom domain, 180 Nano replica-hours/mo (0.1 CPU / 500 MiB, up to 3 repli… |
 | **[GitHub Actions](../../providers/github-actions.md)** | 🔑 OAuth | Managed CI/CD VM compute on fresh Linux, Windows, and macOS runners with cron triggers and OIDC: unlimited free minutes on standard ru… | Unlimited standard Linux/Windows/macOS minutes on public repos; $12/mo included comp… |
 | **[WarpBuild](../../providers/warpbuild.md)** | 🔑 OAuth | Drop-in GitHub Actions CI runners (2x faster Linux x64/ARM64, Windows, and Apple Silicon M4/M5 Pro macOS with unlimited concurrency):… | $50 one-time free compute credit (code START50 under Settings > Billing) — covers ~1… |
-| **[Kaggle Notebooks](../../providers/kaggle-notebooks.md)** | 📱 Phone | 100% free cloud ML notebooks (no paid plan, no card): ~30 GPU-hours/week on dual NVIDIA T4 GPUs (2x 16 GB VRAM) + up to 20 hours/week… | 30 GPU-hrs/week (resets Sat 00:00 UTC), 20 TPU-hrs/week, 12h max GPU/CPU session (9h… |
+| **[Devsky](../../providers/devsky.md)** | ✉️ Email | NodeSeek viral hit (Dec 2026): 1 FREE Firecracker-on-KVM Linux microVM in Paris (4 vCPU / 8 GB RAM / 30 GB SSD, Alpine 3.22 or Debian… | 1 free small VM (4 vCPU, 8 GB RAM, 30 GB SSD) per account & residential IP; extra sm… |
 
 📦 Machine-readable export for this department: [`data/by_department/05-compute-vps-sandboxes.json`](../../data/by_department/05-compute-vps-sandboxes.json)

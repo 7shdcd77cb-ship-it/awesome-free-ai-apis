@@ -3,7 +3,7 @@
 
 Real-time market data, DeFi TVL, DEX pairs, free RPC nodes, stocks, SEC EDGAR, and ECB FX.
 
-**142 live-verified entries** · **142 no card** · **100 keyless** · Verified `2027-01-01`
+**143 live-verified entries** · **143 no card** · **100 keyless** · Verified `2027-01-01`
 
 [← 🌍 Public Data, Finance, Crypto, Maps, Science & OSINT](README.md) · [🏠 Home](../../README.md) · [🇷🇺 Русская версия](../../README.ru.md) · [🔑 Flagships](../../providers/README.md)
 
@@ -153,6 +153,7 @@ Real-time market data, DeFi TVL, DEX pairs, free RPC nodes, stocks, SEC EDGAR, a
 | **[CoinLore Cryptocurrency Data API v2](https://www.coinlore.com/cryptocurrency-data-api)** | 🔓 Keyless | 🔓 No account | Keyless cryptocurrency market data REST API covering 14,000+ coins (`GET /api/v2/price/?ids=bitcoin,ethereum&vs=usd,eur`, `/api/global/`, `/api/… | Free keyless access; CoinLore recommends <=1 request/second fair use | No historical tick-level order book; intended for spot prices, market caps, and global stats rather… |
 | **[FXRatesAPI Keyless Exchange Rates](https://fxratesapi.com/)** | 🔓 Keyless | 🔓 No account | Keyless foreign exchange rates JSON API (`GET /latest?base=USD&currencies=EUR,GBP`) providing live fiat and cryptocurrency conversion rates acro… | Free keyless `/latest` access with per-IP fair-use limits (optional free key unlocks higher quotas… | Keyless access covers latest rates; deep historical series and higher rate limits require registeri… |
 | **[Bitstamp Public Market Data API v2](https://www.bitstamp.net/api/)** | 🔓 Keyless | 🔓 No account | Official keyless Bitstamp exchange public market data REST API (`GET /ticker/btcusd/`, `/order_book/`, `/ohlc/`, `/transactions/`) returning rea… | Up to 400 req/s and 10,000 req/10 min per IP on public market data endpoints | Public market data only; trading and account endpoints require authenticated API keys. |
+| ⭐ **[Sparcero EU & UK Exchanges API](../../providers/sparcero-eu-uk-api.md)** ([site](https://sparcero.com/apis/eu-uk-exchanges/)) | 🟢 Permanent | ✉️ Email | Show HN blockbuster (Dec 21, 2026 — 334 pts): permanent $0 API + MCP server delivering EU & UK stock prices, trades & intraday candles under MiF… | Free $0 forever: MiFID II EU/UK exchanges, FX rates & ISIN resolver at paid-tier limits + 1,000 req… | EU/UK exchange quotes are 15-minute delayed per MiFID II transparency rules; Personal free tier is… |
 
 ---
 <sub>Maintained by <a href="https://t.me/AlStack">иишко (@AlStack)</a> · Found a broken link or changed limit? <a href="../../CONTRIBUTING.md">Open a PR or Issue</a>.</sub>

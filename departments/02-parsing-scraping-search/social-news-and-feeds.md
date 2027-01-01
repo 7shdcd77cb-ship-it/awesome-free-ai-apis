@@ -3,7 +3,7 @@
 
 Keyless & free APIs for X/Twitter, Reddit, Bluesky, HN, YouTube transcripts, news, remote jobs & archives.
 
-**108 live-verified entries** · **108 no card** · **61 keyless** · Verified `2027-01-01`
+**111 live-verified entries** · **111 no card** · **61 keyless** · Verified `2027-01-01`
 
 [← 🔎 Parsing, Web Scraping, SERP, OCR & Proxies](README.md) · [🏠 Home](../../README.md) · [🇷🇺 Русская версия](../../README.ru.md) · [🔑 Flagships](../../providers/README.md)
 
@@ -119,6 +119,9 @@ Keyless & free APIs for X/Twitter, Reddit, Bluesky, HN, YouTube transcripts, new
 | **[YouTube-Transcript.ai](https://youtube-transcript.ai/)** | 🔁 Renewable | 🔑 OAuth | 10 free requests/day across all 16 tools (~300/month recurring), no card required | 16-tool YouTube intelligence suite: batch transcripts, in-transcript search, comments, channel list… | Hosted MCP connector works out-of-the-box with API keys or OAuth. |
 | **[cryptocurrency.cv Free Crypto News API](https://cryptocurrency.cv/)** | 🔓 Keyless | 🔓 No account | Keyless real-time crypto news aggregation and search JSON API across 300+ outlets (`GET /api/news?limit=...`) with sentiment, RSS/Atom feeds, an… | Anonymous keyless tier subject to fair-use IP rate limits | Community-maintained news aggregator; fair-use throttling applies to aggressive polling. |
 | **[Perigon News & Web Intelligence API](https://www.perigon.io/)** | 🎁 Trial | ✉️ Email | 1,000 free never-expiring starter credits across 240,000+ global news & web sources (articles, clustered stories, entity/sentiment extraction, A… | 1,000 one-time never-expiring credits (1 credit per news article request) | Starter grant of 1,000 credits is one-time (never expires); recurring monthly plans start at $25/mo… |
+| **[Jobven](https://jobven.com/)** | 🔁 Renewable | ✉️ Email | Structured job postings REST API discovered on r/SideProject indexing 6.42M+ listings (3.77M+ active) directly from 43,669 employer career sites… | 2,500 jobs across first 7 days, then 300 jobs/month permanently free (full job records, 1 API key) | Webhooks and higher request concurrency (5+ RPS) require paid Starter/Growth plans. |
+| **[Orbion Downloader (@OrbionDL_Bot)](https://t.me/OrbionDL_Bot)** | 🟢 Permanent | ✈️ Telegram | Fast free multi-platform Telegram media downloader for YouTube, X/Twitter, Instagram, TikTok, Spotify, Pinterest, and Facebook in HD. | Free unlimited link downloads with ad-supported standard queue | Displays occasional sponsor messages in bot chat; public links only. |
+| **[MultiMax Downloader (@Multi_Max_Bot)](https://t.me/Multi_Max_Bot)** | 🟢 Permanent | ✈️ Telegram | Free Telegram media downloader supporting 1,000+ sites (YouTube, Instagram, X, Facebook, Threads) plus built-in file, PDF, image, and archive co… | Free downloads and file conversions per Telegram account, no card | Interactive Telegram utility bot (no HTTP API); large video files subject to Telegram size caps. |
 
 ---
 <sub>Maintained by <a href="https://t.me/AlStack">иишко (@AlStack)</a> · Found a broken link or changed limit? <a href="../../CONTRIBUTING.md">Open a PR or Issue</a>.</sub>

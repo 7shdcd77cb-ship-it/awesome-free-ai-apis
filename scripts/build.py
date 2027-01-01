@@ -601,7 +601,8 @@ Zero dead links, zero parked domains, zero affiliate tails, zero hidden `403`s i
 | Guide / Tool | What You Get |
 |---|---|
 | [🏆 Top for Abuz 2.0](TOP-FOR-ABUZ.md) | S/A-tier highest-scoring live APIs across every category (zero 403) |
-| [⚡ iishkoRouter v2.0](iishkorouter/README.md) | Self-hosted `$0` AI gateway: 7 combos, Token Forge, MCP server, CLI setup & Obsidian UI |
+| [⚡ iishkoRouter v2.0](iishkorouter/README.md) | Self-hosted `$0` AI gateway: 1-line installer, 7 combos, Token Forge, MCP server & Obsidian UI |
+| [🌐 Forums, Live HF Spaces & Free TG Bots](guides/forums-tg-bots-and-hf-spaces.md) | 35 `RUNNING` zero-auth HuggingFace Spaces (`gradio_client`), 22 live AI TG bots & NodeSeek/HN gems |
 | [🚀 Quickstart](guides/quickstart.md) | First free API call in 2 minutes (curl, Python, Node.js) |
 | [🎨 Free Photo, Video, Audio & 3D Gen](guides/free-photo-and-media-gen.md) | Zero-card FLUX/Qwen-Image gen, 4K upscalers, bg-remove, SVG, video, voice & 3D |
 | [🔎 Parsing & Scraping Playbook](guides/parsing-and-scraping-stack.md) | 5-layer `$0` search, anti-bot scraping, OCR, social & proxy architecture |

@@ -3,7 +3,7 @@
 
 Permanent keyless & free-key APIs for DeFi, stocks, FX, weather, maps, threat intel, academic papers, government data & API directories.
 
-**641 live-verified entries** · **640 no credit card** · **444 keyless** · Last verified `2027-01-01`
+**643 live-verified entries** · **642 no credit card** · **445 keyless** · Last verified `2027-01-01`
 
 [🏠 Home](../../README.md) · [🇷🇺 Русская версия](../../README.ru.md) · [🔑 Flagships](../../providers/README.md) · [🪦 Graveyard](../../changelog/graveyard.md)
 
@@ -13,12 +13,12 @@ Permanent keyless & free-key APIs for DeFi, stocks, FX, weather, maps, threat in
 
 | Section | Live Entries | No Card | Keyless | What's Inside |
 |---|---:|---:|---:|---|
-| **[Crypto, DeFi, Blockchain RPC, Stocks & FX](finance-crypto-and-markets.md)** | **142** | 142 | 100 | Real-time market data, DeFi TVL, DEX pairs, free RPC nodes, stocks, SEC EDGAR, and ECB FX. |
+| **[Crypto, DeFi, Blockchain RPC, Stocks & FX](finance-crypto-and-markets.md)** | **143** | 143 | 100 | Real-time market data, DeFi TVL, DEX pairs, free RPC nodes, stocks, SEC EDGAR, and ECB FX. |
 | **[Maps, Geocoding, Weather, NLP & Threat Intel](geo-maps-weather-and-osint.md)** | **179** | 178 | 119 | OpenStreetMap geocoding, routing, weather, air quality, translation, and malware/OSINT threat feeds. |
 | **[Science, Space, Biomedical, Gov & Packages](academic-science-and-gov.md)** | **224** | 224 | 154 | arXiv, PubMed, OpenAlex, NASA, Copernicus satellite, legal/gov portals, PyPI/npm/OSV metadata. |
-| **[Public API Directories, Culture & Benchmarks](directories-and-trackers.md)** | **96** | 96 | 71 | Curated public-API trackers, live LLM leaderboards, books, movies, anime, games, and museum APIs. |
+| **[Public API Directories, Culture & Benchmarks](directories-and-trackers.md)** | **97** | 97 | 72 | Curated public-API trackers, live LLM leaderboards, books, movies, anime, games, and museum APIs. |
 
-## ⭐ Top Flagship Picks (18)
+## ⭐ Top Flagship Picks (19)
 
 | Provider | Sign-up | What's Free | Limits |
 |---|---|---|---|
@@ -35,6 +35,7 @@ Permanent keyless & free-key APIs for DeFi, stocks, FX, weather, maps, threat in
 | **[Koinju Crypto Market Data API & SQL](../../providers/koinju-crypto-market-data-api.md)** | ✉️ Email | Forever-free €0/month crypto market data REST API, SQL endpoint & MCP server with full available history for daily/hourly/1-min OHLCV… | Free forever (€0/mo, no card) · full OHLCV (1m/1h/1d) & historical trade ticks acros… |
 | **[Zerion Multichain Wallet & DeFi API](../../providers/zerion-multichain-api.md)** | ✉️ Email | Always-free $0/month multichain wallet, token balance, DeFi positions, PnL, NFT & human-readable transaction REST API indexing 39+ EVM… | 2,000 requests/day · 3 req/sec · 39+ EVM chains + Solana · 4,500+ DeFi protocols · n… |
 | **[Envio HyperSync Blockchain Data API](../../providers/envio-hypersync-api.md)** | 🔑 OAuth | Ultra-fast Rust-built alternative to EVM JSON-RPC indexing raw logs, transactions & blocks across 82+ EVM chains, Solana & Fuel 100x+… | Free package ($0, no card) · rolling 60-second rate-limit budget shared across chain… |
+| **[Sparcero EU & UK Exchanges API](../../providers/sparcero-eu-uk-api.md)** | ✉️ Email | Show HN blockbuster (Dec 21, 2026 — 334 pts): permanent $0 API + MCP server delivering EU & UK stock prices, trades & intraday candles… | Free $0 forever: MiFID II EU/UK exchanges, FX rates & ISIN resolver at paid-tier lim… |
 | **[Nominatim (OpenStreetMap)](../../providers/nominatim-openstreetmap.md)** | 🔓 No account | Permanent keyless forward & reverse global geocoding backed by OpenStreetMap | Max 1 req/sec; requires descriptive custom User-Agent |
 | **[Open-Meteo](../../providers/open-meteo.md)** | 🔓 No account | Permanent keyless global weather, historical climate, air quality, marine & elevation JSON API | 10,000 calls/day (600/min, 5,000/hr) keyless |
 | **[abuse.ch ThreatFox API](../../providers/abuse-ch-threatfox-api.md)** | ✉️ Email | Community cyber threat intelligence JSON REST API sharing real-time Indicators of Compromise (botnet C2 IP:ports, malicious domains, U… | Free community fair-use JSON REST API via `Auth-Key` header (free at `auth.abuse.ch`… |

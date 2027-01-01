@@ -3,7 +3,7 @@
 
 Autonomous coding agents running straight in your terminal with free daily/monthly quotas.
 
-**59 live-verified entries** · **54 no card** · **19 keyless** · Verified `2027-01-01`
+**62 live-verified entries** · **57 no card** · **19 keyless** · Verified `2027-01-01`
 
 [← 💻 Coding Agents, AI Coworkers, CLIs & IDEs](README.md) · [🏠 Home](../../README.md) · [🇷🇺 Русская версия](../../README.ru.md) · [🔑 Flagships](../../providers/README.md)
 
@@ -70,6 +70,9 @@ Autonomous coding agents running straight in your terminal with free daily/month
 | ⭐ **[Orca](../../providers/orca-agent-ide.md)** ([site](https://orca.dev/)) | 🛠️ OSS | 🔓 No account | YC-backed MIT open-source Agent IDE and autonomous bot fleet (228k+ downloads) for running Claude Code, Codex, and other coding agents in parall… | 100% free MIT desktop app (macOS/Windows/Linux) + iOS/Android mobile companion, unlimited parallel… | Software is free and MIT-licensed, but model execution relies on your own Claude, OpenAI, or other… |
 | ⭐ **[Vercel Labs Agent Browser](../../providers/vercel-agent-browser.md)** ([site](https://github.com/vercel-labs/agent-browser)) | 🛠️ OSS | 🔓 No account | Apache-2.0 open-source Rust CLI browser automation layer by Vercel Labs (44k+ GitHub stars) giving AI coding agents semantic accessibility-tree… | 100% free and unlimited locally under Apache-2.0 (npm install -g agent-browser), Rust binary + Node… | Provides the deterministic browser execution CLI only (no built-in LLM reasoning layer); pair with… |
 | **[OpenCLI](https://opencli.build/)** | 🛠️ OSS | 🔓 No account | Apache-2.0 open-source browser automation CLI (32k+ GitHub stars) turning 170+ websites into deterministic CLI commands and driving your logged-… | 100% free Apache-2.0 CLI (npm install -g @jackwener/opencli), 170+ built-in site adapters, ad-hoc b… | Drives your real logged-in Chrome session via extension/background bridge, so isolate sensitive acc… |
+| ⭐ **[OriginCoder](../../providers/origincoder.md)** ([site](https://origincoder.com/)) | 🟢 Permanent | ✉️ Email | Multi-protocol AI coding gateway built for Claude Code, Codex & Antigravity (OpenAI, native Anthropic `/v1/messages`, Gemini) offering `deepseek… | $0/token on `deepseek-v4.1-flash`; dynamic fair-use rate limits published on live pricing page | Only `deepseek-v4.1-flash` is permanently $0; Claude/GPT/Gemini routes on the same gateway require… |
+| **[JoinGonka Gateway](https://joingonka.ai/en/knowledge/free-ai-api/)** | 🎁 Trial | ✉️ Email | 3,000,000 free starter tokens after email verification (no credit card) with dedicated setup guides for Claude Code, OpenCode, Cursor, and Oh My… | 3M one-time starter tokens (input + output) + referral bonuses; 3 live models | One-time 3M token starter grant (not a daily refill); prepaid pay-per-token billing afterward. |
+| **[Flonno](https://www.flonno.com/)** | 🎁 Trial | ✉️ Email | $1 free signup credit after email verification (no card, zero prompt storage) on 262K-context `qwen4-35b-a3b` ($0.05/1M input = up to 20M input… | $1 one-time signup credit (~20M input tokens at $0.05/1M); 60 RPM; 262K context | Focused on fast Qwen models for bulk JSON/coding agents; one-time $1 credit followed by prepaid bil… |
 
 ---
 <sub>Maintained by <a href="https://t.me/AlStack">иишко (@AlStack)</a> · Found a broken link or changed limit? <a href="../../CONTRIBUTING.md">Open a PR or Issue</a>.</sub>

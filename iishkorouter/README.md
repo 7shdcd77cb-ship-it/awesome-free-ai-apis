@@ -10,53 +10,69 @@
 
 # ⚡ iishkoRouter v2.0 — Self-Hosted Free AI Gateway (`@AlStack`)
 
-Your personal, zero-bloat Python AI gateway preloaded with **204+ live truth-audited free LLM gateways** (including **zero-signup keyless `$0` pools** and **native Anthropic / Claude Code routes**), ranked by real **Abuz Score (0–100)**.
+Your personal, zero-bloat Python AI gateway preloaded with **230+ live truth-audited free LLM gateways** (including **17+ zero-signup keyless `$0` pools ready immediately** and **native Anthropic / Claude Code routes**), ranked live by **Abuz Score (0–100)**.
 
 Point **Claude Code, Codex CLI, OpenCode, Cursor, Cline, or any MCP/OpenAI agent** to **`http://127.0.0.1:20128`** and code nonstop at `$0.00`.
 
-## Quick Start (15 Seconds)
+## 1-Command Install & Launch
 
+### Linux / macOS (One-Liner)
 ```bash
-pip install -r iishkorouter/requirements.txt
-python3 iishkorouter/server.py
+curl -fsSL https://raw.githubusercontent.com/7shdcd77cb-ship-it/awesome-free-ai-apis/main/iishkorouter/install.sh | bash
+iishkorouter start --open
 ```
 
-Open Mission Control at **`http://127.0.0.1:20128/`**.
+### Windows
+Double-click **`iishkorouter/start.bat`** (auto-creates `.venv`, installs deps, and opens Mission Control UI at `http://127.0.0.1:20128/`).
+
+### Manual Python / Docker Compose
+```bash
+# Option A: Python
+pip install -r iishkorouter/requirements.txt
+python3 iishkorouter/cli.py start --open
+
+# Option B: Docker Compose
+cd iishkorouter && docker compose up -d
+```
+
+Open Mission Control at **`http://127.0.0.1:20128/`** — **`auto/keyless`** and **`auto/abuz`** route free `$0` traffic immediately with **zero keys configured**.
+
+## CLI Superpowers (`iishkorouter`)
+
+```bash
+# Inspect highest Abuz-Score gateways right in your terminal
+python3 iishkorouter/cli.py top --keyless
+
+# Add free keys into round-robin pools (optional, expands to 230+ gateways)
+python3 iishkorouter/cli.py keys add groq gsk_YOUR_FREE_KEY
+python3 iishkorouter/cli.py keys add openrouter sk-or-YOUR_FREE_KEY
+python3 iishkorouter/cli.py keys list
+
+# One-command auto-setup for your favorite AI coding tool
+python3 iishkorouter/cli.py setup claude
+python3 iishkorouter/cli.py setup opencode --write
+python3 iishkorouter/cli.py setup codex --write
+python3 iishkorouter/cli.py setup cursor
+
+# Live smoke test + health check
+python3 iishkorouter/cli.py test --model auto/keyless
+python3 iishkorouter/cli.py doctor
+
+# Export your live pool to OmniRoute or 9Router JSON (or build via @Iishkorouterbot)
+python3 iishkorouter/cli.py export omniroute
+python3 iishkorouter/cli.py export 9router
+```
 
 ## What's Packed Inside
 
 | Capability | Details |
 |---|---|
 | **4 Native Protocols** | OpenAI `/v1/chat/completions` (+ SSE), Anthropic `/v1/messages` & `/v1/messages/count_tokens` (Claude Code + tool-call JSON repair + SSE bridge), OpenAI `/v1/responses` (Codex CLI), and **Built-in MCP Server (`POST /mcp`, 6 agent tools)**. |
-| **7 Smart Combo Modes** | `fallback` · `abuz-rank` (live Abuz Score × latency) · `smart-routing` (task-aware tools vs reasoning vs fast) · `round-robin` · `cascade` (fast-first escalation) · `fusion` (parallel panel + judge) · `swarm` (Planner → Workers → Synthesizer). |
-| **Token Forge + Reversible Compaction** | Cache-aware tool-output compactor (`git diff`, `grep`, log folding) + 6-hour SQLite recall store (`[iishko-ref:<id>]` → `/api/context/{id}` or MCP `recall_context`) cutting 30–75% of agent TPM. |
+| **7 Smart Combo Modes** | `abuz-rank` (live Abuz Score × latency) · `fallback` · `smart-routing` (tools vs reasoning vs fast) · `round-robin` · `cascade` (fast-first escalation) · `fusion` (parallel panel + judge) · `swarm` (Planner → Workers → Synthesizer). |
+| **Token Forge + Reversible Compaction** | Cache-aware tool-output compactor (`git diff`, `grep`, log folding) + secret scrubbing + 6-hour SQLite recall store (`[iishko-ref:<id>]` → `/api/context/{id}` or MCP `recall_context`) cutting 30–75% of agent TPM. |
 | **Tenant-Isolated Response Cache** | SQLite WAL exact-hash cache (`X-Iishko-Cache: HIT/MISS`, `cache_tool_call_responses=False` by default) for instant `<1ms` repeats with zero quota burn. |
-| **Multi-Key Pools & 5h/24h/RPM Gauges** | Paste multiple keys per provider for round-robin rotation + `CLOSED/OPEN/HALF_OPEN` circuit breakers + live SSE telemetry waterfall (`/api/events`). |
-| **1-Command CLI Setup & Export** | `python3 iishkorouter/cli.py setup claude\|opencode\|codex\|cursor\|cline [--write]` (uses loopback `127.0.0.1`), `doctor`, and `export omniroute\|9router`. |
-
-## Connect Your Tools in 1 Command
-
-```bash
-# Claude Code
-python3 iishkorouter/cli.py setup claude
-
-# OpenCode (writes ~/.config/opencode/opencode.json)
-python3 iishkorouter/cli.py setup opencode --write
-
-# Codex CLI (writes ~/.codex/config.toml)
-python3 iishkorouter/cli.py setup codex --write
-
-# Export active free pool to OmniRoute or 9Router JSON
-python3 iishkorouter/cli.py export omniroute
-python3 iishkorouter/cli.py export 9router
-```
-
-## Docker
-
-```bash
-docker build -f iishkorouter/Dockerfile -t iishkorouter .
-docker run -p 20128:20128 -v $(pwd)/iishkorouter:/app/iishkorouter iishkorouter
-```
+| **Multi-Key Pools & 5h/24h/RPM Gauges** | Add multiple keys per provider (`keys add`) for round-robin rotation + `CLOSED/OPEN/HALF_OPEN` circuit breakers + live SSE telemetry waterfall (`/api/events`). |
+| **Telegram Config Wizard** | Generate tailored `providers.json`, `setup_claude.sh`, `opencode.json`, `config.toml`, `OmniRoute` & `9Router` configs straight in Telegram via **[@Iishkorouterbot](https://t.me/Iishkorouterbot)**. |
 
 ---
 

@@ -1,30 +1,30 @@
 # ✅ Live Truth, Keyless Honesty & Abuz-Score Report (v2.0)
 
-Automated dual-layer audit executed by [`scripts/truth_audit.py`](scripts/truth_audit.py) on **`2027-01-01 12:12 UTC`**.
+Automated dual-layer audit executed by [`scripts/truth_audit.py`](scripts/truth_audit.py) on **`2027-01-01 12:29 UTC`**.
 
 ## Overall Audit Summary
 
 | Metric | Value |
 |---|---:|
-| **Total Entries Audited** | **4,259** |
-| **Verified Clean HTTP 200** | **3,849** |
+| **Total Entries Audited** | **4,457** |
+| **Verified Clean HTTP 200** | **4,047** |
 | **Behind Cloudflare / WAF 403 (Penalized in Score)** | **401** |
-| **OpenAI `/v1/models` Live Catalogs Confirmed** | **92** |
-| **Median Live Response Latency** | **2733 ms** |
-| **Abuz Grades (S / A / B / C)** | **11 S · 204 A · 2757 B · 1004 C** |
+| **OpenAI `/v1/models` Live Catalogs Confirmed** | **105** |
+| **Median Live Response Latency** | **2674 ms** |
+| **Abuz Grades (S / A / B / C)** | **15 S · 284 A · 2870 B · 1005 C** |
 | **Confirmed Dead / Sunset / Trap Pruned** | **6** |
-| **Final Live Catalog Count** | **4,253** |
+| **Final Live Catalog Count** | **4,451** |
 
 ## Brutally Honest Keyless Breakdown (No Hype, Real Probes)
 
 | Keyless Category | Exact Live Count | Meaning |
 |---|---:|---|
-| **Direct Hosted API -> `200 OK` (Zero Auth)** | **242** *(incl. **101** raw JSON)* | Responds `200 OK` immediately on `GET api_base` with zero headers/key |
-| **Hosted REST Prefix (`400`/`404`/`405` on root, `200` docs)** | **290** | Valid REST base URL requiring an endpoint path, query param, or `POST` body |
-| **Hosted Free Web Tools (no `api_base`, `200 OK`)** | **240** | Zero-signup browser/web tools returning clean `200 OK` |
-| **Local / Self-Hosted OSS GitHub Repos** | **458** | Free open-source repos (`09-local-and-selfhosted-oss`), run locally with `$0` |
+| **Direct Hosted API -> `200 OK` (Zero Auth)** | **281** *(incl. **107** raw JSON)* | Responds `200 OK` immediately on `GET api_base` with zero headers/key |
+| **Hosted REST Prefix (`400`/`404`/`405` on root, `200` docs)** | **293** | Valid REST base URL requiring an endpoint path, query param, or `POST` body |
+| **Hosted Free Web Tools (no `api_base`, `200 OK`)** | **263** | Zero-signup browser/web tools returning clean `200 OK` |
+| **Local / Self-Hosted OSS GitHub Repos** | **496** | Free open-source repos (`09-local-and-selfhosted-oss`), run locally with `$0` |
 | **Flagged `403` / WAF Protected** | **52** | Explicitly penalized in `Abuz Score` and excluded from `TOP-FOR-ABUZ.md` |
-| **Caught `401` (Actually Requires Free Key)** | **8** | Auto-flagged so fake keyless listings never sneak into the top |
+| **Caught `401` (Actually Requires Free Key)** | **9** | Auto-flagged so fake keyless listings never sneak into the top |
 
 See **[TOP-FOR-ABUZ.md](TOP-FOR-ABUZ.md)** for the cleanest S-tier & A-tier leaderboard.
 
@@ -36,6 +36,7 @@ See **[TOP-FOR-ABUZ.md](TOP-FOR-ABUZ.md)** for the cleanest S-tier & A-tier lead
 | **Opper AI** | `1215` | 2930 ms | **78 (A)** | https://opper.ai/ |
 | **TrustedRouter (NY Token Exchange)** | `1108` | 2325 ms | **76 (A)** | https://trustedrouter.com/ |
 | **Requesty** | `843` | 1221 ms | **87 (A)** | https://www.requesty.ai/ |
+| **DropRouter** | `718` | 893 ms | **83 (A)** | https://droprouter.com/ |
 | **SilvR AI** | `708` | 1790 ms | **91 (S)** | https://silvrai.net/free |
 | **AIHubMix** | `622` | 563 ms | **94 (S)** | https://aihubmix.com/ |
 | **Hanzo AI** | `617` | 3471 ms | **78 (A)** | https://hanzo.ai/ |
@@ -53,6 +54,7 @@ See **[TOP-FOR-ABUZ.md](TOP-FOR-ABUZ.md)** for the cleanest S-tier & A-tier lead
 | **GrexLabs** | `304` | 1925 ms | **87 (A)** | https://www.grexlabs.in/ |
 | **OhMyGPT** | `279` | 5776 ms | **77 (A)** | https://www.ohmygpt.com/models |
 | **Routeway** | `191` | 1234 ms | **87 (A)** | https://routeway.ai/ |
+| **EURI by Euron** | `182` | 1047 ms | **89 (S)** | https://docs.euri.ai/ |
 | **MegaNova AI** | `167` | 3251 ms | **83 (A)** | https://meganova.ai/ |
 | **BazaarLink** | `150` | 533 ms | **90 (S)** | https://bazaarlink.ai/ |
 | **Inpherio** | `149` | 2984 ms | **78 (A)** | https://inpherio.co.uk/ |
@@ -63,8 +65,10 @@ See **[TOP-FOR-ABUZ.md](TOP-FOR-ABUZ.md)** for the cleanest S-tier & A-tier lead
 | **Runcrate (free inference)** | `113` | 3144 ms | **78 (A)** | https://www.runcrate.ai/inference/free |
 | **ModelScope API-Inference (Alibaba)** | `112` | 2546 ms | **73 (B)** | https://www.modelscope.cn/ |
 | **Meldport** | `110` | 1631 ms | **87 (A)** | https://meldport.com/free-models |
+| **SmarToken** | `105` | 1635 ms | **76 (A)** | https://thesmartoken.com/campaign |
 | **Qiniu Cloud AI Inference** | `100` | 4921 ms | **65 (B)** | https://www.qiniu.com/ai/models |
 | **FlyRouter** | `93` | 4516 ms | **77 (A)** | https://flyrouter.ai/ |
+| **Nodule AI Gateway (@lltokenizer_bot)** | `91` | 1420 ms | **74 (B)** | https://nodule-provider.store/ |
 | **Standard Compute** | `83` | 2519 ms | **72 (B)** | https://standardcompute.com/ |
 | **LLM7.io** | `75` | 2139 ms | **86 (A)** | https://llm7.io/ |
 | **Sybil** | `74` | 2425 ms | **76 (A)** | https://sybil.com/ |
@@ -75,6 +79,8 @@ See **[TOP-FOR-ABUZ.md](TOP-FOR-ABUZ.md)** for the cleanest S-tier & A-tier lead
 | **BeatAPI** | `62` | 3168 ms | **78 (A)** | https://beatapi.io/ |
 | **OpenKodo** | `59` | 2109 ms | **76 (A)** | https://openkodo.ai/ |
 | **SlashModel** | `49` | 3842 ms | **74 (B)** | https://slashmodel.com/ |
+| **Impact Relay** | `48` | 544 ms | **81 (A)** | https://impact-relay.com/ |
+| **Aqua API** | `45` | 998 ms | **88 (S)** | https://aquadevs.com/plan |
 | **Plugsky** | `44` | 3107 ms | **76 (A)** | https://plugsky.com/ |
 | **FreeModel.in** | `34` | 2238 ms | **89 (S)** | https://freemodel.in/pricing |
 | **NVIDIA NIM (build.nvidia.com)** | `33` | 1466 ms | **75 (A)** | https://build.nvidia.com/ |
@@ -86,7 +92,10 @@ See **[TOP-FOR-ABUZ.md](TOP-FOR-ABUZ.md)** for the cleanest S-tier & A-tier lead
 | **Opus Proxy (AbhiBots)** | `24` | 3825 ms | **85 (A)** | https://opus.abhibots.com/ |
 | **Twigpine OpenGateway** | `23` | 2579 ms | **80 (A)** | https://twigpine.com/opengateway/docs |
 | **Norefuse** | `22` | 2740 ms | **70 (B)** | https://norefuse.org/ |
+| **APIShare** | `21` | 1758 ms | **80 (A)** | https://apishare.cc/ |
+| **SmartRouterAI** | `18` | 1580 ms | **78 (A)** | https://smartrouterai.com/ |
 | **Regolo.ai** | `17` | 1125 ms | **82 (A)** | https://regolo.ai/ |
+| **FreeAIapikey** | `14` | 1184 ms | **87 (A)** | https://freeaiapikey.com/ |
 | **System Duo (vLLM Semantic Router)** | `14` | 1269 ms | **89 (S)** | https://app.vllm-sr.ai/ |
 | **Free.ai API** | `14` | 2388 ms | **89 (S)** | https://free.ai/ |
 | **FreeModel.dev** | `14` | 3712 ms | **77 (A)** | https://freemodel.dev/ |
@@ -103,15 +112,6 @@ See **[TOP-FOR-ABUZ.md](TOP-FOR-ABUZ.md)** for the cleanest S-tier & A-tier lead
 | **EKOAHAM Cloud** | `9` | 7448 ms | **79 (A)** | https://ekoaham.com/pricing |
 | **Coarena** | `8` | 1831 ms | **84 (A)** | https://coarena.ai/docs |
 | **Mixlayer** | `7` | 3300 ms | **76 (A)** | https://docs.mixlayer.com/credits-and-limits |
-| **AetherComputee** | `7` | 3844 ms | **76 (A)** | https://aethercomputee.com/ |
-| **Aion Labs** | `6` | 3315 ms | **70 (B)** | https://www.aionlabs.ai/pricing/ |
-| **FreeInference** | `5` | 1985 ms | **89 (S)** | https://freeinference.org/ |
-| **Candor** | `5` | 2132 ms | **74 (B)** | https://candorai.dev/ |
-| **LLM.kiwi** | `5` | 3413 ms | **76 (A)** | https://llm.kiwi/pricing |
-| **Inception Labs (Mercury)** | `4` | 1667 ms | **76 (A)** | https://www.inceptionlabs.ai/ |
-| **FLOPMesh** | `4` | 1758 ms | **86 (A)** | https://flopmesh.com/broker |
-| **Audexum** | `4` | 2004 ms | **71 (B)** | https://audexum.com/ |
-| **CheapLLM** | `4` | 3185 ms | **73 (B)** | https://cheapllm.shop/ |
 
 ## Quarantined to Graveyard (6 Dead / Sunset / Trap Entries)
 

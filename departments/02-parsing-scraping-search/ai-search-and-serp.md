@@ -3,7 +3,7 @@
 
 Live web search, Google/Bing SERP JSON, grounding APIs, and SEO/keyword data.
 
-**115 live-verified entries** · **114 no card** · **33 keyless** · Verified `2027-01-01`
+**116 live-verified entries** · **115 no card** · **33 keyless** · Verified `2027-01-01`
 
 [← 🔎 Parsing, Web Scraping, SERP, OCR & Proxies](README.md) · [🏠 Home](../../README.md) · [🇷🇺 Русская версия](../../README.ru.md) · [🔑 Flagships](../../providers/README.md)
 
@@ -126,6 +126,7 @@ Live web search, Google/Bing SERP JSON, grounding APIs, and SEO/keyword data.
 | **[Serply](https://serply.io/)** | 🎁 Trial | ✉️ Email | 2,500 free Google Search API credits (valid 30 days) returning clean JSON or LLM-ready Markdown plus hosted MCP server (https://api.serply.io/mc… | 2,500 free starter credits valid 30 days; credits deducted only on successful uncached requests | Free 2,500-credit trial expires after 30 days; subsequent usage uses prepaid non-expiring credit pa… |
 | **[Honeyb AI Search API](https://www.honeyb.ai/platform/api/pricing)** | 🎁 Trial | ✉️ Email | 1,000 free raw AI search answers ($1.10 starter credit) across standard AI answer engines & Google rank checks (or 200 answers on Claude, Perple… | 1,000 standard raw answers or 200 premium-engine answers from $1.10 starter credit; no subscription… | One-time $1.10 starter credit (not recurring monthly); enriched brand analytics endpoints cost more… |
 | **[Datafuel SERP & Scraping API](https://datafuel.ai/scraping/serp)** | 🎁 Trial | ✉️ Email | 1,000 free credits (valid 1 year, no card) across Google SERP API, Web Scraping, Crawl, and LLM Answer Scraper APIs plus MCP; failed or blocked… | 1,000 one-time credits valid 12 months (1 credit/base scrape or 10 credits/SERP page = 100 Google S… | Google SERP calls consume 10 credits per page (100 SERP queries from the 1,000-credit grant), while… |
+| **[Perplexity Telegram Bot (@askplexbot)](https://t.me/askplexbot)** | 🔁 Renewable | ✈️ Telegram | Official verified Perplexity AI real-time web search and cited answer engine directly inside Telegram. | Up to 5 free cited web search queries/day without a Perplexity subscription | Telegram chat interface only; higher daily limits require linking a paid Perplexity Pro account. |
 
 ---
 <sub>Maintained by <a href="https://t.me/AlStack">иишко (@AlStack)</a> · Found a broken link or changed limit? <a href="../../CONTRIBUTING.md">Open a PR or Issue</a>.</sub>

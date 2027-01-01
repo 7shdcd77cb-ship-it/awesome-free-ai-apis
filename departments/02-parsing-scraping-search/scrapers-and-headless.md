@@ -3,7 +3,7 @@
 
 HTML-to-Markdown extractors, JS-rendering scrapers, cloud browsers, screenshots & web-to-JSON.
 
-**185 live-verified entries** · **185 no card** · **50 keyless** · Verified `2027-01-01`
+**187 live-verified entries** · **187 no card** · **50 keyless** · Verified `2027-01-01`
 
 [← 🔎 Parsing, Web Scraping, SERP, OCR & Proxies](README.md) · [🏠 Home](../../README.md) · [🇷🇺 Русская версия](../../README.ru.md) · [🔑 Flagships](../../providers/README.md)
 
@@ -196,6 +196,8 @@ HTML-to-Markdown extractors, JS-rendering scrapers, cloud browsers, screenshots 
 | **[Spicrawl](https://spicrawl.com/)** | 🎁 Trial | ✉️ Email | 1,000 free scraping credits (no card) converting JS-rendered webpages into clean LLM-ready Markdown or structured JSON, batch up to 100 URLs + h… | 1,000 one-time free credits, batch up to 100 URLs per request; failed and bot-blocked calls not cha… | 1,000-credit allowance is one-time on signup rather than recurring monthly. |
 | **[Amazon Scraper API](https://amazonscraperapi.com/)** | 🎁 Trial | ✉️ Email | 1,000 free Amazon scraping requests (5,000 credits) on signup with up to 50 concurrent requests across all 20 Amazon marketplaces (products, sea… | 1,000 requests (5,000 credits) one-time free grant, up to 50 concurrent requests | One-time 1,000-request starter pack (does not renew monthly); focused exclusively on Amazon marketp… |
 | **[ScrapeOwl](https://scrapeowl.com/)** | 🎁 Trial | ✉️ Email | 1,000 free web scraping credits on signup with headless JS rendering, rotating proxies, and CSS/JSON data extraction unlocked on all plans; no c… | 1,000 one-time free credits on signup; all features enabled | One-time 1,000-credit grant; JS rendering and premium residential proxies consume multiple credits… |
+| ⭐ **[Crawlora](../../providers/crawlora.md)** ([site](https://crawlora.net/)) | 🔁 Renewable | ✉️ Email | Structured web-data & SERP platform exposing 7,344+ documented REST endpoints and hosted Streamable HTTP MCP tools across search, maps, e-commer… | 2,000 credits/month recurring free tier (1–10 credits per 2xx call; failed 4xx/5xx calls are free)… | Complex anti-bot or headless endpoints consume up to 10 credits per successful call; API key passed… |
+| **[SelectorLock](https://selectorlock.com/)** | 🟢 Permanent | ✉️ Email | Self-healing BYOP (Bring Your Own Proxy) web scraping API discovered on r/webscraping: runs deterministic CSS selectors on the happy path and in… | Free $0/mo tier: 100 extract requests/hour + 10 LLM DOM repairs/hour, no credit card | Bring-Your-Own-Proxy architecture for protected sites; Free tier is intended for testing and person… |
 
 ---
 <sub>Maintained by <a href="https://t.me/AlStack">иишко (@AlStack)</a> · Found a broken link or changed limit? <a href="../../CONTRIBUTING.md">Open a PR or Issue</a>.</sub>

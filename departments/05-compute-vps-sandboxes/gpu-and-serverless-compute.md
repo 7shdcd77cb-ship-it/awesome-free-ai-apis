@@ -3,7 +3,7 @@
 
 Recurring GPU credits, T4/P100/H200 notebook runtimes, and serverless GPU inference hosts.
 
-**42 live-verified entries** · **38 no card** · **2 keyless** · Verified `2027-01-01`
+**43 live-verified entries** · **39 no card** · **2 keyless** · Verified `2027-01-01`
 
 [← 🖥️ Compute, Agent Sandboxes, VPS & GPU Cloud](README.md) · [🏠 Home](../../README.md) · [🇷🇺 Русская версия](../../README.ru.md) · [🔑 Flagships](../../providers/README.md)
 
@@ -53,6 +53,7 @@ Recurring GPU credits, T4/P100/H200 notebook runtimes, and serverless GPU infere
 | ⭐ **[Databricks Free Edition](../../providers/databricks-free-edition.md)** ([site](https://docs.databricks.com/aws/en/getting-started/free-edition)) | 🟢 Permanent | ✉️ Email | Permanent $0 serverless Apache Spark, Python, SQL, MLflow, and AI cloud compute workspace on AWS (replaced legacy Community Edition) with no cre… | Always-free serverless compute, notebooks, SQL warehouse, Unity Catalog & AI Playground; optional l… | Designed for learning, prototyping, and non-production workloads; exact serverless GPU hour quotas… |
 | **[JetBrains Datalore](https://www.jetbrains.com/datalore/buy/)** | 🔁 Renewable | ✉️ Email | Collaborative cloud Jupyter, Python, R, and SQL data-science notebook platform by JetBrains: permanent Cloud Free plan with 120 CPU hours/month… | 120 CPU hours/month on Basic cloud machines, 10 GB cloud workspace storage, real-time collaboration… | Cloud Free plan is CPU-only (GPU machines require the paid Cloud plan at $35/mo or $29.17/mo billed… |
 | **[JANCTION Render](https://render.janction.jp/pricing)** | 🔁 Renewable | 🔓 No account | Serverless GPU Blender (Cycles/EEVEE) rendering API & MCP server on NVIDIA RTX PRO 6000 Blackwell GPUs in Tokyo: keyless 100 JPY welcome credit… | 1,000 free GPU-seconds (100 JPY, 14 days, no card) + 4,000 GPU-seconds bonus on card save + permane… | Specialized for Blender GPU rendering rather than arbitrary Python/CUDA training; inputs and output… |
+| **[HOST360 Public Cloud & GPU](https://www.host360.ai/public-cloud)** | 🎁 Trial | ✉️ Email | Hourly public cloud & enterprise GPU infrastructure (H100, H200, B200, VMs, Kubernetes, S3 object storage) with ₹5,000 (~$60) free credits and n… | ₹5,000 (~$60 USD) free starter cloud credits, no credit card required | One-time ₹5,000 trial credits billed hourly against active VMs/GPUs; primary data centres in India,… |
 
 ---
 <sub>Maintained by <a href="https://t.me/AlStack">иишко (@AlStack)</a> · Found a broken link or changed limit? <a href="../../CONTRIBUTING.md">Open a PR or Issue</a>.</sub>
