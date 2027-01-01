@@ -7,7 +7,7 @@
   </picture>
 </a>
 
-<sub>▶ <a href="assets/alstack-demo.mp4"><b>Watch HD MP4 (1440×810, silent)</b></a> &nbsp;·&nbsp; <a href="assets/banner-dark.png">Static Banner</a> &nbsp;·&nbsp; <a href="docs/index.html">Web Explorer</a> &nbsp;·&nbsp; <a href="VERIFICATION.md">Daily Auto-Audit</a></sub>
+<sub>▶ <a href="assets/alstack-demo.mp4"><b>Watch HD MP4 (1440×810, silent)</b></a> &nbsp;·&nbsp; <a href="https://7shdcd77cb-ship-it.github.io/awesome-free-ai-apis/"><b>Live Web Search</b></a> &nbsp;·&nbsp; <a href="assets/banner-dark.png">Static Banner</a> &nbsp;·&nbsp; <a href="VERIFICATION.md">Daily Auto-Audit</a></sub>
 
 <br/><br/>
 
@@ -23,6 +23,7 @@
 
 <br/>
 
+[![Live Web Explorer](https://img.shields.io/badge/Live_Search-Web_Explorer-FFFFFF?style=for-the-badge&logo=vercel&logoColor=09090B)](https://7shdcd77cb-ship-it.github.io/awesome-free-ai-apis/)
 [![Telegram @AlStack](https://img.shields.io/badge/Telegram-@AlStack_(иишко)-09090B?style=for-the-badge&logo=telegram&logoColor=white)](https://t.me/AlStack)
 [![Free API @iishkoai](https://img.shields.io/badge/Unified_API-@iishkoai-18181B?style=for-the-badge&logo=telegram&logoColor=white)](https://t.me/iishkoai)
 [![Русская версия](https://img.shields.io/badge/Русская_версия-README.ru.md-27272A?style=for-the-badge)](README.ru.md)
@@ -51,8 +52,8 @@ The largest **live truth-audited** open-source catalog of **`3,992` free AI, Pho
 
 | How you want to browse | Instant command / link |
 |---|---|
+| **🖤 Live Monochrome Web Explorer** | **[7shdcd77cb-ship-it.github.io/awesome-free-ai-apis](https://7shdcd77cb-ship-it.github.io/awesome-free-ai-apis/)** — instant fuzzy search across all `3,992` APIs + 1-click Copy URL ([source](docs/index.html)) |
 | **🔎 Instant Terminal Finder** *(zero dependencies)* | `python3 scripts/find.py flux` &nbsp;·&nbsp; `python3 scripts/find.py --dept 02 --keyless` &nbsp;·&nbsp; `python3 scripts/find.py --anthropic` |
-| **🖤 Monochrome Web Explorer** *(local / GitHub Pages)* | Open [`docs/index.html`](docs/index.html) — instant fuzzy search across all `3,992` APIs + 1-click Copy URL |
 | **⚡ 10-Second Keyless Smoke Test** | `bash examples/curl/keyless.sh` &nbsp;or&nbsp; `python3 examples/python/free_web_scraper.py --hn "open source llm"` |
 | **🤖 AI Agents & Scripts** | [`llms.txt`](llms.txt) &nbsp;·&nbsp; [`data/catalog.json`](data/catalog.json) &nbsp;·&nbsp; [`data/catalog.csv`](data/catalog.csv) &nbsp;·&nbsp; `data/by_department/*.json` |
 

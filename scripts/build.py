@@ -466,7 +466,7 @@ def build_readme_en(providers: list[dict[str, Any]], graveyard: list[dict[str, s
   </picture>
 </a>
 
-<sub>▶ <a href="assets/alstack-demo.mp4"><b>Watch HD MP4 (1440×810, silent)</b></a> &nbsp;·&nbsp; <a href="assets/banner-dark.png">Static Banner</a> &nbsp;·&nbsp; <a href="docs/index.html">Web Explorer</a> &nbsp;·&nbsp; <a href="VERIFICATION.md">Daily Auto-Audit</a></sub>
+<sub>▶ <a href="assets/alstack-demo.mp4"><b>Watch HD MP4 (1440×810, silent)</b></a> &nbsp;·&nbsp; <a href="https://7shdcd77cb-ship-it.github.io/awesome-free-ai-apis/"><b>Live Web Search</b></a> &nbsp;·&nbsp; <a href="assets/banner-dark.png">Static Banner</a> &nbsp;·&nbsp; <a href="VERIFICATION.md">Daily Auto-Audit</a></sub>
 
 <br/><br/>
 
@@ -482,6 +482,7 @@ def build_readme_en(providers: list[dict[str, Any]], graveyard: list[dict[str, s
 
 <br/>
 
+[![Live Web Explorer](https://img.shields.io/badge/Live_Search-Web_Explorer-FFFFFF?style=for-the-badge&logo=vercel&logoColor=09090B)](https://7shdcd77cb-ship-it.github.io/awesome-free-ai-apis/)
 [![Telegram @AlStack](https://img.shields.io/badge/Telegram-@AlStack_(иишко)-09090B?style=for-the-badge&logo=telegram&logoColor=white)](https://t.me/AlStack)
 [![Free API @iishkoai](https://img.shields.io/badge/Unified_API-@iishkoai-18181B?style=for-the-badge&logo=telegram&logoColor=white)](https://t.me/iishkoai)
 [![Русская версия](https://img.shields.io/badge/Русская_версия-README.ru.md-27272A?style=for-the-badge)](README.ru.md)
@@ -510,8 +511,8 @@ The largest **live truth-audited** open-source catalog of **`{n_total:,}` free A
 
 | How you want to browse | Instant command / link |
 |---|---|
+| **🖤 Live Monochrome Web Explorer** | **[7shdcd77cb-ship-it.github.io/awesome-free-ai-apis](https://7shdcd77cb-ship-it.github.io/awesome-free-ai-apis/)** — instant fuzzy search across all `{n_total:,}` APIs + 1-click Copy URL ([source](docs/index.html)) |
 | **🔎 Instant Terminal Finder** *(zero dependencies)* | `python3 scripts/find.py flux` &nbsp;·&nbsp; `python3 scripts/find.py --dept 02 --keyless` &nbsp;·&nbsp; `python3 scripts/find.py --anthropic` |
-| **🖤 Monochrome Web Explorer** *(local / GitHub Pages)* | Open [`docs/index.html`](docs/index.html) — instant fuzzy search across all `{n_total:,}` APIs + 1-click Copy URL |
 | **⚡ 10-Second Keyless Smoke Test** | `bash examples/curl/keyless.sh` &nbsp;or&nbsp; `python3 examples/python/free_web_scraper.py --hn "open source llm"` |
 | **🤖 AI Agents & Scripts** | [`llms.txt`](llms.txt) &nbsp;·&nbsp; [`data/catalog.json`](data/catalog.json) &nbsp;·&nbsp; [`data/catalog.csv`](data/catalog.csv) &nbsp;·&nbsp; `data/by_department/*.json` |
 
@@ -693,7 +694,7 @@ def build_readme_ru(providers: list[dict[str, Any]], graveyard: list[dict[str, s
   </picture>
 </a>
 
-<sub>▶ <a href="assets/alstack-demo.mp4"><b>Смотреть HD MP4 (1440×810, без звука)</b></a> &nbsp;·&nbsp; <a href="assets/banner-dark.png">Статичный баннер</a> &nbsp;·&nbsp; <a href="docs/index.html">Веб-поиск</a> &nbsp;·&nbsp; <a href="VERIFICATION.md">Отчёт авто-аудита</a></sub>
+<sub>▶ <a href="assets/alstack-demo.mp4"><b>Смотреть HD MP4 (1440×810, без звука)</b></a> &nbsp;·&nbsp; <a href="https://7shdcd77cb-ship-it.github.io/awesome-free-ai-apis/"><b>Живой веб-поиск</b></a> &nbsp;·&nbsp; <a href="assets/banner-dark.png">Статичный баннер</a> &nbsp;·&nbsp; <a href="VERIFICATION.md">Отчёт авто-аудита</a></sub>
 
 <br/><br/>
 
@@ -708,6 +709,7 @@ def build_readme_ru(providers: list[dict[str, Any]], graveyard: list[dict[str, s
 
 <br/>
 
+[![Живой веб-поиск](https://img.shields.io/badge/Живой_поиск-Web_Explorer-FFFFFF?style=for-the-badge&logo=vercel&logoColor=09090B)](https://7shdcd77cb-ship-it.github.io/awesome-free-ai-apis/)
 [![Канал @AlStack](https://img.shields.io/badge/Telegram-@AlStack_(иишко)-09090B?style=for-the-badge&logo=telegram&logoColor=white)](https://t.me/AlStack)
 [![Бот @iishkoai](https://img.shields.io/badge/Единое_API-@iishkoai-18181B?style=for-the-badge&logo=telegram&logoColor=white)](https://t.me/iishkoai)
 [![English Version](https://img.shields.io/badge/English_Version-README.md-27272A?style=for-the-badge)](README.md)
@@ -736,8 +738,8 @@ def build_readme_ru(providers: list[dict[str, Any]], graveyard: list[dict[str, s
 
 | Как искать | Команда / ссылка |
 |---|---|
+| **🖤 Живой чёрный веб-поиск** | **[7shdcd77cb-ship-it.github.io/awesome-free-ai-apis](https://7shdcd77cb-ship-it.github.io/awesome-free-ai-apis/)** — мгновенный поиск по всем `{n_total:,}` API + копирование URL в 1 клик ([код](docs/index.html)) |
 | **🔎 Мгновенный поиск в терминале** *(без зависимостей)* | `python3 scripts/find.py flux` &nbsp;·&nbsp; `python3 scripts/find.py --dept 02 --keyless` &nbsp;·&nbsp; `python3 scripts/find.py --anthropic` |
-| **🖤 Чёрный веб-эксплорер** *(локально / GitHub Pages)* | Открой [`docs/index.html`](docs/index.html) — живой поиск по всем `{n_total:,}` API + копирование URL в 1 клик |
 | **⚡ Тест за 10 секунд без регистрации** | `bash examples/curl/keyless.sh` &nbsp;или&nbsp; `python3 examples/python/free_web_scraper.py --hn "open source llm"` |
 | **🤖 Для ИИ-агентов** | [`llms.txt`](llms.txt) &nbsp;·&nbsp; [`data/catalog.json`](data/catalog.json) &nbsp;·&nbsp; [`data/catalog.csv`](data/catalog.csv) &nbsp;·&nbsp; `data/by_department/*.json` |
 
