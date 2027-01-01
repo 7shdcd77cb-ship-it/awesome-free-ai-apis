@@ -38,11 +38,12 @@ from features import (
 )
 from token_compactor import ContextRecallStore, compact_anthropic_payload, compact_openai_messages, estimate_tokens
 from translator import anthropic_to_openai_request, openai_sse_to_anthropic_sse, openai_to_anthropic_response
+from v34_tools import evaluate_guardrails, evaluate_routing_rules
 
 ROUTER_DIR = Path(__file__).resolve().parent
 PRESETS_PATH = ROUTER_DIR / "presets.json"
 USER_PROVIDERS_PATH = ROUTER_DIR / "providers.json"
-DB_PATH = ROUTER_DIR / "iishko_state.db"
+DB_PATH = Path(os.environ.get("IISHKO_DB_PATH") or (ROUTER_DIR / "iishko_state.db"))
 
 
 @dataclass
@@ -807,12 +808,21 @@ class IishkoRouterEngine:
         if aliased and aliased.lower() != req_clean.lower():
             return self._resolve_targets(aliased, messages, has_tools)
 
+        # 1b. Conditional Routing Rules (prompt length / regex / tools / client header)
+        rule_note = ""
+        if req_clean in ("auto/smart", "auto/coding", "auto/abuz", "auto/free", "auto"):
+            st_rules = self.cp.get_settings().get("routing_rules")
+            rule_target, r_reason = evaluate_routing_rules(st_rules, messages, has_tools)
+            if rule_target and rule_target in self.combos and rule_target != req_clean:
+                req_clean = rule_target
+                rule_note = f"{r_reason} | "
+
         # 2. Named combo
         if req_clean in self.combos:
             c = self.combos[req_clean]
             strategy = c.get("strategy", "fallback")
             members = list(c.get("members") or [])
-            decision = f"combo={req_clean} strategy={strategy}"
+            decision = f"{rule_note}combo={req_clean} strategy={strategy}"
             settings = self.cp.get_settings()
             excluded_lanes: list[str] = []
 
@@ -1318,6 +1328,10 @@ class IishkoRouterEngine:
             raise PermissionError(adm_err)
 
         settings = self.cp.get_settings()
+        gr = evaluate_guardrails(raw_messages, settings.get("guardrails") or {})
+        if gr["blocked"]:
+            raise PermissionError(gr["reason"])
+        safe_messages = gr["messages"]
         eff_token_saver = bool(token_saver and settings.get("token_saver", True))
         eff_terse = bool(terse or settings.get("terse_mode", False))
         eff_yagni = bool(settings.get("yagni_mode", False))
@@ -1326,7 +1340,7 @@ class IishkoRouterEngine:
         wants_json = isinstance(payload.get("response_format"), dict) and payload["response_format"].get("type") in ("json_object", "json_schema")
 
         compacted_msgs, saved_tokens = compact_openai_messages(
-            raw_messages,
+            safe_messages,
             enable_tool_compact=eff_token_saver,
             terse=eff_terse,
             yagni=eff_yagni,

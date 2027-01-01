@@ -1,5 +1,10 @@
 # Changelog
 
+## v3.4.0 Ultimate (Catalog v3.4) — 2027-01-01
+
+- **`iishkoRouter` v3.4 Ultimate (14 Power Lab Tools):** 6-Layer Forensic Model Authenticity Probe (`Model ID`, `Identity`, `Tokenizer Fingerprint`, `Reasoning/Math 55`, `System/Injection Canary`, `Telemetry`), Batch Verify (4), Cross-Model Reseller Fraud Detector (`Model A vs B`), Live Conditional Routing Rules (`regex`, `min_chars`, `has_tools`, `client_header`), Live Guardrails & PII/Prompt-Injection Firewall, Multi-Model `$0` Parallel Arena, Live Request Inspector & 1-Click Replay, and 12-IDE/CLI/SDK Config Hub + MCP Inspector.
+- **`@Iishkorouterbot` v3.4:** Added `/verify` (6-layer authenticity probe), `/fraud` (A vs B fraud detector), `/arena` (live `$0` battle), `/keyless` (8-gateway ping monitor), `/config` (12 IDE snippets), and `/curl` (cURL → router config parser).
+
 ## v2.0.0 (Catalog v3.3) — 2027-01-01
 
 - **Honest Deep Truth Validator v2 + `Abuz Score (0–100)` + [`TOP-FOR-ABUZ.md`](TOP-FOR-ABUZ.md):** Upgraded `scripts/truth_audit.py` to dual-probe landing `url` AND direct `api_base`, explicitly separating direct `200 OK JSON`, `403`/WAF, `401` key-gated endpoints, and local OSS repos; stamps deterministic `0–100` (`S/A/B/C/D`) scores on all `4,491` live services and builds `TOP-FOR-ABUZ.md` with zero `403`s.

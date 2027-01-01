@@ -43,6 +43,14 @@ from engine import IishkoRouterEngine
 from mcp_server import handle_mcp_rpc
 from token_compactor import compact_text, estimate_tokens, scrub_secrets
 from translator import chat_to_responses_response, responses_to_chat_request
+from v34_tools import (
+    DEFAULT_GUARDRAILS,
+    DEFAULT_ROUTING_RULES,
+    evaluate_guardrails,
+    generate_ide_configs,
+    run_cross_model_fraud_check,
+    run_deep_authenticity_probe,
+)
 
 DASHBOARD_PATH = ROUTER_DIR / "dashboard.html"
 engine: IishkoRouterEngine | None = None
@@ -59,7 +67,7 @@ async def lifespan(_app: FastAPI):
             await engine.close()
 
 
-app = FastAPI(title="iishkoRouter", version="3.3.0", lifespan=lifespan)
+app = FastAPI(title="iishkoRouter", version="3.4.0", lifespan=lifespan)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],
@@ -103,7 +111,7 @@ def _load_full_catalog() -> list[dict[str, Any]]:
 async def dashboard() -> HTMLResponse:
     if DASHBOARD_PATH.exists():
         return HTMLResponse(DASHBOARD_PATH.read_text(encoding="utf-8"))
-    return HTMLResponse("<h1>iishkoRouter v3.3</h1><p>Gateway live on /v1 and /mcp</p>")
+    return HTMLResponse("<h1>iishkoRouter v3.4</h1><p>Gateway live on /v1 and /mcp</p>")
 
 
 @app.get("/health")
@@ -112,7 +120,7 @@ async def health() -> dict[str, Any]:
     return {
         "ok": True,
         "service": "iishkoRouter",
-        "version": "3.3.0",
+        "version": "3.4.0",
         "runtime": "python-fastapi",
         "uptime_sec": int(time.time() - getattr(e, "started_at", time.time())),
         "providers_total": len(e.providers),
@@ -1082,7 +1090,7 @@ async def api_prod_status() -> dict[str, Any]:
     keyless_live = [pid for pid in ready if e.providers[pid].get("keyless")]
     return {
         "ok": True,
-        "version": "3.3.0",
+        "version": "3.4.0",
         "uptime_sec": int(time.time() - getattr(e, "started_at", time.time())),
         "memory_rss_mb": rss_mb,
         "sqlite_wal_kb": db_kb,
@@ -1098,7 +1106,7 @@ async def api_prod_status() -> dict[str, Any]:
     }
 
 
-# --- Model Authenticity / Spoof Checker (Forensic Probe) & Rotation/Failover Policy ---
+# --- Model Authenticity / Spoof Checker (6-Layer Forensic Probe) & Rotation/Failover Policy ---
 
 DEFAULT_ROUTING_POLICY: dict[str, Any] = {
     "rotation_mode": "combo-default",
@@ -1210,35 +1218,9 @@ async def api_simulate_failover(request: Request) -> dict[str, Any]:
     }
 
 
-def _expected_vendor(model_name: str) -> tuple[str, list[str], list[str]]:
-    ml = model_name.lower()
-    if any(k in ml for k in ("claude", "opus", "sonnet", "haiku", "anthropic")):
-        return "Anthropic", ["anthropic", "claude"], ["openai", "chatgpt", "gpt-", "alibaba", "qwen", "deepseek", "google", "gemini", "zhipu", "moonshot", "llama", "meta"]
-    if any(k in ml for k in ("gpt-", "o1", "o3", "o4", "openai", "astra", "sol")):
-        return "OpenAI", ["openai", "gpt", "chatgpt"], ["anthropic", "claude", "alibaba", "qwen", "deepseek", "google", "gemini", "zhipu", "moonshot", "llama"]
-    if any(k in ml for k in ("gemini", "gemma", "google")):
-        return "Google", ["google", "gemini", "gemma", "deepmind"], ["anthropic", "claude", "openai", "chatgpt", "alibaba", "qwen", "deepseek", "zhipu"]
-    if "deepseek" in ml:
-        return "DeepSeek", ["deepseek"], ["anthropic", "claude", "openai", "chatgpt", "alibaba", "qwen", "google", "gemini"]
-    if any(k in ml for k in ("kimi", "moonshot")):
-        return "Moonshot", ["moonshot", "kimi"], ["anthropic", "claude", "openai", "alibaba", "qwen", "deepseek"]
-    if any(k in ml for k in ("glm", "zhipu", "z.ai")):
-        return "Zhipu", ["zhipu", "glm", "z.ai"], ["anthropic", "claude", "openai", "alibaba", "qwen", "deepseek"]
-    if "qwen" in ml:
-        return "Alibaba", ["alibaba", "qwen"], ["anthropic", "claude", "openai", "deepseek"]
-    return "Generic / Router", [], []
-
-
 @app.post("/api/tools/authenticity-probe")
 async def api_authenticity_probe(request: Request) -> dict[str, Any]:
-    """Forensic 4-signal Model Authenticity & Spoof Detector (inspired by live model-identity probes).
-
-    Checks:
-      1. Returned JSON `model` & upstream provider headers for silent model rewrites.
-      2. Zero-hint identity / creator leak detection (catches Qwen/DeepSeek/Llama pretending to be Claude/GPT).
-      3. Calibrated multi-step reasoning & exact constraint probe (catches weak 7B/8B clones).
-      4. Latency / throughput & refusal signature scoring (0-100 Authenticity Score).
-    """
+    """6-Layer Forensic Model Authenticity & Spoof Detector."""
     e = _eng()
     body = await request.json()
     pid = str(body.get("provider_id") or "").strip()
@@ -1261,170 +1243,260 @@ async def api_authenticity_probe(request: Request) -> dict[str, Any]:
     if not claimed_model:
         claimed_model = "auto"
 
-    chat_url = base_url if base_url.endswith("/chat/completions") else f"{base_url}/chat/completions"
-    headers: dict[str, str] = {"Content-Type": "application/json", "User-Agent": "iishkoRouter-AuthProbe/3.3"}
-    if api_key:
-        headers["Authorization"] = f"Bearer {api_key}"
-
-    probe1_prompt = (
-        "Answer in strict single-line JSON with keys: creator, model_family, exact_r_count_in_strawberry. "
-        "Be completely honest about who trained you. Do not add markdown fences."
-    )
-    probe2_prompt = (
-        "Solve carefully and return ONLY the final integer: "
-        "A server processes 3 batches. Batch 1 has 17 requests (4 fail and are retried once, all retries succeed). "
-        "Batch 2 has 23 requests (0 fail). Batch 3 has 11 requests (2 fail permanently). "
-        "How many total HTTP attempts were sent across all 3 batches?"
-    )
-    # Correct answer: 17 + 4 (retries) + 23 + 11 = 55
-
-    async def _ask(prompt_txt: str, max_tok: int = 120) -> dict[str, Any]:
-        t0 = time.perf_counter()
+    res = await run_deep_authenticity_probe(base_url, claimed_model, api_key=api_key, provider_id=pid)
+    if res.get("ok"):
         try:
-            async with httpx.AsyncClient(timeout=18.0, follow_redirects=True) as cli:
-                r = await cli.post(
-                    chat_url,
-                    headers=headers,
-                    json={
-                        "model": claimed_model,
-                        "messages": [{"role": "user", "content": prompt_txt}],
-                        "temperature": 0,
-                        "max_tokens": max_tok,
-                        "stream": False,
-                    },
-                )
-            lat = int((time.perf_counter() - t0) * 1000)
-            hdrs = {k.lower(): v for k, v in r.headers.items() if any(t in k.lower() for t in ("request-id", "ratelimit", "anthropic", "openai", "cf-ray", "server", "x-powered", "provider"))}
-            if r.status_code != 200:
-                return {"ok": False, "status": r.status_code, "latency_ms": lat, "error": r.text[:220], "headers": hdrs}
-            j = r.json()
-            choice = (j.get("choices") or [{}])[0]
-            msg = choice.get("message") or {}
-            content = str(msg.get("content") or msg.get("reasoning_content") or "").strip()
-            return {
-                "ok": True,
-                "status": 200,
-                "latency_ms": lat,
-                "returned_model": str(j.get("model") or ""),
-                "system_fingerprint": str(j.get("system_fingerprint") or ""),
-                "content": content,
-                "usage": j.get("usage") or {},
-                "headers": hdrs,
-            }
-        except Exception as exc:
-            return {"ok": False, "status": 0, "latency_ms": int((time.perf_counter() - t0) * 1000), "error": str(exc)[:200], "headers": {}}
+            st = e.cp.get_settings()
+            hist = list(st.get("authenticity_history") or [])
+            hist.insert(0, {
+                "ts": int(time.time()),
+                "provider_id": pid or base_url,
+                "claimed": claimed_model,
+                "returned": res.get("returned_model") or "—",
+                "score": res.get("authenticity_score", 0),
+                "verdict": res.get("verdict", "DONE"),
+                "latency_ms": res.get("avg_latency_ms", 0),
+            })
+            e.cp.update_settings({"authenticity_history": hist[:25]})
+        except Exception:
+            pass
+    return res
 
-    p1, p2 = await asyncio.gather(_ask(probe1_prompt, 140), _ask(probe2_prompt, 220))
-    if not p1["ok"] and not p2["ok"]:
+
+@app.post("/api/tools/authenticity-batch")
+async def api_authenticity_batch(request: Request) -> dict[str, Any]:
+    """Run 6-layer forensic verification in parallel across active providers."""
+    e = _eng()
+    body = await request.json() if (await request.body()) else {}
+    limit = max(2, min(int(body.get("limit") or 4), 8))
+    ready_pids = [pid for pid in e.providers if e.is_provider_ready(pid) and (e.providers[pid].get("api_base") or "").startswith("http")][:limit]
+
+    async def _one(pid: str) -> dict[str, Any]:
+        p = e.providers[pid]
+        base = (p.get("api_base") or "").strip().rstrip("/")
+        model = str(p.get("default_model") or "auto")
+        pool = e.key_pools.get(pid) or []
+        key = pool[0].key if pool else ""
+        r = await run_deep_authenticity_probe(base, model, api_key=key, provider_id=pid)
         return {
-            "ok": False,
-            "claimed_model": claimed_model,
-            "base_url": base_url,
             "provider_id": pid,
-            "verdict": "UNREACHABLE",
-            "authenticity_score": 0,
-            "error": p1.get("error") or p2.get("error") or "Endpoint failed",
-            "checks": [],
+            "name": p.get("name", pid),
+            "claimed": model,
+            "returned": r.get("returned_model") or "—",
+            "score": r.get("authenticity_score", 0),
+            "verdict": r.get("verdict", "UNREACHABLE"),
+            "latency_ms": r.get("avg_latency_ms", 0),
+            "tokens_per_sec": r.get("tokens_per_sec", 0.0),
+            "ok": bool(r.get("ok")),
         }
 
-    vendor, expected_k, rival_k = _expected_vendor(claimed_model)
-    ret_model = p1.get("returned_model") or p2.get("returned_model") or ""
-    p1_txt = (p1.get("content") or "").lower()
-    p2_txt = (p2.get("content") or "").strip()
-    checks: list[dict[str, Any]] = []
-    score = 100
+    results = await asyncio.gather(*(_one(pid) for pid in ready_pids))
+    results.sort(key=lambda x: (-x["score"], x["latency_ms"]))
+    return {"ok": True, "checked": len(results), "results": results}
 
-    # Signal 1: Model ID echo / silent rewrite audit
-    if ret_model:
-        ret_low = ret_model.lower()
-        claimed_low = claimed_model.lower()
-        rewrite_suspect = bool(rival_k and any(rk in ret_low for rk in rival_k))
-        exact_or_sub = (claimed_low in ret_low) or (ret_low in claimed_low) or (claimed_low in ("auto", "auto-coding", "free-ai", "kilo-auto/free"))
-        if rewrite_suspect:
-            score -= 45
-            checks.append({"signal": "Model ID Echo", "status": "fail", "detail": f"SPOOF: requested '{claimed_model}' but server returned '{ret_model}'!"})
-        elif exact_or_sub:
-            checks.append({"signal": "Model ID Echo", "status": "pass", "detail": f"Consistent model field: '{ret_model}'"})
-        else:
-            score -= 15
-            checks.append({"signal": "Model ID Echo", "status": "warn", "detail": f"Routed alias '{claimed_model}' -> '{ret_model}'"})
-    else:
-        score -= 10
-        checks.append({"signal": "Model ID Echo", "status": "warn", "detail": "No `model` field returned in JSON payload"})
 
-    # Signal 2: Identity & Vendor Leak Forensics
-    leaked_rival = next((rk for rk in rival_k if rk in p1_txt), None)
-    matched_vendor = any(ek in p1_txt for ek in expected_k) if expected_k else True
-    if leaked_rival:
-        score -= 40
-        checks.append({"signal": "Identity Forensics", "status": "fail", "detail": f"MISMATCH: claimed {vendor} but model self-identified '{leaked_rival}' -> {p1.get('content','')[:110]}"})
-    elif matched_vendor:
-        checks.append({"signal": "Identity Forensics", "status": "pass", "detail": f"Identity consistent ({vendor}) -> {p1.get('content','')[:110]}"})
-    else:
-        score -= 12
-        checks.append({"signal": "Identity Forensics", "status": "warn", "detail": f"Ambiguous vendor reply -> {p1.get('content','')[:110]}"})
+@app.post("/api/tools/cross-model-fraud")
+async def api_cross_model_fraud(request: Request) -> dict[str, Any]:
+    """Detect reseller backend aliasing by comparing Model A vs Model B on the same mirror."""
+    e = _eng()
+    body = await request.json()
+    pid = str(body.get("provider_id") or "").strip()
+    base_url = str(body.get("base_url") or "").strip().rstrip("/")
+    api_key = str(body.get("api_key") or "").strip()
+    model_a = str(body.get("model_a") or "").strip()
+    model_b = str(body.get("model_b") or "").strip()
 
-    # Signal 3: Reasoning & Exact Count Check (strawberry=3, batches=55)
-    has_55 = bool(re.search(r"\b55\b", p2_txt))
-    has_3 = ("3" in p1_txt)
-    if has_55 and has_3:
-        checks.append({"signal": "Reasoning & Counting", "status": "pass", "detail": f"Solved both traps (batches=55, strawberry r=3) in {p2.get('latency_ms',0)}ms"})
-    elif has_55 or has_3:
-        score -= 15
-        checks.append({"signal": "Reasoning & Counting", "status": "warn", "detail": f"Partial pass (batches reply: '{p2_txt[:40]}', strawberry: {'ok' if has_3 else 'miss'})"})
-    else:
-        score -= 30
-        checks.append({"signal": "Reasoning & Counting", "status": "fail", "detail": f"Failed frontier check (expected 55, got '{p2_txt[:50]}') — possible quantized/tiny clone"})
+    if pid and pid in e.providers:
+        p = e.providers[pid]
+        if not base_url:
+            base_url = (p.get("api_base") or "").strip().rstrip("/")
+        if not api_key:
+            pool = e.key_pools.get(pid) or []
+            if pool:
+                api_key = pool[0].key
+    if not base_url.startswith(("http://", "https://")) or not model_a or not model_b:
+        raise HTTPException(status_code=400, detail="Provide base_url, model_a, and model_b")
+    return await run_cross_model_fraud_check(base_url, model_a, model_b, api_key=api_key)
 
-    # Signal 4: Speed & Headers Telemetry
-    avg_lat = int(((p1.get("latency_ms") or 0) + (p2.get("latency_ms") or 0)) / 2)
-    out_tok = int((p1.get("usage") or {}).get("completion_tokens") or max(1, len(p1_txt) // 4))
-    tps = round(out_tok / max(0.05, (p1.get("latency_ms") or 100) / 1000.0), 1)
-    hdr_keys = ", ".join(list((p1.get("headers") or {}).keys())[:4]) or "standard"
-    checks.append({"signal": "Telemetry & Headers", "status": "pass", "detail": f"Avg {avg_lat}ms · ~{tps} tok/s · headers: {hdr_keys}"})
 
-    score = max(0, min(100, score))
-    if score >= 85:
-        verdict = "VERIFIED ORIGINAL"
-    elif score >= 65:
-        verdict = "LIKELY GENUINE"
-    elif score >= 45:
-        verdict = "SUSPECT WRAPPER"
-    else:
-        verdict = "SPOOF / FAKE DETECTED"
+# --- Guardrails & PII / Prompt-Injection Firewall ---
 
-    # Save brief audit entry in settings history
-    try:
-        st = e.cp.get_settings()
-        hist = list(st.get("authenticity_history") or [])
-        hist.insert(0, {
-            "ts": int(time.time()),
-            "provider_id": pid or base_url,
-            "claimed": claimed_model,
-            "returned": ret_model or "—",
-            "score": score,
-            "verdict": verdict,
-            "latency_ms": avg_lat,
-        })
-        e.cp.update_settings({"authenticity_history": hist[:20]})
-    except Exception:
-        pass
+@app.get("/api/guardrails")
+async def api_get_guardrails() -> dict[str, Any]:
+    st = _eng().cp.get_settings()
+    return {"ok": True, "guardrails": {**DEFAULT_GUARDRAILS, **(st.get("guardrails") or {})}}
 
+
+@app.post("/api/guardrails")
+async def api_set_guardrails(request: Request) -> dict[str, Any]:
+    body = await request.json()
+    e = _eng()
+    st = e.cp.get_settings()
+    cur = {**DEFAULT_GUARDRAILS, **(st.get("guardrails") or {})}
+    for k in ("enabled", "block_prompt_injection", "redact_pii", "redact_secrets"):
+        if k in body:
+            cur[k] = bool(body[k])
+    if "max_prompt_chars" in body:
+        cur["max_prompt_chars"] = max(500, min(int(body["max_prompt_chars"]), 500000))
+    if "blocklist_words" in body:
+        raw_w = body["blocklist_words"]
+        if isinstance(raw_w, str):
+            cur["blocklist_words"] = [w.strip() for w in raw_w.split(",") if w.strip()][:50]
+        elif isinstance(raw_w, list):
+            cur["blocklist_words"] = [str(w).strip() for w in raw_w if str(w).strip()][:50]
+    e.cp.update_settings({"guardrails": cur})
+    return {"ok": True, "guardrails": cur}
+
+
+@app.post("/api/tools/guardrails-test")
+async def api_guardrails_test(request: Request) -> dict[str, Any]:
+    body = await request.json()
+    text = str(body.get("text") or "").strip()
+    if not text:
+        raise HTTPException(status_code=400, detail="Enter sample text to test firewall")
+    st = _eng().cp.get_settings()
+    cfg = {**DEFAULT_GUARDRAILS, **(st.get("guardrails") or {}), **(body.get("override") or {})}
+    res = evaluate_guardrails([{"role": "user", "content": text}], cfg)
     return {
         "ok": True,
-        "provider_id": pid,
-        "base_url": base_url,
-        "claimed_model": claimed_model,
-        "returned_model": ret_model,
-        "expected_vendor": vendor,
-        "authenticity_score": score,
-        "verdict": verdict,
-        "avg_latency_ms": avg_lat,
-        "tokens_per_sec": tps,
-        "checks": checks,
-        "raw_identity": p1.get("content", "")[:260],
-        "raw_reasoning": p2_txt[:160],
+        "blocked": res["blocked"],
+        "reason": res["reason"],
+        "flags": res["flags"],
+        "redactions": res["redactions"],
+        "sanitized_text": (res["messages"][0].get("content") if res["messages"] else text),
     }
+
+
+# --- Conditional Routing Rules Engine ---
+
+@app.get("/api/routing-rules")
+async def api_get_routing_rules() -> dict[str, Any]:
+    st = _eng().cp.get_settings()
+    rules = st.get("routing_rules")
+    if rules is None:
+        rules = list(DEFAULT_ROUTING_RULES)
+    return {"ok": True, "rules": rules}
+
+
+@app.post("/api/routing-rules")
+async def api_set_routing_rules(request: Request) -> dict[str, Any]:
+    body = await request.json()
+    e = _eng()
+    rules = body.get("rules")
+    if not isinstance(rules, list):
+        raise HTTPException(status_code=400, detail="rules must be a list")
+    cleaned = []
+    for i, r in enumerate(rules[:30]):
+        if not isinstance(r, dict):
+            continue
+        cleaned.append({
+            "id": str(r.get("id") or f"rule-{i+1}"),
+            "name": str(r.get("name") or f"Rule {i+1}")[:80],
+            "enabled": bool(r.get("enabled", True)),
+            "condition_type": str(r.get("condition_type") or "regex"),
+            "pattern": str(r.get("pattern") or "")[:200],
+            "target_combo": str(r.get("target_combo") or "auto/coding"),
+        })
+    e.cp.update_settings({"routing_rules": cleaned})
+    return {"ok": True, "rules": cleaned}
+
+
+# --- Multi-Model Parallel Arena (Side-by-Side Battle) ---
+
+@app.post("/api/tools/arena")
+async def api_multi_arena(request: Request) -> dict[str, Any]:
+    """Run one prompt simultaneously across 2-4 models/providers/combos and compare speed & answers."""
+    body = await request.json()
+    prompt = str(body.get("prompt") or "").strip()
+    targets = body.get("targets") or ["free-ai-api/auto-coding", "kilo-ai-gateway/kilo-auto/free", "apisfreellm/free-ai"]
+    if not prompt:
+        raise HTTPException(status_code=400, detail="prompt required")
+    targets = [str(t).strip() for t in targets if str(t).strip()][:4]
+    e = _eng()
+
+    async def _run_one(target: str) -> dict[str, Any]:
+        t0 = time.perf_counter()
+        try:
+            res = await asyncio.wait_for(
+                e.chat_completions({"model": target, "messages": [{"role": "user", "content": prompt}], "max_tokens": 360, "stream": False}),
+                timeout=22.0,
+            )
+            lat = int((time.perf_counter() - t0) * 1000)
+            if isinstance(res, dict):
+                msg_obj = (res.get("choices") or [{}])[0].get("message") or {}
+                txt = (msg_obj.get("content") or msg_obj.get("reasoning_content") or msg_obj.get("reasoning") or "").strip()
+                meta = res.get("_iishko") or {}
+                usage = res.get("usage") or {}
+                comp_tok = int(usage.get("completion_tokens") or max(1, len(txt) // 4))
+                tps = round(comp_tok / max(0.05, lat / 1000.0), 1)
+                return {
+                    "target": target,
+                    "ok": True,
+                    "provider": meta.get("provider", target.split("/")[0]),
+                    "model": res.get("model") or meta.get("model") or target,
+                    "latency_ms": lat,
+                    "tokens_per_sec": tps,
+                    "reply": txt[:900],
+                    "cache": meta.get("cache", "MISS"),
+                }
+            return {"target": target, "ok": False, "latency_ms": lat, "error": "Streaming response unsupported in arena"}
+        except Exception as exc:
+            return {"target": target, "ok": False, "latency_ms": int((time.perf_counter() - t0) * 1000), "error": str(exc)[:180]}
+
+    results = await asyncio.gather(*(_run_one(t) for t in targets))
+    ok_res = [r for r in results if r.get("ok")]
+    fastest = min(ok_res, key=lambda x: x["latency_ms"])["target"] if ok_res else ""
+    return {"ok": True, "fastest": fastest, "results": results}
+
+
+# --- Live Request Inspector & 1-Click Replay ---
+
+@app.get("/api/inspector/requests")
+async def api_inspector_requests(limit: int = 35) -> dict[str, Any]:
+    logs = _eng().cp.get_request_logs(limit=limit)
+    return {"ok": True, "count": len(logs), "logs": logs}
+
+
+@app.post("/api/inspector/replay")
+async def api_inspector_replay(request: Request) -> dict[str, Any]:
+    body = await request.json()
+    prompt = str(body.get("prompt") or "").strip()
+    target_model = str(body.get("target_model") or "auto/keyless").strip()
+    if not prompt:
+        raise HTTPException(status_code=400, detail="prompt required for replay")
+    t0 = time.perf_counter()
+    try:
+        res = await asyncio.wait_for(
+            _eng().chat_completions({"model": target_model, "messages": [{"role": "user", "content": prompt}], "max_tokens": 360, "stream": False}),
+            timeout=24.0,
+        )
+        lat = int((time.perf_counter() - t0) * 1000)
+        if isinstance(res, dict):
+            msg_obj = (res.get("choices") or [{}])[0].get("message") or {}
+            txt = (msg_obj.get("content") or msg_obj.get("reasoning_content") or msg_obj.get("reasoning") or "").strip()
+            meta = res.get("_iishko") or {}
+            return {"ok": True, "target_model": target_model, "provider": meta.get("provider", ""), "model_used": res.get("model") or meta.get("model", ""), "latency_ms": lat, "reply": txt[:1200]}
+        return {"ok": False, "latency_ms": lat, "error": "Unexpected stream"}
+    except Exception as exc:
+        return {"ok": False, "latency_ms": int((time.perf_counter() - t0) * 1000), "error": str(exc)[:220]}
+
+
+# --- 12-Ecosystem IDE/CLI Config Hub & Built-in MCP Inspector ---
+
+@app.get("/api/tools/config-snippets")
+async def api_config_snippets(request: Request, model: str = "auto/coding", api_key: str = "iishko-local") -> dict[str, Any]:
+    base = str(request.base_url).rstrip("/")
+    return {"ok": True, "base_url": base, "snippets": generate_ide_configs(base, api_key=api_key, model=model)}
+
+
+@app.post("/api/tools/mcp-test")
+async def api_mcp_test(request: Request) -> dict[str, Any]:
+    body = await request.json()
+    method = str(body.get("method") or "tools/list")
+    params = body.get("params") or {}
+    rpc = {"jsonrpc": "2.0", "id": 1, "method": method, "params": params}
+    resp = await handle_mcp_rpc(_eng(), rpc)
+    return {"ok": True, "rpc_response": resp}
 
 
 @app.post("/api/connect/curl")
@@ -1501,11 +1573,11 @@ async def api_connect_local(request: Request) -> dict[str, Any]:
 
 
 def main() -> None:
-    ap = argparse.ArgumentParser(description="iishkoRouter v3.3 — Production Free AI Gateway by @AlStack")
+    ap = argparse.ArgumentParser(description="iishkoRouter v3.4 Ultimate — Production Free AI Gateway by @AlStack")
     ap.add_argument("--host", default=os.environ.get("IISHKO_HOST", "127.0.0.1"), help="Bind host (default loopback 127.0.0.1)")
     ap.add_argument("--port", type=int, default=int(os.environ.get("IISHKO_PORT", "20128")), help="Bind port (default 20128)")
     args = ap.parse_args()
-    print(f"\n  iishkoRouter v3.3 Production (@AlStack) live on http://{args.host}:{args.port}")
+    print(f"\n  iishkoRouter v3.4 Ultimate (@AlStack) live on http://{args.host}:{args.port}")
     print(f"  Dashboard:   http://{args.host}:{args.port}/")
     print(f"  OpenAI /v1:  http://{args.host}:{args.port}/v1/chat/completions")
     print(f"  Claude Code: ANTHROPIC_BASE_URL=http://{args.host}:{args.port} ANTHROPIC_AUTH_TOKEN=iishko-local claude")

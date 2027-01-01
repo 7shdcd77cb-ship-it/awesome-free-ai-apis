@@ -30,7 +30,7 @@ DEFAULT_SETTINGS: dict[str, Any] = {
     "cache_enabled": True,
     "json_unwrap": True,
     "smart_exclude_cookies_on_tools": True,
-    "enable_request_logs": False,
+    "enable_request_logs": True,
     "require_api_key": False,
     "max_output_tokens": 0,
     "max_concurrency_per_key": 6,
@@ -40,6 +40,8 @@ DEFAULT_SETTINGS: dict[str, Any] = {
     "authenticity_history": [],
     "prompt_library": [],
     "webhooks": [],
+    "guardrails": {},
+    "routing_rules": None,
 }
 
 WEB_COOKIE_PROVIDERS: list[dict[str, Any]] = [
