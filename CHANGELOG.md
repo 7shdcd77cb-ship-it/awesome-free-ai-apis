@@ -1,5 +1,12 @@
 # Changelog
 
+## v3.7.0 — 1-Click Studio, 7L Forensic Engine & Green CI — 2027-01-01
+
+- **Glyph-Dark / Light Studio Dashboard (`iishkorouter/dashboard.html`):** Full architectural visual redesign (`Manrope` + `IBM Plex Mono`, `#0e0f11` canvas, translucent `#14161b` glass panels, `#3b82f6` cobalt active rail, live animated ASCII routing topology canvas `#routingCanvas`, single-row contextual tool bar).
+- **16-Tool 1-Click Auto-Config Engine (`CLIToolManager` + `iishkorouter setup --all`):** Auto-detects installed IDEs/CLIs (`Claude Code`, `Cursor MCP`, `Codex`, `OpenCode`, `Cline`, `Windsurf MCP`, `Zed`, `Continue`, `Aider`, `Gemini CLI`, `Claude MCP`, `Goose`, `OpenHands`, `Universal .env`, `Shell RC`, `.mcp.json`), safely merges config files with `.iishko.bak` backups + 1-click rollback + live smoke test.
+- **7-Layer Forensic Authenticity Engine (`iishkorouter/v34_tools.py` & `@Iishkorouterbot` v3.7):** Supports OpenAI + Anthropic native `/v1/messages`, `/models` & `system_fingerprint`, hidden wrapper-bloat baseline (`OK`), calibrated multi-script BPE tokenizer delta, native `tool_calls` check, Python late-binding closure trace (`67 vs 61`), System Canary + vendor leak, and Cross-Model Fraud A vs B.
+- **2027 Flagship Starter Packs & Verified Green CI:** Updated Starter Packs across Dashboard + `@Iishkorouterbot` to verified 2027 flagships + live `200 OK` keyless pool (`Kilo AI`, `Vireonix`, `FLM Stonechat`, `TensorNet`, `Pollinations`, `deRouter TEE`), fixed `build_models_index.py` preset sync so GitHub Actions CI passes 100% green, and upgraded local RAG Cosine Debugger to hybrid RU/EN stemming + char 3-grams.
+
 ## v3.6.0 Pro Studio (25 Built-In Dashboard Tools) — 2027-01-01
 
 - **`iishkoRouter` v3.6 Pro Studio (`Все инструменты [25]` Hub + 8 New Backend/UI Tools in `iishkorouter/v36_tools.py`):** Added a searchable 25-Tool Control Center Hub with 4 category filters at the top of the left sidebar plus 8 brand-new real tools: **Eval Matrix QA Suite** (`POST /api/tools/eval-matrix`), **Tokenizer + Context + 10-Model `$0` Cost Calc** (`POST /api/tools/token-calc`), **30x Concurrent Bulk API Key & Quota Checker** (`POST /api/tools/bulk-key-check`), **JSON Schema Validator & Auto-Repair** (`POST /api/tools/json-schema`), **Embeddings & RAG Cosine Similarity Debugger (`$0`)** (`POST /api/tools/embeddings-lab`), **Native Tool-Calling Lab** (`POST /api/tools/tool-lab`), **RPM & HTTP 429 Stress Tester** (`POST /api/tools/load-test`), and **Prompt A/B Diff Lab** (`POST /api/tools/prompt-diff`).

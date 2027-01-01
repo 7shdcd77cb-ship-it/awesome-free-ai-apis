@@ -296,77 +296,77 @@ LOCAL_UNCENSORED_RECIPES: list[dict[str, str]] = [
 WORK_PACK_TEMPLATES: dict[str, dict[str, Any]] = {
     "vibecoder": {
         "id": "vibecoder",
-        "title": "Флагманский стек под Claude Code, Cursor и Codex",
-        "subtitle": "Claude Opus 5.6 / Sonnet 5.6, GPT-6.3 Astra, DeepSeek V4.1 Pro, Kimi K3.1 Pro, GLM-5.4 и Gemini 4 Carbon за $0.",
+        "title": "Вайбкодер 2027 · Claude Code, Cursor, Codex и OpenCode",
+        "subtitle": "Claude Opus 5.6 / Sonnet 5.6, GPT-6.3 Astra, DeepSeek V4.1 Pro, Kimi K3.1 Pro, GLM-5.4 и Gemini 4 за $0 без карты.",
         "combo": "auto/coding",
-        "estimated_value": "~300M+ бесплатных токенов/мес · $0 · Без карты",
+        "estimated_value": "500 кред. Bitts + $3.50/день SilvR + $5 GrexLabs + Keyless · $0",
         "steps": [
-            {"provider": "nvidia-nim", "name": "NVIDIA NIM", "url": "https://build.nvidia.com", "quota": "40 RPM бесплатно · DeepSeek V4.1 Pro, Kimi K3.1 Pro, GLM-5.4, Mistral Large 4", "role": "Главный флагман для кода и архитектуры"},
-            {"provider": "openrouter", "name": "OpenRouter (:free)", "url": "https://openrouter.ai/keys", "quota": "Бесплатный пул :free · DeepSeek V4.1, Kimi K3.2 Flash, GLM-5.4, Hermes 4", "role": "Универсальный мультимодельный фоллбек"},
-            {"provider": "google-ai-studio", "name": "Google AI Studio (Gemini 4)", "url": "https://aistudio.google.com/apikey", "quota": "Бесплатные лимиты Gemini 4 Carbon / Neon с контекстом 1M–2M токенов", "role": "Огромные репозитории и мультимодальность"},
-            {"provider": "byteplus-modelark", "name": "BytePlus ModelArk", "url": "https://console.byteplus.com", "quota": "500K бесплатных токенов на модель · DeepSeek V4.1 Flash + GLM-5.4", "role": "Сверхбыстрые правки и агентские циклы"},
-            {"provider": "groq", "name": "Groq Cloud", "url": "https://console.groq.com/keys", "quota": "14 400 req/день · 800+ tok/s (Kimi K3.2 Flash, Whisper-v3)", "role": "Мгновенный автокомплит и tool-calling"},
-            {"provider": "mistral-la-plateforme", "name": "Mistral La Plateforme", "url": "https://console.mistral.ai/api-keys", "quota": "Бесплатный Experiment-пул · Codestral + Mistral Large 4 + OCR", "role": "Крупный резервный пул под код"},
-            {"provider": "vireonix", "name": "Vireonix (Без ключа)", "url": "https://vireonix.org", "quota": "20M input / 200K output в час · БЕЗ регистрации", "role": "Страховка без ключа"},
+            {"provider": "bitts", "name": "Bitts.io (Opus 5.6 + GPT-6.3 Astra)", "url": "https://bitts.io", "quota": "500 бесплатных кредитов без карты · Claude Opus 5.6, Sonnet 5.6, GPT-6.3 Astra, Kimi K3.1 Pro, DeepSeek V4.1 Pro", "role": "Главный флагманский пул"},
+            {"provider": "silvr-ai", "name": "SilvR AI (Anthropic Native)", "url": "https://silvr.ai", "quota": "$3.50/день бесплатно · Claude Sonnet 5.6 / Opus 5.6 напрямую в Claude Code", "role": "Ежедневный Anthropic-шлюз"},
+            {"provider": "grexlabs", "name": "GrexLabs (304 модели)", "url": "https://www.grexlabs.in", "quota": "$5 бесплатно · DeepSeek V4.1 Pro, Claude Sonnet 5.6, GPT-6.3 Astra", "role": "Универсальный резерв флагманов"},
+            {"provider": "aihubmix", "name": "AIHubMix (Anthropic + OpenAI)", "url": "https://aihubmix.com", "quota": "1M токенов/день · GLM-5.4, DeepSeek V4.1 Pro, Kimi K3.1 Pro, Gemini 4", "role": "Быстрый кодинг и рефакторинг"},
+            {"provider": "openrouter", "name": "OpenRouter (489 моделей)", "url": "https://openrouter.ai/keys", "quota": "Бесплатные :free пулы · DeepSeek V4.1, Kimi K3.1, GLM-5.4, Hermes 4", "role": "Мультимодельный фоллбек"},
+            {"provider": "kilo-ai-gateway", "name": "Kilo AI Gateway (Keyless $0)", "url": "https://api.kilo.ai/api/gateway", "quota": "484 модели · 200 OK JSON прямо сейчас · нативный tool_calls БЕЗ ключа", "role": "Мгновенная страховка без регистрации"},
+            {"provider": "vireonix", "name": "Vireonix (Keyless $0)", "url": "https://vireonix.ai", "quota": "20M input / 200K output в час · 1M ctx · БЕЗ регистрации и ключа", "role": "Длинный контекст без ключа"},
         ],
     },
     "agent_builder": {
         "id": "agent_builder",
-        "title": "AI-агенты, парсинг, поиск, OCR и песочницы",
-        "subtitle": "Полный конвейер: флагманская LLM + 100K веб-поисков/мес + Markdown-скрапинг + PDF OCR + Firecracker-песочница.",
+        "title": "AI-агенты 2027, Парсинг, Поиск, OCR и Песочницы",
+        "subtitle": "Полный конвейер: флагманская LLM + 100K веб-поисков/мес + $100 AI-сотрудники + Markdown-скрапинг + OCR + песочница.",
         "combo": "auto/smart",
-        "estimated_value": "100K поисков/мес + $300 песочниц + 150M+ токенов · $0",
+        "estimated_value": "100K поисков/мес + $100–$300 кредитов + песочницы · $0",
         "steps": [
-            {"provider": "nvidia-nim", "name": "NVIDIA NIM", "url": "https://build.nvidia.com", "quota": "40 RPM · DeepSeek V4.1 Pro & Kimi K3.1 Pro с нативным tool-calling", "role": "Мозг оркестратора"},
-            {"provider": "openrouter", "name": "OpenRouter (:free)", "url": "https://openrouter.ai/keys", "quota": "25+ бесплатных моделей с поддержкой tools за одним ключом", "role": "Фоллбек агента"},
-            {"provider": "keenable", "name": "Keenable AI Search", "url": "https://keenable.ai", "quota": "100 000 бесплатных веб-поисков/мес (без карты)", "role": "Живой веб-поиск и фактчекинг"},
-            {"provider": "jina-reader", "name": "Jina Reader (Без ключа)", "url": "https://r.jina.ai", "quota": "Любой URL через r.jina.ai/ → чистый Markdown + 10M токенов", "role": "Чистый парсинг страниц"},
-            {"provider": "tavily", "name": "Tavily / Linkup Search", "url": "https://app.tavily.com", "quota": "1 000 бесплатных SERP-поисков/мес (без карты)", "role": "Резервный поиск"},
-            {"provider": "e2b", "name": "E2B / Daytona Sandboxes", "url": "https://e2b.dev", "quota": "$100–$200 бесплатных кредитов на изолированные песочницы", "role": "Безопасный запуск кода агента"},
-            {"provider": "mistral-la-plateforme", "name": "Mistral OCR + Large 4", "url": "https://console.mistral.ai/api-keys", "quota": "Бесплатный OCR для PDF/сканов + Experiment LLM", "role": "Разбор PDF и документов"},
+            {"provider": "bitts", "name": "Bitts.io / SilvR AI", "url": "https://bitts.io", "quota": "500 кредитов + $3.50/день на Opus 5.6 / GPT-6.3 Astra с нативным tool-calling", "role": "Мозг оркестратора"},
+            {"provider": "keenable", "name": "Keenable AI Search", "url": "https://keenable.ai", "quota": "100 000 бесплатных веб-поисков/мес без карты", "role": "Живой веб-поиск и фактчекинг"},
+            {"provider": "viktor-ai", "name": "Viktor / Dash / Appy.AI", "url": "https://viktor.ai", "quota": "По $100 бесплатных кредитов на AI-сотрудников и агентские воркфлоу", "role": "Автономные агенты"},
+            {"provider": "jina-reader", "name": "Jina Reader (Keyless)", "url": "https://r.jina.ai", "quota": "Любой URL через r.jina.ai/ → чистый Markdown без ключа", "role": "Чистый парсинг страниц"},
+            {"provider": "daytona", "name": "Daytona / Prized / E2B", "url": "https://www.daytona.io", "quota": "$30–$200 бесплатных кредитов на изолированные песочницы и облачные VM", "role": "Запуск кода агента"},
+            {"provider": "textin-ocr", "name": "TextIn / DeepRead OCR", "url": "https://www.textin.com", "quota": "Бесплатный OCR для PDF, таблиц и сканов в Markdown/JSON", "role": "Разбор документов"},
         ],
     },
     "uncensored": {
         "id": "uncensored",
-        "title": "Флагманы без цензуры (auto/uncensored)",
-        "subtitle": "Venice Uncensored 1.2, DeepSeek V4.1 Raw, GLM-5.4 Heretic, Hermes 4 405B и Dolphin Venice за $0.",
+        "title": "Флагманы без цензуры 2027 (auto/uncensored)",
+        "subtitle": "Venice Uncensored 1.2, Gemma 4 31B Heretic TEE, DeepSeek V4.1 Raw, GLM-5.4 Heretic и Hermes 4 за $0.",
         "combo": "auto/uncensored",
-        "estimated_value": "100% без лишних отказов · Облако + Ollama · $0",
+        "estimated_value": "100% без лишних отказов · Облако + TEE + Ollama · $0",
         "steps": [
-            {"provider": "venice-ai", "name": "Venice.ai", "url": "https://venice.ai", "quota": "Zero-logging · Venice Uncensored 1.2, DeepSeek V4.1 Uncensored, GLM-5.4 Heretic", "role": "Главный приватный API"},
-            {"provider": "openrouter", "name": "OpenRouter (:free)", "url": "https://openrouter.ai/keys", "quota": "Бесплатный Dolphin Mistral 24B Venice + Hermes 4 405B", "role": "Надёжный бесплатный фоллбек"},
+            {"provider": "venice-ai", "name": "Venice.ai (Zero-Logging)", "url": "https://venice.ai", "quota": "Venice Uncensored 1.2, DeepSeek V4.1 Raw, GLM-5.4 Heretic без логирования", "role": "Главный приватный API"},
+            {"provider": "derouter", "name": "deRouter TEE (Keyless)", "url": "https://api.derouter.app", "quota": "Gemma 4 31B Heretic в приватном TEE-анклаве · БЕЗ регистрации", "role": "Мгновенный keyless без цензуры"},
             {"provider": "chutes-ai", "name": "Chutes.ai", "url": "https://chutes.ai", "quota": "Децентрализованный DeepSeek V4.1 Pro & Hermes 4 без провайдерских фильтров", "role": "Открытые флагманские веса"},
-            {"provider": "pollinations", "name": "Pollinations.ai (Без ключа)", "url": "https://text.pollinations.ai", "quota": "Без регистрации · мгновенный raw-маршрут", "role": "Мгновенная страховка"},
-            {"provider": "mancer-tech", "name": "Mancer Tech", "url": "https://mancer.tech", "quota": "4 000 000 стартовых кредитов без карты", "role": "Длинный креатив и RP"},
-            {"provider": "huggingface", "name": "HuggingFace Router", "url": "https://huggingface.co/settings/tokens", "quota": "Ежемесячные кредиты под тысячи abliterated-весов", "role": "Любой abliterated-чекпоинт"},
+            {"provider": "featherless-ai", "name": "Featherless.ai (3 000+ мод.)", "url": "https://featherless.ai", "quota": "Тысячи abliterated чекпоинтов HF по прямому OpenAI API", "role": "Любой abliterated чекпоинт"},
+            {"provider": "pollinations", "name": "Pollinations.ai (Keyless)", "url": "https://text.pollinations.ai", "quota": "Без регистрации · мгновенный резервный raw-маршрут", "role": "Резерв без ключа"},
+            {"provider": "mancer-tech", "name": "Mancer Tech", "url": "https://mancer.tech", "quota": "4 000 000 стартовых кредитов без карты", "role": "Длинный креатив"},
         ],
     },
     "media_studio": {
         "id": "media_studio",
-        "title": "Фото (FLUX.2), Видео, Голос (TTS/STT) и 3D",
-        "subtitle": "Генерация картинок, роликов, озвучки и расшифровки аудио за $0 без привязки карты.",
+        "title": "Фото (FLUX.2 / Qwen-Image), Видео, Голос и 3D",
+        "subtitle": "Генерация картинок, 4K-роликов LTX-2.5, озвучки и транскрибации за $0 без привязки карты.",
         "combo": "auto/free",
-        "estimated_value": "Безлимит FLUX.2 / TTS Spaces + 185ч STT · $0",
+        "estimated_value": "Безлимит FLUX / LTX-2.5 + $200 Deepgram + €50 Gladia · $0",
         "steps": [
-            {"provider": "pollinations", "name": "Pollinations Image & Audio", "url": "https://pollinations.ai", "quota": "100% без ключа · FLUX фото + аудио", "role": "Мгновенная генерация фото"},
-            {"provider": "huggingface", "name": "HuggingFace ZeroGPU Spaces", "url": "https://huggingface.co/spaces/black-forest-labs/FLUX.2-dev", "quota": "Без ключа · FLUX.2, Wan 2.2 Video, Kokoro TTS, Hunyuan3D", "role": "Топовые фото, видео и 3D"},
-            {"provider": "groq", "name": "Groq Whisper-v3-Turbo", "url": "https://console.groq.com/keys", "quota": "7 200 секунд аудио в час бесплатно", "role": "Моментальный STT"},
-            {"provider": "assemblyai", "name": "AssemblyAI / Gladia", "url": "https://www.assemblyai.com", "quota": "$50 (~185 часов) STT + 10 ч/мес Gladia без карты", "role": "Длинные записи и диаризация"},
-            {"provider": "cloudflare-workers-ai", "name": "Cloudflare Workers AI", "url": "https://dash.cloudflare.com", "quota": "10 000 бесплатных neurons/день (FLUX, Whisper)", "role": "Стабильный дневной лимит"},
+            {"provider": "raphael-ai", "name": "Raphael AI / Qwen-Image (Keyless)", "url": "https://raphael.app", "quota": "Безлимитная генерация фото на FLUX и Qwen-Image без карты и регистрации", "role": "Основной фото-ген $0"},
+            {"provider": "huggingface", "name": "HuggingFace ZeroGPU Spaces", "url": "https://huggingface.co/spaces", "quota": "Без ключа · FLUX.2, Lightricks LTX-2.5 4K видео, Wan 2.2, Hunyuan3D", "role": "Видео, фото и 3D"},
+            {"provider": "deepgram", "name": "Deepgram ($200 кредитов)", "url": "https://deepgram.com", "quota": "$200 бесплатно без карты на STT Nova-3 и TTS", "role": "Топовый голос и распознавание"},
+            {"provider": "gladia-ai", "name": "Gladia (€50) / OfflineTTS", "url": "https://www.gladia.io", "quota": "€50 кредитов STT + 106 бесплатных голосов TTS", "role": "Длинные записи и озвучка"},
+            {"provider": "pollinations", "name": "Pollinations Image & Audio (Keyless)", "url": "https://pollinations.ai", "quota": "100% без ключа · FLUX фото + аудио в 1 GET-запрос", "role": "Мгновенный API без ключа"},
         ],
     },
     "zero_signup": {
         "id": "zero_signup",
-        "title": "Без регистрации и ключей — работает сразу",
-        "subtitle": "Не хотите регистрироваться? Подключите auto/keyless — или просто откройте @iishkoai в Telegram, где всё уже собрано бесплатно.",
+        "title": "100% Keyless + 24 Web-Cookie — работает прямо сейчас",
+        "subtitle": "5 проверенных 200-OK Keyless-шлюзов + 24 Web-Cookie флагманов — или просто открой @iishkoai в Telegram.",
         "combo": "auto/keyless",
-        "estimated_value": "30M+ токенов/день + @iishkoai в Telegram · $0",
+        "estimated_value": "5 живых 200-OK Keyless + 24 Web-Cookie + @iishkoai · $0",
         "steps": [
-            {"provider": "vireonix", "name": "Vireonix", "url": "https://vireonix.org", "quota": "20M input / 200K output в час · 1M ctx · БЕЗ ключа", "role": "Основной keyless-флагман"},
-            {"provider": "pollinations", "name": "Pollinations.ai", "url": "https://text.pollinations.ai", "quota": "Текст + FLUX фото · БЕЗ регистрации", "role": "Универсальный keyless"},
-            {"provider": "apisfreellm", "name": "APIsFreeLLM / FLM", "url": "https://apifreellm.com", "quota": "10M токенов/день · 60 RPM · БЕЗ ключа", "role": "Высокий RPM без ключа"},
-            {"provider": "ai-horde", "name": "AI Horde", "url": "https://aihorde.net", "quota": "Анонимный ключ 0000000000 · LLM + SD кластер", "role": "Keyless без цензуры"},
-            {"provider": "jina-reader", "name": "Jina Reader", "url": "https://r.jina.ai", "quota": "https://r.jina.ai/<URL> → чистый Markdown", "role": "Парсинг без ключа"},
+            {"provider": "kilo-ai-gateway", "name": "Kilo AI Gateway (Keyless)", "url": "https://api.kilo.ai/api/gateway", "quota": "484 модели · 200 OK JSON · нативный tool_calls БЕЗ ключа", "role": "Основной keyless-шлюз"},
+            {"provider": "vireonix", "name": "Vireonix (Keyless)", "url": "https://vireonix.ai", "quota": "20M input / 200K output в час · 1M ctx · БЕЗ ключа", "role": "Длинный контекст без ключа"},
+            {"provider": "flm-stonechat", "name": "FLM Stonechat (Keyless)", "url": "https://flm.stonech.at", "quota": "60 RPM · 20 000 req/день · 200 OK JSON БЕЗ регистрации", "role": "Высокий RPM без ключа"},
+            {"provider": "tensornet-app", "name": "TensorNet (Keyless)", "url": "https://api.tensornet.app", "quota": "200 OK OpenAI API · быстрый бесплатный резерв", "role": "Быстрый резерв"},
+            {"provider": "pollinations", "name": "Pollinations.ai (Keyless)", "url": "https://text.pollinations.ai", "quota": "Текст + FLUX фото · 200 OK БЕЗ регистрации", "role": "Универсальный keyless"},
+            {"provider": "jina-reader", "name": "Jina Reader (Keyless)", "url": "https://r.jina.ai", "quota": "https://r.jina.ai/<URL> → чистый Markdown", "role": "Парсинг без ключа"},
         ],
     },
 }
@@ -955,7 +955,7 @@ def scan_local_environment(providers_map: dict[str, dict[str, Any]]) -> list[dic
 # ==============================================================================
 
 class CLIToolManager:
-    """Safely writes & restores local config files for Claude Code, Codex, OpenCode, Aider, etc."""
+    """Safely detects, writes, merges & restores 16 local IDE/CLI/Agent/Shell configs in 1 click."""
 
     def __init__(self, port: int = 20128) -> None:
         self.port = port
@@ -966,57 +966,248 @@ class CLIToolManager:
     def _base_root(self) -> str:
         return f"http://127.0.0.1:{self.port}"
 
+    def _shell_rc_path(self) -> Path:
+        home = Path.home()
+        shell = os.environ.get("SHELL", "")
+        if "zsh" in shell or (home / ".zshrc").is_file():
+            return home / ".zshrc"
+        return home / ".bashrc"
+
     def _tool_defs(self) -> list[dict[str, Any]]:
         home = Path.home()
+        rc_path = self._shell_rc_path()
         return [
             {
                 "id": "claude-code",
                 "name": "Claude Code",
-                "protocol": "Anthropic Messages",
+                "category": "cli",
+                "protocol": "Anthropic /v1/messages",
                 "path": str(home / ".claude" / "settings.json"),
+                "detect_dirs": [str(home / ".claude")],
                 "binary": "claude",
                 "writable": True,
-                "desc": "Направляет Claude Code через iishkoRouter с авто-фоллбеком и RTK-сжатием",
+                "recommended": True,
+                "desc": "Нативный Anthropic API + авто-фоллбек и RTK Token Saver",
+            },
+            {
+                "id": "cursor-mcp",
+                "name": "Cursor IDE (MCP + Env)",
+                "category": "ide",
+                "protocol": "MCP + OpenAI /v1",
+                "path": str(home / ".cursor" / "mcp.json"),
+                "detect_dirs": [str(home / ".cursor")],
+                "binary": "cursor",
+                "writable": True,
+                "recommended": True,
+                "desc": "Подключает встроенный MCP-шлюз в ~/.cursor/mcp.json + Base URL",
             },
             {
                 "id": "codex",
-                "name": "Codex CLI",
+                "name": "OpenAI Codex CLI",
+                "category": "cli",
                 "protocol": "OpenAI / Responses",
                 "path": str(home / ".codex" / "config.toml"),
+                "detect_dirs": [str(home / ".codex")],
                 "binary": "codex",
                 "writable": True,
-                "desc": "Записывает локальный профиль iishkorouter в ~/.codex/config.toml",
+                "recommended": True,
+                "desc": "Прописывает профиль iishkorouter в ~/.codex/config.toml",
             },
             {
                 "id": "opencode",
-                "name": "OpenCode",
+                "name": "OpenCode CLI",
+                "category": "cli",
                 "protocol": "OpenAI /v1",
                 "path": str(home / ".config" / "opencode" / "opencode.json"),
+                "detect_dirs": [str(home / ".config" / "opencode")],
                 "binary": "opencode",
                 "writable": True,
-                "desc": "Добавляет провайдер iishkoRouter в конфиг OpenCode",
+                "recommended": True,
+                "desc": "Добавляет провайдер iishkoRouter и 4 комбо в opencode.json",
+            },
+            {
+                "id": "cline",
+                "name": "Cline / Roo Code",
+                "category": "ide",
+                "protocol": "OpenAI /v1",
+                "path": str(home / ".vscode" / "iishkorouter-cline.json"),
+                "detect_dirs": [str(home / ".vscode"), str(home / ".config" / "Code")],
+                "binary": "code",
+                "writable": True,
+                "recommended": False,
+                "desc": "Сохраняет готовый OpenAI-Compatible профиль под VS Code / Cline",
+            },
+            {
+                "id": "windsurf-mcp",
+                "name": "Windsurf IDE (MCP)",
+                "category": "ide",
+                "protocol": "MCP JSON-RPC",
+                "path": str(home / ".codeium" / "windsurf" / "mcp_config.json"),
+                "detect_dirs": [str(home / ".codeium" / "windsurf")],
+                "binary": "windsurf",
+                "writable": True,
+                "recommended": False,
+                "desc": "Добавляет iishkoRouter MCP-сервер в mcp_config.json Windsurf",
+            },
+            {
+                "id": "zed",
+                "name": "Zed Editor",
+                "category": "ide",
+                "protocol": "OpenAI /v1",
+                "path": str(home / ".config" / "zed" / "settings.json"),
+                "detect_dirs": [str(home / ".config" / "zed")],
+                "binary": "zed",
+                "writable": True,
+                "recommended": False,
+                "desc": "Аккуратно дописывает language_models.openai в settings.json",
+            },
+            {
+                "id": "continue",
+                "name": "Continue.dev",
+                "category": "ide",
+                "protocol": "OpenAI /v1",
+                "path": str(home / ".continue" / "config.yaml"),
+                "detect_dirs": [str(home / ".continue")],
+                "binary": "continue",
+                "writable": True,
+                "recommended": False,
+                "desc": "Добавляет модель iishkoRouter в ~/.continue/config.yaml",
             },
             {
                 "id": "aider",
-                "name": "Aider",
+                "name": "Aider CLI",
+                "category": "cli",
                 "protocol": "OpenAI /v1",
                 "path": str(home / ".aider.conf.yml"),
+                "detect_dirs": [str(home / ".aider")],
                 "binary": "aider",
                 "writable": True,
-                "desc": "Прописывает openai-api-base и модель в ~/.aider.conf.yml",
+                "recommended": True,
+                "desc": "Записывает openai-api-base, ключ и модель в ~/.aider.conf.yml",
             },
             {
-                "id": "cursor",
-                "name": "Cursor / Cline / Roo / Zed",
+                "id": "gemini-cli",
+                "name": "Gemini CLI",
+                "category": "cli",
+                "protocol": "MCP + Env",
+                "path": str(home / ".gemini" / "settings.json"),
+                "detect_dirs": [str(home / ".gemini")],
+                "binary": "gemini",
+                "writable": True,
+                "recommended": False,
+                "desc": "Подключает MCP-сервер iishkoRouter в ~/.gemini/settings.json",
+            },
+            {
+                "id": "claude-mcp",
+                "name": "Claude MCP (~/.claude.json)",
+                "category": "agent",
+                "protocol": "MCP JSON-RPC",
+                "path": str(home / ".claude.json"),
+                "detect_dirs": [str(home / ".claude")],
+                "binary": "claude",
+                "writable": True,
+                "recommended": False,
+                "desc": "Регистрирует http://127.0.0.1:20128/mcp в глобальном ~/.claude.json",
+            },
+            {
+                "id": "goose",
+                "name": "Goose AI Agent",
+                "category": "agent",
                 "protocol": "OpenAI /v1",
-                "path": "",
-                "binary": "cursor",
-                "writable": False,
-                "desc": f"В настройках OpenAI Base URL вставьте {self._base_v1()} и ключ iishko-local",
+                "path": str(home / ".config" / "goose" / "config.yaml"),
+                "detect_dirs": [str(home / ".config" / "goose")],
+                "binary": "goose",
+                "writable": True,
+                "recommended": False,
+                "desc": "Настраивает Goose на локальный шлюз iishkoRouter",
+            },
+            {
+                "id": "openhands",
+                "name": "OpenHands / SWE-Agent",
+                "category": "agent",
+                "protocol": "OpenAI /v1",
+                "path": str(home / ".openhands" / "config.toml"),
+                "detect_dirs": [str(home / ".openhands")],
+                "binary": "openhands",
+                "writable": True,
+                "recommended": False,
+                "desc": "Пишет секцию [llm] с локальным base_url и авто-фоллбеком",
+            },
+            {
+                "id": "universal-env",
+                "name": "Universal .env (Python / SDK / Agents)",
+                "category": "shell",
+                "protocol": "OpenAI + Anthropic + Gemini",
+                "path": str(home / ".iishkorouter.env"),
+                "detect_dirs": [],
+                "binary": "python3",
+                "writable": True,
+                "recommended": True,
+                "desc": "Единый ~/.iishkorouter.env для Python, Node, LangChain, CrewAI и n8n",
+            },
+            {
+                "id": "shell-rc",
+                "name": f"Shell Auto-Export (~/{rc_path.name})",
+                "category": "shell",
+                "protocol": "Global ENV",
+                "path": str(rc_path),
+                "detect_dirs": [],
+                "binary": "bash",
+                "writable": True,
+                "recommended": True,
+                "desc": "Безопасный блок export OPENAI/ANTHROPIC_BASE_URL с откатом в 1 клик",
+            },
+            {
+                "id": "project-mcp",
+                "name": "Universal MCP (~/.mcp.json)",
+                "category": "shell",
+                "protocol": "MCP JSON-RPC 2.0",
+                "path": str(home / ".mcp.json"),
+                "detect_dirs": [],
+                "binary": "",
+                "writable": True,
+                "recommended": True,
+                "desc": "Готовый .mcp.json с живым эндпоинтом /mcp и каталогом 4 491 API",
             },
         ]
 
-    def status(self) -> list[dict[str, Any]]:
+    def snippet_for(self, tool_id: str, combo: str = "auto/coding", api_key: str = "iishko-local") -> str:
+        v1 = self._base_v1()
+        root = self._base_root()
+        k = api_key or "iishko-local"
+        m = combo or "auto/coding"
+        if tool_id == "claude-code":
+            return f'export ANTHROPIC_BASE_URL="{root}"\nexport ANTHROPIC_AUTH_TOKEN="{k}"\nexport ANTHROPIC_MODEL="{m}"\nclaude'
+        if tool_id in ("claude-mcp", "cursor-mcp", "windsurf-mcp", "project-mcp", "gemini-cli"):
+            return json.dumps({"mcpServers": {"iishkorouter": {"url": f"{root}/mcp"}}}, indent=2)
+        if tool_id == "codex":
+            return f'model_provider = "iishkorouter"\nmodel = "{m}"\n\n[model_providers.iishkorouter]\nname = "iishkoRouter"\nbase_url = "{v1}"\nenv_key = "OPENAI_API_KEY"'
+        if tool_id == "opencode":
+            return json.dumps({"provider": {"iishkorouter": {"npm": "@ai-sdk/openai-compatible", "options": {"baseURL": v1, "apiKey": k}, "models": {m: {"name": f"iishkoRouter ({m})"}}}}}, indent=2)
+        if tool_id == "aider":
+            return f"openai-api-base: {v1}\nopenai-api-key: {k}\nmodel: openai/{m}"
+        if tool_id == "continue":
+            return f"models:\n  - name: iishkoRouter ({m})\n    provider: openai\n    apiBase: {v1}\n    apiKey: {k}\n    model: {m}"
+        if tool_id == "zed":
+            return json.dumps({"language_models": {"openai": {"api_url": v1, "available_models": [{"name": m, "display_name": f"iishkoRouter {m}", "max_tokens": 128000}]}}}, indent=2)
+        if tool_id == "cline":
+            return json.dumps({"apiProvider": "openai", "openAiBaseUrl": v1, "openAiApiKey": k, "openAiModelId": m}, indent=2)
+        if tool_id == "goose":
+            return f"GOOSE_PROVIDER: openai\nOPENAI_HOST: {v1}\nGOOSE_MODEL: {m}\n"
+        if tool_id == "openhands":
+            return f'[llm]\nbase_url = "{v1}"\napi_key = "{k}"\nmodel = "openai/{m}"\n'
+        if tool_id in ("universal-env", "shell-rc"):
+            return (
+                f'export OPENAI_BASE_URL="{v1}"\n'
+                f'export OPENAI_API_BASE="{v1}"\n'
+                f'export OPENAI_API_KEY="{k}"\n'
+                f'export ANTHROPIC_BASE_URL="{root}"\n'
+                f'export ANTHROPIC_AUTH_TOKEN="{k}"\n'
+                f'export ANTHROPIC_MODEL="{m}"'
+            )
+        return f"Base URL: {v1}\nAPI Key: {k}\nModel: {m}"
+
+    def status(self, combo: str = "auto/coding", api_key: str = "iishko-local") -> list[dict[str, Any]]:
         out: list[dict[str, Any]] = []
         for t in self._tool_defs():
             p = Path(t["path"]) if t["path"] else None
@@ -1025,81 +1216,218 @@ class CLIToolManager:
             if p and p.is_file():
                 try:
                     txt = p.read_text(encoding="utf-8", errors="ignore")
-                    configured = f":{self.port}" in txt or "iishko" in txt.lower()
+                    configured = f":{self.port}" in txt or "iishkorouter" in txt.lower()
                 except Exception:
                     pass
+            bin_ok = bool(t.get("binary") and shutil.which(t["binary"]))
+            dir_ok = any(Path(d).exists() for d in (t.get("detect_dirs") or []))
             out.append(
                 {
-                    **t,
-                    "installed": bool(shutil.which(t["binary"])),
+                    "id": t["id"],
+                    "name": t["name"],
+                    "category": t["category"],
+                    "protocol": t["protocol"],
+                    "path": t["path"],
+                    "writable": t["writable"],
+                    "recommended": t["recommended"],
+                    "desc": t["desc"],
+                    "installed": bool(bin_ok or dir_ok),
                     "configured": configured,
                     "has_backup": bool(bak and bak.is_file()),
+                    "snippet": self.snippet_for(t["id"], combo=combo, api_key=api_key),
                 }
             )
         return out
 
+    def _merge_json_file(self, target: Path, mutator: Any) -> None:
+        cur: dict[str, Any] = {}
+        if target.is_file():
+            try:
+                cur = json.loads(target.read_text(encoding="utf-8"))
+                if not isinstance(cur, dict):
+                    cur = {}
+            except Exception:
+                cur = {}
+        mutator(cur)
+        target.write_text(json.dumps(cur, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+
     def apply(self, tool_id: str, combo: str = "auto/coding", api_key: str = "iishko-local") -> dict[str, Any]:
         defs = {t["id"]: t for t in self._tool_defs()}
         if tool_id not in defs or not defs[tool_id]["writable"]:
-            return {"ok": False, "error": f"Инструмент '{tool_id}' настраивается вручную через Base URL {self._base_v1()}"}
+            return {"ok": False, "error": f"Неизвестный инструмент '{tool_id}'"}
         target = Path(defs[tool_id]["path"])
         target.parent.mkdir(parents=True, exist_ok=True)
         bak = Path(str(target) + ".iishko.bak")
         if target.is_file() and not bak.is_file():
             shutil.copy2(target, bak)
 
+        k = api_key or "iishko-local"
+        m = combo or "auto/coding"
+        v1 = self._base_v1()
+        root = self._base_root()
+
         if tool_id == "claude-code":
-            cur: dict[str, Any] = {}
-            if target.is_file():
-                try:
-                    cur = json.loads(target.read_text(encoding="utf-8"))
-                except Exception:
-                    cur = {}
-            env = dict(cur.get("env") or {})
-            env["ANTHROPIC_BASE_URL"] = self._base_root()
-            env["ANTHROPIC_AUTH_TOKEN"] = api_key or "iishko-local"
-            env["ANTHROPIC_MODEL"] = combo or "auto/coding"
-            cur["env"] = env
-            target.write_text(json.dumps(cur, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+            def _mut(cur: dict[str, Any]) -> None:
+                env = dict(cur.get("env") or {})
+                env["ANTHROPIC_BASE_URL"] = root
+                env["ANTHROPIC_AUTH_TOKEN"] = k
+                env["ANTHROPIC_MODEL"] = m
+                env["ANTHROPIC_SMALL_FAST_MODEL"] = "auto/keyless"
+                cur["env"] = env
+            self._merge_json_file(target, _mut)
+        elif tool_id in ("claude-mcp", "cursor-mcp", "windsurf-mcp", "gemini-cli", "project-mcp"):
+            def _mut_mcp(cur: dict[str, Any]) -> None:
+                mcps = dict(cur.get("mcpServers") or {})
+                mcps["iishkorouter"] = {"url": f"{root}/mcp"}
+                cur["mcpServers"] = mcps
+            self._merge_json_file(target, _mut_mcp)
+            if tool_id == "cursor-mcp":
+                (target.parent / "iishkorouter.env").write_text(
+                    f"OPENAI_BASE_URL={v1}\nOPENAI_API_KEY={k}\nIISHKO_MODEL={m}\n",
+                    encoding="utf-8",
+                )
         elif tool_id == "opencode":
-            cur = {}
-            if target.is_file():
-                try:
-                    cur = json.loads(target.read_text(encoding="utf-8"))
-                except Exception:
-                    cur = {}
-            provs = dict(cur.get("provider") or {})
-            provs["iishkorouter"] = {
-                "npm": "@ai-sdk/openai-compatible",
-                "name": "iishkoRouter",
-                "options": {"baseURL": self._base_v1(), "apiKey": api_key or "iishko-local"},
-                "models": {
-                    combo or "auto/coding": {"name": f"iishkoRouter ({combo or 'auto/coding'})"},
-                    "auto/smart": {"name": "iishkoRouter Smart Routing"},
-                    "auto/uncensored": {"name": "iishkoRouter Uncensored"},
-                },
-            }
-            cur["provider"] = provs
-            target.write_text(json.dumps(cur, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+            def _mut_oc(cur: dict[str, Any]) -> None:
+                provs = dict(cur.get("provider") or {})
+                provs["iishkorouter"] = {
+                    "npm": "@ai-sdk/openai-compatible",
+                    "name": "iishkoRouter",
+                    "options": {"baseURL": v1, "apiKey": k},
+                    "models": {
+                        m: {"name": f"iishkoRouter ({m})"},
+                        "auto/smart": {"name": "iishkoRouter Smart"},
+                        "auto/keyless": {"name": "iishkoRouter Keyless $0"},
+                        "auto/uncensored": {"name": "iishkoRouter Uncensored"},
+                    },
+                }
+                cur["provider"] = provs
+                cur["model"] = f"iishkorouter/{m}"
+            self._merge_json_file(target, _mut_oc)
+        elif tool_id == "zed":
+            def _mut_zed(cur: dict[str, Any]) -> None:
+                lm = dict(cur.get("language_models") or {})
+                lm["openai"] = {
+                    "api_url": v1,
+                    "available_models": [
+                        {"name": m, "display_name": f"iishkoRouter ({m})", "max_tokens": 128000},
+                        {"name": "auto/smart", "display_name": "iishkoRouter Smart", "max_tokens": 200000},
+                    ],
+                }
+                cur["language_models"] = lm
+            self._merge_json_file(target, _mut_zed)
+        elif tool_id == "cline":
+            target.write_text(
+                json.dumps(
+                    {
+                        "apiProvider": "openai",
+                        "openAiBaseUrl": v1,
+                        "openAiApiKey": k,
+                        "openAiModelId": m,
+                        "customModels": [m, "auto/smart", "auto/keyless", "auto/uncensored"],
+                    },
+                    indent=2,
+                    ensure_ascii=False,
+                ) + "\n",
+                encoding="utf-8",
+            )
         elif tool_id == "codex":
-            block = (
+            target.write_text(
                 f'model_provider = "iishkorouter"\n'
-                f'model = "{combo or "auto/coding"}"\n\n'
+                f'model = "{m}"\n\n'
                 f'[model_providers.iishkorouter]\n'
                 f'name = "iishkoRouter"\n'
-                f'base_url = "{self._base_v1()}"\n'
-                f'env_key = "OPENAI_API_KEY"\n'
+                f'base_url = "{v1}"\n'
+                f'env_key = "OPENAI_API_KEY"\n',
+                encoding="utf-8",
             )
-            target.write_text(block, encoding="utf-8")
         elif tool_id == "aider":
-            block = (
-                f"openai-api-base: {self._base_v1()}\n"
-                f"openai-api-key: {api_key or 'iishko-local'}\n"
-                f"model: openai/{combo or 'auto/coding'}\n"
+            target.write_text(
+                f"openai-api-base: {v1}\n"
+                f"openai-api-key: {k}\n"
+                f"model: openai/{m}\n",
+                encoding="utf-8",
             )
-            target.write_text(block, encoding="utf-8")
+        elif tool_id == "continue":
+            existing = target.read_text(encoding="utf-8", errors="ignore") if target.is_file() else ""
+            entry = (
+                f"  - name: iishkoRouter ({m})\n"
+                f"    provider: openai\n"
+                f"    apiBase: {v1}\n"
+                f"    apiKey: {k}\n"
+                f"    model: {m}\n"
+            )
+            if "iishkoRouter" not in existing:
+                if "models:" in existing:
+                    target.write_text(existing.rstrip() + "\n" + entry, encoding="utf-8")
+                else:
+                    target.write_text((existing.rstrip() + "\n\n" if existing.strip() else "") + "models:\n" + entry, encoding="utf-8")
+            else:
+                target.write_text("models:\n" + entry, encoding="utf-8")
+        elif tool_id == "goose":
+            target.write_text(
+                f"GOOSE_PROVIDER: openai\n"
+                f"OPENAI_HOST: {v1}\n"
+                f"GOOSE_MODEL: {m}\n",
+                encoding="utf-8",
+            )
+        elif tool_id == "openhands":
+            target.write_text(
+                f'[llm]\n'
+                f'base_url = "{v1}"\n'
+                f'api_key = "{k}"\n'
+                f'model = "openai/{m}"\n',
+                encoding="utf-8",
+            )
+        elif tool_id == "universal-env":
+            target.write_text(
+                f"# iishkoRouter universal environment (source ~/.iishkorouter.env)\n"
+                f'export OPENAI_BASE_URL="{v1}"\n'
+                f'export OPENAI_API_BASE="{v1}"\n'
+                f'export OPENAI_API_KEY="{k}"\n'
+                f'export ANTHROPIC_BASE_URL="{root}"\n'
+                f'export ANTHROPIC_AUTH_TOKEN="{k}"\n'
+                f'export ANTHROPIC_MODEL="{m}"\n'
+                f'export GEMINI_API_BASE="{root}"\n'
+                f'export IISHKO_MODEL="{m}"\n',
+                encoding="utf-8",
+            )
+        elif tool_id == "shell-rc":
+            existing = target.read_text(encoding="utf-8", errors="ignore") if target.is_file() else ""
+            cleaned = re.sub(r"\n?# >>> iishkoRouter >>>[\s\S]*?# <<< iishkoRouter <<<\n?", "\n", existing)
+            block = (
+                "\n# >>> iishkoRouter >>>\n"
+                f'export OPENAI_BASE_URL="{v1}"\n'
+                f'export OPENAI_API_BASE="{v1}"\n'
+                f'export OPENAI_API_KEY="{k}"\n'
+                f'export ANTHROPIC_BASE_URL="{root}"\n'
+                f'export ANTHROPIC_AUTH_TOKEN="{k}"\n'
+                f'export ANTHROPIC_MODEL="{m}"\n'
+                "# <<< iishkoRouter <<<\n"
+            )
+            target.write_text(cleaned.rstrip() + "\n" + block, encoding="utf-8")
 
-        return {"ok": True, "tool": tool_id, "path": str(target), "backup": str(bak) if bak.is_file() else ""}
+        return {"ok": True, "tool": tool_id, "name": defs[tool_id]["name"], "path": str(target), "backup": str(bak) if bak.is_file() else ""}
+
+    def apply_all(self, mode: str = "detected", combo: str = "auto/coding", api_key: str = "iishko-local", tools: list[str] | None = None) -> dict[str, Any]:
+        st = self.status(combo=combo, api_key=api_key)
+        if tools:
+            wanted = [t for t in st if t["id"] in set(tools) and t["writable"]]
+        elif mode == "all":
+            wanted = [t for t in st if t["writable"]]
+        elif mode == "recommended":
+            wanted = [t for t in st if t["writable"] and (t["installed"] or t["recommended"])]
+        else:
+            # Default "detected": every installed IDE/CLI + universal .env & project MCP
+            wanted = [t for t in st if t["writable"] and (t["installed"] or t["id"] in ("universal-env", "project-mcp"))]
+        applied: list[dict[str, Any]] = []
+        errors: list[dict[str, Any]] = []
+        for t in wanted:
+            res = self.apply(t["id"], combo=combo, api_key=api_key)
+            if res.get("ok"):
+                applied.append(res)
+            else:
+                errors.append({"tool": t["id"], "error": res.get("error", "failed")})
+        return {"ok": True, "mode": mode, "applied_count": len(applied), "applied": applied, "errors": errors}
 
     def restore(self, tool_id: str) -> dict[str, Any]:
         defs = {t["id"]: t for t in self._tool_defs()}
@@ -1107,6 +1435,11 @@ class CLIToolManager:
             return {"ok": False, "error": "Unknown tool"}
         target = Path(defs[tool_id]["path"])
         bak = Path(str(target) + ".iishko.bak")
+        if tool_id == "shell-rc" and target.is_file() and not bak.is_file():
+            existing = target.read_text(encoding="utf-8", errors="ignore")
+            cleaned = re.sub(r"\n?# >>> iishkoRouter >>>[\s\S]*?# <<< iishkoRouter <<<\n?", "\n", existing)
+            target.write_text(cleaned.rstrip() + "\n", encoding="utf-8")
+            return {"ok": True, "restored": str(target)}
         if bak.is_file():
             shutil.move(str(bak), str(target))
             return {"ok": True, "restored": str(target)}
@@ -1114,6 +1447,15 @@ class CLIToolManager:
             target.unlink()
             return {"ok": True, "removed": str(target)}
         return {"ok": False, "error": "Бэкап не найден"}
+
+    def restore_all(self) -> dict[str, Any]:
+        restored: list[str] = []
+        for t in self.status():
+            if t.get("configured") or t.get("has_backup"):
+                r = self.restore(t["id"])
+                if r.get("ok"):
+                    restored.append(t["id"])
+        return {"ok": True, "restored_count": len(restored), "restored": restored}
 
 
 # ==============================================================================

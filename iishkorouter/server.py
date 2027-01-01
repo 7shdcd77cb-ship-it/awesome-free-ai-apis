@@ -623,8 +623,26 @@ async def api_save_budget(combo_name: str, request: Request) -> dict[str, Any]:
 
 
 @app.get("/api/cli/status")
-async def api_cli_status() -> dict[str, Any]:
-    return {"tools": _eng().cli_tools.status()}
+async def api_cli_status(combo: str = "auto/coding", api_key: str = "iishko-local") -> dict[str, Any]:
+    e = _eng()
+    tools = e.cli_tools.status(combo=combo, api_key=api_key)
+    base_root = f"http://127.0.0.1:{e.port}"
+    base_v1 = f"{base_root}/v1"
+    return {
+        "ok": True,
+        "combo": combo,
+        "base_url": base_v1,
+        "detected_count": sum(1 for t in tools if t.get("installed")),
+        "configured_count": sum(1 for t in tools if t.get("configured")),
+        "total_count": len(tools),
+        "one_liners": {
+            "unix": f'export OPENAI_BASE_URL="{base_v1}" OPENAI_API_KEY="{api_key}" ANTHROPIC_BASE_URL="{base_root}" ANTHROPIC_AUTH_TOKEN="{api_key}" ANTHROPIC_MODEL="{combo}"',
+            "powershell": f'$env:OPENAI_BASE_URL="{base_v1}"; $env:OPENAI_API_KEY="{api_key}"; $env:ANTHROPIC_BASE_URL="{base_root}"; $env:ANTHROPIC_AUTH_TOKEN="{api_key}"; $env:ANTHROPIC_MODEL="{combo}"',
+            "cursor": f"OpenAI Base URL: {base_v1}\nAPI Key: {api_key}\nModel: {combo}",
+            "python": f'from openai import OpenAI\nclient = OpenAI(base_url="{base_v1}", api_key="{api_key}")\nprint(client.chat.completions.create(model="{combo}", messages=[{{"role":"user","content":"Hi"}}]).choices[0].message.content)',
+        },
+        "tools": tools,
+    }
 
 
 @app.post("/api/cli/apply")
@@ -637,10 +655,26 @@ async def api_cli_apply(request: Request) -> dict[str, Any]:
     )
 
 
+@app.post("/api/cli/apply-all")
+async def api_cli_apply_all(request: Request) -> dict[str, Any]:
+    body = await request.json()
+    return _eng().cli_tools.apply_all(
+        mode=str(body.get("mode") or "detected"),
+        combo=str(body.get("combo") or body.get("model") or "auto/coding"),
+        api_key=str(body.get("api_key") or "iishko-local"),
+        tools=body.get("tools") if isinstance(body.get("tools"), list) else None,
+    )
+
+
 @app.post("/api/cli/restore")
 async def api_cli_restore(request: Request) -> dict[str, Any]:
     body = await request.json()
     return _eng().cli_tools.restore(str(body.get("tool") or body.get("tool_id") or ""))
+
+
+@app.post("/api/cli/restore-all")
+async def api_cli_restore_all() -> dict[str, Any]:
+    return _eng().cli_tools.restore_all()
 
 
 @app.get("/api/tunnel/status")
@@ -908,7 +942,7 @@ async def api_del_webhook(wh_id: str) -> dict[str, Any]:
 async def api_export(target: str, combo: str = "auto/coding") -> dict[str, Any]:
     e = _eng()
     ready = [p for p in e.list_providers(only_configured=True) if p.get("ready")][:15]
-    if target == "omniroute":
+    if target in ("nodes", "omniroute"):
         nodes = [
             {
                 "id": f"openai-compatible-{p['id']}",
@@ -921,10 +955,10 @@ async def api_export(target: str, combo: str = "auto/coding") -> dict[str, Any]:
             }
             for p in ready
         ]
-        return {"target": "OmniRoute", "customProviderNodes": nodes, "combo": {"name": combo, "strategy": "fallback", "models": [f"openai-compatible-{p['id']}/{p.get('default_model', 'auto')}" for p in ready]}}
-    if target == "9router":
+        return {"format": "nodes-v1", "customProviderNodes": nodes, "combo": {"name": combo, "strategy": "fallback", "models": [f"openai-compatible-{p['id']}/{p.get('default_model', 'auto')}" for p in ready]}}
+    if target in ("pool", "9router"):
         return {
-            "target": "9Router",
+            "format": "pool-v1",
             "customProviders": [
                 {
                     "id": p["id"],
@@ -938,7 +972,7 @@ async def api_export(target: str, combo: str = "auto/coding") -> dict[str, Any]:
             ],
             "combos": [{"name": combo, "mode": "fallback", "targets": [{"provider": p["id"], "model": p.get("default_model", "auto")} for p in ready]}],
         }
-    raise HTTPException(status_code=400, detail="Supported targets: omniroute, 9router")
+    raise HTTPException(status_code=400, detail="Supported targets: nodes, pool")
 
 
 # --- Production Diagnostics, RTK Token Tester, Endpoint Prober & Auto-Model Discovery ---
@@ -1865,11 +1899,11 @@ async def api_tools_prompt_diff(request: Request) -> dict[str, Any]:
 
 
 def main() -> None:
-    ap = argparse.ArgumentParser(description="iishkoRouter v3.6 Pro Studio — 25-Tool Free AI Gateway by @AlStack")
+    ap = argparse.ArgumentParser(description="iishkoRouter v3.7 — 1-Click Studio & 25-Tool Free AI Gateway by @AlStack")
     ap.add_argument("--host", default=os.environ.get("IISHKO_HOST", "127.0.0.1"), help="Bind host (default loopback 127.0.0.1)")
     ap.add_argument("--port", type=int, default=int(os.environ.get("IISHKO_PORT", "20128")), help="Bind port (default 20128)")
     args = ap.parse_args()
-    print(f"\n  iishkoRouter v3.6 Pro Studio (@AlStack) live on http://{args.host}:{args.port}")
+    print(f"\n  iishkoRouter v3.7 — 1-Click Studio (@AlStack) live on http://{args.host}:{args.port}")
     print(f"  Dashboard:   http://{args.host}:{args.port}/")
     print(f"  OpenAI /v1:  http://{args.host}:{args.port}/v1/chat/completions")
     print(f"  Claude Code: ANTHROPIC_BASE_URL=http://{args.host}:{args.port} ANTHROPIC_AUTH_TOKEN=iishko-local claude")

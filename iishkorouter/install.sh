@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# iishkoRouter v2.0 — 1-Command Installer & Launcher (Linux / macOS)
+# iishkoRouter v3.7 — 1-Command Installer & Launcher (Linux / macOS)
 # Usage:
 #   curl -fsSL https://raw.githubusercontent.com/7shdcd77cb-ship-it/awesome-free-ai-apis/main/iishkorouter/install.sh | bash
 set -euo pipefail
@@ -9,7 +9,7 @@ INSTALL_DIR="${IISHKO_DIR:-$HOME/.iishkorouter}"
 
 echo ""
 echo "  ┌──────────────────────────────────────────────────────────┐"
-echo "  │  iishkoRouter v2.0 · Self-Hosted \$0 AI Gateway (@AlStack) │"
+echo "  │  iishkoRouter v3.7 · 1-Click Studio & \$0 AI Gateway      │"
 echo "  └──────────────────────────────────────────────────────────┘"
 echo ""
 
@@ -39,22 +39,20 @@ EOF
 chmod +x "$HOME/.local/bin/iishkorouter"
 
 echo ""
-echo "  [OK] Installed! Quick commands:"
+echo "  [OK] Installed iishkoRouter v3.7! Quick commands:"
 echo ""
-echo "    1. Start gateway + Obsidian Mission Control UI (127.0.0.1:20128):"
-echo "       $HOME/.local/bin/iishkorouter start"
+echo "    1. Start gateway + Glyph-Dark Studio UI (127.0.0.1:20128):"
+echo "       $HOME/.local/bin/iishkorouter start --open"
 echo ""
-echo "    2. Connect Claude Code / OpenCode / Codex in 1 command:"
-echo "       $HOME/.local/bin/iishkorouter setup claude"
-echo "       $HOME/.local/bin/iishkorouter setup opencode --write"
+echo "    2. Auto-configure all detected IDEs & CLIs (16 targets, .iishko.bak backup):"
+echo "       $HOME/.local/bin/iishkorouter setup --all"
 echo ""
-echo "    3. Add any free API key (optional — 17+ keyless \$0 routes work right away!):"
-echo "       $HOME/.local/bin/iishkorouter keys add groq gsk_YOUR_KEY"
+echo "    3. Run 7-Layer Forensic Authenticity Check (OpenAI + Anthropic):"
+echo "       $HOME/.local/bin/iishkorouter verify https://api.kilo.ai/api/gateway kilo-auto/free"
 echo ""
-echo "    4. Inspect Top for Abuz 2.0 or live-test the router:"
-echo "       $HOME/.local/bin/iishkorouter top"
-echo "       $HOME/.local/bin/iishkorouter test"
+echo "    4. Live smoke test (works immediately via live keyless \$0 pool):"
+echo "       $HOME/.local/bin/iishkorouter test --model auto/keyless"
 echo ""
 echo "  Tip: add ~/.local/bin to your PATH if not already present."
-echo "  Bot: https://t.me/Iishkorouterbot  |  Channel: https://t.me/AlStack"
+echo "  Bot: https://t.me/Iishkorouterbot  |  Free Models: https://t.me/iishkoai  |  Channel: https://t.me/AlStack"
 echo ""

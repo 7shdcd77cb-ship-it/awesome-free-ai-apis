@@ -1,17 +1,22 @@
 {
-  "version": "3.0.0",
+  "version": "3.7.0",
   "verified_at": "2027-01-01",
   "provider_count": 280,
   "combos": {
     "auto/smart": {
       "strategy": "smart-routing",
-      "description": "Флагманский Smart Router 2027: Opus 5.6 / Sonnet 5.6 / GPT-6.3 Astra / Gemini 4 Carbon / DeepSeek V4.1 Pro с авто-фильтрацией tools и cookie-каналов.",
+      "description": "Флагманский Smart Router 2027: Opus 5.6 / Sonnet 5.6 / GPT-6.3 Astra / Gemini 4 Carbon / DeepSeek V4.1 Pro с авто-фильтрацией tools и живым keyless-добоем.",
       "token_saver": true,
       "terse": false,
       "members": [
         {
           "provider": "aclide",
           "model": "claude-opus-5-6",
+          "role": "coding"
+        },
+        {
+          "provider": "silvr-ai",
+          "model": "claude-sonnet-5-6",
           "role": "coding"
         },
         {
@@ -35,26 +40,24 @@
           "role": "tools"
         },
         {
-          "provider": "groq",
-          "model": "deepseek-v4.1-flash",
-          "role": "fast"
-        },
-        {
-          "provider": "free-ai-api",
-          "model": "auto-coding",
+          "provider": "kilo-ai-gateway",
+          "model": "kilo-auto/free",
           "role": "keyless"
         },
         {
-          "provider": "kilo-ai-gateway",
-          "model": "kilo-auto/free"
-        },
-        {
-          "provider": "apisfreellm",
-          "model": "free-ai"
+          "provider": "vireonix",
+          "model": "auto",
+          "role": "keyless"
         },
         {
           "provider": "flm-stonechat",
-          "model": "auto"
+          "model": "auto",
+          "role": "keyless"
+        },
+        {
+          "provider": "tensornet-app",
+          "model": "auto",
+          "role": "keyless"
         }
       ]
     },
@@ -73,10 +76,6 @@
           "model": "claude-sonnet-5-6"
         },
         {
-          "provider": "blockrun",
-          "model": "gpt-6.3-astra"
-        },
-        {
           "provider": "grexlabs",
           "model": "deepseek-v4.1-pro"
         },
@@ -85,30 +84,34 @@
           "model": "glm-5.4-free"
         },
         {
-          "provider": "kilo-ai-gateway",
-          "model": "kilo-auto/free"
-        },
-        {
           "provider": "openrouter",
           "model": "deepseek/deepseek-v4.1-pro:free"
         },
         {
-          "provider": "free-ai-api",
-          "model": "auto-coding"
+          "provider": "kilo-ai-gateway",
+          "model": "kilo-auto/free"
         },
         {
-          "provider": "apisfreellm",
-          "model": "free-ai"
+          "provider": "vireonix",
+          "model": "auto"
         },
         {
           "provider": "flm-stonechat",
           "model": "auto"
+        },
+        {
+          "provider": "tensornet-app",
+          "model": "auto"
+        },
+        {
+          "provider": "free-ai-api",
+          "model": "auto-coding"
         }
       ]
     },
     "auto/coding": {
       "strategy": "fallback",
-      "description": "Кодинг-каскад для Claude Code, Cursor, Cline, Codex и OpenCode: Opus 5.6 → Sonnet 5.6 → GPT-6.3 Astra → DeepSeek V4.1 Pro → Gemini 4 Carbon.",
+      "description": "Кодинг-каскад для Claude Code, Cursor, Cline, Codex и OpenCode: Opus 5.6 → Sonnet 5.6 → GPT-6.3 Astra → DeepSeek V4.1 Pro → Kilo/Vireonix $0.",
       "token_saver": true,
       "terse": false,
       "members": [
@@ -129,6 +132,10 @@
           "model": "deepseek-v4.1-pro"
         },
         {
+          "provider": "aihubmix",
+          "model": "glm-5.4-free"
+        },
+        {
           "provider": "google-ai-studio-gemini-api",
           "model": "gemini-4-carbon"
         },
@@ -137,66 +144,12 @@
           "model": "moonshotai/kimi-k3.1-pro:free"
         },
         {
-          "provider": "free-ai-api",
-          "model": "auto-coding"
-        },
-        {
           "provider": "kilo-ai-gateway",
           "model": "kilo-auto/free"
         },
         {
-          "provider": "apisfreellm",
-          "model": "free-ai"
-        },
-        {
-          "provider": "flm-stonechat",
+          "provider": "vireonix",
           "model": "auto"
-        }
-      ]
-    },
-    "auto/free": {
-      "strategy": "smart-routing",
-      "description": "Универсальный бесплатный пул 2027: флагманы по API + быстрый резерв без привязки карты.",
-      "token_saver": true,
-      "terse": false,
-      "members": [
-        {
-          "provider": "google-ai-studio-gemini-api",
-          "model": "gemini-4-carbon",
-          "role": "tools"
-        },
-        {
-          "provider": "github-models",
-          "model": "gpt-6.3-astra",
-          "role": "tools"
-        },
-        {
-          "provider": "grexlabs",
-          "model": "deepseek-v4.1-pro",
-          "role": "reasoning"
-        },
-        {
-          "provider": "openrouter",
-          "model": "deepseek/deepseek-v4.1-pro:free",
-          "role": "tools"
-        },
-        {
-          "provider": "groq",
-          "model": "deepseek-v4.1-flash",
-          "role": "fast"
-        },
-        {
-          "provider": "free-ai-api",
-          "model": "auto-coding",
-          "role": "keyless"
-        },
-        {
-          "provider": "kilo-ai-gateway",
-          "model": "kilo-auto/free"
-        },
-        {
-          "provider": "apisfreellm",
-          "model": "free-ai"
         },
         {
           "provider": "flm-stonechat",
@@ -206,7 +159,7 @@
     },
     "auto/keyless": {
       "strategy": "fallback",
-      "description": "8 проверенных вживую 200 OK шлюзов без регистрации и ключей ($0) — работают сразу после запуска.",
+      "description": "Живой Keyless $0 пул — проверенные 200 OK JSON-шлюзы работают сразу без регистрации и ключей.",
       "token_saver": true,
       "terse": false,
       "members": [
@@ -215,20 +168,91 @@
           "model": "kilo-auto/free"
         },
         {
-          "provider": "free-ai-api",
-          "model": "auto-coding"
-        },
-        {
-          "provider": "apisfreellm",
-          "model": "free-ai"
-        },
-        {
-          "provider": "freeapiai",
-          "model": "free-ai"
+          "provider": "vireonix",
+          "model": "auto"
         },
         {
           "provider": "flm-stonechat",
           "model": "auto"
+        },
+        {
+          "provider": "tensornet-app",
+          "model": "auto"
+        },
+        {
+          "provider": "pollinations",
+          "model": "deepseek-v4.1"
+        },
+        {
+          "provider": "derouter",
+          "model": "coder3101/gemma-4-31B-it-heretic-TEE"
+        },
+        {
+          "provider": "free-ai-api",
+          "model": "auto-coding"
+        }
+      ]
+    },
+    "auto/free": {
+      "strategy": "smart-routing",
+      "description": "Умный бесплатный роутер 2027: tools и код → нативные API-тиры, быстрые запросы → живые keyless-шлюзы.",
+      "token_saver": true,
+      "terse": false,
+      "members": [
+        {
+          "provider": "silvr-ai",
+          "model": "claude-sonnet-5-6",
+          "role": "tools"
+        },
+        {
+          "provider": "grexlabs",
+          "model": "deepseek-v4.1-pro",
+          "role": "reasoning"
+        },
+        {
+          "provider": "google-ai-studio-gemini-api",
+          "model": "gemini-4-carbon",
+          "role": "tools"
+        },
+        {
+          "provider": "openrouter",
+          "model": "deepseek/deepseek-v4.1-pro:free",
+          "role": "reasoning"
+        },
+        {
+          "provider": "kilo-ai-gateway",
+          "model": "kilo-auto/free",
+          "role": "keyless"
+        },
+        {
+          "provider": "vireonix",
+          "model": "auto",
+          "role": "fast"
+        },
+        {
+          "provider": "flm-stonechat",
+          "model": "auto",
+          "role": "keyless"
+        }
+      ]
+    },
+    "auto/uncensored": {
+      "strategy": "fallback",
+      "description": "Флагманы без цензуры 2027: Venice Uncensored 1.2 → DeepSeek V4.1 Raw → Hermes 4 405B → Gemma 4 31B Heretic TEE ($0).",
+      "token_saver": true,
+      "terse": false,
+      "members": [
+        {
+          "provider": "venice-ai",
+          "model": "venice-uncensored-1.2"
+        },
+        {
+          "provider": "openrouter",
+          "model": "cognitivecomputations/dolphin-mistral-24b-venice-edition:free"
+        },
+        {
+          "provider": "chutes-ai",
+          "model": "NousResearch/Hermes-4-405B"
         },
         {
           "provider": "derouter",
@@ -237,26 +261,22 @@
         {
           "provider": "vireonix",
           "model": "auto"
-        },
-        {
-          "provider": "tensornet-app",
-          "model": "qwen/qwen3-14b"
         }
       ]
     },
     "auto/cascade": {
       "strategy": "cascade",
-      "description": "Прогрессивная эскалация: старт с быстрого Gemini 4 Neon / DeepSeek V4.1 Flash, авто-повышение до Opus 5.6 и GPT-6.3 Astra на сложных промптах.",
+      "description": "Прогрессивная эскалация: сначала быстрый keyless/free-шлюз, при низкой уверенности — эскалация на флагман 2027.",
       "token_saver": true,
       "terse": false,
       "members": [
         {
-          "provider": "groq",
-          "model": "deepseek-v4.1-flash"
+          "provider": "kilo-ai-gateway",
+          "model": "kilo-auto/free"
         },
         {
-          "provider": "google-ai-studio-gemini-api",
-          "model": "gemini-4-neon"
+          "provider": "vireonix",
+          "model": "auto"
         },
         {
           "provider": "grexlabs",
@@ -270,27 +290,27 @@
     },
     "auto/fusion": {
       "strategy": "fusion",
-      "description": "Параллельный консилиум флагманов (Opus 5.6 + GPT-6.3 Astra + Gemini 4 Carbon) + финальный судья.",
+      "description": "Параллельная панель нескольких моделей + судья-синтезатор поверх бесплатных шлюзов.",
       "token_saver": true,
       "terse": false,
       "members": [
         {
-          "provider": "aclide",
-          "model": "claude-opus-5-6"
+          "provider": "kilo-ai-gateway",
+          "model": "kilo-auto/free"
         },
         {
-          "provider": "github-models",
-          "model": "gpt-6.3-astra"
+          "provider": "vireonix",
+          "model": "auto"
         },
         {
-          "provider": "google-ai-studio-gemini-api",
-          "model": "gemini-4-carbon"
+          "provider": "grexlabs",
+          "model": "deepseek-v4.1-pro"
         }
       ]
     },
     "auto/swarm": {
       "strategy": "swarm",
-      "description": "5-стадийный иерархический Swarm: Gatekeeper → Manager (Opus 5.6) → Workers (GPT-6.3 Astra, DeepSeek V4.1 Pro, Gemini 4 Carbon) → Audit → Synthesis.",
+      "description": "5-стадийный рой (Planner → Parallel Workers → Synthesizer) для ресёрча и многофайлового кодинга.",
       "token_saver": true,
       "terse": false,
       "members": [
@@ -300,18 +320,18 @@
           "role": "manager"
         },
         {
-          "provider": "github-models",
-          "model": "gpt-6.3-astra",
-          "role": "worker"
-        },
-        {
           "provider": "grexlabs",
           "model": "deepseek-v4.1-pro",
           "role": "worker"
         },
         {
-          "provider": "google-ai-studio-gemini-api",
-          "model": "gemini-4-carbon",
+          "provider": "kilo-ai-gateway",
+          "model": "kilo-auto/free",
+          "role": "worker"
+        },
+        {
+          "provider": "vireonix",
+          "model": "auto",
           "role": "worker"
         }
       ]
@@ -327,15 +347,13 @@
       "protocol": "openai",
       "openai_compatible": true,
       "anthropic_compatible": false,
-      "keyless": false,
+      "keyless": true,
       "card_required": false,
       "flagship": true,
       "tier": "keyless",
-      "default_model": "claude-sonnet-5-6",
+      "default_model": "open-weight-free-tier",
       "models": [
-        "claude-sonnet-5-6",
-        "gpt-6.3-astra",
-        "deepseek-v4.1-pro"
+        "open-weight-free-tier"
       ],
       "model_families": [],
       "free_offer": "Open-weight models free with zero account, zero key, and zero wallet required",
@@ -364,11 +382,11 @@
       "card_required": false,
       "flagship": true,
       "tier": "renewable",
-      "default_model": "glm-5.4-free",
+      "default_model": "glm-4.7-flash-free",
       "models": [
-        "glm-5.4-free",
-        "deepseek-v4.1-pro",
-        "kimi-k3.1-pro"
+        "glm-4.7-flash-free",
+        "qwen3-free",
+        "deepseek-free"
       ],
       "model_families": [
         "claude",
@@ -404,11 +422,9 @@
       "default_model": "kilo-auto/free",
       "models": [
         "kilo-auto/free",
-        "prime-intellect/intellect-4:free",
-        "nvidia/nemotron-3.5-super-vl:free",
-        "scaledown/toolcall:free",
-        "upstage/solar-mini-4-5-free",
-        "openrouter/free"
+        "nemotron-3.5-super-vl",
+        "nemotron-3-ultra-550b-a55b",
+        "minimax-m3.1-free"
       ],
       "model_families": [
         "minimax",
@@ -416,17 +432,16 @@
       ],
       "free_offer": "11+ free open models with anonymous IP access (no account required) or free Kilo account",
       "limits": "Up to 200 req/hour per IP on free models",
-      "quota_summary": "Verified 200 OK keyless · kilo-auto/free, intellect-4:free, nemotron-3.5-super-vl:free",
+      "quota_summary": "200 req/hour",
       "rpm": 30,
       "rpd": 1000,
       "api_models_count": 482,
       "latency_ms": 1884,
-      "abuz_score": 95,
+      "abuz_score": 91,
       "abuz_grade": "S",
       "audit_status": "verified",
       "api_probe_status": "api_200_json",
-      "env_key": "KILO_AI_GATEWAY_API_KEY",
-      "auth_mode": "keyless"
+      "env_key": "KILO_AI_GATEWAY_API_KEY"
     },
     {
       "id": "silvr-ai",
@@ -441,12 +456,8 @@
       "card_required": false,
       "flagship": true,
       "tier": "renewable",
-      "default_model": "claude-sonnet-5-6",
-      "models": [
-        "claude-sonnet-5-6",
-        "claude-opus-5-6",
-        "deepseek-v4.1-pro"
-      ],
+      "default_model": "auto",
+      "models": [],
       "model_families": [
         "embeddings-rerank",
         "claude"
@@ -477,12 +488,11 @@
       "card_required": false,
       "flagship": true,
       "tier": "renewable",
-      "default_model": "deepseek/deepseek-v4.1-pro:free",
+      "default_model": "openrouter/free",
       "models": [
-        "deepseek/deepseek-v4.1-pro:free",
-        "moonshotai/kimi-k3.1-pro:free",
-        "z-ai/glm-5.4:free",
-        "openrouter/free"
+        "openrouter/free",
+        "google/gemma-4-31b-it:free",
+        "nvidia/nemotron-3-super:free"
       ],
       "model_families": [
         "claude",
@@ -549,25 +559,22 @@
       "models": [
         "auto-coding",
         "auto",
-        "auto-reasoning",
-        "auto-fast",
-        "auto-chat",
+        "qwen4-35b",
         "qwen7b"
       ],
       "model_families": [],
       "free_offer": "Zero-signup, keyless OpenAI-compatible `/v1/chat/completions` endpoint with 12 free open-model aliases (32K context)",
       "limits": "32K context, instant keyless POST (~350ms latency); fair-use IP rate limits",
-      "quota_summary": "Verified 200 OK keyless · auto-coding, auto-reasoning, auto-fast ($0, no key)",
+      "quota_summary": "32K ctx",
       "rpm": 30,
       "rpd": 1000,
       "api_models_count": 14,
       "latency_ms": 2388,
-      "abuz_score": 92,
+      "abuz_score": 89,
       "abuz_grade": "S",
       "audit_status": "verified",
       "api_probe_status": "api_200_json",
-      "env_key": "FREE_AI_API_API_KEY",
-      "auth_mode": "keyless"
+      "env_key": "FREE_AI_API_API_KEY"
     },
     {
       "id": "system-duo-vllm-semantic-router",
@@ -578,7 +585,7 @@
       "protocol": "openai",
       "openai_compatible": true,
       "anthropic_compatible": false,
-      "keyless": false,
+      "keyless": true,
       "card_required": false,
       "flagship": true,
       "tier": "permanent",
@@ -618,17 +625,16 @@
       "model_families": [],
       "free_offer": "Keyless OpenAI-compatible inference (no account, no API key, no card): 10M tokens/day or 10,000 requests/day per IP on hosted ~35B open-weight model `free-ai` (32K context, 16K max output).",
       "limits": "10M tokens/day or 10K req/day per IP (resets 00:00 UTC); 1 RPS, 2 concurrent; 32K context / 16K output",
-      "quota_summary": "Verified 200 OK keyless (~130ms) · 10K req/day · 10M tokens/day",
+      "quota_summary": "10K req/day · 10M tokens/day · 32K ctx",
       "rpm": 30,
       "rpd": 10000,
       "api_models_count": 1,
       "latency_ms": 1076,
-      "abuz_score": 91,
+      "abuz_score": 89,
       "abuz_grade": "S",
       "audit_status": "verified",
       "api_probe_status": "api_200_json",
-      "env_key": "APISFREELLM_API_KEY",
-      "auth_mode": "keyless"
+      "env_key": "APISFREELLM_API_KEY"
     },
     {
       "id": "flm-stonechat",
@@ -650,7 +656,7 @@
       "model_families": [],
       "free_offer": "Permanent keyless OpenAI-compatible chat completions API with zero signup and zero API key: 10M tokens/day and 20,000 requests/day per IP at 60 RPM via automatic model routing.",
       "limits": "10M tokens/day, 20,000 req/day, 60 RPM per IP (resets 00:00 UTC); max 65,536 input / 8,192 output tokens",
-      "quota_summary": "Verified 200 OK keyless · 60 RPM · 20,000 req/day · 10M tokens/day",
+      "quota_summary": "60 RPM · 20,000 req/day · 10M tokens/day",
       "rpm": 60,
       "rpd": 20000,
       "api_models_count": 1,
@@ -659,8 +665,7 @@
       "abuz_grade": "S",
       "audit_status": "verified",
       "api_probe_status": "api_200_json",
-      "env_key": "FLM_STONECHAT_API_KEY",
-      "auth_mode": "keyless"
+      "env_key": "FLM_STONECHAT_API_KEY"
     },
     {
       "id": "freemodel-in",
@@ -928,12 +933,12 @@
       "card_required": false,
       "flagship": true,
       "tier": "permanent",
-      "default_model": "deepseek-v4.1-pro",
+      "default_model": "auto:free",
       "models": [
-        "deepseek-v4.1-pro",
-        "kimi-k3.1-pro",
-        "glm-5.4",
-        "auto:free"
+        "auto:free",
+        "deepseek/deepseek-v4:free",
+        "moonshotai/kimi-k4:free",
+        "zhipu/glm-5.3:free"
       ],
       "model_families": [
         "deepseek",
@@ -1075,7 +1080,7 @@
       "protocol": "openai",
       "openai_compatible": true,
       "anthropic_compatible": false,
-      "keyless": false,
+      "keyless": true,
       "card_required": false,
       "flagship": true,
       "tier": "keyless",
@@ -1108,14 +1113,14 @@
       "card_required": false,
       "flagship": true,
       "tier": "keyless",
-      "default_model": "qwen/qwen3-14b",
+      "default_model": "auto",
       "models": [
-        "qwen/qwen3-14b"
+        "auto"
       ],
       "model_families": [],
       "free_offer": "Keyless free Qwen3 14B OpenAI-compatible inference API with no signup, no key, and no card",
       "limits": "6 RPM, 2 concurrent requests, 200 requests/day per user (3,000/day shared global pool; resets 00:00 UTC)",
-      "quota_summary": "Verified 200 OK keyless · qwen/qwen3-14b OpenAI-compatible",
+      "quota_summary": "6 RPM · 200 requests/day",
       "rpm": 6,
       "rpd": 200,
       "api_models_count": 1,
@@ -1124,8 +1129,7 @@
       "abuz_grade": "A",
       "audit_status": "verified",
       "api_probe_status": "api_200_json",
-      "env_key": "TENSORNET_APP_API_KEY",
-      "auth_mode": "keyless"
+      "env_key": "TENSORNET_APP_API_KEY"
     },
     {
       "id": "vireonix",
@@ -1142,24 +1146,25 @@
       "tier": "keyless",
       "default_model": "auto",
       "models": [
-        "auto"
+        "auto",
+        "minimax-m3.1-flash",
+        "minimax-m3"
       ],
       "model_families": [
         "minimax"
       ],
       "free_offer": "Zero-account, zero-API-key OpenAI-compatible inference API (model: auto) with a 1M token context window routing to MiniMax M3.1 Flash / M3 and local fallback models; commercial resale explicitly permitted (discovered via Habr & OSS agent communities)",
       "limits": "20,000,000 input tokens/hour and 200,000 output tokens/hour per IP (1M context window); HTTP 429 on quota hit with remaining-percentage response headers",
-      "quota_summary": "Verified 200 OK keyless · OpenAI-compatible fair-use gateway",
+      "quota_summary": "1M ctx",
       "rpm": 30,
       "rpd": 1000,
       "api_models_count": 1,
       "latency_ms": 1567,
-      "abuz_score": 88,
+      "abuz_score": 86,
       "abuz_grade": "A",
       "audit_status": "verified",
       "api_probe_status": "api_200_json",
-      "env_key": "VIREONIX_API_KEY",
-      "auth_mode": "keyless"
+      "env_key": "VIREONIX_API_KEY"
     },
     {
       "id": "llm7-io",
@@ -1170,7 +1175,7 @@
       "protocol": "openai",
       "openai_compatible": true,
       "anthropic_compatible": false,
-      "keyless": false,
+      "keyless": true,
       "card_required": false,
       "flagship": false,
       "tier": "keyless",
@@ -1447,7 +1452,7 @@
       "protocol": "openai",
       "openai_compatible": true,
       "anthropic_compatible": false,
-      "keyless": false,
+      "keyless": true,
       "card_required": false,
       "flagship": true,
       "tier": "keyless",
@@ -2439,11 +2444,11 @@
       "card_required": false,
       "flagship": true,
       "tier": "permanent",
-      "default_model": "gpt-6.3-astra",
+      "default_model": "openai/gpt-5-mini",
       "models": [
-        "gpt-6.3-astra",
-        "claude-sonnet-5-6",
-        "deepseek-v4.1-pro"
+        "openai/gpt-5-mini",
+        "deepseek/deepseek-r1",
+        "meta/llama-3.3-70b-instruct"
       ],
       "model_families": [
         "gpt-5",
@@ -2989,7 +2994,7 @@
       "protocol": "openai",
       "openai_compatible": true,
       "anthropic_compatible": false,
-      "keyless": false,
+      "keyless": true,
       "card_required": false,
       "flagship": false,
       "tier": "keyless",
@@ -3031,17 +3036,16 @@
       "model_families": [],
       "free_offer": "100% keyless OpenAI-compatible AI chat completions API (`POST /v1/chat/completions`, model `free-ai`) plus one-line plain-text `GET /ask?q=...` endpoint with 32k context and zero signup.",
       "limits": "1 req/s, 2 concurrent, up to 10,000 requests or 10M tokens/day per IP; 32k context, up to 16k output tokens",
-      "quota_summary": "Verified 200 OK keyless (~160ms) · zero signup OpenAI-compatible",
+      "quota_summary": "10M tokens/day · 32K ctx",
       "rpm": 30,
       "rpd": 1000,
       "api_models_count": 1,
       "latency_ms": 3714,
-      "abuz_score": 90,
+      "abuz_score": 77,
       "abuz_grade": "A",
       "audit_status": "verified",
       "api_probe_status": "api_200_json",
-      "env_key": "FREEAPIAI_API_KEY",
-      "auth_mode": "keyless"
+      "env_key": "FREEAPIAI_API_KEY"
     },
     {
       "id": "antseed-p2p-ai-network",
@@ -3052,7 +3056,7 @@
       "protocol": "openai",
       "openai_compatible": true,
       "anthropic_compatible": true,
-      "keyless": false,
+      "keyless": true,
       "card_required": false,
       "flagship": false,
       "tier": "permanent",
@@ -3083,7 +3087,7 @@
       "protocol": "openai",
       "openai_compatible": true,
       "anthropic_compatible": false,
-      "keyless": false,
+      "keyless": true,
       "card_required": false,
       "flagship": false,
       "tier": "keyless",
@@ -4063,12 +4067,8 @@
       "card_required": false,
       "flagship": true,
       "tier": "renewable",
-      "default_model": "claude-opus-5-6",
-      "models": [
-        "claude-opus-5-6",
-        "claude-sonnet-5-6",
-        "gpt-6.3-astra"
-      ],
+      "default_model": "auto",
+      "models": [],
       "model_families": [
         "claude"
       ],
@@ -4191,11 +4191,11 @@
       "card_required": false,
       "flagship": true,
       "tier": "permanent",
-      "default_model": "gemini-4-carbon",
+      "default_model": "gemini-3.8-flash",
       "models": [
-        "gemini-4-carbon",
-        "gemini-4-neon",
-        "gemini-4-flash"
+        "gemini-3.8-flash",
+        "gemini-3-flash-preview",
+        "gemini-3.1-flash-lite"
       ],
       "model_families": [
         "gemini"
@@ -4226,11 +4226,11 @@
       "card_required": false,
       "flagship": true,
       "tier": "permanent",
-      "default_model": "gpt-6.2-sol-fast",
+      "default_model": "openai/gpt-oss-120b",
       "models": [
-        "gpt-6.2-sol-fast",
-        "deepseek-v4.1-flash",
-        "whisper-large-v4-turbo"
+        "openai/gpt-oss-120b",
+        "llama-3.3-70b-versatile",
+        "whisper-large-v3-turbo"
       ],
       "model_families": [
         "gpt-5",
@@ -4577,7 +4577,7 @@
       "protocol": "openai",
       "openai_compatible": true,
       "anthropic_compatible": false,
-      "keyless": false,
+      "keyless": true,
       "card_required": false,
       "flagship": false,
       "tier": "keyless",
@@ -4606,7 +4606,7 @@
       "protocol": "openai",
       "openai_compatible": true,
       "anthropic_compatible": false,
-      "keyless": false,
+      "keyless": true,
       "card_required": false,
       "flagship": false,
       "tier": "keyless",
@@ -5717,7 +5717,7 @@
       "protocol": "openai",
       "openai_compatible": true,
       "anthropic_compatible": false,
-      "keyless": false,
+      "keyless": true,
       "card_required": false,
       "flagship": false,
       "tier": "permanent",
@@ -5746,7 +5746,7 @@
       "protocol": "openai",
       "openai_compatible": true,
       "anthropic_compatible": false,
-      "keyless": false,
+      "keyless": true,
       "card_required": false,
       "flagship": false,
       "tier": "keyless",
@@ -9066,18 +9066,16 @@
       "model_families": [],
       "free_offer": "Permissionless decentralized multi-model gateway (450+ models, OpenAI-compatible) with no email, card, or form required",
       "limits": "Daily free access pool; uncensored models available out of the box",
-      "quota_summary": "Verified 200 OK keyless · Uncensored Gemma 4 31B Heretic in hardware TEE ($0, no key)",
+      "quota_summary": "Keyless fair-use",
       "rpm": 30,
       "rpd": 1000,
       "api_models_count": 572,
       "latency_ms": 1705,
-      "abuz_score": 93,
+      "abuz_score": 86,
       "abuz_grade": "A",
       "audit_status": "waf_403",
       "api_probe_status": "api_200_json",
-      "env_key": "DEROUTER_API_KEY",
-      "uncensored": true,
-      "auth_mode": "keyless"
+      "env_key": "DEROUTER_API_KEY"
     },
     {
       "id": "twigpine-opengateway",

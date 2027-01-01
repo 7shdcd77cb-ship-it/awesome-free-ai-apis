@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>iishkoRouter v3.6 Pro Studio &amp; Awesome Free AI APIs — 25 инструментов и 4 491 бесплатный API</title>
-<meta name="description" content="Локальный AI-шлюз iishkoRouter v3.6 Pro Studio: 25 встроенных инструментов (Хаб 25x, Чекер 6L + Fraud A vs B, Чекер ключей 30x, Eval QA, Токены/$, Tool-Calls, JSON Schema, RAG Cosine, Стресс RPM/429, Prompt A/B Diff, Транслятор 4x, Guardrails PII, 12 IDE) и база 4 491 API.">
+<title>iishkoRouter v3.7 1-Click Studio &amp; Awesome Free AI APIs — 25 инструментов и 4 491 бесплатный API</title>
+<meta name="description" content="Локальный AI-шлюз iishkoRouter v3.7 1-Click Studio: 25 встроенных инструментов (Хаб 25x, Forensic 7L + Fraud A vs B, Чекер ключей 30x, Eval QA, Токены/$, Tool-Calls, JSON Schema, RAG Cosine, Стресс RPM/429, Prompt A/B Diff, Транслятор 4x, Guardrails PII, 16 IDE) и база 4 491 API.">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2314171f'/%3E%3Cpath d='M9 9h4v14H9zM16 9h5.5c2.2 0 3.5 1.3 3.5 3.3 0 1.6-.9 2.7-2.4 3.1L25.5 23h-4.1l-2.5-6.6H19V23h-3V9zm3 2.8v2.4h2c.8 0 1.2-.4 1.2-1.2s-.4-1.2-1.2-1.2h-2z' fill='%23ffffff'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -248,7 +248,7 @@ footer{border-top:1px solid var(--border);padding:28px 0 42px;color:var(--text-3
     </a>
     <nav class="nav-links">
       <a href="#iishkoai">Бот @iishkoai</a>
-      <a href="#showcase">Дашборд v3.6</a>
+      <a href="#showcase">Дашборд v3.7</a>
       <a href="#tools">Инструменты (25)</a>
       <a href="#catalog" onclick="openExpTab('apis')">Каталог 4 491</a>
       <a href="#catalog" onclick="openExpTab('models')">Модели 2027</a>
@@ -288,7 +288,7 @@ footer{border-top:1px solid var(--border);padding:28px 0 42px;color:var(--text-3
         <span>Python / Docker · UI встроен</span>
         <span>127.0.0.1:20128</span>
         <span>Канал <a href="https://t.me/AlStack" target="_blank" style="text-decoration:underline">@AlStack</a></span>
-        <span>v3.6 · 25 инструментов</span>
+        <span>v3.7 · 16 IDE + 25 инструментов</span>
       </div>
     </div>
 
@@ -351,17 +351,17 @@ footer{border-top:1px solid var(--border);padding:28px 0 42px;color:var(--text-3
     </div>
   </section>
 
-  <!-- REAL DASHBOARD SHOWCASE v3.6 -->
+  <!-- REAL DASHBOARD SHOWCASE v3.7 -->
   <section class="showcase-sec" id="showcase">
     <div class="showcase-head">
       <div>
-        <div class="sec-h">Встроенный дашборд iishkoRouter v3.6 Pro Studio</div>
+        <div class="sec-h">Встроенный дашборд iishkoRouter v3.7 1-Click Studio</div>
         <div class="sec-p">25 встроенных инструментов + единый Хаб управления на 127.0.0.1:20128 — шрифт Onest, 10 языков, тёмная/светлая тема и подключение за 10 сек.</div>
       </div>
       <div class="seg" id="shotTabs">
         <button class="active" onclick="setShot('hub',this)">Все 25 инструментов</button>
         <button onclick="setShot('providers',this)">Провайдеры (312)</button>
-        <button onclick="setShot('authprobe',this)">Чекер 6L</button>
+        <button onclick="setShot('authprobe',this)">Forensic 7L</button>
         <button onclick="setShot('tokencalc',this)">Токены и $</button>
         <button onclick="setShot('embeddings',this)">RAG Cosine</button>
         <button onclick="setShot('loadtest',this)">Стресс RPM</button>
@@ -377,7 +377,7 @@ footer{border-top:1px solid var(--border);padding:28px 0 42px;color:var(--text-3
         <div style="width:44px"></div>
       </div>
       <div class="mac-stage" id="macStage">
-        <img id="macImg" src="v36_hub.png" alt="iishkoRouter v3.6 Pro Studio — 25 Built-In Dashboard Tools">
+        <img id="macImg" src="v36_hub.png" alt="iishkoRouter v3.7 1-Click Studio — 25 Built-In Dashboard Tools">
       </div>
     </div>
   </section>
@@ -387,7 +387,7 @@ footer{border-top:1px solid var(--border);padding:28px 0 42px;color:var(--text-3
     <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:14px;flex-wrap:wrap">
       <div>
         <div class="sec-h">Интерактивные инструменты прямо в браузере (25 в роутере)</div>
-        <div class="sec-p">Генератор конфигов 12 IDE, парсер cURL → Роутер, транслятор OpenAI ↔ Anthropic ↔ Gemini, тест PII Firewall и калькулятор экономии $0.</div>
+        <div class="sec-p">Генератор конфигов 16 IDE, парсер cURL → Роутер, транслятор OpenAI ↔ Anthropic ↔ Gemini, тест PII Firewall и калькулятор экономии $0.</div>
       </div>
       <a class="btn btn-sm btn-primary" href="https://t.me/Iishkorouterbot" target="_blank" rel="noopener">Живой чекер в @Iishkorouterbot ↗</a>
     </div>
@@ -504,9 +504,9 @@ footer{border-top:1px solid var(--border);padding:28px 0 42px;color:var(--text-3
     </div>
   </section>
 
-  <!-- FEATURES v3.6 -->
+  <!-- FEATURES v3.7 -->
   <section id="features">
-    <div class="sec-h">Все 25 инструментов шлюза iishkoRouter v3.6 Pro Studio</div>
+    <div class="sec-h">Все 25 инструментов шлюза iishkoRouter v3.7 1-Click Studio</div>
     <div class="sec-p">Собран на Python + FastAPI (и нативном Blood 0.0.30 — 651 КБ): единый Хаб с живым поиском по 25 инструментам прямо в браузере на localhost.</div>
     <div class="feat-grid">
       <div class="fcard">
@@ -550,7 +550,7 @@ footer{border-top:1px solid var(--border);padding:28px 0 42px;color:var(--text-3
         <p>Маскирует ключи, карты, email и блокирует prompt-injection прямо в <code>engine.py</code>, управляет Thinking Budget, ротацией 7x, SQLite-инспектором и 1-Click Replay.</p>
       </div>
       <div class="fcard">
-        <div class="fcard-k">09 · 12 IDE CONFIGS · MCP · BLOOD 0.0.30</div>
+        <div class="fcard-k">09 · 16 IDE CONFIGS · MCP · BLOOD 0.0.30</div>
         <h3>Подключение за 10 сек + Blood 0.0.30</h3>
         <p>Умная вставка, импорт cURL, 24 Web-Cookie, 1-клик Ollama/vLLM, 12 конфигов (Claude Code, Cursor, Cline, OpenCode, Codex, Aider, Zed, n8n, MCP) + бинарник Blood 651 КБ.</p>
       </div>
@@ -622,7 +622,7 @@ footer{border-top:1px solid var(--border);padding:28px 0 42px;color:var(--text-3
 
 <footer>
   <div class="wrap foot-in">
-    <div>Поддерживается <b>иишко (@AlStack)</b> · 4 491 живой API · iishkoRouter v3.6 Pro Studio · MIT License</div>
+    <div>Поддерживается <b>иишко (@AlStack)</b> · 4 491 живой API · iishkoRouter v3.7 1-Click Studio · MIT License</div>
     <div class="foot-links">
       <a href="https://t.me/iishkoai" target="_blank" rel="noopener">Бот @iishkoai</a>
       <a href="https://t.me/Iishkorouterbot" target="_blank" rel="noopener">Бот @Iishkorouterbot</a>
@@ -725,7 +725,7 @@ function setShot(key,btn){
   }
   const [u,src]=urlMap[key]||urlMap.providers;
   document.getElementById('macUrl').textContent=u;
-  stage.innerHTML=`<img src="${src}" alt="iishkoRouter v3.6 Pro Studio">`;
+  stage.innerHTML=`<img src="${src}" alt="iishkoRouter v3.7 1-Click Studio">`;
 }
 
 function openWebTool(id){
@@ -926,7 +926,7 @@ function renderStaticGrids(){
       <div class="ccard-desc">${esc(it.offer)}</div>
       <div class="ccard-tags">${it.models.map(m=>`<span class="tag">${esc(m)}</span>`).join('')}</div>
       <div class="ccard-foot">
-        <span>Поддержка iishkoRouter v3.6</span>
+        <span>Поддержка iishkoRouter v3.7</span>
         <a href="${esc(it.url)}" target="_blank" rel="noopener">Открыть ↗</a>
       </div>
     </div>`;

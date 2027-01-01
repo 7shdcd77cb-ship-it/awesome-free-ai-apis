@@ -290,22 +290,56 @@ def extract_and_validate_json(raw_text: str, schema: dict[str, Any] | None = Non
 # 4. Embeddings & Cosine Similarity RAG Debugger (Zero-Key Local Fallback)
 # ---------------------------------------------------------------------------
 
-def _tokenize_rag(text: str) -> list[str]:
-    words = re.findall(r"[a-zA-Zа-яА-ЯёЁ0-9]{2,}", text.lower())
-    grams = list(words)
-    # Add 3-char subword ngrams so morphologically rich Russian/English words still match well
-    for w in words:
-        if len(w) >= 4:
-            for i in range(len(w) - 2):
-                grams.append(w[i : i + 3])
-    return grams
+_RAG_STOPWORDS: set[str] = {
+    "как", "что", "где", "для", "при", "без", "под", "над", "про", "или", "это", "все", "всё", "его",
+    "она", "они", "так", "уже", "еще", "ещё", "нет", "был", "быть", "чтобы", "если", "через",
+    "the", "and", "for", "with", "how", "from", "that", "this", "are", "was", "not", "can", "into",
+}
+
+_RU_ENDINGS = (
+    "иями", "ями", "ами", "ого", "его", "ому", "ему", "ыми", "ими", "ение", "ание", "ость",
+    "ить", "ать", "ять", "еть", "уть", "ают", "яют", "ите", "ете", "ный", "ная", "ное", "ные",
+    "ией", "ией", "ов", "ев", "ей", "ой", "ий", "ый", "ая", "ое", "ые", "ие", "ом", "ем",
+    "ам", "ям", "ах", "ях", "ую", "юю", "ся", "сь", "ы", "и", "а", "я", "у", "ю", "е", "о",
+)
+_EN_ENDINGS = ("ation", "tion", "ment", "ness", "ing", "ed", "es", "er", "ly", "s")
 
 
-def compute_cosine_ranking(query: str, documents: list[str]) -> dict[str, Any]:
-    docs = [d.strip() for d in documents if d.strip()][:20]
-    if not query.strip() or not docs:
-        return {"ok": False, "error": "Provide a query and at least 1 document", "rankings": []}
-    all_toks = [_tokenize_rag(query)] + [_tokenize_rag(d) for d in docs]
+def _stem_word(w: str) -> str:
+    if len(w) <= 3:
+        return w
+    if re.search(r"[а-яё]", w):
+        for suf in _RU_ENDINGS:
+            if w.endswith(suf) and len(w) - len(suf) >= 3:
+                return w[: -len(suf)]
+        return w
+    for suf in _EN_ENDINGS:
+        if w.endswith(suf) and len(w) - len(suf) >= 3:
+            return w[: -len(suf)]
+    return w
+
+
+def _rag_terms(text: str) -> tuple[list[str], list[str], dict[str, str]]:
+    raw = re.findall(r"[a-zA-Zа-яА-ЯёЁ0-9]{2,}", text.lower())
+    stems: list[str] = []
+    stem_to_orig: dict[str, str] = {}
+    ngrams: list[str] = []
+    for w in raw:
+        if w in _RAG_STOPWORDS:
+            continue
+        st = _stem_word(w)
+        stems.append(st)
+        stem_to_orig.setdefault(st, w)
+        if len(st) >= 4:
+            for i in range(len(st) - 2):
+                ngrams.append("g3:" + st[i : i + 3])
+        else:
+            ngrams.append("g3:" + st)
+    return stems, ngrams, stem_to_orig
+
+
+def _tfidf_cosine(q_toks: list[str], doc_toks_list: list[list[str]]) -> list[float]:
+    all_toks = [q_toks] + doc_toks_list
     n_docs = len(all_toks)
     df: Counter[str] = Counter()
     for toks in all_toks:
@@ -314,23 +348,42 @@ def compute_cosine_ranking(query: str, documents: list[str]) -> dict[str, Any]:
 
     def vec(toks: list[str]) -> dict[str, float]:
         tf = Counter(toks)
-        total = max(1, len(toks))
-        return {t: (c / total) * (math.log((n_docs + 1) / (df[t] + 1)) + 1.0) for t, c in tf.items()}
+        return {t: (1.0 + math.log(c)) * (math.log((n_docs + 1) / (df[t] + 0.5)) + 1.0) for t, c in tf.items()}
 
-    qv = vec(all_toks[0])
+    qv = vec(q_toks)
     q_norm = math.sqrt(sum(v * v for v in qv.values())) or 1.0
-
-    rankings = []
-    for idx, doc in enumerate(docs):
-        dv = vec(all_toks[idx + 1])
+    out: list[float] = []
+    for dtoks in doc_toks_list:
+        dv = vec(dtoks)
         d_norm = math.sqrt(sum(v * v for v in dv.values())) or 1.0
         dot = sum(qv[t] * dv[t] for t in qv if t in dv)
-        sim = round(dot / (q_norm * d_norm), 4)
-        overlap = sorted(set(re.findall(r"[a-zA-Zа-яА-ЯёЁ0-9]{3,}", query.lower())) & set(re.findall(r"[a-zA-Zа-яА-ЯёЁ0-9]{3,}", doc.lower())))[:6]
-        rankings.append({"index": idx + 1, "score": sim, "pct": round(sim * 100, 1), "overlap": overlap, "text": doc[:220]})
+        out.append(dot / (q_norm * d_norm))
+    return out
+
+
+def compute_cosine_ranking(query: str, documents: list[str]) -> dict[str, Any]:
+    docs = [d.strip() for d in documents if d.strip()][:20]
+    if not query.strip() or not docs:
+        return {"ok": False, "error": "Provide a query and at least 1 document", "rankings": []}
+    q_stems, q_grams, q_map = _rag_terms(query)
+    d_parsed = [_rag_terms(d) for d in docs]
+    stem_sims = _tfidf_cosine(q_stems, [p[0] for p in d_parsed])
+    gram_sims = _tfidf_cosine(q_grams, [p[1] for p in d_parsed])
+
+    q_stem_set = set(q_stems)
+    rankings = []
+    for idx, doc in enumerate(docs):
+        d_stems, _, d_map = d_parsed[idx]
+        # Boost recall when query is a multi-topic question matching a focused chunk
+        overlap_stems = sorted(q_stem_set & set(d_stems))
+        coverage = len(overlap_stems) / max(1, min(len(q_stem_set), len(set(d_stems))))
+        raw_sim = 0.52 * stem_sims[idx] + 0.28 * gram_sims[idx] + 0.20 * coverage
+        sim = round(min(0.99, max(0.0, raw_sim * 1.45 if raw_sim > 0.05 else raw_sim)), 4)
+        overlap_words = [d_map.get(st) or q_map.get(st) or st for st in overlap_stems][:6]
+        rankings.append({"index": idx + 1, "score": sim, "pct": round(sim * 100, 1), "overlap": overlap_words, "text": doc[:220]})
 
     rankings.sort(key=lambda x: -x["score"])
-    return {"ok": True, "engine": "local-tfidf-subword-v36 ($0)", "query": query, "rankings": rankings}
+    return {"ok": True, "engine": "hybrid-stem-subword-v36 ($0)", "query": query, "rankings": rankings}
 
 
 # ---------------------------------------------------------------------------

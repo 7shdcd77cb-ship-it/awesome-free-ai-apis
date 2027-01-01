@@ -3,203 +3,251 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>iishkoRouter v3.6 Pro Studio — 25 инструментов · AI-шлюз флагманских моделей</title>
+<title>iishkoRouter v3.7 — 16 Автоконфигов 1-клик · 25 инструментов · AI-шлюз 2027</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230e0f11'/%3E%3Crect x='2' y='2' width='28' height='28' rx='6' fill='none' stroke='%233b82f6' stroke-width='1.5'/%3E%3Cpath d='M10 10h4v12h-4zM17 10h5c2 0 3 1.2 3 3s-1 3-3 3h-1.5l3.5 6h-4l-3-5.5V22h-3V10zm3 2.5v2h1.5c.7 0 1-.4 1-1s-.3-1-1-1H20z' fill='%23eceef2'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#faf9f7;
-  --rail:rgba(255,255,255,.92);
-  --surface:#ffffff;
-  --surface-2:#f2f2f0;
-  --surface-hover:#eaeae7;
-  --border:rgba(15,15,18,.10);
-  --border-strong:rgba(15,15,18,.20);
-  --text:#111114;
-  --text-2:#52525b;
-  --text-3:#71717a;
-  --accent:#111114;
+  --bg:#f6f6f3;
+  --rail:rgba(250,250,248,.86);
+  --surface:#fbfbf9;
+  --surface-2:#eef0f3;
+  --surface-hover:#e4e7ec;
+  --border:rgba(22,24,29,.10);
+  --border-strong:rgba(22,24,29,.18);
+  --text:#16181d;
+  --text-2:#4b525d;
+  --text-3:#646b76;
+  --accent:#2f5bd3;
   --accent-ink:#ffffff;
-  --accent-hover:#27272a;
-  --accent-soft:rgba(17,17,20,.08);
-  --accent-border:rgba(17,17,20,.24);
-  --ok:#16a34a;
-  --ok-soft:rgba(22,163,74,.11);
-  --ok-border:rgba(22,163,74,.28);
-  --warn:#b45309;
-  --warn-soft:rgba(180,83,9,.11);
-  --err:#dc2626;
-  --err-soft:rgba(220,38,38,.10);
-  --dot-grid:rgba(17,17,20,.08);
-  --shadow-sm:0 1px 2px rgba(0,0,0,.04);
-  --shadow-md:0 6px 22px -6px rgba(0,0,0,.10);
-  --logo-bg:#f4f4f5;
-  --r-sm:6px;--r-md:10px;--r-lg:12px;--r-pill:999px;
-  --font:'Onest',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  --accent-hover:#2447ad;
+  --accent-soft:rgba(47,91,211,.10);
+  --accent-border:rgba(47,91,211,.30);
+  --ok:#256743;
+  --ok-soft:rgba(37,103,67,.12);
+  --ok-border:rgba(37,103,67,.28);
+  --warn:#84560c;
+  --warn-soft:rgba(132,86,12,.12);
+  --err:#b3362b;
+  --err-soft:rgba(179,54,43,.11);
+  --gridline:rgba(22,24,29,.045);
+  --shadow-sm:0 1px 2px rgba(22,24,29,.06);
+  --shadow-md:0 1px 0 rgba(255,255,255,.6) inset,0 4px 16px -4px rgba(22,24,29,.10);
+  --logo-bg:#eef0f3;
+  --r-sm:8px;--r-md:12px;--r-lg:16px;--r-pill:999px;
+  --font:'Manrope',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
   --mono:'IBM Plex Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
   --ease:cubic-bezier(.22,1,.36,1);
 }
 [data-theme="dark"]{
-  --bg:#070709;
-  --rail:rgba(11,11,14,.92);
-  --surface:#101014;
-  --surface-2:#17171c;
-  --surface-hover:#1e1e25;
-  --border:rgba(255,255,255,.085);
-  --border-strong:rgba(255,255,255,.17);
-  --text:#f4f4f5;
-  --text-2:#a1a1aa;
-  --text-3:#71717a;
-  --accent:#f4f4f5;
-  --accent-ink:#09090b;
-  --accent-hover:#ffffff;
-  --accent-soft:rgba(244,244,245,.09);
-  --accent-border:rgba(244,244,245,.24);
-  --ok:#4ade80;
-  --ok-soft:rgba(74,222,128,.11);
-  --ok-border:rgba(74,222,128,.28);
-  --warn:#fbbf24;
-  --warn-soft:rgba(251,191,36,.12);
-  --err:#f87171;
-  --err-soft:rgba(248,113,113,.12);
-  --dot-grid:rgba(255,255,255,.055);
-  --shadow-sm:0 1px 2px rgba(0,0,0,.45);
-  --shadow-md:0 12px 32px -10px rgba(0,0,0,.75);
-  --logo-bg:#18181d;
+  --bg:#0e0f11;
+  --rail:rgba(16,17,20,.92);
+  --surface:#14161b;
+  --surface-2:#1b1e25;
+  --surface-hover:#222630;
+  --border:rgba(236,238,242,.095);
+  --border-strong:rgba(236,238,242,.17);
+  --text:#eceef2;
+  --text-2:#9ca3b0;
+  --text-3:#737b89;
+  --accent:#3b82f6;
+  --accent-ink:#ffffff;
+  --accent-hover:#5a98fa;
+  --accent-soft:rgba(59,130,246,.13);
+  --accent-border:rgba(59,130,246,.36);
+  --ok:#5fc58a;
+  --ok-soft:rgba(95,197,138,.12);
+  --ok-border:rgba(95,197,138,.30);
+  --warn:#e0a447;
+  --warn-soft:rgba(224,164,71,.13);
+  --err:#ff7a6b;
+  --err-soft:rgba(255,122,107,.13);
+  --gridline:rgba(236,238,242,.034);
+  --shadow-sm:0 1px 0 rgba(255,255,255,.04) inset,0 2px 6px rgba(0,0,0,.38);
+  --shadow-md:0 1px 0 rgba(255,255,255,.05) inset,0 6px 20px -4px rgba(0,0,0,.55),0 0 18px -6px rgba(59,130,246,.22);
+  --logo-bg:#1c1f27;
 }
 
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{
   height:100%;
   background-color:var(--bg);
-  background-image:radial-gradient(var(--dot-grid) 1px,transparent 1px);
-  background-size:24px 24px;
   color:var(--text);font-family:var(--font);
-  font-size:13.5px;line-height:1.5;letter-spacing:-0.005em;
+  font-size:13.5px;line-height:1.5;letter-spacing:-0.006em;
   -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;
 }
 .mono,.kpi-v,.nav-badge,.chip-n,table.tbl td{font-variant-numeric:tabular-nums}
 button,input,select,textarea{font-family:inherit;font-size:inherit;color:inherit}
 a{color:inherit;text-decoration:none}
 
-/* Unique Full-Width Top Command Studio Shell (No Sidebar) */
-.app{display:flex;flex-direction:column;height:100vh;overflow:hidden;position:relative}
+/* Glyph-Dark Left Sidebar + Live ASCII Routing Grid Workspace */
+.app{display:grid;grid-template-columns:238px minmax(0,1fr);height:100vh;overflow:hidden;position:relative}
 
-.studio-nav{
-  height:56px;padding:0 18px;flex-shrink:0;z-index:20;
-  background:var(--rail);backdrop-filter:blur(18px);
-  border-bottom:1px solid var(--border);
-  display:flex;align-items:center;justify-content:space-between;gap:12px;
+.rail{
+  display:flex;flex-direction:column;height:100vh;overflow:hidden;
+  background:var(--rail);backdrop-filter:blur(20px);
+  border-right:1px solid var(--border);z-index:20;
 }
-.brand{display:flex;align-items:center;gap:9px;flex-shrink:0;cursor:pointer}
+.rail-head{
+  padding:15px 15px 12px;display:flex;align-items:center;gap:10px;
+  cursor:pointer;flex-shrink:0;
+}
 .brand-mark{
-  width:30px;height:30px;border-radius:8px;
-  background:var(--accent);color:var(--accent-ink);
-  display:grid;place-items:center;flex-shrink:0;
-  font-weight:800;font-size:12.5px;letter-spacing:-.04em;
+  width:34px;height:34px;border-radius:10px;
+  background:linear-gradient(145deg,#1d2433,#11141c);
+  border:1px solid var(--accent-border);
+  color:#eceef2;display:grid;place-items:center;flex-shrink:0;
+  font-weight:800;font-size:13px;letter-spacing:-.04em;
+  box-shadow:0 0 16px -4px rgba(59,130,246,.45);
 }
-.brand-name{font-size:14.5px;font-weight:700;letter-spacing:-.02em;color:var(--text);line-height:1.1}
-.brand-ver{
-  font-size:10.5px;font-weight:600;color:var(--text-3);
-  padding:2px 6px;border-radius:6px;background:var(--surface-2);border:1px solid var(--border);
-}
+.brand-name{font-size:15px;font-weight:700;letter-spacing:-.02em;color:var(--text);line-height:1.15}
+.brand-ver{font-family:var(--mono);font-size:10.5px;color:var(--text-3);margin-top:1px}
 
-.top-nav{display:flex;align-items:center;gap:2px;overflow-x:auto;scrollbar-width:none;min-width:0}
-.top-nav::-webkit-scrollbar{display:none}
+.rail-scroll{flex:1;overflow-y:auto;padding:4px 10px 10px;scrollbar-width:thin}
+.rail-sec{
+  font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--text-3);padding:12px 10px 6px;display:flex;align-items:center;justify-content:space-between;
+}
 .nav-item{
-  display:inline-flex;align-items:center;gap:5px;
-  height:32px;padding:0 8.5px;border-radius:7px;
+  position:relative;width:100%;display:flex;align-items:center;gap:9px;
+  height:34px;padding:0 11px;margin-bottom:2px;border-radius:10px;
   border:1px solid transparent;background:transparent;
-  color:var(--text-2);font-size:12px;font-weight:500;cursor:pointer;
-  white-space:nowrap;transition:all 140ms var(--ease);flex-shrink:0;
+  color:var(--text-2);font-size:12.5px;font-weight:500;cursor:pointer;
+  white-space:nowrap;transition:all 150ms var(--ease);text-align:left;
 }
 .nav-item:hover{background:var(--surface-2);color:var(--text)}
 .nav-item.active{
-  background:var(--surface-2);border-color:var(--border-strong);color:var(--text);font-weight:600;
+  background:var(--surface);border-color:var(--border-strong);color:var(--text);font-weight:600;
+  box-shadow:var(--shadow-sm);
 }
-.nav-item svg{width:13.5px;height:13.5px;flex-shrink:0;opacity:.75}
-.nav-item.active svg{opacity:1;color:var(--text)}
+.nav-item.active::before{
+  content:"";position:absolute;left:-1px;top:7px;bottom:7px;width:3px;
+  border-radius:0 4px 4px 0;background:var(--accent);
+  box-shadow:0 0 10px var(--accent);
+}
+.nav-item svg{width:14.5px;height:14.5px;flex-shrink:0;opacity:.75}
+.nav-item.active svg{opacity:1;color:var(--accent)}
 .nav-badge{
-  font-size:10px;font-weight:600;padding:1px 5px;border-radius:5px;
-  background:var(--surface);border:1px solid var(--border);color:var(--text-3);
+  margin-left:auto;font-family:var(--mono);font-size:10px;font-weight:600;
+  padding:1.5px 6px;border-radius:999px;
+  background:var(--surface-2);border:1px solid var(--border);color:var(--text-3);
 }
-.nav-item.active .nav-badge{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.nav-item.active .nav-badge{background:var(--accent-soft);color:var(--accent);border-color:var(--accent-border)}
 
-.status-strip{
-  height:34px;padding:0 24px;flex-shrink:0;z-index:15;
-  background:color-mix(in srgb,var(--bg) 88%,var(--surface));
-  border-bottom:1px solid var(--border);
-  display:flex;align-items:center;justify-content:space-between;gap:16px;
-  font-size:11.5px;color:var(--text-3);
+.rail-foot{
+  padding:10px 12px 12px;border-top:1px solid var(--border);
+  display:flex;flex-direction:column;gap:8px;flex-shrink:0;
 }
-.status-left,.status-right{display:flex;align-items:center;gap:12px;min-width:0;white-space:nowrap}
-.sys-pill{display:inline-flex;align-items:center;gap:6px;color:var(--text-2);font-weight:500}
-.dot-ok{width:6.5px;height:6.5px;border-radius:50%;background:var(--ok);flex-shrink:0}
-.status-sep{opacity:.35}
-.status-link{color:var(--text-2);font-weight:500;transition:color 140ms}
-.status-link:hover{color:var(--text)}
-.status-link b{color:var(--text);font-weight:600}
+.sys-pill{
+  display:inline-flex;align-items:center;gap:7px;align-self:flex-start;
+  padding:4px 10px;border-radius:999px;
+  background:var(--surface);border:1px solid var(--border);
+  font-family:var(--mono);font-size:11px;color:var(--text-2);font-weight:500;
+}
+.dot-ok{width:6.5px;height:6.5px;border-radius:50%;background:var(--ok);flex-shrink:0;box-shadow:0 0 7px var(--ok)}
+.sys-box{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:9px 11px;border-radius:11px;
+  background:var(--surface);border:1px solid var(--border);
+}
+.sys-k{font-size:9.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--text-3)}
+.sys-v{font-size:12px;font-weight:700;color:var(--text);margin-top:1px}
+.sys-ring{
+  width:18px;height:18px;border-radius:50%;
+  border:2.5px solid var(--accent);display:grid;place-items:center;flex-shrink:0;
+  box-shadow:0 0 12px rgba(59,130,246,.55);
+}
+.sys-ring::after{content:"";width:5px;height:5px;border-radius:50%;background:var(--accent)}
+.rail-links{display:flex;align-items:center;gap:6px;font-size:10.5px;color:var(--text-3);padding:0 2px;flex-wrap:wrap}
+.rail-links a:hover{color:var(--accent)}
 
-.main{position:relative;z-index:1;display:flex;flex-direction:column;flex:1;min-width:0;min-height:0}
-.page-banner{
-  max-width:1360px;width:100%;margin:0 auto 16px;
+.lab-bar{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  padding:10px 14px;margin-bottom:16px;border-radius:var(--r-md);
+  background:color-mix(in srgb,var(--surface) 88%,transparent);backdrop-filter:blur(10px);
+  border:1px solid var(--border);box-shadow:var(--shadow-sm);
+}
+.lab-bar-left{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0}
+.lab-peer{
+  height:27px;padding:0 10px;border-radius:7px;border:1px solid transparent;
+  background:transparent;color:var(--text-2);font-size:12px;font-weight:500;cursor:pointer;
+  white-space:nowrap;transition:all 140ms var(--ease);
+}
+.lab-peer:hover{background:var(--surface-2);color:var(--text)}
+.lab-peer.active{background:var(--accent-soft);color:var(--accent);border-color:var(--accent-border);font-weight:600}
+
+.main{position:relative;display:flex;flex-direction:column;min-width:0;min-height:0;overflow:hidden}
+#routingCanvas{
+  position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;
+  background-image:
+    linear-gradient(to right,var(--gridline) 1px,transparent 1px),
+    linear-gradient(to bottom,var(--gridline) 1px,transparent 1px);
+  background-size:12px 12px;
+}
+.topbar{
+  position:relative;z-index:10;height:66px;padding:0 26px;flex-shrink:0;
   display:flex;align-items:center;justify-content:space-between;gap:16px;
-  padding-bottom:14px;border-bottom:1px solid var(--border);
+  background:linear-gradient(to bottom,color-mix(in srgb,var(--bg) 92%,transparent),color-mix(in srgb,var(--bg) 72%,transparent));
+  backdrop-filter:blur(10px);border-bottom:1px solid var(--border);
 }
 .top-left{display:flex;align-items:center;gap:12px;min-width:0}
 .top-ico{
-  width:34px;height:34px;border-radius:8px;
-  background:var(--surface);border:1px solid var(--border-strong);
-  color:var(--text);display:grid;place-items:center;flex-shrink:0;
+  width:34px;height:34px;border-radius:10px;
+  background:var(--accent-soft);border:1px solid var(--accent-border);
+  color:var(--accent);display:grid;place-items:center;flex-shrink:0;
 }
-.top-ico svg{width:16px;height:16px}
+.top-ico svg{width:17px;height:17px}
 .top-title{font-size:21px;font-weight:700;letter-spacing:-.025em;color:var(--text);line-height:1.15}
-.top-sub{font-size:12.5px;color:var(--text-3);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top-sub{font-size:12px;color:var(--text-3);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
-.top-right{display:flex;align-items:center;gap:7px;flex-shrink:0}
+.top-right{display:flex;align-items:center;gap:8px;flex-shrink:0}
 .cmd-trigger{
-  display:flex;align-items:center;gap:8px;height:34px;padding:0 11px;
-  border-radius:8px;background:var(--surface);border:1px solid var(--border);
+  display:flex;align-items:center;gap:8px;height:34px;padding:0 12px;
+  border-radius:999px;background:var(--surface);border:1px solid var(--border);
   color:var(--text-2);cursor:pointer;font-size:12px;
   transition:border-color 140ms var(--ease),color 140ms var(--ease);
 }
 .cmd-trigger:hover{border-color:var(--border-strong);color:var(--text)}
-.kbd{font-family:var(--mono);font-size:10px;padding:1px 5px;border-radius:4px;background:var(--surface-2);border:1px solid var(--border);color:var(--text-3)}
+.kbd{font-family:var(--mono);font-size:10px;padding:1.5px 6px;border-radius:5px;background:var(--surface-2);border:1px solid var(--border);color:var(--text-3)}
 .ico-btn{
-  width:34px;height:34px;border-radius:8px;
+  width:34px;height:34px;border-radius:999px;
   background:var(--surface);border:1px solid var(--border);color:var(--text-2);
   display:grid;place-items:center;cursor:pointer;
   transition:border-color 140ms var(--ease),color 140ms var(--ease);
 }
 .ico-btn:hover{border-color:var(--border-strong);color:var(--text)}
 .ico-btn svg{width:15px;height:15px}
+.status-sep{opacity:.35}
 
-/* Crisp Architectural Monochrome Buttons */
+/* Crisp Glyph-Edition Buttons (Cobalt Primary Pills) */
 .btn{
   display:inline-flex;align-items:center;justify-content:center;gap:7px;
-  height:34px;padding:0 14px;border-radius:8px;
+  height:34px;padding:0 15px;border-radius:var(--r-pill);
   font-size:12.5px;font-weight:600;cursor:pointer;
   border:1px solid var(--border-strong);background:var(--surface);color:var(--text);
-  white-space:nowrap;transition:all 140ms var(--ease);
+  white-space:nowrap;transition:all 150ms var(--ease);
 }
 .btn:hover{background:var(--surface-hover);border-color:var(--border-strong)}
-.btn-primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn-primary{
+  background:var(--accent);border-color:var(--accent);color:var(--accent-ink);
+  box-shadow:0 2px 14px -3px rgba(59,130,246,.55);
+}
 .btn-primary:hover{background:var(--accent-hover);border-color:var(--accent-hover)}
-.btn-sm{height:29px;padding:0 11px;font-size:12px;border-radius:7px}
-.btn-rect{border-radius:8px}
+.btn-sm{height:29px;padding:0 12px;font-size:12px;border-radius:var(--r-pill)}
+.btn-rect{border-radius:9px}
 .btn-danger{color:var(--err)}
 .btn-danger:hover{background:var(--err-soft);border-color:var(--err)}
 
-.content{flex:1;overflow-y:auto;padding:20px 28px 40px}
+.content{position:relative;z-index:2;flex:1;overflow-y:auto;padding:20px 26px 40px}
 .view{display:none;max-width:1360px;margin:0 auto}
 .view.active{display:block}
 
-/* Panels & Sections */
+/* Translucent Glass Panels floating cleanly over ASCII Routing Grid */
 .panel{
-  background:color-mix(in srgb,var(--surface) 92%,transparent);
-  backdrop-filter:blur(8px);
+  background:color-mix(in srgb,var(--surface) 88%,transparent);
+  backdrop-filter:blur(10px);
   border:1px solid var(--border);border-radius:var(--r-lg);
   padding:18px 20px;margin-bottom:16px;box-shadow:var(--shadow-sm);
 }
@@ -467,38 +515,45 @@ table.tbl td.mono{font-family:var(--font);font-size:12.5px;font-weight:500;font-
 </head>
 <body>
 <div class="app">
-  <!-- TOP COMMAND NAVIGATION BAR (Unique @AlStack Full-Width Studio Shell) -->
-  <header class="studio-nav">
-    <div class="brand" onclick="switchView('providers')">
+  <!-- LEFT SIDEBAR RAIL (Glyph-Dark Edition) -->
+  <aside class="rail">
+    <div class="rail-head" onclick="switchView('providers')">
       <div class="brand-mark">iR</div>
-      <div class="brand-name">iishkoRouter</div>
-      <span class="brand-ver">v3.6</span>
+      <div style="min-width:0">
+        <div class="brand-name">iishkoRouter</div>
+        <div class="brand-ver">v3.7 · 1-Click Studio</div>
+      </div>
     </div>
 
-    <nav class="top-nav">
+    <div class="rail-scroll">
       <button class="nav-item active" data-view="providers" onclick="switchView('providers')">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="6" rx="2"/><rect x="3" y="14" width="18" height="6" rx="2"/><circle cx="7" cy="7" r="1" fill="currentColor"/><circle cx="7" cy="17" r="1" fill="currentColor"/></svg>
         <span data-i18n="nav_providers">Провайдеры</span>
         <span class="nav-badge" id="navProvCount">312</span>
       </button>
-      <button class="nav-item" data-view="lab" onclick="openTool('hub')">
+      <button class="nav-item" data-view="lab" data-tool="configs" onclick="openTool('configs')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 17l6-6-6-6M12 19h8"/></svg>
+        <span>Автоконфиг 1-клик</span>
+        <span class="nav-badge">16</span>
+      </button>
+      <button class="nav-item" data-view="lab" data-tool="hub" onclick="openTool('hub')">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
         <span>Инструменты</span>
         <span class="nav-badge">25</span>
       </button>
-      <button class="nav-item" data-view="catalog" onclick="switchView('catalog')">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
-        <span data-i18n="nav_catalog">Каталог</span>
-        <span class="nav-badge" id="navCatCount">4 491</span>
-      </button>
       <button class="nav-item" data-view="routing" onclick="switchView('routing')">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M8 7.5 11 16M16 7.5 13 16"/></svg>
-        <span data-i18n="nav_routing">Комбо</span>
+        <span data-i18n="nav_routing">Комбо и Роутинг</span>
         <span class="nav-badge" id="navComboCount">9</span>
+      </button>
+      <button class="nav-item" data-view="catalog" onclick="switchView('catalog')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
+        <span data-i18n="nav_catalog">Каталог API</span>
+        <span class="nav-badge" id="navCatCount">4 491</span>
       </button>
       <button class="nav-item" data-view="pack" onclick="switchView('pack')">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
-        <span data-i18n="nav_pack">Пак</span>
+        <span data-i18n="nav_pack">Пак 2027</span>
         <span class="nav-badge" id="navPackProg">0/7</span>
       </button>
       <button class="nav-item" data-view="uncensored" onclick="switchView('uncensored')">
@@ -507,78 +562,101 @@ table.tbl td.mono{font-family:var(--font);font-size:12.5px;font-weight:500;font-
       </button>
       <button class="nav-item" data-view="overview" onclick="switchView('overview')">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
-        <span data-i18n="nav_overview">Обзор</span>
+        <span data-i18n="nav_overview">Обзор и Ключи</span>
         <span class="nav-badge" id="navKeyBadge">3</span>
       </button>
+
+      <div class="rail-sec"><span>ИНСТРУМЕНТЫ</span><span>25</span></div>
+      <button class="nav-item" data-view="lab" data-tool="authprobe" onclick="openTool('authprobe')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l7 4v5c0 5-3.5 8.5-7 9.5-3.5-1-7-4.5-7-9.5V7l7-4z"/><path d="m9 12 2 2 4-4"/></svg>
+        <span>Forensic Чекер 7L</span>
+      </button>
+      <button class="nav-item" data-view="lab" data-tool="bulkkeys" onclick="openTool('bulkkeys')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="7.5" cy="15.5" r="4.5"/><path d="m11 12 9-9M17 6l3 3M14 9l3 3"/></svg>
+        <span>Чекер 30 ключей</span>
+      </button>
+      <button class="nav-item" data-view="lab" data-tool="tokencalc" onclick="openTool('tokencalc')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+        <span>Токены и Цены $0</span>
+      </button>
+      <button class="nav-item" data-view="lab" data-tool="translator" onclick="openTool('translator')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 7h10l-3-3M17 17H7l3 3"/></svg>
+        <span>Транслятор 4x</span>
+      </button>
+      <button class="nav-item" data-view="lab" data-tool="guardrails" onclick="openTool('guardrails')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="11" width="16" height="9" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+        <span>Guardrails PII</span>
+      </button>
+      <button class="nav-item" data-view="lab" data-tool="loadtest" onclick="openTool('loadtest')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+        <span>Стресс RPM / 429</span>
+      </button>
       <button class="nav-item" data-view="settings" onclick="switchView('settings')">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 17l6-6-6-6M12 19h8"/></svg>
-        <span>CLI &amp; ACL</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        <span>Настройки и ACL</span>
       </button>
-    </nav>
-
-    <div class="top-right">
-      <button class="cmd-trigger" onclick="openCmd()">
-        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-        <span class="kbd">Ctrl K</span>
-      </button>
-      <select class="lang-sel" id="langSel" aria-label="Language" onchange="setLang(this.value)">
-        <option value="ru">RU</option>
-        <option value="en">EN</option>
-        <option value="uk">UK</option>
-        <option value="zh">中文</option>
-        <option value="es">ES</option>
-        <option value="de">DE</option>
-        <option value="fr">FR</option>
-        <option value="ja">日本語</option>
-        <option value="ko">한국어</option>
-        <option value="pt">PT</option>
-      </select>
-      <button class="ico-btn" onclick="toggleTheme()" title="Светлая / тёмная тема" aria-label="Сменить тему">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg>
-      </button>
-      <button class="btn btn-primary" onclick="openQuickAdd()" data-i18n="btn_add">+ Подключить</button>
     </div>
-  </header>
 
-  <!-- SLIM LIVE GATEWAY TELEMETRY RIBBON -->
-  <div class="status-strip">
-    <div class="status-left">
-      <span class="sys-pill"><span class="dot-ok" id="sysDot"></span><span id="sysState">gateway · healthy</span></span>
-      <span class="status-sep">|</span>
-      <span id="sysReadyTxt">8 / 312 активно</span>
-      <span class="status-sep">|</span>
-      <span class="mono" style="font-size:11px;color:var(--text-3)">127.0.0.1:20128</span>
-    </div>
-    <div class="status-right">
-      <a class="status-link" href="https://t.me/iishkoai" target="_blank" rel="noopener"><b>@iishkoai</b> · <span data-i18n="bot_free">все модели бесплатно в TG</span> ↗</a>
-      <span class="status-sep">·</span>
-      <a class="status-link" href="https://t.me/Iishkorouterbot" target="_blank" rel="noopener">@Iishkorouterbot ↗</a>
-      <span class="status-sep">·</span>
-      <a class="status-link" href="https://t.me/AlStack" target="_blank" rel="noopener"><b>@AlStack</b> ↗</a>
-    </div>
-  </div>
-
-  <!-- MAIN WORKSPACE -->
-  <div class="main">
-    <main class="content">
-      <div class="page-banner">
-        <div class="top-left">
-          <div class="top-ico" id="topIco">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="6" rx="2"/><rect x="3" y="14" width="18" height="6" rx="2"/></svg>
-          </div>
-          <div style="min-width:0">
-            <div class="top-title" id="topTitle">Провайдеры и эндпоинты</div>
-            <div class="top-sub" id="topSub">312 бесплатных шлюзов, 24 Web-Cookie сессии и флагманы 2027 в 1 клик</div>
-          </div>
+    <div class="rail-foot">
+      <div class="sys-pill"><span class="dot-ok" id="sysDot"></span><span id="sysState">gateway · healthy</span></div>
+      <div class="sys-box">
+        <div style="min-width:0">
+          <div class="sys-k">PROVIDERS</div>
+          <div class="sys-v" id="sysReadyTxt">8 / 312 активно</div>
         </div>
-        <div style="display:flex;align-items:center;gap:6px;flex-shrink:0">
-          <button class="btn btn-sm" onclick="openTool('authprobe')">Чекер 6L</button>
-          <button class="btn btn-sm" onclick="openTool('bulkkeys')">Ключи 30x</button>
-          <button class="btn btn-sm" onclick="openTool('tokencalc')">Токены и $</button>
-          <button class="btn btn-sm" onclick="openTool('loadtest')">Стресс RPM</button>
-          <button class="btn btn-sm" onclick="openTool('hub')">Все 25 →</button>
+        <div class="sys-ring" title="127.0.0.1:20128"></div>
+      </div>
+      <div class="rail-links">
+        <a href="https://t.me/iishkoai" target="_blank" rel="noopener"><b>@iishkoai</b></a>
+        <span>·</span>
+        <a href="https://t.me/Iishkorouterbot" target="_blank" rel="noopener">@Iishkorouterbot</a>
+        <span>·</span>
+        <a href="https://t.me/AlStack" target="_blank" rel="noopener">@AlStack</a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN WORKSPACE WITH ANIMATED ASCII ROUTING BACKGROUND -->
+  <div class="main">
+    <canvas id="routingCanvas" aria-hidden="true"></canvas>
+
+    <header class="topbar">
+      <div class="top-left">
+        <div class="top-ico" id="topIco">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="6" rx="2"/><rect x="3" y="14" width="18" height="6" rx="2"/></svg>
+        </div>
+        <div style="min-width:0">
+          <div class="top-title" id="topTitle">Провайдеры и эндпоинты</div>
+          <div class="top-sub" id="topSub">312 бесплатных шлюзов, 24 Web-Cookie сессии и флагманы 2027 в 1 клик</div>
         </div>
       </div>
+      <div class="top-right">
+        <button class="cmd-trigger" onclick="openCmd()" title="Быстрый поиск (Ctrl+K)">
+          <svg width="13.5" height="13.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <span>Search</span>
+          <span class="kbd">Ctrl K</span>
+        </button>
+        <select class="lang-sel" id="langSel" aria-label="Language" onchange="setLang(this.value)" style="height:34px;border-radius:999px;padding:0 10px">
+          <option value="ru">RU</option>
+          <option value="en">EN</option>
+          <option value="uk">UK</option>
+          <option value="zh">中文</option>
+          <option value="es">ES</option>
+          <option value="de">DE</option>
+          <option value="fr">FR</option>
+          <option value="ja">日本語</option>
+          <option value="ko">한국어</option>
+          <option value="pt">PT</option>
+        </select>
+        <button class="ico-btn" onclick="toggleTheme()" title="Светлая / тёмная тема" aria-label="Сменить тему">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg>
+        </button>
+        <button class="btn btn-primary" onclick="openQuickAdd()" data-i18n="btn_add">+ Подключить</button>
+      </div>
+    </header>
+
+    <main class="content">
+      <div id="bannerQuickTools" style="display:none"></div>
       <!-- VIEW 1: PROVIDERS (DEFAULT — iconic 4-column real-logo tile grid) -->
       <section class="view active" id="view-providers">
         <div class="toolbar">
@@ -856,33 +934,13 @@ table.tbl td.mono{font-family:var(--font);font-size:12.5px;font-weight:500;font-
 
       <!-- VIEW 5B: POWER TOOLS STUDIO (25 Built-In Production Gateway Tools) -->
       <section class="view" id="view-lab">
-        <div class="subtabs" style="gap:6px">
-          <button class="subtab active" data-lab="hub" onclick="switchLab('hub')" style="font-weight:700">Все 25 инструментов</button>
-          <button class="subtab" data-lab="authprobe" onclick="switchLab('authprobe')">Чекер 6L</button>
-          <button class="subtab" data-lab="bulkkeys" onclick="switchLab('bulkkeys')">Ключи 30x</button>
-          <button class="subtab" data-lab="arena" onclick="switchLab('arena')">Арена $0</button>
-          <button class="subtab" data-lab="eval" onclick="switchLab('eval')">Eval QA</button>
-          <button class="subtab" data-lab="tokencalc" onclick="switchLab('tokencalc')">Токены и $</button>
-          <button class="subtab" data-lab="jsonschema" onclick="switchLab('jsonschema')">JSON Schema</button>
-          <button class="subtab" data-lab="toollab" onclick="switchLab('toollab')">Tool-Calls</button>
-          <button class="subtab" data-lab="embeddings" onclick="switchLab('embeddings')">RAG Cosine</button>
-          <button class="subtab" data-lab="loadtest" onclick="switchLab('loadtest')">Стресс RPM</button>
-          <button class="subtab" data-lab="promptdiff" onclick="switchLab('promptdiff')">A/B Diff</button>
-          <button class="subtab" data-lab="translator" onclick="switchLab('translator')">Транслятор 4x</button>
-          <button class="subtab" data-lab="guardrails" onclick="switchLab('guardrails')">Guardrails PII</button>
-          <button class="subtab" data-lab="promptpolicy" onclick="switchLab('promptpolicy')">Промпт/Thinking</button>
-          <button class="subtab" data-lab="telemetry" onclick="switchLab('telemetry')">Логи p50/p95</button>
-          <button class="subtab" data-lab="inspector" onclick="switchLab('inspector')">Инспектор</button>
-          <button class="subtab" data-lab="rotation" onclick="switchLab('rotation')">Ротация 7x</button>
-          <button class="subtab" data-lab="configs" onclick="switchLab('configs')">12 IDE &amp; MCP</button>
-          <button class="subtab" data-lab="playground" onclick="switchLab('playground')">Playground</button>
-          <button class="subtab" data-lab="benchmark" onclick="switchLab('benchmark')">Бенчмарк</button>
-          <button class="subtab" data-lab="quotas" onclick="switchLab('quotas')">Квоты и Кэш</button>
-          <button class="subtab" data-lab="prompts" onclick="switchLab('prompts')">Промпты</button>
-          <button class="subtab" data-lab="tokenlab" onclick="switchLab('tokenlab')">RTK Lab</button>
-          <button class="subtab" data-lab="prober" onclick="switchLab('prober')">Prober</button>
-          <button class="subtab" data-lab="webhooks" onclick="switchLab('webhooks')">Вебхуки</button>
-          <button class="subtab" data-lab="prod" onclick="switchLab('prod')">Прод</button>
+        <div id="labToolBar" class="lab-bar" style="display:none">
+          <div class="lab-bar-left">
+            <button class="btn btn-sm" onclick="switchLab('hub')" style="height:28px">← Все 25 инструментов</button>
+            <span class="status-sep">|</span>
+            <div id="labPeerStrip" style="display:flex;align-items:center;gap:4px;flex-wrap:wrap"></div>
+          </div>
+          <select class="select" id="labQuickJump" style="height:28px;font-size:12px;border-radius:7px;max-width:240px" onchange="if(this.value)switchLab(this.value)"></select>
         </div>
 
         <!-- LAB 0: 25-TOOL CONTROL CENTER HUB -->
@@ -1037,8 +1095,8 @@ table.tbl td.mono{font-family:var(--font);font-size:12.5px;font-weight:500;font-
               </div>
               <div class="codebox" id="metricsBox" style="max-height:220px;overflow-y:auto">Загрузка /metrics…</div>
               <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">
-                <button class="btn btn-sm" onclick="copyExportFormat('omniroute')">Export OmniRoute JSON</button>
-                <button class="btn btn-sm" onclick="copyExportFormat('9router')">Export 9Router JSON</button>
+                <button class="btn btn-sm" onclick="copyExportFormat('nodes')">Export Nodes JSON</button>
+                <button class="btn btn-sm" onclick="copyExportFormat('pool')">Export Pool JSON</button>
               </div>
             </div>
           </div>
@@ -1090,7 +1148,7 @@ ERROR 2027-01-01 upstream 429 rate limit -> failover to kilo-ai-gateway (200 OK)
         <!-- LAB 8: PRODUCTION DIAGNOSTICS & LIVE HEALTH SWEEP -->
         <div id="lab-prod" class="lab-pane" style="display:none">
           <div class="kpi-strip" style="grid-template-columns:repeat(4,minmax(0,1fr))">
-            <div class="kpi-card"><div class="kpi-k">Версия / Uptime</div><div class="kpi-v c-ok" id="pdVer">v3.6</div><div class="kpi-sub" id="pdUp">0s · HTTP pool 120</div></div>
+            <div class="kpi-card"><div class="kpi-k">Версия / Uptime</div><div class="kpi-v c-ok" id="pdVer">v3.7</div><div class="kpi-sub" id="pdUp">0s · HTTP pool 120</div></div>
             <div class="kpi-card"><div class="kpi-k">Память RSS</div><div class="kpi-v c-blue" id="pdMem">—</div><div class="kpi-sub" id="pdWal">SQLite WAL</div></div>
             <div class="kpi-card"><div class="kpi-k">Живых Keyless $0</div><div class="kpi-v c-ok" id="pdKeyless">8</div><div class="kpi-sub">100% проверены 200 OK</div></div>
             <div class="kpi-card"><div class="kpi-k">База + Blood</div><div class="kpi-v" id="pdCat">4 491</div><div class="kpi-sub" id="pdStack">Docker · systemd · Blood</div></div>
@@ -1115,21 +1173,21 @@ ERROR 2027-01-01 upstream 429 rate limit -> failover to kilo-ai-gateway (200 OK)
           </div>
         </div>
 
-        <!-- LAB 9: 6-LAYER MODEL AUTHENTICITY / SPOOF & CROSS-MODEL FRAUD CHECKER -->
+        <!-- LAB 9: 7-LAYER FORENSIC AUTHENTICITY / SPOOF & CROSS-MODEL FRAUD CHECKER -->
         <div id="lab-authprobe" class="lab-pane" style="display:none">
           <div class="tile-grid-2">
             <div class="panel" style="margin:0">
               <div class="panel-head" style="margin-bottom:10px">
                 <div>
-                  <div class="panel-title">Чекер оригинальности API (6-Layer Probe)</div>
-                  <div class="panel-sub">Model ID · Identity · Tokenizer Fingerprint · Math 55 · System/Injection · tok/s Telemetry</div>
+                  <div class="panel-title">Чекер оригинальности API (7-Layer Forensic Probe)</div>
+                  <div class="panel-sub">OpenAI + Anthropic · /models &amp; Headers · Wrapper Bloat · BPE Delta · Native Tools · Closure 67 · System Canary</div>
                 </div>
                 <button class="btn btn-sm" id="apBatchBtn" onclick="runAuthBatch()">Пакетно (4)</button>
               </div>
               <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px">
-                <button class="btn btn-sm" onclick="presetAuthProbe('free-ai-api')">free-ai-api ($0)</button>
                 <button class="btn btn-sm" onclick="presetAuthProbe('kilo-ai-gateway')">kilo-ai-gateway ($0)</button>
-                <button class="btn btn-sm" onclick="presetAuthProbe('derouter')">derouter TEE ($0)</button>
+                <button class="btn btn-sm" onclick="presetAuthProbe('vireonix')">vireonix ($0)</button>
+                <button class="btn btn-sm" onclick="presetAuthProbe('flm-stonechat')">flm-stonechat ($0)</button>
                 <button class="btn btn-sm" onclick="presetAuthProbe('')">Свой URL / зеркало</button>
               </div>
               <div class="field">
@@ -1139,7 +1197,7 @@ ERROR 2027-01-01 upstream 429 rate limit -> failover to kilo-ai-gateway (200 OK)
                 </select>
               </div>
               <div class="field">
-                <label>Base URL (OpenAI-совместимый)</label>
+                <label>Base URL (OpenAI /v1 или Anthropic /v1/messages)</label>
                 <input class="input mono" id="apBase" placeholder="https://api.example.com/v1">
               </div>
               <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
@@ -1147,15 +1205,15 @@ ERROR 2027-01-01 upstream 429 rate limit -> failover to kilo-ai-gateway (200 OK)
                 <div class="field"><label>API Key (опционально)</label><input class="input mono" id="apKey" type="password" placeholder="sk-…"></div>
               </div>
               <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:4px">
-                <span style="font-size:11.5px;color:var(--text-3)">3 контрольных запроса при temperature=0</span>
-                <button class="btn btn-primary" id="apRunBtn" onclick="runAuthProbe()">Проверить 6 слоёв</button>
+                <span style="font-size:11.5px;color:var(--text-3)">5–6 forensic-запросов при temperature=0 (OpenAI + Anthropic)</span>
+                <button class="btn btn-primary" id="apRunBtn" onclick="runAuthProbe()">Проверить 7 слоёв</button>
               </div>
             </div>
 
             <div class="panel" style="margin:0">
               <div class="panel-head" style="margin-bottom:10px">
                 <div>
-                  <div class="panel-title">Вердикт и 6-слойный forensic-аудит</div>
+                  <div class="panel-title">Вердикт и 7-слойный forensic-аудит</div>
                   <div class="panel-sub" id="apMeta">Выберите провайдера или вставьте URL зеркала слева</div>
                 </div>
                 <button class="btn btn-sm btn-danger" id="apQuarBtn" style="display:none" onclick="toggleLastQuarantine()">В карантин</button>
@@ -1163,8 +1221,8 @@ ERROR 2027-01-01 upstream 429 rate limit -> failover to kilo-ai-gateway (200 OK)
               <div id="apResultBox">
                 <div class="verdict-box">
                   <div>
-                    <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--text-3)">Готов к 6-слойному аудиту</div>
-                    <div style="font-size:12.5px;color:var(--text-2);margin-top:4px">Ловит: подмену ID · утечку вендора · скрытый system prompt по prompt_tokens · логику (55 / strawberry=3) · сброс system-роли · реальные tok/s.</div>
+                    <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--text-3)">Готов к 7-слойному forensic-аудиту</div>
+                    <div style="font-size:12.5px;color:var(--text-2);margin-top:4px">Проверяет: /models + Wire ID &amp; fingerprint · скрытую прокладку (Wrapper Bloat) · калиброванный BPE-токенайзер · нативные tool_calls · Python closure trace (67 vs 61) · System Canary &amp; утечку вендора · аномалии tok/s.</div>
                   </div>
                 </div>
               </div>
@@ -1184,7 +1242,7 @@ ERROR 2027-01-01 upstream 429 rate limit -> failover to kilo-ai-gateway (200 OK)
                 <input class="input mono" id="frModB" value="claude-haiku-5-6" placeholder="Model B (дешёвая)">
                 <button class="btn btn-primary btn-rect" id="frBtn" onclick="runCrossFraud()">Сравнить A vs B</button>
               </div>
-              <div id="frOut" style="font-size:12px;color:var(--text-2)">Использует Base URL и ключ из формы выше. Сравнивает `returned_model`, `prompt_tokens` и совпадение ответов.</div>
+              <div id="frOut" style="font-size:12px;color:var(--text-2)">Использует Base URL и ключ из формы выше. Сравнивает <code>returned_model</code>, <code>prompt_tokens</code> и совпадение ответов.</div>
             </div>
 
             <div class="panel" style="margin:0">
@@ -1306,9 +1364,9 @@ ERROR 2027-01-01 upstream 429 rate limit -> failover to kilo-ai-gateway (200 OK)
               <button class="btn btn-primary" id="arRunBtn" onclick="runArenaBattle()">Запустить баттл</button>
             </div>
             <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:10px">
-              <input class="input mono" id="arT1" value="free-ai-api/auto-coding" placeholder="Target 1 (provider/model)">
-              <input class="input mono" id="arT2" value="kilo-ai-gateway/kilo-auto/free" placeholder="Target 2 (provider/model)">
-              <input class="input mono" id="arT3" value="apisfreellm/free-ai" placeholder="Target 3 (optional)">
+              <input class="input mono" id="arT1" value="kilo-ai-gateway/kilo-auto/free" placeholder="Target 1 (provider/model)">
+              <input class="input mono" id="arT2" value="vireonix/auto" placeholder="Target 2 (provider/model)">
+              <input class="input mono" id="arT3" value="flm-stonechat/auto" placeholder="Target 3 (optional)">
             </div>
             <textarea class="textarea" id="arPrompt" style="min-height:66px;margin-bottom:14px">Напиши в 3 коротких пунктах, как избежать HTTP 429 в мультипровайдерном AI-шлюзе.</textarea>
             <div class="tile-grid-3" id="arGrid">
@@ -1372,10 +1430,10 @@ ERROR 2027-01-01 upstream 429 rate limit -> failover to kilo-ai-gateway (200 OK)
               </div>
               <div style="display:flex;gap:8px;margin-bottom:10px">
                 <select class="select" id="repTarget" style="flex:1;border-radius:var(--r-md)">
-                  <option value="auto/keyless">auto/keyless ($0)</option>
-                  <option value="free-ai-api/auto-coding">free-ai-api / auto-coding</option>
+                  <option value="auto/keyless">auto/keyless (живые $0)</option>
                   <option value="kilo-ai-gateway/kilo-auto/free">kilo-ai-gateway / kilo-auto/free</option>
-                  <option value="derouter/coder3101/gemma-4-31B-it-heretic-TEE">derouter / Gemma 4 31B Heretic TEE</option>
+                  <option value="vireonix/auto">vireonix / auto ($0)</option>
+                  <option value="flm-stonechat/auto">flm-stonechat / auto ($0)</option>
                   <option value="auto/coding">auto/coding</option>
                 </select>
                 <button class="btn btn-primary btn-rect" id="repBtn" onclick="runInspectorReplay()">Replay</button>
@@ -1386,24 +1444,52 @@ ERROR 2027-01-01 upstream 429 rate limit -> failover to kilo-ai-gateway (200 OK)
           </div>
         </div>
 
-        <!-- LAB 14: 12-ECOSYSTEM IDE/CLI CONFIG HUB & MCP INSPECTOR -->
+        <!-- LAB 14: 16-TOOL 1-CLICK AUTO-CONFIG HUB & MCP INSPECTOR -->
         <div id="lab-configs" class="lab-pane" style="display:none">
           <div class="panel" style="margin-bottom:14px">
-            <div class="panel-head" style="margin-bottom:12px">
+            <div class="panel-head" style="margin-bottom:12px;align-items:center">
               <div>
-                <div class="panel-title">Генератор конфигов (12 IDE, CLI и SDK в 1 клик)</div>
-                <div class="panel-sub">Готовые рабочие конфиги для Claude Code, Cursor, Cline, OpenCode, Codex, Aider, Continue, Zed, Open WebUI, n8n, Python и MCP</div>
+                <div class="panel-title">Автоконфиг 16 IDE, CLI и Агентов в 1 клик</div>
+                <div class="panel-sub" id="cfgStatusLine">Сам находит установленные IDE/CLI на ПК, прописывает локальный шлюз и делает резервную копию .iishko.bak</div>
               </div>
-              <div style="display:flex;gap:8px;align-items:center">
+              <div style="display:flex;gap:7px;align-items:center;flex-wrap:wrap">
                 <select class="select" id="cfgModelSel" style="height:32px;border-radius:var(--r-md)" onchange="loadConfigSnippets()">
-                  <option value="auto/coding">auto/coding</option>
-                  <option value="auto/smart">auto/smart</option>
-                  <option value="auto/keyless">auto/keyless ($0)</option>
-                  <option value="auto/uncensored">auto/uncensored</option>
+                  <option value="auto/coding">auto/coding (Кодинг)</option>
+                  <option value="auto/smart">auto/smart (Флагманы)</option>
+                  <option value="auto/keyless">auto/keyless ($0 без ключа)</option>
+                  <option value="auto/uncensored">auto/uncensored (Без цензуры)</option>
                 </select>
-                <button class="btn btn-sm" onclick="runMcpInspect()">Инспектор /mcp</button>
+                <button class="btn btn-primary" id="cfgApplyAllBtn" onclick="applyAllCli('detected')">Настроить найденное (1 клик)</button>
+                <button class="btn btn-sm" onclick="smokeTestConfig()" id="cfgSmokeBtn">Проверить связь</button>
+                <button class="btn btn-sm" onclick="restoreAllCli()">Откатить всё</button>
+                <button class="btn btn-sm" onclick="runMcpInspect()">/mcp</button>
               </div>
             </div>
+
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 12px;border-radius:var(--r-md);background:var(--surface-2);border:1px solid var(--border);margin-bottom:14px">
+              <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+                <span style="font-size:11.5px;font-weight:600;color:var(--text-3);margin-right:4px">Быстро скопировать:</span>
+                <button class="btn btn-sm" onclick="copyOneLiner('unix')">Linux / macOS</button>
+                <button class="btn btn-sm" onclick="copyOneLiner('powershell')">Windows PowerShell</button>
+                <button class="btn btn-sm" onclick="copyOneLiner('cursor')">Cursor Base URL</button>
+                <button class="btn btn-sm" onclick="copyOneLiner('python')">Python SDK</button>
+                <button class="btn btn-sm" onclick="copyText(location.origin+'/mcp','MCP URL скопирован')">MCP URL</button>
+              </div>
+              <span class="mono" id="cfgSmokeRes" style="font-size:11.5px;color:var(--text-3)">http://127.0.0.1:20128/v1</span>
+            </div>
+
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px">
+              <div style="display:flex;gap:6px;flex-wrap:wrap" id="cfgCatBar">
+                <button class="btn btn-sm btn-primary" data-ccat="all" onclick="setCfgCat('all')">Все (16)</button>
+                <button class="btn btn-sm" data-ccat="detected" onclick="setCfgCat('detected')">Найдено на ПК</button>
+                <button class="btn btn-sm" data-ccat="ide" onclick="setCfgCat('ide')">IDE и Редакторы</button>
+                <button class="btn btn-sm" data-ccat="cli" onclick="setCfgCat('cli')">CLI-агенты</button>
+                <button class="btn btn-sm" data-ccat="agent" onclick="setCfgCat('agent')">AI-агенты</button>
+                <button class="btn btn-sm" data-ccat="shell" onclick="setCfgCat('shell')">Shell / .env / MCP</button>
+              </div>
+              <span style="font-size:11.5px;color:var(--text-3)">Все правки безопасны — создаётся <code>.iishko.bak</code></span>
+            </div>
+
             <div class="tile-grid-3" id="cfgGrid"></div>
           </div>
 
@@ -1442,7 +1528,7 @@ ERROR 2027-01-01 upstream 429 rate limit -> failover to kilo-ai-gateway (200 OK)
                   <option value="openai">В: OpenAI Chat Completions</option>
                 </select>
               </div>
-              <textarea class="textarea mono" id="trInput" style="min-height:230px;font-size:11.5px">{
+              <textarea class="textarea mono" id="trInput" style="min-height:295px;font-size:11.5px">{
   "model": "claude-opus-5-6",
   "reasoning_effort": "high",
   "max_tokens": 1024,
@@ -1466,8 +1552,8 @@ ERROR 2027-01-01 upstream 429 rate limit -> failover to kilo-ai-gateway (200 OK)
                   <button class="btn btn-sm btn-primary" onclick="copyText(window._trCurl||'','cURL скопирован')">Copy cURL</button>
                 </div>
               </div>
-              <div id="trNotes" style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px"></div>
-              <div class="codebox" id="trOutJson" style="min-height:215px;max-height:290px;overflow-y:auto;white-space:pre-wrap;font-size:11.5px">// Нажмите «Перевести» для конвертации JSON</div>
+              <div id="trNotes" style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px"></div>
+              <div class="codebox" id="trOutJson" style="min-height:280px;max-height:420px;overflow-y:auto;white-space:pre-wrap;font-size:11.5px">// Нажмите «Перевести» для конвертации JSON</div>
             </div>
           </div>
         </div>
@@ -1649,8 +1735,9 @@ ERROR 2027-01-01 upstream 429 rate limit -> failover to kilo-ai-gateway (200 OK)
 gsk_...
 nvapi-...
 AIza...
-https://api.free.ai/v1 | keyless">https://api.free.ai/v1 | keyless
-https://api.kilo.ai/api/gateway | keyless</textarea>
+https://api.kilo.ai/api/gateway | keyless">https://api.kilo.ai/api/gateway | keyless
+https://vireonix.ai/v1 | keyless
+https://flm.stonech.at/v1 | keyless</textarea>
               <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">
                 <button class="btn btn-primary" id="bkCheckBtn" onclick="runBulkKeyCheck(false)">Проверить все ключи</button>
                 <button class="btn" onclick="runBulkKeyCheck(true)">Проверить + Импорт живых в роутер</button>
@@ -1679,7 +1766,7 @@ https://api.kilo.ai/api/gateway | keyless</textarea>
                 <button class="btn btn-primary" id="jsRunBtn" onclick="runJsonSchemaLab()">Тест модели</button>
               </div>
               <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px">
-                <input class="input mono" id="jsTarget" value="free-ai-api/auto-coding" placeholder="provider/model">
+                <input class="input mono" id="jsTarget" value="kilo-ai-gateway/kilo-auto/free" placeholder="provider/model">
                 <input class="input" id="jsPrompt" value="Return a JSON profile for a senior Rust developer named Alex, age 29, with 3 skills.">
               </div>
               <div class="field">
@@ -1724,7 +1811,7 @@ https://api.kilo.ai/api/gateway | keyless</textarea>
               <div class="field" style="margin-top:8px">
                 <label>Чанки / документы (по 1 на строку)</label>
                 <textarea class="textarea" id="embDocs" style="min-height:175px">Автоматическая ротация ключей, circuit breaker и автодобой на keyless-пул спасают шлюз от ошибок HTTP 429.
-6-слойный чекер оригинальности выявляет подмену моделей и скрытый system-prompt у недобросовестных реселлеров.
+7-слойный forensic-чекер оригинальности выявляет подмену моделей, wrapper bloat и скрытый system-prompt у реселлеров.
 Установка Docker Compose и настройка локальной Ollama на видеокарте NVIDIA RTX 4090.
 Генерация картинок через FLUX и удаление фона без привязки банковской карты.</textarea>
               </div>
@@ -1750,7 +1837,7 @@ https://api.kilo.ai/api/gateway | keyless</textarea>
                 <button class="btn btn-primary" id="tlRunBtn" onclick="runToolCallingLab()">Тест Tool-Calls</button>
               </div>
               <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px">
-                <input class="input mono" id="tlTarget" value="free-ai-api/auto-coding">
+                <input class="input mono" id="tlTarget" value="kilo-ai-gateway/kilo-auto/free">
                 <input class="input" id="tlPrompt" value="Check the current weather in Kyiv in Celsius.">
               </div>
               <textarea class="textarea mono" id="tlTools" style="min-height:170px;font-size:11.5px">[
@@ -1809,7 +1896,7 @@ https://api.kilo.ai/api/gateway | keyless</textarea>
               <button class="btn btn-primary" id="pdRunBtn" onclick="runPromptDiff()">Сравнить A vs B</button>
             </div>
             <div style="display:grid;grid-template-columns:1fr 2fr;gap:8px;margin-bottom:8px">
-              <input class="input mono" id="pdTarget" value="free-ai-api/auto-coding">
+              <input class="input mono" id="pdTarget" value="kilo-ai-gateway/kilo-auto/free">
               <input class="input" id="pdUser" value="Объясни, зачем AI-шлюзу нужен circuit breaker при работе с бесплатными API.">
             </div>
             <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
@@ -1825,9 +1912,17 @@ https://api.kilo.ai/api/gateway | keyless</textarea>
       <section class="view" id="view-settings">
         <div class="tile-grid-2">
           <div class="panel" style="margin:0">
-            <div class="panel-title">CLI-агенты в 1 клик</div>
-            <div class="panel-sub" style="margin-bottom:12px">Запись конфига с резервной копией .iishko.bak и мгновенным откатом</div>
-            <div id="cliList"></div>
+            <div class="panel-head" style="margin-bottom:10px">
+              <div>
+                <div class="panel-title">Автоконфиг 16 IDE и CLI в 1 клик</div>
+                <div class="panel-sub" id="cliMetaSub">Безопасная запись с бэкапом .iishko.bak и мгновенным откатом</div>
+              </div>
+              <div style="display:flex;gap:6px;flex-wrap:wrap">
+                <button class="btn btn-sm btn-primary" onclick="applyAllCli('detected')">Настроить найденное</button>
+                <button class="btn btn-sm" onclick="openTool('configs')">Все 16 →</button>
+              </div>
+            </div>
+            <div id="cliList" style="max-height:420px;overflow-y:auto"></div>
           </div>
           <div class="panel" style="margin:0">
             <div class="panel-title">Token Saver и Защита</div>
@@ -2148,8 +2243,8 @@ const I18N = {
     v_pack:['Пак для работы','Сборка бесплатного стека под Claude Opus 5.6, GPT-6.3 Astra, Gemini 4 и DeepSeek V4.1'],
     v_uncensored:['Модели без цензуры','Прямой пул auto/uncensored: Venice 1.2, DeepSeek V4.1 Raw, GLM-5.4 Heretic, Hermes 4 405B'],
     v_routing:['Комбо, Smart Routing и Swarm','9 каскадов с бюджетами, 5-стадийный Swarm, мониторинг здоровья и A/B-тест'],
-    v_lab:['Инструменты и Studio (25)','Чекер 6L, Ключи 30x, Арена $0, Eval QA, Токены/$, JSON Schema, Tool-Calls, RAG Cosine, Стресс RPM, A/B Diff, Транслятор 4x и др.'],
-    v_settings:['CLI, Token Saver и ACL','Подключение Claude Code / Codex / OpenCode в 1 клик, RTK, туннель и MCP']
+    v_lab:['Инструменты и Studio (25)','Forensic Чекер 7L, Автоконфиг 16 IDE, Ключи 30x, Арена $0, Eval QA, Токены/$, JSON Schema, Tool-Calls, RAG Cosine, Стресс RPM и Транслятор 4x'],
+    v_settings:['CLI, Token Saver и ACL','Автоподключение 16 IDE / CLI в 1 клик с .iishko.bak, RTK-сжатие, туннель и MCP']
   },
   en: {
     nav_overview:'Overview', nav_providers:'Providers', nav_catalog:'Catalog', nav_routing:'Combos',
@@ -2344,6 +2439,8 @@ function switchView(v){
   const vm=t('v_'+v);
   document.getElementById('topTitle').textContent=Array.isArray(vm)?vm[0]:'iishkoRouter';
   document.getElementById('topSub').textContent=Array.isArray(vm)?vm[1]:'';
+  const bq=document.getElementById('bannerQuickTools');
+  if(bq)bq.style.display=v==='lab'?'none':'flex';
   if(v==='catalog'&&!S.catalog.items.length)loadCatalog(1);
   if(v==='pack'&&!S.packData)loadPack(S.packRole);
   if(v==='uncensored'&&!S.uncensored)loadUncensored();
@@ -2357,14 +2454,43 @@ function openTool(tab){
   switchLab(tab);
 }
 
+function renderLabToolBar(tab){
+  const bar=document.getElementById('labToolBar');
+  if(!bar)return;
+  if(!tab||tab==='hub'){bar.style.display='none';return}
+  bar.style.display='flex';
+  const cur=TOOLS_REGISTRY.find(x=>x.id===tab);
+  const cat=cur?cur.cat:'verify';
+  const peers=TOOLS_REGISTRY.filter(x=>x.cat===cat);
+  const strip=document.getElementById('labPeerStrip');
+  if(strip){
+    strip.innerHTML=peers.map(p=>`<button class="lab-peer${p.id===tab?' active':''}" onclick="switchLab('${p.id}')">${esc(p.short||p.name)}</button>`).join('');
+  }
+  const sel=document.getElementById('labQuickJump');
+  if(sel){
+    const cats={verify:'Проверка и Защита',test:'Тесты и Нагрузка',prompt:'Промпты, JSON и RAG',ops:'Роутинг, IDE и Прод'};
+    sel.innerHTML=Object.entries(cats).map(([ck,cl])=>{
+      const items=TOOLS_REGISTRY.filter(x=>x.cat===ck);
+      return `<optgroup label="${esc(cl)}">${items.map(x=>`<option value="${x.id}"${x.id===tab?' selected':''}>${esc(x.name)}</option>`).join('')}</optgroup>`;
+    }).join('');
+  }
+}
+
 function switchRt(tab){
   document.querySelectorAll('#view-routing .subtab').forEach(b=>b.classList.toggle('active',b.dataset.rt===tab));
   document.querySelectorAll('.rt-pane').forEach(p=>p.style.display=p.id==='rt-'+tab?'block':'none');
 }
 function switchLab(tab){
-  document.querySelectorAll('#view-lab .subtab').forEach(b=>b.classList.toggle('active',b.dataset.lab===tab));
   document.querySelectorAll('.lab-pane').forEach(p=>p.style.display=p.id==='lab-'+tab?'block':'none');
-  document.querySelectorAll('.nav-item').forEach(b=>b.classList.toggle('active',b.dataset.view==='lab'));
+  const hasDirect=!!document.querySelector(`.nav-item[data-tool="${tab}"]`);
+  document.querySelectorAll('.nav-item').forEach(b=>{
+    if(b.dataset.view==='lab'){
+      b.classList.toggle('active', hasDirect ? b.dataset.tool===tab : b.dataset.tool==='hub');
+    }else{
+      b.classList.remove('active');
+    }
+  });
+  renderLabToolBar(tab);
   if(tab==='quotas')loadQuotasAndCache();
   if(tab==='prompts')loadPrompts();
   if(tab==='webhooks')loadWebhooksAndMetrics();
@@ -2408,12 +2534,12 @@ function renderCmd(){
   const q=(document.getElementById('cmdInput').value||'').trim().toLowerCase();
   const acts=[
     {t:'+ Подключить провайдера (5 способов: Key / cURL / NewAPI / Cookie / Local)',k:'connect',fn:()=>{closeModal('cmdModal');openQuickAdd()}},
-    {t:'Чекер оригинальности API (6-Layer Probe + Fraud A vs B)',k:'authprobe',fn:()=>{closeModal('cmdModal');switchView('lab');switchLab('authprobe')}},
-    {t:'Ротация, условные правила и симулятор фоллбеков',k:'rotation',fn:()=>{closeModal('cmdModal');switchView('lab');switchLab('rotation')}},
-    {t:'Арена моделей — параллельный баттл $0',k:'arena',fn:()=>{closeModal('cmdModal');switchView('lab');switchLab('arena')}},
-    {t:'Guardrails & PII / Prompt-Injection Firewall',k:'firewall',fn:()=>{closeModal('cmdModal');switchView('lab');switchLab('guardrails')}},
-    {t:'Live Request Inspector & 1-Click Replay',k:'inspector',fn:()=>{closeModal('cmdModal');switchView('lab');switchLab('inspector')}},
-    {t:'Генератор конфигов (12 IDE / CLI / SDK) + MCP',k:'configs',fn:()=>{closeModal('cmdModal');switchView('lab');switchLab('configs')}},
+    {t:'Автоконфиг 16 IDE / CLI в 1 клик (с .iishko.bak и откатом)',k:'configs',fn:()=>{closeModal('cmdModal');openTool('configs')}},
+    {t:'Forensic Чекер оригинальности 7L (OpenAI + Anthropic + Fraud A vs B)',k:'authprobe',fn:()=>{closeModal('cmdModal');openTool('authprobe')}},
+    {t:'Ротация, условные правила и симулятор фоллбеков',k:'rotation',fn:()=>{closeModal('cmdModal');openTool('rotation')}},
+    {t:'Арена моделей — параллельный баттл $0',k:'arena',fn:()=>{closeModal('cmdModal');openTool('arena')}},
+    {t:'Guardrails & PII / Prompt-Injection Firewall',k:'firewall',fn:()=>{closeModal('cmdModal');openTool('guardrails')}},
+    {t:'Live Request Inspector & 1-Click Replay',k:'inspector',fn:()=>{closeModal('cmdModal');openTool('inspector')}},
     {t:'Каталог всех 4 491 API + сортировка',k:'catalog',fn:()=>{closeModal('cmdModal');switchView('catalog')}},
     {t:'Открыть бесплатного бота @iishkoai',k:'telegram',fn:()=>{closeModal('cmdModal');window.open('https://t.me/iishkoai','_blank')}}
   ];
@@ -2697,22 +2823,63 @@ async function runAB(){const b=document.getElementById('abResult');b.textContent
 
 async function loadCli(){
   try{
-    S.cliTools=(await api('/api/cli/status')).tools||[];
-    document.getElementById('cliList').innerHTML=S.cliTools.map(t=>`
+    const model=document.getElementById('cfgModelSel')?.value||'auto/coding';
+    const d=await api('/api/cli/status?combo='+encodeURIComponent(model));
+    S.cliTools=d.tools||[];
+    window._cliOneLiners=d.one_liners||{};
+    const sub=document.getElementById('cliMetaSub');
+    if(sub)sub.textContent=`Найдено на ПК: ${d.detected_count||0} · Подключено: ${d.configured_count||0} из ${d.total_count||16}`;
+    const el=document.getElementById('cliList');
+    if(el)el.innerHTML=S.cliTools.map(t=>`
       <div class="list-row">
         <div class="lr-left">
           ${providerLogoHtml({id:t.id,name:t.name})}
-          <div class="lr-main"><div class="lr-title">${esc(t.name)} <span class="pill-mini">${esc(t.protocol)}</span></div><div class="lr-sub">${esc(t.desc||t.path||'')}</div></div>
+          <div class="lr-main">
+            <div class="lr-title">${esc(t.name)} <span class="pill-mini">${esc(t.protocol)}</span>${t.configured?' <span class="sig-pill pass" style="margin-left:4px">OK</span>':(t.installed?' <span class="pill-mini" style="color:var(--accent)">на ПК</span>':'')}</div>
+            <div class="lr-sub">${esc(t.desc||t.path||'')}</div>
+          </div>
         </div>
         <div class="lr-act">
-          ${t.writable?`<button class="btn btn-sm" onclick="applyCli('${esc(t.id)}')">Подключить</button>`:`<button class="btn btn-sm" onclick="copyText('http://127.0.0.1:20128/v1','Base URL скопирован')">Copy URL</button>`}
-          ${t.has_backup?`<button class="btn btn-sm" onclick="restoreCli('${esc(t.id)}')">Откатить</button>`:''}
+          <button class="btn btn-sm ${t.configured?'':'btn-primary'}" onclick="applyCli('${esc(t.id)}')">${t.configured?'Обновить':'Подключить'}</button>
+          ${(t.has_backup||t.configured)?`<button class="btn btn-sm" onclick="restoreCli('${esc(t.id)}')">Откатить</button>`:''}
         </div>
       </div>`).join('');
   }catch(_){}
 }
-async function applyCli(id){try{await api('/api/cli/apply',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({tool_id:id,model:'auto/coding'})});toast('Конфиг CLI обновлён');loadCli()}catch(e){toast(e.message)}}
-async function restoreCli(id){try{await api('/api/cli/restore',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({tool_id:id})});toast('Бэкап восстановлен');loadCli()}catch(e){toast(e.message)}}
+async function applyCli(id){
+  const model=document.getElementById('cfgModelSel')?.value||'auto/coding';
+  try{
+    const r=await api('/api/cli/apply',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({tool_id:id,combo:model})});
+    if(!r.ok)throw new Error(r.error||'Ошибка записи');
+    toast(`${r.name||id}: подключено (${r.path})`);
+    loadCli();loadConfigSnippets();
+  }catch(e){toast(e.message)}
+}
+async function applyAllCli(mode){
+  const model=document.getElementById('cfgModelSel')?.value||'auto/coding';
+  const btn=document.getElementById('cfgApplyAllBtn');
+  if(btn)btn.disabled=true;
+  try{
+    const r=await api('/api/cli/apply-all',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({mode:mode||'detected',combo:model})});
+    toast(`Автонастройка готова: подключено ${r.applied_count||0} конфигов (бэкапы .iishko.bak сохранены)`);
+    loadCli();loadConfigSnippets();
+  }catch(e){toast(e.message)}
+  finally{if(btn)btn.disabled=false}
+}
+async function restoreCli(id){
+  try{
+    await api('/api/cli/restore',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({tool_id:id})});
+    toast('Оригинальный конфиг восстановлен');
+    loadCli();loadConfigSnippets();
+  }catch(e){toast(e.message)}
+}
+async function restoreAllCli(){
+  try{
+    const r=await api('/api/cli/restore-all',{method:'POST'});
+    toast(`Откатили ${r.restored_count||0} конфигов из .iishko.bak`);
+    loadCli();loadConfigSnippets();
+  }catch(e){toast(e.message)}
+}
 async function loadSettings(){
   try{
     S.settings=(await api('/api/settings')).settings||{};
@@ -3207,7 +3374,10 @@ function populateAuthProvSelect(){
     +(ready.length?`<optgroup label="Активные и Keyless (${ready.length})">${ready.map(p=>`<option value="${esc(p.id)}">${esc(p.name)} · ${esc(p.default_model||'auto')}</option>`).join('')}</optgroup>`:'')
     +(rest.length?`<optgroup label="Другие API (${rest.length})">${rest.map(p=>`<option value="${esc(p.id)}">${esc(p.name)} · ${esc(p.default_model||'auto')}</option>`).join('')}</optgroup>`:'');
   if(prev&&sel.querySelector(`option[value="${prev}"]`))sel.value=prev;
-  else if(ready.some(p=>p.id==='free-ai-api')){sel.value='free-ai-api';onAuthProvSelect()}
+  else if(ready.some(p=>p.id==='kilo-ai-gateway')){sel.value='kilo-ai-gateway';onAuthProvSelect()}
+  else if(ready.some(p=>p.id==='vireonix')){sel.value='vireonix';onAuthProvSelect()}
+  else if(ready.some(p=>p.id==='flm-stonechat')){sel.value='flm-stonechat';onAuthProvSelect()}
+  else if(ready.length){sel.value=ready[0].id;onAuthProvSelect()}
 }
 function presetAuthProbe(pid){
   const sel=document.getElementById('apProvSel');
@@ -3236,15 +3406,18 @@ async function runAuthProbe(){
   const meta=document.getElementById('apMeta');
   if(!pid&&!base_url.startsWith('http')){toast('Выберите провайдера или введите http(s) URL');return}
   btn.disabled=true;
-  meta.textContent='Выполняем 4-сигнальную пробу (Model ID · Identity · Logic 55 · Telemetry)…';
-  box.innerHTML='<div class="verdict-box"><div><div class="td-strong">Идёт forensic-проверка модели…</div><div class="lr-sub">Отправляем 2 контрольных запроса при temperature=0</div></div></div>';
+  meta.textContent='Запускаем 7-слойный forensic-аудит (OpenAI/Anthropic · /models · Wrapper Bloat · BPE · Tools · Closure 67 · Canary)…';
+  box.innerHTML='<div class="verdict-box"><div><div class="td-strong">Идёт 7-слойный forensic-аудит модели…</div><div class="lr-sub">Снимаем /models, скрытый wrapper bloat, BPE delta, нативные tool_calls и Python closure trace (67)</div></div></div>';
   try{
     const r=await api('/api/tools/authenticity-probe',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({provider_id:pid,base_url,model,api_key})});
     _lastAuthRes=r;
     const sc=Number(r.authenticity_score||0);
-    const cls=sc>=80?'ok':sc>=55?'warn':'err';
-    const col=sc>=80?'var(--ok)':sc>=55?'var(--warn)':'var(--err)';
-    meta.textContent=`Заявлено: ${r.claimed_model} · Вернул: ${r.returned_model||'—'} · ${r.avg_latency_ms||0}ms · ~${r.tokens_per_sec||0} tok/s`;
+    const cls=sc>=78?'ok':sc>=50?'warn':'err';
+    const col=sc>=78?'var(--ok)':sc>=50?'var(--warn)':'var(--err)';
+    const proto=r.protocol?r.protocol.toUpperCase():'OPENAI';
+    const fp=r.system_fingerprint?` · fp ${r.system_fingerprint}`:'';
+    const mc=r.models_count?` · /models: ${r.models_count}`:'';
+    meta.textContent=`[${proto}] Заявлено: ${r.claimed_model} · Вернул: ${r.returned_model||'—'}${mc}${fp} · ${r.avg_latency_ms||0}ms · ~${r.tokens_per_sec||0} tok/s`;
     const qb=document.getElementById('apQuarBtn');
     const qid=r.provider_id||r.base_url;
     if(qb&&qid){
@@ -3257,11 +3430,17 @@ async function runAuthProbe(){
       <td><span class="sig-pill ${esc(c.status)}">${esc(c.status)}</span></td>
       <td style="font-size:11.5px;color:var(--text-2);white-space:normal;word-break:break-word;overflow-wrap:anywhere;line-height:1.4">${esc(c.detail)}</td>
     </tr>`).join('');
+    const extraPills=[
+      `<span class="pill-mini">${esc(proto)}</span>`,
+      r.wrapper_bloat_tokens>0?`<span class="pill-mini" style="color:var(--warn)">Wrapper +${r.wrapper_bloat_tokens} tok</span>`:'',
+      r.system_fingerprint?`<span class="pill-mini">fp:${esc(r.system_fingerprint.slice(0,18))}</span>`:''
+    ].filter(Boolean).join(' ');
     box.innerHTML=`
       <div class="verdict-box ${cls}">
         <div>
           <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:${col}">${esc(r.verdict||'DONE')}</div>
           <div style="font-size:12.5px;color:var(--text-2);margin-top:3px">Вендор: <b>${esc(r.expected_vendor||'Generic')}</b> · Вернул ID: <span class="mono">${esc(r.returned_model||'—')}</span></div>
+          ${extraPills?`<div style="display:flex;gap:5px;flex-wrap:wrap;margin-top:6px">${extraPills}</div>`:''}
         </div>
         <div class="verdict-score" style="color:${col}">${sc}<span style="font-size:13px;font-weight:600;opacity:.65">/100</span></div>
       </div>
@@ -3575,24 +3754,82 @@ async function runInspectorReplay(){
 }
 
 let _cfgSnippets=[];
+let _cfgCat='all';
+let _cfgTools=[];
+function setCfgCat(cat){
+  _cfgCat=cat||'all';
+  document.querySelectorAll('#cfgCatBar button').forEach(b=>b.classList.toggle('btn-primary',b.dataset.ccat===_cfgCat));
+  renderCfgGrid();
+}
+function copyOneLiner(kind){
+  const m=window._cliOneLiners||{};
+  const txt=m[kind]||'';
+  if(!txt){toast('Загрузка…');return}
+  const labels={unix:'Linux/macOS export',powershell:'Windows PowerShell',cursor:'Cursor Base URL',python:'Python SDK'};
+  copyText(txt,(labels[kind]||kind)+' скопирован');
+}
+async function smokeTestConfig(){
+  const res=document.getElementById('cfgSmokeRes');
+  const btn=document.getElementById('cfgSmokeBtn');
+  if(btn)btn.disabled=true;
+  if(res){res.textContent='Проверяем /v1/chat/completions…';res.style.color='var(--text-3)'}
+  const t0=performance.now();
+  try{
+    const r=await api('/v1/chat/completions',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:'auto/keyless',messages:[{role:'user',content:'Reply OK'}],max_tokens:8})});
+    const ms=Math.round(performance.now()-t0);
+    const prov=r._iishko?.provider||r.model||'gateway';
+    if(res){res.textContent=`200 OK · ${ms}ms · ${prov}`;res.style.color='var(--ok)'}
+    toast(`Шлюз отвечает: 200 OK за ${ms}ms`);
+  }catch(e){
+    if(res){res.textContent='Ошибка: '+e.message;res.style.color='var(--err)'}
+  }finally{if(btn)btn.disabled=false}
+}
+function renderCfgGrid(){
+  const grid=document.getElementById('cfgGrid');
+  if(!grid)return;
+  const rows=_cfgTools.filter(t=>{
+    if(_cfgCat==='all')return true;
+    if(_cfgCat==='detected')return !!t.installed;
+    return t.category===_cfgCat;
+  });
+  grid.innerHTML=rows.map((t,idx)=>{
+    const shortPath=(t.path||'').replace(/^\/home\/[^/]+/,'~').replace(/^\/Users\/[^/]+/,'~');
+    const badge=t.configured
+      ?'<span class="sig-pill pass">Подключено</span>'
+      :(t.installed?'<span class="pill-mini" style="color:var(--accent);border-color:var(--border-strong)">Найдено на ПК</span>':'<span class="pill-mini">'+esc(t.protocol)+'</span>');
+    return `
+      <div class="cat-card" style="${t.configured?'border-color:var(--ok-border)':''}">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+          <div class="td-strong">${esc(t.name)}</div>
+          ${badge}
+        </div>
+        <div class="mono" style="font-size:10.5px;color:var(--text-3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(shortPath)}</div>
+        <div style="font-size:12px;color:var(--text-2);line-height:1.4">${esc(t.desc)}</div>
+        <details style="font-size:11px;color:var(--text-3)">
+          <summary style="cursor:pointer;user-select:none;list-style:none">Показать конфиг ▾</summary>
+          <div class="codebox" style="margin-top:6px;font-size:10.5px;max-height:115px;overflow-y:auto;white-space:pre-wrap;word-break:break-all">${esc(t.snippet||'')}</div>
+        </details>
+        <div class="cat-foot" style="padding-top:8px">
+          <div style="display:flex;gap:5px;align-items:center">
+            <button class="btn btn-sm ${t.configured?'':'btn-primary'}" onclick="applyCli('${esc(t.id)}')">${t.configured?'Обновить':'Подключить'}</button>
+            ${(t.configured||t.has_backup)?`<button class="btn btn-sm" onclick="restoreCli('${esc(t.id)}')">Откатить</button>`:''}
+          </div>
+          <button class="btn btn-sm" onclick="copyText(_cfgTools.find(x=>x.id==='${esc(t.id)}')?.snippet||'','Конфиг ${esc(t.name)} скопирован')">Copy</button>
+        </div>
+      </div>`;
+  }).join('')||'<div style="color:var(--text-3);padding:20px;grid-column:1/-1">В этой категории инструментов не найдено — выберите «Все (16)»</div>';
+}
 async function loadConfigSnippets(){
   const model=document.getElementById('cfgModelSel')?.value||'auto/coding';
   try{
-    const d=await api('/api/tools/config-snippets?model='+encodeURIComponent(model));
-    _cfgSnippets=d.snippets||[];
-    document.getElementById('cfgGrid').innerHTML=_cfgSnippets.map((s,i)=>`
-      <div class="cat-card">
-        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
-          <div class="td-strong">${esc(s.name)}</div>
-          <span class="pill-mini">${esc(s.lang)}</span>
-        </div>
-        <div style="font-size:11.5px;color:var(--text-3)">${esc(s.desc)}</div>
-        <div class="codebox" style="font-size:11px;max-height:110px;overflow-y:auto;white-space:pre-wrap;word-break:break-all">${esc(s.code)}</div>
-        <div class="cat-foot" style="padding-top:7px">
-          <span class="mono" style="font-size:10.5px;color:var(--text-3)">${esc(model)}</span>
-          <button class="btn btn-sm btn-primary" onclick="copyText(_cfgSnippets[${i}].code,'Конфиг ${esc(s.name)} скопирован')">Copy</button>
-        </div>
-      </div>`).join('');
+    const d=await api('/api/cli/status?combo='+encodeURIComponent(model));
+    _cfgTools=d.tools||[];
+    window._cliOneLiners=d.one_liners||{};
+    const st=document.getElementById('cfgStatusLine');
+    if(st)st.textContent=`Найдено на ПК: ${d.detected_count||0} · Подключено: ${d.configured_count||0} из ${d.total_count||16} · Бэкап .iishko.bak создаётся автоматически`;
+    const btn=document.getElementById('cfgApplyAllBtn');
+    if(btn)btn.textContent=`Настроить найденное (${d.detected_count||0}) в 1 клик`;
+    renderCfgGrid();
   }catch(_){}
 }
 async function runMcpInspect(){
@@ -3617,7 +3854,7 @@ async function runProtocolTranslate(){
     const r=await api('/api/tools/translate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({source_format:src,target_format:tgt,payload:parsed})});
     window._trCurl=r.curl||'';
     document.getElementById('trEndpoint').textContent='Endpoint: '+(r.endpoint||'');
-    document.getElementById('trNotes').innerHTML=(r.notes||[]).map(n=>`<span class="pill-mini" style="color:var(--accent)">${esc(n)}</span>`).join('');
+    document.getElementById('trNotes').innerHTML=(r.notes||[]).map(n=>`<span class="pill-mini" style="color:var(--accent)">${esc(n).replace(/`([^`]+)`/g,'<code style="font-family:var(--mono);font-size:10.5px">$1</code>')}</span>`).join('');
     out.textContent=JSON.stringify(r.translated||{},null,2);
   }catch(e){out.textContent='Ошибка JSON / перевода: '+e.message}
 }
@@ -3676,31 +3913,31 @@ async function loadTelemetryConsole(){
 
 /* v3.6 PRO STUDIO: 25-TOOL HUB & 8 NEW POWER TOOLS */
 const TOOLS_REGISTRY=[
-  {id:'authprobe',cat:'verify',tag:'6L + FRAUD',name:'Чекер оригинальности API',desc:'6-слойный forensic-аудит моделей, Fraud A vs B (Opus vs Haiku) и карантин фейков'},
-  {id:'bulkkeys',cat:'verify',tag:'30x BULK',name:'Массовый чекер API-ключей',desc:'Параллельная проверка до 30 ключей (OpenRouter/Groq/NIM/Gemini/URL) + баланс и импорт'},
-  {id:'guardrails',cat:'verify',tag:'FIREWALL',name:'Guardrails & PII Firewall',desc:'Живая маскировка ключей, карт, email и блок prompt-injection прямо в engine.py'},
-  {id:'prober',cat:'verify',tag:'/MODELS',name:'Endpoint Prober (/models)',desc:'Проверка живых моделей, OpenAI/Anthropic совместимости и latency любого зеркала'},
-  {id:'toollab',cat:'verify',tag:'TOOLS',name:'Tool-Calling / Function Lab',desc:'Тестирует нативную поддержку tool_calls у бесплатных моделей (важно для Claude Code)'},
-  {id:'jsonschema',cat:'verify',tag:'SCHEMA',name:'JSON Schema & Auto-Repair',desc:'Проверка строгого JSON-вывода по схеме + автоснятие markdown-обёртки и запятых'},
-  {id:'arena',cat:'test',tag:'$0 BATTLE',name:'Арена моделей $0',desc:'Параллельный баттл 2–4 бесплатных шлюзов с FASTEST-бейджем, пингом и tok/s'},
-  {id:'eval',cat:'test',tag:'QA MATRIX',name:'Eval-матрица (Regression)',desc:'Прогон набора тест-кейсов с expect/regex проверками по 2–3 моделям и расчёт точности %'},
-  {id:'loadtest',cat:'test',tag:'RPM / 429',name:'Стресс-тест RPM и 429',desc:'N параллельных запросов в комбо/шлюз: реальный req/s, min/p50/p95/max и порог 429'},
-  {id:'promptdiff',cat:'test',tag:'A/B DIFF',name:'Prompt A/B Diff Lab',desc:'Параллельное сравнение System Prompt A vs B на одной модели + unified diff'},
-  {id:'benchmark',cat:'test',tag:'LATENCY',name:'Latency Arena Бенчмарк',desc:'Массовый замер отклика всех активных шлюзов с сортировкой по скорости'},
-  {id:'playground',cat:'test',tag:'CHAT',name:'Интерактивный Playground',desc:'Быстрый тест любого комбо или флагмана 2027 + экспорт готового cURL / Python'},
-  {id:'telemetry',cat:'test',tag:'p50/p95',name:'Живые Логи и p50/p95/p99',desc:'Консоль вызовов, процент ошибок, перцентили задержек и SLA по провайдерам'},
-  {id:'translator',cat:'prompt',tag:'4 FORMATS',name:'Транслятор протоколов (4x)',desc:'Живая конвертация JSON и tools: OpenAI ↔ Anthropic /messages ↔ Gemini ↔ Responses'},
-  {id:'tokencalc',cat:'prompt',tag:'$ VS $0',name:'Токенизатор, Контекст и Цены',desc:'Токены RU/EN/код, окно контекста, RTK-сжатие и чек по 10 флагманам vs $0'},
-  {id:'embeddings',cat:'prompt',tag:'RAG $0',name:'Embeddings & RAG Cosine Lab',desc:'Ранжирование чанков по косинусному сходству для отладки RAG-поиска без ключей'},
-  {id:'promptpolicy',cat:'prompt',tag:'THINKING',name:'Глобальный Промпт & Thinking',desc:'Единый System Prompt, язык ответа RU/EN и контроль reasoning-токенов на шлюзе'},
-  {id:'prompts',cat:'prompt',tag:'LIBRARY',name:'Библиотека промптов',desc:'Сохранение и быстрый запуск рабочих системных промптов и шаблонов'},
-  {id:'tokenlab',cat:'prompt',tag:'RTK 40%',name:'RTK Token Saver & Scrub Lab',desc:'Сжатие длинных логов/диффов и вырезание секретов перед отправкой в LLM'},
-  {id:'configs',cat:'ops',tag:'12 IDE',name:'12 Конфигов IDE + MCP Inspector',desc:'Готовые конфиги для Claude Code, Cursor, Cline, OpenCode, Codex, Aider, Zed, n8n и /mcp'},
-  {id:'rotation',cat:'ops',tag:'7 MODES',name:'Ротация, Правила и Фоллбеки',desc:'7 стратегий ротации, regex/tool-правила маршрутизации и симулятор цепочки фоллбеков'},
-  {id:'inspector',cat:'ops',tag:'REPLAY',name:'Request Inspector & 1-Click Replay',desc:'SQLite ring-буфер всех вызовов и перепрогон любого промпта на другой модели в 1 клик'},
-  {id:'quotas',cat:'ops',tag:'SQLITE',name:'Квоты, Бюджеты и Кэш',desc:'Дневные лимиты комбо, hit-rate локального кэша ответов и сброс кэша'},
-  {id:'webhooks',cat:'ops',tag:'PROM',name:'Вебхуки и Prometheus /metrics',desc:'Алерты в Telegram/Discord/Slack при 429/сбоях и экспорт метрик в Grafana'},
-  {id:'prod',cat:'ops',tag:'HEALTH',name:'Прод-диагностика и Health Sweep',desc:'Параллельный пинг шлюзов, статус SQLite WAL, RAM RSS, Docker и Blood 0.0.30'},
+  {id:'authprobe',cat:'verify',tag:'7L + FRAUD',short:'Forensic 7L',name:'Чекер оригинальности API',desc:'7-слойный forensic-аудит моделей, Fraud A vs B (Opus vs Haiku) и карантин фейков'},
+  {id:'bulkkeys',cat:'verify',tag:'30x BULK',short:'Ключи 30x',name:'Массовый чекер API-ключей',desc:'Параллельная проверка до 30 ключей (OpenRouter/Groq/NIM/Gemini/URL) + баланс и импорт'},
+  {id:'guardrails',cat:'verify',tag:'FIREWALL',short:'Guardrails PII',name:'Guardrails & PII Firewall',desc:'Живая маскировка ключей, карт, email и блок prompt-injection прямо в engine.py'},
+  {id:'prober',cat:'verify',tag:'/MODELS',short:'Prober /models',name:'Endpoint Prober (/models)',desc:'Проверка живых моделей, OpenAI/Anthropic совместимости и latency любого зеркала'},
+  {id:'toollab',cat:'verify',tag:'TOOLS',short:'Tool-Calls',name:'Tool-Calling / Function Lab',desc:'Тестирует нативную поддержку tool_calls у бесплатных моделей (важно для Claude Code)'},
+  {id:'jsonschema',cat:'verify',tag:'SCHEMA',short:'JSON Schema',name:'JSON Schema & Auto-Repair',desc:'Проверка строгого JSON-вывода по схеме + автоснятие markdown-обёртки и запятых'},
+  {id:'arena',cat:'test',tag:'$0 BATTLE',short:'Арена $0',name:'Арена моделей $0',desc:'Параллельный баттл 2–4 бесплатных шлюзов с FASTEST-бейджем, пингом и tok/s'},
+  {id:'eval',cat:'test',tag:'QA MATRIX',short:'Eval QA',name:'Eval-матрица (Regression)',desc:'Прогон набора тест-кейсов с expect/regex проверками по 2–3 моделям и расчёт точности %'},
+  {id:'loadtest',cat:'test',tag:'RPM / 429',short:'Стресс RPM',name:'Стресс-тест RPM и 429',desc:'N параллельных запросов в комбо/шлюз: реальный req/s, min/p50/p95/max и порог 429'},
+  {id:'promptdiff',cat:'test',tag:'A/B DIFF',short:'A/B Diff',name:'Prompt A/B Diff Lab',desc:'Параллельное сравнение System Prompt A vs B на одной модели + unified diff'},
+  {id:'benchmark',cat:'test',tag:'LATENCY',short:'Бенчмарк',name:'Latency Arena Бенчмарк',desc:'Массовый замер отклика всех активных шлюзов с сортировкой по скорости'},
+  {id:'playground',cat:'test',tag:'CHAT',short:'Playground',name:'Интерактивный Playground',desc:'Быстрый тест любого комбо или флагмана 2027 + экспорт готового cURL / Python'},
+  {id:'telemetry',cat:'test',tag:'p50/p95',short:'Логи p50/p95',name:'Живые Логи и p50/p95/p99',desc:'Консоль вызовов, процент ошибок, перцентили задержек и SLA по провайдерам'},
+  {id:'translator',cat:'prompt',tag:'4 FORMATS',short:'Транслятор 4x',name:'Транслятор протоколов (4x)',desc:'Живая конвертация JSON и tools: OpenAI ↔ Anthropic /messages ↔ Gemini ↔ Responses'},
+  {id:'tokencalc',cat:'prompt',tag:'$ VS $0',short:'Токены и $',name:'Токенизатор, Контекст и Цены',desc:'Токены RU/EN/код, окно контекста, RTK-сжатие и чек по 10 флагманам vs $0'},
+  {id:'embeddings',cat:'prompt',tag:'RAG $0',short:'RAG Cosine',name:'Embeddings & RAG Cosine Lab',desc:'Ранжирование чанков по косинусному сходству для отладки RAG-поиска без ключей'},
+  {id:'promptpolicy',cat:'prompt',tag:'THINKING',short:'Промпт/Thinking',name:'Глобальный Промпт & Thinking',desc:'Единый System Prompt, язык ответа RU/EN и контроль reasoning-токенов на шлюзе'},
+  {id:'prompts',cat:'prompt',tag:'LIBRARY',short:'Промпты',name:'Библиотека промптов',desc:'Сохранение и быстрый запуск рабочих системных промптов и шаблонов'},
+  {id:'tokenlab',cat:'prompt',tag:'RTK 40%',short:'RTK Lab',name:'RTK Token Saver & Scrub Lab',desc:'Сжатие длинных логов/диффов и вырезание секретов перед отправкой в LLM'},
+  {id:'configs',cat:'ops',tag:'16 AUTO',short:'16 Конфигов',name:'Автоконфиг 16 IDE и CLI в 1 клик',desc:'Сам находит и настраивает Claude Code, Cursor, Windsurf, Codex, OpenCode, Zed, Cline, Aider, Goose, Shell и MCP с бэкапом'},
+  {id:'rotation',cat:'ops',tag:'7 MODES',short:'Ротация 7x',name:'Ротация, Правила и Фоллбеки',desc:'7 стратегий ротации, regex/tool-правила маршрутизации и симулятор цепочки фоллбеков'},
+  {id:'inspector',cat:'ops',tag:'REPLAY',short:'Инспектор',name:'Request Inspector & 1-Click Replay',desc:'SQLite ring-буфер всех вызовов и перепрогон любого промпта на другой модели в 1 клик'},
+  {id:'quotas',cat:'ops',tag:'SQLITE',short:'Квоты и Кэш',name:'Квоты, Бюджеты и Кэш',desc:'Дневные лимиты комбо, hit-rate локального кэша ответов и сброс кэша'},
+  {id:'webhooks',cat:'ops',tag:'PROM',short:'Вебхуки',name:'Вебхуки и Prometheus /metrics',desc:'Алерты в Telegram/Discord/Slack при 429/сбоях и экспорт метрик в Grafana'},
+  {id:'prod',cat:'ops',tag:'HEALTH',short:'Прод-статус',name:'Прод-диагностика и Health Sweep',desc:'Параллельный пинг шлюзов, статус SQLite WAL, RAM RSS, Docker и Blood 0.0.30'},
 ];
 let _hubCat='all';
 function setHubCat(c,btn){
@@ -3801,7 +4038,7 @@ async function runEmbeddingsLab(){
           <span class="mono" style="font-size:11.5px;font-weight:700;color:${i===0?'var(--accent)':'var(--text-2)'}">#${r.index} · Cosine ${r.score.toFixed(4)} (${r.pct}%)</span>
           <span style="font-size:11px;color:var(--text-3)">${(r.overlap||[]).map(w=>'#'+esc(w)).join(' ')}</span>
         </div>
-        <div style="height:5px;border-radius:99px;background:var(--border);overflow:hidden;margin-bottom:7px"><div style="height:100%;width:${Math.min(100,Math.max(4,r.pct*2))}%;background:var(--accent)"></div></div>
+        <div style="height:5px;border-radius:99px;background:var(--border);overflow:hidden;margin-bottom:7px"><div style="height:100%;width:${Math.min(100,Math.max(3,r.pct))}%;background:var(--accent)"></div></div>
         <div style="font-size:12px;color:var(--text)">${esc(r.text)}</div>
       </div>`).join('');
   }catch(_){}
@@ -3897,6 +4134,92 @@ async function refreshAll(){
 applyLang();
 refreshAll();
 loadPack('vibecoder');
+
+/* LIVE GLYPH ASCII ROUTING TOPOLOGY CANVAS */
+(function initRoutingCanvas(){
+  const cv=document.getElementById('routingCanvas');
+  if(!cv)return;
+  const ctx=cv.getContext('2d');
+  if(!ctx)return;
+  const GLYPHS=['·','+','×','─','│','┌','┐','└','┘','◇','○','0','1'];
+  let W=0,H=0,dpr=1,nodes=[],routes=[],packets=[],t0=performance.now();
+
+  function seeded(n){let x=Math.sin(n*127.1+311.7)*43758.5453;return x-Math.floor(x)}
+  function buildScene(){
+    const rect=cv.parentElement.getBoundingClientRect();
+    W=Math.max(320,Math.floor(rect.width));
+    H=Math.max(320,Math.floor(rect.height));
+    dpr=Math.min(window.devicePixelRatio||1,2);
+    cv.width=Math.floor(W*dpr);cv.height=Math.floor(H*dpr);
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    const step=52;
+    const cols=Math.ceil(W/step),rows=Math.ceil(H/step);
+    nodes=[];
+    for(let i=0;i<24;i++){
+      const gx=Math.max(1,Math.min(cols-1,Math.floor(seeded(i+1)*cols)));
+      const gy=Math.max(1,Math.min(rows-1,Math.floor(seeded(i+71)*rows)));
+      nodes.push({x:gx*step,y:gy*step,ch:GLYPHS[i%GLYPHS.length]});
+    }
+    routes=[];
+    for(let i=0;i<nodes.length-1;i+=2){
+      const a=nodes[i],b=nodes[i+1];
+      const midX=i%4===0?b.x:a.x,midY=i%4===0?a.y:b.y;
+      routes.push({a,mid:{x:midX,y:midY},b});
+    }
+    packets=routes.map((r,idx)=>({route:r,p:seeded(idx+19),speed:0.045+seeded(idx+37)*0.055}));
+  }
+
+  function draw(now){
+    const dt=Math.min(0.05,(now-t0)/1000);t0=now;
+    const dark=document.documentElement.getAttribute('data-theme')!=='light';
+    ctx.clearRect(0,0,W,H);
+    const lineCol=dark?'rgba(148,163,184,0.065)':'rgba(15,23,42,0.055)';
+    const glyphCol=dark?'rgba(148,163,184,0.14)':'rgba(15,23,42,0.12)';
+    const pulseCol=dark?'rgba(59,130,246,0.52)':'rgba(37,99,235,0.42)';
+    const glowCol=dark?'rgba(59,130,246,0.16)':'rgba(37,99,235,0.12)';
+
+    ctx.lineWidth=1;
+    ctx.strokeStyle=lineCol;
+    for(const r of routes){
+      ctx.beginPath();
+      ctx.moveTo(r.a.x,r.a.y);
+      ctx.lineTo(r.mid.x,r.mid.y);
+      ctx.lineTo(r.b.x,r.b.y);
+      ctx.stroke();
+    }
+    ctx.font='11px "IBM Plex Mono",monospace';
+    ctx.textAlign='center';ctx.textBaseline='middle';
+    ctx.fillStyle=glyphCol;
+    for(const n of nodes)ctx.fillText(n.ch,n.x,n.y);
+
+    for(const pk of packets){
+      pk.p=(pk.p+dt*pk.speed)%1;
+      const r=pk.route;
+      const seg1=Math.hypot(r.mid.x-r.a.x,r.mid.y-r.a.y);
+      const seg2=Math.hypot(r.b.x-r.mid.x,r.b.y-r.mid.y);
+      const tot=Math.max(1,seg1+seg2);
+      const d=pk.p*tot;
+      let px,py;
+      if(d<=seg1){
+        const k=seg1?d/seg1:0;
+        px=r.a.x+(r.mid.x-r.a.x)*k;py=r.a.y+(r.mid.y-r.a.y)*k;
+      }else{
+        const k=seg2?(d-seg1)/seg2:0;
+        px=r.mid.x+(r.b.x-r.mid.x)*k;py=r.mid.y+(r.b.y-r.mid.y)*k;
+      }
+      ctx.fillStyle=glowCol;
+      ctx.beginPath();ctx.arc(px,py,6,0,Math.PI*2);ctx.fill();
+      ctx.fillStyle=pulseCol;
+      ctx.beginPath();ctx.arc(px,py,2.1,0,Math.PI*2);ctx.fill();
+    }
+    if(!document.hidden)requestAnimationFrame(draw);
+  }
+  window.redrawGlyphBg=()=>{buildScene()};
+  window.addEventListener('resize',buildScene,{passive:true});
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden){t0=performance.now();requestAnimationFrame(draw)}});
+  buildScene();
+  requestAnimationFrame(draw);
+})();
 </script>
 </body>
 </html>

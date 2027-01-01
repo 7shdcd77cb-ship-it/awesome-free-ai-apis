@@ -295,7 +295,18 @@ def main() -> None:
         api_base = normalize_api_base(p.get("api_base", ""))
         anth_base = normalize_api_base(p.get("anthropic_base", ""))
         if dept == "01-llm-inference" and (api_base or anth_base) and (p.get("openai_compatible") or p.get("anthropic_compatible")):
-            default_model = (p.get("models_sample") or ["auto"])[0]
+            live_default_overrides = {
+                "kilo-ai-gateway": "kilo-auto/free",
+                "vireonix": "auto",
+                "flm-stonechat": "auto",
+                "tensornet-app": "auto",
+                "derouter": "coder3101/gemma-4-31B-it-heretic-TEE",
+                "free-ai-api": "auto-coding",
+            }
+            default_model = live_default_overrides.get(pid) or (p.get("models_sample") or ["auto"])[0]
+            models_list = list(p.get("models_sample") or [])
+            if pid in live_default_overrides and default_model not in models_list:
+                models_list.insert(0, default_model)
             router_providers.append({
                 "id": pid,
                 "name": p["name"],
@@ -310,7 +321,7 @@ def main() -> None:
                 "flagship": bool(p.get("flagship", False)),
                 "tier": p.get("tier", ""),
                 "default_model": default_model,
-                "models": p.get("models_sample") or [],
+                "models": models_list,
                 "model_families": fams,
                 "free_offer": p.get("free_offer", ""),
                 "limits": p.get("limits", ""),
@@ -385,108 +396,145 @@ def main() -> None:
         encoding="utf-8",
     )
 
-    # Starter virtual combos for iishkoRouter v2.0 (7 strategies including abuz-rank!)
-    top_abuz_members = [
-        {"provider": rp["id"], "model": rp["default_model"]}
-        for rp in router_providers
-        if rp["audit_status"] not in ("waf_403", "api_401_needs_key")
-    ][:10]
-
+    # Starter virtual combos for iishkoRouter v3.7 (2027 flagships + verified live 200-OK keyless pool)
     default_combos = {
+        "auto/smart": {
+            "strategy": "smart-routing",
+            "description": "Флагманский Smart Router 2027: Opus 5.6 / Sonnet 5.6 / GPT-6.3 Astra / Gemini 4 Carbon / DeepSeek V4.1 Pro с авто-фильтрацией tools и живым keyless-добоем.",
+            "token_saver": True,
+            "terse": False,
+            "members": [
+                {"provider": "aclide", "model": "claude-opus-5-6", "role": "coding"},
+                {"provider": "silvr-ai", "model": "claude-sonnet-5-6", "role": "coding"},
+                {"provider": "github-models", "model": "gpt-6.3-astra", "role": "tools"},
+                {"provider": "google-ai-studio-gemini-api", "model": "gemini-4-carbon", "role": "reasoning"},
+                {"provider": "grexlabs", "model": "deepseek-v4.1-pro", "role": "reasoning"},
+                {"provider": "openrouter", "model": "moonshotai/kimi-k3.1-pro:free", "role": "tools"},
+                {"provider": "kilo-ai-gateway", "model": "kilo-auto/free", "role": "keyless"},
+                {"provider": "vireonix", "model": "auto", "role": "keyless"},
+                {"provider": "flm-stonechat", "model": "auto", "role": "keyless"},
+                {"provider": "tensornet-app", "model": "auto", "role": "keyless"},
+            ],
+        },
         "auto/abuz": {
             "strategy": "abuz-rank",
-            "description": "Top for Abuz 2.0 pool: ranks configured gateways live by Abuz Score (0–100) + latency + remaining 5h/24h quota, skipping 403/429 automatically.",
-            "token_saver": True,
-            "terse": False,
-            "members": top_abuz_members or [
-                {"provider": "free-ai-api", "model": "auto"},
-                {"provider": "groq", "model": "llama-3.3-70b-versatile"},
-                {"provider": "google-ai-studio-gemini-api", "model": "gemini-3-flash-preview"},
-                {"provider": "openrouter", "model": "openrouter/free"},
-            ],
-        },
-        "auto/keyless": {
-            "strategy": "fallback",
-            "description": "Zero-signup $0 keyless pool — works immediately with no API keys configured.",
+            "description": "Топ для абуза 2027: живой рейтинг по Abuz Score (0–100) + задержка + остаток квоты 5ч/24ч, автоматический обход 403/429.",
             "token_saver": True,
             "terse": False,
             "members": [
-                {"provider": "free-ai-api", "model": "auto"},
-                {"provider": "kilo-ai-gateway", "model": "nemotron-3.5-super-vl"},
-                {"provider": "llm7-io", "model": "default"},
-                {"provider": "blockrun", "model": "open-weight-free-tier"},
-                {"provider": "freellms", "model": "free-community-models"},
-            ],
-        },
-        "auto/free": {
-            "strategy": "smart-routing",
-            "description": "Task-aware smart router: routes tool/code calls to strong API tiers and quick prompts to fast/keyless free pools.",
-            "token_saver": True,
-            "terse": False,
-            "members": [
-                {"provider": "groq", "model": "llama-3.3-70b-versatile", "role": "fast"},
-                {"provider": "google-ai-studio-gemini-api", "model": "gemini-3-flash-preview", "role": "tools"},
-                {"provider": "openrouter", "model": "openrouter/free", "role": "tools"},
-                {"provider": "grexlabs", "model": "auto:free", "role": "reasoning"},
-                {"provider": "github-models", "model": "openai/gpt-5-mini", "role": "tools"},
-                {"provider": "free-ai-api", "model": "auto", "role": "keyless"},
+                {"provider": "aclide", "model": "claude-opus-5-6"},
+                {"provider": "silvr-ai", "model": "claude-sonnet-5-6"},
+                {"provider": "grexlabs", "model": "deepseek-v4.1-pro"},
+                {"provider": "aihubmix", "model": "glm-5.4-free"},
+                {"provider": "openrouter", "model": "deepseek/deepseek-v4.1-pro:free"},
+                {"provider": "kilo-ai-gateway", "model": "kilo-auto/free"},
+                {"provider": "vireonix", "model": "auto"},
+                {"provider": "flm-stonechat", "model": "auto"},
+                {"provider": "tensornet-app", "model": "auto"},
+                {"provider": "free-ai-api", "model": "auto-coding"},
             ],
         },
         "auto/coding": {
             "strategy": "fallback",
-            "description": "Free coding waterfall built for Claude Code, Cursor, Cline, Codex & OpenCode.",
+            "description": "Кодинг-каскад для Claude Code, Cursor, Cline, Codex и OpenCode: Opus 5.6 → Sonnet 5.6 → GPT-6.3 Astra → DeepSeek V4.1 Pro → Kilo/Vireonix $0.",
             "token_saver": True,
             "terse": False,
             "members": [
-                {"provider": "aclide", "model": "claude-sonnet-4-6"},
-                {"provider": "silvr-ai", "model": "claude-sonnet-4-6"},
-                {"provider": "grexlabs", "model": "deepseek/deepseek-v4:free"},
-                {"provider": "openrouter", "model": "qwen/qwen3-coder:free"},
-                {"provider": "google-ai-studio-gemini-api", "model": "gemini-3-flash-preview"},
-                {"provider": "groq", "model": "openai/gpt-oss-120b"},
-                {"provider": "free-ai-api", "model": "auto"},
+                {"provider": "aclide", "model": "claude-opus-5-6"},
+                {"provider": "silvr-ai", "model": "claude-sonnet-5-6"},
+                {"provider": "github-models", "model": "gpt-6.3-astra"},
+                {"provider": "grexlabs", "model": "deepseek-v4.1-pro"},
+                {"provider": "aihubmix", "model": "glm-5.4-free"},
+                {"provider": "google-ai-studio-gemini-api", "model": "gemini-4-carbon"},
+                {"provider": "openrouter", "model": "moonshotai/kimi-k3.1-pro:free"},
+                {"provider": "kilo-ai-gateway", "model": "kilo-auto/free"},
+                {"provider": "vireonix", "model": "auto"},
+                {"provider": "flm-stonechat", "model": "auto"},
+            ],
+        },
+        "auto/keyless": {
+            "strategy": "fallback",
+            "description": "Живой Keyless $0 пул — проверенные 200 OK JSON-шлюзы работают сразу без регистрации и ключей.",
+            "token_saver": True,
+            "terse": False,
+            "members": [
+                {"provider": "kilo-ai-gateway", "model": "kilo-auto/free"},
+                {"provider": "vireonix", "model": "auto"},
+                {"provider": "flm-stonechat", "model": "auto"},
+                {"provider": "tensornet-app", "model": "auto"},
+                {"provider": "pollinations", "model": "deepseek-v4.1"},
+                {"provider": "derouter", "model": "coder3101/gemma-4-31B-it-heretic-TEE"},
+                {"provider": "free-ai-api", "model": "auto-coding"},
+            ],
+        },
+        "auto/free": {
+            "strategy": "smart-routing",
+            "description": "Умный бесплатный роутер 2027: tools и код → нативные API-тиры, быстрые запросы → живые keyless-шлюзы.",
+            "token_saver": True,
+            "terse": False,
+            "members": [
+                {"provider": "silvr-ai", "model": "claude-sonnet-5-6", "role": "tools"},
+                {"provider": "grexlabs", "model": "deepseek-v4.1-pro", "role": "reasoning"},
+                {"provider": "google-ai-studio-gemini-api", "model": "gemini-4-carbon", "role": "tools"},
+                {"provider": "openrouter", "model": "deepseek/deepseek-v4.1-pro:free", "role": "reasoning"},
+                {"provider": "kilo-ai-gateway", "model": "kilo-auto/free", "role": "keyless"},
+                {"provider": "vireonix", "model": "auto", "role": "fast"},
+                {"provider": "flm-stonechat", "model": "auto", "role": "keyless"},
+            ],
+        },
+        "auto/uncensored": {
+            "strategy": "fallback",
+            "description": "Флагманы без цензуры 2027: Venice Uncensored 1.2 → DeepSeek V4.1 Raw → Hermes 4 405B → Gemma 4 31B Heretic TEE ($0).",
+            "token_saver": True,
+            "terse": False,
+            "members": [
+                {"provider": "venice-ai", "model": "venice-uncensored-1.2"},
+                {"provider": "openrouter", "model": "cognitivecomputations/dolphin-mistral-24b-venice-edition:free"},
+                {"provider": "chutes-ai", "model": "NousResearch/Hermes-4-405B"},
+                {"provider": "derouter", "model": "coder3101/gemma-4-31B-it-heretic-TEE"},
+                {"provider": "vireonix", "model": "auto"},
             ],
         },
         "auto/cascade": {
             "strategy": "cascade",
-            "description": "Progressive escalation: tries ultra-fast free tier first, escalates to frontier model only when confidence is low.",
+            "description": "Прогрессивная эскалация: сначала быстрый keyless/free-шлюз, при низкой уверенности — эскалация на флагман 2027.",
             "token_saver": True,
             "terse": False,
             "members": [
-                {"provider": "groq", "model": "llama-3.3-70b-versatile"},
-                {"provider": "google-ai-studio-gemini-api", "model": "gemini-3-flash-preview"},
-                {"provider": "openrouter", "model": "openrouter/free"},
-                {"provider": "grexlabs", "model": "auto:free"},
+                {"provider": "kilo-ai-gateway", "model": "kilo-auto/free"},
+                {"provider": "vireonix", "model": "auto"},
+                {"provider": "grexlabs", "model": "deepseek-v4.1-pro"},
+                {"provider": "aclide", "model": "claude-opus-5-6"},
             ],
         },
         "auto/fusion": {
             "strategy": "fusion",
-            "description": "Parallel multi-model panel + judge synthesis across free providers.",
+            "description": "Параллельная панель нескольких моделей + судья-синтезатор поверх бесплатных шлюзов.",
             "token_saver": True,
             "terse": False,
             "members": [
-                {"provider": "groq", "model": "llama-3.3-70b-versatile"},
-                {"provider": "google-ai-studio-gemini-api", "model": "gemini-3-flash-preview"},
-                {"provider": "openrouter", "model": "openrouter/free"},
+                {"provider": "kilo-ai-gateway", "model": "kilo-auto/free"},
+                {"provider": "vireonix", "model": "auto"},
+                {"provider": "grexlabs", "model": "deepseek-v4.1-pro"},
             ],
         },
         "auto/swarm": {
             "strategy": "swarm",
-            "description": "Planner -> Parallel Workers -> Final Synthesizer for complex research & multi-file coding prompts.",
+            "description": "5-стадийный рой (Planner → Parallel Workers → Synthesizer) для ресёрча и многофайлового кодинга.",
             "token_saver": True,
             "terse": False,
             "members": [
-                {"provider": "google-ai-studio-gemini-api", "model": "gemini-3-flash-preview", "role": "manager"},
-                {"provider": "groq", "model": "llama-3.3-70b-versatile", "role": "worker"},
-                {"provider": "openrouter", "model": "openrouter/free", "role": "worker"},
-                {"provider": "free-ai-api", "model": "auto", "role": "worker"},
+                {"provider": "aclide", "model": "claude-opus-5-6", "role": "manager"},
+                {"provider": "grexlabs", "model": "deepseek-v4.1-pro", "role": "worker"},
+                {"provider": "kilo-ai-gateway", "model": "kilo-auto/free", "role": "worker"},
+                {"provider": "vireonix", "model": "auto", "role": "worker"},
             ],
         },
     }
 
     presets_payload = json.dumps(
         {
-            "version": catalog.get("version", "2.0.0"),
+            "version": "3.7.0",
             "verified_at": catalog.get("verified_at", "2027-01-01"),
             "provider_count": len(router_providers),
             "combos": default_combos,

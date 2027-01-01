@@ -1,24 +1,25 @@
 #!/usr/bin/env python3
-"""iishkoRouter v2.0 CLI — Launch gateway, manage multi-key pools, inspect Top for Abuz 2.0,
-auto-configure coding CLIs, run live smoke tests, and export OmniRoute/9Router configs.
+"""iishkoRouter v3.7 CLI — Launch Glyph-Dark Studio gateway, manage multi-key pools,
+auto-configure 16 IDEs/CLIs in 1 command (with .iishko.bak backups & rollback),
+run 7-Layer Forensic Authenticity probes (OpenAI + Anthropic), and live smoke tests.
 
 Always emits `http://127.0.0.1:<port>` (avoids IPv6 `::1` localhost resolution traps in Node/Go CLIs).
 
 Examples:
     iishkorouter start --open
+    iishkorouter setup --all
+    iishkorouter setup claude-code --write
+    iishkorouter restore --all
+    iishkorouter verify https://api.kilo.ai/api/gateway kilo-auto/free
     iishkorouter top --keyless
-    iishkorouter keys add groq gsk_YOUR_FREE_KEY
-    iishkorouter keys list
-    iishkorouter setup claude
-    iishkorouter setup opencode --write
-    iishkorouter setup codex --write
+    iishkorouter keys add grexlabs YOUR_FREE_KEY
     iishkorouter test --model auto/keyless
     iishkorouter doctor
-    iishkorouter export omniroute
 """
 from __future__ import annotations
 
 import argparse
+import asyncio
 import json
 import sys
 import time
@@ -65,9 +66,9 @@ def cmd_start(args: argparse.Namespace) -> int:
 
     print("")
     print("  ┌──────────────────────────────────────────────────────────────────┐")
-    print("  │  iishkoRouter v2.0  ·  Self-Hosted $0 AI Gateway  (@AlStack)     │")
+    print("  │  iishkoRouter v3.7  ·  1-Click Studio & $0 AI Gateway (@AlStack) │")
     print("  ├──────────────────────────────────────────────────────────────────┤")
-    print(f"  │  Mission Control UI :  {url + '/':<41s}│")
+    print(f"  │  Studio Dashboard   :  {url + '/':<41s}│")
     print(f"  │  OpenAI Base URL    :  {url + '/v1':<41s}│")
     print(f"  │  Anthropic / Claude :  {url:<41s}│")
     print(f"  │  Built-in MCP URL   :  {url + '/mcp':<41s}│")
@@ -75,9 +76,9 @@ def cmd_start(args: argparse.Namespace) -> int:
     print(f"  │  Combos ({len(combos)})         :  {', '.join(combos[:4]):<41s}│")
     print("  └──────────────────────────────────────────────────────────────────┘")
     print("")
-    print("  Quick Claude Code:  python3 iishkorouter/cli.py setup claude")
-    print("  Add a free key   :  python3 iishkorouter/cli.py keys add groq gsk_...")
-    print("  Helper Bot (TG)  :  https://t.me/Iishkorouterbot")
+    print("  Auto-setup 16 IDEs :  iishkorouter setup --all")
+    print("  7L Forensic Check  :  iishkorouter verify https://api.kilo.ai/api/gateway kilo-auto/free")
+    print("  Helper Bot (TG)    :  https://t.me/Iishkorouterbot  |  Free Models: https://t.me/iishkoai")
     print("")
 
     if args.open:
@@ -102,8 +103,8 @@ def cmd_keys(args: argparse.Namespace) -> int:
         configured = [(pid, p) for pid, p in provs_cfg.items() if p.get("api_keys")]
         print(f"Configured provider key pools in {PROVIDERS_PATH.name} ({len(configured)} providers):")
         if not configured:
-            print("  (none yet — 17+ keyless $0 routes work automatically!)")
-            print("  Add a key: python3 iishkorouter/cli.py keys add groq gsk_YOUR_KEY")
+            print("  (none yet — live keyless $0 routes work automatically!)")
+            print("  Add a key: iishkorouter keys add grexlabs YOUR_FREE_KEY")
         for pid, p in configured:
             keys = p.get("api_keys") or []
             masked = [f"{k[:6]}...{k[-4:]}" if len(k) > 12 else "***" for k in keys]
@@ -111,7 +112,7 @@ def cmd_keys(args: argparse.Namespace) -> int:
         return 0
 
     if not args.provider:
-        print("Error: specify provider id (e.g. groq, openrouter, grexlabs, aihubmix, z-ai)")
+        print("Error: specify provider id (e.g. silvr-ai, grexlabs, aihubmix, openrouter, groq)")
         return 1
 
     pid = args.provider.strip().lower()
@@ -205,89 +206,101 @@ def cmd_test(args: argparse.Namespace) -> int:
         return 0
     except Exception as exc:
         print(f"TEST FAILED against {url}: {exc}")
-        print("Make sure iishkoRouter is running: python3 iishkorouter/cli.py start")
+        print("Make sure iishkoRouter is running: iishkorouter start")
         return 1
 
 
+TOOL_ALIASES = {
+    "claude": "claude-code",
+    "cursor": "cursor-mcp",
+    "windsurf": "windsurf-mcp",
+    "env": "universal-env",
+    "shell": "shell-rc",
+    "mcp": "project-mcp",
+}
+
+
 def cmd_setup(args: argparse.Namespace) -> int:
-    base = f"http://127.0.0.1:{args.port}"
+    from features import CLIToolManager
+
+    mgr = CLIToolManager(port=args.port)
     model = args.model or "auto/coding"
-    tool = args.tool
 
-    if tool == "claude":
-        snippet = "\n".join([
-            "# Claude Code -> iishkoRouter (native /v1/messages + automatic OpenAI<->Anthropic translation)",
-            f'export ANTHROPIC_BASE_URL="{base}"',
-            'export ANTHROPIC_AUTH_TOKEN="iishko-local"',
-            f'export ANTHROPIC_MODEL="{model}"',
-            "claude",
-        ])
-        print(snippet)
+    if args.list:
+        tools = mgr.status(combo=model)
+        print(f"16 Supported 1-Click Auto-Config Targets (model={model}, port={args.port}):\n")
+        for t in tools:
+            flag = "CONFIGURED" if t["configured"] else ("DETECTED" if t["installed"] else "available")
+            print(f"  - {t['id']:16s} [{flag:10s}] {t['name']} -> {t['path']}")
+        print("\nRun `iishkorouter setup --all` to configure all detected tools with .iishko.bak backups.")
         return 0
 
-    if tool == "opencode":
-        cfg_path = Path.home() / ".config/opencode/opencode.json"
-        cfg = {
-            "$schema": "https://opencode.ai/config.json",
-            "provider": {
-                "iishkorouter": {
-                    "npm": "@ai-sdk/openai-compatible",
-                    "name": "iishkoRouter",
-                    "options": {"baseURL": f"{base}/v1", "apiKey": "iishko-local"},
-                    "models": {
-                        "auto/abuz": {"name": "iishkoRouter Top Abuz"},
-                        "auto/coding": {"name": "iishkoRouter Free Coding"},
-                        "auto/free": {"name": "iishkoRouter Smart Free"},
-                        "auto/keyless": {"name": "iishkoRouter Keyless $0"},
-                    },
-                }
-            },
-            "model": f"iishkorouter/{model}",
-        }
-        if args.write:
-            cfg_path.parent.mkdir(parents=True, exist_ok=True)
-            if cfg_path.exists():
-                try:
-                    existing = json.loads(cfg_path.read_text(encoding="utf-8"))
-                    existing.setdefault("provider", {})["iishkorouter"] = cfg["provider"]["iishkorouter"]
-                    existing["model"] = cfg["model"]
-                    cfg = existing
-                except Exception:
-                    pass
-            cfg_path.write_text(json.dumps(cfg, indent=2), encoding="utf-8")
-            print(f"Wrote OpenCode config -> {cfg_path}")
-        else:
-            print(f"# Preview for {cfg_path} (pass --write to apply):\n")
-            print(json.dumps(cfg, indent=2))
+    if args.all:
+        mode = "all" if args.force_all else "detected"
+        res = mgr.apply_all(combo=model, mode=mode)
+        print(f"[OK] Auto-configured {res['applied_count']} target(s) (mode={mode}, combo={model}, backups=.iishko.bak):")
+        for item in res["applied"]:
+            print(f"  + {item.get('name') or item.get('tool_id')}: {item.get('path')}")
+        if res.get("errors"):
+            print("Errors:")
+            for err in res["errors"]:
+                print(f"  ! {err}")
         return 0
 
-    if tool == "codex":
-        cfg_path = Path.home() / ".codex/config.toml"
-        block = (
-            f'model = "{model}"\n'
-            f'model_provider = "iishkorouter"\n\n'
-            f'[model_providers.iishkorouter]\n'
-            f'name = "iishkoRouter"\n'
-            f'base_url = "{base}/v1"\n'
-            f'env_key = "IISHKO_ROUTER_KEY"\n'
-        )
-        if args.write:
-            cfg_path.parent.mkdir(parents=True, exist_ok=True)
-            cfg_path.write_text(block, encoding="utf-8")
-            print(f"Wrote Codex CLI config -> {cfg_path}")
-        else:
-            print(f"# Preview for {cfg_path} (pass --write to apply):\n\n{block}")
-        return 0
+    if not args.tool:
+        print("Specify a tool id (e.g. `claude-code`, `cursor-mcp`, `opencode`, `codex`) or pass `--all` / `--list`.")
+        return 1
 
-    # cursor / cline
-    print(
-        f"# {tool.title()} OpenAI-Compatible Settings\n"
-        f"Base URL:  {base}/v1\n"
-        f"API Key:   iishko-local\n"
-        f"Model ID:  {model}  (or auto/abuz, auto/free, auto/keyless, auto/cascade, auto/fusion, auto/swarm)\n"
-        f"MCP URL:   {base}/mcp\n"
-    )
+    tid = TOOL_ALIASES.get(args.tool.lower(), args.tool.lower())
+    if args.write:
+        res = mgr.apply(tid, combo=model)
+        if res.get("ok"):
+            print(f"[OK] Configured {res.get('name', tid)} -> {res.get('path')} (backup: .iishko.bak)")
+            return 0
+        print(f"[ERR] {res.get('error', 'Failed to apply')}")
+        return 1
+
+    snip = mgr.snippet_for(tid, combo=model)
+    print(f"# Preview for {tid} (pass --write to apply safely with .iishko.bak backup):\n")
+    print(snip)
     return 0
+
+
+def cmd_restore(args: argparse.Namespace) -> int:
+    from features import CLIToolManager
+
+    mgr = CLIToolManager(port=args.port)
+    if args.all:
+        res = mgr.restore_all()
+        print(f"[OK] Restored {res['restored_count']} config(s) from .iishko.bak backups.")
+        return 0
+    if not args.tool:
+        print("Specify a tool id or pass `--all`.")
+        return 1
+    tid = TOOL_ALIASES.get(args.tool.lower(), args.tool.lower())
+    res = mgr.restore(tid)
+    print(f"[{'OK' if res.get('ok') else 'ERR'}] {res}")
+    return 0 if res.get("ok") else 1
+
+
+def cmd_verify(args: argparse.Namespace) -> int:
+    from v34_tools import run_authenticity_probe
+
+    print(f"Running 7-Layer Forensic Authenticity Probe -> {args.base_url} (claimed: {args.model}) ...")
+    res = asyncio.run(
+        run_authenticity_probe(
+            base_url=args.base_url,
+            claimed_model=args.model,
+            api_key=args.key or "",
+            provider_id=args.base_url,
+        )
+    )
+    print(f"\nVerdict : {res.get('verdict')} ({res.get('authenticity_score', 0)}/100)")
+    print(f"Proto   : {str(res.get('protocol') or 'openai').upper()} | Returned: {res.get('returned_model') or '—'} | Vendor: {res.get('expected_vendor')}")
+    print(f"Metrics : {res.get('avg_latency_ms', 0)}ms | ~{res.get('tokens_per_sec', 0)} tok/s | Bloat: +{res.get('wrapper_bloat_tokens', 0)} tok\n")
+    for ch in res.get("checks", []):
+        print(f"  [{ch.get('status','?').upper():4s}] {ch.get('signal')}: {ch.get('detail')}")
+    return 0 if res.get("ok") else 1
 
 
 def cmd_doctor(args: argparse.Namespace) -> int:
@@ -295,20 +308,20 @@ def cmd_doctor(args: argparse.Namespace) -> int:
     try:
         with urllib.request.urlopen(url, timeout=4) as r:
             d = json.loads(r.read().decode("utf-8"))
-        print(f"OK | iishkoRouter LIVE on http://127.0.0.1:{args.port}")
+        print(f"OK | iishkoRouter v3.7 LIVE on http://127.0.0.1:{args.port}")
         print(f"   Providers total: {d.get('providers_total')} | Ready now: {d.get('providers_ready')}")
         print(f"   Combos ({len(d.get('combos', []))}): {', '.join(d.get('combos', []))}")
         return 0
     except Exception as exc:
         print(f"NOT RUNNING on http://127.0.0.1:{args.port} ({exc})")
-        print("Start it with: python3 iishkorouter/cli.py start")
+        print("Start it with: iishkorouter start")
         return 1
 
 
 def cmd_export(args: argparse.Namespace) -> int:
     presets = _load_presets()
     top = [p for p in presets.get("providers", []) if (p.get("api_base") or p.get("anthropic_base")) and p.get("audit_status") != "waf_403"][: args.limit]
-    if args.target == "omniroute":
+    if args.target in ("nodes", "omniroute"):
         nodes = [
             {
                 "id": f"openai-compatible-{p['id']}",
@@ -321,7 +334,7 @@ def cmd_export(args: argparse.Namespace) -> int:
             }
             for p in top
         ]
-        print(json.dumps({"target": "OmniRoute", "customProviderNodes": nodes, "combo": {"name": "iishko-free", "strategy": "fallback", "models": [f"{n['id']}/{n['models'][0]}" for n in nodes]}}, indent=2, ensure_ascii=False))
+        print(json.dumps({"format": "nodes-v1", "customProviderNodes": nodes, "combo": {"name": "iishko-free", "strategy": "fallback", "models": [f"{n['id']}/{n['models'][0]}" for n in nodes]}}, indent=2, ensure_ascii=False))
     else:
         provs = [
             {
@@ -335,18 +348,18 @@ def cmd_export(args: argparse.Namespace) -> int:
             }
             for p in top
         ]
-        print(json.dumps({"target": "9Router", "customProviders": provs, "combos": [{"name": "iishko-free", "mode": "fallback", "targets": [{"provider": p["id"], "model": p["models"][0]} for p in provs]}]}, indent=2, ensure_ascii=False))
+        print(json.dumps({"format": "pool-v1", "customProviders": provs, "combos": [{"name": "iishko-free", "mode": "fallback", "targets": [{"provider": p["id"], "model": p["models"][0]} for p in provs]}]}, indent=2, ensure_ascii=False))
     return 0
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser(description="iishkoRouter v2.0 CLI — Launch, Key Pools, Top Abuz, Auto-Setup & Export")
+    ap = argparse.ArgumentParser(description="iishkoRouter v3.7 CLI — Gateway, 16-Tool Auto-Config, 7L Forensic Verify & Key Pools")
     ap.add_argument("--port", type=int, default=20128)
     sub = ap.add_subparsers(dest="cmd", required=True)
 
-    p_st = sub.add_parser("start", help="Launch iishkoRouter gateway + Obsidian Mission Control UI")
+    p_st = sub.add_parser("start", help="Launch iishkoRouter v3.7 gateway + Glyph-Dark Studio UI")
     p_st.add_argument("--host", default="127.0.0.1")
-    p_st.add_argument("--open", action="store_true", help="Open Mission Control UI in default browser")
+    p_st.add_argument("--open", action="store_true", help="Open Studio UI in default browser")
     p_st.set_defaults(func=cmd_start)
 
     p_k = sub.add_parser("keys", help="Manage multi-key pools in providers.json (add, list, remove)")
@@ -366,17 +379,31 @@ def main() -> int:
     p_ts.add_argument("--prompt", default="Reply with OK and your model name in 5 words.")
     p_ts.set_defaults(func=cmd_test)
 
-    p_set = sub.add_parser("setup", help="Generate or write client config (claude, opencode, codex, cursor, cline)")
-    p_set.add_argument("tool", choices=["claude", "opencode", "codex", "cursor", "cline"])
+    p_set = sub.add_parser("setup", help="1-click auto-configure 16 IDEs/CLIs with .iishko.bak backup")
+    p_set.add_argument("tool", nargs="?", default="", help="Tool id (claude-code, cursor-mcp, codex, opencode, cline, windsurf-mcp, zed, continue, aider, ...)")
     p_set.add_argument("--model", default="auto/coding")
-    p_set.add_argument("--write", action="store_true", help="Write directly to user config file")
+    p_set.add_argument("--write", action="store_true", help="Write directly to user config file (saves .iishko.bak)")
+    p_set.add_argument("--all", action="store_true", help="Configure all detected IDEs/CLIs on this machine in 1 shot")
+    p_set.add_argument("--force-all", action="store_true", help="With --all, write configs even for tools not yet installed")
+    p_set.add_argument("--list", action="store_true", help="List all 16 auto-config targets and detection status")
     p_set.set_defaults(func=cmd_setup)
+
+    p_res = sub.add_parser("restore", help="Rollback auto-configured IDE/CLI files from .iishko.bak backups")
+    p_res.add_argument("tool", nargs="?", default="")
+    p_res.add_argument("--all", action="store_true", help="Restore all backed-up tool configs")
+    p_res.set_defaults(func=cmd_restore)
+
+    p_ver = sub.add_parser("verify", help="Run 7-Layer Forensic Authenticity Probe against any OpenAI or Anthropic endpoint")
+    p_ver.add_argument("base_url", help="Base URL (e.g. https://api.kilo.ai/api/gateway or https://api.anthropic.com)")
+    p_ver.add_argument("model", help="Claimed model ID (e.g. claude-opus-5-6 or kilo-auto/free)")
+    p_ver.add_argument("key", nargs="?", default="", help="Optional API key (leave empty for keyless)")
+    p_ver.set_defaults(func=cmd_verify)
 
     p_doc = sub.add_parser("doctor", help="Check live iishkoRouter health")
     p_doc.set_defaults(func=cmd_doctor)
 
-    p_exp = sub.add_parser("export", help="Export top free providers to OmniRoute or 9Router JSON")
-    p_exp.add_argument("target", choices=["omniroute", "9router"])
+    p_exp = sub.add_parser("export", help="Export top free providers as JSON (nodes or pool format)")
+    p_exp.add_argument("target", choices=["nodes", "pool"])
     p_exp.add_argument("--limit", type=int, default=12)
     p_exp.set_defaults(func=cmd_export)
 

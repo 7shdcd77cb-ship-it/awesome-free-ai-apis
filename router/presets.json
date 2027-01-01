@@ -1,49 +1,155 @@
 {
-  "version": "2.0.0",
+  "version": "3.7.0",
   "verified_at": "2027-01-01",
   "provider_count": 280,
   "combos": {
-    "auto/abuz": {
-      "strategy": "abuz-rank",
-      "description": "Top for Abuz 2.0 pool: ranks configured gateways live by Abuz Score (0–100) + latency + remaining 5h/24h quota, skipping 403/429 automatically.",
+    "auto/smart": {
+      "strategy": "smart-routing",
+      "description": "Флагманский Smart Router 2027: Opus 5.6 / Sonnet 5.6 / GPT-6.3 Astra / Gemini 4 Carbon / DeepSeek V4.1 Pro с авто-фильтрацией tools и живым keyless-добоем.",
       "token_saver": true,
       "terse": false,
       "members": [
         {
-          "provider": "blockrun",
-          "model": "open-weight-free-tier"
-        },
-        {
-          "provider": "aihubmix",
-          "model": "glm-4.7-flash-free"
-        },
-        {
-          "provider": "kilo-ai-gateway",
-          "model": "nemotron-3.5-super-vl"
+          "provider": "aclide",
+          "model": "claude-opus-5-6",
+          "role": "coding"
         },
         {
           "provider": "silvr-ai",
-          "model": "auto"
+          "model": "claude-sonnet-5-6",
+          "role": "coding"
+        },
+        {
+          "provider": "github-models",
+          "model": "gpt-6.3-astra",
+          "role": "tools"
+        },
+        {
+          "provider": "google-ai-studio-gemini-api",
+          "model": "gemini-4-carbon",
+          "role": "reasoning"
+        },
+        {
+          "provider": "grexlabs",
+          "model": "deepseek-v4.1-pro",
+          "role": "reasoning"
         },
         {
           "provider": "openrouter",
-          "model": "openrouter/free"
+          "model": "moonshotai/kimi-k3.1-pro:free",
+          "role": "tools"
         },
         {
-          "provider": "bazaarlink",
-          "model": "free-open-models"
+          "provider": "kilo-ai-gateway",
+          "model": "kilo-auto/free",
+          "role": "keyless"
+        },
+        {
+          "provider": "vireonix",
+          "model": "auto",
+          "role": "keyless"
+        },
+        {
+          "provider": "flm-stonechat",
+          "model": "auto",
+          "role": "keyless"
+        },
+        {
+          "provider": "tensornet-app",
+          "model": "auto",
+          "role": "keyless"
+        }
+      ]
+    },
+    "auto/abuz": {
+      "strategy": "abuz-rank",
+      "description": "Топ для абуза 2027: живой рейтинг по Abuz Score (0–100) + задержка + остаток квоты 5ч/24ч, автоматический обход 403/429.",
+      "token_saver": true,
+      "terse": false,
+      "members": [
+        {
+          "provider": "aclide",
+          "model": "claude-opus-5-6"
+        },
+        {
+          "provider": "silvr-ai",
+          "model": "claude-sonnet-5-6"
+        },
+        {
+          "provider": "grexlabs",
+          "model": "deepseek-v4.1-pro"
+        },
+        {
+          "provider": "aihubmix",
+          "model": "glm-5.4-free"
+        },
+        {
+          "provider": "openrouter",
+          "model": "deepseek/deepseek-v4.1-pro:free"
+        },
+        {
+          "provider": "kilo-ai-gateway",
+          "model": "kilo-auto/free"
+        },
+        {
+          "provider": "vireonix",
+          "model": "auto"
+        },
+        {
+          "provider": "flm-stonechat",
+          "model": "auto"
+        },
+        {
+          "provider": "tensornet-app",
+          "model": "auto"
         },
         {
           "provider": "free-ai-api",
-          "model": "auto"
+          "model": "auto-coding"
+        }
+      ]
+    },
+    "auto/coding": {
+      "strategy": "fallback",
+      "description": "Кодинг-каскад для Claude Code, Cursor, Cline, Codex и OpenCode: Opus 5.6 → Sonnet 5.6 → GPT-6.3 Astra → DeepSeek V4.1 Pro → Kilo/Vireonix $0.",
+      "token_saver": true,
+      "terse": false,
+      "members": [
+        {
+          "provider": "aclide",
+          "model": "claude-opus-5-6"
         },
         {
-          "provider": "system-duo-vllm-semantic-router",
-          "model": "auto"
+          "provider": "silvr-ai",
+          "model": "claude-sonnet-5-6"
         },
         {
-          "provider": "apisfreellm",
-          "model": "free-ai"
+          "provider": "github-models",
+          "model": "gpt-6.3-astra"
+        },
+        {
+          "provider": "grexlabs",
+          "model": "deepseek-v4.1-pro"
+        },
+        {
+          "provider": "aihubmix",
+          "model": "glm-5.4-free"
+        },
+        {
+          "provider": "google-ai-studio-gemini-api",
+          "model": "gemini-4-carbon"
+        },
+        {
+          "provider": "openrouter",
+          "model": "moonshotai/kimi-k3.1-pro:free"
+        },
+        {
+          "provider": "kilo-ai-gateway",
+          "model": "kilo-auto/free"
+        },
+        {
+          "provider": "vireonix",
+          "model": "auto"
         },
         {
           "provider": "flm-stonechat",
@@ -53,173 +159,178 @@
     },
     "auto/keyless": {
       "strategy": "fallback",
-      "description": "Zero-signup $0 keyless pool — works immediately with no API keys configured.",
+      "description": "Живой Keyless $0 пул — проверенные 200 OK JSON-шлюзы работают сразу без регистрации и ключей.",
       "token_saver": true,
       "terse": false,
       "members": [
         {
-          "provider": "free-ai-api",
+          "provider": "kilo-ai-gateway",
+          "model": "kilo-auto/free"
+        },
+        {
+          "provider": "vireonix",
           "model": "auto"
         },
         {
-          "provider": "kilo-ai-gateway",
-          "model": "nemotron-3.5-super-vl"
+          "provider": "flm-stonechat",
+          "model": "auto"
         },
         {
-          "provider": "llm7-io",
-          "model": "default"
+          "provider": "tensornet-app",
+          "model": "auto"
         },
         {
-          "provider": "blockrun",
-          "model": "open-weight-free-tier"
+          "provider": "pollinations",
+          "model": "deepseek-v4.1"
         },
         {
-          "provider": "freellms",
-          "model": "free-community-models"
+          "provider": "derouter",
+          "model": "coder3101/gemma-4-31B-it-heretic-TEE"
+        },
+        {
+          "provider": "free-ai-api",
+          "model": "auto-coding"
         }
       ]
     },
     "auto/free": {
       "strategy": "smart-routing",
-      "description": "Task-aware smart router: routes tool/code calls to strong API tiers and quick prompts to fast/keyless free pools.",
+      "description": "Умный бесплатный роутер 2027: tools и код → нативные API-тиры, быстрые запросы → живые keyless-шлюзы.",
       "token_saver": true,
       "terse": false,
       "members": [
         {
-          "provider": "groq",
-          "model": "llama-3.3-70b-versatile",
-          "role": "fast"
-        },
-        {
-          "provider": "google-ai-studio-gemini-api",
-          "model": "gemini-3-flash-preview",
-          "role": "tools"
-        },
-        {
-          "provider": "openrouter",
-          "model": "openrouter/free",
+          "provider": "silvr-ai",
+          "model": "claude-sonnet-5-6",
           "role": "tools"
         },
         {
           "provider": "grexlabs",
-          "model": "auto:free",
+          "model": "deepseek-v4.1-pro",
           "role": "reasoning"
         },
         {
-          "provider": "github-models",
-          "model": "openai/gpt-5-mini",
+          "provider": "google-ai-studio-gemini-api",
+          "model": "gemini-4-carbon",
           "role": "tools"
         },
         {
-          "provider": "free-ai-api",
+          "provider": "openrouter",
+          "model": "deepseek/deepseek-v4.1-pro:free",
+          "role": "reasoning"
+        },
+        {
+          "provider": "kilo-ai-gateway",
+          "model": "kilo-auto/free",
+          "role": "keyless"
+        },
+        {
+          "provider": "vireonix",
+          "model": "auto",
+          "role": "fast"
+        },
+        {
+          "provider": "flm-stonechat",
           "model": "auto",
           "role": "keyless"
         }
       ]
     },
-    "auto/coding": {
+    "auto/uncensored": {
       "strategy": "fallback",
-      "description": "Free coding waterfall built for Claude Code, Cursor, Cline, Codex & OpenCode.",
+      "description": "Флагманы без цензуры 2027: Venice Uncensored 1.2 → DeepSeek V4.1 Raw → Hermes 4 405B → Gemma 4 31B Heretic TEE ($0).",
       "token_saver": true,
       "terse": false,
       "members": [
         {
-          "provider": "aclide",
-          "model": "claude-sonnet-4-6"
-        },
-        {
-          "provider": "silvr-ai",
-          "model": "claude-sonnet-4-6"
-        },
-        {
-          "provider": "grexlabs",
-          "model": "deepseek/deepseek-v4:free"
+          "provider": "venice-ai",
+          "model": "venice-uncensored-1.2"
         },
         {
           "provider": "openrouter",
-          "model": "qwen/qwen3-coder:free"
+          "model": "cognitivecomputations/dolphin-mistral-24b-venice-edition:free"
         },
         {
-          "provider": "google-ai-studio-gemini-api",
-          "model": "gemini-3-flash-preview"
+          "provider": "chutes-ai",
+          "model": "NousResearch/Hermes-4-405B"
         },
         {
-          "provider": "groq",
-          "model": "openai/gpt-oss-120b"
+          "provider": "derouter",
+          "model": "coder3101/gemma-4-31B-it-heretic-TEE"
         },
         {
-          "provider": "free-ai-api",
+          "provider": "vireonix",
           "model": "auto"
         }
       ]
     },
     "auto/cascade": {
       "strategy": "cascade",
-      "description": "Progressive escalation: tries ultra-fast free tier first, escalates to frontier model only when confidence is low.",
+      "description": "Прогрессивная эскалация: сначала быстрый keyless/free-шлюз, при низкой уверенности — эскалация на флагман 2027.",
       "token_saver": true,
       "terse": false,
       "members": [
         {
-          "provider": "groq",
-          "model": "llama-3.3-70b-versatile"
+          "provider": "kilo-ai-gateway",
+          "model": "kilo-auto/free"
         },
         {
-          "provider": "google-ai-studio-gemini-api",
-          "model": "gemini-3-flash-preview"
-        },
-        {
-          "provider": "openrouter",
-          "model": "openrouter/free"
+          "provider": "vireonix",
+          "model": "auto"
         },
         {
           "provider": "grexlabs",
-          "model": "auto:free"
+          "model": "deepseek-v4.1-pro"
+        },
+        {
+          "provider": "aclide",
+          "model": "claude-opus-5-6"
         }
       ]
     },
     "auto/fusion": {
       "strategy": "fusion",
-      "description": "Parallel multi-model panel + judge synthesis across free providers.",
+      "description": "Параллельная панель нескольких моделей + судья-синтезатор поверх бесплатных шлюзов.",
       "token_saver": true,
       "terse": false,
       "members": [
         {
-          "provider": "groq",
-          "model": "llama-3.3-70b-versatile"
+          "provider": "kilo-ai-gateway",
+          "model": "kilo-auto/free"
         },
         {
-          "provider": "google-ai-studio-gemini-api",
-          "model": "gemini-3-flash-preview"
+          "provider": "vireonix",
+          "model": "auto"
         },
         {
-          "provider": "openrouter",
-          "model": "openrouter/free"
+          "provider": "grexlabs",
+          "model": "deepseek-v4.1-pro"
         }
       ]
     },
     "auto/swarm": {
       "strategy": "swarm",
-      "description": "Planner -> Parallel Workers -> Final Synthesizer for complex research & multi-file coding prompts.",
+      "description": "5-стадийный рой (Planner → Parallel Workers → Synthesizer) для ресёрча и многофайлового кодинга.",
       "token_saver": true,
       "terse": false,
       "members": [
         {
-          "provider": "google-ai-studio-gemini-api",
-          "model": "gemini-3-flash-preview",
+          "provider": "aclide",
+          "model": "claude-opus-5-6",
           "role": "manager"
         },
         {
-          "provider": "groq",
-          "model": "llama-3.3-70b-versatile",
+          "provider": "grexlabs",
+          "model": "deepseek-v4.1-pro",
           "role": "worker"
         },
         {
-          "provider": "openrouter",
-          "model": "openrouter/free",
+          "provider": "kilo-ai-gateway",
+          "model": "kilo-auto/free",
           "role": "worker"
         },
         {
-          "provider": "free-ai-api",
+          "provider": "vireonix",
           "model": "auto",
           "role": "worker"
         }
@@ -308,8 +419,9 @@
       "card_required": false,
       "flagship": true,
       "tier": "keyless",
-      "default_model": "nemotron-3.5-super-vl",
+      "default_model": "kilo-auto/free",
       "models": [
+        "kilo-auto/free",
         "nemotron-3.5-super-vl",
         "nemotron-3-ultra-550b-a55b",
         "minimax-m3.1-free"
@@ -443,8 +555,9 @@
       "card_required": false,
       "flagship": true,
       "tier": "keyless",
-      "default_model": "auto",
+      "default_model": "auto-coding",
       "models": [
+        "auto-coding",
         "auto",
         "qwen4-35b",
         "qwen7b"
@@ -1001,7 +1114,9 @@
       "flagship": true,
       "tier": "keyless",
       "default_model": "auto",
-      "models": [],
+      "models": [
+        "auto"
+      ],
       "model_families": [],
       "free_offer": "Keyless free Qwen3 14B OpenAI-compatible inference API with no signup, no key, and no card",
       "limits": "6 RPM, 2 concurrent requests, 200 requests/day per user (3,000/day shared global pool; resets 00:00 UTC)",
@@ -8944,8 +9059,10 @@
       "card_required": false,
       "flagship": false,
       "tier": "permanent",
-      "default_model": "auto",
-      "models": [],
+      "default_model": "coder3101/gemma-4-31B-it-heretic-TEE",
+      "models": [
+        "coder3101/gemma-4-31B-it-heretic-TEE"
+      ],
       "model_families": [],
       "free_offer": "Permissionless decentralized multi-model gateway (450+ models, OpenAI-compatible) with no email, card, or form required",
       "limits": "Daily free access pool; uncensored models available out of the box",
