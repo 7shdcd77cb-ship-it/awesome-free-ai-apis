@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""iishkoRouter v3.7 CLI — Launch Glyph-Dark Studio gateway, manage multi-key pools,
+"""iishkoRouter v3.8 CLI — Launch Glyph-Dark Studio gateway, manage multi-key pools,
 auto-configure 16 IDEs/CLIs in 1 command (with .iishko.bak backups & rollback),
 run 7-Layer Forensic Authenticity probes (OpenAI + Anthropic), and live smoke tests.
 
@@ -66,7 +66,7 @@ def cmd_start(args: argparse.Namespace) -> int:
 
     print("")
     print("  ┌──────────────────────────────────────────────────────────────────┐")
-    print("  │  iishkoRouter v3.7  ·  1-Click Studio & $0 AI Gateway (@AlStack) │")
+    print("  │  iishkoRouter v3.8  ·  1-Click Studio & $0 AI Gateway (@AlStack) │")
     print("  ├──────────────────────────────────────────────────────────────────┤")
     print(f"  │  Studio Dashboard   :  {url + '/':<41s}│")
     print(f"  │  OpenAI Base URL    :  {url + '/v1':<41s}│")
@@ -308,7 +308,7 @@ def cmd_doctor(args: argparse.Namespace) -> int:
     try:
         with urllib.request.urlopen(url, timeout=4) as r:
             d = json.loads(r.read().decode("utf-8"))
-        print(f"OK | iishkoRouter v3.7 LIVE on http://127.0.0.1:{args.port}")
+        print(f"OK | iishkoRouter v3.8 LIVE on http://127.0.0.1:{args.port}")
         print(f"   Providers total: {d.get('providers_total')} | Ready now: {d.get('providers_ready')}")
         print(f"   Combos ({len(d.get('combos', []))}): {', '.join(d.get('combos', []))}")
         return 0
@@ -353,11 +353,11 @@ def cmd_export(args: argparse.Namespace) -> int:
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser(description="iishkoRouter v3.7 CLI — Gateway, 16-Tool Auto-Config, 7L Forensic Verify & Key Pools")
+    ap = argparse.ArgumentParser(description="iishkoRouter v3.8 CLI — Gateway, 16-Tool Auto-Config, 7L Forensic Verify & Key Pools")
     ap.add_argument("--port", type=int, default=20128)
     sub = ap.add_subparsers(dest="cmd", required=True)
 
-    p_st = sub.add_parser("start", help="Launch iishkoRouter v3.7 gateway + Glyph-Dark Studio UI")
+    p_st = sub.add_parser("start", help="Launch iishkoRouter v3.8 gateway + Glyph-Dark Studio UI")
     p_st.add_argument("--host", default="127.0.0.1")
     p_st.add_argument("--open", action="store_true", help="Open Studio UI in default browser")
     p_st.set_defaults(func=cmd_start)

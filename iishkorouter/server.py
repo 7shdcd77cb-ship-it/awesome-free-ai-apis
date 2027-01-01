@@ -42,7 +42,11 @@ import uvicorn
 from engine import IishkoRouterEngine
 from mcp_server import handle_mcp_rpc
 from token_compactor import compact_text, estimate_tokens, scrub_secrets
-from translator import chat_to_responses_response, responses_to_chat_request
+from translator import (
+    chat_to_responses_response,
+    openai_sse_to_responses_sse,
+    responses_to_chat_request,
+)
 from v34_tools import (
     DEFAULT_GUARDRAILS,
     DEFAULT_ROUTING_RULES,
@@ -77,7 +81,7 @@ async def lifespan(_app: FastAPI):
             await engine.close()
 
 
-app = FastAPI(title="iishkoRouter", version="3.6.0", lifespan=lifespan)
+app = FastAPI(title="iishkoRouter", version="3.8.0", lifespan=lifespan)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],
@@ -121,7 +125,7 @@ def _load_full_catalog() -> list[dict[str, Any]]:
 async def dashboard() -> HTMLResponse:
     if DASHBOARD_PATH.exists():
         return HTMLResponse(DASHBOARD_PATH.read_text(encoding="utf-8"))
-    return HTMLResponse("<h1>iishkoRouter v3.4</h1><p>Gateway live on /v1 and /mcp</p>")
+    return HTMLResponse("<h1>iishkoRouter v3.8</h1><p>Gateway live on /v1 and /mcp</p>")
 
 
 @app.get("/health")
@@ -130,7 +134,7 @@ async def health() -> dict[str, Any]:
     return {
         "ok": True,
         "service": "iishkoRouter",
-        "version": "3.6.0",
+        "version": "3.8.0",
         "runtime": "python-fastapi",
         "uptime_sec": int(time.time() - getattr(e, "started_at", time.time())),
         "providers_total": len(e.providers),
@@ -337,14 +341,18 @@ async def v1_web_fetch(request: Request):
 async def gemini_v1beta(model_action: str, request: Request):
     e = _eng()
     model = model_action.split(":", 1)[0] if ":" in model_action else model_action
+    is_stream = ("streamGenerateContent" in model_action) or (request.query_params.get("alt") == "sse")
     _check_acl(e, request, model)
     payload = await request.json()
     try:
-        res = await e.gemini_generate_content(model, payload)
+        res = await e.gemini_generate_content(model, payload, stream=is_stream, tenant_id=_tenant_from_request(request))
     except PermissionError as exc:
         raise HTTPException(status_code=429, detail=str(exc)) from exc
     except Exception as exc:
         raise HTTPException(status_code=502, detail=str(exc)) from exc
+    if isinstance(res, tuple):
+        stream_iter, hdrs = res
+        return StreamingResponse(stream_iter, media_type="text/event-stream", headers=hdrs)
     return JSONResponse(res)
 
 
@@ -373,18 +381,27 @@ async def anthropic_count_tokens(request: Request) -> dict[str, int]:
 async def openai_responses(request: Request):
     e = _eng()
     payload = await request.json()
-    _check_acl(e, request, str(payload.get("model") or "auto/coding"))
+    req_model = str(payload.get("model") or "auto/coding")
+    _check_acl(e, request, req_model)
     chat_req = responses_to_chat_request(payload)
-    chat_req["stream"] = False
+    want_stream = bool(payload.get("stream", False))
+    chat_req["stream"] = want_stream
     try:
         res = await e.chat_completions(chat_req, tenant_id=_tenant_from_request(request))
     except PermissionError as exc:
         raise HTTPException(status_code=429, detail=str(exc)) from exc
     except Exception as exc:
         raise HTTPException(status_code=502, detail=str(exc)) from exc
+    if want_stream and isinstance(res, tuple):
+        stream_iter, hdrs = res
+        return StreamingResponse(
+            openai_sse_to_responses_sse(stream_iter, req_model),
+            media_type="text/event-stream",
+            headers={**hdrs, "X-Iishko-Protocol": "openai-responses-sse"},
+        )
     if not isinstance(res, dict):
         raise HTTPException(status_code=500, detail="Unexpected stream response")
-    return JSONResponse(chat_to_responses_response(res, str(payload.get("model") or "auto/coding")))
+    return JSONResponse(chat_to_responses_response(res, req_model))
 
 
 @app.post("/mcp")
@@ -450,6 +467,22 @@ async def api_enable_keyless() -> dict[str, Any]:
     return _eng().enable_all_keyless()
 
 
+@app.post("/api/providers/verify-keyless")
+async def api_verify_keyless(limit: int = 8) -> dict[str, Any]:
+    e = _eng()
+    candidates = [p["id"] for p in e.list_providers(only_keyless=True) if p.get("api_base") and "{" not in (p.get("api_base") or "")][: max(2, min(limit, 12))]
+
+    async def _probe(pid: str) -> dict[str, Any]:
+        try:
+            return await asyncio.wait_for(e.test_provider(pid), timeout=14.0)
+        except Exception as exc:
+            return {"provider": pid, "model": e.providers[pid].get("default_model", "auto"), "ok": False, "status": 504, "latency_ms": 14000, "reply": "", "error": str(exc)[:140]}
+
+    results = await asyncio.gather(*(_probe(pid) for pid in candidates))
+    ok_list = [r for r in results if r.get("ok")]
+    return {"ok": True, "checked": len(results), "alive": len(ok_list), "results": list(results)}
+
+
 @app.post("/api/providers/custom")
 async def api_add_custom_provider(request: Request) -> dict[str, Any]:
     try:
@@ -462,19 +495,27 @@ async def api_add_custom_provider(request: Request) -> dict[str, Any]:
 @app.post("/api/providers/{provider_id}")
 async def api_save_provider(provider_id: str, request: Request) -> dict[str, Any]:
     body = await request.json()
+    clear_keys = bool(body.get("clear_keys", False))
     keys_raw = body.get("api_keys")
     if keys_raw is None:
         keys_raw = body.get("keys")
     if keys_raw is None and body.get("api_key"):
         keys_raw = [str(body.get("api_key"))]
-    if keys_raw is None:
-        keys_raw = []
-    if isinstance(keys_raw, str):
-        keys_raw = [k.strip() for k in keys_raw.replace(",", "\n").splitlines() if k.strip()]
+    parsed_keys: list[str] | None
+    if clear_keys:
+        parsed_keys = []
+    elif keys_raw is None:
+        parsed_keys = None
+    else:
+        if isinstance(keys_raw, str):
+            lst = [k.strip() for k in keys_raw.replace(",", "\n").splitlines() if k.strip()]
+        else:
+            lst = [str(k).strip() for k in keys_raw if str(k).strip()]
+        parsed_keys = lst if lst else None
     try:
         updated = _eng().save_provider_config(
             provider_id,
-            api_keys=keys_raw,
+            api_keys=parsed_keys,
             enabled=bool(body.get("enabled", True)),
             custom_base=str(body.get("custom_base", "")),
             custom_model=str(body.get("custom_model") or body.get("default_model") or ""),
@@ -510,6 +551,11 @@ async def api_save_combo(combo_name: str, request: Request) -> dict[str, Any]:
     except ValueError as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
     return {"ok": True, "name": combo_name, "combo": saved}
+
+
+@app.delete("/api/combos/{combo_name:path}")
+async def api_delete_combo(combo_name: str) -> dict[str, Any]:
+    return {"ok": True, "name": combo_name, "deleted": _eng().delete_combo(combo_name)}
 
 
 @app.get("/api/aliases")
@@ -1876,7 +1922,7 @@ async def api_tools_load_test(request: Request) -> dict[str, Any]:
 @app.post("/api/tools/prompt-diff")
 async def api_tools_prompt_diff(request: Request) -> dict[str, Any]:
     body = await request.json()
-    target = str(body.get("target") or "free-ai-api/auto-coding").strip()
+    target = str(body.get("target") or "auto/keyless").strip()
     user_msg = str(body.get("user_prompt") or "Explain how circuit breakers protect an AI gateway.").strip()
     sys_a = str(body.get("system_a") or "Explain clearly in 3 sentences.").strip()
     sys_b = str(body.get("system_b") or "Answer as a terse staff engineer: 3 bullet points, max 10 words each.").strip()
@@ -1899,15 +1945,16 @@ async def api_tools_prompt_diff(request: Request) -> dict[str, Any]:
 
 
 def main() -> None:
-    ap = argparse.ArgumentParser(description="iishkoRouter v3.7 — 1-Click Studio & 25-Tool Free AI Gateway by @AlStack")
+    ap = argparse.ArgumentParser(description="iishkoRouter v3.8 — 1-Click Studio & 25-Tool Free AI Gateway by @AlStack")
     ap.add_argument("--host", default=os.environ.get("IISHKO_HOST", "127.0.0.1"), help="Bind host (default loopback 127.0.0.1)")
     ap.add_argument("--port", type=int, default=int(os.environ.get("IISHKO_PORT", "20128")), help="Bind port (default 20128)")
     args = ap.parse_args()
-    print(f"\n  iishkoRouter v3.7 — 1-Click Studio (@AlStack) live on http://{args.host}:{args.port}")
+    print(f"\n  iishkoRouter v3.8 — 1-Click Studio (@AlStack) live on http://{args.host}:{args.port}")
     print(f"  Dashboard:   http://{args.host}:{args.port}/")
     print(f"  OpenAI /v1:  http://{args.host}:{args.port}/v1/chat/completions")
+    print(f"  Codex SSE:   http://{args.host}:{args.port}/v1/responses")
     print(f"  Claude Code: ANTHROPIC_BASE_URL=http://{args.host}:{args.port} ANTHROPIC_AUTH_TOKEN=iishko-local claude")
-    print(f"  Gemini API:  http://{args.host}:{args.port}/v1beta/models/auto/smart:generateContent")
+    print(f"  Gemini SSE:  http://{args.host}:{args.port}/v1beta/models/auto/smart:streamGenerateContent?alt=sse")
     print(f"  MCP Server:  http://{args.host}:{args.port}/mcp")
     print(f"  Metrics:     http://{args.host}:{args.port}/metrics\n")
     uvicorn.run(app, host=args.host, port=args.port, log_level="info")

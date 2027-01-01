@@ -29,6 +29,10 @@ jobs:
           git diff --exit-code README.md README.ru.md llms.txt departments/ providers/ changelog/ data/models_index.json router/presets.json iishkorouter/presets.json
       - name: Syntax-check Python scripts, iishkoRouter, router and examples
         run: python3 -m py_compile scripts/*.py iishkorouter/*.py router/*.py examples/python/*.py
+      - name: Run iishkoRouter automated protocol & engine tests
+        run: |
+          pip install -q -r iishkorouter/requirements.txt
+          python3 -m unittest iishkorouter/test_router.py -v
 
   auto-truth-audit:
     if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'

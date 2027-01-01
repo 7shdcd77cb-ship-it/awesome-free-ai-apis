@@ -8,11 +8,11 @@ services:
     ports:
       - "127.0.0.1:20128:20128"
     volumes:
-      - ./providers.json:/app/iishkorouter/providers.json
       - iishko_state:/app/iishkorouter/state
     environment:
       - IISHKO_HOST=0.0.0.0
       - IISHKO_PORT=20128
+      - IISHKO_DB_PATH=/app/iishkorouter/state/iishko_state.db
 
 volumes:
   iishko_state:

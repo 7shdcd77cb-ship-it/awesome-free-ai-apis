@@ -1,5 +1,11 @@
 # Changelog
 
+## v3.8.0 — Full 5-Protocol Streaming, Visual Combo Builder, Live SSE & CI Test Suite — 2027-01-01
+
+- **Full 5-Protocol Streaming (`iishkorouter/translator.py`, `engine.py`, `server.py`):** Added true Codex CLI `/v1/responses` SSE streaming + `function_call` / `function_call_output` round-trips, Gemini `/v1beta/models/...:streamGenerateContent` SSE + `functionDeclarations`, and native Anthropic `/v1/messages` `thinking_delta` streaming for reasoning models.
+- **Visual Combo Builder & Live Studio UX (`iishkorouter/dashboard.html`):** Added create/edit/reorder/delete Combo Builder modal (`POST/DELETE /api/combos`), live `/api/events` SSE telemetry updates, 1-click Live Keyless verifier ranking verified `200 OK` gateways first (`Kilo AI`, `Vireonix`, `FLM Stonechat`, `TensorNet`, `Pollinations`, `deRouter TEE`), Provider Modal `/models` discovery + `Forensic 7L ↗` shortcut + safe key preservation.
+- **Local GPU & CLI Auto-Import + Fixed Docker Persistence + CI Tests:** Extended PC Auto-Import to detect `Ollama`, `LM Studio`, `vLLM`, `llama.cpp`, `gh auth token`, `~/.claude`, `~/.codex`, and `opencode`; fixed `docker-compose.yml` SQLite volume persistence (`IISHKO_DB_PATH`); added deterministic 11-test offline CI suite (`iishkorouter/test_router.py`).
+
 ## v3.7.0 — 1-Click Studio, 7L Forensic Engine & Green CI — 2027-01-01
 
 - **Glyph-Dark / Light Studio Dashboard (`iishkorouter/dashboard.html`):** Full architectural visual redesign (`Manrope` + `IBM Plex Mono`, `#0e0f11` canvas, translucent `#14161b` glass panels, `#3b82f6` cobalt active rail, live animated ASCII routing topology canvas `#routingCanvas`, single-row contextual tool bar).

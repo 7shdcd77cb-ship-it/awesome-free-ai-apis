@@ -1897,8 +1897,14 @@ class IishkoRouterEngine:
     # Native Gemini v1beta + Multimodal (Images, Audio STT/TTS, Search, Fetch)
     # ==========================================================================
 
-    async def gemini_generate_content(self, model: str, payload: dict[str, Any]) -> dict[str, Any]:
-        """Translate Gemini v1beta generateContent -> unified chat_completions -> Gemini response."""
+    async def gemini_generate_content(
+        self,
+        model: str,
+        payload: dict[str, Any],
+        stream: bool = False,
+        tenant_id: str = "local",
+    ) -> dict[str, Any] | tuple[AsyncIterator[bytes], dict[str, str]]:
+        """Translate Gemini v1beta generateContent / streamGenerateContent -> chat_completions -> Gemini response."""
         msgs: list[dict[str, Any]] = []
         sys_inst = payload.get("systemInstruction") or payload.get("system_instruction")
         if isinstance(sys_inst, dict):
@@ -1908,20 +1914,86 @@ class IishkoRouterEngine:
                 msgs.append({"role": "system", "content": sys_txt})
         for c in (payload.get("contents") or []):
             role = "assistant" if c.get("role") == "model" else "user"
-            txt = "\n".join(str(p.get("text", "")) for p in (c.get("parts") or []) if isinstance(p, dict) and p.get("text"))
-            msgs.append({"role": role, "content": txt})
+            parts = c.get("parts") or []
+            txt_parts: list[str] = []
+            tool_calls: list[dict[str, Any]] = []
+            for p in parts:
+                if not isinstance(p, dict):
+                    continue
+                if p.get("text"):
+                    txt_parts.append(str(p["text"]))
+                elif isinstance(p.get("functionCall"), dict):
+                    fc = p["functionCall"]
+                    tool_calls.append({
+                        "id": f"call_{secrets.token_hex(6)}",
+                        "type": "function",
+                        "function": {
+                            "name": str(fc.get("name") or "tool"),
+                            "arguments": json.dumps(fc.get("args") or {}, ensure_ascii=False),
+                        },
+                    })
+                elif isinstance(p.get("functionResponse"), dict):
+                    fr = p["functionResponse"]
+                    msgs.append({
+                        "role": "tool",
+                        "tool_call_id": str(fr.get("name") or "tool"),
+                        "content": json.dumps(fr.get("response") or {}, ensure_ascii=False),
+                    })
+            if tool_calls:
+                msgs.append({"role": "assistant", "content": "\n".join(txt_parts) or None, "tool_calls": tool_calls})
+            elif txt_parts:
+                msgs.append({"role": role, "content": "\n".join(txt_parts)})
+
         gen_cfg = payload.get("generationConfig") or {}
-        oai_req: dict[str, Any] = {"model": model, "messages": msgs or [{"role": "user", "content": "Hello"}], "stream": False}
+        oai_req: dict[str, Any] = {
+            "model": model,
+            "messages": msgs or [{"role": "user", "content": "Hello"}],
+            "stream": bool(stream),
+        }
         if gen_cfg.get("maxOutputTokens"):
             oai_req["max_tokens"] = int(gen_cfg["maxOutputTokens"])
         if gen_cfg.get("temperature") is not None:
             oai_req["temperature"] = float(gen_cfg["temperature"])
-        res = await self.chat_completions(oai_req)
+
+        # Translate Gemini tools[].functionDeclarations -> OpenAI tools
+        oai_tools: list[dict[str, Any]] = []
+        for t in (payload.get("tools") or []):
+            if not isinstance(t, dict):
+                continue
+            for fd in (t.get("functionDeclarations") or t.get("function_declarations") or []):
+                if isinstance(fd, dict) and fd.get("name"):
+                    oai_tools.append({
+                        "type": "function",
+                        "function": {
+                            "name": str(fd["name"]),
+                            "description": str(fd.get("description") or ""),
+                            "parameters": fd.get("parameters") or {"type": "object", "properties": {}},
+                        },
+                    })
+        if oai_tools:
+            oai_req["tools"] = oai_tools
+
+        res = await self.chat_completions(oai_req, tenant_id=tenant_id)
+        if stream and isinstance(res, tuple):
+            stream_iter, hdrs = res
+            return openai_sse_to_gemini_sse(stream_iter), {**hdrs, "X-Iishko-Protocol": "gemini-v1beta-sse"}
         assert isinstance(res, dict)
-        reply = (((res.get("choices") or [{}])[0].get("message") or {}).get("content") or "")
+        msg = ((res.get("choices") or [{}])[0].get("message") or {})
+        reply = str(msg.get("content") or msg.get("reasoning_content") or msg.get("reasoning") or "")
+        out_parts: list[dict[str, Any]] = []
+        if reply or not msg.get("tool_calls"):
+            out_parts.append({"text": reply})
+        for tc in (msg.get("tool_calls") or []):
+            fn = tc.get("function") or {}
+            raw_args = fn.get("arguments") or "{}"
+            try:
+                parsed_args = json.loads(raw_args) if isinstance(raw_args, str) else raw_args
+            except Exception:
+                parsed_args = {}
+            out_parts.append({"functionCall": {"name": str(fn.get("name") or "tool"), "args": parsed_args}})
         usage = res.get("usage") or {}
         return {
-            "candidates": [{"content": {"role": "model", "parts": [{"text": reply}]}, "finishReason": "STOP", "index": 0}],
+            "candidates": [{"content": {"role": "model", "parts": out_parts}, "finishReason": "STOP", "index": 0}],
             "usageMetadata": {
                 "promptTokenCount": int(usage.get("prompt_tokens") or 0),
                 "candidatesTokenCount": int(usage.get("completion_tokens") or 0),
