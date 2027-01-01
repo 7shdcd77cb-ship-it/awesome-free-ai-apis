@@ -29,6 +29,7 @@ FORBIDDEN_TEXT_PATTERNS = [
     r"iishko\.dpdns\.org",
     r"bozdrop",
     r"no_agi_group",
+    r"extremerouter",
 ]
 ALLOWED_DEPARTMENTS = {
     "01-llm-inference",
@@ -96,7 +97,14 @@ def main() -> None:
             if not resolved.exists():
                 errors.append(f"Broken relative link in {md.relative_to(ROOT)}: {target}")
 
-    for fpath in list((ROOT / "data").rglob("*.json")) + list((ROOT / "scripts").glob("*.py")) + [ROOT / "llms.txt"]:
+    for fpath in (
+        list((ROOT / "data").rglob("*.json"))
+        + list((ROOT / "scripts").glob("*.py"))
+        + list((ROOT / "router").glob("*.py"))
+        + list((ROOT / "router").glob("*.html"))
+        + list((ROOT / "docs").glob("*.html"))
+        + [ROOT / "llms.txt"]
+    ):
         if not fpath.exists() or fpath.name == "validate.py":
             continue
         txt = fpath.read_text(encoding="utf-8", errors="ignore")

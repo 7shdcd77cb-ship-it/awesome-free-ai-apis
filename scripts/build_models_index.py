@@ -1,0 +1,472 @@
+#!/usr/bin/env python3
+"""Build structured Models & Quotas Index (data/models_index.json) and AlStack Router presets (router/presets.json).
+
+Reads data/catalog.json and data/audit_report.json, normalizes model families, parses exact
+request limits / RPM / RPD / TPM / free credit amounts / context windows / reset cadences,
+and writes:
+  - data/models_index.json (consumed by docs/index.html Model & Quota Explorer + scripts/find.py)
+  - router/presets.json    (consumed by router/alstack_router.py — 230+ pre-wired free AI providers)
+
+Usage:
+    python3 scripts/build_models_index.py
+"""
+from __future__ import annotations
+
+import json
+import re
+from pathlib import Path
+from typing import Any
+
+ROOT = Path(__file__).resolve().parent.parent
+CATALOG_PATH = ROOT / "data/catalog.json"
+AUDIT_PATH = ROOT / "data/audit_report.json"
+OUT_INDEX = ROOT / "data/models_index.json"
+OUT_PRESETS = ROOT / "router/presets.json"
+
+# Canonical model families: (id, display_label, category, regex)
+MODEL_FAMILIES: list[tuple[str, str, str, str]] = [
+    ("claude-opus", "Claude Opus 5.6 / 4.x", "llm", r"\bclaude[\s\-_]*opus|\bopus[\s\-_]*(?:4|5)(?:\.\d+)?\b"),
+    ("claude-sonnet", "Claude Sonnet 5.6 / 4.x", "llm", r"\bclaude[\s\-_]*sonnet|\bsonnet[\s\-_]*(?:3\.7|4|5)(?:\.\d+)?\b"),
+    ("claude", "Claude (Anthropic API)", "llm", r"\bclaude\b|\banthropic\b"),
+    ("gpt-6-astra", "GPT-6.3 Astra / GPT-6", "llm", r"\bgpt[\s\-_]*6(?:\.\d+)?|\bastra[\s\-_]*6|\bgpt[\s\-_]*6\.3\b|\bastra\b"),
+    ("gpt-5", "GPT-5 / GPT-OSS", "llm", r"\bgpt[\s\-_]*(?:5|oss)\b|\bo[134][\s\-_]mini\b"),
+    ("gemini", "Gemini 3 / 2.5 / Flash", "llm", r"\bgemini\b"),
+    ("deepseek", "DeepSeek V4 / V3 / R1", "llm", r"\bdeepseek\b"),
+    ("qwen", "Qwen 4 / 3 / Coder", "llm", r"\bqwen\b"),
+    ("kimi", "Kimi K3 / K2 (Moonshot)", "llm", r"\bkimi\b|\bmoonshot\b"),
+    ("glm", "GLM-5 / GLM-4 (Z.AI)", "llm", r"\bglm[\s\-_]*(?:4|5)\b|\bz\.ai\b|\bzhipu\b"),
+    ("llama", "Llama 4 / 3.3", "llm", r"\bllama[\s\-_]*(?:3|4)\b|\bmeta-llama\b"),
+    ("mistral", "Mistral / Devstral / Codestral", "llm", r"\bmistral\b|\bdevstral\b|\bcodestral\b|\bmixtral\b"),
+    ("minimax", "MiniMax M3 / M2", "llm", r"\bminimax\b"),
+    ("nemotron", "NVIDIA Nemotron", "llm", r"\bnemotron\b"),
+    ("grok", "Grok (xAI)", "llm", r"\bgrok\b"),
+    ("flux", "FLUX / Qwen-Image / SDXL", "image", r"\bflux\b|\bqwen[\s\-_]*image\b|\bsdxl\b|\bstable[\s\-_]*diffusion\b|\bideogram\b|\bimagen\b|\brecraft\b"),
+    ("video-gen", "Video Gen (Kling / Hailuo / Veo)", "video", r"\bkling\b|\bhailuo\b|\bveo\b|\brunway\b|\bluma\b|\bltx\b|\bwan[\s\-_]*2\b|\bminimax[\s\-_]*video\b"),
+    ("audio-stt-tts", "Voice / TTS / Whisper STT", "audio", r"\bwhisper\b|\btts\b|\bspeech[\s\-_]*to[\s\-_]*text\b|\btext[\s\-_]*to[\s\-_]*speech\b|\bdeepgram\b|\belevenlabs\b|\bgladia\b"),
+    ("embeddings-rerank", "Embeddings & Rerank", "embed", r"\bembed(?:ding|dings)?\b|\brerank\b|\bbge\b|\bnomic\b|\bvoyage\b"),
+]
+
+MODEL_COMPILED = [(fid, label, cat, re.compile(rx, re.I)) for fid, label, cat, rx in MODEL_FAMILIES]
+
+RE_RPM = re.compile(r"(\d[\d,\.]*\s*(?:[–\-]\s*\d[\d,\.]*)?\s*(?:RPM|req(?:uests?)?/min(?:ute)?|calls?/min))", re.I)
+RE_RPD = re.compile(
+    r"(\d[\d,\.]*\s*[KMB]?\s*(?:[–\-]\s*\d[\d,\.]*\s*[KMB]?)?\s*"
+    r"(?:RPD|req(?:uests?)?/day|req(?:uests?)?/d|calls?/day|Neurons/day|credits?/day|images?/day|queries/day|prompts?/day|generations?/day|mins?/day|minutes/day))",
+    re.I,
+)
+RE_RPH = re.compile(r"(\d[\d,\.]*\s*[KMB]?\s*(?:req(?:uests?)?/h(?:our)?|calls?/h(?:our)?))", re.I)
+RE_TPM = re.compile(
+    r"(\d[\d,\.]*\s*[KMB]?\s*(?:[–\-]\s*\d[\d,\.]*\s*[KMB]?)?\s*"
+    r"(?:TPM|TPD|tokens?/(?:min|day|mo(?:nth)?)|req(?:uests?)?/mo(?:nth)?|calls?/mo(?:nth)?|checks?/mo(?:nth)?|chars?/mo(?:nth)?|credits?/mo(?:nth)?|pages?/mo(?:nth)?|hours?/mo(?:nth)?|searches?/mo(?:nth)?))",
+    re.I,
+)
+RE_CREDITS = re.compile(
+    r"(?:(\$|€|£)\s*(\d[\d,\.]*\s*[KMB]?)(?:\s*(?:/\s*(?:day|mo(?:nth)?|week)|in\s+free|free|starter|trial|credits?|bonus))?|"
+    r"(\d[\d,\.]*\s*[KMB]?)\s*(?:free\s+)?(?:credits?|tokens?)(?:\s*/\s*(?:day|mo(?:nth)?))?)",
+    re.I,
+)
+RE_CTX = re.compile(r"\b(\d+(?:\.\d+)?[KM]\s*(?:ctx|context|tokens?\s*context)?)\b", re.I)
+RE_NUM_USD = re.compile(r"(?:\$|€)\s*(\d[\d,]*(?:\.\d+)?)\s*([KM])?(?:\s*/\s*(day|mo))?", re.I)
+RE_NUM_RPM = re.compile(r"(\d[\d,]*)\s*(?:RPM|req(?:uests?)?/min)", re.I)
+RE_NUM_RPD = re.compile(r"(\d[\d,]*(?:\.\d+)?)\s*([KM])?\s*(?:RPD|req(?:uests?)?/day|calls?/day)", re.I)
+
+
+def _to_float(num_s: str, suffix: str | None) -> float:
+    val = float(num_s.replace(",", ""))
+    if suffix:
+        s = suffix.upper()
+        if s == "K":
+            val *= 1_000
+        elif s == "M":
+            val *= 1_000_000
+    return val
+
+
+def parse_quota(p: dict[str, Any]) -> dict[str, Any]:
+    offer = p.get("free_offer", "") or ""
+    limits = p.get("limits", "") or ""
+    blob = f"{limits} | {offer}"
+    low = blob.lower()
+
+    rpm_m = RE_RPM.search(blob)
+    rpd_m = RE_RPD.search(blob)
+    rph_m = RE_RPH.search(blob)
+    tpm_m = RE_TPM.search(blob)
+
+    rpm_val = None
+    m_rpm_n = RE_NUM_RPM.search(blob)
+    if m_rpm_n:
+        try:
+            rpm_val = int(m_rpm_n.group(1).replace(",", ""))
+        except ValueError:
+            pass
+
+    rpd_val = None
+    m_rpd_n = RE_NUM_RPD.search(blob)
+    if m_rpd_n:
+        try:
+            rpd_val = int(_to_float(m_rpd_n.group(1), m_rpd_n.group(2)))
+        except ValueError:
+            pass
+
+    credits_usd = None
+    credits_text = ""
+    best_usd = 0.0
+    for m in RE_NUM_USD.finditer(blob):
+        try:
+            amt = _to_float(m.group(1), m.group(2))
+            # Ignore tiny per-million price fragments like $0.0001
+            if amt < 0.5:
+                continue
+            if amt > best_usd:
+                best_usd = amt
+                unit = f"/{m.group(3)}" if m.group(3) else ""
+                prefix = m.group(0).strip()[0]
+                suffix = m.group(2) or ""
+                credits_text = f"{prefix}{m.group(1)}{suffix}{unit}"
+        except ValueError:
+            pass
+    if best_usd > 0:
+        credits_usd = best_usd
+
+    if not credits_text:
+        m_cr = re.search(r"(\d[\d,\.]*\s*[KMB]?\s*(?:free\s+)?credits?(?:/(?:day|mo(?:nth)?))?)", blob, re.I)
+        if m_cr:
+            credits_text = m_cr.group(1).strip()
+
+    ctx_text = ""
+    m_ctx = re.search(r"\b(1M|2M|512K|256K|200K|128K|64K|32K)\b(?:\s*(?:ctx|context))?", blob, re.I)
+    if m_ctx:
+        ctx_text = m_ctx.group(1).upper() + " ctx"
+
+    if "unlimited" in low or "безлимит" in low:
+        reset = "unlimited"
+    elif any(w in low for w in ("/day", "daily", "per day", "rpd", "00:00 utc", "check-in", "в день")):
+        reset = "daily"
+    elif any(w in low for w in ("/month", "/mo", "monthly", "per month", "в мес")):
+        reset = "monthly"
+    elif p.get("tier") == "renewable" or "renewable" in low:
+        reset = "renewable"
+    elif p.get("signup") == "no_account" or p.get("tier") in ("keyless", "permanent"):
+        reset = "permanent"
+    else:
+        reset = "trial"
+
+    parts: list[str] = []
+    if credits_text:
+        parts.append(credits_text)
+    if rpm_m:
+        parts.append(re.sub(r"\s+", " ", rpm_m.group(1)).strip())
+    if rpd_m:
+        parts.append(re.sub(r"\s+", " ", rpd_m.group(1)).strip())
+    elif rph_m:
+        parts.append(re.sub(r"\s+", " ", rph_m.group(1)).strip())
+    if tpm_m:
+        t = re.sub(r"\s+", " ", tpm_m.group(1)).strip()
+        if t.lower() not in " ".join(parts).lower():
+            parts.append(t)
+    if ctx_text and len(parts) < 3:
+        parts.append(ctx_text)
+    if not parts:
+        if "unlimited" in low or "безлимит" in low:
+            parts.append("Unlimited fair-use")
+        elif p.get("signup") == "no_account":
+            parts.append("Keyless fair-use")
+        elif limits:
+            parts.append(limits[:58].rstrip(" ,.;"))
+        else:
+            parts.append(f"Free ({p.get('tier', 'free')})")
+
+    return {
+        "credits_usd": credits_usd,
+        "credits_text": credits_text,
+        "rpm": rpm_val,
+        "rpm_text": re.sub(r"\s+", " ", rpm_m.group(1)).strip() if rpm_m else "",
+        "rpd": rpd_val,
+        "rpd_text": re.sub(r"\s+", " ", rpd_m.group(1)).strip() if rpd_m else (re.sub(r"\s+", " ", rph_m.group(1)).strip() if rph_m else ""),
+        "tpm_text": re.sub(r"\s+", " ", tpm_m.group(1)).strip() if tpm_m else "",
+        "context": ctx_text,
+        "reset": reset,
+        "summary": " · ".join(parts[:3]),
+    }
+
+
+def detect_families(p: dict[str, Any]) -> list[str]:
+    blob = " ".join([
+        p.get("name", ""),
+        p.get("free_offer", ""),
+        p.get("free_offer_ru", ""),
+        p.get("limits", ""),
+        " ".join(p.get("models_sample") or []),
+    ])
+    fams: list[str] = []
+    for fid, _label, _cat, rx in MODEL_COMPILED:
+        if rx.search(blob):
+            fams.append(fid)
+    if p.get("anthropic_compatible") and "claude" not in fams:
+        fams.append("claude")
+    return fams
+
+
+def normalize_api_base(url: str) -> str:
+    u = (url or "").strip().rstrip("/")
+    return u
+
+
+def main() -> None:
+    catalog = json.loads(CATALOG_PATH.read_text(encoding="utf-8"))
+    providers = catalog.get("providers", [])
+
+    audit_map: dict[str, dict[str, Any]] = {}
+    if AUDIT_PATH.exists():
+        aud = json.loads(AUDIT_PATH.read_text(encoding="utf-8"))
+        for r in aud.get("results", []):
+            audit_map[r.get("id", "")] = r
+
+    entries: list[dict[str, Any]] = []
+    fam_counts: dict[str, int] = {fid: 0 for fid, *_ in MODEL_FAMILIES}
+    fam_samples: dict[str, list[str]] = {fid: [] for fid, *_ in MODEL_FAMILIES}
+
+    router_providers: list[dict[str, Any]] = []
+
+    for p in providers:
+        pid = p["id"]
+        dept = p.get("department", "")
+        fams = detect_families(p)
+        quota = parse_quota(p)
+        aud = audit_map.get(pid, {})
+        mc = aud.get("api_models_count")
+        if isinstance(mc, str):
+            mc = int(mc) if mc.isdigit() else None
+        lat = aud.get("latency_ms")
+        if isinstance(lat, str):
+            lat = int(lat) if lat.isdigit() else None
+
+        is_model_provider = (
+            dept in ("01-llm-inference", "04-multimodal-media")
+            or bool(fams)
+            or bool(p.get("openai_compatible"))
+            or bool(p.get("anthropic_compatible"))
+            or bool(p.get("models_sample"))
+        )
+
+        if is_model_provider:
+            entries.append({
+                "id": pid,
+                "name": p["name"],
+                "department": dept,
+                "subcat": p.get("subcat", ""),
+                "tier": p.get("tier", ""),
+                "url": p.get("url", ""),
+                "api_base": normalize_api_base(p.get("api_base", "")),
+                "anthropic_base": normalize_api_base(p.get("anthropic_base", "")),
+                "signup": p.get("signup", ""),
+                "card_required": bool(p.get("card_required", False)),
+                "openai_compatible": bool(p.get("openai_compatible", False)),
+                "anthropic_compatible": bool(p.get("anthropic_compatible", False)),
+                "flagship": bool(p.get("flagship", False)),
+                "free_offer": p.get("free_offer", ""),
+                "free_offer_ru": p.get("free_offer_ru", ""),
+                "limits": p.get("limits", ""),
+                "caveat": p.get("caveat", ""),
+                "models_sample": p.get("models_sample") or [],
+                "model_families": fams,
+                "quota": quota,
+                "api_models_count": mc,
+                "latency_ms": lat,
+            })
+
+        # Build clean router preset for every OpenAI / Anthropic LLM endpoint with api_base or anthropic_base
+        api_base = normalize_api_base(p.get("api_base", ""))
+        anth_base = normalize_api_base(p.get("anthropic_base", ""))
+        if dept == "01-llm-inference" and (api_base or anth_base) and (p.get("openai_compatible") or p.get("anthropic_compatible")):
+            default_model = (p.get("models_sample") or ["auto"])[0]
+            router_providers.append({
+                "id": pid,
+                "name": p["name"],
+                "url": p.get("url", ""),
+                "api_base": api_base,
+                "anthropic_base": anth_base,
+                "protocol": "anthropic" if (p.get("anthropic_compatible") and not p.get("openai_compatible")) else "openai",
+                "openai_compatible": bool(p.get("openai_compatible", False)),
+                "anthropic_compatible": bool(p.get("anthropic_compatible", False)),
+                "keyless": p.get("signup") == "no_account",
+                "card_required": bool(p.get("card_required", False)),
+                "flagship": bool(p.get("flagship", False)),
+                "tier": p.get("tier", ""),
+                "default_model": default_model,
+                "models": p.get("models_sample") or [],
+                "model_families": fams,
+                "free_offer": p.get("free_offer", ""),
+                "limits": p.get("limits", ""),
+                "quota_summary": quota["summary"],
+                "rpm": quota["rpm"] or 30,
+                "rpd": quota["rpd"] or 1000,
+                "api_models_count": mc,
+                "latency_ms": lat,
+                "env_key": re.sub(r"[^A-Z0-9]+", "_", pid.upper()).strip("_") + "_API_KEY",
+            })
+
+    # Rank entries: flagships + live LLM APIs + live /v1/models + keyless + credits first
+    entries.sort(
+        key=lambda x: (
+            0 if x["department"] == "01-llm-inference" else (1 if x["department"] == "04-multimodal-media" else 2),
+            0 if x["flagship"] else 1,
+            0 if (x["api_models_count"] or 0) > 0 else 1,
+            0 if x["signup"] == "no_account" else 1,
+            -(x["api_models_count"] or 0),
+            -(x["quota"]["credits_usd"] or 0),
+            x["name"].lower(),
+        )
+    )
+
+    for e in entries:
+        for fid in e["model_families"]:
+            fam_counts[fid] += 1
+            if len(fam_samples[fid]) < 6:
+                fam_samples[fid].append(e["name"])
+
+    router_providers.sort(
+        key=lambda x: (
+            0 if x["keyless"] else 1,
+            0 if x["flagship"] else 1,
+            0 if (x["api_models_count"] or 0) > 0 else 1,
+            -(x["api_models_count"] or 0),
+            x["name"].lower(),
+        )
+    )
+
+    families_out = [
+        {
+            "id": fid,
+            "label": label,
+            "category": cat,
+            "count": fam_counts[fid],
+            "top_providers": fam_samples[fid],
+        }
+        for fid, label, cat, _rx in MODEL_FAMILIES
+        if fam_counts[fid] > 0
+    ]
+
+    OUT_INDEX.parent.mkdir(parents=True, exist_ok=True)
+    OUT_INDEX.write_text(
+        json.dumps(
+            {
+                "version": catalog.get("version", "3.2.0"),
+                "verified_at": catalog.get("verified_at", "2027-01-01"),
+                "total_model_providers": len(entries),
+                "total_catalog_providers": len(providers),
+                "families": families_out,
+                "entries": entries,
+            },
+            ensure_ascii=False,
+            indent=2,
+        ),
+        encoding="utf-8",
+    )
+
+    # Starter virtual combos for AlStack Router
+    default_combos = {
+        "auto/keyless": {
+            "strategy": "fallback",
+            "description": "Zero-signup $0 keyless pool — works immediately with no API keys configured.",
+            "token_saver": True,
+            "terse": False,
+            "members": [
+                {"provider": "free-ai-api", "model": "auto"},
+                {"provider": "kilo-ai-gateway", "model": "nemotron-3.5-super-vl"},
+                {"provider": "llm7-io", "model": "default"},
+                {"provider": "blockrun", "model": "open-weight-free-tier"},
+                {"provider": "freellms", "model": "free-community-models"},
+            ],
+        },
+        "auto/free": {
+            "strategy": "smart-routing",
+            "description": "Task-aware smart router: routes tool/code calls to strong API tiers and quick prompts to fast/keyless free pools.",
+            "token_saver": True,
+            "terse": False,
+            "members": [
+                {"provider": "groq", "model": "llama-3.3-70b-versatile", "role": "fast"},
+                {"provider": "google-ai-studio-gemini-api", "model": "gemini-3-flash-preview", "role": "tools"},
+                {"provider": "openrouter", "model": "openrouter/free", "role": "tools"},
+                {"provider": "grexlabs", "model": "auto:free", "role": "reasoning"},
+                {"provider": "github-models", "model": "openai/gpt-5-mini", "role": "tools"},
+                {"provider": "free-ai-api", "model": "auto", "role": "keyless"},
+            ],
+        },
+        "auto/coding": {
+            "strategy": "fallback",
+            "description": "Free coding waterfall built for Claude Code, Cursor, Cline, Codex & OpenCode.",
+            "token_saver": True,
+            "terse": False,
+            "members": [
+                {"provider": "aclide", "model": "claude-sonnet-4-6"},
+                {"provider": "silvr-ai", "model": "claude-sonnet-4-6"},
+                {"provider": "grexlabs", "model": "deepseek/deepseek-v4:free"},
+                {"provider": "openrouter", "model": "qwen/qwen3-coder:free"},
+                {"provider": "google-ai-studio-gemini-api", "model": "gemini-3-flash-preview"},
+                {"provider": "groq", "model": "openai/gpt-oss-120b"},
+                {"provider": "free-ai-api", "model": "auto"},
+            ],
+        },
+        "auto/cascade": {
+            "strategy": "cascade",
+            "description": "Progressive escalation: tries ultra-fast free tier first, escalates to frontier model only when confidence is low.",
+            "token_saver": True,
+            "terse": False,
+            "members": [
+                {"provider": "groq", "model": "llama-3.3-70b-versatile"},
+                {"provider": "google-ai-studio-gemini-api", "model": "gemini-3-flash-preview"},
+                {"provider": "openrouter", "model": "openrouter/free"},
+                {"provider": "grexlabs", "model": "auto:free"},
+            ],
+        },
+        "auto/fusion": {
+            "strategy": "fusion",
+            "description": "Parallel multi-model panel + judge synthesis across free providers.",
+            "token_saver": True,
+            "terse": False,
+            "members": [
+                {"provider": "groq", "model": "llama-3.3-70b-versatile"},
+                {"provider": "google-ai-studio-gemini-api", "model": "gemini-3-flash-preview"},
+                {"provider": "openrouter", "model": "openrouter/free"},
+            ],
+        },
+        "auto/swarm": {
+            "strategy": "swarm",
+            "description": "Planner -> Parallel Workers -> Final Synthesizer for complex research & multi-file coding prompts.",
+            "token_saver": True,
+            "terse": False,
+            "members": [
+                {"provider": "google-ai-studio-gemini-api", "model": "gemini-3-flash-preview", "role": "manager"},
+                {"provider": "groq", "model": "llama-3.3-70b-versatile", "role": "worker"},
+                {"provider": "openrouter", "model": "openrouter/free", "role": "worker"},
+                {"provider": "free-ai-api", "model": "auto", "role": "worker"},
+            ],
+        },
+    }
+
+    OUT_PRESETS.parent.mkdir(parents=True, exist_ok=True)
+    OUT_PRESETS.write_text(
+        json.dumps(
+            {
+                "version": catalog.get("version", "3.2.0"),
+                "verified_at": catalog.get("verified_at", "2027-01-01"),
+                "provider_count": len(router_providers),
+                "combos": default_combos,
+                "providers": router_providers,
+            },
+            ensure_ascii=False,
+            indent=2,
+        ),
+        encoding="utf-8",
+    )
+
+    print(
+        f"[build_models_index.py] Wrote {len(entries):,} model/media entries across {len(families_out)} families -> {OUT_INDEX.relative_to(ROOT)} "
+        f"& {len(router_providers):,} pre-wired LLM gateways -> {OUT_PRESETS.relative_to(ROOT)}"
+    )
+
+
+if __name__ == "__main__":
+    main()

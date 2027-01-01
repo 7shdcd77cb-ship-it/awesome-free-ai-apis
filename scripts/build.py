@@ -486,15 +486,15 @@ def build_readme_en(providers: list[dict[str, Any]], graveyard: list[dict[str, s
 
 <br/>
 
-**[⚡ Search & Quick Start](#-find-anything-in-3-seconds)** &nbsp;·&nbsp;
+**[🧠 Model & Quota Search](https://7shdcd77cb-ship-it.github.io/awesome-free-ai-apis/)** &nbsp;·&nbsp;
+**[⚡ AlStack Router](router/README.md)** &nbsp;·&nbsp;
 **[📂 9 Departments](#-9-departments--full-directory)** &nbsp;·&nbsp;
 **[🎨 Photo & Media ({n_media})](guides/free-photo-and-media-gen.md)** &nbsp;·&nbsp;
 **[🧑‍💻 AI Coworkers ({n_agents})](guides/autonomous-ai-coworkers.md)** &nbsp;·&nbsp;
 **[🔎 Parsing ({n_parsing})](guides/parsing-and-scraping-stack.md)** &nbsp;·&nbsp;
 **[🔓 Keyless ({n_keyless})](providers/keyless.md)** &nbsp;·&nbsp;
 **[🤖 Claude Code](guides/claude-code-with-free-models.md)** &nbsp;·&nbsp;
-**[✅ Auto-Audit](VERIFICATION.md)** &nbsp;·&nbsp;
-**[🪦 Graveyard](changelog/graveyard.md)**
+**[✅ Auto-Audit](VERIFICATION.md)**
 
 <sub>⭐ Star this repo if it cuts your API &amp; cloud bills to $0 · Curated &amp; auto-audited daily by <a href="https://t.me/AlStack"><b>иишко (@AlStack)</b></a></sub>
 
@@ -502,16 +502,17 @@ def build_readme_en(providers: list[dict[str, Any]], graveyard: list[dict[str, s
 
 ---
 
-## ⚡ Find Anything in 3 Seconds
+## ⚡ Find Models, Quotas & Spin Up Your Own Free AI Gateway in 15 Seconds
 
-The largest **live truth-audited** open-source catalog of **`{n_total:,}` free AI, Photo/Video Gen, Parsing/SERP, AI Coworker, Sandbox, Dev & Grant APIs** (`{n_nocard:,}` no-card · `{n_keyless:,}` keyless `$0` · `{n_anth}` native Claude Code) — self-healed **daily at 04:00 UTC** via [`scripts/truth_audit.py`](scripts/truth_audit.py) + GitHub Actions.
+The largest **live truth-audited** open-source catalog of **`{n_total:,}` free AI, Photo/Video Gen, Parsing/SERP, AI Coworker, Sandbox, Dev & Grant APIs** (`{n_nocard:,}` no-card · `{n_keyless:,}` keyless `$0` · `{n_anth}` native Claude Code) — now with a **Model & Quota Explorer** + our own **self-hosted `AlStack Router`** (`204+` pre-wired free providers) + **1-click OmniRoute & 9Router config export**.
 
-| How you want to browse | Instant command / link |
+| How you want to use it | Instant command / link |
 |---|---|
-| **🖤 Live Monochrome Web Explorer** | **[7shdcd77cb-ship-it.github.io/awesome-free-ai-apis](https://7shdcd77cb-ship-it.github.io/awesome-free-ai-apis/)** — instant fuzzy search across all `{n_total:,}` APIs + 1-click Copy URL ([source](docs/index.html)) |
-| **🔎 Instant Terminal Finder** *(zero dependencies)* | `python3 scripts/find.py flux` &nbsp;·&nbsp; `python3 scripts/find.py --dept 02 --keyless` &nbsp;·&nbsp; `python3 scripts/find.py --anthropic` |
+| **🖤 Live Model, Quota & Gateway Web Explorer** | **[7shdcd77cb-ship-it.github.io/awesome-free-ai-apis](https://7shdcd77cb-ship-it.github.io/awesome-free-ai-apis/)** — search by model (`Opus 5.6`, `Astra`, `DeepSeek`, `Gemini`, `Qwen`, `FLUX`), compare exact RPM/RPD/credits, & build **AlStack Router / OmniRoute / 9Router** stacks in 1 click |
+| **⚡ Run Your Own Free AI Gateway (`AlStack Router`)** | `pip install -r router/requirements.txt && python3 router/alstack_router.py` — 204+ free providers, 6 combo strategies (`fallback`, `smart-routing`, `cascade`, `fusion`, `swarm`, `round-robin`), Anthropic↔OpenAI translation for Claude Code, Token Compactor, & obsidian dashboard on `:20128` ([docs](router/README.md)) |
+| **🔎 Terminal Model & Quota Finder + Exporter** | `python3 scripts/find.py --model deepseek` &nbsp;·&nbsp; `python3 scripts/find.py --families` &nbsp;·&nbsp; `python3 scripts/find.py --model claude --export omniroute` (or `9router` / `alstack` / `claudecode`) |
 | **⚡ 10-Second Keyless Smoke Test** | `bash examples/curl/keyless.sh` &nbsp;or&nbsp; `python3 examples/python/free_web_scraper.py --hn "open source llm"` |
-| **🤖 AI Agents & Scripts** | [`llms.txt`](llms.txt) &nbsp;·&nbsp; [`data/catalog.json`](data/catalog.json) &nbsp;·&nbsp; [`data/catalog.csv`](data/catalog.csv) &nbsp;·&nbsp; `data/by_department/*.json` |
+| **🤖 AI Agents & Scripts** | [`llms.txt`](llms.txt) &nbsp;·&nbsp; [`data/models_index.json`](data/models_index.json) &nbsp;·&nbsp; [`data/catalog.json`](data/catalog.json) &nbsp;·&nbsp; [`router/presets.json`](router/presets.json) |
 
 ---
 
@@ -710,15 +711,15 @@ def build_readme_ru(providers: list[dict[str, Any]], graveyard: list[dict[str, s
 
 <br/>
 
-**[⚡ Поиск за 3 сек](#-поиск-по-базе-за-3-секунды)** &nbsp;·&nbsp;
+**[🧠 Поиск по моделям и лимитам](https://7shdcd77cb-ship-it.github.io/awesome-free-ai-apis/)** &nbsp;·&nbsp;
+**[⚡ AlStack Router](router/README.md)** &nbsp;·&nbsp;
 **[📂 9 отделов](#-9-отделов--полный-каталог)** &nbsp;·&nbsp;
 **[🎨 Фото и медиа ({n_media})](guides/free-photo-and-media-gen.md)** &nbsp;·&nbsp;
 **[🧑‍💻 AI-сотрудники ({n_agents})](guides/autonomous-ai-coworkers.md)** &nbsp;·&nbsp;
 **[🔎 Парсинг ({n_parsing})](guides/parsing-and-scraping-stack.md)** &nbsp;·&nbsp;
 **[🔓 Keyless ({n_keyless})](providers/keyless.md)** &nbsp;·&nbsp;
 **[🤖 Claude Code](guides/claude-code-with-free-models.md)** &nbsp;·&nbsp;
-**[✅ Авто-аудит](VERIFICATION.md)** &nbsp;·&nbsp;
-**[🪦 Кладбище](changelog/graveyard.md)**
+**[✅ Авто-аудит](VERIFICATION.md)**
 
 <sub>⭐ Поставь звезду репозиторию, если база экономит тебе деньги на API и серверах · Собрано и проверяется каждый день командой <a href="https://t.me/AlStack"><b>иишко (@AlStack)</b></a></sub>
 
@@ -726,16 +727,17 @@ def build_readme_ru(providers: list[dict[str, Any]], graveyard: list[dict[str, s
 
 ---
 
-## ⚡ Поиск по базе за 3 секунды
+## ⚡ Поиск по моделям, лимитам и свой бесплатный AI-шлюз за 15 секунд
 
-Самая большая **живая база бесплатных AI, фото/видео-генераторов, парсинга, AI-сотрудников, песочниц, VPS/GPU, dev-утилит и грантов** — **`{n_total:,}` сервисов** (`{n_nocard:,}` без карты · `{n_keyless:,}` без регистрации и ключа · `{n_anth}` под Claude Code).
+Самая большая **живая база бесплатных AI, фото/видео-генераторов, парсинга, AI-сотрудников, песочниц, VPS/GPU, dev-утилит и грантов** — **`{n_total:,}` сервисов** (`{n_nocard:,}` без карты · `{n_keyless:,}` без регистрации и ключа · `{n_anth}` под Claude Code). Теперь с **поиском по моделям и точным лимитам (RPM/RPD/кредиты)**, своим open-source шлюзом **`AlStack Router`** (`204+` преднастроенных провайдера) и **экспортом конфигов в OmniRoute / 9Router в 1 клик**.
 
-| Как искать | Команда / ссылка |
+| Как пользоваться | Команда / ссылка |
 |---|---|
-| **🖤 Живой чёрный веб-поиск** | **[7shdcd77cb-ship-it.github.io/awesome-free-ai-apis](https://7shdcd77cb-ship-it.github.io/awesome-free-ai-apis/)** — мгновенный поиск по всем `{n_total:,}` API + копирование URL в 1 клик ([код](docs/index.html)) |
-| **🔎 Мгновенный поиск в терминале** *(без зависимостей)* | `python3 scripts/find.py flux` &nbsp;·&nbsp; `python3 scripts/find.py --dept 02 --keyless` &nbsp;·&nbsp; `python3 scripts/find.py --anthropic` |
+| **🖤 Живой веб-поиск по моделям, лимитам и конструктор шлюза** | **[7shdcd77cb-ship-it.github.io/awesome-free-ai-apis](https://7shdcd77cb-ship-it.github.io/awesome-free-ai-apis/)** — ищи по модели (`Opus 5.6`, `Astra`, `DeepSeek`, `Gemini`, `Qwen`, `FLUX`), сравнивай RPM/RPD/кредиты в широкой таблице и собирай конфиг под **AlStack Router / OmniRoute / 9Router** в 1 клик |
+| **⚡ Свой локальный шлюз (`AlStack Router`)** | `pip install -r router/requirements.txt && python3 router/alstack_router.py` — 204+ бесплатных провайдера, 6 стратегий комбо (`fallback`, `smart-routing`, `cascade`, `fusion`, `swarm`, `round-robin`), трансляция Anthropic↔OpenAI под Claude Code, компрессор токенов и чёрная панель на `:20128` ([гайд](router/README.md)) |
+| **🔎 Поиск по моделям и экспорт из терминала** | `python3 scripts/find.py --model deepseek` &nbsp;·&nbsp; `python3 scripts/find.py --families` &nbsp;·&nbsp; `python3 scripts/find.py --model claude --export omniroute` (или `9router` / `alstack` / `claudecode`) |
 | **⚡ Тест за 10 секунд без регистрации** | `bash examples/curl/keyless.sh` &nbsp;или&nbsp; `python3 examples/python/free_web_scraper.py --hn "open source llm"` |
-| **🤖 Для ИИ-агентов** | [`llms.txt`](llms.txt) &nbsp;·&nbsp; [`data/catalog.json`](data/catalog.json) &nbsp;·&nbsp; [`data/catalog.csv`](data/catalog.csv) &nbsp;·&nbsp; `data/by_department/*.json` |
+| **🤖 Для ИИ-агентов** | [`llms.txt`](llms.txt) &nbsp;·&nbsp; [`data/models_index.json`](data/models_index.json) &nbsp;·&nbsp; [`data/catalog.json`](data/catalog.json) &nbsp;·&nbsp; [`router/presets.json`](router/presets.json) |
 
 ---
 

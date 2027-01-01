@@ -9,3 +9,7 @@ venv/
 *.log
 *.tmp
 node_modules/
+router/alstack_state.db
+router/alstack_state.db-*
+router/providers.json
+

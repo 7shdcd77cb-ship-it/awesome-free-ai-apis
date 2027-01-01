@@ -3,18 +3,20 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Awesome Free AI &amp; Dev APIs — Live Monochrome Explorer (@AlStack)</title>
+  <title>Awesome Free AI &amp; Dev APIs — Model, Quota &amp; Gateway Explorer (@AlStack)</title>
+  <meta name="description" content="Search 3,992 live truth-audited free AI APIs by model, inspect exact RPM/RPD/credit limits, and generate 1-click configs for AlStack Router, OmniRoute, 9Router & Claude Code." />
   <style>
     :root {
       --bg: #000000;
-      --surface: #0b0b0e;
-      --surface-2: #121216;
+      --surface: #0a0a0d;
+      --surface-2: #121217;
+      --surface-3: #191920;
       --border: rgba(255, 255, 255, 0.11);
       --border-strong: rgba(255, 255, 255, 0.28);
       --ink: #ffffff;
       --chrome: #e4e4e7;
       --muted: #a1a1aa;
-      --dim: #52525b;
+      --dim: #71717a;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -23,126 +25,320 @@
       font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
       line-height: 1.5;
       min-height: 100vh;
-      background-image: radial-gradient(rgba(255,255,255,0.08) 1px, transparent 1px);
-      background-size: 32px 32px;
+      background-image: radial-gradient(rgba(255,255,255,0.075) 1px, transparent 1px);
+      background-size: 30px 30px;
     }
-    .wrap { max-width: 1240px; margin: 0 auto; padding: 36px 20px 80px; }
+    .wrap { max-width: 1380px; margin: 0 auto; padding: 28px 20px 100px; }
     header {
       display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end;
-      gap: 16px; padding-bottom: 24px; border-bottom: 1px solid var(--border);
+      gap: 16px; padding-bottom: 20px; border-bottom: 1px solid var(--border);
     }
     .eyebrow {
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 12px; letter-spacing: 0.14em; color: var(--muted); text-transform: uppercase;
-      margin-bottom: 8px;
+      font-size: 11.5px; letter-spacing: 0.14em; color: var(--muted); text-transform: uppercase;
+      margin-bottom: 6px;
     }
     h1 {
-      font-size: clamp(26px, 4vw, 42px); font-weight: 800; letter-spacing: -0.04em;
+      font-size: clamp(24px, 3.6vw, 40px); font-weight: 800; letter-spacing: -0.04em;
       background: linear-gradient(180deg, #fff 20%, #a1a1aa 100%);
       -webkit-background-clip: text; -webkit-text-fill-color: transparent;
     }
-    .links { display: flex; gap: 10px; flex-wrap: wrap; }
+    .links { display: flex; gap: 8px; flex-wrap: wrap; }
     .btn {
-      display: inline-flex; align-items: center; gap: 6px; padding: 9px 16px; border-radius: 10px;
-      font-size: 13px; font-weight: 600; text-decoration: none; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 10px;
+      font-size: 12.5px; font-weight: 600; text-decoration: none; cursor: pointer;
       border: 1px solid var(--border-strong); color: var(--ink); background: var(--surface-2);
-      transition: all 0.15s ease;
+      transition: all 0.14s ease; font-family: inherit;
     }
-    .btn:hover { background: #1e1e24; border-color: #fff; }
+    .btn:hover { background: #1e1e26; border-color: #fff; }
     .btn.primary { background: #fff; color: #000; border-color: #fff; }
     .btn.primary:hover { background: #e4e4e7; }
+    .btn.sm { padding: 5px 10px; font-size: 11.5px; border-radius: 8px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+
+    /* Mode Switcher */
+    .mode-bar {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 12px; margin: 18px 0 10px;
+    }
+    .mode-tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+    .mode-tab {
+      padding: 10px 16px; border-radius: 12px; border: 1px solid var(--border);
+      background: var(--surface); color: var(--muted); cursor: pointer;
+      font-size: 13.5px; font-weight: 700; transition: all 0.14s ease;
+      display: inline-flex; align-items: center; gap: 8px;
+    }
+    .mode-tab:hover { color: var(--ink); border-color: var(--border-strong); }
+    .mode-tab.active { background: #fff; color: #000; border-color: #fff; }
+    .mode-tab .cnt {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px;
+      padding: 1px 6px; border-radius: 999px; background: rgba(255,255,255,0.12); color: inherit;
+    }
+    .mode-tab.active .cnt { background: #000; color: #fff; }
+
     .controls {
       position: sticky; top: 0; z-index: 20;
-      background: rgba(0, 0, 0, 0.9); backdrop-filter: blur(12px);
-      padding: 18px 0 14px; border-bottom: 1px solid var(--border);
+      background: rgba(0, 0, 0, 0.92); backdrop-filter: blur(12px);
+      padding: 14px 0 12px; border-bottom: 1px solid var(--border);
     }
-    .search-row { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
-    #q {
-      flex: 1; min-width: 240px; padding: 13px 16px; border-radius: 12px;
+    .search-row { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+    .search-input {
+      flex: 1; min-width: 240px; padding: 12px 15px; border-radius: 12px;
       border: 1px solid var(--border-strong); background: var(--surface); color: var(--ink);
-      font-size: 15px; outline: none;
+      font-size: 14.5px; outline: none;
     }
-    #q:focus { border-color: #fff; box-shadow: 0 0 0 3px rgba(255,255,255,0.12); }
-    .toggles, .depts { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+    .search-input:focus { border-color: #fff; box-shadow: 0 0 0 3px rgba(255,255,255,0.12); }
+    select {
+      padding: 10px 13px; border-radius: 10px; border: 1px solid var(--border-strong);
+      background: var(--surface); color: var(--ink); font-size: 13px; outline: none; cursor: pointer;
+    }
+    .chips { display: flex; gap: 7px; flex-wrap: wrap; margin-top: 8px; }
     .chip {
-      padding: 7px 13px; border-radius: 999px; font-size: 12.5px; font-weight: 600;
+      padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 600;
       border: 1px solid var(--border); background: var(--surface); color: var(--muted);
       cursor: pointer; user-select: none; transition: all 0.12s ease;
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
     }
     .chip:hover { color: var(--ink); border-color: var(--border-strong); }
     .chip.active { background: #fff; color: #000; border-color: #fff; }
+
     .meta-bar {
-      display: flex; justify-content: space-between; align-items: center;
-      margin: 18px 0 14px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 13px; color: var(--muted);
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+      margin: 16px 0 12px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12.5px; color: var(--muted);
     }
-    .grid {
-      display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 14px;
-    }
+
+    /* Cards & Wide Table */
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); gap: 13px; }
     .card {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
-      padding: 18px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
-      transition: border-color 0.15s ease, transform 0.15s ease;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 15px;
+      padding: 16px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
+      transition: border-color 0.14s ease, transform 0.14s ease;
     }
     .card:hover { border-color: var(--border-strong); transform: translateY(-1px); }
-    .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
-    .card-name { font-size: 16px; font-weight: 700; color: var(--ink); text-decoration: none; }
+    .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .card-name { font-size: 15.5px; font-weight: 700; color: var(--ink); text-decoration: none; }
     .card-name:hover { text-decoration: underline; }
-    .badges { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+    .badges { display: flex; gap: 5px; flex-wrap: wrap; justify-content: flex-end; }
     .badge {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; font-weight: 700;
-      padding: 3px 8px; border-radius: 6px; border: 1px solid var(--border); color: var(--chrome);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10.5px; font-weight: 700;
+      padding: 2px 7px; border-radius: 6px; border: 1px solid var(--border); color: var(--chrome);
       background: var(--surface-2); white-space: nowrap;
     }
     .badge.inv { background: #fff; color: #000; border-color: #fff; }
-    .offer { font-size: 13.5px; color: var(--chrome); }
-    .sub { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px; color: var(--muted); }
-    .card-foot { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding-top: 8px; border-top: 1px solid var(--border); }
-    .copy-btn {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px;
-      padding: 5px 10px; border-radius: 7px; border: 1px solid var(--border);
-      background: var(--surface-2); color: var(--chrome); cursor: pointer;
+    .offer { font-size: 13px; color: var(--chrome); }
+    .quota-box {
+      background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px;
+      padding: 8px 10px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px;
+      color: var(--ink); display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
     }
-    .copy-btn:hover { border-color: #fff; color: #fff; }
-    .load-more { display: block; margin: 28px auto 0; padding: 12px 28px; }
+    .quota-lbl { color: var(--muted); text-transform: uppercase; font-size: 10px; letter-spacing: 0.08em; }
+    .model-pills { display: flex; flex-wrap: wrap; gap: 5px; }
+    .mpill {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10.5px;
+      padding: 2px 7px; border-radius: 5px; background: #14141a; border: 1px solid rgba(255,255,255,0.09);
+      color: var(--chrome); cursor: pointer;
+    }
+    .mpill:hover { border-color: #fff; color: #fff; }
+    .sub { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px; color: var(--muted); }
+    .card-foot {
+      display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap;
+      padding-top: 8px; border-top: 1px solid var(--border);
+    }
+
+    /* Wide Table View for Deep Model/Quota Comparison */
+    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 14px; background: var(--surface); }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { text-align: left; padding: 12px 14px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px;
+      color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; background: var(--surface-2);
+      position: sticky; top: 0;
+    }
+    tr:hover td { background: rgba(255,255,255,0.025); }
+
+    /* Gateway Builder */
+    .gw-layout { display: grid; grid-template-columns: minmax(300px, 1fr) minmax(360px, 1.35fr); gap: 16px; margin-top: 14px; }
+    @media (max-width: 960px) { .gw-layout { grid-template-columns: 1fr; } }
+    .panel-box { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 18px; display: flex; flex-direction: column; gap: 14px; }
+    .stack-item {
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      padding: 10px 12px; border-radius: 10px; background: var(--surface-2); border: 1px solid var(--border);
+    }
+    pre {
+      background: #050507; border: 1px solid var(--border); border-radius: 12px; padding: 14px;
+      overflow-x: auto; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px;
+      color: var(--chrome); max-height: 520px; white-space: pre-wrap; word-break: break-word;
+    }
+
+    /* Wide Inspector Drawer Modal */
+    .modal-bg {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.84); backdrop-filter: blur(8px);
+      display: none; align-items: center; justify-content: center; z-index: 60; padding: 16px;
+    }
+    .modal-bg.open { display: flex; }
+    .modal {
+      width: 100%; max-width: 860px; max-height: 90vh; overflow-y: auto;
+      background: var(--surface); border: 1px solid var(--border-strong); border-radius: 18px;
+      padding: 24px; display: flex; flex-direction: column; gap: 16px;
+    }
+    .kv-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(175px, 1fr)); gap: 10px; }
+    .kv { background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; }
+    .kv-k { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10.5px; color: var(--muted); text-transform: uppercase; }
+    .kv-v { font-size: 13.5px; font-weight: 700; margin-top: 3px; word-break: break-word; }
+
+    .section { display: none; }
+    .section.active { display: block; }
+    .load-more { display: block; margin: 24px auto 0; padding: 11px 26px; }
   </style>
 </head>
 <body>
   <div class="wrap">
     <header>
       <div>
-        <div class="eyebrow">TRUTH-AUDITED LIVE · BY иишко (@AlStack)</div>
+        <div class="eyebrow">TRUTH-AUDITED LIVE · MODEL QUOTAS + GATEWAY BUILDER · BY иишко (@AlStack)</div>
         <h1>Awesome Free AI &amp; Dev APIs</h1>
       </div>
       <div class="links">
         <a class="btn primary" href="https://github.com/7shdcd77cb-ship-it/awesome-free-ai-apis" target="_blank">★ GitHub Repo</a>
-        <a class="btn" href="https://t.me/AlStack" target="_blank">Telegram @AlStack</a>
+        <a class="btn" href="./demo.html">▶ HD Video Demo</a>
+        <a class="btn" href="https://github.com/7shdcd77cb-ship-it/awesome-free-ai-apis/tree/main/router" target="_blank">AlStack Router</a>
+        <a class="btn" href="https://t.me/AlStack" target="_blank">@AlStack</a>
         <a class="btn" href="https://t.me/iishkoai" target="_blank">@iishkoai</a>
       </div>
     </header>
 
-    <div class="controls">
-      <div class="search-row">
-        <input id="q" type="search" placeholder="Search 3,992+ APIs... (e.g. flux, claude, ocr, viktor, keyless, postgres, deepseek)" autocomplete="off" />
+    <div class="mode-bar">
+      <div class="mode-tabs" id="mode-tabs">
+        <button class="mode-tab active" data-mode="models">Models &amp; Quotas <span class="cnt" id="cnt-models">...</span></button>
+        <button class="mode-tab" data-mode="catalog">All APIs (9 Depts) <span class="cnt" id="cnt-all">...</span></button>
+        <button class="mode-tab" data-mode="gateway">Gateway Builder <span class="cnt" id="cnt-gw">0</span></button>
       </div>
-      <div class="toggles" id="toggles">
-        <button class="chip" data-f="flagship">★ Flagships</button>
-        <button class="chip" data-f="keyless">Keyless $0</button>
-        <button class="chip" data-f="nocard">No Card</button>
-        <button class="chip" data-f="anthropic">Claude Code</button>
-        <button class="chip" data-f="openai">OpenAI /v1</button>
-      </div>
-      <div class="depts" id="depts"></div>
+      <div class="sub" id="verified">Loading live index...</div>
     </div>
 
-    <div class="meta-bar">
-      <span id="status">Loading catalog...</span>
-      <span id="verified"></span>
-    </div>
+    <!-- ==================== MODE 1: MODELS & QUOTAS EXPLORER ==================== -->
+    <section class="section active" id="sec-models">
+      <div class="controls">
+        <div class="search-row">
+          <input id="mq" class="search-input" type="search" placeholder="Search by model, limit, or provider... (e.g. opus 5.6, astra, deepseek, gemini, qwen, kimi, flux, whisper, 1000 rpd)" autocomplete="off" />
+          <select id="m-sort">
+            <option value="default">Sort: Best Ranked</option>
+            <option value="credits">Sort: Max Free Credits ($)</option>
+            <option value="models">Sort: Most Live /v1/models</option>
+            <option value="rpm">Sort: Highest RPM / RPD</option>
+            <option value="latency">Sort: Lowest Latency (ms)</option>
+          </select>
+          <button class="btn" id="m-view-btn" onclick="toggleModelView()">View: Wide Table</button>
+        </div>
+        <div class="chips" id="m-toggles">
+          <button class="chip" data-f="keyless">Keyless $0</button>
+          <button class="chip" data-f="nocard">No Card</button>
+          <button class="chip" data-f="anthropic">Claude Code / Anthropic</button>
+          <button class="chip" data-f="openai">OpenAI /v1</button>
+          <button class="chip" data-f="verified_models">Live /v1/models Verified</button>
+          <button class="chip" data-f="daily">Daily Reset</button>
+          <button class="chip" data-f="unlimited">Unlimited</button>
+        </div>
+        <div class="chips" id="m-families"></div>
+      </div>
 
-    <div class="grid" id="grid"></div>
-    <button id="more" class="btn load-more" style="display:none;">Load 60 more</button>
+      <div class="meta-bar">
+        <span id="m-status">Loading models index...</span>
+        <span>Tip: Click <b>Inspect</b> for full limits &amp; code snippets, or <b>+ Gateway</b> to build an AlStack Router / OmniRoute / 9Router stack.</span>
+      </div>
+
+      <div id="m-container"></div>
+      <button id="m-more" class="btn load-more" style="display:none;">Load 50 more</button>
+    </section>
+
+    <!-- ==================== MODE 2: ALL 3,992 APIS CATALOG ==================== -->
+    <section class="section" id="sec-catalog">
+      <div class="controls">
+        <div class="search-row">
+          <input id="q" class="search-input" type="search" placeholder="Search all 3,992+ APIs... (e.g. ocr, viktor, scraping, proxy, postgres, pdf, vps, grant)" autocomplete="off" />
+        </div>
+        <div class="chips" id="toggles">
+          <button class="chip" data-f="flagship">★ Flagships</button>
+          <button class="chip" data-f="keyless">Keyless $0</button>
+          <button class="chip" data-f="nocard">No Card</button>
+          <button class="chip" data-f="anthropic">Claude Code</button>
+          <button class="chip" data-f="openai">OpenAI /v1</button>
+        </div>
+        <div class="chips" id="depts"></div>
+      </div>
+
+      <div class="meta-bar">
+        <span id="status">Loading catalog...</span>
+        <span id="cat-tip">Click any card's <b>Inspect</b> button for full quotas, endpoints &amp; snippets.</span>
+      </div>
+
+      <div class="grid" id="grid"></div>
+      <button id="more" class="btn load-more" style="display:none;">Load 60 more</button>
+    </section>
+
+    <!-- ==================== MODE 3: GATEWAY BUILDER ==================== -->
+    <section class="section" id="sec-gateway">
+      <div class="gw-layout">
+        <div class="panel-box">
+          <div>
+            <div class="eyebrow">1. PICK PRESET OR CUSTOM STACK</div>
+            <h2 style="font-size:19px;">Your Free AI Gateway Chain</h2>
+          </div>
+          <div class="chips">
+            <button class="chip" onclick="loadPreset('keyless')">Preset: Keyless $0 Instant</button>
+            <button class="chip" onclick="loadPreset('claudecode')">Preset: Claude Code Free</button>
+            <button class="chip" onclick="loadPreset('coding')">Preset: Max Coding Waterfall</button>
+            <button class="chip" onclick="loadPreset('frontier')">Preset: Frontier Multi-Model</button>
+          </div>
+          <div class="search-row" style="margin:0;">
+            <input id="gw-combo-name" class="search-input" style="padding:9px 12px;font-size:13px;" value="auto/my-free-stack" placeholder="Combo name" />
+            <select id="gw-strategy" onchange="renderGatewayExport()">
+              <option value="fallback">Strategy: fallback</option>
+              <option value="smart-routing">Strategy: smart-routing</option>
+              <option value="round-robin">Strategy: round-robin</option>
+              <option value="cascade">Strategy: cascade</option>
+              <option value="fusion">Strategy: fusion</option>
+              <option value="swarm">Strategy: swarm</option>
+            </select>
+          </div>
+          <div class="chips" style="margin-top:0;">
+            <label class="sub" style="display:flex;align-items:center;gap:6px;"><input type="checkbox" id="gw-saver" checked onchange="renderGatewayExport()" /> Token Compactor (save 20-45% TPM)</label>
+            <label class="sub" style="display:flex;align-items:center;gap:6px;"><input type="checkbox" id="gw-terse" onchange="renderGatewayExport()" /> Terse Output Mode</label>
+          </div>
+          <div id="gw-stack" style="display:flex;flex-direction:column;gap:8px;"></div>
+          <div class="sub">Add any provider from <b>Models &amp; Quotas</b> or <b>All APIs</b> via <code>+ Gateway</code>, or drag priority via ↑ / ↓.</div>
+        </div>
+
+        <div class="panel-box">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+            <div>
+              <div class="eyebrow">2. EXPORT READY-TO-RUN GATEWAY CONFIG</div>
+              <h2 style="font-size:19px;">AlStack Router · OmniRoute · 9Router · CLI</h2>
+            </div>
+            <div style="display:flex;gap:6px;">
+              <button class="btn sm primary" onclick="copyGatewayExport(this)">Copy Config</button>
+              <button class="btn sm" onclick="downloadGatewayExport()">Download File</button>
+            </div>
+          </div>
+          <div class="chips" id="gw-targets" style="margin-top:0;">
+            <button class="chip active" data-target="alstack">AlStack Router (providers.json)</button>
+            <button class="chip" data-target="omniroute">OmniRoute (Custom Nodes + Combo)</button>
+            <button class="chip" data-target="9router">9Router (Custom Providers + Combo)</button>
+            <button class="chip" data-target="claudecode">Claude Code / OpenCode / Codex</button>
+          </div>
+          <pre id="gw-out"></pre>
+          <div class="quota-box" style="justify-content:space-between;">
+            <span>Run our self-hosted gateway locally: <b><code>pip install -r router/requirements.txt &amp;&amp; python3 router/alstack_router.py</code></b></span>
+            <a class="btn sm" href="https://github.com/7shdcd77cb-ship-it/awesome-free-ai-apis/tree/main/router" target="_blank">Router Docs</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ==================== WIDE PROVIDER INSPECTOR MODAL ==================== -->
+  <div class="modal-bg" id="modal-bg" onclick="if(event.target===this)closeInspector()">
+    <div class="modal" id="modal-body"></div>
   </div>
 
   <script>
@@ -159,12 +355,31 @@
       ['09-local-and-selfhosted-oss', '09 Local & OSS'],
     ];
 
-    let all = [], filtered = [], shown = 60, activeDept = 'all';
-    const flags = { flagship: false, keyless: false, nocard: false, anthropic: false, openai: false };
+    let allCatalog = [], filteredCatalog = [], shownCatalog = 60, activeDept = 'all';
+    const catFlags = { flagship: false, keyless: false, nocard: false, anthropic: false, openai: false };
+
+    let modelEntries = [], filteredModels = [], shownModels = 50, activeFamily = 'all', modelView = 'table';
+    const mFlags = { keyless: false, nocard: false, anthropic: false, openai: false, verified_models: false, daily: false, unlimited: false };
+
+    let byId = {};
+    let gwStack = [];
+    let gwTarget = 'alstack';
 
     const $ = (s) => document.querySelector(s);
     const esc = (s) => String(s || '').replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
+    // Mode tabs
+    document.querySelectorAll('#mode-tabs .mode-tab').forEach(btn => {
+      btn.onclick = () => {
+        document.querySelectorAll('#mode-tabs .mode-tab').forEach(x => x.classList.remove('active'));
+        document.querySelectorAll('.section').forEach(x => x.classList.remove('active'));
+        btn.classList.add('active');
+        $('#sec-' + btn.dataset.mode).classList.add('active');
+        if (btn.dataset.mode === 'gateway') renderGateway();
+      };
+    });
+
+    // Dept chips
     const deptsEl = $('#depts');
     DEPTS.forEach(([id, label]) => {
       const b = document.createElement('button');
@@ -174,7 +389,7 @@
         activeDept = id;
         deptsEl.querySelectorAll('.chip').forEach((x) => x.classList.remove('active'));
         b.classList.add('active');
-        apply();
+        applyCatalog();
       };
       deptsEl.appendChild(b);
     });
@@ -182,77 +397,578 @@
     $('#toggles').querySelectorAll('.chip').forEach((b) => {
       b.onclick = () => {
         const k = b.dataset.f;
-        flags[k] = !flags[k];
-        b.classList.toggle('active', flags[k]);
-        apply();
+        catFlags[k] = !catFlags[k];
+        b.classList.toggle('active', catFlags[k]);
+        applyCatalog();
       };
     });
+    $('#q').addEventListener('input', () => applyCatalog());
+    $('#more').onclick = () => { shownCatalog += 60; renderCatalog(); };
 
-    $('#q').addEventListener('input', () => apply());
-    $('#more').onclick = () => { shown += 60; render(); };
+    $('#m-toggles').querySelectorAll('.chip').forEach((b) => {
+      b.onclick = () => {
+        const k = b.dataset.f;
+        mFlags[k] = !mFlags[k];
+        b.classList.toggle('active', mFlags[k]);
+        applyModels();
+      };
+    });
+    $('#mq').addEventListener('input', () => applyModels());
+    $('#m-sort').addEventListener('change', () => applyModels());
+    $('#m-more').onclick = () => { shownModels += 50; renderModels(); };
 
-    function apply() {
-      const terms = $('#q').value.trim().toLowerCase().split(/\s+/).filter(Boolean);
-      filtered = all.filter((p) => {
-        if (activeDept !== 'all' && p.department !== activeDept) return false;
-        if (flags.flagship && !p.flagship) return false;
-        if (flags.keyless && p.signup !== 'no_account') return false;
-        if (flags.nocard && p.card_required) return false;
-        if (flags.anthropic && !p.anthropic_compatible) return false;
-        if (flags.openai && !p.openai_compatible) return false;
+    $('#gw-targets').querySelectorAll('.chip').forEach(b => {
+      b.onclick = () => {
+        gwTarget = b.dataset.target;
+        $('#gw-targets').querySelectorAll('.chip').forEach(x => x.classList.remove('active'));
+        b.classList.add('active');
+        renderGatewayExport();
+      };
+    });
+    $('#gw-combo-name').addEventListener('input', () => renderGatewayExport());
+
+    function toggleModelView() {
+      modelView = modelView === 'table' ? 'cards' : 'table';
+      $('#m-view-btn').textContent = modelView === 'table' ? 'View: Wide Table' : 'View: Cards';
+      renderModels();
+    }
+
+    function copyText(txt, btn, resetLbl) {
+      navigator.clipboard.writeText(txt);
+      if (btn) {
+        const old = resetLbl || btn.textContent;
+        btn.textContent = 'Copied';
+        setTimeout(() => btn.textContent = old, 1000);
+      }
+    }
+
+    function addToGateway(pid, btn) {
+      const p = byId[pid];
+      if (!p) return;
+      if (!gwStack.some(x => x.id === pid)) {
+        gwStack.push({
+          id: p.id,
+          name: p.name,
+          api_base: p.api_base || '',
+          anthropic_base: p.anthropic_base || '',
+          url: p.url || '',
+          keyless: p.signup === 'no_account',
+          openai_compatible: !!p.openai_compatible,
+          anthropic_compatible: !!p.anthropic_compatible,
+          model: (p.models_sample && p.models_sample[0]) || 'auto',
+          models: p.models_sample || [],
+          quota: (p.quota && p.quota.summary) || p.limits || p.free_offer || '',
+        });
+      }
+      $('#cnt-gw').textContent = gwStack.length;
+      if (btn) {
+        btn.textContent = 'In Stack ✓';
+        btn.classList.add('primary');
+      }
+    }
+
+    function loadPreset(kind) {
+      const pool = modelEntries.filter(p => p.department === '01-llm-inference' && (p.api_base || p.anthropic_base));
+      let chosen = [];
+      if (kind === 'keyless') {
+        $('#gw-combo-name').value = 'auto/keyless';
+        $('#gw-strategy').value = 'fallback';
+        chosen = pool.filter(p => p.signup === 'no_account').slice(0, 6);
+      } else if (kind === 'claudecode') {
+        $('#gw-combo-name').value = 'auto/claude-code';
+        $('#gw-strategy').value = 'fallback';
+        chosen = pool.filter(p => p.anthropic_compatible && !p.card_required).slice(0, 7);
+      } else if (kind === 'coding') {
+        $('#gw-combo-name').value = 'auto/coding';
+        $('#gw-strategy').value = 'smart-routing';
+        const wanted = ['aclide', 'silvr-ai', 'grexlabs', 'openrouter', 'google-ai-studio-gemini-api', 'groq', 'github-models', 'free-ai-api'];
+        chosen = wanted.map(id => byId[id]).filter(Boolean);
+      } else {
+        $('#gw-combo-name').value = 'auto/frontier';
+        $('#gw-strategy').value = 'cascade';
+        chosen = pool.filter(p => p.flagship && !p.card_required).slice(0, 8);
+      }
+      gwStack = [];
+      chosen.forEach(p => addToGateway(p.id));
+      renderGateway();
+    }
+
+    function moveStack(idx, dir) {
+      const ni = idx + dir;
+      if (ni < 0 || ni >= gwStack.length) return;
+      [gwStack[idx], gwStack[ni]] = [gwStack[ni], gwStack[idx]];
+      renderGateway();
+    }
+    function removeStack(idx) {
+      gwStack.splice(idx, 1);
+      $('#cnt-gw').textContent = gwStack.length;
+      renderGateway();
+    }
+    function updateStackModel(idx, val) {
+      gwStack[idx].model = val.trim() || 'auto';
+      renderGatewayExport();
+    }
+
+    function renderGateway() {
+      $('#cnt-gw').textContent = gwStack.length;
+      const el = $('#gw-stack');
+      if (!gwStack.length) {
+        el.innerHTML = '<div class="quota-box">No providers selected yet — click a preset above or click <b>+ Gateway</b> on any provider.</div>';
+      } else {
+        el.innerHTML = gwStack.map((item, i) => `<div class="stack-item">
+          <div style="flex:1;min-width:0;">
+            <div><b>${i + 1}. ${esc(item.name)}</b> ${item.keyless ? '<span class="badge inv">KEYLESS</span>' : ''} ${item.anthropic_compatible ? '<span class="badge">CLAUDE</span>' : ''}</div>
+            <div class="sub" style="margin-top:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(item.api_base || item.anthropic_base || item.url)} · ${esc(item.quota.slice(0, 56))}</div>
+            <div style="margin-top:6px;display:flex;gap:6px;align-items:center;">
+              <span class="sub">Model:</span>
+              <input value="${esc(item.model)}" onchange="updateStackModel(${i}, this.value)" style="padding:4px 8px;font-size:12px;border-radius:6px;width:220px;background:#0a0a0d;color:#fff;border:1px solid rgba(255,255,255,.2);" />
+            </div>
+          </div>
+          <div style="display:flex;gap:4px;">
+            <button class="btn sm" onclick="moveStack(${i}, -1)">↑</button>
+            <button class="btn sm" onclick="moveStack(${i}, 1)">↓</button>
+            <button class="btn sm" onclick="removeStack(${i})">✕</button>
+          </div>
+        </div>`).join('');
+      }
+      renderGatewayExport();
+    }
+
+    function buildGatewayPayload() {
+      const cname = ($('#gw-combo-name').value || 'auto/my-free-stack').trim();
+      const strategy = $('#gw-strategy').value;
+      const tokenSaver = $('#gw-saver').checked;
+      const terse = $('#gw-terse').checked;
+
+      if (gwTarget === 'alstack') {
+        const provs = {};
+        gwStack.forEach(p => {
+          provs[p.id] = {
+            name: p.name,
+            api_base: p.api_base,
+            anthropic_base: p.anthropic_base,
+            api_keys: p.keyless ? [] : ['PASTE_YOUR_FREE_KEY_HERE'],
+            keyless: p.keyless,
+            models: p.models.length ? p.models : [p.model],
+            quota_summary: p.quota,
+            enabled: true,
+          };
+        });
+        return JSON.stringify({
+          gateway: 'AlStack Router',
+          listen: 'http://127.0.0.1:20128/v1',
+          combos: {
+            [cname]: {
+              strategy,
+              token_saver: tokenSaver,
+              terse,
+              members: gwStack.map(p => ({ provider: p.id, model: p.model })),
+            }
+          },
+          providers: provs,
+        }, null, 2);
+      }
+
+      if (gwTarget === 'omniroute') {
+        const nodes = gwStack.map(p => {
+          const isAnth = p.anthropic_compatible && p.anthropic_base && !p.api_base;
+          const nodeId = (isAnth ? 'anthropic-compatible-' : 'openai-compatible-') + p.id;
+          return {
+            id: nodeId,
+            name: p.name,
+            apiType: isAnth ? 'anthropic-compatible' : 'openai-compatible',
+            baseUrl: isAnth ? p.anthropic_base : (p.api_base || p.url),
+            apiKey: p.keyless ? '' : '${' + p.id.toUpperCase().replace(/[^A-Z0-9]+/g, '_') + '_API_KEY}',
+            models: p.models.length ? p.models : [p.model],
+            notes: p.quota,
+          };
+        });
+        return JSON.stringify({
+          target: 'OmniRoute (http://localhost:20128/v1)',
+          customProviderNodes: nodes,
+          combo: {
+            name: cname,
+            strategy: strategy === 'round-robin' ? 'round-robin' : 'fallback',
+            models: nodes.map((n, i) => `${n.id}/${gwStack[i].model}`),
+          },
+          opencode_json: {
+            $schema: 'https://opencode.ai/config.json',
+            provider: {
+              omniroute: {
+                npm: '@ai-sdk/openai-compatible',
+                options: { baseURL: 'http://localhost:20128/v1', apiKey: 'sk_omniroute' },
+                models: { [cname]: { name: `OmniRoute ${cname}` } },
+              }
+            },
+            model: `omniroute/${cname}`,
+          },
+        }, null, 2);
+      }
+
+      if (gwTarget === '9router') {
+        return JSON.stringify({
+          target: '9Router (http://localhost:20128/v1)',
+          customProviders: gwStack.map(p => {
+            const isAnth = p.anthropic_compatible && p.anthropic_base && !p.api_base;
+            return {
+              id: p.id,
+              name: p.name,
+              protocol: isAnth ? 'anthropic' : 'openai',
+              baseUrl: isAnth ? p.anthropic_base : (p.api_base || p.url),
+              apiKey: p.keyless ? 'free' : 'PASTE_FREE_API_KEY',
+              models: p.models.length ? p.models : [p.model],
+              limits: p.quota,
+            };
+          }),
+          combos: [{
+            name: cname,
+            mode: strategy === 'round-robin' ? 'round-robin' : 'fallback',
+            targets: gwStack.map(p => ({ provider: p.id, model: p.model })),
+          }],
+        }, null, 2);
+      }
+
+      return [
+        `# 1. Start AlStack Router locally (or OmniRoute / 9Router on :20128)`,
+        `python3 router/alstack_router.py --port 20128`,
+        ``,
+        `# 2. Claude Code (Native /v1/messages + automatic OpenAI<->Anthropic translation)`,
+        `export ANTHROPIC_BASE_URL="http://127.0.0.1:20128"`,
+        `export ANTHROPIC_AUTH_TOKEN="alstack-local"`,
+        `export ANTHROPIC_MODEL="${cname}"`,
+        `claude`,
+        ``,
+        `# 3. Codex CLI (~/.codex/config.toml)`,
+        `model = "${cname}"`,
+        `model_provider = "alstack"`,
+        `[model_providers.alstack]`,
+        `base_url = "http://127.0.0.1:20128/v1"`,
+        ``,
+        `# 4. Smoke test via curl`,
+        `curl http://127.0.0.1:20128/v1/chat/completions \\`,
+        `  -H "Content-Type: application/json" \\`,
+        `  -d '{"model":"${cname}","messages":[{"role":"user","content":"Say OK"}]}'`,
+      ].join('\n');
+    }
+
+    function renderGatewayExport() {
+      $('#gw-out').textContent = buildGatewayPayload();
+    }
+    function copyGatewayExport(btn) { copyText(buildGatewayPayload(), btn, 'Copy Config'); }
+    function downloadGatewayExport() {
+      const txt = buildGatewayPayload();
+      const fname = gwTarget === 'alstack' ? 'providers.json' : (gwTarget === 'claudecode' ? 'gateway-setup.sh' : `${gwTarget}-config.json`);
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([txt], { type: 'text/plain' }));
+      a.download = fname;
+      a.click();
+    }
+
+    // Wide Inspector Modal
+    function openInspector(pid) {
+      const p = byId[pid];
+      if (!p) return;
+      const q = p.quota || {};
+      const model0 = (p.models_sample && p.models_sample[0]) || 'auto';
+      const ep = p.api_base || p.anthropic_base || p.url;
+      const curlCmd = p.api_base
+        ? `curl ${p.api_base.replace(/\/$/, '')}/chat/completions \\\n  -H "Content-Type: application/json"${p.signup === 'no_account' ? '' : ' \\\n  -H "Authorization: Bearer $API_KEY"'} \\\n  -d '{"model":"${model0}","messages":[{"role":"user","content":"Hello"}]}'`
+        : `curl -s "${p.url}"`;
+      const ccCmd = p.anthropic_base
+        ? `export ANTHROPIC_BASE_URL="${p.anthropic_base}"\nexport ANTHROPIC_AUTH_TOKEN="YOUR_FREE_KEY"\nexport ANTHROPIC_MODEL="${model0}"\nclaude`
+        : `export ANTHROPIC_BASE_URL="http://127.0.0.1:20128"\nexport ANTHROPIC_AUTH_TOKEN="alstack-local"\nexport ANTHROPIC_MODEL="${p.id}/${model0}"\nclaude`;
+
+      $('#modal-body').innerHTML = `
+        <div class="card-top">
+          <div>
+            <div class="eyebrow">${esc(p.department)} / ${esc(p.subcat)} · ${esc(p.tier || 'free')}</div>
+            <h2 style="font-size:24px;letter-spacing:-0.03em;">${esc(p.name)}</h2>
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button class="btn sm primary" onclick="addToGateway('${esc(p.id)}', this)">+ Add to Gateway</button>
+            <a class="btn sm" href="${esc(p.url)}" target="_blank" rel="noopener">Open Site ↗</a>
+            <button class="btn sm" onclick="closeInspector()">Close</button>
+          </div>
+        </div>
+
+        <div class="offer" style="font-size:14.5px;">${esc(p.free_offer)}</div>
+        ${p.free_offer_ru ? `<div class="sub" style="color:var(--chrome);">${esc(p.free_offer_ru)}</div>` : ''}
+
+        <div class="kv-grid">
+          <div class="kv"><div class="kv-k">Free Credits / Bonus</div><div class="kv-v">${esc(q.credits_text || (p.signup === 'no_account' ? '$0 Keyless' : 'Free Tier'))}</div></div>
+          <div class="kv"><div class="kv-k">Requests / Min (RPM)</div><div class="kv-v">${esc(q.rpm_text || 'Fair-use')}</div></div>
+          <div class="kv"><div class="kv-k">Daily / Period Quota</div><div class="kv-v">${esc(q.rpd_text || q.tpm_text || q.reset || 'See limits')}</div></div>
+          <div class="kv"><div class="kv-k">Reset / Cadence</div><div class="kv-v">${esc((q.reset || p.tier || 'free').toUpperCase())}</div></div>
+          <div class="kv"><div class="kv-k">Live /v1/models</div><div class="kv-v">${p.api_models_count ? p.api_models_count.toLocaleString() + ' verified' : '—'}</div></div>
+          <div class="kv"><div class="kv-k">Auth / Card</div><div class="kv-v">${esc(p.signup === 'no_account' ? 'Keyless (No Signup)' : (p.signup || 'Email'))} · ${p.card_required ? 'Card req' : 'No card'}</div></div>
+          <div class="kv"><div class="kv-k">Protocols</div><div class="kv-v">${p.openai_compatible ? 'OpenAI /v1' : 'REST'}${p.anthropic_compatible ? ' + Anthropic' : ''}</div></div>
+          <div class="kv"><div class="kv-k">Measured Latency</div><div class="kv-v">${p.latency_ms ? p.latency_ms + ' ms' : 'Live HTTP 200'}</div></div>
+        </div>
+
+        ${p.limits ? `<div class="quota-box"><span class="quota-lbl">Exact Limits</span><span>${esc(p.limits)}</span></div>` : ''}
+        ${p.caveat ? `<div class="quota-box" style="border-color:rgba(255,255,255,0.22);"><span class="quota-lbl">Caveat / Note</span><span>${esc(p.caveat)}</span></div>` : ''}
+
+        ${(p.models_sample && p.models_sample.length) ? `
+          <div>
+            <div class="sub" style="margin-bottom:6px;">Sample Verified Models (click to copy model ID):</div>
+            <div class="model-pills">
+              ${p.models_sample.map(m => `<span class="mpill" onclick="copyText('${esc(m)}', this, '${esc(m)}')">${esc(m)}</span>`).join('')}
+            </div>
+          </div>` : ''}
+
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          ${p.api_base ? `<button class="btn sm" onclick="copyText('${esc(p.api_base)}', this, 'Copy OpenAI Base')">Copy OpenAI Base: ${esc(p.api_base)}</button>` : ''}
+          ${p.anthropic_base ? `<button class="btn sm" onclick="copyText('${esc(p.anthropic_base)}', this, 'Copy Anthropic Base')">Copy Anthropic Base: ${esc(p.anthropic_base)}</button>` : ''}
+        </div>
+
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+            <span class="sub">Quick curl Test</span>
+            <button class="btn sm" onclick="copyText(this.parentElement.nextElementSibling.textContent, this, 'Copy')">Copy</button>
+          </div>
+          <pre>${esc(curlCmd)}</pre>
+        </div>
+
+        ${(p.openai_compatible || p.anthropic_compatible) ? `
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+            <span class="sub">Claude Code / Gateway Env (${p.anthropic_base ? 'Direct Native Anthropic' : 'Via Local AlStack Router'})</span>
+            <button class="btn sm" onclick="copyText(this.parentElement.nextElementSibling.textContent, this, 'Copy')">Copy</button>
+          </div>
+          <pre>${esc(ccCmd)}</pre>
+        </div>` : ''}
+      `;
+      $('#modal-bg').classList.add('open');
+    }
+    function closeInspector() { $('#modal-bg').classList.remove('open'); }
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeInspector(); });
+
+    // Apply & Render Models Explorer
+    function applyModels() {
+      const terms = $('#mq').value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+      const sort = $('#m-sort').value;
+      filteredModels = modelEntries.filter(p => {
+        if (activeFamily !== 'all' && !(p.model_families || []).includes(activeFamily)) return false;
+        if (mFlags.keyless && p.signup !== 'no_account') return false;
+        if (mFlags.nocard && p.card_required) return false;
+        if (mFlags.anthropic && !p.anthropic_compatible) return false;
+        if (mFlags.openai && !p.openai_compatible) return false;
+        if (mFlags.verified_models && !(p.api_models_count > 0)) return false;
+        if (mFlags.daily && (p.quota || {}).reset !== 'daily') return false;
+        if (mFlags.unlimited && (p.quota || {}).reset !== 'unlimited') return false;
         if (terms.length) {
-          const hay = p._hay;
-          for (const t of terms) if (!hay.includes(t)) return false;
+          for (const t of terms) if (!p._hay.includes(t)) return false;
         }
         return true;
       });
-      shown = 60;
-      render();
+
+      if (sort === 'credits') {
+        filteredModels.sort((a, b) => ((b.quota && b.quota.credits_usd) || 0) - ((a.quota && a.quota.credits_usd) || 0));
+      } else if (sort === 'models') {
+        filteredModels.sort((a, b) => (b.api_models_count || 0) - (a.api_models_count || 0));
+      } else if (sort === 'rpm') {
+        filteredModels.sort((a, b) => (((b.quota && b.quota.rpd) || 0) + ((b.quota && b.quota.rpm) || 0) * 100) - (((a.quota && a.quota.rpd) || 0) + ((a.quota && a.quota.rpm) || 0) * 100));
+      } else if (sort === 'latency') {
+        filteredModels.sort((a, b) => (a.latency_ms || 999999) - (b.latency_ms || 999999));
+      }
+      shownModels = 50;
+      renderModels();
     }
 
-    function render() {
-      $('#status').textContent = `Showing ${Math.min(shown, filtered.length).toLocaleString()} of ${filtered.length.toLocaleString()} matching (${all.length.toLocaleString()} total)`;
-      const slice = filtered.slice(0, shown);
-      $('#grid').innerHTML = slice.map((p) => {
-        const b = [];
-        if (p.signup === 'no_account') b.push('<span class="badge inv">KEYLESS</span>');
-        if (!p.card_required) b.push('<span class="badge">NO CARD</span>');
-        if (p.anthropic_compatible) b.push('<span class="badge inv">CLAUDE</span>');
-        const copyTarget = p.api_base || p.url;
-        return `<div class="card">
-          <div>
-            <div class="card-top">
-              <a class="card-name" href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.name)}</a>
-              <div class="badges">${b.join('')}</div>
-            </div>
-            <div class="sub" style="margin:6px 0 8px;">${esc(p.department)} / ${esc(p.subcat)}</div>
-            <div class="offer">${esc(p.free_offer)}</div>
+    function renderModels() {
+      $('#m-status').textContent = `Showing ${Math.min(shownModels, filteredModels.length).toLocaleString()} of ${filteredModels.length.toLocaleString()} matching model providers (${modelEntries.length.toLocaleString()} indexed)`;
+      const slice = filteredModels.slice(0, shownModels);
+      const wrap = $('#m-container');
+
+      if (modelView === 'table') {
+        wrap.innerHTML = `<div class="table-wrap"><table>
+          <thead>
+            <tr>
+              <th style="min-width:185px;">Provider</th>
+              <th style="min-width:210px;">Models &amp; Live Catalog</th>
+              <th style="min-width:230px;">Exact Limits / Requests / Credits</th>
+              <th style="min-width:260px;">Free Offer</th>
+              <th style="min-width:130px;">Protocol &amp; Auth</th>
+              <th style="min-width:155px;">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${slice.map(p => {
+              const q = p.quota || {};
+              const inGw = gwStack.some(x => x.id === p.id);
+              const modelsHtml = (p.models_sample || []).slice(0, 4).map(m => `<span class="mpill" onclick="copyText('${esc(m)}',this,'${esc(m)}')">${esc(m)}</span>`).join('');
+              return `<tr>
+                <td>
+                  <a class="card-name" href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.name)}</a>
+                  <div class="sub" style="margin-top:4px;">${esc(p.subcat)}${p.latency_ms ? ' · ' + p.latency_ms + 'ms' : ''}</div>
+                  <div class="badges" style="justify-content:flex-start;margin-top:5px;">
+                    ${p.flagship ? '<span class="badge inv">★ FLAGSHIP</span>' : ''}
+                    ${p.api_models_count ? `<span class="badge inv">${p.api_models_count} MODELS</span>` : ''}
+                  </div>
+                </td>
+                <td>
+                  <div class="model-pills">${modelsHtml || (p.model_families || []).slice(0, 4).map(f => `<span class="mpill">${esc(f)}</span>`).join('') || '<span class="sub">See docs</span>'}</div>
+                </td>
+                <td>
+                  <div style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;font-weight:700;color:#fff;">${esc(q.summary || 'Free tier')}</div>
+                  ${p.limits ? `<div class="sub" style="margin-top:4px;">${esc(p.limits.slice(0, 115))}</div>` : ''}
+                </td>
+                <td>
+                  <div class="offer">${esc(p.free_offer.slice(0, 150))}</div>
+                </td>
+                <td>
+                  <div class="badges" style="justify-content:flex-start;">
+                    ${p.signup === 'no_account' ? '<span class="badge inv">KEYLESS $0</span>' : `<span class="badge">${esc((p.signup || 'email').toUpperCase())}</span>`}
+                    ${!p.card_required ? '<span class="badge">NO CARD</span>' : '<span class="badge">CARD</span>'}
+                    ${p.anthropic_compatible ? '<span class="badge inv">CLAUDE</span>' : ''}
+                    ${p.openai_compatible ? '<span class="badge">OPENAI</span>' : ''}
+                  </div>
+                </td>
+                <td>
+                  <div style="display:flex;gap:5px;flex-wrap:wrap;">
+                    <button class="btn sm" onclick="openInspector('${esc(p.id)}')">Inspect</button>
+                    ${(p.api_base || p.anthropic_base) ? `<button class="btn sm ${inGw ? 'primary' : ''}" onclick="addToGateway('${esc(p.id)}', this)">${inGw ? 'In Stack ✓' : '+ Gateway'}</button>` : ''}
+                  </div>
+                </td>
+              </tr>`;
+            }).join('')}
+          </tbody>
+        </table></div>`;
+      } else {
+        wrap.innerHTML = `<div class="grid">${slice.map(p => renderCardHtml(p)).join('')}</div>`;
+      }
+      $('#m-more').style.display = filteredModels.length > shownModels ? 'block' : 'none';
+    }
+
+    function renderCardHtml(p) {
+      const q = p.quota || {};
+      const inGw = gwStack.some(x => x.id === p.id);
+      const b = [];
+      if (p.signup === 'no_account') b.push('<span class="badge inv">KEYLESS</span>');
+      if (!p.card_required) b.push('<span class="badge">NO CARD</span>');
+      if (p.anthropic_compatible) b.push('<span class="badge inv">CLAUDE</span>');
+      if (p.api_models_count) b.push(`<span class="badge inv">${p.api_models_count} MODELS</span>`);
+      const copyTarget = p.api_base || p.url;
+      return `<div class="card">
+        <div>
+          <div class="card-top">
+            <a class="card-name" href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.name)}</a>
+            <div class="badges">${b.join('')}</div>
           </div>
-          <div class="card-foot">
-            <span class="sub">${esc((p.limits || p.tier || '').slice(0, 46))}</span>
-            <button class="copy-btn" onclick="navigator.clipboard.writeText('${esc(copyTarget)}');this.textContent='Copied';setTimeout(()=>this.textContent='${p.api_base ? 'Copy API' : 'Copy URL'}',1100)">${p.api_base ? 'Copy API' : 'Copy URL'}</button>
+          <div class="sub" style="margin:5px 0 8px;">${esc(p.department)} / ${esc(p.subcat)}${p.latency_ms ? ' · ' + p.latency_ms + 'ms' : ''}</div>
+          <div class="offer" style="margin-bottom:8px;">${esc(p.free_offer)}</div>
+          ${(q.summary || p.limits) ? `<div class="quota-box"><span class="quota-lbl">Limits</span><span>${esc(q.summary || p.limits.slice(0, 75))}</span></div>` : ''}
+          ${(p.models_sample && p.models_sample.length) ? `<div class="model-pills" style="margin-top:8px;">${p.models_sample.slice(0, 4).map(m => `<span class="mpill" onclick="copyText('${esc(m)}',this,'${esc(m)}')">${esc(m)}</span>`).join('')}</div>` : ''}
+        </div>
+        <div class="card-foot">
+          <div style="display:flex;gap:5px;flex-wrap:wrap;">
+            <button class="btn sm" onclick="openInspector('${esc(p.id)}')">Inspect</button>
+            ${(p.api_base || p.anthropic_base) ? `<button class="btn sm ${inGw ? 'primary' : ''}" onclick="addToGateway('${esc(p.id)}', this)">${inGw ? 'In Stack ✓' : '+ Gateway'}</button>` : ''}
           </div>
-        </div>`;
-      }).join('');
-      $('#more').style.display = filtered.length > shown ? 'block' : 'none';
+          <button class="btn sm" onclick="copyText('${esc(copyTarget)}', this, '${p.api_base ? 'Copy API' : 'Copy URL'}')">${p.api_base ? 'Copy API' : 'Copy URL'}</button>
+        </div>
+      </div>`;
+    }
+
+    // Apply & Render All 3,992 Catalog
+    function applyCatalog() {
+      const terms = $('#q').value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+      filteredCatalog = allCatalog.filter((p) => {
+        if (activeDept !== 'all' && p.department !== activeDept) return false;
+        if (catFlags.flagship && !p.flagship) return false;
+        if (catFlags.keyless && p.signup !== 'no_account') return false;
+        if (catFlags.nocard && p.card_required) return false;
+        if (catFlags.anthropic && !p.anthropic_compatible) return false;
+        if (catFlags.openai && !p.openai_compatible) return false;
+        if (terms.length) {
+          for (const t of terms) if (!p._hay.includes(t)) return false;
+        }
+        return true;
+      });
+      shownCatalog = 60;
+      renderCatalog();
+    }
+
+    function renderCatalog() {
+      $('#status').textContent = `Showing ${Math.min(shownCatalog, filteredCatalog.length).toLocaleString()} of ${filteredCatalog.length.toLocaleString()} matching (${allCatalog.length.toLocaleString()} total)`;
+      $('#grid').innerHTML = filteredCatalog.slice(0, shownCatalog).map(p => renderCardHtml(p)).join('');
+      $('#more').style.display = filteredCatalog.length > shownCatalog ? 'block' : 'none';
+    }
+
+    async function fetchJson(paths) {
+      for (const path of paths) {
+        try {
+          const r = await fetch(path);
+          if (r.ok) return await r.json();
+        } catch {}
+      }
+      return null;
     }
 
     (async () => {
-      for (const path of ['../data/catalog.json', './data/catalog.json', 'https://raw.githubusercontent.com/7shdcd77cb-ship-it/awesome-free-ai-apis/main/data/catalog.json']) {
-        try {
-          const r = await fetch(path);
-          if (!r.ok) continue;
-          const data = await r.json();
-          all = (data.providers || []).map((p) => ({
-            ...p,
-            _hay: [p.name, p.free_offer, p.free_offer_ru, p.limits, p.url, p.api_base, p.department, p.subcat, ...(p.models_sample || [])].join(' ').toLowerCase()
-          }));
-          $('#verified').textContent = `Verified ${data.verified_at || '2027-01-01'}`;
-          apply();
-          return;
-        } catch {}
+      const [mData, cData] = await Promise.all([
+        fetchJson(['../data/models_index.json', './data/models_index.json', 'https://raw.githubusercontent.com/7shdcd77cb-ship-it/awesome-free-ai-apis/main/data/models_index.json']),
+        fetchJson(['../data/catalog.json', './data/catalog.json', 'https://raw.githubusercontent.com/7shdcd77cb-ship-it/awesome-free-ai-apis/main/data/catalog.json']),
+      ]);
+
+      const mById = {};
+      if (mData && mData.entries) {
+        modelEntries = mData.entries.map(e => {
+          const obj = {
+            ...e,
+            _hay: [e.name, e.free_offer, e.free_offer_ru, e.limits, e.caveat, e.url, e.api_base, e.subcat, (e.quota && e.quota.summary) || '', ...(e.models_sample || []), ...(e.model_families || [])].join(' ').toLowerCase(),
+          };
+          mById[e.id] = obj;
+          byId[e.id] = obj;
+          return obj;
+        });
+        $('#cnt-models').textContent = modelEntries.length.toLocaleString();
+        const famEl = $('#m-families');
+        const allBtn = document.createElement('button');
+        allBtn.className = 'chip active';
+        allBtn.textContent = `All Models (${modelEntries.length})`;
+        allBtn.onclick = () => {
+          activeFamily = 'all';
+          famEl.querySelectorAll('.chip').forEach(x => x.classList.remove('active'));
+          allBtn.classList.add('active');
+          applyModels();
+        };
+        famEl.appendChild(allBtn);
+        (mData.families || []).forEach(f => {
+          const b = document.createElement('button');
+          b.className = 'chip';
+          b.textContent = `${f.label} (${f.count})`;
+          b.onclick = () => {
+            activeFamily = f.id;
+            famEl.querySelectorAll('.chip').forEach(x => x.classList.remove('active'));
+            b.classList.add('active');
+            applyModels();
+          };
+          famEl.appendChild(b);
+        });
       }
-      $('#status').textContent = 'Could not load data/catalog.json';
+
+      if (cData && cData.providers) {
+        allCatalog = cData.providers.map(p => {
+          const enriched = mById[p.id];
+          const obj = {
+            ...p,
+            quota: enriched ? enriched.quota : null,
+            api_models_count: enriched ? enriched.api_models_count : null,
+            latency_ms: enriched ? enriched.latency_ms : null,
+            model_families: enriched ? enriched.model_families : [],
+            _hay: [p.name, p.free_offer, p.free_offer_ru, p.limits, p.url, p.api_base, p.department, p.subcat, ...(p.models_sample || []), ...(enriched ? enriched.model_families : [])].join(' ').toLowerCase(),
+          };
+          byId[p.id] = obj;
+          return obj;
+        });
+        $('#cnt-all').textContent = allCatalog.length.toLocaleString();
+        $('#verified').textContent = `Verified ${cData.verified_at || '2027-01-01'} · Daily Auto-Audit`;
+      }
+
+      applyModels();
+      applyCatalog();
+      loadPreset('coding');
     })();
   </script>
 </body>

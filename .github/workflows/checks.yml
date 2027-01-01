@@ -25,9 +25,10 @@ jobs:
       - name: Verify build output is up to date
         run: |
           python3 scripts/build.py
-          git diff --exit-code README.md README.ru.md llms.txt departments/ providers/ changelog/
-      - name: Syntax-check Python scripts and examples
-        run: python3 -m py_compile scripts/*.py examples/python/*.py
+          python3 scripts/build_models_index.py
+          git diff --exit-code README.md README.ru.md llms.txt departments/ providers/ changelog/ data/models_index.json router/presets.json
+      - name: Syntax-check Python scripts, router and examples
+        run: python3 -m py_compile scripts/*.py router/*.py examples/python/*.py
 
   auto-truth-audit:
     if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
@@ -43,9 +44,10 @@ jobs:
         run: pip install httpx pillow
       - name: Run full anti-BS live truth audit with auto-prune
         run: python3 scripts/truth_audit.py --all --workers 60 --timeout 10 --prune --write-report
-      - name: Rebuild markdown, JSON slices, banners & validate
+      - name: Rebuild markdown, models index, router presets, banners & validate
         run: |
           python3 scripts/build.py
+          python3 scripts/build_models_index.py
           python3 scripts/banner.py
           python3 scripts/validate.py
       - name: Auto-commit & push self-healed catalog and VERIFICATION.md
