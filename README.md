@@ -1,13 +1,10 @@
 <div align="center">
 
-<a href="assets/alstack-demo.mp4">
-  <picture>
-    <source media="(prefers-reduced-motion: reduce)" srcset="assets/banner-dark.png">
-    <img alt="Awesome Free AI & Dev APIs by иишко (@AlStack): 3,992 live truth-audited free AI, photo gen, parsing, coworker & dev APIs" src="assets/preview.webp" width="100%">
-  </picture>
+<a href="https://7shdcd77cb-ship-it.github.io/awesome-free-ai-apis/demo.html">
+  <img alt="Awesome Free AI & Dev APIs by иишко (@AlStack): 3,992 live truth-audited free AI, photo gen, parsing, coworker & dev APIs" src="assets/preview.gif" width="100%">
 </a>
 
-<sub>▶ <a href="assets/alstack-demo.mp4"><b>Watch HD MP4 (1440×810, silent)</b></a> &nbsp;·&nbsp; <a href="https://7shdcd77cb-ship-it.github.io/awesome-free-ai-apis/"><b>Live Web Search</b></a> &nbsp;·&nbsp; <a href="assets/banner-dark.png">Static Banner</a> &nbsp;·&nbsp; <a href="VERIFICATION.md">Daily Auto-Audit</a></sub>
+<sub>▶ <a href="https://7shdcd77cb-ship-it.github.io/awesome-free-ai-apis/demo.html"><b>Watch HD MP4 (1440×810, silent)</b></a> &nbsp;·&nbsp; <a href="https://7shdcd77cb-ship-it.github.io/awesome-free-ai-apis/"><b>Live Web Search</b></a> &nbsp;·&nbsp; <a href="assets/banner-dark.png">Static Banner</a> &nbsp;·&nbsp; <a href="VERIFICATION.md">Daily Auto-Audit</a></sub>
 
 <br/><br/>
 

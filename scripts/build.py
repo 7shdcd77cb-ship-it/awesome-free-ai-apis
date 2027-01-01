@@ -459,14 +459,11 @@ def build_readme_en(providers: list[dict[str, Any]], graveyard: list[dict[str, s
 
     return f"""<div align="center">
 
-<a href="assets/alstack-demo.mp4">
-  <picture>
-    <source media="(prefers-reduced-motion: reduce)" srcset="assets/banner-dark.png">
-    <img alt="Awesome Free AI & Dev APIs by иишко (@AlStack): {n_total:,} live truth-audited free AI, photo gen, parsing, coworker & dev APIs" src="assets/preview.webp" width="100%">
-  </picture>
+<a href="https://7shdcd77cb-ship-it.github.io/awesome-free-ai-apis/demo.html">
+  <img alt="Awesome Free AI & Dev APIs by иишко (@AlStack): {n_total:,} live truth-audited free AI, photo gen, parsing, coworker & dev APIs" src="assets/preview.gif" width="100%">
 </a>
 
-<sub>▶ <a href="assets/alstack-demo.mp4"><b>Watch HD MP4 (1440×810, silent)</b></a> &nbsp;·&nbsp; <a href="https://7shdcd77cb-ship-it.github.io/awesome-free-ai-apis/"><b>Live Web Search</b></a> &nbsp;·&nbsp; <a href="assets/banner-dark.png">Static Banner</a> &nbsp;·&nbsp; <a href="VERIFICATION.md">Daily Auto-Audit</a></sub>
+<sub>▶ <a href="https://7shdcd77cb-ship-it.github.io/awesome-free-ai-apis/demo.html"><b>Watch HD MP4 (1440×810, silent)</b></a> &nbsp;·&nbsp; <a href="https://7shdcd77cb-ship-it.github.io/awesome-free-ai-apis/"><b>Live Web Search</b></a> &nbsp;·&nbsp; <a href="assets/banner-dark.png">Static Banner</a> &nbsp;·&nbsp; <a href="VERIFICATION.md">Daily Auto-Audit</a></sub>
 
 <br/><br/>
 
@@ -687,14 +684,11 @@ def build_readme_ru(providers: list[dict[str, Any]], graveyard: list[dict[str, s
 
     return f"""<div align="center">
 
-<a href="assets/alstack-demo.mp4">
-  <picture>
-    <source media="(prefers-reduced-motion: reduce)" srcset="assets/banner-dark.png">
-    <img alt="Awesome Free AI & Dev APIs от иишко (@AlStack): {n_total:,} проверенных бесплатных AI, фото-ген, парсинг и dev API" src="assets/preview.webp" width="100%">
-  </picture>
+<a href="https://7shdcd77cb-ship-it.github.io/awesome-free-ai-apis/demo.html">
+  <img alt="Awesome Free AI & Dev APIs от иишко (@AlStack): {n_total:,} проверенных бесплатных AI, фото-ген, парсинг и dev API" src="assets/preview.gif" width="100%">
 </a>
 
-<sub>▶ <a href="assets/alstack-demo.mp4"><b>Смотреть HD MP4 (1440×810, без звука)</b></a> &nbsp;·&nbsp; <a href="https://7shdcd77cb-ship-it.github.io/awesome-free-ai-apis/"><b>Живой веб-поиск</b></a> &nbsp;·&nbsp; <a href="assets/banner-dark.png">Статичный баннер</a> &nbsp;·&nbsp; <a href="VERIFICATION.md">Отчёт авто-аудита</a></sub>
+<sub>▶ <a href="https://7shdcd77cb-ship-it.github.io/awesome-free-ai-apis/demo.html"><b>Смотреть HD MP4 (1440×810, без звука)</b></a> &nbsp;·&nbsp; <a href="https://7shdcd77cb-ship-it.github.io/awesome-free-ai-apis/"><b>Живой веб-поиск</b></a> &nbsp;·&nbsp; <a href="assets/banner-dark.png">Статичный баннер</a> &nbsp;·&nbsp; <a href="VERIFICATION.md">Отчёт авто-аудита</a></sub>
 
 <br/><br/>
 
