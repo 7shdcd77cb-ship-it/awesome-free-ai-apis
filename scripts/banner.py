@@ -29,38 +29,42 @@ FONT_MONO_B = "/usr/share/fonts/truetype/dejavu/DejaVuSansMono-Bold.ttf"
 
 THEMES = {
     "dark": {
-        "bg": (11, 15, 20),
-        "bg_grad": (15, 23, 32),
-        "dot": (30, 41, 54),
-        "ink": (244, 247, 250),
-        "sub": (148, 163, 184),
-        "accent": (16, 185, 129),
-        "accent2": (34, 211, 238),
-        "accent_bg": (16, 48, 42),
-        "card": (20, 27, 36),
-        "card_border": (40, 52, 68),
-        "term": (8, 11, 16),
-        "term_bar": (22, 29, 39),
-        "term_txt": (226, 232, 240),
-        "term_dim": (100, 116, 139),
-        "term_str": (110, 231, 183),
+        "bg": (0, 0, 0),
+        "bg_grad": (10, 10, 13),
+        "dot": (34, 34, 40),
+        "ink": (255, 255, 255),
+        "sub": (161, 161, 170),
+        "accent": (255, 255, 255),
+        "accent2": (212, 212, 216),
+        "accent_bg": (22, 22, 26),
+        "card": (14, 14, 17),
+        "card_border": (48, 48, 56),
+        "term": (7, 7, 9),
+        "term_bar": (18, 18, 22),
+        "term_txt": (244, 244, 245),
+        "term_dim": (132, 132, 142),
+        "term_str": (228, 228, 231),
+        "term_accent": (255, 255, 255),
+        "term_accent2": (212, 212, 216),
     },
     "light": {
-        "bg": (248, 250, 252),
-        "bg_grad": (240, 247, 244),
-        "dot": (209, 219, 228),
-        "ink": (15, 23, 42),
-        "sub": (71, 85, 105),
-        "accent": (5, 150, 105),
-        "accent2": (8, 145, 178),
-        "accent_bg": (209, 250, 229),
-        "card": (255, 255, 255),
-        "card_border": (203, 213, 225),
-        "term": (15, 23, 42),
-        "term_bar": (30, 41, 59),
-        "term_txt": (226, 232, 240),
-        "term_dim": (148, 163, 184),
-        "term_str": (110, 231, 183),
+        "bg": (255, 255, 255),
+        "bg_grad": (244, 244, 246),
+        "dot": (212, 212, 216),
+        "ink": (9, 9, 11),
+        "sub": (82, 82, 91),
+        "accent": (9, 9, 11),
+        "accent2": (63, 63, 70),
+        "accent_bg": (244, 244, 245),
+        "card": (250, 250, 250),
+        "card_border": (212, 212, 216),
+        "term": (9, 9, 11),
+        "term_bar": (24, 24, 27),
+        "term_txt": (244, 244, 245),
+        "term_dim": (161, 161, 170),
+        "term_str": (228, 228, 231),
+        "term_accent": (255, 255, 255),
+        "term_accent2": (228, 228, 231),
     },
 }
 
@@ -156,7 +160,7 @@ def draw_banner(out_path: Path, width: int, height: int, theme_name: str) -> Non
     bar_h = int(76 * k)
     d.rounded_rectangle([tx, ty, tx + term_w, ty + bar_h], radius=int(28 * k), fill=th["term_bar"])
     d.rectangle([tx, ty + bar_h - int(20 * k), tx + term_w, ty + bar_h], fill=th["term_bar"])
-    for i, col in enumerate([(239, 68, 68), (245, 158, 11), (16, 185, 129)]):
+    for i, col in enumerate([(63, 63, 70), (113, 113, 122), (228, 228, 231)]):
         bx = tx + int((38 + i * 38) * k)
         by = ty + int(38 * k)
         br = int(11 * k)
@@ -171,14 +175,14 @@ def draw_banner(out_path: Path, width: int, height: int, theme_name: str) -> Non
     lh = int(58 * k if width >= 1400 else 50 * k)
 
     rows = [
-        [("$ ", th["accent"], f_code_b), ("curl https://api.free.ai/v1/chat \\", th["term_txt"], f_code)],
+        [("$ ", th["term_accent"], f_code_b), ("curl https://api.free.ai/v1/chat \\", th["term_txt"], f_code)],
         [("  -H ", th["term_dim"], f_code), ('"Authorization: Bearer free"', th["term_str"], f_code)],
-        [("$ ", th["accent"], f_code_b), ("curl https://r.jina.ai/https://...", th["term_txt"], f_code)],
+        [("$ ", th["term_accent"], f_code_b), ("curl https://r.jina.ai/https://...", th["term_txt"], f_code)],
         [("", th["term_txt"], f_code)],
-        [("✓ ", th["accent"], f_code_b), ("LLM APIs ", th["term_txt"], f_code_b), ("WowRouter · Groq · OpenRouter", th["term_dim"], f_code)],
-        [("✓ ", th["accent"], f_code_b), ("Parsing  ", th["term_txt"], f_code_b), (f"{N_PARSING:,} search, OCR & scrapers", th["term_dim"], f_code)],
-        [("✓ ", th["accent"], f_code_b), ("Failover ", th["term_txt"], f_code_b), ("auto-rotate on 429 · cost ", th["term_dim"], f_code), ("$0.00", th["accent2"], f_code_b)],
-        [("✓ ", th["accent"], f_code_b), ("Catalog  ", th["term_txt"], f_code_b), (f"{N_TOTAL:,} live endpoints checked", th["term_dim"], f_code)],
+        [("✓ ", th["term_accent"], f_code_b), ("LLM APIs ", th["term_txt"], f_code_b), ("WowRouter · Groq · OpenRouter", th["term_dim"], f_code)],
+        [("✓ ", th["term_accent"], f_code_b), ("Parsing  ", th["term_txt"], f_code_b), (f"{N_PARSING:,} search, OCR & scrapers", th["term_dim"], f_code)],
+        [("✓ ", th["term_accent"], f_code_b), ("Failover ", th["term_txt"], f_code_b), ("auto-rotate on 429 · cost ", th["term_dim"], f_code), ("$0.00", th["term_accent2"], f_code_b)],
+        [("✓ ", th["term_accent"], f_code_b), ("Catalog  ", th["term_txt"], f_code_b), (f"{N_TOTAL:,} live endpoints checked", th["term_dim"], f_code)],
     ]
     for segs in rows:
         xx = lx

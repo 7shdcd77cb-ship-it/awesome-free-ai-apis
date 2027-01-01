@@ -1,52 +1,75 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.png">
-  <img alt="Awesome Free AI & Dev APIs от иишко (@AlStack): 3,992 проверенных бесплатных AI API, парсеров, скраперов, песочниц и грантов" src="assets/banner-light.png" width="100%">
-</picture>
+<a href="assets/alstack-demo.mp4">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="assets/banner-dark.png">
+    <img alt="Awesome Free AI & Dev APIs от иишко (@AlStack): 3,992 проверенных бесплатных AI, фото-ген, парсинг и dev API" src="assets/preview.webp" width="100%">
+  </picture>
+</a>
+
+<sub>▶ <a href="assets/alstack-demo.mp4"><b>Смотреть HD MP4 (1440×810, без звука)</b></a> &nbsp;·&nbsp; <a href="assets/banner-dark.png">Статичный баннер</a> &nbsp;·&nbsp; <a href="docs/index.html">Веб-поиск</a> &nbsp;·&nbsp; <a href="VERIFICATION.md">Отчёт авто-аудита</a></sub>
+
+<br/><br/>
+
+[![Stars](https://img.shields.io/github/stars/7shdcd77cb-ship-it/awesome-free-ai-apis?style=flat-square&logo=github&labelColor=09090B&color=27272A)](https://github.com/7shdcd77cb-ship-it/awesome-free-ai-apis/stargazers)
+[![Verified Free](https://img.shields.io/badge/живых_API-3,992-09090B?style=flat-square&labelColor=18181B)](#-9-отделов--полный-каталог)
+[![No Card](https://img.shields.io/badge/без_карты-3,918-09090B?style=flat-square&labelColor=18181B)](providers/no-card.md)
+[![Keyless](https://img.shields.io/badge/без_ключа_$0-1,370-09090B?style=flat-square&labelColor=18181B)](providers/keyless.md)
+[![Photo & Media](https://img.shields.io/badge/фото_и_медиа-553-09090B?style=flat-square&labelColor=18181B)](departments/04-multimodal-media/README.md)
+[![Parsing](https://img.shields.io/badge/парсинг_и_SERP-567-09090B?style=flat-square&labelColor=18181B)](departments/02-parsing-scraping-search/README.md)
+[![Claude Code](https://img.shields.io/badge/Claude_Code-65-09090B?style=flat-square&labelColor=18181B)](providers/anthropic-compatible.md)
+[![Auto-Audit](https://img.shields.io/github/actions/workflow/status/7shdcd77cb-ship-it/awesome-free-ai-apis/checks.yml?branch=main&style=flat-square&label=авто--валидатор&labelColor=09090B&color=27272A&logo=github)](https://github.com/7shdcd77cb-ship-it/awesome-free-ai-apis/actions/workflows/checks.yml)
 
 <br/>
 
-[![Stars](https://img.shields.io/github/stars/7shdcd77cb-ship-it/awesome-free-ai-apis?style=flat-square&logo=github&color=10B981)](https://github.com/7shdcd77cb-ship-it/awesome-free-ai-apis/stargazers)
-[![Verified Free](https://img.shields.io/badge/живых_сервисов-3,992-10B981?style=flat-square)](#-9-отделов--полный-каталог)
-[![No Card](https://img.shields.io/badge/без_карты-3,918-10B981?style=flat-square)](providers/no-card.md)
-[![Parsing](https://img.shields.io/badge/парсинг_и_SERP-567-06B6D4?style=flat-square)](departments/02-parsing-scraping-search/README.md)
-[![Keyless](https://img.shields.io/badge/без_ключа_$0-1,370-06B6D4?style=flat-square)](providers/keyless.md)
-[![Claude Code](https://img.shields.io/badge/Claude_Code-65-D97757?style=flat-square)](providers/anthropic-compatible.md)
-[![Verified](https://img.shields.io/badge/проверено-2027--01--01-0F766E?style=flat-square)](VERIFICATION.md)
-[![Truth Audit](https://img.shields.io/badge/анти--фейк_аудит-VERIFICATION.md-10B981?style=flat-square)](VERIFICATION.md)
+[![Канал @AlStack](https://img.shields.io/badge/Telegram-@AlStack_(иишко)-09090B?style=for-the-badge&logo=telegram&logoColor=white)](https://t.me/AlStack)
+[![Бот @iishkoai](https://img.shields.io/badge/Единое_API-@iishkoai-18181B?style=for-the-badge&logo=telegram&logoColor=white)](https://t.me/iishkoai)
+[![English Version](https://img.shields.io/badge/English_Version-README.md-27272A?style=for-the-badge)](README.md)
 
-[![Канал @AlStack](https://img.shields.io/badge/Telegram-@AlStack_(иишко)-26A5E4?style=for-the-badge&logo=telegram&logoColor=white)](https://t.me/AlStack)
-[![Бот @iishkoai](https://img.shields.io/badge/Бесплатное_API-@iishkoai-10B981?style=for-the-badge&logo=telegram&logoColor=white)](https://t.me/iishkoai)
-[![English Version](https://img.shields.io/badge/🇬🇧_English_Version-README.md-1E293B?style=for-the-badge)](README.md)
+<br/>
 
+**[⚡ Поиск за 3 сек](#-поиск-по-базе-за-3-секунды)** &nbsp;·&nbsp;
 **[📂 9 отделов](#-9-отделов--полный-каталог)** &nbsp;·&nbsp;
-**[🔎 Парсинг и скрапинг (567)](departments/02-parsing-scraping-search/README.md)** &nbsp;·&nbsp;
-**[🔑 Флагманы (182)](providers/README.md)** &nbsp;·&nbsp;
-**[✅ Аудит ссылок](VERIFICATION.md)** &nbsp;·&nbsp;
-**[🔓 Без ключа (1370)](providers/keyless.md)** &nbsp;·&nbsp;
+**[🎨 Фото и медиа (553)](guides/free-photo-and-media-gen.md)** &nbsp;·&nbsp;
+**[🧑‍💻 AI-сотрудники (224)](guides/autonomous-ai-coworkers.md)** &nbsp;·&nbsp;
+**[🔎 Парсинг (567)](guides/parsing-and-scraping-stack.md)** &nbsp;·&nbsp;
+**[🔓 Keyless (1370)](providers/keyless.md)** &nbsp;·&nbsp;
 **[🤖 Claude Code](guides/claude-code-with-free-models.md)** &nbsp;·&nbsp;
-**[💻 Local и OSS](departments/09-local-and-selfhosted-oss/README.md)** &nbsp;·&nbsp;
+**[✅ Авто-аудит](VERIFICATION.md)** &nbsp;·&nbsp;
 **[🪦 Кладбище](changelog/graveyard.md)**
 
-<sub>⭐ Поставь звезду репозиторию, если база экономит тебе деньги на API и серверах. Собрано и проверено командой <a href="https://t.me/AlStack"><b>иишко (@AlStack)</b></a>.</sub>
+<sub>⭐ Поставь звезду репозиторию, если база экономит тебе деньги на API и серверах · Собрано и проверяется каждый день командой <a href="https://t.me/AlStack"><b>иишко (@AlStack)</b></a></sub>
 
 </div>
 
 ---
 
-## ⚡ Что внутри
+## ⚡ Поиск по базе за 3 секунды
 
-Самая большая **живая база бесплатных AI API, инструментов для парсинга и скрапинга, кодинг-агентов, песочниц, бесплатных VPS/GPU, БД, OSINT и грантов** — разложенная красиво по **9 папкам-отделам и 29 тематическим подразделам**.
+Самая большая **живая база бесплатных AI, фото/видео-генераторов, парсинга, AI-сотрудников, песочниц, VPS/GPU, dev-утилит и грантов** — **`3,992` сервисов** (`3,918` без карты · `1,370` без регистрации и ключа · `65` под Claude Code).
 
-- 🔑 **`3,992` живых сервисов** — **`3,918` без карты**, **`1,370` keyless (вообще без регистрации и ключа)**.
-- 🔎 **Прокачанный отдел парсинга (`567` живых API):** AI-поиск, SERP, антибот-скраперы, headless-браузеры, OCR/PDF, парсинг соцсетей/новостей/вакансий/транскриптов, бесплатные прокси, DNS/WHOIS и GeoIP + [`Гайд по парсингу за $0`](guides/parsing-and-scraping-stack.md) и готовый скрипт [`free_web_scraper.py`](examples/python/free_web_scraper.py).
-- 🎨 **Фри фото-ген, видео, голос, музыка и 3D (`553 живых API`):** FLUX, Qwen-Image, Raphael AI, WithoutBG, NoBG, IOPaint, Photopea, vtracer, wsrv.nl, Kling, Hailuo, Deepgram, Gladia, Suno, Tripo3D → [`Гайд по фото и медиа за $0`](guides/free-photo-and-media-gen.md).
-- 🧑‍💻 **Автономные AI-сотрудники (типа Viktor):** `$100` стартовых кредитов без карты и облачные ПК для агентов (Viktor, Dash, Appy.AI, Tray.ai, Siteglade, OpenAssistant, Archeus, Simular, Dexto) → [`Гайд по AI-сотрудникам`](guides/autonomous-ai-coworkers.md).
-- ⭐ **`182` карточек флагманов** с точными Base URL, моделями, лимитами и кодом (`curl`, Python, Claude Code).
-- 🤖 **`65` провайдеров с нативным Anthropic API** — втыкаются напрямую в **Claude Code**.
-- ✅ **Автоматический анти-фейк валидатор (`scripts/truth_audit.py` + GitHub Actions Daily Cron):** каждый день в 04:00 UTC сам прогоняет все URL вживую, вычищает парковки/закрытые free-тарифы/QQ-ловушки на [кладбище](changelog/graveyard.md), обновляет [`VERIFICATION.md`](VERIFICATION.md) и авто-коммитит в `main`.
-- 📦 **Удобно агентам:** полные JSON/CSV (`data/catalog.json`, `data/by_department/*.json`, `data/catalog.csv`) и `llms.txt`.
+| Как искать | Команда / ссылка |
+|---|---|
+| **🔎 Мгновенный поиск в терминале** *(без зависимостей)* | `python3 scripts/find.py flux` &nbsp;·&nbsp; `python3 scripts/find.py --dept 02 --keyless` &nbsp;·&nbsp; `python3 scripts/find.py --anthropic` |
+| **🖤 Чёрный веб-эксплорер** *(локально / GitHub Pages)* | Открой [`docs/index.html`](docs/index.html) — живой поиск по всем `3,992` API + копирование URL в 1 клик |
+| **⚡ Тест за 10 секунд без регистрации** | `bash examples/curl/keyless.sh` &nbsp;или&nbsp; `python3 examples/python/free_web_scraper.py --hn "open source llm"` |
+| **🤖 Для ИИ-агентов** | [`llms.txt`](llms.txt) &nbsp;·&nbsp; [`data/catalog.json`](data/catalog.json) &nbsp;·&nbsp; [`data/catalog.csv`](data/catalog.csv) &nbsp;·&nbsp; `data/by_department/*.json` |
+
+---
+
+## 🧭 Быстрый выбор под задачу
+
+| Что нужно прямо сейчас | Куда идти | Топ-находки внутри |
+|---|---|---|
+| 🧠 **Бесплатный LLM API (OpenAI / Claude Code)** | [Отдел LLM (536)](departments/01-llm-inference/README.md) · [Гайд Claude Code](guides/claude-code-with-free-models.md) | Opper (1 215), SilvR (`$3.50/день`), OpenRouter `:free`, Groq, Google AI Studio, Z.AI |
+| 🎨 **Фри фото-ген, видео, голос, музыка и 3D** | [Гайд по фото/медиа](guides/free-photo-and-media-gen.md) · [Отдел медиа (553)](departments/04-multimodal-media/README.md) | Qwen-Image, Raphael AI (FLUX), WithoutBG, NoBG, Kamero 12K, Photopea, HeyGen, OfflineTTS |
+| 🔎 **Парсинг, SERP, OCR и прокси за `$0`** | [Гайд по парсингу](guides/parsing-and-scraping-stack.md) · [Отдел парсинга (567)](departments/02-parsing-scraping-search/README.md) | Keenable (100K/мес), Crawl4AI, ScrapingAnt, TextIn OCR, StructOCR, KLIPY GIF, IPinfo Lite |
+| 🧑‍💻 **AI-сотрудники типа Viktor (`$100` без карты)** | [Гайд по AI-сотрудникам](guides/autonomous-ai-coworkers.md) · [Отдел агентов (224)](departments/03-coding-agents-ide/README.md) | Viktor (`$100`), Dash (`$100`), Appy.AI (`$100`), Tray.ai (`$100`), Siteglade (3 ПК), Gemini CLI |
+| 🖥️ **Бесплатные песочницы, Linux VPS и GPU** | [Отдел Compute (317)](departments/05-compute-vps-sandboxes/README.md) | Prized (`$30`), Altare (4 SSH VM), Hoplite, Hoody, Oracle Always Free, Kaggle 30ч GPU |
+| 🛠️ **Аналитика, формы, PDF, иконки, БД и утилиты** | [Отдел Backend (602)](departments/07-backend-data-infra/README.md) | Clarity, Tally, Short.io (50K), UserJot, BentoPDF, VERT.sh (250+ форматов), Artie, Teller |
+| 🌍 **Keyless финансы, OSINT, наука и госданные** | [Отдел данных (622)](departments/08-public-data-osint-finance/README.md) | DBnomics (800M), Bank of Japan, Pyth, SQD, bgp.tools, DefiLlama, Polymarket |
+| 🏛️ **Кредитные бандлы без карты и гранты** | [Отдел грантов (124)](departments/06-cloud-credits-and-grants/README.md) | Wafer (`$10K`), Router by Ramp (`$500`), Intercom, Framer, Prototype Fund, Bpifrance |
+| 🔓 **Локальные движки и Self-Hosted OSS** | [Отдел OSS (447)](departments/09-local-and-selfhosted-oss/README.md) | Open WebUI, Unsloth, LibreChat, OpenClaw, Scrapling, Lightpanda, OmniRoute, Docling |
 
 ---
 
@@ -66,7 +89,9 @@
 
 ---
 
-## 🟢 Топ постоянных и keyless LLM API (27)
+## 🔑 Топ флагманских LLM API
+
+### Постоянные и Keyless (Топ-10 из 27)
 
 | Сервис | Что дают бесплатно | Лимиты | Вход | OpenAI | Anthropic |
 |---|---|---|---|---|---|
@@ -80,6 +105,12 @@
 | **[FreeLLMs](providers/freellms.md)** | Публичный OpenAI-совместимый чат-эндпоинт без ключа + 14 бесплатных MCP SSE инструментов | Shared community rate limits per IP | 🔓 Без реги | ✅ | — |
 | **[GitHub Models](providers/github-models.md)** | Бесплатный OpenAI-совместимый API по обычному GitHub PAT (без карты): GPT, DeepSeek, Llama, Grok, Mistral | 50–150 req/day depending on model tier (Low/High); Copilot tier raises… | 🔑 OAuth | ✅ | — |
 | **[Google AI Studio (Gemini API)](providers/google-ai-studio-gemini-api.md)** | Постоянный бесплатный тариф Gemini API без карты: семейства Flash / Flash-Lite, контекст до 1M, зрение и аудио | Per-model RPM/RPD shown live in AI Studio console (typically 5–15 RPM,… | 🔑 OAuth | ✅ | — |
+
+<details>
+<summary><b>Показать ещё 17 постоянных и keyless LLM API…</b></summary>
+
+| Сервис | Что дают бесплатно | Лимиты | Вход | OpenAI | Anthropic |
+|---|---|---|---|---|---|
 | **[GrexLabs](providers/grexlabs.md)** | 30 бесплатных `:free` маршрутов из 304 моделей + $5 после верификации почты, без карты | Free `sk-gl-` key unlocked on signup; `auto:free` smart router included | ✉️ Почта | ✅ | — |
 | **[Groq](providers/groq.md)** | Сверхбыстрый LPU-инференс навсегда без карты: GPT-OSS 120B, Qwen, Llama 3.3 70B, Whisper STT | 30 RPM, 6K–12K TPM, 1,000–14,400 RPD depending on model | 🔑 OAuth | ✅ | — |
 | **[Kilo AI Gateway](providers/kilo-ai-gateway.md)** | 11+ бесплатных открытых моделей с анонимным доступом по IP (можно без регистрации) или с аккаунтом Kilo | Up to 200 req/hour per IP on free models | 🔓 Без реги | ✅ | — |
@@ -98,7 +129,9 @@
 | **[WowRouter](providers/wowrouter.md)** | 244 постоянных `:free` модели из 1 592 в каталоге, без карты и без суточного потолка запросов | Up to 1,000 RPM on `:free` routes; no published daily cap | ✉️ Почта | ✅ | — |
 | **[Z.AI (GLM API)](providers/z-ai-glm-api.md)** | Постоянно бесплатные модели GLM Flash (текст и vision) с нативным Anthropic-эндпоинтом под Claude Code | ~1 req/sec, ~1,000 req/day on Flash models | ✉️ Почта | ✅ | ✅ |
 
-## 🔁 Топ обновляемых кредитов и триалов (39)
+</details>
+
+### Обновляемые кредиты и шлюзы (Топ-10 из 39)
 
 | Сервис | Что дают бесплатно | Лимиты | Вход | OpenAI | Anthropic |
 |---|---|---|---|---|---|
@@ -112,6 +145,12 @@
 | **[Bitts](providers/bitts.md)** | 500 free starter credits (no card, 86+ frontier models & cloud agents) | See official pricing/dashboard | ✉️ Почта | — | — |
 | **[Boole Inference](providers/boole-inference.md)** | $20 in automatic free signup credits for nightly-compiled open-weight LLM inference (from $0.08/MTok), no card req… | $20 one-time credit (~1M tokens on Llama 3.3 70B or up to 250M tokens o… | ✉️ Почта | ✅ | — |
 | **[Calibrated Agents (Ground)](providers/calibrated-agents-ground.md)** | Free daily RAG hallucination detection API returning calibrated scores, sentence/claim contradiction reasons, sour… | 1,000,000 tokens checked/day per organization (resets 00:00 UTC, shared… | ✉️ Почта | ✅ | — |
+
+<details>
+<summary><b>Показать ещё 29 обновляемых шлюзов и триалов…</b></summary>
+
+| Сервис | Что дают бесплатно | Лимиты | Вход | OpenAI | Anthropic |
+|---|---|---|---|---|---|
 | **[ChatX](providers/chatx.md)** | Мультимодельный AI-чат с бесплатным стартовым/дневным лимитом на топовые модели без карты | Free web quota (web UI only; no public API key) | ✉️ Почта | — | — |
 | **[EasyCodeAPI](providers/easycodeapi.md)** | Русскоязычный OpenAI + Anthropic-совместимый шлюз со стартовым тестовым балансом без карты | Starter trial balance after Telegram account link | ✈️ Telegram | ✅ | ✅ |
 | **[Fikra API (Kenya)](providers/fikra-api-kenya.md)** | East African developer LLM platform offering permanently free DeepSeek V4.1 Flash (model ID: deepseek-v4.1-flash-f… | 200 requests/day and 2,000,000 tokens/day (resets 00:00 UTC); shared da… | ✉️ Почта | ✅ | ✅ |
@@ -142,6 +181,10 @@
 | **[Voyage AI](providers/voyage-ai.md)** | Первые 200 000 000 токенов бесплатно на каждую модель эмбеддингов и реранкеров (voyage-4, rerank-2.5) без карты | 200M free tokens per model (50M on some legacy/multimodal); low RPM unt… | ✉️ Почта | ✅ | — |
 | **[Cerebras Inference](providers/cerebras-inference.md)** | $5 стартового кредита на сверхбыстрый wafer-scale инференс (~2 000+ ток/с) после привязки карты | Expires after 30 days; free-tier rate limits apply | 💳 Карта | ✅ | — |
 
+</details>
+
+<sub>Все **182 карточек флагманов** с примерами кода лежат в [`providers/README.md`](providers/README.md).</sub>
+
 ---
 
 ## 🤖 Бесплатные модели в Claude Code
@@ -157,16 +200,21 @@ claude
 
 ---
 
-## 🪦 Кладбище (36 закрытых и выпиленных раздач)
+## ✅ Ежедневный автоматический анти-фейк валидатор
 
-Всё, что умерло, ввело карту или оказалось с блокировкой почт/QQ — честно вынесено отдельно с рабочими заменами: **[changelog/graveyard.md](changelog/graveyard.md)**.
+- **GitHub Actions Cron (`04:00 UTC` каждый день):** [`.github/workflows/checks.yml`](.github/workflows/checks.yml) автоматически запускает [`scripts/truth_audit.py`](scripts/truth_audit.py) по всем `3,992` URL, вычищает дохляк, парковки, закрытые free-тарифы и QQ/Linux.do-ловушки на **[кладбище](changelog/graveyard.md)** (`36` записей), обновляет [`VERIFICATION.md`](VERIFICATION.md) и авто-коммитит в `main`.
+- **Авто-синк из парсера:** [`scripts/sync_from_parser.py`](scripts/sync_from_parser.py) сам подтягивает свежие верифицированные находки.
 
 ---
 
 ## 🖤 Канал и экосистема иишко
 
-- **[иишко (@AlStack)](https://t.me/AlStack)** — свежие бесплатные AI API, парсеры, кредиты без карт, песочницы и рабочие связки каждый день
+- **[иишко (@AlStack)](https://t.me/AlStack)** — свежие бесплатные AI API, фото-гены, парсеры, кредиты без карт и рабочие связки каждый день
 - **[Чат иишко](https://t.me/+h3Su0z0zl-M3NWNi)** — обсуждение шлюзов, баг-репорты и свежие находки
 - **[@iishkoai](https://t.me/iishkoai)** — бот и единое бесплатное API к топовым моделям
 
-<sub>Проверено живым HTTP-проходом: <code>2027-01-01</code> · Лицензия: <a href="LICENSE">MIT</a> · Нашли новый сервис или сломанную ссылку? <a href="CONTRIBUTING.md">Открывайте PR или Issue</a>.</sub>
+<div align="center">
+
+<sub>Проверено: <code>2027-01-01</code> · Лицензия: <a href="LICENSE">MIT</a> · <a href="CONTRIBUTING.md">Открыть PR</a> · <a href="README.md">English README</a></sub>
+
+</div>

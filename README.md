@@ -1,64 +1,84 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.png">
-  <img alt="Awesome Free AI & Dev APIs by иишко (@AlStack): 3,992 live-verified free AI APIs, web scrapers, SERP, coding agents, sandboxes & cloud grants" src="assets/banner-light.png" width="100%">
-</picture>
+<a href="assets/alstack-demo.mp4">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="assets/banner-dark.png">
+    <img alt="Awesome Free AI & Dev APIs by иишко (@AlStack): 3,992 live truth-audited free AI, photo gen, parsing, coworker & dev APIs" src="assets/preview.webp" width="100%">
+  </picture>
+</a>
+
+<sub>▶ <a href="assets/alstack-demo.mp4"><b>Watch HD MP4 (1440×810, silent)</b></a> &nbsp;·&nbsp; <a href="assets/banner-dark.png">Static Banner</a> &nbsp;·&nbsp; <a href="docs/index.html">Web Explorer</a> &nbsp;·&nbsp; <a href="VERIFICATION.md">Daily Auto-Audit</a></sub>
+
+<br/><br/>
+
+[![Stars](https://img.shields.io/github/stars/7shdcd77cb-ship-it/awesome-free-ai-apis?style=flat-square&logo=github&labelColor=09090B&color=27272A)](https://github.com/7shdcd77cb-ship-it/awesome-free-ai-apis/stargazers)
+[![Verified Free](https://img.shields.io/badge/verified_free-3,992-09090B?style=flat-square&labelColor=18181B)](#-9-departments--full-directory)
+[![No Card](https://img.shields.io/badge/no_card-3,918-09090B?style=flat-square&labelColor=18181B)](providers/no-card.md)
+[![Keyless](https://img.shields.io/badge/keyless_$0-1,370-09090B?style=flat-square&labelColor=18181B)](providers/keyless.md)
+[![Photo & Media](https://img.shields.io/badge/photo_%26_media-553-09090B?style=flat-square&labelColor=18181B)](departments/04-multimodal-media/README.md)
+[![Parsing & SERP](https://img.shields.io/badge/parsing_%26_SERP-567-09090B?style=flat-square&labelColor=18181B)](departments/02-parsing-scraping-search/README.md)
+[![Claude Code](https://img.shields.io/badge/Claude_Code-65-09090B?style=flat-square&labelColor=18181B)](providers/anthropic-compatible.md)
+[![Auto-Audit](https://img.shields.io/github/actions/workflow/status/7shdcd77cb-ship-it/awesome-free-ai-apis/checks.yml?branch=main&style=flat-square&label=daily_auto--audit&labelColor=09090B&color=27272A&logo=github)](https://github.com/7shdcd77cb-ship-it/awesome-free-ai-apis/actions/workflows/checks.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-09090B?style=flat-square&labelColor=18181B)](LICENSE)
 
 <br/>
 
-[![Awesome](https://awesome.re/badge-flat2.svg)](https://github.com/7shdcd77cb-ship-it/awesome-free-ai-apis)
-[![Stars](https://img.shields.io/github/stars/7shdcd77cb-ship-it/awesome-free-ai-apis?style=flat-square&logo=github&color=10B981)](https://github.com/7shdcd77cb-ship-it/awesome-free-ai-apis/stargazers)
-[![Verified Free](https://img.shields.io/badge/verified_free-3,992-10B981?style=flat-square)](#%EF%B8%8F-9-departments--full-directory)
-[![No Card](https://img.shields.io/badge/no_credit_card-3,918-10B981?style=flat-square)](providers/no-card.md)
-[![Parsing & SERP](https://img.shields.io/badge/parsing_%26_SERP-567-06B6D4?style=flat-square)](departments/02-parsing-scraping-search/README.md)
-[![Keyless](https://img.shields.io/badge/keyless_$0-1,370-06B6D4?style=flat-square)](providers/keyless.md)
-[![Claude Code](https://img.shields.io/badge/Claude_Code-65-D97757?style=flat-square)](providers/anthropic-compatible.md)
-[![Last Verified](https://img.shields.io/badge/verified-2027--01--01-0F766E?style=flat-square)](VERIFICATION.md)
-[![Truth Audit](https://img.shields.io/badge/anti--BS_audit-VERIFICATION.md-10B981?style=flat-square)](VERIFICATION.md)
-[![Checks](https://img.shields.io/github/actions/workflow/status/7shdcd77cb-ship-it/awesome-free-ai-apis/checks.yml?branch=main&style=flat-square&label=checks&logo=github)](https://github.com/7shdcd77cb-ship-it/awesome-free-ai-apis/actions/workflows/checks.yml)
-[![License: MIT](https://img.shields.io/badge/license-MIT-1E293B?style=flat-square)](LICENSE)
+[![Telegram @AlStack](https://img.shields.io/badge/Telegram-@AlStack_(иишко)-09090B?style=for-the-badge&logo=telegram&logoColor=white)](https://t.me/AlStack)
+[![Free API @iishkoai](https://img.shields.io/badge/Unified_API-@iishkoai-18181B?style=for-the-badge&logo=telegram&logoColor=white)](https://t.me/iishkoai)
+[![Русская версия](https://img.shields.io/badge/Русская_версия-README.ru.md-27272A?style=for-the-badge)](README.ru.md)
 
-[![Telegram @AlStack](https://img.shields.io/badge/Telegram-@AlStack_(иишко)-26A5E4?style=for-the-badge&logo=telegram&logoColor=white)](https://t.me/AlStack)
-[![Free API @iishkoai](https://img.shields.io/badge/Free_AI_Bot-@iishkoai-10B981?style=for-the-badge&logo=telegram&logoColor=white)](https://t.me/iishkoai)
-[![Русская версия](https://img.shields.io/badge/🇷🇺_Читать_на_русском-README.ru.md-1E293B?style=for-the-badge)](README.ru.md)
+<br/>
 
+**[⚡ Search & Quick Start](#-find-anything-in-3-seconds)** &nbsp;·&nbsp;
 **[📂 9 Departments](#-9-departments--full-directory)** &nbsp;·&nbsp;
-**[🔎 Parsing & SERP (567)](departments/02-parsing-scraping-search/README.md)** &nbsp;·&nbsp;
-**[🔑 Flagships (182)](providers/README.md)** &nbsp;·&nbsp;
-**[✅ Truth Audit](VERIFICATION.md)** &nbsp;·&nbsp;
+**[🎨 Photo & Media (553)](guides/free-photo-and-media-gen.md)** &nbsp;·&nbsp;
+**[🧑‍💻 AI Coworkers (224)](guides/autonomous-ai-coworkers.md)** &nbsp;·&nbsp;
+**[🔎 Parsing (567)](guides/parsing-and-scraping-stack.md)** &nbsp;·&nbsp;
 **[🔓 Keyless (1370)](providers/keyless.md)** &nbsp;·&nbsp;
 **[🤖 Claude Code](guides/claude-code-with-free-models.md)** &nbsp;·&nbsp;
-**[💻 Local & OSS](departments/09-local-and-selfhosted-oss/README.md)** &nbsp;·&nbsp;
+**[✅ Auto-Audit](VERIFICATION.md)** &nbsp;·&nbsp;
 **[🪦 Graveyard](changelog/graveyard.md)**
 
-<sub>⭐ Star this repo if it cuts your API & cloud bills to $0. Curated &amp; updated daily by <a href="https://t.me/AlStack"><b>иишко (@AlStack)</b></a>.</sub>
+<sub>⭐ Star this repo if it cuts your API &amp; cloud bills to $0 · Curated &amp; auto-audited daily by <a href="https://t.me/AlStack"><b>иишко (@AlStack)</b></a></sub>
 
 </div>
 
 ---
 
-## ⚡ What is this?
+## ⚡ Find Anything in 3 Seconds
 
-The largest **live HTTP-verified** open-source catalog of free AI APIs, web parsing & scraping infrastructure, keyless public data APIs, coding agents, sandboxes, free VPS/GPU tiers, backend infra, and cloud grants — structured cleanly into **9 departments and 29 focused sub-catalogs** so you can find any free endpoint in seconds.
+The largest **live truth-audited** open-source catalog of **`3,992` free AI, Photo/Video Gen, Parsing/SERP, AI Coworker, Sandbox, Dev & Grant APIs** (`3,918` no-card · `1,370` keyless `$0` · `65` native Claude Code) — self-healed **daily at 04:00 UTC** via [`scripts/truth_audit.py`](scripts/truth_audit.py) + GitHub Actions.
 
-- 🔑 **`3,992` live-verified free services** — **`3,918` require NO credit card** and **`1,370` work keyless / zero sign-up**.
-- 🔎 **Supercharged Parsing Department (`567` live APIs):** AI search, SERP JSON, anti-bot scrapers, headless browsers, PDF/OCR extractors, social/news/job/transcript feeds, proxies, DNS/WHOIS & GeoIP — plus our [`$0 Parsing Playbook`](guides/parsing-and-scraping-stack.md) and runnable scraper script.
-- ⭐ **`182` hand-audited Flagship cards** (`providers/*.md`) with Base URLs, model IDs, real limits, curl, Python & Claude Code configs.
-- 🤖 **`65` native Anthropic-compatible providers** ready for **Claude Code** (`ANTHROPIC_BASE_URL`).
-- 🧹 **Zero dead links, zero affiliate spam, zero QQ/Linux.do traps:** every URL live-checked on `2027-01-01`; dead/nerfed free tiers and blocked relays live honestly in [`changelog/graveyard.md`](changelog/graveyard.md).
-- 🤖 **Machine-readable for AI agents:** [`data/catalog.json`](data/catalog.json), [`data/catalog.csv`](data/catalog.csv), per-department `data/by_department/*.json`, and [`llms.txt`](llms.txt).
-
-> [!TIP]
-> **10-second smoke test (zero signup):** run `bash examples/curl/keyless.sh` (hits `api.free.ai`) or `python3 examples/python/free_web_scraper.py --hn "open source llm"` (hits keyless HN Algolia + Jina Reader + Frankfurter FX).
+| How you want to browse | Instant command / link |
+|---|---|
+| **🔎 Instant Terminal Finder** *(zero dependencies)* | `python3 scripts/find.py flux` &nbsp;·&nbsp; `python3 scripts/find.py --dept 02 --keyless` &nbsp;·&nbsp; `python3 scripts/find.py --anthropic` |
+| **🖤 Monochrome Web Explorer** *(local / GitHub Pages)* | Open [`docs/index.html`](docs/index.html) — instant fuzzy search across all `3,992` APIs + 1-click Copy URL |
+| **⚡ 10-Second Keyless Smoke Test** | `bash examples/curl/keyless.sh` &nbsp;or&nbsp; `python3 examples/python/free_web_scraper.py --hn "open source llm"` |
+| **🤖 AI Agents & Scripts** | [`llms.txt`](llms.txt) &nbsp;·&nbsp; [`data/catalog.json`](data/catalog.json) &nbsp;·&nbsp; [`data/catalog.csv`](data/catalog.csv) &nbsp;·&nbsp; `data/by_department/*.json` |
 
 ---
 
-## 📂 9 Departments — Full Directory (3,992 Live-Verified Entries)
+## 🧭 Pick Your Stack
 
-Organized cleanly by department folder so every domain has focused tables and its own JSON export under `data/by_department/`.
+| What you need right now | Start here | Top picks inside |
+|---|---|---|
+| 🧠 **Free LLM API (OpenAI / Claude Code)** | [LLM Dept (536)](departments/01-llm-inference/README.md) · [Claude Code Guide](guides/claude-code-with-free-models.md) | Opper (1,215 models), SilvR (`$3.50/day`), OpenRouter `:free`, Groq, Google AI Studio, Z.AI |
+| 🎨 **Free Photo, Video, Voice, Music & 3D Gen** | [Photo & Media Guide](guides/free-photo-and-media-gen.md) · [Media Dept (553)](departments/04-multimodal-media/README.md) | Qwen-Image, Raphael AI (FLUX), WithoutBG, NoBG, Kamero 12K, Photopea, HeyGen, OfflineTTS, Deepgram `$200` |
+| 🔎 **Free Web Scraping, SERP, OCR & Proxies** | [Parsing Playbook](guides/parsing-and-scraping-stack.md) · [Parsing Dept (567)](departments/02-parsing-scraping-search/README.md) | Keenable (100K/mo), Crawl4AI, ScrapingAnt, TextIn OCR, StructOCR, KLIPY GIF, IPinfo Lite |
+| 🧑‍💻 **Autonomous AI Coworkers (`$100` No Card)** | [AI Coworkers Guide](guides/autonomous-ai-coworkers.md) · [Agents Dept (224)](departments/03-coding-agents-ide/README.md) | Viktor (`$100`), Dash (`$100`), Appy.AI (`$100`), Tray.ai (`$100`), Siteglade (3 Cloud PCs), Gemini CLI |
+| 🖥️ **Free Sandboxes, Linux VPS & GPUs** | [Compute Dept (317)](departments/05-compute-vps-sandboxes/README.md) | Prized (`$30`), Altare (4 SSH VMs), Hoplite, Hoody, Oracle Always Free, Kaggle 30h GPU, Upstash Box |
+| 🛠️ **Free Analytics, Forms, PDF, Icons, DBs & MCP** | [Backend & Utils Dept (602)](departments/07-backend-data-infra/README.md) | Clarity, Tally, Short.io (50K), UserJot, BentoPDF, VERT.sh (250+ formats), Artie, Teller, WorkOS |
+| 🌍 **Keyless Finance, OSINT, Science & Gov Data** | [Public Data Dept (622)](departments/08-public-data-osint-finance/README.md) | DBnomics (800M), Bank of Japan, Pyth, SQD, bgp.tools, DefiLlama, Polymarket, NASA/MAST |
+| 🏛️ **No-Card Credit Bundles & Startup/OSS Grants** | [Grants Dept (124)](departments/06-cloud-credits-and-grants/README.md) | Wafer (`$10K`), Router by Ramp (`$500`), Intercom, Framer, Prototype Fund (`€47.5K`), Bpifrance (`€600K`) |
+| 🔓 **100% Local AI & Self-Hosted OSS** | [Local & OSS Dept (447)](departments/09-local-and-selfhosted-oss/README.md) | Open WebUI, Unsloth, LibreChat, OpenClaw, Scrapling, Lightpanda, OmniRoute, Docling, SearXNG |
 
-| Department | Live | No Card | Keyless | Sub-Sections |
+---
+
+## 📂 9 Departments — Full Directory (3,992 Live Entries)
+
+Every department lives in its own folder under `departments/` with focused sub-catalogs and a matching JSON slice in `data/by_department/`.
+
+| Department | Live | No Card | Keyless | Sub-Catalogs |
 |---|---:|---:|---:|---|
 | **[🧠 LLM Inference & Multi-Model Gateways](departments/01-llm-inference/README.md)** | **536** | 522 | 31 | [Keyless](departments/01-llm-inference/keyless-and-permanent.md) · [Renewable Credits](departments/01-llm-inference/renewable-and-gateways.md) · [Trial Credits](departments/01-llm-inference/trials-and-regional.md) · [Embeddings](departments/01-llm-inference/embeddings-and-rerank.md) |
 | **[🔎 Parsing, Web Scraping, SERP, OCR & Proxies](departments/02-parsing-scraping-search/README.md)** | **567** | 559 | 189 | [AI Web Search](departments/02-parsing-scraping-search/ai-search-and-serp.md) · [Web Scrapers](departments/02-parsing-scraping-search/scrapers-and-headless.md) · [PDF](departments/02-parsing-scraping-search/pdf-ocr-and-documents.md) · [Social](departments/02-parsing-scraping-search/social-news-and-feeds.md) · [Free Proxies](departments/02-parsing-scraping-search/proxies-and-unblockers.md) |
@@ -72,22 +92,9 @@ Organized cleanly by department folder so every domain has focused tables and it
 
 ---
 
-## 🧭 Pick Your Path
+## 🔑 Top Flagship LLM APIs
 
-| I want… | Start here | Next step |
-|---|---|---|
-| 🚀 **A working free LLM call in 2 minutes** | [Quickstart](guides/quickstart.md) | [`examples/python/failover_router.py`](examples/python/failover_router.py) |
-| 🔎 **Build a $0 scraper, SERP or OSINT pipeline** | [Parsing & Scraping Playbook](guides/parsing-and-scraping-stack.md) | [Parsing Department (567)](departments/02-parsing-scraping-search/README.md) |
-| 🔓 **Zero-signup / keyless endpoints right now** | [Keyless Index (1370)](providers/keyless.md) | [`examples/python/free_web_scraper.py`](examples/python/free_web_scraper.py) |
-| 🤖 **Free models inside Claude Code** | [Claude Code Guide](guides/claude-code-with-free-models.md) | [Anthropic-Compatible (65)](providers/anthropic-compatible.md) |
-| 🛠️ **OpenCode / Cline / Cursor / Codex / Aider** | [Coding Tools Setup](guides/coding-tools.md) | [Coding Agents Dept](departments/03-coding-agents-ide/README.md) |
-| 🎁 **Big No-Card Cloud Credits & OSS Grants** | [No-Card Bundles](departments/06-cloud-credits-and-grants/nocard-credit-bundles.md) | [Startup & OSS Grants](departments/06-cloud-credits-and-grants/startup-oss-research-grants.md) |
-| 🖥️ **Free VPS, Agent Sandboxes & Free GPUs** | [Compute & Sandboxes Dept](departments/05-compute-vps-sandboxes/README.md) | [Backend & DBs Dept](departments/07-backend-data-infra/README.md) |
-| 💻 **100% Private Local AI & OSS Scrapers** | [Local & OSS Dept](departments/09-local-and-selfhosted-oss/README.md) | [OSS Scrapers & Routers](departments/09-local-and-selfhosted-oss/oss-gateways-and-tools.md) |
-
----
-
-## 🟢 Flagship Keyless & Permanent Free LLM APIs (27)
+### Keyless & Permanent Free (Top 10 of 27)
 
 | Provider | What's Free | Limits | Sign-up | OpenAI | Anthropic | Sample Models |
 |---|---|---|---|---|---|---|
@@ -101,6 +108,12 @@ Organized cleanly by department folder so every domain has focused tables and it
 | **[FreeLLMs](providers/freellms.md)** | Keyless community OpenAI-compatible chat endpoint + 14 keyless MCP SSE tools | Shared community rate limits per IP | 🔓 No account | ✅ | — | `free-community-models` |
 | **[GitHub Models](providers/github-models.md)** | Free OpenAI-compatible inference using any GitHub PAT (no credit card): GPT, DeepSeek, Llama, Grok, Mistral | 50–150 req/day depending on model tier (Low/High); Copilot tier raises… | 🔑 OAuth | ✅ | — | `openai/gpt-5-mini, deepseek/deepseek-r1, meta…` |
 | **[Google AI Studio (Gemini API)](providers/google-ai-studio-gemini-api.md)** | Permanent free Gemini API tier (no credit card): Gemini Flash & Flash-Lite models + 1M context + multimodal v… | Per-model RPM/RPD shown live in AI Studio console (typically 5–15 RPM,… | 🔑 OAuth | ✅ | — | `gemini-3.8-flash, gemini-3-flash-preview, gem…` |
+
+<details>
+<summary><b>Show 17 more keyless & permanent flagship LLM APIs…</b></summary>
+
+| Provider | What's Free | Limits | Sign-up | OpenAI | Anthropic | Sample Models |
+|---|---|---|---|---|---|---|
 | **[GrexLabs](providers/grexlabs.md)** | 30 free-marked `:free` routes out of 304 models + $5 bonus on email verification, no card | Free `sk-gl-` key unlocked on signup; `auto:free` smart router included | ✉️ Email | ✅ | — | `auto:free, deepseek/deepseek-v4:free, moonsho…` |
 | **[Groq](providers/groq.md)** | Ultra-fast LPU permanent free tier (no card): GPT-OSS 120B, Qwen, Llama 3.3 70B, Whisper STT | 30 RPM, 6K–12K TPM, 1,000–14,400 RPD depending on model | 🔑 OAuth | ✅ | — | `openai/gpt-oss-120b, llama-3.3-70b-versatile,…` |
 | **[Kilo AI Gateway](providers/kilo-ai-gateway.md)** | 11+ free open models with anonymous IP access (no account required) or free Kilo account | Up to 200 req/hour per IP on free models | 🔓 No account | ✅ | — | `nemotron-3.5-super-vl, nemotron-3-ultra-550b-…` |
@@ -119,7 +132,9 @@ Organized cleanly by department folder so every domain has focused tables and it
 | **[WowRouter](providers/wowrouter.md)** | 244 permanent `:free` models out of 1,592 catalog models, no credit card, no daily request cap | Up to 1,000 RPM on `:free` routes; no published daily cap | ✉️ Email | ✅ | — | `moonshotai/kimi-k3.1-pro:free, deepseek/deeps…` |
 | **[Z.AI (GLM API)](providers/z-ai-glm-api.md)** | Permanent free GLM Flash text & vision models with native Anthropic endpoint for Claude Code | ~1 req/sec, ~1,000 req/day on Flash models | ✉️ Email | ✅ | ✅ | `glm-4.7-flash, glm-4.6v-flash, glm-4.5-flash` |
 
-## 🔁 Flagship Renewable Credits & Trial Gateways (39)
+</details>
+
+### Renewable Credits & Multi-Model Gateways (Top 10 of 39)
 
 | Provider | What's Free | Limits | Sign-up | OpenAI | Anthropic | Sample Models |
 |---|---|---|---|---|---|---|
@@ -133,6 +148,12 @@ Organized cleanly by department folder so every domain has focused tables and it
 | **[Bitts](providers/bitts.md)** | 500 free starter credits (no card, 86+ frontier models & cloud agents) | See official pricing/dashboard | ✉️ Email | — | — | `—` |
 | **[Boole Inference](providers/boole-inference.md)** | $20 in automatic free signup credits for nightly-compiled open-weight LLM inference (from $0.08/MTok), no car… | $20 one-time credit (~1M tokens on Llama 3.3 70B or up to 250M tokens o… | ✉️ Email | ✅ | — | `—` |
 | **[Calibrated Agents (Ground)](providers/calibrated-agents-ground.md)** | Free daily RAG hallucination detection API returning calibrated scores, sentence/claim contradiction reasons,… | 1,000,000 tokens checked/day per organization (resets 00:00 UTC, shared… | ✉️ Email | ✅ | — | `—` |
+
+<details>
+<summary><b>Show 29 more renewable & trial flagship gateways…</b></summary>
+
+| Provider | What's Free | Limits | Sign-up | OpenAI | Anthropic | Sample Models |
+|---|---|---|---|---|---|---|
 | **[ChatX](providers/chatx.md)** | Multi-model AI web workspace with free daily/starter messages across frontier models (no card) | Free web quota (web UI only; no public API key) | ✉️ Email | — | — | `claude-sonnet, gpt-5, deepseek` |
 | **[EasyCodeAPI](providers/easycodeapi.md)** | Russian-friendly OpenAI + Anthropic-compatible gateway with starter trial credits (no card) | Starter trial balance after Telegram account link | ✈️ Telegram | ✅ | ✅ | `claude-opus-5-6, claude-sonnet-5-6, gpt-5` |
 | **[Fikra API (Kenya)](providers/fikra-api-kenya.md)** | East African developer LLM platform offering permanently free DeepSeek V4.1 Flash (model ID: deepseek-v4.1-fl… | 200 requests/day and 2,000,000 tokens/day (resets 00:00 UTC); shared da… | ✉️ Email | ✅ | ✅ | `—` |
@@ -163,7 +184,9 @@ Organized cleanly by department folder so every domain has focused tables and it
 | **[Voyage AI](providers/voyage-ai.md)** | First 200,000,000 tokens free per embedding/reranker model (voyage-4 family, rerank-2.5), no card | 200M free tokens per model (50M on some legacy/multimodal); low RPM unt… | ✉️ Email | ✅ | — | `voyage-4-large, voyage-code-3, rerank-2.5` |
 | **[Cerebras Inference](providers/cerebras-inference.md)** | $5 free starter credit (~2,000+ tok/s wafer-scale inference) after verified payment method | Expires after 30 days; free-tier rate limits apply | 💳 Card | ✅ | — | `llama-3.3-70b, qwen-3-32b, gpt-oss-120b` |
 
-<sub>Browse all **536** LLM inference APIs in [`departments/01-llm-inference/`](departments/01-llm-inference/README.md).</sub>
+</details>
+
+<sub>Browse all **182 individual flagship setup cards** in [`providers/README.md`](providers/README.md) or all **536 LLM APIs** in [`departments/01-llm-inference/`](departments/01-llm-inference/README.md).</sub>
 
 ---
 
@@ -175,6 +198,9 @@ export ANTHROPIC_AUTH_TOKEN="your-free-key"
 export ANTHROPIC_MODEL="glm-4.7-flash"
 claude
 ```
+
+<details>
+<summary><b>Show Top 10 native Anthropic-compatible endpoints (out of 65 total)…</b></summary>
 
 | Provider | `ANTHROPIC_BASE_URL` | Free Allowance |
 |---|---|---|
@@ -191,50 +217,48 @@ claude
 
 Full setup including LiteLLM bridge, OSS grants & offline mode: **[guides/claude-code-with-free-models.md](guides/claude-code-with-free-models.md)**.
 
+</details>
+
+---
+
+## ✅ Daily Automated Anti-BS Validator & Self-Healing Catalog
+
+Zero dead links, zero parked domains, zero affiliate tails, zero QQ/Linux.do-locked relays:
+- **Daily `04:00 UTC` GitHub Actions Auto-Audit** ([`.github/workflows/checks.yml`](.github/workflows/checks.yml)) runs [`scripts/truth_audit.py`](scripts/truth_audit.py) across every URL, probes live `/v1/models` catalogs, quarantines dead/sunset entries into [`changelog/graveyard.md`](changelog/graveyard.md) (`36` tracked), and commits the updated [`VERIFICATION.md`](VERIFICATION.md) automatically.
+- **Automated Parser Sync** ([`scripts/sync_from_parser.py`](scripts/sync_from_parser.py)) validates and appends newly verified discoveries continuously.
+
 ---
 
 ## 📚 Guides & Runnable Code
 
-| Guide / Script | What You Get |
+| Guide / Tool | What You Get |
 |---|---|
 | [🚀 Quickstart](guides/quickstart.md) | First free API call in 2 minutes (curl, Python, Node.js) |
+| [🎨 Free Photo, Video, Audio & 3D Gen](guides/free-photo-and-media-gen.md) | Zero-card FLUX/Qwen-Image gen, 4K upscalers, bg-remove, SVG, video, voice & 3D |
 | [🔎 Parsing & Scraping Playbook](guides/parsing-and-scraping-stack.md) | 5-layer `$0` search, anti-bot scraping, OCR, social & proxy architecture |
-| [🎨 Free Photo, Video, Audio & 3D Gen](guides/free-photo-and-media-gen.md) | Zero-card image/FLUX gen, 4K upscalers, bg-remove, SVG, video, voice & 3D |
-| [🧑‍💻 Autonomous AI Coworkers (Viktor-Style)](guides/autonomous-ai-coworkers.md) | `$100` no-card credit bundles & cloud-computer AI employees (Viktor, Dash, Appy, Tray, Siteglade) |
+| [🧑‍💻 Autonomous AI Coworkers (Viktor-Style)](guides/autonomous-ai-coworkers.md) | `$100` no-card credit bundles & cloud-computer AI employees |
 | [🤖 Claude Code with Free Models](guides/claude-code-with-free-models.md) | Native `/v1/messages` endpoints, LiteLLM proxy & official grants |
 | [🛠️ Coding Tools Setup](guides/coding-tools.md) | Ready configs for OpenCode, Cline, Cursor, Codex CLI & Aider |
 | [🔁 Failover & Rate Limits](guides/failover-and-rate-limits.md) | Multi-layer rotation strategy to eliminate HTTP 429 stalls |
 | [🧭 Choosing a Provider](guides/choosing-a-provider.md) | Decision matrix by speed, context, GDPR, RAG, sandboxes & grants |
 | [🔒 Privacy & Commercial Use](guides/privacy-and-commercial-use.md) | Prompt logging, ZDR switches & safe-use rules |
-| [🧪 Examples](examples/README.md) | `failover_router.py`, `free_web_scraper.py`, `streaming.py`, `keyless.sh`, LiteLLM YAML |
+| [🧪 Examples & CLI Finder](examples/README.md) | `scripts/find.py`, `failover_router.py`, `free_web_scraper.py`, `keyless.sh`, LiteLLM YAML |
 | [❓ FAQ](guides/faq.md) | Verification rules, 429/403 fixes & `llms.txt` agent usage |
 
 ---
 
-## 🪦 The Graveyard (36 Confirmed Ended / Blocked)
-
-We aggressively purge dead free tiers, silent email-whitelist relays, and QQ/Linux.do traps instead of padding numbers. 👉 **[See all ended offers & working replacements →](changelog/graveyard.md)**
-
----
-
-## 🌐 Community & Daily Drops — иишко (@AlStack)
+## 🖤 Community & Daily Drops — иишко (@AlStack)
 
 | Channel / Bot | What You Get |
 |---|---|
-| **[иишко (@AlStack)](https://t.me/AlStack)** | Daily hand-verified free AI APIs, fresh credit drops, parsing tools, sandboxes & zero-card loopholes |
+| **[иишко (@AlStack)](https://t.me/AlStack)** | Daily hand-verified free AI APIs, photo/video tools, parsing stacks, sandboxes & zero-card credit drops |
 | **[@iishkoai](https://t.me/iishkoai)** | Unified AI bot & free API aggregator for top frontier models |
 | **[Community Chat](https://t.me/+h3Su0z0zl-M3NWNi)** | Live gateway status checks, fresh finds & builder discussions |
 
 ---
 
-## 🙌 Contribute & License
-
-Add or update any provider in [`data/catalog.json`](data/catalog.json), run `python3 scripts/build.py && python3 scripts/validate.py`, and open a PR ([CONTRIBUTING.md](CONTRIBUTING.md)).
-
-Licensed under **[MIT](LICENSE)**. Read [DISCLAIMER.md](DISCLAIMER.md) before sending sensitive data to third-party free tiers.
-
 <div align="center">
 
-<sub>Maintained by <a href="https://t.me/AlStack">иишко (@AlStack)</a> · Last live verification: <code>2027-01-01</code> · Data: <a href="data/catalog.json">catalog.json</a> · <a href="data/catalog.csv">catalog.csv</a> · <a href="llms.txt">llms.txt</a></sub>
+<sub>Licensed under <a href="LICENSE">MIT</a> · <a href="CONTRIBUTING.md">Contribute</a> · <a href="DISCLAIMER.md">Disclaimer</a> · Maintained by <a href="https://t.me/AlStack">иишко (@AlStack)</a> · Verified <code>2027-01-01</code></sub>
 
 </div>
