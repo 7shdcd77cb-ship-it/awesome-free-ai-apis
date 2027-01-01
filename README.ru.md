@@ -7,6 +7,7 @@
 
 <br/>
 
+[![Stars](https://img.shields.io/github/stars/7shdcd77cb-ship-it/awesome-free-ai-apis?style=flat-square&logo=github&color=10B981)](https://github.com/7shdcd77cb-ship-it/awesome-free-ai-apis/stargazers)
 [![Verified Free](https://img.shields.io/badge/проверено_живых-1,409-10B981?style=flat-square)](categories/01-llm-apis-and-gateways.md)
 [![No Card](https://img.shields.io/badge/без_карты-1,367-10B981?style=flat-square)](providers/no-card.md)
 [![Keyless](https://img.shields.io/badge/без_ключа_$0-78-06B6D4?style=flat-square)](providers/keyless.md)
