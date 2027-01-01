@@ -2,9 +2,9 @@
 
 Free AI tiers die, shrink, or add card/QQ walls fast. We track ended and blocked offers honestly here — with live replacements — so the main catalog stays clean.
 
-**19 confirmed ended / blocked entries** · Last updated: `2027-01-01`
+**28 confirmed ended / blocked entries** · Last updated: `2027-01-01`
 
-[🏠 Home](../README.md) · [🇷🇺 Русская версия](../README.ru.md) · [🔑 Live Flagship Providers](../providers/README.md)
+[🏠 Home](../README.md) · [🇷🇺 Русская версия](../README.ru.md) · [🔑 Live Flagships](../providers/README.md)
 
 ---
 
@@ -29,3 +29,12 @@ Free AI tiers die, shrink, or add card/QQ walls fast. We track ended and blocked
 | **Kapibala API** | `2026-12-31` | Domain unreachable / dead. | AetherAPI or UTIM.DEV |
 | **Yutou / Velunqi / EazyData / GemAI / EchoAPI / Krisphyn / YJS / Nisaka** | `2026-12-31` | Third-party CN NewAPI relays with silent server-side email whitelists blocking Gmail/global domains or fake disabled OAuth. | Only use verified no-whitelist gateways listed in `categories/01-llm-apis-and-gateways.md` |
 | **Hajimi / StraitAPI / SudoFlow / Lunora** | `2026-12-31` | QQ-only or Linux.do-only signup/check-in gates (inaccessible to global developers). | UnoRouter (GitHub/Discord), WowRouter, or OpenRouter |
+| **Rocket.new / Orchids / Mocha** | `2026-08` | App-builder startups shut down or ceased operations in mid/late 2026. | Bolt.new, v0.app, Lovable, or Dyad (local OSS) |
+| **Flowise / Relay.app** | `2026-09` | Reached EOL / shut down cloud services in late 2026. | Activepieces (1K credits/mo), n8n, Windmill, or Hatchet (1M runs/mo) |
+| **Supermaven / Tabnine Free / Amazon Q Developer** | `2026-05` | Acquired, sunset, or moved to paid-only plans. | Windsurf Free, Refact.ai Free, GitHub Copilot Free, or Gemini CLI |
+| **Roo Code (RooCodeInc) / Chatterbox / TensorZero** | `2026-08` | Repositories archived or shut down in 2026. | Cline, OpenCode, Kokoro-FastAPI, LiteLLM / OmniRoute / Bifrost |
+| **Koyeb Free Tier / Shuttle.dev / ClawCloud Run** | `2026-05` | Free tiers discontinued or platforms shut down in 2026 (Koyeb post-acquisition, Shuttle Jan 2026, ClawCloud May 2026). | Oracle Cloud Always Free, Railway ($5/mo), Render, Fly.io, or Hoody |
+| **Public Piston API (emkc.org) / Cua Linux Cloud / Scrapybara** | `2026-10` | Public Piston went whitelist-only; Cua Linux Cloud ended; Scrapybara pivoted away from remote desktops. | OnlineCompiler.io (50K runs/mo Piston-compatible), Upstash Box, Baponi, or Daytona |
+| **Remove.bg / PlayHT / LMNT / HeyGen Async Free API** | `2026-12` | Remove.bg shut down Dec 2026 (redirects to Canva); PlayHT & LMNT shut down; HeyGen dropped free async API credits. | Deepgram ($200), Gladia (€50 / 10h/mo), Noiz AI, LiveAvatar by HeyGen, or Photoroom/Clipdrop |
+| **SendGrid Free Plan / Chroma Cloud / HCP Vault Secrets / Highlight.io** | `2026-12` | Free tiers retired, acquired, or wound down during 2026. | Resend (3K/mo), Brevo (300/day), Mailtrap (4K/mo), Qdrant Cloud, Infisical, or LaunchDarkly/Axiom |
+| **Arctic Shift Reddit Archive / PatentsView / AISStream** | `2026-12` | PatentsView shut down Mar 2026; AISStream closed Dec 31, 2026; Arctic Shift observed HTTP 301 loop. | USPTO Open Data Portal (5M/wk), Open Waters AIS, Monid (200/day Reddit), or Treg Social API |

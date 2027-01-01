@@ -1,6 +1,6 @@
 # Kilo AI Gateway
 
-**Category:** [🧠 LLM APIs & Multi-Model Gateways](../categories/01-llm-apis-and-gateways.md) &nbsp;·&nbsp; **Tier:** 🔓 Keyless &nbsp;·&nbsp; **Sign-up:** 🔓 No account &nbsp;·&nbsp; **Last verified:** `2027-01-01`
+**Department:** [🧠 LLM Inference & Multi-Model Gateways](../departments/01-llm-inference/README.md) &nbsp;·&nbsp; **Tier:** 🔓 Keyless &nbsp;·&nbsp; **Sign-up:** 🔓 No account &nbsp;·&nbsp; **Last verified:** `2027-01-01`
 
 ## Overview
 
@@ -11,7 +11,7 @@
 - **Credit card required:** No
 - **OpenAI-compatible API:** ✅ Yes
 - **Native Anthropic API:** —
-- **OpenAI Base URL:** `https://api.kilo.ai/api/gateway`
+- **API Base URL:** `https://api.kilo.ai/api/gateway`
 - **Verified sample models:** `nemotron-3.5-super-vl`, `nemotron-3-ultra-550b-a55b`, `minimax-m3.1-free`
 
 > [!NOTE]
@@ -19,16 +19,12 @@
 
 ## Quickstart (OpenAI-Compatible)
 
-### curl
-
 ```bash
 curl -sS https://api.kilo.ai/api/gateway/chat/completions \
   -H "Content-Type: application/json" \
   -H "Authorization: Bearer free" \
   -d '{"model": "nemotron-3.5-super-vl", "messages": [{"role": "user", "content": "Hello!"}]}'
 ```
-
-### Python (`openai` SDK)
 
 ```python
 from openai import OpenAI
@@ -42,5 +38,4 @@ print(resp.choices[0].message.content)
 ```
 
 ---
-
-[← All Flagship Providers](README.md) · [🧠 LLM APIs & Multi-Model Gateways](../categories/01-llm-apis-and-gateways.md) · [🏠 Home](../README.md)
+[← All Flagships](README.md) · [🧠 LLM Inference & Multi-Model Gateways](../departments/01-llm-inference/README.md) · [🏠 Home](../README.md)

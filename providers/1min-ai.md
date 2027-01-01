@@ -1,6 +1,6 @@
 # 1min.AI
 
-**Category:** [🧠 LLM APIs & Multi-Model Gateways](../categories/01-llm-apis-and-gateways.md) &nbsp;·&nbsp; **Tier:** 🔁 Renewable &nbsp;·&nbsp; **Sign-up:** ✉️ Email &nbsp;·&nbsp; **Last verified:** `2027-01-01`
+**Department:** [🧠 LLM Inference & Multi-Model Gateways](../departments/01-llm-inference/README.md) &nbsp;·&nbsp; **Tier:** 🔁 Renewable &nbsp;·&nbsp; **Sign-up:** ✉️ Email &nbsp;·&nbsp; **Last verified:** `2027-01-01`
 
 ## Overview
 
@@ -11,12 +11,11 @@
 - **Credit card required:** No
 - **OpenAI-compatible API:** —
 - **Native Anthropic API:** —
-- **OpenAI Base URL:** `https://api.1min.ai/api/features`
+- **API Base URL:** `https://api.1min.ai/api/features`
 - **Verified sample models:** `claude-opus-5-6`, `claude-sonnet-5-6`, `gpt-5`, `gemini`
 
 > [!NOTE]
 > **Honest caveat:** Custom API format (not OpenAI `/v1/chat/completions`); requires daily check-in to accumulate credits.
 
 ---
-
-[← All Flagship Providers](README.md) · [🧠 LLM APIs & Multi-Model Gateways](../categories/01-llm-apis-and-gateways.md) · [🏠 Home](../README.md)
+[← All Flagships](README.md) · [🧠 LLM Inference & Multi-Model Gateways](../departments/01-llm-inference/README.md) · [🏠 Home](../README.md)

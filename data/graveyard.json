@@ -1,6 +1,6 @@
 {
   "updated_at": "2027-01-01",
-  "total": 19,
+  "total": 28,
   "entries": [
     {
       "name": "Hetzner Inference API",
@@ -115,6 +115,60 @@
       "ended": "2026-12-31",
       "reason": "QQ-only or Linux.do-only signup/check-in gates (inaccessible to global developers).",
       "replacement": "UnoRouter (GitHub/Discord), WowRouter, or OpenRouter"
+    },
+    {
+      "name": "Rocket.new / Orchids / Mocha",
+      "ended": "2026-08",
+      "reason": "App-builder startups shut down or ceased operations in mid/late 2026.",
+      "replacement": "Bolt.new, v0.app, Lovable, or Dyad (local OSS)"
+    },
+    {
+      "name": "Flowise / Relay.app",
+      "ended": "2026-09",
+      "reason": "Reached EOL / shut down cloud services in late 2026.",
+      "replacement": "Activepieces (1K credits/mo), n8n, Windmill, or Hatchet (1M runs/mo)"
+    },
+    {
+      "name": "Supermaven / Tabnine Free / Amazon Q Developer",
+      "ended": "2026-05",
+      "reason": "Acquired, sunset, or moved to paid-only plans.",
+      "replacement": "Windsurf Free, Refact.ai Free, GitHub Copilot Free, or Gemini CLI"
+    },
+    {
+      "name": "Roo Code (RooCodeInc) / Chatterbox / TensorZero",
+      "ended": "2026-08",
+      "reason": "Repositories archived or shut down in 2026.",
+      "replacement": "Cline, OpenCode, Kokoro-FastAPI, LiteLLM / OmniRoute / Bifrost"
+    },
+    {
+      "name": "Koyeb Free Tier / Shuttle.dev / ClawCloud Run",
+      "ended": "2026-05",
+      "reason": "Free tiers discontinued or platforms shut down in 2026 (Koyeb post-acquisition, Shuttle Jan 2026, ClawCloud May 2026).",
+      "replacement": "Oracle Cloud Always Free, Railway ($5/mo), Render, Fly.io, or Hoody"
+    },
+    {
+      "name": "Public Piston API (emkc.org) / Cua Linux Cloud / Scrapybara",
+      "ended": "2026-10",
+      "reason": "Public Piston went whitelist-only; Cua Linux Cloud ended; Scrapybara pivoted away from remote desktops.",
+      "replacement": "OnlineCompiler.io (50K runs/mo Piston-compatible), Upstash Box, Baponi, or Daytona"
+    },
+    {
+      "name": "Remove.bg / PlayHT / LMNT / HeyGen Async Free API",
+      "ended": "2026-12",
+      "reason": "Remove.bg shut down Dec 2026 (redirects to Canva); PlayHT & LMNT shut down; HeyGen dropped free async API credits.",
+      "replacement": "Deepgram ($200), Gladia (€50 / 10h/mo), Noiz AI, LiveAvatar by HeyGen, or Photoroom/Clipdrop"
+    },
+    {
+      "name": "SendGrid Free Plan / Chroma Cloud / HCP Vault Secrets / Highlight.io",
+      "ended": "2026-12",
+      "reason": "Free tiers retired, acquired, or wound down during 2026.",
+      "replacement": "Resend (3K/mo), Brevo (300/day), Mailtrap (4K/mo), Qdrant Cloud, Infisical, or LaunchDarkly/Axiom"
+    },
+    {
+      "name": "Arctic Shift Reddit Archive / PatentsView / AISStream",
+      "ended": "2026-12",
+      "reason": "PatentsView shut down Mar 2026; AISStream closed Dec 31, 2026; Arctic Shift observed HTTP 301 loop.",
+      "replacement": "USPTO Open Data Portal (5M/wk), Open Waters AIS, Monid (200/day Reddit), or Treg Social API"
     }
   ]
 }

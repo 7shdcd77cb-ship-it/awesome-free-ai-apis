@@ -22,7 +22,7 @@ jobs:
       - name: Verify build output is up to date
         run: |
           python3 scripts/build.py
-          git diff --exit-code README.md README.ru.md llms.txt categories/ providers/ changelog/
+          git diff --exit-code README.md README.ru.md llms.txt departments/ providers/ changelog/
       - name: Syntax-check Python scripts and examples
         run: python3 -m py_compile scripts/*.py examples/python/*.py
 

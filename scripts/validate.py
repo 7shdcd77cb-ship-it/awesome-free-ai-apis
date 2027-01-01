@@ -18,6 +18,9 @@ FORBIDDEN_URL_PARAMS = {"aff", "ref", "referral", "utm_source", "utm_medium", "u
 FORBIDDEN_TEXT_PATTERNS = [
     r"t\.me/c/\d+",
     r"gothbreach",
+    r"ritonchain",
+    r"hft\.md",
+    r"quants\.md",
     r"\bkeen_[a-z0-9_]{10,}",
     r"213\.193\.245\.29",
     r"31\.77\.251\.132",
@@ -25,10 +28,16 @@ FORBIDDEN_TEXT_PATTERNS = [
     r"mailcatch",
     r"iishko\.dpdns\.org",
 ]
-ALLOWED_CATEGORIES = {
-    "llm_apis", "coding_agents", "nocard_trials", "cloud_grants", "scrapers_search",
-    "audio_speech", "image_gen", "video_gen", "sandboxes", "vps_hosting",
-    "proxies", "dev_utils", "datasets_dirs", "oss_local",
+ALLOWED_DEPARTMENTS = {
+    "01-llm-inference",
+    "02-parsing-scraping-search",
+    "03-coding-agents-ide",
+    "04-multimodal-media",
+    "05-compute-vps-sandboxes",
+    "06-cloud-credits-and-grants",
+    "07-backend-data-infra",
+    "08-public-data-osint-finance",
+    "09-local-and-selfhosted-oss",
 }
 
 
@@ -51,8 +60,10 @@ def main() -> None:
         if not pid or pid in seen_ids:
             errors.append(f"Duplicate or empty id at index {idx}: {pid!r}")
         seen_ids.add(pid)
-        if p.get("category") not in ALLOWED_CATEGORIES:
-            errors.append(f"Unknown category for {pid}: {p.get('category')}")
+        if p.get("department") not in ALLOWED_DEPARTMENTS:
+            errors.append(f"Unknown department for {pid}: {p.get('department')}")
+        if not p.get("subcat"):
+            errors.append(f"Missing subcat for {pid}")
         url = p.get("url", "")
         if not url.startswith(("http://", "https://")):
             errors.append(f"Invalid URL for {pid}: {url!r}")
@@ -64,16 +75,13 @@ def main() -> None:
         if not p.get("free_offer"):
             errors.append(f"Missing free_offer for {pid}")
 
-    # Validate internal markdown links across all .md files
     md_files = list(ROOT.rglob("*.md"))
     link_re = re.compile(r"\[[^\]]*\]\(([^)]+)\)")
     for md in md_files:
         text = md.read_text(encoding="utf-8")
-        # Hygiene scan
         for pat in FORBIDDEN_TEXT_PATTERNS:
             if re.search(pat, text, re.I):
                 errors.append(f"Forbidden pattern {pat!r} found in {md.relative_to(ROOT)}")
-        # Strip fenced code blocks before checking links
         stripped = re.sub(r"```.*?```", "", text, flags=re.S)
         for m in link_re.finditer(stripped):
             target = m.group(1).strip().split()[0]
@@ -86,8 +94,7 @@ def main() -> None:
             if not resolved.exists():
                 errors.append(f"Broken relative link in {md.relative_to(ROOT)}: {target}")
 
-    # Also hygiene-scan data/, scripts/, examples/, llms.txt
-    for fpath in list((ROOT / "data").glob("*")) + list((ROOT / "scripts").glob("*.py")) + [ROOT / "llms.txt"]:
+    for fpath in list((ROOT / "data").rglob("*.json")) + list((ROOT / "scripts").glob("*.py")) + [ROOT / "llms.txt"]:
         if not fpath.exists() or fpath.name == "validate.py":
             continue
         txt = fpath.read_text(encoding="utf-8", errors="ignore")
@@ -101,7 +108,7 @@ def main() -> None:
             print("  -", e)
         sys.exit(1)
 
-    print(f"VALIDATION PASSED: {len(providers):,} providers, {len(md_files)} markdown files, 0 broken links, 0 affiliate/hygiene leaks.")
+    print(f"VALIDATION PASSED: {len(providers):,} providers, {len(md_files)} markdown files, 0 broken links, 0 third-party/affiliate/hygiene leaks.")
 
 
 if __name__ == "__main__":

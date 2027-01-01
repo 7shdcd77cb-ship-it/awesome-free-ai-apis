@@ -1,6 +1,6 @@
 # Jina AI (Embeddings & Reader)
 
-**Category:** [🔎 Scrapers, AI Search, OCR & MCP](../categories/05-scrapers-search-and-mcp.md) &nbsp;·&nbsp; **Tier:** 🟢 Permanent &nbsp;·&nbsp; **Sign-up:** 🔓 No account &nbsp;·&nbsp; **Last verified:** `2027-01-01`
+**Department:** [🔎 Parsing, Web Scraping, SERP, OCR & Proxies](../departments/02-parsing-scraping-search/README.md) &nbsp;·&nbsp; **Tier:** 🟢 Permanent &nbsp;·&nbsp; **Sign-up:** 🔓 No account &nbsp;·&nbsp; **Last verified:** `2027-01-01`
 
 ## Overview
 
@@ -11,7 +11,7 @@
 - **Credit card required:** No
 - **OpenAI-compatible API:** ✅ Yes
 - **Native Anthropic API:** —
-- **OpenAI Base URL:** `https://api.jina.ai/v1`
+- **API Base URL:** `https://api.jina.ai/v1`
 - **Verified sample models:** `jina-embeddings-v4`, `jina-reranker-v2`, `r.jina.ai`
 
 > [!NOTE]
@@ -19,16 +19,12 @@
 
 ## Quickstart (OpenAI-Compatible)
 
-### curl
-
 ```bash
 curl -sS https://api.jina.ai/v1/chat/completions \
   -H "Content-Type: application/json" \
   -H "Authorization: Bearer free" \
   -d '{"model": "jina-embeddings-v4", "messages": [{"role": "user", "content": "Hello!"}]}'
 ```
-
-### Python (`openai` SDK)
 
 ```python
 from openai import OpenAI
@@ -42,5 +38,4 @@ print(resp.choices[0].message.content)
 ```
 
 ---
-
-[← All Flagship Providers](README.md) · [🔎 Scrapers, AI Search, OCR & MCP](../categories/05-scrapers-search-and-mcp.md) · [🏠 Home](../README.md)
+[← All Flagships](README.md) · [🔎 Parsing, Web Scraping, SERP, OCR & Proxies](../departments/02-parsing-scraping-search/README.md) · [🏠 Home](../README.md)

@@ -1,6 +1,6 @@
 # Nebius AI Builder Program
 
-**Category:** [🎁 No-Card Cloud Trials & Credit Bundles](../categories/03-no-card-trials-and-credits.md) &nbsp;·&nbsp; **Tier:** 🎁 Trial &nbsp;·&nbsp; **Sign-up:** ✉️ Email &nbsp;·&nbsp; **Last verified:** `2027-01-01`
+**Department:** [🏛️ No-Card Credit Bundles, Startup & OSS Grants](../departments/06-cloud-credits-and-grants/README.md) &nbsp;·&nbsp; **Tier:** 🎁 Trial &nbsp;·&nbsp; **Sign-up:** ✉️ Email &nbsp;·&nbsp; **Last verified:** `2027-01-01`
 
 ## Overview
 
@@ -11,7 +11,7 @@
 - **Credit card required:** No
 - **OpenAI-compatible API:** ✅ Yes
 - **Native Anthropic API:** —
-- **OpenAI Base URL:** `https://api.studio.nebius.com/v1`
+- **API Base URL:** `https://api.studio.nebius.com/v1`
 - **Verified sample models:** `DeepSeek`, `Qwen`, `Llama`, `FLUX`
 
 > [!NOTE]
@@ -19,16 +19,12 @@
 
 ## Quickstart (OpenAI-Compatible)
 
-### curl
-
 ```bash
 curl -sS https://api.studio.nebius.com/v1/chat/completions \
   -H "Content-Type: application/json" \
   -H "Authorization: Bearer YOUR_FREE_API_KEY" \
   -d '{"model": "DeepSeek", "messages": [{"role": "user", "content": "Hello!"}]}'
 ```
-
-### Python (`openai` SDK)
 
 ```python
 from openai import OpenAI
@@ -42,5 +38,4 @@ print(resp.choices[0].message.content)
 ```
 
 ---
-
-[← All Flagship Providers](README.md) · [🎁 No-Card Cloud Trials & Credit Bundles](../categories/03-no-card-trials-and-credits.md) · [🏠 Home](../README.md)
+[← All Flagships](README.md) · [🏛️ No-Card Credit Bundles, Startup & OSS Grants](../departments/06-cloud-credits-and-grants/README.md) · [🏠 Home](../README.md)

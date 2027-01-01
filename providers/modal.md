@@ -1,6 +1,6 @@
 # Modal
 
-**Category:** [🖥️ Free VPS, Serverless & GPU Cloud](../categories/10-free-vps-and-gpu-cloud.md) &nbsp;·&nbsp; **Tier:** 🔁 Renewable &nbsp;·&nbsp; **Sign-up:** 💳 Card &nbsp;·&nbsp; **Last verified:** `2027-01-01`
+**Department:** [🖥️ Compute, Agent Sandboxes, VPS & GPU Cloud](../departments/05-compute-vps-sandboxes/README.md) &nbsp;·&nbsp; **Tier:** 🔁 Renewable &nbsp;·&nbsp; **Sign-up:** 💳 Card &nbsp;·&nbsp; **Last verified:** `2027-01-01`
 
 ## Overview
 
@@ -17,5 +17,4 @@
 > **Honest caveat:** Requires card on file to unlock the $30/mo Starter grant (no charge within $30).
 
 ---
-
-[← All Flagship Providers](README.md) · [🖥️ Free VPS, Serverless & GPU Cloud](../categories/10-free-vps-and-gpu-cloud.md) · [🏠 Home](../README.md)
+[← All Flagships](README.md) · [🖥️ Compute, Agent Sandboxes, VPS & GPU Cloud](../departments/05-compute-vps-sandboxes/README.md) · [🏠 Home](../README.md)

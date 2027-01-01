@@ -1,6 +1,6 @@
 # Free AI Pool
 
-**Category:** [🧠 LLM APIs & Multi-Model Gateways](../categories/01-llm-apis-and-gateways.md) &nbsp;·&nbsp; **Tier:** 🔁 Renewable &nbsp;·&nbsp; **Sign-up:** ✉️ Email &nbsp;·&nbsp; **Last verified:** `2027-01-01`
+**Department:** [🧠 LLM Inference & Multi-Model Gateways](../departments/01-llm-inference/README.md) &nbsp;·&nbsp; **Tier:** 🔁 Renewable &nbsp;·&nbsp; **Sign-up:** ✉️ Email &nbsp;·&nbsp; **Last verified:** `2027-01-01`
 
 ## Overview
 
@@ -11,7 +11,7 @@
 - **Credit card required:** No
 - **OpenAI-compatible API:** ✅ Yes
 - **Native Anthropic API:** ✅ Yes (Claude Code ready)
-- **OpenAI Base URL:** `https://freeaipool.xyz/v1`
+- **API Base URL:** `https://freeaipool.xyz/v1`
 - **Anthropic Base URL:** `https://freeaipool.xyz`
 - **Verified sample models:** `deepseek-chat`, `deepseek-reasoner`
 
@@ -20,16 +20,12 @@
 
 ## Quickstart (OpenAI-Compatible)
 
-### curl
-
 ```bash
 curl -sS https://freeaipool.xyz/v1/chat/completions \
   -H "Content-Type: application/json" \
   -H "Authorization: Bearer YOUR_FREE_API_KEY" \
   -d '{"model": "deepseek-chat", "messages": [{"role": "user", "content": "Hello!"}]}'
 ```
-
-### Python (`openai` SDK)
 
 ```python
 from openai import OpenAI
@@ -52,5 +48,4 @@ claude
 ```
 
 ---
-
-[← All Flagship Providers](README.md) · [🧠 LLM APIs & Multi-Model Gateways](../categories/01-llm-apis-and-gateways.md) · [🏠 Home](../README.md)
+[← All Flagships](README.md) · [🧠 LLM Inference & Multi-Model Gateways](../departments/01-llm-inference/README.md) · [🏠 Home](../README.md)

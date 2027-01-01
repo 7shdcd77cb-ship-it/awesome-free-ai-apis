@@ -1,6 +1,6 @@
 # UnoRouter
 
-**Category:** [🧠 LLM APIs & Multi-Model Gateways](../categories/01-llm-apis-and-gateways.md) &nbsp;·&nbsp; **Tier:** 🟢 Permanent &nbsp;·&nbsp; **Sign-up:** 🔑 OAuth &nbsp;·&nbsp; **Last verified:** `2027-01-01`
+**Department:** [🧠 LLM Inference & Multi-Model Gateways](../departments/01-llm-inference/README.md) &nbsp;·&nbsp; **Tier:** 🟢 Permanent &nbsp;·&nbsp; **Sign-up:** 🔑 OAuth &nbsp;·&nbsp; **Last verified:** `2027-01-01`
 
 ## Overview
 
@@ -11,7 +11,7 @@
 - **Credit card required:** No
 - **OpenAI-compatible API:** ✅ Yes
 - **Native Anthropic API:** ✅ Yes (Claude Code ready)
-- **OpenAI Base URL:** `https://unorouter.com/v1`
+- **API Base URL:** `https://unorouter.com/v1`
 - **Anthropic Base URL:** `https://unorouter.com`
 - **Verified sample models:** `claude-haiku-5-5:free[1m]`, `gpt-6:free`, `deepseek-v4.1-flash-1214:free`, `gemini-3.6-flash:free`
 
@@ -20,16 +20,12 @@
 
 ## Quickstart (OpenAI-Compatible)
 
-### curl
-
 ```bash
 curl -sS https://unorouter.com/v1/chat/completions \
   -H "Content-Type: application/json" \
   -H "Authorization: Bearer YOUR_FREE_API_KEY" \
   -d '{"model": "claude-haiku-5-5:free[1m]", "messages": [{"role": "user", "content": "Hello!"}]}'
 ```
-
-### Python (`openai` SDK)
 
 ```python
 from openai import OpenAI
@@ -52,5 +48,4 @@ claude
 ```
 
 ---
-
-[← All Flagship Providers](README.md) · [🧠 LLM APIs & Multi-Model Gateways](../categories/01-llm-apis-and-gateways.md) · [🏠 Home](../README.md)
+[← All Flagships](README.md) · [🧠 LLM Inference & Multi-Model Gateways](../departments/01-llm-inference/README.md) · [🏠 Home](../README.md)

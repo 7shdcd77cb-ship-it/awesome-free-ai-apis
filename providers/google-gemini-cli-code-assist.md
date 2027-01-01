@@ -1,6 +1,6 @@
 # Google Gemini CLI & Code Assist
 
-**Category:** [💻 Coding Agents, CLIs & AI IDEs](../categories/02-coding-agents-and-ides.md) &nbsp;·&nbsp; **Tier:** 🟢 Permanent &nbsp;·&nbsp; **Sign-up:** 🔑 OAuth &nbsp;·&nbsp; **Last verified:** `2027-01-01`
+**Department:** [💻 Coding Agents, CLIs & AI IDEs](../departments/03-coding-agents-ide/README.md) &nbsp;·&nbsp; **Tier:** 🟢 Permanent &nbsp;·&nbsp; **Sign-up:** 🔑 OAuth &nbsp;·&nbsp; **Last verified:** `2027-01-01`
 
 ## Overview
 
@@ -17,5 +17,4 @@
 > **Honest caveat:** Free personal OAuth tier may use telemetry/prompts unless opted out on paid workspace.
 
 ---
-
-[← All Flagship Providers](README.md) · [💻 Coding Agents, CLIs & AI IDEs](../categories/02-coding-agents-and-ides.md) · [🏠 Home](../README.md)
+[← All Flagships](README.md) · [💻 Coding Agents, CLIs & AI IDEs](../departments/03-coding-agents-ide/README.md) · [🏠 Home](../README.md)

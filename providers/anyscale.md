@@ -1,6 +1,6 @@
 # Anyscale
 
-**Category:** [🎁 No-Card Cloud Trials & Credit Bundles](../categories/03-no-card-trials-and-credits.md) &nbsp;·&nbsp; **Tier:** 🎁 Trial &nbsp;·&nbsp; **Sign-up:** ✉️ Email &nbsp;·&nbsp; **Last verified:** `2027-01-01`
+**Department:** [🏛️ No-Card Credit Bundles, Startup & OSS Grants](../departments/06-cloud-credits-and-grants/README.md) &nbsp;·&nbsp; **Tier:** 🎁 Trial &nbsp;·&nbsp; **Sign-up:** ✉️ Email &nbsp;·&nbsp; **Last verified:** `2027-01-01`
 
 ## Overview
 
@@ -17,5 +17,4 @@
 > **Honest caveat:** Compute credits expire after trial window.
 
 ---
-
-[← All Flagship Providers](README.md) · [🎁 No-Card Cloud Trials & Credit Bundles](../categories/03-no-card-trials-and-credits.md) · [🏠 Home](../README.md)
+[← All Flagships](README.md) · [🏛️ No-Card Credit Bundles, Startup & OSS Grants](../departments/06-cloud-credits-and-grants/README.md) · [🏠 Home](../README.md)

@@ -1,6 +1,6 @@
 # Unstructured API
 
-**Category:** [🔎 Scrapers, AI Search, OCR & MCP](../categories/05-scrapers-search-and-mcp.md) &nbsp;·&nbsp; **Tier:** 🎁 Trial &nbsp;·&nbsp; **Sign-up:** ✉️ Email &nbsp;·&nbsp; **Last verified:** `2027-01-01`
+**Department:** [🔎 Parsing, Web Scraping, SERP, OCR & Proxies](../departments/02-parsing-scraping-search/README.md) &nbsp;·&nbsp; **Tier:** 🎁 Trial &nbsp;·&nbsp; **Sign-up:** ✉️ Email &nbsp;·&nbsp; **Last verified:** `2027-01-01`
 
 ## Overview
 
@@ -11,12 +11,11 @@
 - **Credit card required:** No
 - **OpenAI-compatible API:** —
 - **Native Anthropic API:** —
-- **OpenAI Base URL:** `https://api.unstructuredapp.io`
+- **API Base URL:** `https://api.unstructuredapp.io`
 - **Verified sample models:** `document-partition-vlm`
 
 > [!NOTE]
 > **Honest caveat:** Credits apply to Serverless API document processing.
 
 ---
-
-[← All Flagship Providers](README.md) · [🔎 Scrapers, AI Search, OCR & MCP](../categories/05-scrapers-search-and-mcp.md) · [🏠 Home](../README.md)
+[← All Flagships](README.md) · [🔎 Parsing, Web Scraping, SERP, OCR & Proxies](../departments/02-parsing-scraping-search/README.md) · [🏠 Home](../README.md)

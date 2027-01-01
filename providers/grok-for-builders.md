@@ -1,6 +1,6 @@
 # Grok for Builders
 
-**Category:** [💻 Coding Agents, CLIs & AI IDEs](../categories/02-coding-agents-and-ides.md) &nbsp;·&nbsp; **Tier:** 🏛️ Grant &nbsp;·&nbsp; **Sign-up:** 📝 Apply &nbsp;·&nbsp; **Last verified:** `2027-01-01`
+**Department:** [💻 Coding Agents, CLIs & AI IDEs](../departments/03-coding-agents-ide/README.md) &nbsp;·&nbsp; **Tier:** 🏛️ Grant &nbsp;·&nbsp; **Sign-up:** 📝 Apply &nbsp;·&nbsp; **Last verified:** `2027-01-01`
 
 ## Overview
 
@@ -11,7 +11,7 @@
 - **Credit card required:** No
 - **OpenAI-compatible API:** ✅ Yes
 - **Native Anthropic API:** —
-- **OpenAI Base URL:** `https://api.x.ai/v1`
+- **API Base URL:** `https://api.x.ai/v1`
 - **Verified sample models:** `grok-4`
 
 > [!NOTE]
@@ -19,16 +19,12 @@
 
 ## Quickstart (OpenAI-Compatible)
 
-### curl
-
 ```bash
 curl -sS https://api.x.ai/v1/chat/completions \
   -H "Content-Type: application/json" \
   -H "Authorization: Bearer YOUR_FREE_API_KEY" \
   -d '{"model": "grok-4", "messages": [{"role": "user", "content": "Hello!"}]}'
 ```
-
-### Python (`openai` SDK)
 
 ```python
 from openai import OpenAI
@@ -42,5 +38,4 @@ print(resp.choices[0].message.content)
 ```
 
 ---
-
-[← All Flagship Providers](README.md) · [💻 Coding Agents, CLIs & AI IDEs](../categories/02-coding-agents-and-ides.md) · [🏠 Home](../README.md)
+[← All Flagships](README.md) · [💻 Coding Agents, CLIs & AI IDEs](../departments/03-coding-agents-ide/README.md) · [🏠 Home](../README.md)

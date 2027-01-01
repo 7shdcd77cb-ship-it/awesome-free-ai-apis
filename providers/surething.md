@@ -1,6 +1,6 @@
 # SureThing
 
-**Category:** [💻 Coding Agents, CLIs & AI IDEs](../categories/02-coding-agents-and-ides.md) &nbsp;·&nbsp; **Tier:** 🔁 Renewable &nbsp;·&nbsp; **Sign-up:** 🔑 OAuth &nbsp;·&nbsp; **Last verified:** `2027-01-01`
+**Department:** [💻 Coding Agents, CLIs & AI IDEs](../departments/03-coding-agents-ide/README.md) &nbsp;·&nbsp; **Tier:** 🔁 Renewable &nbsp;·&nbsp; **Sign-up:** 🔑 OAuth &nbsp;·&nbsp; **Last verified:** `2027-01-01`
 
 ## Overview
 
@@ -17,5 +17,4 @@
 > **Honest caveat:** Web/app agent interface rather than raw REST API.
 
 ---
-
-[← All Flagship Providers](README.md) · [💻 Coding Agents, CLIs & AI IDEs](../categories/02-coding-agents-and-ides.md) · [🏠 Home](../README.md)
+[← All Flagships](README.md) · [💻 Coding Agents, CLIs & AI IDEs](../departments/03-coding-agents-ide/README.md) · [🏠 Home](../README.md)

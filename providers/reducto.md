@@ -1,6 +1,6 @@
 # Reducto
 
-**Category:** [🔎 Scrapers, AI Search, OCR & MCP](../categories/05-scrapers-search-and-mcp.md) &nbsp;·&nbsp; **Tier:** 🎁 Trial &nbsp;·&nbsp; **Sign-up:** ✉️ Email &nbsp;·&nbsp; **Last verified:** `2027-01-01`
+**Department:** [🔎 Parsing, Web Scraping, SERP, OCR & Proxies](../departments/02-parsing-scraping-search/README.md) &nbsp;·&nbsp; **Tier:** 🎁 Trial &nbsp;·&nbsp; **Sign-up:** ✉️ Email &nbsp;·&nbsp; **Last verified:** `2027-01-01`
 
 ## Overview
 
@@ -11,12 +11,11 @@
 - **Credit card required:** No
 - **OpenAI-compatible API:** —
 - **Native Anthropic API:** —
-- **OpenAI Base URL:** `https://platform.reducto.ai`
+- **API Base URL:** `https://platform.reducto.ai`
 - **Verified sample models:** `reducto-parse`, `reducto-extract`
 
 > [!NOTE]
 > **Honest caveat:** Heavy VLM-enhanced mode consumes more credits per page.
 
 ---
-
-[← All Flagship Providers](README.md) · [🔎 Scrapers, AI Search, OCR & MCP](../categories/05-scrapers-search-and-mcp.md) · [🏠 Home](../README.md)
+[← All Flagships](README.md) · [🔎 Parsing, Web Scraping, SERP, OCR & Proxies](../departments/02-parsing-scraping-search/README.md) · [🏠 Home](../README.md)

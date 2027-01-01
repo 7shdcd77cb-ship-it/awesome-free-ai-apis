@@ -1,6 +1,6 @@
 # CodeRabbit (OSS & Free Tier)
 
-**Category:** [💻 Coding Agents, CLIs & AI IDEs](../categories/02-coding-agents-and-ides.md) &nbsp;·&nbsp; **Tier:** 🟢 Permanent &nbsp;·&nbsp; **Sign-up:** 🔑 OAuth &nbsp;·&nbsp; **Last verified:** `2027-01-01`
+**Department:** [💻 Coding Agents, CLIs & AI IDEs](../departments/03-coding-agents-ide/README.md) &nbsp;·&nbsp; **Tier:** 🟢 Permanent &nbsp;·&nbsp; **Sign-up:** 🔑 OAuth &nbsp;·&nbsp; **Last verified:** `2027-01-01`
 
 ## Overview
 
@@ -17,5 +17,4 @@
 > **Honest caveat:** Private repo automated PR reviews require Pro after 14-day trial.
 
 ---
-
-[← All Flagship Providers](README.md) · [💻 Coding Agents, CLIs & AI IDEs](../categories/02-coding-agents-and-ides.md) · [🏠 Home](../README.md)
+[← All Flagships](README.md) · [💻 Coding Agents, CLIs & AI IDEs](../departments/03-coding-agents-ide/README.md) · [🏠 Home](../README.md)

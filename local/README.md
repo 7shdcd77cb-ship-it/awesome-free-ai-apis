@@ -28,4 +28,4 @@ curl http://localhost:11434/v1/chat/completions \
 
 ## 2. Self-Hosted Multi-Provider Gateways, Key Vaults & Monitors (50 Verified OSS Repos)
 
-Want to pool 10+ free keys behind one unified OpenAI/Anthropic proxy with budgets, failover, and uptime monitoring? Browse all **50 curated open-source routers, gateways, key vaults, and status pages** in [`categories/14-oss-routers-and-local.md`](../categories/14-oss-routers-and-local.md) (including `LiteLLM`, `APIPark`, `Respan Gateway`, `GoModel`, `Mozilla Otari`, `OneCLI`, `OpenStatus`, `Kener`, `Tianji`, and more).
+Want to pool 10+ free keys behind one unified OpenAI/Anthropic proxy with budgets, failover, stealth scrapers, and uptime monitoring? Browse all curated open-source routers, gateways, scrapers, key vaults, and status pages in [`departments/09-local-and-selfhosted-oss/`](../departments/09-local-and-selfhosted-oss/README.md).

@@ -1,6 +1,6 @@
 # Epochal (Open Source Grant)
 
-**Category:** [🏛️ Startup, OSS & Research Grants ($1K–$150K)](../categories/04-startup-and-cloud-grants.md) &nbsp;·&nbsp; **Tier:** 🏛️ Grant &nbsp;·&nbsp; **Sign-up:** 📝 Apply &nbsp;·&nbsp; **Last verified:** `2027-01-01`
+**Department:** [🏛️ No-Card Credit Bundles, Startup & OSS Grants](../departments/06-cloud-credits-and-grants/README.md) &nbsp;·&nbsp; **Tier:** 🏛️ Grant &nbsp;·&nbsp; **Sign-up:** 📝 Apply &nbsp;·&nbsp; **Last verified:** `2027-01-01`
 
 ## Overview
 
@@ -17,5 +17,4 @@
 > **Honest caveat:** Requires an active public open-source repository for the $1,000 grant.
 
 ---
-
-[← All Flagship Providers](README.md) · [🏛️ Startup, OSS & Research Grants ($1K–$150K)](../categories/04-startup-and-cloud-grants.md) · [🏠 Home](../README.md)
+[← All Flagships](README.md) · [🏛️ No-Card Credit Bundles, Startup & OSS Grants](../departments/06-cloud-credits-and-grants/README.md) · [🏠 Home](../README.md)

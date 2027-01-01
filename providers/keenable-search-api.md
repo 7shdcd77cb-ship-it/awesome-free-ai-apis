@@ -1,6 +1,6 @@
 # Keenable Search API
 
-**Category:** [🔎 Scrapers, AI Search, OCR & MCP](../categories/05-scrapers-search-and-mcp.md) &nbsp;·&nbsp; **Tier:** 🔁 Renewable &nbsp;·&nbsp; **Sign-up:** ✉️ Email &nbsp;·&nbsp; **Last verified:** `2027-01-01`
+**Department:** [🔎 Parsing, Web Scraping, SERP, OCR & Proxies](../departments/02-parsing-scraping-search/README.md) &nbsp;·&nbsp; **Tier:** 🔁 Renewable &nbsp;·&nbsp; **Sign-up:** ✉️ Email &nbsp;·&nbsp; **Last verified:** `2027-01-01`
 
 ## Overview
 
@@ -11,12 +11,11 @@
 - **Credit card required:** No
 - **OpenAI-compatible API:** —
 - **Native Anthropic API:** —
-- **OpenAI Base URL:** `https://api.keenable.ai/v1`
+- **API Base URL:** `https://api.keenable.ai/v1`
 - **Verified sample models:** `web-search-v1`, `url-fetch`
 
 > [!NOTE]
 > **Honest caveat:** Built specifically for AI-agent search & retrieval.
 
 ---
-
-[← All Flagship Providers](README.md) · [🔎 Scrapers, AI Search, OCR & MCP](../categories/05-scrapers-search-and-mcp.md) · [🏠 Home](../README.md)
+[← All Flagships](README.md) · [🔎 Parsing, Web Scraping, SERP, OCR & Proxies](../departments/02-parsing-scraping-search/README.md) · [🏠 Home](../README.md)

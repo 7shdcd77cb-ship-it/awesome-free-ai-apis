@@ -1,6 +1,6 @@
 # Claude for Open Source (Anthropic)
 
-**Category:** [🏛️ Startup, OSS & Research Grants ($1K–$150K)](../categories/04-startup-and-cloud-grants.md) &nbsp;·&nbsp; **Tier:** 🏛️ Grant &nbsp;·&nbsp; **Sign-up:** 📝 Apply &nbsp;·&nbsp; **Last verified:** `2027-01-01`
+**Department:** [🏛️ No-Card Credit Bundles, Startup & OSS Grants](../departments/06-cloud-credits-and-grants/README.md) &nbsp;·&nbsp; **Tier:** 🏛️ Grant &nbsp;·&nbsp; **Sign-up:** 📝 Apply &nbsp;·&nbsp; **Last verified:** `2027-01-01`
 
 ## Overview
 
@@ -11,7 +11,7 @@
 - **Credit card required:** No
 - **OpenAI-compatible API:** —
 - **Native Anthropic API:** ✅ Yes (Claude Code ready)
-- **OpenAI Base URL:** `https://api.anthropic.com`
+- **API Base URL:** `https://api.anthropic.com`
 - **Anthropic Base URL:** `https://api.anthropic.com`
 - **Verified sample models:** `claude-opus-5-6`, `claude-sonnet-5-6`
 
@@ -28,5 +28,4 @@ claude
 ```
 
 ---
-
-[← All Flagship Providers](README.md) · [🏛️ Startup, OSS & Research Grants ($1K–$150K)](../categories/04-startup-and-cloud-grants.md) · [🏠 Home](../README.md)
+[← All Flagships](README.md) · [🏛️ No-Card Credit Bundles, Startup & OSS Grants](../departments/06-cloud-credits-and-grants/README.md) · [🏠 Home](../README.md)

@@ -57,4 +57,4 @@ export OPENAI_API_KEY="your-free-key"
 - **[GitHub Copilot Free](../providers/github-copilot-free.md)** — built directly into VS Code & JetBrains.
 - **[CodeRabbit](../providers/coderabbit-oss-free-tier.md)** — forever-free PR reviews on public open-source repos.
 
-Browse all **91** coding agents, IDEs, and CLIs in [`categories/02-coding-agents-and-ides.md`](../categories/02-coding-agents-and-ides.md).
+Browse all coding agents, IDEs, and CLIs in [`departments/03-coding-agents-ide/`](../departments/03-coding-agents-ide/README.md).
