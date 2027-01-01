@@ -8,43 +8,43 @@
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2314171f'/%3E%3Cpath d='M9 9h4v14H9zM16 9h5.5c2.2 0 3.5 1.3 3.5 3.3 0 1.6-.9 2.7-2.4 3.1L25.5 23h-4.1l-2.5-6.6H19V23h-3V9zm3 2.8v2.4h2c.8 0 1.2-.4 1.2-1.2s-.4-1.2-1.2-1.2h-2z' fill='%23ffffff'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#f6f6f3;
-  --surface:#ffffff;
-  --surface-2:#f1f2f5;
-  --border:#e4e6ec;
-  --border-strong:#cfd4df;
-  --text:#14171f;
-  --text-2:#4f5666;
-  --text-3:#7b8394;
-  --accent:#2563eb;
-  --accent-hover:#1d4ed8;
-  --accent-soft:rgba(37,99,235,.08);
-  --grid-line:rgba(15,23,42,.042);
-  --shadow:0 12px 32px rgba(15,23,42,.055);
-  --shadow-sm:0 4px 14px rgba(15,23,42,.04);
-  --nav-bg:rgba(255,255,255,.86);
-  --font:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  --surface:#fbfbf9;
+  --surface-2:#eef0f3;
+  --border:rgba(22,24,29,.10);
+  --border-strong:rgba(22,24,29,.18);
+  --text:#16181d;
+  --text-2:#4b525d;
+  --text-3:#646b76;
+  --accent:#2f5bd3;
+  --accent-hover:#2447ad;
+  --accent-soft:rgba(47,91,211,.09);
+  --grid-line:rgba(22,24,29,.042);
+  --shadow:0 12px 32px rgba(22,24,29,.07);
+  --shadow-sm:0 2px 8px rgba(22,24,29,.05);
+  --nav-bg:rgba(251,251,249,.86);
+  --font:'Manrope',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
   --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
 }
 [data-theme="dark"]{
-  --bg:#0b0c0f;
-  --surface:#121418;
-  --surface-2:#171a21;
-  --border:#1f232c;
-  --border-strong:#2d3342;
-  --text:#f1f3f7;
-  --text-2:#9da4b3;
-  --text-3:#687080;
+  --bg:#0e0f11;
+  --surface:#16181d;
+  --surface-2:#1c1f25;
+  --border:rgba(236,238,242,.10);
+  --border-strong:rgba(236,238,242,.18);
+  --text:#eceef2;
+  --text-2:#9aa0ab;
+  --text-3:#7f8794;
   --accent:#3b82f6;
-  --accent-hover:#2563eb;
-  --accent-soft:rgba(59,130,246,.12);
-  --grid-line:rgba(255,255,255,.028);
-  --shadow:0 20px 48px rgba(0,0,0,.45);
-  --shadow-sm:0 6px 18px rgba(0,0,0,.3);
-  --nav-bg:rgba(16,18,23,.86);
+  --accent-hover:#60a5fa;
+  --accent-soft:rgba(59,130,246,.14);
+  --grid-line:rgba(236,238,242,.034);
+  --shadow:0 20px 48px rgba(0,0,0,.48);
+  --shadow-sm:0 4px 14px rgba(0,0,0,.35);
+  --nav-bg:rgba(18,19,22,.84);
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
@@ -209,8 +209,12 @@ section[id],.explorer[id]{scroll-margin-top:88px}
 @media(max-width:640px){.cat-grid{grid-template-columns:1fr}}
 .ccard{background:var(--bg);border:1px solid var(--border);border-radius:11px;padding:13px 15px;display:flex;flex-direction:column;gap:7px;transition:border-color .12s}
 .ccard:hover{border-color:var(--border-strong)}
-.ccard-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
-.ccard-name{font-size:13.5px;font-weight:700;color:var(--text);line-height:1.3}
+.ccard-top{display:flex;align-items:center;justify-content:space-between;gap:9px}
+.ccard-brand{display:flex;align-items:center;gap:9px;min-width:0}
+.logo-sm{width:30px;height:30px;border-radius:8px;background:#fff;border:1px solid var(--border);display:grid;place-items:center;flex-shrink:0;overflow:hidden}
+.logo-sm img{width:20px;height:20px;object-fit:contain;display:block;border-radius:4px}
+.logo-sm span{font-family:var(--mono);font-size:10px;font-weight:700;color:#4b525d}
+.ccard-name{font-size:13.5px;font-weight:700;color:var(--text);line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ccard-desc{font-size:12px;color:var(--text-2);line-height:1.45;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .ccard-tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:auto;padding-top:4px}
 .tag{font-family:var(--mono);font-size:10.5px;padding:2px 6px;border-radius:5px;background:var(--surface);border:1px solid var(--border);color:var(--text-2)}
@@ -525,6 +529,26 @@ let curDept = 'all', curFam = 'all', apiPage = 1, modPage = 1;
 const PAGE_SIZE = 18;
 
 function esc(s){return String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]))}
+function siteLogoHtml(name,url){
+  let host='', ghOwner='';
+  try{
+    const u=new URL(url);
+    host=u.hostname.replace(/^www\./,'');
+    if(host==='github.com'){
+      const parts=u.pathname.split('/').filter(Boolean);
+      if(parts.length>=1&&!['topics','explore','search','marketplace','features'].includes(parts[0]))ghOwner=parts[0];
+    }
+  }catch(_){}
+  const mon=esc(((name||'AI').replace(/[^A-Za-zА-Яа-я0-9 ]/g,' ').trim().split(/\s+/).slice(0,2).map(x=>x[0]).join('')||'AI').toUpperCase());
+  if(ghOwner){
+    const src=`https://github.com/${encodeURIComponent(ghOwner)}.png?size=64`;
+    return `<span class="logo-sm"><img src="${src}" alt="" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span style="display:none">${mon}</span></span>`;
+  }
+  if(!host)return `<span class="logo-sm"><span>${mon}</span></span>`;
+  const fav=`https://www.google.com/s2/favicons?domain=${encodeURIComponent(host)}&sz=64`;
+  const ddg=`https://icons.duckduckgo.com/ip3/${encodeURIComponent(host)}.ico`;
+  return `<span class="logo-sm"><img src="${fav}" data-fb="${ddg}" alt="" loading="lazy" onerror="if(!this.dataset.t){this.dataset.t='1';this.src=this.dataset.fb}else{this.style.display='none';this.nextElementSibling.style.display='inline'}"><span style="display:none">${mon}</span></span>`;
+}
 function toast(m){const el=document.getElementById('toast');el.textContent=m;el.classList.add('show');clearTimeout(window._t);window._t=setTimeout(()=>el.classList.remove('show'),2300)}
 function copyText(t,m){if(navigator.clipboard)navigator.clipboard.writeText(t).then(()=>toast(m||'Скопировано')).catch(()=>{});else toast(m||'Скопировано')}
 
@@ -587,7 +611,7 @@ function renderApis(){
   document.getElementById('apiGrid').innerHTML=slice.map(p=>`
     <div class="ccard">
       <div class="ccard-top">
-        <a class="ccard-name" href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.name)}</a>
+        <div class="ccard-brand">${siteLogoHtml(p.name,p.url)}<a class="ccard-name" href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.name)}</a></div>
         ${p.abuz_score?`<span class="tag tag-accent">${p.abuz_score}</span>`:''}
       </div>
       <div class="ccard-desc">${esc(p.free_offer||'')}</div>
@@ -626,7 +650,7 @@ function renderModels(){
   document.getElementById('modGrid').innerHTML=slice.map(e=>`
     <div class="ccard">
       <div class="ccard-top">
-        <a class="ccard-name" href="${esc(e.url)}" target="_blank" rel="noopener">${esc(e.name)}</a>
+        <div class="ccard-brand">${siteLogoHtml(e.name,e.url)}<a class="ccard-name" href="${esc(e.url)}" target="_blank" rel="noopener">${esc(e.name)}</a></div>
         ${e.abuz_score?`<span class="tag tag-accent">${e.abuz_score}</span>`:''}
       </div>
       <div class="ccard-desc">${esc(e.free_offer||e.limits||'')}</div>
@@ -642,7 +666,7 @@ function renderStaticGrids(){
   const card=it=>`
     <div class="ccard">
       <div class="ccard-top">
-        <a class="ccard-name" href="${esc(it.url)}" target="_blank" rel="noopener">${esc(it.name)}</a>
+        <div class="ccard-brand">${siteLogoHtml(it.name,it.url)}<a class="ccard-name" href="${esc(it.url)}" target="_blank" rel="noopener">${esc(it.name)}</a></div>
         <span class="tag tag-accent">${esc(it.tier)}</span>
       </div>
       <div class="ccard-desc">${esc(it.offer)}</div>
