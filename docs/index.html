@@ -8,7 +8,7 @@
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2314171f'/%3E%3Cpath d='M9 9h4v14H9zM16 9h5.5c2.2 0 3.5 1.3 3.5 3.3 0 1.6-.9 2.7-2.4 3.1L25.5 23h-4.1l-2.5-6.6H19V23h-3V9zm3 2.8v2.4h2c.8 0 1.2-.4 1.2-1.2s-.4-1.2-1.2-1.2h-2z' fill='%23ffffff'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#f6f6f3;
@@ -26,8 +26,8 @@
   --shadow:0 12px 32px rgba(22,24,29,.07);
   --shadow-sm:0 2px 8px rgba(22,24,29,.05);
   --nav-bg:rgba(251,251,249,.86);
-  --font:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
-  --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+  --font:'Onest',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  --mono:'IBM Plex Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
 }
 [data-theme="dark"]{
   --bg:#0e0f11;
@@ -56,8 +56,7 @@ body{
   font-family:var(--font);
   font-size:14px;
   line-height:1.55;
-  letter-spacing:-0.011em;
-  font-feature-settings:"cv02","cv03","cv04","cv11";
+  letter-spacing:-0.005em;
   -webkit-font-smoothing:antialiased;
   text-rendering:optimizeLegibility;
 }
@@ -355,14 +354,14 @@ footer{border-top:1px solid var(--border);padding:28px 0 42px;color:var(--text-3
     <div class="showcase-head">
       <div>
         <div class="sec-h">Встроенный дашборд iishkoRouter v3.6 Pro Studio</div>
-        <div class="sec-p">25 встроенных инструментов + единый Хаб управления на 127.0.0.1:20128 — шрифт Inter, 10 языков, тёмная/светлая тема и подключение за 10 сек.</div>
+        <div class="sec-p">25 встроенных инструментов + единый Хаб управления на 127.0.0.1:20128 — шрифт Onest, 10 языков, тёмная/светлая тема и подключение за 10 сек.</div>
       </div>
       <div class="seg" id="shotTabs">
         <button class="active" onclick="setShot('hub',this)">Все 25 инструментов</button>
         <button onclick="setShot('providers',this)">Провайдеры (312)</button>
         <button onclick="setShot('authprobe',this)">Чекер 6L</button>
         <button onclick="setShot('tokencalc',this)">Токены и $</button>
-        <button onclick="setShot('toollab',this)">Tool-Calls</button>
+        <button onclick="setShot('embeddings',this)">RAG Cosine</button>
         <button onclick="setShot('loadtest',this)">Стресс RPM</button>
         <button onclick="setShot('translator',this)">Транслятор 4x</button>
         <button onclick="setShot('video',this)">Видео HD</button>
@@ -711,7 +710,7 @@ function setShot(key,btn){
     providers:['127.0.0.1:20128/providers','v35_providers.png'],
     authprobe:['127.0.0.1:20128/lab/authprobe','v35_authprobe.png'],
     tokencalc:['127.0.0.1:20128/lab/tokencalc','v36_tokencalc.png'],
-    toollab:['127.0.0.1:20128/lab/toollab','v36_toollab.png'],
+    embeddings:['127.0.0.1:20128/lab/embeddings','v36_embeddings.png'],
     loadtest:['127.0.0.1:20128/lab/loadtest','v36_loadtest.png'],
     translator:['127.0.0.1:20128/lab/translator','v35_translator.png'],
     guardrails:['127.0.0.1:20128/lab/guardrails','v35_guardrails.png'],
