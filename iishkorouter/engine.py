@@ -311,24 +311,44 @@ class IishkoRouterEngine:
                         pass
 
             base_combos = dict(self.presets.get("combos", {}))
-            if "auto/smart" not in base_combos:
-                base_combos["auto/smart"] = {
-                    "strategy": "smart-routing",
-                    "description": "Task-aware routing: tool/code -> API models (cookie lanes excluded), research -> fast/free, raw -> uncensored.",
-                    "token_saver": True,
-                    "terse": False,
-                    "cache": True,
-                    "members": [
-                        {"provider": "groq", "model": "llama-3.3-70b-versatile", "role": "tools"},
-                        {"provider": "cerebras", "model": "qwen-3-32b", "role": "tools"},
-                        {"provider": "openrouter", "model": "deepseek/deepseek-r1:free", "role": "reasoning"},
-                        {"provider": "nvidia-nim", "model": "deepseek-ai/deepseek-r1", "role": "reasoning"},
-                        {"provider": "google-ai-studio", "model": "gemini-2.5-flash", "role": "research"},
-                        {"provider": "qwen-web", "model": "qwen3-235b-a22b", "role": "research"},
-                        {"provider": "vireonix", "model": "auto", "role": "keyless"},
-                        {"provider": "pollinations", "model": "mistral", "role": "keyless"},
-                    ],
-                }
+            base_combos["auto/smart"] = {
+                "strategy": "smart-routing",
+                "description": "Флагманский Smart Routing: код/tools → Claude Opus 5.6 / Sonnet 5.6 / GPT-6.3 Astra / DeepSeek V4.1 Pro, research → Gemini 4 Carbon / Kimi K3.1 Pro.",
+                "token_saver": True,
+                "terse": False,
+                "cache": True,
+                "members": [
+                    {"provider": "anthropic", "model": "claude-opus-5-6", "role": "tools"},
+                    {"provider": "openai", "model": "gpt-6.3-astra", "role": "tools"},
+                    {"provider": "nvidia-nim", "model": "deepseek-ai/deepseek-v4.1-pro", "role": "tools"},
+                    {"provider": "openrouter", "model": "deepseek/deepseek-v4.1-pro:free", "role": "reasoning"},
+                    {"provider": "google-ai-studio", "model": "gemini-4-carbon", "role": "reasoning"},
+                    {"provider": "nvidia-nim", "model": "moonshotai/kimi-k3.1-pro", "role": "reasoning"},
+                    {"provider": "groq", "model": "kimi-k3.2-flash", "role": "tools"},
+                    {"provider": "claude-web", "model": "claude-sonnet-5-6", "role": "research"},
+                    {"provider": "deepseek-web", "model": "deepseek-v4.1-pro", "role": "research"},
+                    {"provider": "vireonix", "model": "claude-sonnet-5-6", "role": "keyless"},
+                    {"provider": "pollinations", "model": "deepseek-v4.1", "role": "keyless"},
+                ],
+            }
+            base_combos["auto/coding"] = {
+                "strategy": "fallback",
+                "description": "Флагманы для кода и Claude Code: Opus 5.6 → Sonnet 5.6 → GPT-6.3 Astra → DeepSeek V4.1 Pro → GLM-5.4 → Kimi K3.1 Pro.",
+                "token_saver": True,
+                "terse": False,
+                "cache": True,
+                "members": [
+                    {"provider": "anthropic", "model": "claude-opus-5-6"},
+                    {"provider": "anthropic", "model": "claude-sonnet-5-6"},
+                    {"provider": "openai", "model": "gpt-6.3-astra"},
+                    {"provider": "nvidia-nim", "model": "deepseek-ai/deepseek-v4.1-pro"},
+                    {"provider": "nvidia-nim", "model": "z-ai/glm-5.4"},
+                    {"provider": "nvidia-nim", "model": "moonshotai/kimi-k3.1-pro"},
+                    {"provider": "openrouter", "model": "deepseek/deepseek-v4.1-flash:free"},
+                    {"provider": "google-ai-studio", "model": "gemini-4-carbon"},
+                    {"provider": "vireonix", "model": "auto"},
+                ],
+            }
             if "auto/abuz" not in base_combos:
                 top_abuz = sorted(
                     [p for p in self.providers.values() if p.get("api_base") and p.get("auth_mode") != "cookie"],
@@ -336,29 +356,28 @@ class IishkoRouterEngine:
                 )[:8]
                 base_combos["auto/abuz"] = {
                     "strategy": "abuz-rank",
-                    "description": "Auto-picks the highest live Abuz Score (0-100) × speed healthy free provider.",
+                    "description": "Автовыбор лучшего живого бесплатного провайдера по Abuz Score × скорость.",
                     "token_saver": True,
                     "terse": False,
                     "cache": True,
                     "members": [{"provider": p["id"], "model": p.get("default_model", "auto")} for p in top_abuz],
                 }
-            if "auto/uncensored" not in base_combos:
-                base_combos["auto/uncensored"] = {
-                    "strategy": "fallback",
-                    "description": "Zero-refusal / abliterated / raw open-weights failover chain (Dolphin Venice :free, Pollinations, Venice, Chutes, Nous Hermes, Mancer, HF).",
-                    "token_saver": True,
-                    "terse": False,
-                    "cache": True,
-                    "members": [
-                        {"provider": "openrouter", "model": "cognitivecomputations/dolphin-mistral-24b-venice-edition:free"},
-                        {"provider": "venice-ai", "model": "venice-uncensored"},
-                        {"provider": "chutes-ai", "model": "NousResearch/Hermes-3-Llama-3.1-70B"},
-                        {"provider": "nous-research", "model": "Hermes-3-Llama-3.1-70B"},
-                        {"provider": "mancer-tech", "model": "mytholite"},
-                        {"provider": "pollinations", "model": "evil"},
-                        {"provider": "pollinations", "model": "mistral"},
-                    ],
-                }
+            base_combos["auto/uncensored"] = {
+                "strategy": "fallback",
+                "description": "Флагманы без цензуры: Venice Uncensored 1.2 → DeepSeek V4.1 Raw → GLM-5.4 Heretic → Hermes 4 405B → Dolphin Venice.",
+                "token_saver": True,
+                "terse": False,
+                "cache": True,
+                "members": [
+                    {"provider": "venice-ai", "model": "venice-uncensored-1.2"},
+                    {"provider": "venice-ai", "model": "deepseek-v4.1-flash-uncensored"},
+                    {"provider": "openrouter", "model": "cognitivecomputations/dolphin-mistral-24b-venice-edition:free"},
+                    {"provider": "chutes-ai", "model": "NousResearch/Hermes-4-405B"},
+                    {"provider": "nous-research", "model": "Hermes-4-405B"},
+                    {"provider": "mancer-tech", "model": "mytholite"},
+                    {"provider": "pollinations", "model": "evil"},
+                ],
+            }
             for cname, cjson in conn.execute("SELECT name, config_json FROM custom_combos"):
                 try:
                     base_combos[cname] = json.loads(cjson)
@@ -858,10 +877,10 @@ class IishkoRouterEngine:
             clean_matched = [{"provider": m["provider"], "model": m["model"]} for m in matched[:8]]
             return req_clean, "abuz-rank", True, False, True, clean_matched, f"model-match={req_clean} ({len(matched)} ready)"
 
-        # 5. Smart client-model intent routing (e.g. Claude Code / Cursor / Codex sending claude-opus-4-6 or gpt-5)
-        if any(k in ml for k in ("opus", "o3", "o1", "r1", "reason")):
-            return self._resolve_targets("auto/abuz" if "auto/abuz" in self.combos else "auto/free", messages, has_tools)
-        if any(k in ml for k in ("claude", "sonnet", "codex", "gpt-5", "gpt-4", "qwen3-coder", "deepseek-v3")):
+        # 5. Smart client-model intent routing (Claude Code / Cursor / Codex sending Opus 5.6, GPT-6.3 Astra, Gemini 4, etc.)
+        if any(k in ml for k in ("opus", "astra", "carbon", "o3", "o1", "r1", "reason", "grok-4.7", "deepseek-v4.1-pro")):
+            return self._resolve_targets("auto/smart" if "auto/smart" in self.combos else "auto/abuz", messages, has_tools)
+        if any(k in ml for k in ("claude", "sonnet", "codex", "gpt-6", "gpt-5", "sol", "kimi-k3", "glm-5", "deepseek-v4")):
             return self._resolve_targets("auto/coding" if "auto/coding" in self.combos else "auto/free", messages, has_tools)
         return self._resolve_targets("auto/free", messages, has_tools)
 

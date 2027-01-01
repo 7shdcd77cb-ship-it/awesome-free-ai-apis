@@ -1,10 +1,10 @@
 <div align="center">
 
-<a href="https://7shdcd77cb-ship-it.github.io/awesome-free-ai-apis/demo.html">
-  <img alt="iishkoRouter v2.0 & Awesome Free AI APIs by иишко (@AlStack): 4,491 live truth-audited free APIs with Abuz Score (0-100)" src="assets/iishkorouter-preview.gif" width="100%">
+<a href="https://7shdcd77cb-ship-it.github.io/awesome-free-ai-apis/">
+  <img alt="iishkoRouter v3.0 & Awesome Free AI APIs by иишко (@AlStack): 4,491 live truth-audited free APIs for 2027 flagship models" src="assets/iishkorouter-preview.gif" width="100%">
 </a>
 
-<sub>▶ <a href="https://7shdcd77cb-ship-it.github.io/awesome-free-ai-apis/demo.html"><b>Watch HD MP4 (iishkoRouter + Catalog, silent)</b></a> &nbsp;·&nbsp; <a href="TOP-FOR-ABUZ.md"><b>🏆 Top for Abuz 2.0</b></a> &nbsp;·&nbsp; <a href="iishkorouter/README.md"><b>⚡ iishkoRouter v2.0</b></a> &nbsp;·&nbsp; <a href="https://t.me/Iishkorouterbot"><b>🤖 @Iishkorouterbot</b></a> &nbsp;·&nbsp; <a href="VERIFICATION.md">Honest Audit</a></sub>
+<sub>▶ <a href="https://7shdcd77cb-ship-it.github.io/awesome-free-ai-apis/"><b>Live Website &amp; HD Demo</b></a> &nbsp;·&nbsp; <a href="https://t.me/iishkoai"><b>✨ @iishkoai (All Free in TG)</b></a> &nbsp;·&nbsp; <a href="iishkorouter/README.md"><b>⚡ iishkoRouter v3.0</b></a> &nbsp;·&nbsp; <a href="TOP-FOR-ABUZ.md"><b>🏆 Top for Abuz 2.0</b></a> &nbsp;·&nbsp; <a href="https://t.me/Iishkorouterbot"><b>🤖 @Iishkorouterbot</b></a></sub>
 
 <br/><br/>
 
@@ -12,7 +12,7 @@
 [![Verified Free](https://img.shields.io/badge/verified_free-4,491-09090B?style=flat-square&labelColor=18181B)](#-9-departments--full-directory)
 [![No Card](https://img.shields.io/badge/no_card-4,414-09090B?style=flat-square&labelColor=18181B)](providers/no-card.md)
 [![Keyless](https://img.shields.io/badge/keyless_$0-1,559-09090B?style=flat-square&labelColor=18181B)](providers/keyless.md)
-[![Top for Abuz 2.0](https://img.shields.io/badge/Abuz_Score-0--100_ranked-09090B?style=flat-square&labelColor=18181B)](TOP-FOR-ABUZ.md)
+[![iishkoRouter v3.0](https://img.shields.io/badge/iishkoRouter-v3.0_(312_providers)-2563EB?style=flat-square&labelColor=09090B)](iishkorouter/README.md)
 [![Photo & Media](https://img.shields.io/badge/photo_%26_media-655-09090B?style=flat-square&labelColor=18181B)](departments/04-multimodal-media/README.md)
 [![Parsing & SERP](https://img.shields.io/badge/parsing_%26_SERP-644-09090B?style=flat-square&labelColor=18181B)](departments/02-parsing-scraping-search/README.md)
 [![Claude Code](https://img.shields.io/badge/Claude_Code-117-09090B?style=flat-square&labelColor=18181B)](providers/anthropic-compatible.md)
@@ -21,19 +21,20 @@
 
 <br/>
 
-[![Live Web Explorer](https://img.shields.io/badge/Live_Search-Web_Explorer-FFFFFF?style=for-the-badge&logo=vercel&logoColor=09090B)](https://7shdcd77cb-ship-it.github.io/awesome-free-ai-apis/)
+[![Free AI Bot @iishkoai](https://img.shields.io/badge/All_Models_Free-@iishkoai-2563EB?style=for-the-badge&logo=telegram&logoColor=white)](https://t.me/iishkoai)
+[![Live Web Explorer](https://img.shields.io/badge/Live_Website-4_491_APIs-FFFFFF?style=for-the-badge&logo=vercel&logoColor=09090B)](https://7shdcd77cb-ship-it.github.io/awesome-free-ai-apis/)
 [![Telegram Bot @Iishkorouterbot](https://img.shields.io/badge/Helper_Bot-@Iishkorouterbot-09090B?style=for-the-badge&logo=telegram&logoColor=white)](https://t.me/Iishkorouterbot)
 [![Telegram @AlStack](https://img.shields.io/badge/Channel-@AlStack_(иишко)-18181B?style=for-the-badge&logo=telegram&logoColor=white)](https://t.me/AlStack)
 [![Русская версия](https://img.shields.io/badge/Русская_версия-README.ru.md-27272A?style=for-the-badge)](README.ru.md)
 
 <br/>
 
+**[✨ @iishkoai (Free Bot)](https://t.me/iishkoai)** &nbsp;·&nbsp;
+**[⚡ iishkoRouter v3.0](iishkorouter/README.md)** &nbsp;·&nbsp;
 **[🏆 Top for Abuz 2.0](TOP-FOR-ABUZ.md)** &nbsp;·&nbsp;
-**[⚡ iishkoRouter v2.5](iishkorouter/README.md)** &nbsp;·&nbsp;
-**[🔌 MCP Server](mcp_server/README.md)** &nbsp;·&nbsp;
 **[🔓 Uncensored Hub](guides/uncensored-free-models.md)** &nbsp;·&nbsp;
-**[🤖 @Iishkorouterbot](https://t.me/Iishkorouterbot)** &nbsp;·&nbsp;
-**[🧠 Live Explorer](https://7shdcd77cb-ship-it.github.io/awesome-free-ai-apis/)** &nbsp;·&nbsp;
+**[🔌 MCP Server](mcp_server/README.md)** &nbsp;·&nbsp;
+**[🧠 Live Website](https://7shdcd77cb-ship-it.github.io/awesome-free-ai-apis/)** &nbsp;·&nbsp;
 **[✅ Honest Audit v2](VERIFICATION.md)**
 
 <sub>⭐ Star this repo if it cuts your API &amp; cloud bills to $0 · Curated &amp; truth-audited daily by <a href="https://t.me/AlStack"><b>иишко (@AlStack)</b></a></sub>
@@ -42,24 +43,25 @@
 
 ---
 
-## ⚡ v2.5: `iishkoRouter`, `MCP Server`, `Work Starter Pack`, `Uncensored Hub` & `@Iishkorouterbot`
+## ⚡ v3.0: `@iishkoai`, `iishkoRouter v3.0` (2027 Flagships), `Uncensored Hub` & `MCP`
 
-The largest **brutally honest, dual-probed** open-source catalog of **`4,491` free AI, Photo/Video Gen, Parsing/SERP, AI Coworker, Uncensored, Sandbox, Dev & Grant APIs** (`4,414` no-card · `1,559` keyless `$0` · `117` native Claude Code) — powered by our own **self-hosted `iishkoRouter` v2.5**, **standalone + built-in MCP Server**, **Truth Audit v2** (`Abuz Score 0–100`), and 24/7 Telegram bot **`@Iishkorouterbot`**.
+The largest **brutally honest, dual-probed** open-source catalog of **`4,491` free AI, Photo/Video Gen, Parsing/SERP, AI Coworker, Uncensored, Sandbox, Dev & Grant APIs** (`4,414` no-card · `1,559` keyless `$0` · `117` native Claude Code) — wired for **2027 frontier flagship models** (`Claude Opus 5.6`, `Sonnet 5.6`, `GPT-6.3 Astra`, `Gemini 4 Carbon`, `DeepSeek V4.1 Pro`, `Kimi K3.1 Pro`, `GLM-5.4`, `Grok 4.7`) via our self-hosted **`iishkoRouter` v3.0** OR instantly free with zero setup in **`@iishkoai`**.
 
 | How you want to use it | Instant command / link |
 |---|---|
+| **✨ Zero Setup: Free Bot [`@iishkoai`](https://t.me/iishkoai)** | **[t.me/iishkoai](https://t.me/iishkoai)** — aggregates all these free API pools automatically inside Telegram: **Claude Opus 5.6, GPT-6.3 Astra, Gemini 4 Carbon, DeepSeek V4.1 Pro, Grok 4.7**, image generation & live web search for **$0** (no keys, no server) |
+| **⚡ Self-Hosted Gateway (`iishkoRouter` v3.0)** | `bash iishkorouter/install.sh` (or `python3 iishkorouter/cli.py start --open`) — **312 pre-wired providers (incl. 24 Web-Cookie lanes)**, **1-click key/cookie auto-detect**, **Task-Aware Smart Routing**, **5-Stage Hierarchical Swarm**, **1-Click CLI Setup** (Claude Code / Codex / OpenCode / Aider), **Token Saver (RTK/Caveman/Ponytail)**, **Gemini `v1beta` + Multimodal**, **Cloudflare/Tailscale Tunnel**, & studio UI on `:20128` ([docs](iishkorouter/README.md)) |
 | **🏆 Top for Abuz 2.0 (S/A-Tier, Zero 403)** | **[`TOP-FOR-ABUZ.md`](TOP-FOR-ABUZ.md)** — ranked leaderboard across all categories using live `Abuz Score (0–100)` with 403/WAF/401 sites strictly excluded |
-| **⚡ Run Self-Hosted Gateway (`iishkoRouter` v2.5)** | `bash iishkorouter/install.sh` (or `python3 iishkorouter/cli.py start --open`) — **275+ pre-wired free providers**, **8 combos** (`auto/abuz`, `auto/coding`, `auto/uncensored`, `auto/keyless`, `cascade`, `fusion`, `swarm`), **Work Starter Pack Builder**, **Token Savers** (`Compactor`, `Terse`, `YAGNI`), **Model Aliases**, **A/B Lab**, **Per-Key Model ACL**, **Native Anthropic SSE + Embeddings**, & Obsidian Control Plane on `:20128` ([docs](iishkorouter/README.md)) |
-| **🔌 Connect Any AI Agent via MCP** | `claude mcp add iishko-abuz -- python3 mcp_server/iishko_mcp.py` — zero-dependency stdio + HTTP MCP exposing **`recommend_stack`**, **`build_starter_pack`**, **`find_abuz`**, **`live_validate_api`**, **`generate_router_config`**, & **`list_hf_spaces`** ([docs](mcp_server/README.md)) |
-| **🔓 Uncensored & Abliterated Models (`$0`)** | **[`guides/uncensored-free-models.md`](guides/uncensored-free-models.md)** + dedicated **Uncensored tab** in `iishkoRouter`, Web Explorer & `@Iishkorouterbot` (`auto/uncensored` + local Ollama abliterated recipes) |
-| **🤖 24/7 Telegram Helper Bot (`@Iishkorouterbot`)** | **[t.me/Iishkorouterbot](https://t.me/Iishkorouterbot)** — personal `/match` stack profiler, `/pack` 5-min signup pack, `/uncensored`, `/alerts` live drop notifications, `/check <url>` live validator & 1-tap router configs |
-| **🖤 Live Web Explorer (Models, Quotas & Abuz Score)** | **[7shdcd77cb-ship-it.github.io/awesome-free-ai-apis](https://7shdcd77cb-ship-it.github.io/awesome-free-ai-apis/)** — filter by `Top for Abuz 2.0`, `🔓 Uncensored / Raw`, `Hide 403/WAF`, compare exact RPM/RPD/credits & export configs |
-| **🤖 Machine-Readable Data** | [`llms.txt`](llms.txt) &nbsp;·&nbsp; [`.mcp.json`](.mcp.json) &nbsp;·&nbsp; [`data/models_index.json`](data/models_index.json) &nbsp;·&nbsp; [`data/catalog.json`](data/catalog.json) &nbsp;·&nbsp; [`iishkorouter/presets.json`](iishkorouter/presets.json) |
+| **🔓 Uncensored & Abliterated Models (`$0`)** | **[`guides/uncensored-free-models.md`](guides/uncensored-free-models.md)** + dedicated **Uncensored tab** (`auto/uncensored`: Venice 1.2, DeepSeek V4.1 Raw, GLM-5.4 Heretic, Dolphin Venice, Hermes 4 405B + Ollama) |
+| **🔌 Connect Any AI Agent via MCP** | `claude mcp add iishko-abuz -- python3 mcp_server/iishko_mcp.py` — stdio + HTTP MCP exposing `recommend_stack`, `build_starter_pack`, `find_abuz`, `live_validate_api`, & `list_hf_spaces` ([docs](mcp_server/README.md)) |
+| **🤖 24/7 Repo Helper Bot (`@Iishkorouterbot`)** | **[t.me/Iishkorouterbot](https://t.me/Iishkorouterbot)** — `/match` stack profiler, `/pack` 3-min signup pack, `/uncensored`, `/alerts` live drops, & `/check <url>` live validator |
+| **🌐 Flagship Web Explorer & Model Index** | **[7shdcd77cb-ship-it.github.io/awesome-free-ai-apis](https://7shdcd77cb-ship-it.github.io/awesome-free-ai-apis/)** — search 4,491 APIs & 1,688 model endpoints with live RPM/RPD limits and Abuz Score |
+| **📦 Machine-Readable Data** | [`llms.txt`](llms.txt) &nbsp;·&nbsp; [`.mcp.json`](.mcp.json) &nbsp;·&nbsp; [`data/models_index.json`](data/models_index.json) &nbsp;·&nbsp; [`data/catalog.json`](data/catalog.json) &nbsp;·&nbsp; [`iishkorouter/presets.json`](iishkorouter/presets.json) |
 
 <details>
-<summary><b>🖥️ Preview: iishkoRouter v2.5 Obsidian Control Plane Dashboard</b></summary>
+<summary><b>🖥️ Preview: iishkoRouter v3.0 Studio Dashboard (Dark &amp; Light Mode)</b></summary>
 
-<img alt="iishkoRouter v2.5 Obsidian Control Plane Dashboard" src="assets/iishkorouter-dashboard.png" width="100%">
+<img alt="iishkoRouter v3.0 Studio Dashboard" src="assets/iishkorouter-dashboard.png" width="100%">
 
 </details>
 

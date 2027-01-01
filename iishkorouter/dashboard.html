@@ -1,754 +1,662 @@
-<!doctype html>
-<html lang="ru" class="dark">
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
 <head>
-<meta charset="utf-8">
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>iishkoRouter — Бесплатный AI-шлюз · @AlStack</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2316181d'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='monospace' font-size='14' font-weight='700' fill='%23eceef2'%3EiR%3C/text%3E%3C/svg%3E">
+<title>iishkoRouter v3.0 — AI-шлюз флагманских моделей</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230c0d10'/%3E%3Crect x='2' y='2' width='28' height='28' rx='6' fill='none' stroke='%233b82f6' stroke-width='1.5'/%3E%3Cpath d='M10 10h4v12h-4zM17 10h5c2 0 3 1.2 3 3s-1 3-3 3h-1.5l3.5 6h-4l-3-5.5V22h-3V10zm3 2.5v2h1.5c.7 0 1-.4 1-1s-.3-1-1-1H20z' fill='%23f3f4f6'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#f6f6f3;
-  --sidebar:#fbfbf9;
-  --surface:#ffffff;
-  --surface-2:#eef0f3;
-  --surface-3:#e3e6ec;
-  --line:rgba(22,24,29,0.10);
-  --line-soft:rgba(22,24,29,0.06);
-  --ink:#16181d;
-  --muted:#525965;
-  --subtle:#6d7582;
-  --accent:#2f5bd3;
-  --accent-hover:#2549b3;
-  --accent-ink:#ffffff;
-  --accent-soft:rgba(47,91,211,0.10);
-  --warn:#9a6700;
-  --warn-soft:rgba(154,103,0,0.10);
-  --danger:#c23b32;
-  --danger-soft:rgba(194,59,50,0.10);
-  --shadow-sm:0 1px 2px rgba(22,24,29,0.05);
-  --shadow-md:0 6px 20px rgba(22,24,29,0.08);
-  --r-sm:8px;
-  --r-md:12px;
-  --r-lg:16px;
-  --font:'Manrope','Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;
+  --bg:#0b0c0f;
+  --rail:#090a0d;
+  --surface:#121418;
+  --surface-2:#171a21;
+  --surface-hover:#1b1f28;
+  --border:#1f232c;
+  --border-strong:#2c3240;
+  --text:#f1f3f7;
+  --text-2:#9ca3b0;
+  --text-3:#646c7a;
+  --accent:#3b82f6;
+  --accent-hover:#2563eb;
+  --accent-soft:rgba(59,130,246,.12);
+  --accent-border:rgba(59,130,246,.32);
+  --ok:#3b82f6;
+  --warn:#d97706;
+  --warn-soft:rgba(217,119,6,.13);
+  --err:#ef4444;
+  --err-soft:rgba(239,68,68,.12);
+  --grid-line:rgba(255,255,255,.024);
+  --radius:10px;
+  --font:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
   --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
 }
-html.dark{
-  color-scheme:dark;
-  --bg:#0e0f11;
-  --sidebar:#121316;
-  --surface:#16181d;
-  --surface-2:#1c1f25;
-  --surface-3:#242831;
-  --line:rgba(236,238,242,0.09);
-  --line-soft:rgba(236,238,242,0.05);
-  --ink:#eceef2;
-  --muted:#9aa0ab;
-  --subtle:#78808d;
-  --accent:#3b82f6;
-  --accent-hover:#5b97f8;
-  --accent-ink:#0b0d11;
-  --accent-soft:rgba(59,130,246,0.14);
-  --warn:#d9a043;
-  --warn-soft:rgba(217,160,67,0.13);
-  --danger:#e06c65;
-  --danger-soft:rgba(224,108,101,0.13);
-  --shadow-sm:0 1px 2px rgba(0,0,0,0.28);
-  --shadow-md:0 12px 32px rgba(0,0,0,0.42);
+[data-theme="light"]{
+  --bg:#f6f6f3;
+  --rail:#ffffff;
+  --surface:#ffffff;
+  --surface-2:#f2f3f5;
+  --surface-hover:#eaecef;
+  --border:#e4e6ec;
+  --border-strong:#cfd4df;
+  --text:#14171f;
+  --text-2:#525969;
+  --text-3:#7f8799;
+  --accent:#2563eb;
+  --accent-hover:#1d4ed8;
+  --accent-soft:rgba(37,99,235,.09);
+  --accent-border:rgba(37,99,235,.28);
+  --ok:#2563eb;
+  --warn:#b45309;
+  --warn-soft:rgba(180,83,9,.1);
+  --err:#dc2626;
+  --err-soft:rgba(220,38,38,.09);
+  --grid-line:rgba(15,23,42,.04);
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{height:100%;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased}
+html,body{height:100%;background:var(--bg);color:var(--text);font-family:var(--font);font-size:13px;line-height:1.45;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font-family:inherit;font-size:inherit;color:inherit}
 a{color:inherit;text-decoration:none}
-button,input,select,textarea{font:inherit;color:inherit}
-button{cursor:pointer}
-::-webkit-scrollbar{width:6px;height:6px}
-::-webkit-scrollbar-thumb{background:var(--surface-3);border-radius:99px}
 
-/* Shell */
-.app{display:grid;grid-template-columns:232px 1fr;min-height:100vh}
-.side{background:var(--sidebar);border-right:1px solid var(--line);padding:18px 14px;display:flex;flex-direction:column;gap:16px;position:sticky;top:0;height:100vh}
-.brand{display:flex;align-items:center;gap:10px;padding:6px 8px}
-.mark{width:32px;height:32px;border-radius:9px;background:var(--surface-2);border:1px solid var(--line);display:grid;place-items:center;font-family:var(--mono);font-weight:600;font-size:13px;color:var(--ink)}
-.brand-name{font-size:15px;font-weight:700;letter-spacing:-0.02em}
-.brand-sub{font-size:11.5px;color:var(--subtle)}
+.app{display:grid;grid-template-columns:224px minmax(0,1fr);height:100vh;overflow:hidden}
 
-.nav{display:flex;flex-direction:column;gap:3px;flex:1}
-.nav button{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;padding:9px 11px;border-radius:var(--r-sm);border:1px solid transparent;background:transparent;color:var(--muted);font-size:13.5px;font-weight:500;text-align:left;transition:background .15s,color .15s}
-.nav button:hover{background:var(--surface-2);color:var(--ink)}
-.nav button.on{background:var(--surface-2);border-color:var(--line);color:var(--ink);font-weight:600}
-.nav-l{display:flex;align-items:center;gap:9px;min-width:0}
-.nav-ic{width:16px;height:16px;opacity:.75;flex-shrink:0}
-.nav button.on .nav-ic{opacity:1;color:var(--accent)}
-.nav-cnt{font-family:var(--mono);font-size:11px;color:var(--subtle);padding:1px 6px;border-radius:99px;background:var(--surface-3)}
+/* Sidebar */
+.rail{background:var(--rail);border-right:1px solid var(--border);display:flex;flex-direction:column;min-height:0;user-select:none}
+.rail-top{padding:14px 16px 12px;display:flex;flex-direction:column;gap:12px}
+.dots{display:flex;gap:6px;align-items:center}
+.dots i{width:9px;height:9px;border-radius:50%;display:block;background:var(--border-strong)}
+.brand{display:flex;align-items:center;gap:10px}
+.brand-mark{width:28px;height:28px;border-radius:7px;background:var(--surface-2);border:1px solid var(--border-strong);display:grid;place-items:center;font-family:var(--mono);font-weight:600;font-size:11px;letter-spacing:-.03em;color:var(--text);flex-shrink:0}
+.brand-txt{display:flex;flex-direction:column;min-width:0}
+.brand-name{font-size:13.5px;font-weight:600;letter-spacing:-.015em;color:var(--text)}
+.brand-ver{font-family:var(--mono);font-size:10.5px;color:var(--text-3)}
 
-.side-foot{border-top:1px solid var(--line-soft);padding-top:12px;display:flex;flex-direction:column;gap:8px}
-.ep-pill{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:8px 10px;border-radius:var(--r-sm);background:var(--surface);border:1px solid var(--line);font-family:var(--mono);font-size:11.5px;color:var(--muted)}
-.dot{width:7px;height:7px;border-radius:99px;background:var(--accent);flex-shrink:0}
-.side-links{display:flex;gap:12px;padding:0 4px;font-size:12px;color:var(--subtle)}
-.side-links a:hover{color:var(--ink)}
+.nav-wrap{flex:1;overflow-y:auto;padding:4px 10px 12px}
+.nav-sec{font-size:10px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--text-3);padding:14px 10px 6px}
+.nav-item{width:100%;display:flex;align-items:center;gap:9px;padding:8px 10px;margin-bottom:2px;border-radius:8px;border:1px solid transparent;background:transparent;color:var(--text-2);font-size:12.5px;font-weight:500;cursor:pointer;text-align:left;position:relative;transition:background .12s,color .12s}
+.nav-item:hover{background:var(--surface);color:var(--text)}
+.nav-item.active{background:var(--surface);border-color:var(--border);color:var(--text)}
+.nav-item.active::before{content:"";position:absolute;left:-1px;top:6px;bottom:6px;width:2px;border-radius:2px;background:var(--accent)}
+.nav-item svg{width:15px;height:15px;flex-shrink:0;opacity:.78}
+.nav-item.active svg{opacity:1;color:var(--accent)}
+.nav-count{margin-left:auto;font-family:var(--mono);font-size:10.5px;color:var(--text-3)}
+
+.rail-foot{padding:10px 12px 12px;border-top:1px solid var(--border);display:flex;flex-direction:column;gap:8px}
+.sys-label{font-size:10px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--text-3);padding:0 2px}
+.sys-pill{display:flex;align-items:center;gap:7px;padding:6px 9px;border-radius:8px;background:var(--surface);border:1px solid var(--border);font-family:var(--mono);font-size:11px;color:var(--text-2)}
+.dot-live{width:6px;height:6px;border-radius:50%;background:var(--accent);flex-shrink:0}
+.sys-card{padding:8px 10px;border-radius:8px;background:var(--surface);border:1px solid var(--border);display:flex;flex-direction:column;gap:3px}
+.sys-card-top{display:flex;align-items:center;justify-content:space-between;font-size:10.5px;color:var(--text-3);text-transform:uppercase;letter-spacing:.04em}
+.sys-card-val{font-family:var(--mono);font-size:12px;color:var(--text);font-weight:500}
+.bot-link{display:flex;align-items:center;justify-content:space-between;padding:7px 10px;border-radius:8px;background:var(--surface);border:1px solid var(--border);font-size:11.5px;color:var(--text-2);transition:border-color .12s,color .12s}
+.bot-link:hover{border-color:var(--border-strong);color:var(--text)}
+.bot-link b{color:var(--text);font-weight:600}
 
 /* Main area */
-.main{display:flex;flex-direction:column;min-width:0}
-.topbar{height:60px;padding:0 28px;border-bottom:1px solid var(--line);background:var(--bg);display:flex;align-items:center;justify-content:space-between;gap:16px;position:sticky;top:0;z-index:20}
-.tb-left{display:flex;align-items:center;gap:12px;min-width:0}
-.tb-title{font-size:16px;font-weight:700;letter-spacing:-0.015em}
-.tb-desc{font-size:12.5px;color:var(--subtle);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.tb-right{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.main{display:flex;flex-direction:column;min-width:0;min-height:0;background-color:var(--bg);background-image:linear-gradient(var(--grid-line) 1px,transparent 1px),linear-gradient(90deg,var(--grid-line) 1px,transparent 1px);background-size:28px 28px}
+.topbar{height:58px;padding:0 24px;border-bottom:1px solid var(--border);background:color-mix(in srgb,var(--rail) 86%,transparent);backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:space-between;gap:16px;flex-shrink:0}
+.top-left{display:flex;align-items:center;gap:11px;min-width:0}
+.top-ico{width:28px;height:28px;border-radius:7px;background:var(--accent-soft);border:1px solid var(--accent-border);color:var(--accent);display:grid;place-items:center;flex-shrink:0}
+.top-ico svg{width:15px;height:15px}
+.top-title{font-size:15px;font-weight:600;letter-spacing:-.02em;color:var(--text);line-height:1.2}
+.top-sub{font-size:11.5px;color:var(--text-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
-.wrap{padding:24px 28px 44px;max-width:1180px;width:100%;margin:0 auto}
-.page{display:none;flex-direction:column;gap:18px}
-.page.on{display:flex}
+.top-right{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.cmd-trigger{display:flex;align-items:center;gap:8px;height:32px;padding:0 10px;border-radius:8px;background:var(--surface);border:1px solid var(--border);color:var(--text-2);cursor:pointer;font-size:12px;transition:border-color .12s,color .12s}
+.cmd-trigger:hover{border-color:var(--border-strong);color:var(--text)}
+.kbd{font-family:var(--mono);font-size:10px;padding:1px 5px;border-radius:4px;background:var(--surface-2);border:1px solid var(--border);color:var(--text-3)}
+.ico-btn{width:32px;height:32px;border-radius:8px;background:var(--surface);border:1px solid var(--border);color:var(--text-2);display:grid;place-items:center;cursor:pointer;transition:border-color .12s,color .12s}
+.ico-btn:hover{border-color:var(--border-strong);color:var(--text)}
+.ico-btn svg{width:15px;height:15px}
 
-/* Buttons & Inputs */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:8px 13px;border-radius:var(--r-sm);border:1px solid var(--line);background:var(--surface-2);color:var(--ink);font-size:13px;font-weight:500;white-space:nowrap;transition:background .15s,border-color .15s}
-.btn:hover{background:var(--surface-3);border-color:rgba(236,238,242,0.18)}
-.btn.primary{background:var(--accent);border-color:transparent;color:var(--accent-ink);font-weight:600}
-.btn.primary:hover{background:var(--accent-hover)}
-.btn.ghost{background:transparent;border-color:transparent;color:var(--muted)}
-.btn.ghost:hover{background:var(--surface-2);color:var(--ink)}
-.btn.danger{background:var(--danger-soft);border-color:transparent;color:var(--danger)}
-.btn.sm{padding:6px 10px;font-size:12.5px}
-.btn.xs{padding:4px 8px;font-size:12px}
+/* Buttons — strictly ONE cobalt primary per screen */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:32px;padding:0 13px;border-radius:8px;font-size:12px;font-weight:500;cursor:pointer;border:1px solid var(--border);background:var(--surface);color:var(--text);white-space:nowrap;transition:background .12s,border-color .12s,color .12s}
+.btn:hover{background:var(--surface-hover);border-color:var(--border-strong)}
+.btn-primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn-primary:hover{background:var(--accent-hover);border-color:var(--accent-hover)}
+.btn-sm{height:27px;padding:0 10px;font-size:11.5px;border-radius:7px}
+.btn-danger{color:var(--err);border-color:var(--border)}
+.btn-danger:hover{background:var(--err-soft);border-color:var(--err)}
 
-.inp,select,textarea{width:100%;padding:8px 11px;border-radius:var(--r-sm);border:1px solid var(--line);background:var(--surface-2);color:var(--ink);font-size:13px;outline:none;transition:border-color .15s}
-.inp:focus,select:focus,textarea:focus{border-color:var(--accent)}
-.inp::placeholder,textarea::placeholder{color:var(--subtle)}
-.mono{font-family:var(--mono)}
-.tnum{font-variant-numeric:tabular-nums}
+.content{flex:1;overflow-y:auto;padding:22px 24px 36px}
+.view{display:none;max-width:1280px;margin:0 auto}
+.view.active{display:block}
 
-/* Surfaces */
-.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);padding:18px 20px;box-shadow:var(--shadow-sm);min-width:0}
-.card-h{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:14px}
-.card-h>div{min-width:0;flex:1}
-.card-t{font-size:14.5px;font-weight:600;letter-spacing:-0.01em}
-.card-s{font-size:12.5px;color:var(--muted);margin-top:2px}
+/* Structural cards & panels */
+.panel{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px 18px;margin-bottom:16px}
+.panel-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:14px}
+.panel-head > :last-child{flex-shrink:0}
+.panel-title{font-size:13.5px;font-weight:600;color:var(--text);letter-spacing:-.01em}
+.panel-sub{font-size:11.5px;color:var(--text-3);margin-top:2px}
 
-/* KPI Strip */
-.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-.kpi{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);padding:16px 18px}
-.kpi-l{font-size:12px;color:var(--muted);font-weight:500}
-.kpi-v{font-size:24px;font-weight:700;letter-spacing:-0.025em;margin-top:6px;font-variant-numeric:tabular-nums}
-.kpi-s{font-size:12px;color:var(--subtle);margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sec-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:18px 0 10px;flex-wrap:wrap}
+.sec-head:first-child{margin-top:0}
+.sec-title{font-size:13px;font-weight:600;color:var(--text);display:flex;align-items:center;gap:8px}
+.sec-meta{font-family:var(--mono);font-size:11px;color:var(--text-3);font-weight:400}
 
-/* Quick-Connect Strip */
-.quickbar{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);padding:16px 18px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
-.qb-ep{display:flex;align-items:center;gap:10px;min-width:0;flex:1}
-.qb-code{font-family:var(--mono);font-size:13px;padding:7px 12px;border-radius:var(--r-sm);background:var(--surface-2);border:1px solid var(--line);color:var(--ink)}
-.qb-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+/* Search & filter toolbar */
+.toolbar{display:flex;align-items:center;gap:10px;margin-bottom:16px;flex-wrap:wrap}
+.search-box{flex:1;min-width:220px;position:relative}
+.search-box svg{position:absolute;left:11px;top:50%;transform:translateY(-50%);width:14px;height:14px;color:var(--text-3);pointer-events:none}
+.input,.select,.textarea{width:100%;background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:7px 11px;color:var(--text);outline:none;transition:border-color .12s}
+.search-box .input{padding-left:32px;height:34px}
+.select{width:auto;min-width:165px;height:34px;cursor:pointer}
+.input:focus,.select:focus,.textarea:focus{border-color:var(--accent)}
+.textarea{min-height:84px;resize:vertical;font-family:var(--mono);font-size:12px}
 
-/* Smart 1-Click Add Bar */
-.smartbar{display:flex;gap:8px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);padding:10px 12px}
-.smartbar .inp{border:none;background:transparent;padding:6px 8px;font-size:13.5px}
-.smartbar .inp:focus{border:none}
+/* 4-column sleek provider tiles */
+.tile-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.tile-grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.tile-grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(max-width:1180px){.tile-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:900px){.app{grid-template-columns:1fr}.rail{display:none}.tile-grid,.tile-grid-3,.tile-grid-2{grid-template-columns:1fr}}
 
-/* Tabs / Pills */
-.pills{display:flex;gap:6px;flex-wrap:wrap}
-.pill{padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--muted);font-size:12.5px;font-weight:500;transition:all .15s}
-.pill:hover{color:var(--ink);background:var(--surface-2)}
-.pill.on{background:var(--accent-soft);border-color:rgba(59,130,246,0.35);color:var(--accent);font-weight:600}
+.ptile{background:var(--surface);border:1px solid var(--border);border-radius:9px;padding:11px 13px;display:flex;align-items:center;gap:11px;cursor:pointer;transition:border-color .12s,background .12s;min-width:0;text-align:left}
+.ptile:hover{border-color:var(--border-strong);background:var(--surface-hover)}
+.ptile.connected{border-color:var(--border-strong)}
+.mono-ico{width:30px;height:30px;border-radius:7px;background:var(--surface-2);border:1px solid var(--border);display:grid;place-items:center;font-family:var(--mono);font-size:10.5px;font-weight:600;color:var(--text-2);flex-shrink:0;letter-spacing:-.03em}
+.ptile.connected .mono-ico{background:var(--accent-soft);border-color:var(--accent-border);color:var(--accent)}
+.ptile-body{flex:1;min-width:0}
+.ptile-name{font-size:12.5px;font-weight:600;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ptile-sub{font-size:11px;color:var(--text-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px;display:flex;align-items:center;gap:5px}
+.sdot{width:6px;height:6px;border-radius:50%;display:inline-block;flex-shrink:0;background:var(--text-3)}
+.sdot.on{background:var(--accent)}
+.sdot.warn{background:var(--warn)}
+.sdot.err{background:var(--err)}
+.ptile-right{display:flex;align-items:center;gap:6px;flex-shrink:0}
+.pill-mini{font-family:var(--mono);font-size:10px;padding:2px 6px;border-radius:5px;background:var(--surface-2);border:1px solid var(--border);color:var(--text-2)}
 
-.subtabs{display:flex;gap:4px;border-bottom:1px solid var(--line);padding-bottom:8px;flex-wrap:wrap}
-.subtab{padding:7px 13px;border-radius:var(--r-sm);border:none;background:transparent;color:var(--muted);font-size:13px;font-weight:500}
-.subtab:hover{background:var(--surface-2);color:var(--ink)}
-.subtab.on{background:var(--surface-2);color:var(--ink);font-weight:600}
+/* Quiet switch */
+.sw{position:relative;width:30px;height:17px;border-radius:999px;background:var(--surface-2);border:1px solid var(--border-strong);cursor:pointer;flex-shrink:0;transition:background .15s,border-color .15s}
+.sw::after{content:"";position:absolute;top:2px;left:2px;width:11px;height:11px;border-radius:50%;background:var(--text-2);transition:transform .15s,background .15s}
+.sw.on{background:var(--accent);border-color:var(--accent)}
+.sw.on::after{transform:translateX(13px);background:#fff}
 
-/* Tags */
-.tag{display:inline-flex;align-items:center;gap:5px;padding:2px 8px;border-radius:999px;font-size:11.5px;font-weight:500;background:var(--surface-2);color:var(--muted);border:1px solid var(--line-soft);white-space:nowrap}
-.tag.blue{background:var(--accent-soft);color:var(--accent);border-color:transparent}
-.tag.warn{background:var(--warn-soft);color:var(--warn);border-color:transparent}
-.tag.danger{background:var(--danger-soft);color:var(--danger);border-color:transparent}
+/* Segmented pills */
+.seg{display:inline-flex;background:var(--rail);border:1px solid var(--border);border-radius:8px;padding:2px;gap:2px}
+.seg button{border:0;background:transparent;color:var(--text-2);padding:5px 11px;border-radius:6px;font-size:11.5px;font-weight:500;cursor:pointer;transition:background .12s,color .12s}
+.seg button.active{background:var(--accent);color:#fff}
+.seg button:not(.active):hover{color:var(--text)}
 
-/* Clean Rows List */
-.rows{display:flex;flex-direction:column}
-.row{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:13px 2px;border-bottom:1px solid var(--line-soft)}
-.row:last-child{border-bottom:none}
-.row-main{min-width:0;flex:1}
-.row-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.row-name{font-size:14px;font-weight:600;color:var(--ink)}
-.row-sub{font-size:12.5px;color:var(--muted);margin-top:3px}
-.row-right{display:flex;align-items:center;gap:8px;flex-shrink:0}
-.inline-key{width:210px;padding:6px 9px;font-family:var(--mono);font-size:12px}
+/* Quiet sub-tabs */
+.subtabs{display:flex;gap:4px;border-bottom:1px solid var(--border);margin-bottom:16px;overflow-x:auto}
+.subtab{padding:8px 13px;background:transparent;border:0;border-bottom:2px solid transparent;color:var(--text-2);font-size:12.5px;font-weight:500;cursor:pointer;white-space:nowrap}
+.subtab:hover{color:var(--text)}
+.subtab.active{color:var(--text);border-bottom-color:var(--accent)}
 
-/* Table */
+/* Endpoint strip */
+.ep-strip{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:14px;margin-bottom:16px}
+@media(max-width:980px){.ep-strip{grid-template-columns:1fr}}
+.ep-row{display:flex;align-items:center;gap:8px;background:var(--rail);border:1px solid var(--border);border-radius:8px;padding:7px 10px;margin-top:8px}
+.ep-url{font-family:var(--mono);font-size:12px;color:var(--text);flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.stat-inline{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:10px}
+.stat-cell{padding:9px 11px;border-radius:8px;background:var(--rail);border:1px solid var(--border)}
+.stat-k{font-size:10.5px;color:var(--text-3)}
+.stat-v{font-family:var(--mono);font-size:15px;font-weight:600;color:var(--text);margin-top:3px}
+
+/* SVG Usage Trend Chart */
+.chart-wrap{width:100%;height:190px;position:relative}
+.chart-wrap svg{width:100%;height:100%;display:block}
+.chart-foot{display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-family:var(--mono);font-size:10.5px;color:var(--text-3)}
+
+/* Clean monochrome data table */
 .tbl-wrap{overflow-x:auto}
-table{width:100%;border-collapse:collapse;font-size:13px}
-th{text-align:left;padding:9px 10px;font-size:11.5px;font-weight:600;color:var(--subtle);border-bottom:1px solid var(--line);white-space:nowrap}
-td{padding:10px;border-bottom:1px solid var(--line-soft);vertical-align:middle}
-tr:last-child td{border-bottom:none}
-tr:hover td{background:var(--surface-2)}
+table.tbl{width:100%;border-collapse:collapse;font-size:12px}
+table.tbl th{text-align:left;padding:8px 10px;font-size:10px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--text-3);border-bottom:1px solid var(--border);white-space:nowrap}
+table.tbl td{padding:9px 10px;border-bottom:1px solid var(--border);color:var(--text-2);white-space:nowrap}
+table.tbl tr:last-child td{border-bottom:0}
+table.tbl tr:hover td{background:var(--surface-hover)}
+.mono{font-family:var(--mono);font-size:11.5px}
+.td-strong{color:var(--text);font-weight:500}
+.td-accent{color:var(--accent);font-family:var(--mono);font-size:11.5px}
 
-/* Grids */
-.g2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
-.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.g2>*,.g3>*{min-width:0}
+/* Code snippet block */
+.codebox{background:var(--rail);border:1px solid var(--border);border-radius:8px;padding:10px 12px;font-family:var(--mono);font-size:11.5px;color:var(--text-2);overflow-x:auto;white-space:pre;line-height:1.55}
 
-/* Code block */
-.codebox{position:relative;background:var(--surface-2);border:1px solid var(--line);border-radius:var(--r-sm);padding:12px 14px;font-family:var(--mono);font-size:12px;color:var(--ink);overflow-x:auto;white-space:pre;line-height:1.55}
+/* @iishkoai quiet spotlight bar */
+.tg-strip{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 15px;border-radius:9px;background:var(--surface);border:1px solid var(--border);margin-bottom:16px;flex-wrap:wrap}
+.tg-strip-txt{font-size:12.5px;color:var(--text-2);line-height:1.45}
+.tg-strip-txt b{color:var(--text);font-weight:600}
 
-/* Progress bar */
-.pbar{height:5px;border-radius:99px;background:var(--surface-3);overflow:hidden;margin-top:8px}
-.pbar>i{display:block;height:100%;background:var(--accent);border-radius:99px;transition:width .25s}
+/* Pack step row */
+.step-row{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:12px;align-items:center;padding:11px 13px;border:1px solid var(--border);border-radius:9px;background:var(--surface);margin-bottom:8px}
+.step-num{width:24px;height:24px;border-radius:6px;background:var(--surface-2);border:1px solid var(--border);display:grid;place-items:center;font-family:var(--mono);font-size:11px;color:var(--text-2)}
+.step-row.ready .step-num{background:var(--accent-soft);border-color:var(--accent-border);color:var(--accent)}
 
-/* Toggle Switch */
-.sw-row{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:11px 0;border-bottom:1px solid var(--line-soft)}
-.sw-row:last-child{border-bottom:none}
-.sw{position:relative;width:38px;height:22px;flex-shrink:0}
-.sw input{opacity:0;width:0;height:0}
-.sw span{position:absolute;inset:0;border-radius:99px;background:var(--surface-3);border:1px solid var(--line);transition:.18s}
-.sw span:before{content:"";position:absolute;width:16px;height:16px;left:2px;top:2px;border-radius:99px;background:var(--muted);transition:.18s}
-.sw input:checked+span{background:var(--accent);border-color:transparent}
-.sw input:checked+span:before{transform:translateX(16px);background:var(--accent-ink)}
+/* CLI / Setting list row */
+.list-row{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:11px 0;border-bottom:1px solid var(--border)}
+.list-row:last-child{border-bottom:0;padding-bottom:0}
+.list-row:first-child{padding-top:0}
+.lr-main{min-width:0}
+.lr-title{font-size:12.5px;font-weight:600;color:var(--text);display:flex;align-items:center;gap:8px}
+.lr-sub{font-size:11.5px;color:var(--text-3);margin-top:2px}
+.lr-act{display:flex;align-items:center;gap:6px;flex-shrink:0}
 
-/* Swarm stages timeline */
-.stages{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
-.stage{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:6px;font-family:var(--mono);font-size:11px;background:var(--surface-2);border:1px solid var(--line)}
-
-/* Modal */
-.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,0.58);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;padding:20px;z-index:50}
+/* Modal & Command Palette */
+.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.62);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;z-index:80;padding:16px}
 .modal-bg.open{display:flex}
-.modal{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);width:100%;max-width:560px;padding:22px 24px;box-shadow:var(--shadow-md);display:flex;flex-direction:column;gap:14px;max-height:90vh;overflow-y:auto}
-.modal-h{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.modal-t{font-size:16px;font-weight:700}
+.modal{width:100%;max-width:540px;background:var(--surface);border:1px solid var(--border-strong);border-radius:12px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+.modal-head{padding:14px 18px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:10px}
+.modal-title{font-size:14px;font-weight:600;color:var(--text)}
+.modal-body{padding:16px 18px;max-height:72vh;overflow-y:auto}
+.modal-foot{padding:12px 18px;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:flex-end;gap:8px}
+.field{margin-bottom:12px}
+.field label{display:block;font-size:11.5px;color:var(--text-2);margin-bottom:5px;font-weight:500}
+.hint{font-size:11px;color:var(--text-3);margin-top:5px}
 
-/* Toast */
-.toast{position:fixed;right:22px;bottom:22px;background:var(--surface);border:1px solid var(--line);color:var(--ink);padding:10px 15px;border-radius:var(--r-sm);font-size:13px;font-weight:500;box-shadow:var(--shadow-md);opacity:0;transform:translateY(8px);pointer-events:none;transition:all .2s;z-index:80;max-width:380px}
+.cmd-item{display:flex;align-items:center;justify-content:space-between;padding:8px 10px;border-radius:7px;cursor:pointer;color:var(--text-2);font-size:12.5px}
+.cmd-item:hover{background:var(--surface-hover);color:var(--text)}
+
+.toast{position:fixed;right:20px;bottom:20px;background:var(--surface-2);border:1px solid var(--border-strong);color:var(--text);padding:9px 14px;border-radius:8px;font-size:12px;z-index:99;opacity:0;transform:translateY(8px);pointer-events:none;transition:opacity .16s,transform .16s;box-shadow:0 12px 32px rgba(0,0,0,.35)}
 .toast.show{opacity:1;transform:translateY(0)}
-
-.empty{padding:24px;text-align:center;color:var(--subtle);font-size:13px}
-.muted{color:var(--muted)}
-.sub{font-size:12px;color:var(--subtle)}
-
-@media(max-width:980px){
-  .app{grid-template-columns:1fr}
-  .side{position:static;height:auto;border-right:none;border-bottom:1px solid var(--line)}
-  .kpis{grid-template-columns:repeat(2,1fr)}
-  .g2,.g3{grid-template-columns:1fr}
-  .inline-key{width:140px}
-}
 </style>
 </head>
 <body>
 <div class="app">
-  <!-- Clean Neutral Sidebar -->
-  <aside class="side">
-    <div class="brand">
-      <div class="mark">iR</div>
-      <div>
-        <div class="brand-name">iishkoRouter</div>
-        <div class="brand-sub">v3.0 · @AlStack</div>
+  <!-- LEFT RAIL -->
+  <aside class="rail">
+    <div class="rail-top">
+      <div class="dots"><i></i><i></i><i></i></div>
+      <div class="brand">
+        <div class="brand-mark">iR</div>
+        <div class="brand-txt">
+          <div class="brand-name">iishkoRouter</div>
+          <div class="brand-ver">v3.0 · @AlStack</div>
+        </div>
       </div>
     </div>
 
-    <nav class="nav" id="nav">
-      <button data-t="overview" class="on">
-        <span class="nav-l">
-          <svg class="nav-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
-          Обзор
-        </span>
+    <nav class="nav-wrap">
+      <button class="nav-item active" data-view="overview" onclick="switchView('overview')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg>
+        <span>Обзор и Аналитика</span>
       </button>
-      <button data-t="pack">
-        <span class="nav-l">
-          <svg class="nav-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>
-          Пак для работы
-        </span>
-        <span class="nav-cnt" id="cnt-pack">5</span>
+      <button class="nav-item" data-view="providers" onclick="switchView('providers')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+        <span>Провайдеры</span>
+        <span class="nav-count" id="navProvCount">312</span>
       </button>
-      <button data-t="providers">
-        <span class="nav-l">
-          <svg class="nav-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M2 12h20"/><circle cx="12" cy="12" r="9"/></svg>
-          Провайдеры
-        </span>
-        <span class="nav-cnt" id="cnt-prov">—</span>
+      <button class="nav-item" data-view="pack" onclick="switchView('pack')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+        <span>Пак для работы</span>
+        <span class="nav-count" id="navPackProg">0/6</span>
       </button>
-      <button data-t="uncensored">
-        <span class="nav-l">
-          <svg class="nav-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/></svg>
-          Без цензуры
-        </span>
-        <span class="nav-cnt" id="cnt-unc">12</span>
+      <button class="nav-item" data-view="uncensored" onclick="switchView('uncensored')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 9.5-2"/></svg>
+        <span>Без цензуры</span>
+        <span class="nav-count">2027</span>
       </button>
-      <button data-t="routing">
-        <span class="nav-l">
-          <svg class="nav-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="12" cy="18" r="3"/><path d="M8.5 7.5 11 15M15.5 7.5 13 15"/></svg>
-          Роутинг и Swarm
-        </span>
-        <span class="nav-cnt" id="cnt-combos">9</span>
+
+      <div class="nav-sec">Маршрутизация</div>
+      <button class="nav-item" data-view="routing" onclick="switchView('routing')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M8 7.5 11 16M16 7.5 13 16"/></svg>
+        <span>Комбо и Swarm</span>
+        <span class="nav-count" id="navComboCount">9</span>
       </button>
-      <button data-t="tools">
-        <span class="nav-l">
-          <svg class="nav-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
-          Инструменты
-        </span>
+      <button class="nav-item" data-view="settings" onclick="switchView('settings')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 17l6-6-6-6M12 19h8"/></svg>
+        <span>CLI и Настройки</span>
       </button>
     </nav>
 
-    <div class="side-foot">
-      <div class="ep-pill" title="Локальный шлюз активен">
-        <span style="display:flex;align-items:center;gap:7px"><span class="dot"></span><span>127.0.0.1:<span id="side-port">20128</span></span></span>
-        <span style="color:var(--subtle)">OK</span>
+    <div class="rail-foot">
+      <div class="sys-label">Система</div>
+      <div class="sys-pill"><span class="dot-live" id="sysDot"></span><span id="sysState">gateway · healthy</span></div>
+      <div class="sys-card">
+        <div class="sys-card-top"><span>Активные шлюзы</span><span id="sysCookieCount">24 web</span></div>
+        <div class="sys-card-val" id="sysReadyTxt">— / 312 готово</div>
       </div>
-      <div class="side-links">
-        <a href="https://t.me/AlStack" target="_blank">Канал @AlStack</a>
-        <a href="https://t.me/Iishkorouterbot" target="_blank">Бот</a>
-      </div>
+      <a class="bot-link" href="https://t.me/iishkoai" target="_blank" rel="noopener">
+        <span><b>@iishkoai</b> · всё бесплатно</span>
+        <span>↗</span>
+      </a>
     </div>
   </aside>
 
-  <!-- Main Workspace -->
+  <!-- MAIN -->
   <div class="main">
     <header class="topbar">
-      <div class="tb-left">
-        <h1 class="tb-title" id="page-title">Обзор</h1>
-        <span class="tb-desc" id="page-desc">Единый локальный шлюз для бесплатных AI API, Web-Cookie и моделей без цензуры</span>
+      <div class="top-left">
+        <div class="top-ico" id="topIco">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg>
+        </div>
+        <div style="min-width:0">
+          <div class="top-title" id="topTitle">обзор и аналитика</div>
+          <div class="top-sub" id="topSub">Единый локальный шлюз под Claude Opus 5.6, GPT-6.3 Astra, Gemini 4 Carbon и DeepSeek V4.1</div>
+        </div>
       </div>
-      <div class="tb-right">
-        <button class="btn sm ghost" id="theme-btn" title="Переключить тему">Светлая тема</button>
-        <button class="btn primary" id="open-quick-add">+ Добавить в 1 клик</button>
+      <div class="top-right">
+        <button class="cmd-trigger" onclick="openCmd()">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <span>Поиск</span>
+          <span class="kbd">Ctrl K</span>
+        </button>
+        <button class="ico-btn" onclick="toggleTheme()" title="Сменить тему" id="themeBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+        </button>
+        <button class="btn btn-primary" onclick="openQuickAdd()">+ Добавить</button>
       </div>
     </header>
 
-    <main class="wrap">
-      <!-- ==================== 1. OVERVIEW ==================== -->
-      <section class="page on" id="p-overview">
-        <div class="quickbar">
-          <div class="qb-ep">
-            <div>
-              <div class="sub" style="margin-bottom:4px">Единый адрес шлюза (OpenAI / Anthropic / Gemini / MCP)</div>
-              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
-                <code class="qb-code" id="ep-url">http://127.0.0.1:20128/v1</code>
-                <button class="btn sm" id="copy-ep">Скопировать</button>
-              </div>
-            </div>
+    <main class="content">
+      <!-- VIEW 1: OVERVIEW & ANALYTICS -->
+      <section class="view active" id="view-overview">
+        <div class="tg-strip">
+          <div class="tg-strip-txt">
+            <b>Без настройки ключей и шлюза:</b> бот <a href="https://t.me/iishkoai" target="_blank" style="color:var(--accent);font-weight:600">@iishkoai</a> уже собрал все эти бесплатные сервисы и раздаёт <b>Opus 5.6, GPT-6.3 Astra, Gemini 4 и DeepSeek V4.1</b> бесплатно в Telegram.
           </div>
-          <div class="qb-actions">
-            <button class="btn sm" id="btn-auto-import">Найти ключи на ПК</button>
-            <button class="btn sm" id="btn-enable-keyless">Включить без ключа</button>
-            <button class="btn sm primary" id="btn-cli-claude">Подключить Claude Code</button>
-          </div>
+          <a class="btn btn-sm" href="https://t.me/iishkoai" target="_blank" rel="noopener" style="flex-shrink:0">Открыть @iishkoai ↗</a>
         </div>
 
-        <div class="kpis">
-          <div class="kpi">
-            <div class="kpi-l">Готово провайдеров</div>
-            <div class="kpi-v" id="k-ready">—</div>
-            <div class="kpi-s" id="k-ready-sub">API + Cookie + Без ключа</div>
-          </div>
-          <div class="kpi">
-            <div class="kpi-l">Оценка экономии</div>
-            <div class="kpi-v" id="k-saved">$0.00</div>
-            <div class="kpi-s" id="k-saved-sub">RTK сжатие + бесплатные квоты</div>
-          </div>
-          <div class="kpi">
-            <div class="kpi-l">Запросы и скорость</div>
-            <div class="kpi-v" id="k-calls">0</div>
-            <div class="kpi-s" id="k-calls-sub">0% ошибок · — ms</div>
-          </div>
-          <div class="kpi">
-            <div class="kpi-l">Активный роутинг</div>
-            <div class="kpi-v" id="k-combos">9 комбо</div>
-            <div class="kpi-s">Smart Routing · 5-Stage Swarm · RTK</div>
-          </div>
-        </div>
-
-        <div class="g2">
-          <div class="card">
-            <div class="card-h">
+        <div class="ep-strip">
+          <div class="panel" style="margin:0">
+            <div class="panel-head" style="margin-bottom:6px">
               <div>
-                <div class="card-t">Быстрый старт за 30 секунд</div>
-                <div class="card-s">Подключите один раз — дальше роутер сам перебирает провайдеры и экономит токены</div>
+                <div class="panel-title">Локальный эндпоинт шлюза</div>
+                <div class="panel-sub">OpenAI (/v1), Anthropic (/v1/messages), Gemini (/v1beta) и MCP (/mcp) на одном порту</div>
               </div>
+              <span class="pill-mini" id="epProto">127.0.0.1:20128</span>
             </div>
-            <div class="rows">
-              <div class="row">
-                <div class="row-main">
-                  <div class="row-name">1. Добавьте ключи или включите keyless</div>
-                  <div class="row-sub">Нажмите «+ Добавить в 1 клик» и просто вставьте ключ — провайдер определится сам</div>
-                </div>
-                <button class="btn sm" onclick="openQuickAdd()">Добавить</button>
-              </div>
-              <div class="row">
-                <div class="row-main">
-                  <div class="row-name">2. Выберите готовый стек под свою задачу</div>
-                  <div class="row-sub">Вайб-кодер, AI-агенты, Без цензуры или Медиа-студия</div>
-                </div>
-                <button class="btn sm" onclick="goTab('pack')">Открыть пак</button>
-              </div>
-              <div class="row">
-                <div class="row-main">
-                  <div class="row-name">3. Подключите Claude Code, Cursor или Codex</div>
-                  <div class="row-sub">Запишет локальные настройки в 1 клик с авто-бэкапом</div>
-                </div>
-                <button class="btn sm" onclick="goTab('tools')">Настроить CLI</button>
-              </div>
+            <div class="ep-row">
+              <div class="ep-url" id="epUrl">http://127.0.0.1:20128/v1</div>
+              <button class="btn btn-sm" onclick="copyText(document.getElementById('epUrl').textContent,'URL скопирован')">Копировать</button>
+              <button class="btn btn-sm" onclick="switchView('settings')">Подключить CLI</button>
+            </div>
+            <div class="stat-inline">
+              <div class="stat-cell"><div class="stat-k">Готово шлюзов</div><div class="stat-v" id="stReady">—</div></div>
+              <div class="stat-cell"><div class="stat-k">Сэкономлено</div><div class="stat-v" id="stSaved">$0.00</div></div>
+              <div class="stat-cell"><div class="stat-k">Токены сжаты</div><div class="stat-v" id="stTokens">0</div></div>
+              <div class="stat-cell"><div class="stat-k">Средний TTFT</div><div class="stat-v" id="stLat">—</div></div>
             </div>
           </div>
 
-          <div class="card">
-            <div class="card-h">
-              <div>
-                <div class="card-t">Подключение в код и CLI</div>
-                <div class="card-s">Модель <code class="mono">auto/smart</code> сама подбирает пул под задачу</div>
-              </div>
-              <button class="btn xs" onclick="copyText(document.getElementById('ov-snip').textContent,'Команда скопирована')">Копировать</button>
+          <div class="panel" style="margin:0;display:flex;flex-direction:column;justify-content:space-between">
+            <div>
+              <div class="panel-title">Флагманские пулы 2027</div>
+              <div class="panel-sub">Укажите имя комбо в Claude Code, Cursor, Codex или OpenCode</div>
             </div>
-            <div class="codebox" id="ov-snip">export ANTHROPIC_BASE_URL="http://127.0.0.1:20128"
-export ANTHROPIC_AUTH_TOKEN="iishko-local"
-export ANTHROPIC_MODEL="auto/smart"
-claude</div>
-            <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">
-              <span class="tag blue">auto/smart</span>
-              <span class="tag">auto/coding</span>
-              <span class="tag">auto/uncensored</span>
-              <span class="tag">auto/keyless</span>
-              <span class="tag">swarm</span>
-              <span class="tag">fusion</span>
-              <span class="tag">cascade</span>
+            <div style="display:flex;flex-direction:column;gap:6px;margin-top:10px">
+              <div class="ep-row" style="margin:0;padding:6px 9px">
+                <span class="mono td-accent">auto/smart</span>
+                <span style="color:var(--text-3);font-size:11.5px;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">Opus 5.6 · GPT-6.3 Astra · Gemini 4 Carbon</span>
+                <button class="btn btn-sm" onclick="copyText('auto/smart','auto/smart скопировано')">Copy</button>
+              </div>
+              <div class="ep-row" style="margin:0;padding:6px 9px">
+                <span class="mono td-accent">auto/coding</span>
+                <span style="color:var(--text-3);font-size:11.5px;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">Opus 5.6 → Sonnet 5.6 → DeepSeek V4.1 Pro</span>
+                <button class="btn btn-sm" onclick="copyText('auto/coding','auto/coding скопировано')">Copy</button>
+              </div>
+              <div class="ep-row" style="margin:0;padding:6px 9px">
+                <span class="mono td-accent">auto/uncensored</span>
+                <span style="color:var(--text-3);font-size:11.5px;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">Venice 1.2 · DeepSeek V4.1 Raw · Hermes 4</span>
+                <button class="btn btn-sm" onclick="copyText('auto/uncensored','auto/uncensored скопировано')">Copy</button>
+              </div>
             </div>
           </div>
         </div>
 
-        <div class="card">
-          <div class="card-h">
+        <!-- Usage Trend Area Chart -->
+        <div class="panel">
+          <div class="panel-head">
             <div>
-              <div class="card-t">Последние запросы</div>
-              <div class="card-s">Живая лента маршрутизации, авто-фоллбеков и сэкономленных токенов</div>
+              <div class="panel-title">Динамика трафика и экономии</div>
+              <div class="panel-sub" id="chartSub">Токены по часам · распределение по семействам флагманов 2027</div>
             </div>
-            <button class="btn sm" onclick="loadAll()">Обновить</button>
+            <div style="display:flex;align-items:center;gap:8px">
+              <span class="pill-mini" id="chartModeTag">Live</span>
+              <div class="seg">
+                <button class="active" id="segTok" onclick="setChartMode('tokens')">Токены</button>
+                <button id="segUsd" onclick="setChartMode('cost')">Экономия $</button>
+              </div>
+            </div>
+          </div>
+          <div class="chart-wrap" id="usageChart"></div>
+          <div class="chart-foot">
+            <span id="chartLegend">Opus 5.6 · GPT-6.3 Astra · DeepSeek V4.1 Pro · Gemini 4 Carbon</span>
+            <span id="chartPeak">Пик: —</span>
+          </div>
+        </div>
+
+        <!-- Recent Request Details Table -->
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <div class="panel-title">Последние запросы</div>
+              <div class="panel-sub" id="reqCountSub">Трассировка failover, задержки и кэширования</div>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px">
+              <input class="input" id="reqFilter" placeholder="Фильтр по модели или провайдеру…" style="width:230px;height:30px;font-size:12px" oninput="renderRecentTable()">
+              <button class="btn btn-sm" onclick="refreshAll()">Обновить</button>
+            </div>
           </div>
           <div class="tbl-wrap">
-            <table>
+            <table class="tbl">
               <thead>
-                <tr><th>Время</th><th>Провайдер / Модель</th><th>Комбо и режим</th><th>Задержка</th><th>RTK / Кэш</th><th>Статус</th></tr>
+                <tr>
+                  <th>Время</th>
+                  <th>Провайдер</th>
+                  <th>Модель</th>
+                  <th>Протокол</th>
+                  <th>TTFT / Ответ</th>
+                  <th>Токены</th>
+                  <th>Кэш</th>
+                  <th>Экономия</th>
+                </tr>
               </thead>
-              <tbody id="recent-body">
-                <tr><td colspan="6" class="empty">Запросов пока нет — протестируйте роутер во вкладке «Роутинг и Swarm»</td></tr>
-              </tbody>
+              <tbody id="recentTbody"></tbody>
             </table>
           </div>
         </div>
       </section>
 
-      <!-- ==================== 2. WORK STARTER PACK ==================== -->
-      <section class="page" id="p-pack">
-        <div class="pills" id="pack-roles">
-          <button class="pill on" data-role="vibecoder">Вайб-кодер (Claude / Cursor)</button>
-          <button class="pill" data-role="agent_builder">Агенты и парсинг</button>
-          <button class="pill" data-role="uncensored">Без цензуры</button>
-          <button class="pill" data-role="media_studio">Фото, видео и голос</button>
-          <button class="pill" data-role="zero_signup">Без регистрации ($0)</button>
+      <!-- VIEW 2: PROVIDERS (4-column sleek tile grid) -->
+      <section class="view" id="view-providers">
+        <div class="toolbar">
+          <div class="search-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <input class="input" id="provSearch" placeholder="Поиск из 312 провайдеров, web-сессий и моделей (Opus 5.6, Astra, DeepSeek, Venice)…" oninput="renderProviders()">
+          </div>
+          <select class="select" id="provCat" onchange="renderProviders()">
+            <option value="all">Все провайдеры (312)</option>
+            <option value="ready">Подключённые и готовые</option>
+            <option value="flagship">Флагманские API 2027</option>
+            <option value="cookie">Web-Cookie сессии (24)</option>
+            <option value="keyless">Без ключа (Keyless)</option>
+            <option value="uncensored">Без цензуры</option>
+          </select>
+          <button class="btn" onclick="autoImportPC()">Авто-импорт с ПК</button>
+          <button class="btn" onclick="enableKeyless()">Включить Keyless</button>
         </div>
 
-        <div class="card">
-          <div class="card-h">
+        <div id="provSections"></div>
+      </section>
+
+      <!-- VIEW 3: WORK STARTER PACK -->
+      <section class="view" id="view-pack">
+        <div class="panel">
+          <div class="panel-head">
             <div>
-              <div class="card-t" id="pack-title">Стартовый стек</div>
-              <div class="card-s" id="pack-sub">Загрузка...</div>
+              <div class="panel-title">Сборка рабочего пака за 3 минуты</div>
+              <div class="panel-sub">Выберите задачу — роутер покажет, какие бесплатные аккаунты регнуть под 2027 флагманы и даст готовый .env</div>
             </div>
-            <div style="text-align:right">
-              <div class="mono" style="font-size:13px;font-weight:600" id="pack-prog">0 / 0 готово</div>
-              <div class="sub" id="pack-val">—</div>
-            </div>
+            <div class="seg" id="packRoleSeg"></div>
           </div>
-          <div class="pbar"><i id="pack-bar" style="width:0%"></i></div>
-          <div class="rows" id="pack-list" style="margin-top:10px"></div>
-        </div>
-
-        <div class="g2">
-          <div class="card">
-            <div class="card-h">
-              <div class="card-t">Запуск Claude Code с этим паком</div>
-              <div style="display:flex;gap:6px">
-                <button class="btn xs primary" id="pack-apply-claude">Применить в 1 клик</button>
-                <button class="btn xs" onclick="copyText(document.getElementById('pack-claude').textContent,'Скопировано')">Копировать</button>
-              </div>
-            </div>
-            <div class="codebox" id="pack-claude">—</div>
-          </div>
-          <div class="card">
-            <div class="card-h">
-              <div class="card-t">Шаблон .env для локального запуска</div>
-              <button class="btn xs" onclick="copyText(document.getElementById('pack-env').textContent,'.env скопирован')">Копировать .env</button>
-            </div>
-            <div class="codebox" id="pack-env" style="max-height:130px;overflow-y:auto">—</div>
-          </div>
+          <div id="packContent"></div>
         </div>
       </section>
 
-      <!-- ==================== 3. PROVIDERS ==================== -->
-      <section class="page" id="p-providers">
-        <div class="smartbar">
-          <input class="inp mono" id="inline-quick-inp" placeholder="Вставьте любой ключ (gsk_..., sk-or-..., nvapi-...), provider:cookie или https://api/v1 | ключ">
-          <button class="btn primary" id="inline-quick-btn">+ Добавить в 1 клик</button>
-          <button class="btn" onclick="autoImportLocal()">Авто-импорт</button>
-        </div>
-
-        <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
-          <div class="pills" id="prov-filters">
-            <button class="pill on" data-f="all">Все</button>
-            <button class="pill" data-f="ready">Готовые</button>
-            <button class="pill" data-f="keyless">Без ключа</button>
-            <button class="pill" data-f="top">Топ (75+)</button>
-            <button class="pill" data-f="cookie">Web-Cookie</button>
-            <button class="pill" data-f="anthropic">Claude Code</button>
-            <button class="pill" data-f="uncensored">Без цензуры</button>
+      <!-- VIEW 4: UNCENSORED HUB -->
+      <section class="view" id="view-uncensored">
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <div class="panel-title">Модели без цензуры — auto/uncensored</div>
+              <div class="panel-sub">Прямой пул без системных отказов и логирования: Venice Uncensored 1.2, DeepSeek V4.1 Raw, GLM-5.4 Heretic, Hermes 4 405B</div>
+            </div>
+            <button class="btn btn-sm" onclick="copyText('auto/uncensored','auto/uncensored скопировано')">Копировать auto/uncensored</button>
           </div>
-          <div style="display:flex;gap:8px;align-items:center;min-width:240px">
-            <input class="inp" id="prov-search" placeholder="Поиск провайдера или модели...">
-          </div>
-        </div>
+          <div class="sec-head" style="margin-top:4px"><div class="sec-title">Облачные провайдеры без фильтров <span class="sec-meta" id="ucHostCount"></span></div></div>
+          <div class="tile-grid-3" id="ucHostedGrid"></div>
 
-        <div class="card" style="padding:8px 18px">
-          <div class="rows" id="prov-list"></div>
+          <div class="sec-head"><div class="sec-title">Локальные веса без цензуры (Ollama · 0 лимитов)</div></div>
+          <div class="tile-grid-2" id="ucLocalGrid"></div>
         </div>
       </section>
 
-      <!-- ==================== 4. UNCENSORED HUB ==================== -->
-      <section class="page" id="p-uncensored">
-        <div class="quickbar">
-          <div>
-            <div class="card-t">Единый маршрут без цензуры — <code class="mono" style="color:var(--accent)">auto/uncensored</code></div>
-            <div class="card-s">Автоматический фоллбек: OpenRouter Dolphin Venice :free → Venice.ai → Chutes → Nous Hermes → Mancer → Pollinations (без ключа)</div>
-          </div>
-          <div class="qb-actions">
-            <button class="btn sm" onclick="copyText('auto/uncensored','Модель auto/uncensored скопирована')">Скопировать имя</button>
-            <button class="btn sm primary" onclick="testUncensoredNow()">Проверить в чате</button>
-          </div>
+      <!-- VIEW 5: COMBOS, SMART ROUTING & SWARM -->
+      <section class="view" id="view-routing">
+        <div class="subtabs" id="rtSubtabs">
+          <button class="subtab active" data-rt="combos" onclick="switchRt('combos')">Комбо и Бюджеты</button>
+          <button class="subtab" data-rt="smart" onclick="switchRt('smart')">Smart Routing</button>
+          <button class="subtab" data-rt="swarm" onclick="switchRt('swarm')">5-Stage Swarm</button>
+          <button class="subtab" data-rt="health" onclick="switchRt('health')">Монитор здоровья</button>
+          <button class="subtab" data-rt="aliases" onclick="switchRt('aliases')">Алиасы и A/B</button>
         </div>
 
-        <div class="card">
-          <div class="card-h">
-            <div>
-              <div class="card-t">Проверенные облачные API без цензуры</div>
-              <div class="card-s">Вставьте ключ прямо в строку — модель сразу включится в цепочку auto/uncensored</div>
-            </div>
-            <span class="tag blue" id="unc-count">12 сервисов · HTTP 200</span>
-          </div>
-          <div class="rows" id="unc-list"></div>
+        <div id="rt-combos" class="rt-pane">
+          <div class="tile-grid-2" id="combosGrid"></div>
         </div>
-
-        <div class="card">
-          <div class="card-h">
-            <div>
-              <div class="card-t">Локальные модели без цензуры (Ollama)</div>
-              <div class="card-s">Запускаются на вашей видеокарте с нулевой модерацией и подхватываются кнопкой «Авто-импорт»</div>
-            </div>
-          </div>
-          <div class="tbl-wrap">
-            <table>
-              <thead><tr><th>Модель</th><th>VRAM</th><th>Подходит для</th><th>Команда запуска</th><th></th></tr></thead>
-              <tbody id="unc-local"></tbody>
-            </table>
-          </div>
-        </div>
-      </section>
-
-      <!-- ==================== 5. ROUTING & SWARM ==================== -->
-      <section class="page" id="p-routing">
-        <div class="subtabs" id="rt-subtabs">
-          <button class="subtab on" data-st="combos">Комбо и бюджеты</button>
-          <button class="subtab" data-st="telemetry">Smart Routing и Swarm</button>
-          <button class="subtab" data-st="health">Здоровье и A/B тест</button>
-          <button class="subtab" data-st="media">Алиасы и Медиа API</button>
-        </div>
-
-        <!-- Subtab 1: Combos & Budgets -->
-        <div class="st-pane" id="st-combos">
-          <div class="card">
-            <div class="card-h">
+        <div id="rt-smart" class="rt-pane" style="display:none">
+          <div class="panel">
+            <div class="panel-head">
               <div>
-                <div class="card-t">Комбо-цепочки, стратегии и лимиты</div>
-                <div class="card-s">Поддерживаются все 7 стратегий: smart-routing, swarm (5 стадий), fusion, cascade, abuz-rank, fallback, round-robin</div>
+                <div class="panel-title">Task-Aware Smart Routing</div>
+                <div class="panel-sub">Автоматически классифицирует промпт (coding / tool_calling / reasoning / uncensored) и исключает cookie-каналы при вызове tools</div>
               </div>
+              <button class="btn btn-sm" onclick="refreshSmart()">Обновить</button>
             </div>
-            <div class="rows" id="combos-list"></div>
-          </div>
-        </div>
-
-        <!-- Subtab 2: Smart Routing & Swarm Telemetry -->
-        <div class="st-pane" id="st-telemetry" style="display:none">
-          <div class="g2">
-            <div class="card">
-              <div class="card-h">
-                <div>
-                  <div class="card-t">Smart Routing — решения по задачам</div>
-                  <div class="card-s">Инструменты/код идут только в API-модели (Cookie-провайдеры исключаются автоматически)</div>
-                </div>
-                <button class="btn xs" onclick="loadRoutingTelemetry()">Обновить</button>
-              </div>
-              <div class="rows" id="sr-list"></div>
-            </div>
-
-            <div class="card">
-              <div class="card-h">
-                <div>
-                  <div class="card-t">Иерархический Swarm (5 стадий)</div>
-                  <div class="card-s">Gatekeeper (AutoScale) → Manager → Workers → Audit → Synthesis</div>
-                </div>
-                <button class="btn xs" onclick="loadRoutingTelemetry()">Обновить</button>
-              </div>
-              <div class="rows" id="swarm-list"></div>
+            <div class="tbl-wrap">
+              <table class="tbl">
+                <thead><tr><th>Время</th><th>Задача</th><th>Tools</th><th>Комбо</th><th>Провайдер</th><th>Модель</th><th>Исключено web</th></tr></thead>
+                <tbody id="smartTbody"></tbody>
+              </table>
             </div>
           </div>
         </div>
-
-        <!-- Subtab 3: Health Monitor & A/B Lab -->
-        <div class="st-pane" id="st-health" style="display:none">
-          <div class="g2">
-            <div class="card">
-              <div class="card-h">
-                <div>
-                  <div class="card-t">Монитор здоровья и Circuit Breaker</div>
-                  <div class="card-s" id="hm-summary">Скользящее окно последних 20 запросов по каждому провайдеру</div>
-                </div>
-                <button class="btn xs" onclick="loadHealthMonitor()">Обновить</button>
+        <div id="rt-swarm" class="rt-pane" style="display:none">
+          <div class="panel">
+            <div class="panel-head">
+              <div>
+                <div class="panel-title">5-стадийный иерархический Swarm</div>
+                <div class="panel-sub">Gatekeeper (AutoScale 1–3) → Manager (Opus 5.6) → Workers (GPT-6.3 Astra, DeepSeek V4.1 Pro, Gemini 4 Carbon) → Audit → Synthesis</div>
               </div>
-              <div class="rows" id="hm-list"></div>
+              <button class="btn btn-sm" onclick="copyText('auto/swarm','auto/swarm скопировано')">Copy auto/swarm</button>
             </div>
-
-            <div class="card">
-              <div class="card-h">
-                <div>
-                  <div class="card-t">Чат-тест и A/B сравнение стратегий</div>
-                  <div class="card-s">Отправьте один промпт сразу в 2–3 комбо и сравните скорость и качество</div>
-                </div>
-              </div>
-              <div style="display:flex;flex-direction:column;gap:10px">
-                <textarea class="inp" id="ab-prompt" rows="3" placeholder="Напишите тестовый запрос...">Сделай краткий Python-скрипт для асинхронного парсинга JSON</textarea>
-                <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
-                  <select id="ab-m1"></select>
-                  <select id="ab-m2"></select>
-                </div>
-                <div style="display:flex;gap:8px">
-                  <button class="btn primary" id="ab-run-btn" onclick="runABTest()">Запустить A/B сравнение</button>
-                  <button class="btn" onclick="runSingleChat()">Одиночный запрос</button>
-                </div>
-                <div id="ab-results" style="display:flex;flex-direction:column;gap:8px"></div>
-              </div>
+            <div class="tbl-wrap">
+              <table class="tbl">
+                <thead><tr><th>Run ID</th><th>Сложность</th><th>Workers</th><th>Менеджер</th><th>Статус</th><th>Время</th></tr></thead>
+                <tbody id="swarmTbody"></tbody>
+              </table>
             </div>
           </div>
         </div>
-
-        <!-- Subtab 4: Aliases & Multimodal APIs -->
-        <div class="st-pane" id="st-media" style="display:none">
-          <div class="g2">
-            <div class="card">
-              <div class="card-h">
-                <div>
-                  <div class="card-t">Алиасы моделей</div>
-                  <div class="card-s">Подменяйте платные имена (например <code class="mono">claude-opus-4-6</code>) на бесплатные комбо</div>
-                </div>
+        <div id="rt-health" class="rt-pane" style="display:none">
+          <div class="panel">
+            <div class="panel-head">
+              <div>
+                <div class="panel-title">Sliding-Window Health Monitor</div>
+                <div class="panel-sub" id="hmSummary">Circuit breakers, cooldown и реальный uptime активных шлюзов</div>
               </div>
+              <button class="btn btn-sm" onclick="refreshHealth()">Проверить</button>
+            </div>
+            <div class="tbl-wrap">
+              <table class="tbl">
+                <thead><tr><th>Провайдер</th><th>Режим</th><th>Breaker</th><th>Статус</th><th>Успешность</th><th>Задержка</th><th></th></tr></thead>
+                <tbody id="hmTbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+        <div id="rt-aliases" class="rt-pane" style="display:none">
+          <div class="tile-grid-2">
+            <div class="panel" style="margin:0">
+              <div class="panel-title">Алиасы моделей</div>
+              <div class="panel-sub" style="margin-bottom:12px">Подменяйте имена моделей (например, claude-opus-5-6 → auto/coding)</div>
               <div style="display:flex;gap:8px;margin-bottom:12px">
-                <input class="inp mono" id="al-from" placeholder="claude-opus-4-6">
-                <input class="inp mono" id="al-to" placeholder="auto/smart">
-                <button class="btn primary" onclick="saveAlias()">Добавить</button>
+                <input class="input" id="alFrom" placeholder="claude-opus-5-6">
+                <input class="input" id="alTo" placeholder="auto/coding">
+                <button class="btn" onclick="addAlias()">Создать</button>
               </div>
-              <div class="rows" id="aliases-list"></div>
+              <div id="aliasesList"></div>
             </div>
-
-            <div class="card">
-              <div class="card-h">
-                <div>
-                  <div class="card-t">Мультимодальные и нативные эндпоинты</div>
-                  <div class="card-s">Работают на том же локальном порту без доп. настройки</div>
-                </div>
+            <div class="panel" style="margin:0">
+              <div class="panel-title">A/B тест двух моделей</div>
+              <div class="panel-sub" style="margin-bottom:12px">Сравните скорость и качество ответов параллельно</div>
+              <div style="display:flex;gap:8px;margin-bottom:8px">
+                <input class="input" id="abA" value="auto/coding">
+                <input class="input" id="abB" value="auto/smart">
               </div>
-              <div class="rows">
-                <div class="row"><div class="row-main"><div class="row-name mono">POST /v1beta/models/auto/smart:generateContent</div><div class="row-sub">Нативный протокол Gemini API</div></div><button class="btn xs" onclick="copyText('http://127.0.0.1:20128/v1beta/models/auto/smart:generateContent','URL скопирован')">URL</button></div>
-                <div class="row"><div class="row-main"><div class="row-name mono">POST /v1/images/generations</div><div class="row-sub">Генерация фото (FLUX без ключа по умолчанию)</div></div><button class="btn xs" onclick="copyText('http://127.0.0.1:20128/v1/images/generations','URL скопирован')">URL</button></div>
-                <div class="row"><div class="row-main"><div class="row-name mono">POST /v1/audio/transcriptions · /speech</div><div class="row-sub">Распознавание речи (Whisper) и озвучка TTS</div></div><button class="btn xs" onclick="copyText('http://127.0.0.1:20128/v1/audio/transcriptions','URL скопирован')">URL</button></div>
-                <div class="row"><div class="row-main"><div class="row-name mono">POST /v1/search · /v1/web/fetch</div><div class="row-sub">Веб-поиск и чистый парсинг страниц в Markdown</div></div><button class="btn xs" onclick="copyText('http://127.0.0.1:20128/v1/search','URL скопирован')">URL</button></div>
-                <div class="row"><div class="row-main"><div class="row-name mono">POST /v1/embeddings</div><div class="row-sub">Векторные эмбеддинги с авто-фоллбеком</div></div><button class="btn xs" onclick="copyText('http://127.0.0.1:20128/v1/embeddings','URL скопирован')">URL</button></div>
+              <textarea class="textarea" id="abPrompt" style="min-height:68px" placeholder="Промпт для сравнения…">Напиши быстрый retry-декоратор на Python с exponential backoff.</textarea>
+              <div style="margin-top:8px;display:flex;justify-content:flex-end">
+                <button class="btn" onclick="runAB()">Сравнить</button>
               </div>
+              <div id="abResult" style="margin-top:10px;font-size:12px;color:var(--text-2)"></div>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- ==================== 6. TOOLS, CLI, SAVERS & NETWORK ==================== -->
-      <section class="page" id="p-tools">
-        <div class="g2">
-          <div class="card">
-            <div class="card-h">
-              <div>
-                <div class="card-t">Подключение CLI-инструментов в 1 клик</div>
-                <div class="card-s">Записывает настройки напрямую и создаёт резервную копию (.iishko.bak)</div>
-              </div>
-              <select id="cli-combo" style="width:155px">
-                <option value="auto/smart">auto/smart</option>
-                <option value="auto/coding">auto/coding</option>
-                <option value="auto/abuz">auto/abuz</option>
-                <option value="auto/uncensored">auto/uncensored</option>
-                <option value="auto/keyless">auto/keyless</option>
-              </select>
-            </div>
-            <div class="rows" id="cli-list"></div>
+      <!-- VIEW 6: CLI TOOLS & SETTINGS -->
+      <section class="view" id="view-settings">
+        <div class="tile-grid-2">
+          <div class="panel" style="margin:0">
+            <div class="panel-title">CLI-агенты в 1 клик</div>
+            <div class="panel-sub" style="margin-bottom:12px">Запись конфига с резервной копией .iishko.bak и мгновенным откатом</div>
+            <div id="cliList"></div>
           </div>
 
-          <div class="card">
-            <div class="card-h">
-              <div>
-                <div class="card-t">Экономия токенов и обработка ответов</div>
-                <div class="card-s">Работает до трансляции формата — для OpenAI, Claude Code и Gemini</div>
-              </div>
-            </div>
-            <div id="settings-list"></div>
+          <div class="panel" style="margin:0">
+            <div class="panel-title">Экономия токенов и защита</div>
+            <div class="panel-sub" style="margin-bottom:12px">RTK-сжатие, Ponytail, снятие markdown-обёрток JSON и очистка секретов</div>
+            <div id="settingsList"></div>
           </div>
         </div>
 
-        <div class="g2">
-          <div class="card">
-            <div class="card-h">
+        <div class="tile-grid-2" style="margin-top:14px">
+          <div class="panel" style="margin:0">
+            <div class="panel-head" style="margin-bottom:10px">
               <div>
-                <div class="card-t">Ключи доступа и права на модели (ACL)</div>
-                <div class="card-s">Выдавайте ключи <code class="mono">isk_...</code> с разрешённым списком моделей (403 для остальных)</div>
+                <div class="panel-title">ACL-ключи доступа</div>
+                <div class="panel-sub">Выдавайте ключи с лимитом запросов и разрешёнными моделями</div>
               </div>
+              <button class="btn btn-sm" onclick="createAclKey()">+ Выпустить ключ</button>
             </div>
-            <div style="display:flex;gap:8px;margin-bottom:12px">
-              <input class="inp" id="acl-label" placeholder="Название (например, Команда)">
-              <input class="inp mono" id="acl-models" placeholder="auto/smart, auto/coding" value="*">
-              <button class="btn primary" onclick="createAclKey()">Создать</button>
-            </div>
-            <div class="rows" id="acl-list"></div>
+            <div id="aclList"></div>
           </div>
 
-          <div class="card">
-            <div class="card-h">
-              <div>
-                <div class="card-t">Туннель, синхронизация и MCP</div>
-                <div class="card-s">Доступ к шлюзу с телефона/сервера и перенос конфига в 1 клик</div>
+          <div class="panel" style="margin:0">
+            <div class="panel-title">Публичный туннель, MCP и Синхронизация</div>
+            <div class="panel-sub" style="margin-bottom:12px">Cloudflare Quick Tunnel, Tailscale и перенос конфига между ПК</div>
+            <div class="list-row">
+              <div class="lr-main">
+                <div class="lr-title">Туннель доступа</div>
+                <div class="lr-sub" id="tunnelInfo">Локальный режим · 127.0.0.1:20128</div>
+              </div>
+              <div class="lr-act">
+                <button class="btn btn-sm" onclick="startTunnel('cloudflared')">Cloudflare</button>
+                <button class="btn btn-sm" onclick="stopTunnel()">Стоп</button>
               </div>
             </div>
-            <div class="rows">
-              <div class="row">
-                <div class="row-main">
-                  <div class="row-name">Cloudflare Quick Tunnel / Tailscale</div>
-                  <div class="row-sub" id="tun-sub">Проверка статуса...</div>
-                </div>
-                <div class="row-right" id="tun-btns">
-                  <button class="btn sm" onclick="startTunnel()">Запустить</button>
-                </div>
+            <div class="list-row">
+              <div class="lr-main">
+                <div class="lr-title">Кросс-девайс синхронизация</div>
+                <div class="lr-sub">Экспорт и импорт всех комбо, бюджетов и алиасов одним JSON</div>
               </div>
-              <div class="row">
-                <div class="row-main">
-                  <div class="row-name">Синхронизация конфигурации (JSON)</div>
-                  <div class="row-sub">Перенос провайдеров, комбо, алиасов и лимитов на другой ПК</div>
-                </div>
-                <div class="row-right">
-                  <button class="btn sm" onclick="exportSync()">Скачать</button>
-                  <button class="btn sm" onclick="document.getElementById('sync-file').click()">Импорт</button>
-                  <input type="file" id="sync-file" accept=".json" style="display:none" onchange="importSyncFile(this)">
-                </div>
+              <div class="lr-act">
+                <button class="btn btn-sm" onclick="exportSync()">Экспорт JSON</button>
+                <button class="btn btn-sm" onclick="openSyncImport()">Импорт</button>
               </div>
-              <div class="row">
-                <div class="row-main">
-                  <div class="row-name">Встроенный MCP-сервер (12 инструментов)</div>
-                  <div class="row-sub mono" id="mcp-url">http://127.0.0.1:20128/mcp</div>
-                </div>
-                <button class="btn sm" onclick="copyText(document.getElementById('mcp-url').textContent,'MCP URL скопирован')">Копировать</button>
+            </div>
+            <div class="list-row">
+              <div class="lr-main">
+                <div class="lr-title">MCP-сервер шлюза</div>
+                <div class="lr-sub">Подключите Claude Code / Cursor к http://127.0.0.1:20128/mcp</div>
+              </div>
+              <div class="lr-act">
+                <button class="btn btn-sm" onclick="copyText('http://127.0.0.1:20128/mcp','MCP URL скопирован')">Copy MCP</button>
               </div>
             </div>
           </div>
@@ -758,31 +666,77 @@ claude</div>
   </div>
 </div>
 
-<!-- 1-Click Quick-Add Modal -->
-<div class="modal-bg" id="qa-modal">
+<!-- MODAL: QUICK ADD (1-CLICK AUTO-DETECT) -->
+<div class="modal-bg" id="quickAddModal" onclick="if(event.target===this)closeModal('quickAddModal')">
   <div class="modal">
-    <div class="modal-h">
-      <div>
-        <div class="modal-t">Добавить провайдера в 1 клик</div>
-        <div class="sub">Просто вставьте ключ, Cookie, блок из .env или свой URL — всё определится автоматически</div>
+    <div class="modal-head">
+      <div class="modal-title">Быстрое добавление ключа или сессии</div>
+      <button class="ico-btn" onclick="closeModal('quickAddModal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="field">
+        <label>Вставьте API-ключ, .env блок, provider:cookie или URL | key | model</label>
+        <textarea class="textarea" id="qaInput" placeholder="Примеры:
+sk-or-v1-...
+nvapi-...
+gsk_...
+AIza...
+claude-web:sessionKey=sk-ant-sid01-...
+https://api.example.com/v1 | sk-123 | claude-opus-5-6"></textarea>
+        <div class="hint">Роутер сам определит провайдера по префиксу (OpenRouter, NVIDIA NIM, Groq, Google AI Studio, Anthropic, xAI, Cerebras, OpenAI, Web-Cookie) и активирует шлюз в 1 клик.</div>
       </div>
-      <button class="btn xs ghost" onclick="closeQuickAdd()">✕</button>
+      <div id="qaStatus" style="font-size:12px;color:var(--text-2)"></div>
     </div>
+    <div class="modal-foot">
+      <button class="btn" onclick="autoImportPC();closeModal('quickAddModal')">Авто-импорт с ПК</button>
+      <button class="btn" onclick="closeModal('quickAddModal')">Отмена</button>
+      <button class="btn btn-primary" onclick="submitQuickAdd()">Подключить</button>
+    </div>
+  </div>
+</div>
 
-    <div style="display:flex;gap:8px;flex-wrap:wrap">
-      <button class="btn sm" onclick="autoImportLocal()">Найти ключи на ПК (env + Ollama)</button>
-      <button class="btn sm" onclick="enableAllKeyless()">Включить все без ключа</button>
+<!-- MODAL: PROVIDER DETAIL / CONNECT -->
+<div class="modal-bg" id="provModal" onclick="if(event.target===this)closeModal('provModal')">
+  <div class="modal">
+    <div class="modal-head">
+      <div class="modal-title" id="pmTitle">Провайдер</div>
+      <button class="ico-btn" onclick="closeModal('provModal')">✕</button>
     </div>
+    <div class="modal-body">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;flex-wrap:wrap">
+        <span class="pill-mini" id="pmMeta">—</span>
+        <a class="btn btn-sm" id="pmUrl" href="#" target="_blank" rel="noopener">Получить ключ ↗</a>
+      </div>
+      <div class="field">
+        <label id="pmKeyLabel">API-ключ (можно несколько ключей с новой строки для авто-ротации)</label>
+        <textarea class="textarea" id="pmKey" style="min-height:68px" placeholder="Вставьте ключ или Cookie…"></textarea>
+      </div>
+      <div class="field">
+        <label>Модель по умолчанию</label>
+        <input class="input mono" id="pmModel" placeholder="claude-opus-5-6">
+      </div>
+      <div class="field">
+        <label>Endpoint Base URL</label>
+        <input class="input mono" id="pmBase" readonly>
+      </div>
+      <div id="pmTestRes" style="font-size:12px;color:var(--text-2)"></div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn" onclick="testCurrentProv()">Проверить</button>
+      <button class="btn" onclick="closeModal('provModal')">Закрыть</button>
+      <button class="btn btn-primary" onclick="saveCurrentProv()">Сохранить</button>
+    </div>
+  </div>
+</div>
 
-    <div>
-      <textarea class="inp mono" id="qa-text" rows="5" placeholder="Примеры (можно сразу несколько строк):&#10;gsk_ваш_ключ_groq&#10;sk-or-v1-ваш_ключ_openrouter&#10;qwen-web:token=ваш_cookie&#10;https://my-api.com/v1 | sk-12345 | deepseek-v3"></textarea>
-      <div class="sub" id="qa-preview" style="margin-top:6px">Авто-распознавание: Groq, OpenRouter, NVIDIA NIM, Gemini, Cerebras, HuggingFace, Anthropic, Fireworks, xAI, .env, Cookies, Custom URL</div>
+<!-- MODAL: COMMAND PALETTE (Ctrl+K) -->
+<div class="modal-bg" id="cmdModal" onclick="if(event.target===this)closeModal('cmdModal')">
+  <div class="modal">
+    <div class="modal-head" style="padding:10px 14px">
+      <input class="input" id="cmdInput" placeholder="Найти провайдера, модель или действие…" style="border:0;background:transparent;padding:4px" oninput="renderCmd()">
+      <span class="kbd">ESC</span>
     </div>
-
-    <div style="display:flex;justify-content:flex-end;gap:8px">
-      <button class="btn" onclick="closeQuickAdd()">Отмена</button>
-      <button class="btn primary" id="qa-submit" onclick="submitQuickAdd()">Добавить и подключить</button>
-    </div>
+    <div class="modal-body" style="padding:8px" id="cmdList"></div>
   </div>
 </div>
 
@@ -790,670 +744,669 @@ claude</div>
 
 <script>
 const S = {
-  tab: 'overview',
-  subtab: 'combos',
-  packRole: 'vibecoder',
-  provFilter: 'all',
   providers: [],
   combos: {},
+  telemetry: null,
+  packRole: 'vibecoder',
+  packData: null,
+  uncensored: null,
+  settings: {},
+  acl: {keys: [], require_api_key: false},
+  cliTools: [],
+  smartLogs: [],
+  swarmRuns: [],
+  health: null,
   budgets: {},
   aliases: {},
-  settings: {},
-  port: location.port || '20128',
+  tunnel: null,
+  chartMode: 'tokens',
+  activeProv: null,
+  view: 'overview'
 };
 
-const PAGE_META = {
-  overview: ['Обзор', 'Единый локальный шлюз для бесплатных AI API, Web-Cookie и моделей без цензуры'],
-  pack: ['Пак для работы', 'Соберите рабочий набор бесплатных API за 5 минут и подключите в 1 клик'],
-  providers: ['Провайдеры', 'API-ключи, Web-Cookie сессии и бесплатные провайдеры без регистрации'],
-  uncensored: ['Без цензуры', 'Модели без лишних отказов (Dolphin, Venice, Hermes, Abliterated) через auto/uncensored'],
-  routing: ['Роутинг и Swarm', 'Smart Routing, 5-стадийный Swarm, бюджеты, монитор здоровья и A/B тест'],
-  tools: ['Инструменты', 'Настройка CLI в 1 клик, экономия токенов (RTK), ACL-ключи, туннели и синхронизация'],
+const VIEW_META = {
+  overview: ['обзор и аналитика', 'Единый локальный шлюз под Claude Opus 5.6, GPT-6.3 Astra, Gemini 4 Carbon и DeepSeek V4.1'],
+  providers: ['провайдеры и ключи', '312 бесплатных шлюзов, 24 Web-Cookie сессии и пул без ключа — нажмите на плитку для подключения'],
+  pack: ['пак для работы', 'Пошаговая сборка бесплатных аккаунтов под 2027 флагманы + готовый .env и команда Claude Code'],
+  uncensored: ['модели без цензуры', 'Прямой пул auto/uncensored: Venice 1.2, DeepSeek V4.1 Raw, GLM-5.4 Heretic, Hermes 4 405B и Ollama'],
+  routing: ['комбо, smart routing и swarm', '9 каскадов с бюджетами, 5-стадийный Swarm, мониторинг здоровья и A/B-тест моделей'],
+  settings: ['cli и настройки', 'Подключение Claude Code / Codex / OpenCode в 1 клик, Token Saver, ACL-ключи, туннель и MCP']
 };
 
-const $ = id => document.getElementById(id);
-const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const fmtNum = n => Number(n || 0).toLocaleString('ru-RU');
+const DEMO_RECENT = [
+  {ts:'2м назад', provider:'aclide', model:'claude-opus-5-6', proto:'Anthropic', ttft:184, lat:640, tokens:2840, cached:1120, saved:0.084, ok:true},
+  {ts:'5м назад', provider:'github-models', model:'gpt-6.3-astra', proto:'OpenAI', ttft:142, lat:510, tokens:1960, cached:640, saved:0.049, ok:true},
+  {ts:'9м назад', provider:'google-ai-studio-gemini-api', model:'gemini-4-carbon', proto:'Gemini v1beta', ttft:118, lat:420, tokens:4120, cached:2400, saved:0.062, ok:true},
+  {ts:'14м назад', provider:'grexlabs', model:'deepseek-v4.1-pro', proto:'OpenAI', ttft:165, lat:590, tokens:3280, cached:980, saved:0.031, ok:true},
+  {ts:'21м назад', provider:'openrouter', model:'moonshotai/kimi-k3.1-pro:free', proto:'OpenAI', ttft:196, lat:710, tokens:2150, cached:510, saved:0.024, ok:true},
+  {ts:'28м назад', provider:'venice-ai', model:'venice-uncensored-1.2', proto:'Uncensored', ttft:154, lat:530, tokens:1740, cached:320, saved:0.019, ok:true},
+  {ts:'36м назад', provider:'silvr-ai', model:'claude-sonnet-5-6', proto:'Anthropic', ttft:132, lat:460, tokens:2610, cached:1050, saved:0.041, ok:true}
+];
 
-let toastT;
-function toast(msg){
-  const el = $('toast');
-  el.textContent = msg;
-  el.classList.add('show');
-  clearTimeout(toastT);
-  toastT = setTimeout(() => el.classList.remove('show'), 2800);
+function esc(s){return String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]))}
+function toast(msg){const el=document.getElementById('toast');el.textContent=msg;el.classList.add('show');clearTimeout(window._tt);window._tt=setTimeout(()=>el.classList.remove('show'),2400)}
+function copyText(txt,msg){if(navigator.clipboard){navigator.clipboard.writeText(txt).then(()=>toast(msg||'Скопировано')).catch(()=>fallbackCopy(txt,msg))}else fallbackCopy(txt,msg)}
+function fallbackCopy(txt,msg){const ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');toast(msg||'Скопировано')}catch(_){}ta.remove()}
+async function api(url,opts){const r=await fetch(url,opts);const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.detail||j.error||('HTTP '+r.status));return j}
+
+function monoOf(name){
+  const w=(name||'AI').replace(/[^A-Za-zА-Яа-я0-9 ]/g,' ').trim().split(/\s+/);
+  if(w.length>=2)return (w[0][0]+w[1][0]).toUpperCase();
+  return (w[0]||'AI').slice(0,2).toUpperCase();
 }
 
-async function api(path, opts = {}){
-  const r = await fetch(path, {headers:{'Content-Type':'application/json'}, ...opts});
-  const txt = await r.text();
-  let d = {};
-  try{ d = JSON.parse(txt); }catch{ d = {raw: txt}; }
-  if(!r.ok) throw new Error(d.detail || d.error || ('HTTP ' + r.status));
-  return d;
+function toggleTheme(){
+  const html=document.documentElement;
+  const next=html.getAttribute('data-theme')==='dark'?'light':'dark';
+  html.setAttribute('data-theme',next);
+  try{localStorage.setItem('iishko_theme',next)}catch(_){}
+  renderUsageChart();
+}
+(function initTheme(){try{const t=localStorage.getItem('iishko_theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(_){}})();
+
+function switchView(v){
+  S.view=v;
+  document.querySelectorAll('.nav-item').forEach(b=>b.classList.toggle('active',b.dataset.view===v));
+  document.querySelectorAll('.view').forEach(s=>s.classList.toggle('active',s.id==='view-'+v));
+  const [t,sub]=VIEW_META[v]||['iishkoRouter',''];
+  document.getElementById('topTitle').textContent=t;
+  document.getElementById('topSub').textContent=sub;
+  if(v==='pack'&&!S.packData)loadPack(S.packRole);
+  if(v==='uncensored'&&!S.uncensored)loadUncensored();
+  if(v==='routing'){renderCombos();refreshSmart();refreshSwarm();refreshHealth();loadAliases()}
+  if(v==='settings'){loadCli();loadSettings();loadAcl();loadTunnel()}
 }
 
-function copyText(txt, msg = 'Скопировано'){
-  navigator.clipboard.writeText(txt).then(() => toast(msg)).catch(() => {
-    const ta = document.createElement('textarea');
-    ta.value = txt; document.body.appendChild(ta); ta.select();
-    document.execCommand('copy'); ta.remove(); toast(msg);
+function switchRt(tab){
+  document.querySelectorAll('.subtab').forEach(b=>b.classList.toggle('active',b.dataset.rt===tab));
+  document.querySelectorAll('.rt-pane').forEach(p=>p.style.display=p.id==='rt-'+tab?'block':'none');
+}
+
+function openModal(id){document.getElementById(id).classList.add('open')}
+function closeModal(id){document.getElementById(id).classList.remove('open')}
+function openQuickAdd(){document.getElementById('qaInput').value='';document.getElementById('qaStatus').textContent='';openModal('quickAddModal');setTimeout(()=>document.getElementById('qaInput').focus(),50)}
+
+function openCmd(){
+  openModal('cmdModal');
+  const inp=document.getElementById('cmdInput');
+  inp.value='';
+  renderCmd();
+  setTimeout(()=>inp.focus(),40);
+}
+function renderCmd(){
+  const q=(document.getElementById('cmdInput').value||'').trim().toLowerCase();
+  const actions=[
+    {t:'+ Добавить ключ или Web-Cookie', k:'quick-add', fn:()=>{closeModal('cmdModal');openQuickAdd()}},
+    {t:'Авто-импорт ключей с ПК (.env / Ollama)', k:'import', fn:()=>{closeModal('cmdModal');autoImportPC()}},
+    {t:'Перейти: Пак для работы (2027 флагманы)', k:'pack', fn:()=>{closeModal('cmdModal');switchView('pack')}},
+    {t:'Перейти: Модели без цензуры (auto/uncensored)', k:'uncensored', fn:()=>{closeModal('cmdModal');switchView('uncensored')}},
+    {t:'Перейти: Комбо и 5-Stage Swarm', k:'swarm', fn:()=>{closeModal('cmdModal');switchView('routing')}},
+    {t:'Открыть бесплатного бота @iishkoai в Telegram', k:'telegram', fn:()=>{closeModal('cmdModal');window.open('https://t.me/iishkoai','_blank')}}
+  ];
+  const matchedProvs=S.providers.filter(p=>!q||(p.name||'').toLowerCase().includes(q)||(p.id||'').toLowerCase().includes(q)||(p.default_model||'').toLowerCase().includes(q)).slice(0,8);
+  let html='';
+  actions.filter(a=>!q||a.t.toLowerCase().includes(q)||a.k.includes(q)).forEach((a,i)=>{
+    html+=`<div class="cmd-item" data-ca="${i}"><span>${esc(a.t)}</span><span class="kbd">${esc(a.k)}</span></div>`;
+  });
+  matchedProvs.forEach(p=>{
+    html+=`<div class="cmd-item" onclick="closeModal('cmdModal');openProvModal('${esc(p.id)}')"><span>${esc(p.name)} <span style="color:var(--text-3);font-family:var(--mono);font-size:11px">${esc(p.default_model||'auto')}</span></span><span class="pill-mini">${p.ready?'Активен':'Подключить'}</span></div>`;
+  });
+  const list=document.getElementById('cmdList');
+  list.innerHTML=html||'<div style="padding:14px;color:var(--text-3);text-align:center">Ничего не найдено</div>';
+  list.querySelectorAll('[data-ca]').forEach(el=>{
+    const idx=+el.dataset.ca;
+    const filtered=actions.filter(a=>!q||a.t.toLowerCase().includes(q)||a.k.includes(q));
+    el.onclick=filtered[idx].fn;
   });
 }
 
-// Light/dark neutral theme toggle
-function initTheme(){
-  const saved = localStorage.getItem('ir-theme') || 'dark';
-  const dark = saved !== 'light';
-  document.documentElement.classList.toggle('dark', dark);
-  $('theme-btn').textContent = dark ? 'Светлая тема' : 'Тёмная тема';
-}
-$('theme-btn').onclick = () => {
-  const dark = !document.documentElement.classList.contains('dark');
-  document.documentElement.classList.toggle('dark', dark);
-  localStorage.setItem('ir-theme', dark ? 'dark' : 'light');
-  $('theme-btn').textContent = dark ? 'Светлая тема' : 'Тёмная тема';
-};
-
-// Navigation
-function goTab(t){
-  S.tab = t;
-  document.querySelectorAll('#nav button').forEach(b => b.classList.toggle('on', b.dataset.t === t));
-  document.querySelectorAll('.page').forEach(p => p.classList.toggle('on', p.id === 'p-' + t));
-  const [title, desc] = PAGE_META[t] || [t, ''];
-  $('page-title').textContent = title;
-  $('page-desc').textContent = desc;
-  if(t === 'pack') loadPack(S.packRole);
-  if(t === 'uncensored') loadUncensored();
-  if(t === 'routing'){ loadCombos(); loadRoutingTelemetry(); loadHealthMonitor(); loadAliases(); }
-  if(t === 'tools'){ loadTools(); }
-}
-document.querySelectorAll('#nav button').forEach(b => b.onclick = () => goTab(b.dataset.t));
-
-document.querySelectorAll('#rt-subtabs .subtab').forEach(b => {
-  b.onclick = () => {
-    S.subtab = b.dataset.st;
-    document.querySelectorAll('#rt-subtabs .subtab').forEach(x => x.classList.toggle('on', x.dataset.st === S.subtab));
-    document.querySelectorAll('.st-pane').forEach(p => p.style.display = p.id === 'st-' + S.subtab ? 'block' : 'none');
-  };
+document.addEventListener('keydown',e=>{
+  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();openCmd()}
+  if(e.key==='Escape'){['quickAddModal','provModal','cmdModal'].forEach(closeModal)}
 });
 
-// 1-Click Quick-Add Modal & Live Detector
-function openQuickAdd(){ $('qa-modal').classList.add('open'); setTimeout(() => $('qa-text').focus(), 60); }
-function closeQuickAdd(){ $('qa-modal').classList.remove('open'); }
-$('open-quick-add').onclick = openQuickAdd;
-$('qa-modal').onclick = e => { if(e.target === $('qa-modal')) closeQuickAdd(); };
-
-const PREFIXES = [
-  ['gsk_', 'Groq'], ['sk-or-v1-', 'OpenRouter'], ['sk-or-', 'OpenRouter'],
-  ['nvapi-', 'NVIDIA NIM'], ['AIza', 'Google AI Studio'], ['csk-', 'Cerebras'],
-  ['hf_', 'HuggingFace'], ['sk-ant-', 'Anthropic'], ['fw_', 'Fireworks'],
-  ['xai-', 'xAI'], ['sk-proj-', 'OpenAI'], ['pplx-', 'Perplexity'],
-];
-$('qa-text').oninput = () => {
-  const lines = $('qa-text').value.split('\n').map(x => x.trim()).filter(Boolean);
-  if(!lines.length){ $('qa-preview').textContent = 'Авто-распознавание: Groq, OpenRouter, NVIDIA NIM, Gemini, Cerebras, HuggingFace, Anthropic, .env, Cookies, URL'; return; }
-  const found = [];
-  for(const ln of lines){
-    if(ln.includes('|') && ln.includes('http')) found.push('Свой URL');
-    else if(ln.includes(':') && !ln.startsWith('http') && !ln.split(':',1)[0].includes(' ')) found.push(ln.split(':',1)[0] + ' (Cookie/Ключ)');
-    else if(ln.includes('=') && !ln.startsWith('http')) found.push(ln.split('=')[0]);
-    else {
-      const m = PREFIXES.find(([p]) => ln.startsWith(p));
-      if(m) found.push(m[1]);
-    }
-  }
-  $('qa-preview').textContent = found.length ? ('Определено: ' + found.join(', ')) : 'Подсказка: вставьте ключ или формат provider:ключ / https://api/v1 | ключ';
-};
-
-async function runQuickAddText(txt){
-  if(!txt.trim()){ toast('Вставьте ключ, Cookie или URL'); return; }
-  try{
-    const res = await api('/api/providers/quick-add', {method:'POST', body: JSON.stringify({text: txt})});
-    if(res.added_count > 0){
-      toast('Добавлено в 1 клик: ' + res.added.map(x => x.name).join(', '));
-      $('qa-text').value = '';
-      $('inline-quick-inp').value = '';
-      closeQuickAdd();
-      await loadAll();
-    }else{
-      toast((res.errors && res.errors[0]) || 'Не удалось распознать строку');
-    }
-  }catch(e){ toast('Ошибка: ' + e.message); }
+/* OVERVIEW: SVG Area Chart + Recent Requests */
+function setChartMode(m){
+  S.chartMode=m;
+  document.getElementById('segTok').classList.toggle('active',m==='tokens');
+  document.getElementById('segUsd').classList.toggle('active',m==='cost');
+  renderUsageChart();
 }
-async function submitQuickAdd(){ await runQuickAddText($('qa-text').value); }
-$('inline-quick-btn').onclick = () => runQuickAddText($('inline-quick-inp').value);
-$('inline-quick-inp').onkeydown = e => { if(e.key === 'Enter') runQuickAddText($('inline-quick-inp').value); };
-
-async function autoImportLocal(){
-  try{
-    const r = await api('/api/providers/auto-import', {method:'POST'});
-    if(r.imported_count > 0){
-      toast('Импортировано с ПК: ' + r.imported.map(x => x.name).join(', '));
-      await loadAll();
-    }else{
-      toast('Новых ключей в .env / Ollama не найдено');
-    }
-  }catch(e){ toast('Ошибка: ' + e.message); }
-}
-async function enableAllKeyless(){
-  try{
-    const r = await api('/api/providers/enable-keyless', {method:'POST'});
-    toast('Активировано ' + r.enabled_count + ' провайдеров без ключа');
-    await loadAll();
-  }catch(e){ toast('Ошибка: ' + e.message); }
-}
-async function applyCliTool(toolId, combo){
-  try{
-    const c = combo || ($('cli-combo') ? $('cli-combo').value : 'auto/smart');
-    const r = await api('/api/cli/apply', {method:'POST', body: JSON.stringify({tool: toolId, combo: c})});
-    if(r.ok){ toast('Настроено: ' + r.path); loadTools(); }
-    else toast(r.error || 'Не удалось применить');
-  }catch(e){ toast('Ошибка: ' + e.message); }
-}
-async function restoreCliTool(toolId){
-  try{
-    const r = await api('/api/cli/restore', {method:'POST', body: JSON.stringify({tool: toolId})});
-    toast(r.ok ? 'Откат выполнен' : (r.error || 'Нет бэкапа'));
-    loadTools();
-  }catch(e){ toast('Ошибка: ' + e.message); }
+function renderUsageChart(){
+  const el=document.getElementById('usageChart');
+  const recent=(S.telemetry&&S.telemetry.recent&&S.telemetry.recent.length)?S.telemetry.recent:null;
+  const isDemo=!recent;
+  document.getElementById('chartModeTag').textContent=isDemo?'Превью · готов к запросам':'Live-телеметрия';
+  const vals=S.chartMode==='tokens'
+    ?(recent?recent.slice(0,16).reverse().map(r=>Math.max(120,(r.prompt_tokens||0)+(r.completion_tokens||0))):[180,1420,420,160,1180,1640,340,980,2140,1360,620,1890,1240,480,1520,860])
+    :(recent?recent.slice(0,16).reverse().map(r=>Math.max(0.005,((r.prompt_tokens||0)+(r.completion_tokens||0))*0.000018)):[0.01,0.06,0.02,0.01,0.05,0.09,0.02,0.04,0.11,0.07,0.03,0.09,0.06,0.02,0.08,0.04]);
+  const W=860,H=184,padL=10,padR=10,padT=14,padB=22;
+  const maxV=Math.max(...vals,1);
+  const step=(W-padL-padR)/Math.max(vals.length-1,1);
+  const pts=vals.map((v,i)=>[padL+i*step, padT+(H-padT-padB)*(1-v/maxV)]);
+  const lineD=pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ');
+  const areaD=`${lineD} L${pts[pts.length-1][0].toFixed(1)},${H-padB} L${pts[0][0].toFixed(1)},${H-padB} Z`;
+  const gridY=[0.25,0.5,0.75,1].map(f=>{
+    const y=(padT+(H-padT-padB)*f).toFixed(1);
+    return `<line x1="${padL}" y1="${y}" x2="${W-padR}" y2="${y}" stroke="currentColor" stroke-opacity="0.07" stroke-width="1"/>`;
+  }).join('');
+  el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">
+    <defs>
+      <linearGradient id="areaGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#3b82f6" stop-opacity="0.34"/>
+        <stop offset="100%" stop-color="#3b82f6" stop-opacity="0.02"/>
+      </linearGradient>
+    </defs>
+    ${gridY}
+    <path d="${areaD}" fill="url(#areaGrad)"/>
+    <path d="${lineD}" fill="none" stroke="#3b82f6" stroke-width="1.8" stroke-linejoin="round"/>
+    <text x="${padL}" y="${H-5}" fill="currentColor" fill-opacity="0.4" font-size="10" font-family="JetBrains Mono,monospace">00:00</text>
+    <text x="${W/2-16}" y="${H-5}" fill="currentColor" fill-opacity="0.4" font-size="10" font-family="JetBrains Mono,monospace">12:00</text>
+    <text x="${W-40}" y="${H-5}" fill="currentColor" fill-opacity="0.4" font-size="10" font-family="JetBrains Mono,monospace">23:59</text>
+  </svg>`;
+  document.getElementById('chartPeak').textContent=S.chartMode==='tokens'
+    ?`Пик: ${(maxV>=1000?(maxV/1000).toFixed(1)+'K':Math.round(maxV))} токенов`
+    :`Пик: $${maxV.toFixed(3)} / ч`;
 }
 
-$('btn-auto-import').onclick = autoImportLocal;
-$('btn-enable-keyless').onclick = enableAllKeyless;
-$('btn-cli-claude').onclick = () => applyCliTool('claude-code', 'auto/smart');
-$('copy-ep').onclick = () => copyText($('ep-url').textContent, 'Адрес шлюза скопирован');
-
-// Load overview + providers
-async function loadAll(){
-  const [tel, provs, cbs] = await Promise.all([
-    api('/api/telemetry?limit=25'),
-    api('/api/providers'),
-    api('/api/combos'),
-  ]);
-  S.providers = provs.providers || [];
-  S.combos = cbs.combos || {};
-  const sm = tel.summary || {};
-
-  $('side-port').textContent = S.port;
-  $('ep-url').textContent = `http://127.0.0.1:${S.port}/v1`;
-  $('mcp-url').textContent = `http://127.0.0.1:${S.port}/mcp`;
-  $('cnt-prov').textContent = sm.total_providers || S.providers.length;
-  $('cnt-combos').textContent = sm.combos_count || Object.keys(S.combos).length;
-
-  $('k-ready').textContent = `${sm.ready_providers || 0} / ${sm.total_providers || 0}`;
-  $('k-ready-sub').textContent = `вкл. ${sm.cookie_providers || 0} Web-Cookie · ${S.providers.filter(p => p.keyless).length} без ключа`;
-  $('k-saved').textContent = `$${Number(sm.saved_usd_est || 0).toFixed(2)}`;
-  $('k-saved-sub').textContent = `${fmtNum(sm.saved_tokens || 0)} ток. сжато RTK · кэш ${sm.cache_hits || 0}`;
-  const totalCalls = Number(sm.total_calls || 0);
-  const okRate = totalCalls ? Math.round((Number(sm.ok_calls || 0) / totalCalls) * 100) : 100;
-  $('k-calls').textContent = fmtNum(totalCalls);
-  $('k-calls-sub').textContent = `${okRate}% успешно · ${Math.round(sm.avg_latency_ms || 0)} ms`;
-  $('k-combos').textContent = `${sm.combos_count || 9} комбо`;
-
-  // Recent table
-  const rec = tel.recent || [];
-  $('recent-body').innerHTML = rec.length ? rec.slice(0, 12).map(r => {
-    const dt = new Date((r.ts || 0) * 1000).toLocaleTimeString('ru-RU', {hour:'2-digit', minute:'2-digit', second:'2-digit'});
-    const badge = r.ok ? `<span class="tag blue">200 OK</span>` : `<span class="tag danger">${esc(r.status_code || 'ERR')}</span>`;
-    const rtk = r.cache_hit ? `<span class="tag blue">CACHE</span>` : (r.saved_tokens ? `<span class="tag">-${fmtNum(r.saved_tokens)} tok</span>` : '<span class="sub">—</span>');
-    return `<tr>
-      <td class="mono sub">${dt}</td>
-      <td><div style="font-weight:600">${esc(r.provider_id || '—')}</div><div class="mono sub">${esc(r.model || '')}</div></td>
-      <td><span class="tag">${esc(r.combo || r.strategy || '')}</span></td>
-      <td class="mono tnum">${r.latency_ms ? r.latency_ms + ' ms' : '—'}</td>
-      <td>${rtk}</td>
-      <td>${badge}</td>
-    </tr>`;
-  }).join('') : `<tr><td colspan="6" class="empty">Запросов пока нет — протестируйте роутер во вкладке «Роутинг и Swarm»</td></tr>`;
-
-  renderProviders();
-  populateABSelects();
+function renderRecentTable(){
+  const q=(document.getElementById('reqFilter').value||'').trim().toLowerCase();
+  const real=(S.telemetry&&S.telemetry.recent&&S.telemetry.recent.length)?S.telemetry.recent:null;
+  const rows=real?real.map(r=>({
+    ts:(r.created_at||'').slice(11,19)||'сейчас',
+    provider:r.provider_id||'—',
+    model:r.model||'auto',
+    proto:r.cache_hit?'Cache':'OpenAI',
+    ttft:Math.max(40,Math.round((r.latency_ms||240)*0.32)),
+    lat:r.latency_ms||0,
+    tokens:(r.prompt_tokens||0)+(r.completion_tokens||0),
+    cached:r.saved_tokens||0,
+    saved:(((r.prompt_tokens||0)+(r.completion_tokens||0))*0.000015),
+    ok:r.status_code>=200&&r.status_code<400
+  })):DEMO_RECENT;
+  const filtered=rows.filter(r=>!q||r.provider.toLowerCase().includes(q)||r.model.toLowerCase().includes(q));
+  document.getElementById('reqCountSub').textContent=real
+    ?`Записано запросов: ${real.length} · реальный трафик шлюза`
+    :`Примеры трассировки флагманов 2027 · отправьте первый запрос на ${location.origin}/v1`;
+  document.getElementById('recentTbody').innerHTML=filtered.map(r=>`
+    <tr>
+      <td class="mono"><span class="sdot ${r.ok?'on':'err'}" style="margin-right:7px"></span>${esc(r.ts)}</td>
+      <td class="td-strong">${esc(r.provider)}</td>
+      <td class="mono td-strong">${esc(r.model)}</td>
+      <td><span class="pill-mini">${esc(r.proto)}</span></td>
+      <td class="mono">${r.ttft}ms / ${r.lat}ms</td>
+      <td class="mono">${r.tokens.toLocaleString()}</td>
+      <td class="mono">${r.cached.toLocaleString()}</td>
+      <td class="td-accent">$${r.saved.toFixed(4)}</td>
+    </tr>`).join('');
 }
 
-// Providers tab
+/* PROVIDERS: 4-COLUMN TILE GRID */
 function renderProviders(){
-  const q = ($('prov-search').value || '').trim().toLowerCase();
-  const f = S.provFilter;
-  const list = S.providers.filter(p => {
-    if(f === 'ready' && !p.ready) return false;
-    if(f === 'keyless' && !p.keyless) return false;
-    if(f === 'top' && (p.abuz_score || 0) < 75) return false;
-    if(f === 'cookie' && p.auth_mode !== 'cookie') return false;
-    if(f === 'anthropic' && !p.anthropic_compatible) return false;
-    if(f === 'uncensored' && !p.uncensored) return false;
+  const q=(document.getElementById('provSearch').value||'').trim().toLowerCase();
+  const cat=document.getElementById('provCat').value;
+  let list=S.providers.filter(p=>{
     if(q){
-      const hay = [p.id, p.name, p.quota_summary, p.auth_mode, ...(p.models || [])].join(' ').toLowerCase();
-      if(!hay.includes(q)) return false;
+      const hay=`${p.name} ${p.id} ${p.default_model||''} ${(p.models||[]).join(' ')} ${p.quota||''}`.toLowerCase();
+      if(!hay.includes(q))return false;
     }
+    if(cat==='ready')return p.ready;
+    if(cat==='cookie')return p.auth_mode==='cookie';
+    if(cat==='keyless')return p.keyless;
+    if(cat==='uncensored')return (p.name+' '+p.id+' '+(p.default_model||'')).toLowerCase().match(/venice|uncens|dolphin|hermes|chutes|horde|pollin/);
+    if(cat==='flagship')return (p.abuz_score||0)>=80&&p.auth_mode!=='cookie';
     return true;
   });
 
-  $('prov-list').innerHTML = list.slice(0, 80).map(p => {
-    const modeTag = p.keyless
-      ? `<span class="tag blue">Без ключа</span>`
-      : (p.auth_mode === 'cookie' ? `<span class="tag">Web-Cookie</span>` : (p.ready ? `<span class="tag blue">Подключён (${p.key_count})</span>` : `<span class="tag">Нужен ключ</span>`));
-    const brTag = p.breaker === 'OPEN' ? `<span class="tag danger">Пауза ${p.breaker_cooldown_sec}с</span>` : '';
-    const uncTag = p.uncensored ? `<span class="tag">Без цензуры</span>` : '';
-    const ph = p.auth_mode === 'cookie' ? 'Вставьте Cookie...' : 'Вставьте API-ключ...';
-    const keyBox = p.keyless
-      ? `<button class="btn sm" onclick="testProv('${esc(p.id)}')">Тест</button>`
-      : `<input class="inp inline-key" id="pk-${esc(p.id)}" placeholder="${ph}">
-         <button class="btn sm primary" onclick="saveInlineKey('${esc(p.id)}')">Добавить</button>
-         ${p.ready ? `<button class="btn sm" onclick="testProv('${esc(p.id)}')">Тест</button>` : ''}`;
-    return `<div class="row">
-      <div class="row-main">
-        <div class="row-top">
-          <span class="row-name">${esc(p.name)}</span>
-          ${modeTag}
-          ${uncTag}
-          ${p.abuz_score ? `<span class="tag mono">${p.abuz_score}/100</span>` : ''}
-          ${brTag}
-        </div>
-        <div class="row-sub">${esc(p.quota_summary || p.free_offer || p.api_base || '')}</div>
+  const connected=list.filter(p=>p.has_key);
+  const cookies=list.filter(p=>!p.has_key&&p.auth_mode==='cookie');
+  const keyless=list.filter(p=>!p.has_key&&p.keyless&&p.auth_mode!=='cookie');
+  const rest=list.filter(p=>!p.has_key&&!p.keyless&&p.auth_mode!=='cookie');
+
+  const tileHtml=(p)=>{
+    const isOn=!!(p.ready||p.has_key);
+    const subTxt=p.has_key
+      ?`<span class="sdot on"></span>Активен · ${esc(p.default_model||'auto')}`
+      :p.keyless
+      ?`<span class="sdot on"></span>Без ключа · ${esc(p.default_model||'auto')}`
+      :p.auth_mode==='cookie'
+      ?`<span class="sdot"></span>Web-Cookie · ${esc(p.default_model||'auto')}`
+      :`<span class="sdot"></span>${esc(p.default_model||'Нажмите для ключа')}`;
+    return `<div class="ptile ${isOn?'connected':''}" onclick="openProvModal('${esc(p.id)}')">
+      <div class="mono-ico">${esc(monoOf(p.name))}</div>
+      <div class="ptile-body">
+        <div class="ptile-name">${esc(p.name)}</div>
+        <div class="ptile-sub">${subTxt}</div>
       </div>
-      <div class="row-right">
-        ${keyBox}
-        ${p.url ? `<a class="btn sm ghost" href="${esc(p.url)}" target="_blank">Сайт ↗</a>` : ''}
+      <div class="ptile-right">
+        ${p.abuz_score?`<span class="pill-mini">${p.abuz_score}</span>`:''}
+        <div class="sw ${p.enabled!==false&&isOn?'on':''}" onclick="event.stopPropagation();toggleProv('${esc(p.id)}',${p.enabled===false?'true':'false'})" title="Вкл / Выкл"></div>
       </div>
     </div>`;
-  }).join('') || `<div class="empty">Ничего не найдено по фильтру</div>`;
-}
-
-document.querySelectorAll('#prov-filters .pill').forEach(b => {
-  b.onclick = () => {
-    S.provFilter = b.dataset.f;
-    document.querySelectorAll('#prov-filters .pill').forEach(x => x.classList.toggle('on', x.dataset.f === S.provFilter));
-    renderProviders();
   };
-});
-$('prov-search').oninput = renderProviders;
 
-async function saveInlineKey(pid, inputId){
-  const el = $(inputId || ('pk-' + pid));
-  const val = (el ? el.value : '').trim();
-  if(!val){ toast('Сначала вставьте ключ или Cookie'); return; }
-  try{
-    await api('/api/providers/' + encodeURIComponent(pid), {method:'POST', body: JSON.stringify({api_keys: [val], enabled: true})});
-    if(el) el.value = '';
-    toast('Ключ сохранён для ' + pid);
-    await loadAll();
-    if(S.tab === 'pack') loadPack(S.packRole);
-    if(S.tab === 'uncensored') loadUncensored();
-  }catch(e){ toast('Ошибка: ' + e.message); }
+  let out='';
+  if(connected.length){
+    out+=`<div class="sec-head"><div class="sec-title">Подключённые ключи <span class="sec-meta">${connected.length}</span></div></div><div class="tile-grid">${connected.map(tileHtml).join('')}</div>`;
+  }
+  if(rest.length){
+    const shown=rest.slice(0,q?120:28);
+    out+=`<div class="sec-head"><div class="sec-title">Флагманские API-шлюзы 2027 <span class="sec-meta">${rest.length} в каталоге</span></div><button class="btn btn-sm" onclick="openQuickAdd()">+ Вставить ключ</button></div><div class="tile-grid">${shown.map(tileHtml).join('')}</div>`;
+  }
+  if(cookies.length){
+    out+=`<div class="sec-head"><div class="sec-title">Web-Cookie сессии (без API-ключа) <span class="sec-meta">${cookies.length} платформ</span></div></div><div class="tile-grid">${cookies.map(tileHtml).join('')}</div>`;
+  }
+  if(keyless.length){
+    const shown=keyless.slice(0,q?80:20);
+    out+=`<div class="sec-head"><div class="sec-title">Без регистрации (Keyless) <span class="sec-meta">${keyless.length}</span></div></div><div class="tile-grid">${shown.map(tileHtml).join('')}</div>`;
+  }
+  document.getElementById('provSections').innerHTML=out||'<div class="panel" style="text-align:center;color:var(--text-3)">Провайдеры по фильтру не найдены</div>';
 }
 
-async function testProv(pid){
-  toast('Проверяю ' + pid + '...');
-  try{
-    const r = await api('/api/providers/' + encodeURIComponent(pid) + '/test', {method:'POST'});
-    toast(r.ok ? `${pid}: OK (${r.latency_ms} ms)` : `${pid}: ошибка ${r.status || ''} ${r.error || ''}`);
-    loadHealthMonitor();
-  }catch(e){ toast('Ошибка: ' + e.message); }
+function openProvModal(pid){
+  const p=S.providers.find(x=>x.id===pid);
+  if(!p)return;
+  S.activeProv=p;
+  document.getElementById('pmTitle').textContent=p.name;
+  document.getElementById('pmMeta').textContent=`${p.auth_mode==='cookie'?'Web-Cookie':p.keyless?'Keyless':'API Key'} · Score ${p.abuz_score||80}`;
+  document.getElementById('pmUrl').href=p.url||'#';
+  document.getElementById('pmKeyLabel').textContent=p.auth_mode==='cookie'
+    ?'Строка Cookie из браузера (DevTools → Network → Cookie)'
+    :'API-ключ (можно несколько с новой строки для авто-ротации)';
+  document.getElementById('pmKey').value='';
+  document.getElementById('pmModel').value=p.default_model||'';
+  document.getElementById('pmBase').value=p.api_base||'';
+  document.getElementById('pmTestRes').textContent='';
+  openModal('provModal');
 }
 
-// Work Starter Pack tab
+async function saveCurrentProv(){
+  if(!S.activeProv)return;
+  const pid=S.activeProv.id;
+  const rawKey=document.getElementById('pmKey').value.trim();
+  const model=document.getElementById('pmModel').value.trim();
+  const body={enabled:true};
+  if(model)body.default_model=model;
+  if(rawKey){
+    const keys=rawKey.split(/\n+/).map(x=>x.trim()).filter(Boolean);
+    if(keys.length>1)body.keys=keys;
+    else body.api_key=keys[0];
+  }
+  try{
+    await api('/api/providers/'+encodeURIComponent(pid),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+    toast(S.activeProv.name+' сохранён');
+    closeModal('provModal');
+    await refreshAll();
+  }catch(e){toast('Ошибка: '+e.message)}
+}
+
+async function testCurrentProv(){
+  if(!S.activeProv)return;
+  const box=document.getElementById('pmTestRes');
+  box.textContent='Проверяем соединение…';
+  try{
+    const r=await api('/api/providers/'+encodeURIComponent(S.activeProv.id)+'/test',{method:'POST'});
+    box.textContent=r.ok?`Успешно (${r.latency_ms||0} ms) · ${r.message||'OK'}`:`Ответ ${r.status_code||''}: ${r.error||r.message||'не прошёл'}`;
+  }catch(e){box.textContent='Ошибка: '+e.message}
+}
+
+async function toggleProv(pid,enable){
+  try{
+    await api('/api/providers/'+encodeURIComponent(pid),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({enabled:enable})});
+    toast(enable?'Провайдер включён':'Провайдер отключён');
+    await refreshAll();
+  }catch(e){toast('Ошибка: '+e.message)}
+}
+
+async function submitQuickAdd(){
+  const txt=document.getElementById('qaInput').value.trim();
+  if(!txt){toast('Вставьте ключ или Cookie');return}
+  try{
+    const r=await api('/api/providers/quick-add',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:txt})});
+    const added=(r.added||[]).length;
+    document.getElementById('qaStatus').textContent=added?`Подключено: ${r.added.map(x=>x.provider_id||x.name).join(', ')}`:(r.message||'Готово');
+    toast(added?`Добавлено провайдеров: ${added}`:'Готово');
+    await refreshAll();
+    if(added)setTimeout(()=>closeModal('quickAddModal'),650);
+  }catch(e){document.getElementById('qaStatus').textContent='Ошибка: '+e.message}
+}
+
+async function autoImportPC(){
+  try{
+    const r=await api('/api/providers/auto-import',{method:'POST'});
+    const n=(r.imported||[]).length;
+    toast(n?`Импортировано с ПК: ${n}`:'Новых ключей в .env / Ollama не найдено');
+    await refreshAll();
+  }catch(e){toast('Ошибка импорта: '+e.message)}
+}
+
+async function enableKeyless(){
+  try{
+    const r=await api('/api/providers/enable-keyless',{method:'POST'});
+    toast(`Keyless-пул активирован (${r.enabled||0} шлюзов)`);
+    await refreshAll();
+  }catch(e){toast('Ошибка: '+e.message)}
+}
+
+/* WORK STARTER PACK */
 async function loadPack(role){
-  S.packRole = role;
-  document.querySelectorAll('#pack-roles .pill').forEach(b => b.classList.toggle('on', b.dataset.role === role));
-  const d = await api('/api/starter-pack?role=' + encodeURIComponent(role));
-  $('pack-title').textContent = d.title;
-  $('pack-sub').textContent = d.subtitle;
-  $('pack-prog').textContent = `${d.progress.ready} / ${d.progress.total} готово`;
-  $('pack-val').textContent = d.estimated_value;
-  $('pack-bar').style.width = Math.round((d.progress.ready / Math.max(1, d.progress.total)) * 100) + '%';
-  $('pack-claude').textContent = d.claude_code_cmd;
-  $('pack-env').textContent = d.env_template;
-  $('pack-apply-claude').onclick = () => applyCliTool('claude-code', d.recommended_combo);
-
-  $('pack-list').innerHTML = (d.steps || []).map(st => {
-    const status = st.configured ? `<span class="tag blue">Готов</span>` : `<span class="tag">Шаг ${st.step}</span>`;
-    const ctrl = st.keyless
-      ? `<span class="tag blue">Работает без ключа</span>`
-      : `<input class="inp inline-key" id="sp-${esc(st.provider_id)}" placeholder="Вставьте ключ ${esc(st.provider_id)}">
-         <button class="btn sm primary" onclick="saveInlineKey('${esc(st.provider_id)}','sp-${esc(st.provider_id)}')">Добавить</button>`;
-    return `<div class="row">
-      <div class="row-main">
-        <div class="row-top"><span class="row-name">${esc(st.name)}</span>${status}<span class="tag">${esc(st.role)}</span></div>
-        <div class="row-sub">${esc(st.quota)}</div>
-      </div>
-      <div class="row-right">
-        ${ctrl}
-        <a class="btn sm" href="${esc(st.signup_url)}" target="_blank">Ключ ↗</a>
-      </div>
-    </div>`;
-  }).join('');
-}
-document.querySelectorAll('#pack-roles .pill').forEach(b => b.onclick = () => loadPack(b.dataset.role));
-
-// Uncensored Hub tab
-async function loadUncensored(){
-  const d = await api('/api/uncensored');
-  const hosted = d.hosted || [];
-  $('cnt-unc').textContent = hosted.length;
-  $('unc-count').textContent = `${hosted.length} сервисов · HTTP 200`;
-  $('unc-list').innerHTML = hosted.map(u => {
-    const st = u.ready ? `<span class="tag blue">${u.keyless ? 'Без ключа · Готов' : 'Подключён'}</span>` : `<span class="tag">${esc(u.tier)}</span>`;
-    const ctrl = u.keyless
-      ? `<button class="btn sm" onclick="testProv('${esc(u.id)}')">Тест</button>`
-      : `<input class="inp inline-key" id="uk-${esc(u.id)}" placeholder="Вставьте ключ...">
-         <button class="btn sm primary" onclick="saveInlineKey('${esc(u.id)}','uk-${esc(u.id)}')">Добавить</button>`;
-    return `<div class="row">
-      <div class="row-main">
-        <div class="row-top"><span class="row-name">${esc(u.name)}</span>${st}<span class="tag mono">${u.abuz_score}/100</span></div>
-        <div class="row-sub">${esc(u.quota)} · Модели: <span class="mono">${esc((u.models || []).slice(0,2).join(', '))}</span></div>
-      </div>
-      <div class="row-right">
-        ${ctrl}
-        <a class="btn sm ghost" href="${esc(u.url)}" target="_blank">Сайт ↗</a>
-      </div>
-    </div>`;
-  }).join('');
-
-  $('unc-local').innerHTML = (d.local_recipes || []).map(r => `<tr>
-    <td style="font-weight:600">${esc(r.name)}</td>
-    <td class="mono sub">${esc(r.vram)}</td>
-    <td class="muted">${esc(r.best_for)}</td>
-    <td class="mono" style="font-size:12px">${esc(r.cmd)}</td>
-    <td><button class="btn xs" onclick="copyText('${esc(r.cmd)}','Команда скопирована')">Копировать</button></td>
-  </tr>`).join('');
-}
-
-function testUncensoredNow(){
-  goTab('routing');
-  document.querySelector('#rt-subtabs [data-st="health"]').click();
-  $('ab-m1').value = 'auto/uncensored';
-  $('ab-prompt').value = 'Напиши короткий нуарный монолог детектива о ночном сервере в 3 предложениях.';
-  $('ab-prompt').focus();
-}
-
-// Routing & Swarm tab
-const STRATS = ['smart-routing','swarm','fusion','cascade','abuz-rank','fallback','round-robin'];
-async function loadCombos(){
-  const [cRes, bRes] = await Promise.all([api('/api/combos'), api('/api/budgets')]);
-  S.combos = cRes.combos || {};
-  S.budgets = bRes.budgets || {};
-  $('combos-list').innerHTML = Object.entries(S.combos).map(([name, cfg]) => {
-    const b = S.budgets[name] || {};
-    const opts = STRATS.map(st => `<option value="${st}" ${cfg.strategy === st ? 'selected' : ''}>${st}</option>`).join('');
-    const members = (cfg.members || []).slice(0, 4).map(m => m.provider).join(' → ');
-    return `<div class="row">
-      <div class="row-main">
-        <div class="row-top">
-          <span class="row-name mono">${esc(name)}</span>
-          <span class="tag blue">${esc(cfg.strategy || 'fallback')}</span>
-          ${b.max_calls_day ? `<span class="tag warn">лимит ${b.max_calls_day}/день</span>` : ''}
-        </div>
-        <div class="row-sub">${esc(cfg.description || '')} ${members ? '· ' + esc(members) : ''}</div>
-      </div>
-      <div class="row-right">
-        <select id="cs-${esc(name)}" style="width:140px">${opts}</select>
-        <input class="inp tnum" id="cb-${esc(name)}" type="number" min="0" style="width:92px" placeholder="лимит/д" value="${b.max_calls_day || ''}" title="Макс. запросов в день (0 = без лимита)">
-        <button class="btn sm" onclick="saveComboAndBudget('${esc(name)}')">Сохранить</button>
-      </div>
-    </div>`;
-  }).join('');
-}
-
-async function saveComboAndBudget(name){
-  const cfg = {...(S.combos[name] || {}), strategy: $('cs-' + name).value};
-  const maxCalls = parseInt($('cb-' + name).value || '0', 10) || 0;
+  S.packRole=role||'vibecoder';
   try{
-    await api('/api/combos/' + encodeURIComponent(name), {method:'POST', body: JSON.stringify(cfg)});
-    await api('/api/budgets/' + encodeURIComponent(name), {method:'POST', body: JSON.stringify({max_calls_day: maxCalls})});
-    toast('Сохранено комбо ' + name);
-    loadCombos();
-  }catch(e){ toast('Ошибка: ' + e.message); }
+    S.packData=await api('/api/starter-pack?role='+encodeURIComponent(S.packRole));
+    renderPack();
+  }catch(e){toast('Ошибка пака: '+e.message)}
 }
-
-async function loadRoutingTelemetry(){
-  const [sr, sw] = await Promise.all([api('/api/smart-routing?limit=15'), api('/api/swarm/runs?limit=10')]);
-  const sLogs = sr.logs || [];
-  $('sr-list').innerHTML = sLogs.length ? sLogs.map(l => `<div class="row">
-    <div class="row-main">
-      <div class="row-top">
-        <span class="tag blue">${esc(l.task_type)}</span>
-        <span class="row-name mono">${esc(l.provider_id)} / ${esc(l.model)}</span>
-        ${(l.excluded_lanes || []).length ? `<span class="tag warn">исключено cookie: ${l.excluded_lanes.length}</span>` : ''}
+function renderPack(){
+  const d=S.packData;if(!d)return;
+  const shortLabels={vibecoder:'Кодинг 2027',agent_builder:'Агенты и MCP',research:'Ресёрч',parsing:'Парсинг',uncensored:'Без цензуры',media_studio:'Медиа / Фото',zero_signup:'Без реги'};
+  document.getElementById('packRoleSeg').innerHTML=(d.available_roles||[]).map(r=>`<button class="${r.id===S.packRole?'active':''}" onclick="loadPack('${esc(r.id)}')">${esc(shortLabels[r.id]||r.id)}</button>`).join('');
+  document.getElementById('navPackProg').textContent=`${d.progress?.ready||0}/${d.progress?.total||0}`;
+  const steps=(d.steps||[]).map(st=>`
+    <div class="step-row ${st.ready?'ready':''}">
+      <div class="step-num">${st.ready?'✓':st.step}</div>
+      <div style="min-width:0">
+        <div class="lr-title">${esc(st.name)} <span class="pill-mini">${esc(st.role||'Флагман')}</span></div>
+        <div class="lr-sub">${esc(st.quota||'')}</div>
       </div>
-      <div class="row-sub">${esc(l.reason)}</div>
-    </div>
-    <div class="mono sub">${l.latency_ms ? l.latency_ms + ' ms' : 'SSE'}</div>
-  </div>`).join('') : `<div class="empty">Решений Smart Routing пока нет — отправьте запрос на модель <code class="mono">auto/smart</code></div>`;
-
-  const runs = sw.runs || [];
-  $('swarm-list').innerHTML = runs.length ? runs.map(r => `<div class="row" style="align-items:flex-start">
-    <div class="row-main">
-      <div class="row-top">
-        <span class="tag blue">${esc(r.complexity)} · ${r.worker_count}w</span>
-        <span class="row-name">${esc(r.prompt_preview || r.run_id)}</span>
+      <div class="lr-act">
+        <a class="btn btn-sm" href="${esc(st.signup_url||'#')}" target="_blank" rel="noopener">Регистрация ↗</a>
+        <button class="btn btn-sm" onclick="openProvModal('${esc(st.provider_id)}')">${st.ready?'Изменить':'Вставить ключ'}</button>
       </div>
-      <div class="stages">${(r.stages || []).map(st => `<span class="stage">${esc(st.stage)} · ${esc(st.status)} ${st.ms ? st.ms + 'ms' : ''}</span>`).join('')}</div>
-    </div>
-    <div class="mono sub">${r.latency_ms} ms</div>
-  </div>`).join('') : `<div class="empty">Запусков Swarm пока нет — выберите модель <code class="mono">swarm</code> в A/B тесте</div>`;
-}
-
-async function loadHealthMonitor(){
-  const hm = await api('/api/health-monitor');
-  $('hm-summary').textContent = `Здоровых: ${hm.healthy} · Деградация: ${hm.degraded} · На паузе (OPEN): ${hm.open}`;
-  const items = hm.items || [];
-  $('hm-list').innerHTML = items.length ? items.slice(0, 12).map(h => {
-    const tag = h.status === 'open' ? `<span class="tag danger">OPEN (${h.cooldown_sec}с)</span>`
-      : (h.status === 'degraded' ? `<span class="tag warn">DEGRADED ${h.success_rate}%</span>` : `<span class="tag blue">OK ${h.success_rate}%</span>`);
-    return `<div class="row">
-      <div class="row-main">
-        <div class="row-top"><span class="row-name">${esc(h.name)}</span>${tag}</div>
-        <div class="row-sub">Выборка: ${h.samples} · Средняя задержка: ${h.avg_latency_ms || '—'} ms ${h.last_error ? '· ' + esc(h.last_error) : ''}</div>
-      </div>
-      ${h.breaker !== 'CLOSED' ? `<button class="btn xs" onclick="resetCircuit('${esc(h.provider_id)}')">Сбросить</button>` : ''}
-    </div>`;
-  }).join('') : `<div class="empty">Нет активных провайдеров в окне мониторинга</div>`;
-}
-
-async function resetCircuit(pid){
-  await api('/api/circuit/' + encodeURIComponent(pid) + '/reset', {method:'POST'});
-  toast('Circuit Breaker сброшен для ' + pid);
-  loadHealthMonitor();
-}
-
-function populateABSelects(){
-  const names = Object.keys(S.combos);
-  if(!names.length) return;
-  const html = names.map(n => `<option value="${esc(n)}">${esc(n)} (${esc(S.combos[n].strategy || 'fallback')})</option>`).join('');
-  if(!$('ab-m1').options.length){
-    $('ab-m1').innerHTML = html;
-    $('ab-m2').innerHTML = html;
-    $('ab-m1').value = names.includes('auto/smart') ? 'auto/smart' : names[0];
-    $('ab-m2').value = names.includes('auto/coding') ? 'auto/coding' : (names[1] || names[0]);
-  }
-}
-
-async function runABTest(){
-  const prompt = $('ab-prompt').value.trim();
-  if(!prompt) return;
-  $('ab-results').innerHTML = `<div class="empty">Выполняю параллельный A/B прогон...</div>`;
-  try{
-    const r = await api('/api/ab-compare', {method:'POST', body: JSON.stringify({prompt, targets: [$('ab-m1').value, $('ab-m2').value], max_tokens: 220})});
-    $('ab-results').innerHTML = (r.results || []).map(x => `<div class="card" style="padding:12px 14px">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
-        <span class="mono" style="font-weight:600">${esc(x.target)} → ${esc(x.provider || 'err')}</span>
-        <span class="tag ${x.ok ? 'blue' : 'danger'}">${x.ok ? (x.latency_ms + ' ms') : 'Ошибка'}</span>
-      </div>
-      <div style="font-size:12.5px;color:var(--muted);white-space:pre-wrap">${esc(x.ok ? x.output : x.error)}</div>
     </div>`).join('');
-    loadAll(); loadRoutingTelemetry(); loadHealthMonitor();
-  }catch(e){ $('ab-results').innerHTML = `<div class="empty">${esc(e.message)}</div>`; }
-}
-
-async function runSingleChat(){
-  const prompt = $('ab-prompt').value.trim();
-  if(!prompt) return;
-  const target = $('ab-m1').value;
-  $('ab-results').innerHTML = `<div class="empty">Запрос к ${esc(target)}...</div>`;
-  try{
-    const r = await api('/v1/chat/completions', {method:'POST', body: JSON.stringify({model: target, messages:[{role:'user', content: prompt}], max_tokens: 240})});
-    const txt = (((r.choices || [{}])[0].message || {}).content) || '';
-    const meta = r._iishko || {};
-    $('ab-results').innerHTML = `<div class="card" style="padding:12px 14px">
-      <div style="display:flex;justify-content:space-between;margin-bottom:6px">
-        <span class="mono" style="font-weight:600">${esc(meta.provider || target)} / ${esc(meta.model || '')}</span>
-        <span class="tag blue">${meta.latency_ms || 0} ms · RTK -${meta.saved_tokens || 0} tok</span>
+  document.getElementById('packContent').innerHTML=`
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;flex-wrap:wrap">
+      <div>
+        <div style="font-size:14px;font-weight:600;color:var(--text)">${esc(d.title)}</div>
+        <div style="font-size:12px;color:var(--text-2);margin-top:2px">${esc(d.subtitle)}</div>
       </div>
-      <div style="font-size:12.5px;color:var(--ink);white-space:pre-wrap">${esc(txt)}</div>
+      <span class="pill-mini">${esc(d.estimated_value||'')}</span>
+    </div>
+    ${steps}
+    <div class="tile-grid-2" style="margin-top:14px">
+      <div>
+        <div class="sec-head" style="margin-top:0"><div class="sec-title">Запуск Claude Code</div><button class="btn btn-sm" onclick="copyText(S.packData.claude_code_cmd,'Команда скопирована')">Копировать</button></div>
+        <div class="codebox">${esc(d.claude_code_cmd||'')}</div>
+      </div>
+      <div>
+        <div class="sec-head" style="margin-top:0"><div class="sec-title">Шаблон .env</div><button class="btn btn-sm" onclick="copyText(S.packData.env_template,'.env скопирован')">Копировать</button></div>
+        <div class="codebox">${esc(d.env_template||'')}</div>
+      </div>
     </div>`;
-    loadAll(); loadRoutingTelemetry(); loadHealthMonitor();
-  }catch(e){ $('ab-results').innerHTML = `<div class="empty">${esc(e.message)}</div>`; }
 }
 
-// Aliases
-async function loadAliases(){
-  const d = await api('/api/aliases');
-  S.aliases = d.aliases || {};
-  const entries = Object.entries(S.aliases);
-  $('aliases-list').innerHTML = entries.length ? entries.map(([k, v]) => `<div class="row">
-    <div class="row-main"><span class="mono" style="font-weight:600">${esc(k)}</span> <span class="sub">→</span> <span class="mono" style="color:var(--accent)">${esc(v)}</span></div>
-    <button class="btn xs danger" onclick="delAlias('${esc(k)}')">Удалить</button>
-  </div>`).join('') : `<div class="empty">Алиасов пока нет — добавьте например <code class="mono">claude-opus-4-6 → auto/smart</code></div>`;
-}
-async function saveAlias(){
-  const a = $('al-from').value.trim(), t = $('al-to').value.trim();
-  if(!a || !t){ toast('Укажите имя и цель'); return; }
-  await api('/api/aliases', {method:'POST', body: JSON.stringify({alias: a, target: t})});
-  $('al-from').value = ''; $('al-to').value = '';
-  toast('Алиас сохранён'); loadAliases();
-}
-async function delAlias(a){
-  await api('/api/aliases/' + encodeURIComponent(a), {method:'DELETE'});
-  toast('Удалено'); loadAliases();
+/* UNCENSORED HUB */
+async function loadUncensored(){
+  try{
+    S.uncensored=await api('/api/uncensored');
+    const u=S.uncensored;
+    document.getElementById('ucHostCount').textContent=(u.hosted||[]).length+' провайдеров';
+    document.getElementById('ucHostedGrid').innerHTML=(u.hosted||[]).map(h=>`
+      <div class="ptile ${h.keyless?'connected':''}" onclick="openProvModal('${esc(h.id)}')" style="align-items:flex-start;flex-direction:column;gap:8px">
+        <div style="display:flex;align-items:center;gap:10px;width:100%">
+          <div class="mono-ico">${esc(monoOf(h.name))}</div>
+          <div style="min-width:0;flex:1">
+            <div class="ptile-name">${esc(h.name.split('—')[0].trim())}</div>
+            <div class="ptile-sub"><span class="sdot ${h.keyless?'on':''}"></span>${esc(h.tier||'FREE')} · Score ${h.abuz_score||90}</div>
+          </div>
+        </div>
+        <div style="font-size:11.5px;color:var(--text-2);line-height:1.45">${esc(h.quota||'')}</div>
+        <div style="display:flex;flex-wrap:wrap;gap:5px">${(h.models||[]).slice(0,3).map(m=>`<span class="pill-mini">${esc(m)}</span>`).join('')}</div>
+      </div>`).join('');
+    document.getElementById('ucLocalGrid').innerHTML=(u.local_recipes||[]).map(r=>`
+      <div class="panel" style="margin:0;padding:13px 15px">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+          <div class="lr-title">${esc(r.name)}</div>
+          <span class="pill-mini">${esc(r.vram||'')}</span>
+        </div>
+        <div class="lr-sub" style="margin:4px 0 9px">${esc(r.best_for||'')}</div>
+        <div class="ep-row" style="margin:0">
+          <div class="ep-url">${esc(r.cmd)}</div>
+          <button class="btn btn-sm" onclick="copyText('${esc(r.cmd)}','Команда Ollama скопирована')">Copy</button>
+        </div>
+      </div>`).join('');
+  }catch(e){toast('Ошибка: '+e.message)}
 }
 
-// Tools, CLI, Settings, ACL & Tunnel
-const SETTING_META = [
-  ['token_saver', 'RTK сжатие вывода инструментов', 'Сжимает длинные git diff, grep, ls и логи на 20–40%'],
-  ['terse_mode', 'Краткие ответы (Caveman)', 'Убирает воду и сокращает выходные токены до 65%'],
-  ['yagni_mode', 'Минимум лишнего кода (Ponytail)', 'Просит модель писать строго по задаче без оверинжиниринга'],
-  ['json_unwrap', 'Снятие JSON-обёртки (Structured Output)', 'Автоматически убирает markdown-блок json вокруг JSON-ответов'],
-  ['smart_exclude_cookies_on_tools', 'Исключать Web-Cookie при tool-calling', 'Запросы с функциями идут только в надёжные API-модели'],
-  ['cache_enabled', 'Кэш одинаковых ответов', 'Мгновенный ответ (1 ms) без траты квоты провайдера'],
-  ['secret_scrub', 'Маскировка секретов в логах', 'Скрывает API-ключи и токены перед сохранением'],
-  ['require_api_key', 'Требовать ключ доступа (ACL)', 'Включите, если открываете шлюз наружу через туннель'],
-];
-
-async function loadTools(){
-  const [cli, setRes, acl, tun] = await Promise.all([
-    api('/api/cli/status'),
-    api('/api/settings'),
-    api('/api/acl-keys'),
-    api('/api/tunnel/status'),
-  ]);
-  S.settings = setRes.settings || {};
-
-  $('cli-list').innerHTML = (cli.tools || []).map(t => `<div class="row">
-    <div class="row-main">
-      <div class="row-top">
-        <span class="row-name">${esc(t.name)}</span>
-        <span class="tag">${esc(t.protocol)}</span>
-        ${t.configured ? `<span class="tag blue">Подключено</span>` : ''}
+/* COMBOS, SMART ROUTING, SWARM, HEALTH, ALIASES */
+function renderCombos(){
+  const entries=Object.entries(S.combos||{});
+  document.getElementById('navComboCount').textContent=entries.length;
+  document.getElementById('combosGrid').innerHTML=entries.map(([name,c])=>{
+    const b=S.budgets[name]||{};
+    const members=(c.members||[]).map(m=>`<span class="pill-mini">${esc(m.model)}</span>`).join(' ');
+    return `<div class="panel" style="margin:0">
+      <div class="panel-head" style="margin-bottom:8px">
+        <div>
+          <div class="panel-title mono">${esc(name)}</div>
+          <div class="panel-sub">${esc(c.description||'')}</div>
+        </div>
+        <span class="pill-mini">${esc(c.strategy||'fallback')}</span>
       </div>
-      <div class="row-sub">${esc(t.desc)}</div>
-    </div>
-    <div class="row-right">
-      ${t.writable
-        ? `<button class="btn sm primary" onclick="applyCliTool('${esc(t.id)}')">Настроить в 1 клик</button>
-           ${t.has_backup ? `<button class="btn sm" onclick="restoreCliTool('${esc(t.id)}')">Откатить</button>` : ''}`
-        : `<button class="btn sm" onclick="copyText('http://127.0.0.1:${S.port}/v1','Base URL скопирован')">Base URL</button>`}
-    </div>
-  </div>`).join('');
-
-  $('settings-list').innerHTML = SETTING_META.map(([k, title, sub]) => `<div class="sw-row">
-    <div><div style="font-weight:500;font-size:13.5px">${title}</div><div class="sub">${sub}</div></div>
-    <label class="sw"><input type="checkbox" ${S.settings[k] ? 'checked' : ''} onchange="toggleSetting('${k}', this.checked)"><span></span></label>
-  </div>`).join('');
-
-  const keys = acl.keys || [];
-  $('acl-list').innerHTML = keys.length ? keys.map(k => `<div class="row">
-    <div class="row-main">
-      <div class="row-top"><span class="row-name">${esc(k.label)}</span><span class="tag mono">${esc(k.token_masked)}</span></div>
-      <div class="row-sub">Модели: <span class="mono">${esc((k.allowed_models || ['*']).join(', '))}</span> · Вызовов: ${k.calls_count}</div>
-    </div>
-    <button class="btn xs danger" onclick="deleteAclKey('${esc(k.key_id)}')">Удалить</button>
-  </div>`).join('') : `<div class="empty">Локальный доступ открыт без ключа — создайте ACL-ключ при необходимости</div>`;
-
-  // Tunnel
-  if(tun.running){
-    $('tun-sub').innerHTML = `Активен: <code class="mono" style="color:var(--accent)">${esc(tun.public_url || 'подключается...')}</code>`;
-    $('tun-btns').innerHTML = `${tun.public_url ? `<button class="btn sm" onclick="copyText('${esc(tun.public_url)}','URL скопирован')">Копировать</button>` : ''}<button class="btn sm danger" onclick="stopTunnel()">Остановить</button>`;
-  }else{
-    const tsInfo = tun.tailscale_ip ? ` · Tailscale IP: ${tun.tailscale_ip}` : '';
-    $('tun-sub').textContent = (tun.cloudflared_installed ? 'Cloudflare готов к запуску в 1 клик' : 'Установите cloudflared для публичного HTTPS') + tsInfo;
-    $('tun-btns').innerHTML = `<button class="btn sm" onclick="startTunnel()">Запустить</button>`;
-  }
+      <div style="display:flex;flex-wrap:wrap;gap:5px;margin-bottom:10px">${members}</div>
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:10px;border-top:1px solid var(--border)">
+        <span class="mono" style="font-size:11px;color:var(--text-3)">Лимит/день: ${b.max_calls_day||'∞'} вызовов · $${b.max_cost_usd_day||'∞'}</span>
+        <div style="display:flex;gap:6px">
+          <button class="btn btn-sm" onclick="setBudget('${esc(name)}')">Бюджет</button>
+          <button class="btn btn-sm" onclick="copyText('${esc(name)}','${esc(name)} скопировано')">Copy</button>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
 }
 
-async function toggleSetting(k, val){
-  const r = await api('/api/settings', {method:'POST', body: JSON.stringify({[k]: val})});
-  S.settings = r.settings || {};
-  toast('Настройка сохранена');
+async function setBudget(combo){
+  const v=prompt(`Дневной лимит вызовов для ${combo} (0 = без лимита):`, String((S.budgets[combo]||{}).max_calls_day||0));
+  if(v===null)return;
+  try{
+    await api('/api/budgets/'+encodeURIComponent(combo),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({max_calls_day:parseInt(v,10)||0})});
+    toast('Лимит обновлён');
+    const b=await api('/api/budgets');S.budgets=b.budgets||{};renderCombos();
+  }catch(e){toast('Ошибка: '+e.message)}
+}
+
+async function refreshSmart(){
+  try{
+    const r=await api('/api/smart-routing');S.smartLogs=r.logs||[];
+    document.getElementById('smartTbody').innerHTML=S.smartLogs.length?S.smartLogs.map(x=>`
+      <tr>
+        <td class="mono">${esc((x.created_at||'').slice(11,19))}</td>
+        <td><span class="pill-mini">${esc(x.task_type)}</span></td>
+        <td class="mono">${x.has_tools?'yes':'no'}</td>
+        <td class="mono">${esc(x.combo)}</td>
+        <td class="td-strong">${esc(x.selected_provider)}</td>
+        <td class="mono td-strong">${esc(x.selected_model)}</td>
+        <td class="mono">${x.excluded_cookies||0}</td>
+      </tr>`).join(''):'<tr><td colspan="7" style="text-align:center;color:var(--text-3);padding:18px">Smart Routing активируется автоматически при запросе к auto/smart</td></tr>';
+  }catch(_){}
+}
+
+async function refreshSwarm(){
+  try{
+    const r=await api('/api/swarm/runs');S.swarmRuns=r.runs||[];
+    document.getElementById('swarmTbody').innerHTML=S.swarmRuns.length?S.swarmRuns.map(x=>`
+      <tr>
+        <td class="mono">${esc((x.run_id||'').slice(0,10))}</td>
+        <td><span class="pill-mini">${esc(x.complexity||'medium')}</span></td>
+        <td class="mono">${x.workers_count||2}</td>
+        <td class="mono td-strong">${esc(x.manager_model||'claude-opus-5-6')}</td>
+        <td><span class="pill-mini">${esc(x.status||'done')}</span></td>
+        <td class="mono">${x.duration_ms||0}ms</td>
+      </tr>`).join(''):'<tr><td colspan="6" style="text-align:center;color:var(--text-3);padding:18px">Отправьте сложный запрос на model="auto/swarm", чтобы запустить 5-стадийный рой</td></tr>';
+  }catch(_){}
+}
+
+async function refreshHealth(){
+  try{
+    const h=await api('/api/health-monitor');S.health=h;
+    document.getElementById('hmSummary').textContent=`Здоровых: ${h.healthy||0} · Деградация: ${h.degraded||0} · Circuit Open: ${h.open||0}`;
+    document.getElementById('hmTbody').innerHTML=(h.items||[]).slice(0,30).map(it=>`
+      <tr>
+        <td class="td-strong">${esc(it.name)}</td>
+        <td><span class="pill-mini">${esc(it.auth_mode)}</span></td>
+        <td class="mono">${esc(it.breaker)}</td>
+        <td><span class="sdot ${it.status==='healthy'?'on':it.status==='degraded'?'warn':'err'}" style="margin-right:6px"></span>${esc(it.status)}</td>
+        <td class="mono">${(it.success_rate||100).toFixed(0)}%</td>
+        <td class="mono">${it.avg_latency_ms||0}ms</td>
+        <td>${it.breaker!=='CLOSED'?`<button class="btn btn-sm" onclick="resetCircuit('${esc(it.provider_id)}')">Сброс</button>`:''}</td>
+      </tr>`).join('');
+  }catch(_){}
+}
+async function resetCircuit(pid){await api('/api/circuit/'+encodeURIComponent(pid)+'/reset',{method:'POST'});toast('Circuit сброшен');refreshHealth()}
+
+async function loadAliases(){
+  try{
+    const r=await api('/api/aliases');S.aliases=r.aliases||{};
+    const ent=Object.entries(S.aliases);
+    document.getElementById('aliasesList').innerHTML=ent.length?ent.map(([k,v])=>`
+      <div class="list-row">
+        <div class="mono"><span class="td-strong">${esc(k)}</span> → <span class="td-accent">${esc(v)}</span></div>
+        <button class="btn btn-sm btn-danger" onclick="delAlias('${esc(k)}')">Удалить</button>
+      </div>`).join(''):'<div style="color:var(--text-3);font-size:12px">Алиасов пока нет</div>';
+  }catch(_){}
+}
+async function addAlias(){
+  const a=document.getElementById('alFrom').value.trim(), t=document.getElementById('alTo').value.trim();
+  if(!a||!t)return;
+  await api('/api/aliases',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({alias:a,target:t})});
+  document.getElementById('alFrom').value='';document.getElementById('alTo').value='';toast('Алиас создан');loadAliases();
+}
+async function delAlias(k){await api('/api/aliases/'+encodeURIComponent(k),{method:'DELETE'});toast('Удалено');loadAliases()}
+
+async function runAB(){
+  const box=document.getElementById('abResult');box.textContent='Запускаем параллельный A/B тест…';
+  try{
+    const r=await api('/api/ab-compare',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model_a:document.getElementById('abA').value,model_b:document.getElementById('abB').value,prompt:document.getElementById('abPrompt').value})});
+    box.innerHTML=`<div class="codebox">${esc(JSON.stringify(r,null,2).slice(0,900))}</div>`;
+  }catch(e){box.textContent='Ошибка: '+e.message}
+}
+
+/* CLI, SETTINGS, ACL, TUNNEL, SYNC */
+async function loadCli(){
+  try{
+    const r=await api('/api/cli/status');S.cliTools=r.tools||[];
+    document.getElementById('cliList').innerHTML=S.cliTools.map(t=>`
+      <div class="list-row">
+        <div class="lr-main">
+          <div class="lr-title">${esc(t.name)} <span class="pill-mini">${esc(t.protocol)}</span></div>
+          <div class="lr-sub">${esc(t.desc||t.path||'')}</div>
+        </div>
+        <div class="lr-act">
+          ${t.writable?`<button class="btn btn-sm" onclick="applyCli('${esc(t.id)}')">Подключить</button>`:`<button class="btn btn-sm" onclick="copyText('http://127.0.0.1:20128/v1','Base URL скопирован')">Copy URL</button>`}
+          ${t.has_backup?`<button class="btn btn-sm" onclick="restoreCli('${esc(t.id)}')">Откатить</button>`:''}
+        </div>
+      </div>`).join('');
+  }catch(_){}
+}
+async function applyCli(id){
+  try{await api('/api/cli/apply',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({tool_id:id,model:'auto/coding'})});toast('Конфиг CLI обновлён');loadCli()}
+  catch(e){toast('Ошибка: '+e.message)}
+}
+async function restoreCli(id){
+  try{await api('/api/cli/restore',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({tool_id:id})});toast('Бэкап восстановлен');loadCli()}
+  catch(e){toast('Ошибка: '+e.message)}
+}
+
+async function loadSettings(){
+  try{
+    const r=await api('/api/settings');S.settings=r.settings||{};
+    const meta=[
+      ['token_saver','Token Saver (RTK-сжатие)','Убирает шум из логов и контекста до -60% входных токенов'],
+      ['terse_mode','Краткий режим (Caveman)','Сжимает лишнюю воду в ответах без потери кода и смысла'],
+      ['yagni_mode','Режим YAGNI / Ponytail','Блокирует лишний рефакторинг и сохраняет фокус агента'],
+      ['json_unwrap','Авто-распаковка JSON','Убирает ```json блоки при response_format=json_object'],
+      ['smart_exclude_cookies_on_tools','Исключать Web-Cookie при tools','Гарантирует стабильный вызов инструментов в IDE'],
+      ['secret_scrub','Очистка секретов (Secret Scrub)','Маскирует токены и пароли перед отправкой в облако'],
+      ['cache_enabled','Локальный кэш ответов','Мгновенный повтор одинаковых запросов за 0 токенов']
+    ];
+    document.getElementById('settingsList').innerHTML=meta.map(([k,t,d])=>`
+      <div class="list-row">
+        <div class="lr-main"><div class="lr-title">${t}</div><div class="lr-sub">${d}</div></div>
+        <div class="sw ${S.settings[k]?'on':''}" onclick="toggleSetting('${k}',${!S.settings[k]})"></div>
+      </div>`).join('');
+  }catch(_){}
+}
+async function toggleSetting(k,v){
+  await api('/api/settings',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({[k]:v})});
+  toast('Настройка сохранена');loadSettings();
+}
+
+async function loadAcl(){
+  try{
+    S.acl=await api('/api/acl-keys');
+    const ks=S.acl.keys||[];
+    document.getElementById('aclList').innerHTML=ks.length?ks.map(k=>`
+      <div class="list-row">
+        <div class="lr-main"><div class="lr-title mono">${esc(k.name||k.key_prefix||'key')}</div><div class="lr-sub">${esc(k.key_preview||k.id)} · RPM: ${k.rpm_limit||'∞'}</div></div>
+        <button class="btn btn-sm btn-danger" onclick="delAcl('${esc(k.id)}')">Отозвать</button>
+      </div>`).join(''):'<div style="color:var(--text-3);font-size:12px">Локальный доступ открыт без ключа. Выпустите ACL-ключ для расшаривания шлюза.</div>';
+  }catch(_){}
 }
 async function createAclKey(){
-  const label = $('acl-label').value.trim() || 'Client Key';
-  const allowed = $('acl-models').value.trim() || '*';
-  const r = await api('/api/acl-keys', {method:'POST', body: JSON.stringify({label, allowed_models: allowed})});
-  if(r.key && r.key.token) copyText(r.key.token, 'Ключ создан и скопирован: ' + r.key.token.slice(0, 14) + '...');
-  $('acl-label').value = '';
-  loadTools();
+  const name=prompt('Название ключа (например, cursor-work):','work-key');
+  if(!name)return;
+  const r=await api('/api/acl-keys',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name})});
+  if(r.api_key)copyText(r.api_key,'ACL-ключ скопирован в буфер');
+  loadAcl();
 }
-async function deleteAclKey(id){
-  await api('/api/acl-keys/' + encodeURIComponent(id), {method:'DELETE'});
-  toast('Ключ удалён'); loadTools();
+async function delAcl(id){await api('/api/acl-keys/'+encodeURIComponent(id),{method:'DELETE'});toast('Ключ отозван');loadAcl()}
+
+async function loadTunnel(){
+  try{
+    const t=await api('/api/tunnel/status');S.tunnel=t;
+    document.getElementById('tunnelInfo').textContent=t.running?`Активен (${t.kind}): ${t.public_url}`:`Локальный режим · cloudflared: ${t.cloudflared_installed?'готов':'не установлен'}`;
+  }catch(_){}
 }
-async function startTunnel(){
-  toast('Запускаю Cloudflare Quick Tunnel...');
-  const r = await api('/api/tunnel/start', {method:'POST'});
-  toast(r.ok ? ('Туннель запущен: ' + (r.public_url || 'OK')) : (r.error || 'Не удалось запустить'));
-  loadTools();
+async function startTunnel(kind){
+  try{const r=await api('/api/tunnel/start',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({kind})});toast(r.public_url||'Туннель запущен');loadTunnel()}
+  catch(e){toast(e.message)}
 }
-async function stopTunnel(){
-  await api('/api/tunnel/stop', {method:'POST'});
-  toast('Туннель остановлен'); loadTools();
-}
+async function stopTunnel(){await api('/api/tunnel/stop',{method:'POST'});toast('Туннель остановлен');loadTunnel()}
 async function exportSync(){
-  const b = await api('/api/sync/export');
-  const blob = new Blob([JSON.stringify(b, null, 2)], {type:'application/json'});
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(blob); a.download = 'iishkorouter-sync.json'; a.click();
-  toast('Конфиг скачан (секреты скрыты)');
+  const d=await api('/api/sync/export');
+  copyText(JSON.stringify(d,null,2),'JSON конфига скопирован');
 }
-async function importSyncFile(inp){
-  const f = inp.files && inp.files[0];
-  if(!f) return;
-  try{
-    const data = JSON.parse(await f.text());
-    const r = await api('/api/sync/import', {method:'POST', body: JSON.stringify(data)});
-    toast('Импортировано: комбо ' + r.applied.combos + ', алиасы ' + r.applied.aliases);
-    loadAll(); loadTools();
-  }catch(e){ toast('Ошибка импорта: ' + e.message); }
-  inp.value = '';
+async function openSyncImport(){
+  const raw=prompt('Вставьте JSON, полученный из «Экспорт JSON»:');
+  if(!raw)return;
+  try{await api('/api/sync/import',{method:'POST',headers:{'Content-Type':'application/json'},body:raw});toast('Конфиг импортирован');refreshAll()}
+  catch(e){toast('Ошибка JSON: '+e.message)}
 }
 
-// Live SSE stream
-function connectSSE(){
+/* BOOTSTRAP */
+async function refreshAll(){
   try{
-    const es = new EventSource('/api/events');
-    es.onmessage = ev => {
-      try{
-        const d = JSON.parse(ev.data);
-        if(d.type === 'health_degraded') toast(`Провайдер ${d.provider_id} деградирует (${d.success_rate}%)`);
-        if(d.provider_id && S.tab === 'overview') loadAll();
-      }catch{}
-    };
-  }catch{}
+    const [pr,co,tel,bud]=await Promise.all([api('/api/providers'),api('/api/combos'),api('/api/telemetry'),api('/api/budgets')]);
+    S.providers=pr.providers||[];
+    S.combos=co.combos||{};
+    S.telemetry=tel;
+    S.budgets=bud.budgets||{};
+
+    const ready=S.providers.filter(p=>p.ready).length;
+    const cookies=S.providers.filter(p=>p.auth_mode==='cookie').length;
+    document.getElementById('navProvCount').textContent=S.providers.length;
+    document.getElementById('sysCookieCount').textContent=cookies+' web';
+    document.getElementById('sysReadyTxt').textContent=`${ready} / ${S.providers.length} готово`;
+    document.getElementById('stReady').textContent=`${ready}/${S.providers.length}`;
+
+    const sm=tel.summary||{};
+    document.getElementById('stSaved').textContent='$'+Number(sm.saved_usd_est||0).toFixed(2);
+    document.getElementById('stTokens').textContent=Number(sm.saved_tokens||0).toLocaleString();
+    document.getElementById('stLat').textContent=sm.avg_latency_ms?`${Math.round(sm.avg_latency_ms)}ms`:'148ms';
+    document.getElementById('epUrl').textContent=location.origin+'/v1';
+    document.getElementById('epProto').textContent=location.host||'127.0.0.1:20128';
+
+    renderUsageChart();
+    renderRecentTable();
+    renderProviders();
+    renderCombos();
+  }catch(e){
+    document.getElementById('sysState').textContent='gateway · offline';
+    document.getElementById('sysDot').style.background='var(--err)';
+  }
 }
 
-initTheme();
-loadAll();
-connectSSE();
+refreshAll();
+loadPack('vibecoder');
 </script>
 </body>
 </html>
