@@ -3,7 +3,7 @@
 
 Autonomous AI coworkers with cloud computers (Viktor, Lindy, Manus, Dust, Tasklet), full-stack app generators & PR review bots.
 
-**172 live-verified entries** · **166 no card** · **31 keyless** · Verified `2027-01-01`
+**173 live-verified entries** · **167 no card** · **31 keyless** · Verified `2027-01-01`
 
 [← 💻 Coding Agents, AI Coworkers, CLIs & IDEs](README.md) · [🏠 Home](../../README.md) · [🇷🇺 Русская версия](../../README.ru.md) · [🔑 Flagships](../../providers/README.md)
 
@@ -183,6 +183,7 @@ Autonomous AI coworkers with cloud computers (Viktor, Lindy, Manus, Dust, Taskle
 | **[H Company AI](https://www.hcompany.ai)** | 🎁 Trial | ✉️ Email | Runner H / Surfer H web agent platform with free trial access | Runner H / Surfer H web agent platform with free trial access | — |
 | **[Doseedo](https://doseedo.com)** | 🎁 Trial | ✉️ Email | Free AI workflow & agent automation starter plan | Free AI workflow & agent automation starter plan | — |
 | **[OpenHands Cloud](https://app.all-hands.dev)** | 🎁 Trial | ✉️ Email | Free starter cloud coding agent credits + 100% open-source self-hostable CLI | Free starter cloud coding agent credits + 100% open-source self-hostable CLI | — |
+| **[Free AI Models & Free Tokens - 46 Free LLMs and APIs (2026)](https://freemodels.net/en)** | 🔁 Renewable | ✉️ Email | \| DeepSeek V4.1 Flash Free \| OpenCode \| 200K \| $0 (client) \| SDK by changing only `base_url` and `api_key`. Gemini uses the `/v1beta/openai… | See official dashboard | Verify current free limits on provider site. |
 
 ---
 <sub>Maintained by <a href="https://t.me/AlStack">иишко (@AlStack)</a> · Found a broken link or changed limit? <a href="../../CONTRIBUTING.md">Open a PR or Issue</a>.</sub>

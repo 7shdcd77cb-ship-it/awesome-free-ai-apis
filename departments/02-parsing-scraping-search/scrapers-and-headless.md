@@ -3,7 +3,7 @@
 
 HTML-to-Markdown extractors, JS-rendering scrapers, cloud browsers, screenshots & web-to-JSON.
 
-**188 live-verified entries** · **188 no card** · **50 keyless** · Verified `2027-01-01`
+**189 live-verified entries** · **189 no card** · **50 keyless** · Verified `2027-01-01`
 
 [← 🔎 Parsing, Web Scraping, SERP, OCR & Proxies](README.md) · [🏠 Home](../../README.md) · [🇷🇺 Русская версия](../../README.ru.md) · [🔑 Flagships](../../providers/README.md)
 
@@ -199,6 +199,7 @@ HTML-to-Markdown extractors, JS-rendering scrapers, cloud browsers, screenshots 
 | ⭐ **[Crawlora](../../providers/crawlora.md)** ([site](https://crawlora.net/)) | 🔁 Renewable | ✉️ Email | Structured web-data & SERP platform exposing 7,344+ documented REST endpoints and hosted Streamable HTTP MCP tools across search, maps, e-commer… | 2,000 credits/month recurring free tier (1–10 credits per 2xx call; failed 4xx/5xx calls are free)… | Complex anti-bot or headless endpoints consume up to 10 credits per successful call; API key passed… |
 | **[SelectorLock](https://selectorlock.com/)** | 🟢 Permanent | ✉️ Email | Self-healing BYOP (Bring Your Own Proxy) web scraping API discovered on r/webscraping: runs deterministic CSS selectors on the happy path and in… | Free $0/mo tier: 100 extract requests/hour + 10 LLM DOM repairs/hour, no credit card | Bring-Your-Own-Proxy architecture for protected sites; Free tier is intended for testing and person… |
 | **[Nimbleway](https://www.nimbleway.com)** | 🎁 Trial | ✉️ Email | Free trial credits for AI web search, browserless scraping & SERP API | Free trial credits for AI web search, browserless scraping & SERP API | — |
+| **[VoidLLM - Self-Hosted LLM Proxy & Gateway with Budgets and Failover](https://voidllm.ai/)** | 🔁 Renewable | ✉️ Email | API key management, usage #### Proxy Point your apps at the proxy. Any OpenAI-compatible SDK works - just change the base URL and start routing.… | See official dashboard | Verify current free limits on provider site. |
 
 ---
 <sub>Maintained by <a href="https://t.me/AlStack">иишко (@AlStack)</a> · Found a broken link or changed limit? <a href="../../CONTRIBUTING.md">Open a PR or Issue</a>.</sub>

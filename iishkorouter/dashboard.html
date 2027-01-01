@@ -1,175 +1,368 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ru">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>iishkoRouter v2.5 — Obsidian Control Plane (@AlStack)</title>
+  <title>iishkoRouter — Панель управления</title>
   <style>
     :root {
-      --bg:#050507; --side:#08080b; --s1:#0c0c10; --s2:#131319; --s3:#1b1b23;
-      --b:rgba(255,255,255,.08); --bs:rgba(255,255,255,.20); --bh:rgba(255,255,255,.40);
-      --ink:#ffffff; --c:#e4e4e7; --m:#8f8f9b; --d:#52525b; --err:#ef4444; --warn:#f59e0b;
+      --bg:#111214;
+      --side:#15171a;
+      --card:#191b1f;
+      --card2:#202328;
+      --hover:#252930;
+      --b:#272a31;
+      --bs:#343842;
+      --ink:#eceef2;
+      --c:#cfd3dc;
+      --m:#8c919e;
+      --d:#636875;
+      --pri:#e5e8ee;
+      --pri-ink:#111214;
+      --err:#e06c75;
     }
     * { box-sizing:border-box; margin:0; padding:0; }
     body {
-      background:var(--bg); color:var(--ink);
+      background:var(--bg);
+      color:var(--ink);
       font-family:-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",Roboto,sans-serif;
-      min-height:100vh; display:flex; font-size:13.5px; line-height:1.45;
-      background-image:radial-gradient(rgba(255,255,255,.045) 1px,transparent 1px);
-      background-size:24px 24px;
+      font-size:14px;
+      line-height:1.5;
+      min-height:100vh;
+      display:flex;
+      -webkit-font-smoothing:antialiased;
     }
-    /* Sidebar */
-    aside {
-      width:254px; flex-shrink:0; background:var(--side); border-right:1px solid var(--b);
-      padding:20px 14px 16px; display:flex; flex-direction:column; gap:4px;
-      position:sticky; top:0; height:100vh; overflow-y:auto;
-    }
-    .brand { display:flex; align-items:center; gap:10px; padding:4px 8px 14px; border-bottom:1px solid var(--b); margin-bottom:10px; }
-    .brand-icon {
-      width:34px; height:34px; border-radius:9px; background:#fff; color:#000;
-      display:grid; place-items:center; flex-shrink:0; font-weight:900; font-size:15px;
-      box-shadow:0 0 22px rgba(255,255,255,.16);
-    }
-    .brand-title { font-size:16px; font-weight:800; letter-spacing:-.03em; line-height:1.1; }
-    .brand-sub { font-family:ui-monospace,Menlo,monospace; font-size:10.5px; color:var(--m); margin-top:2px; }
-    .nav-sec {
-      font-family:ui-monospace,Menlo,monospace; font-size:10px; font-weight:700; letter-spacing:.09em;
-      color:var(--d); text-transform:uppercase; padding:12px 10px 4px;
-    }
-    .nav-btn {
-      width:100%; text-align:left; padding:8.5px 11px; border-radius:9px; border:1px solid transparent;
-      background:transparent; color:var(--m); font-size:13px; font-weight:600; cursor:pointer;
-      display:flex; justify-content:space-between; align-items:center; gap:8px; transition:.12s;
-    }
-    .nav-btn:hover { background:var(--s2); color:var(--ink); }
-    .nav-btn.active { background:#fff; color:#000; border-color:#fff; }
-    .nav-btn.active .pill { background:#000; color:#fff; border-color:#000; }
-    .nav-left { display:flex; align-items:center; gap:8px; min-width:0; }
-    .aside-foot { margin-top:auto; padding-top:12px; border-top:1px solid var(--b); display:flex; flex-direction:column; gap:6px; }
 
-    /* Main Layout */
-    main { flex:1; padding:22px 28px 72px; max-width:1420px; width:100%; overflow-x:hidden; }
-    @media (max-width:900px) {
+    /* Calm Sidebar */
+    aside {
+      width:236px;
+      flex-shrink:0;
+      background:var(--side);
+      border-right:1px solid var(--b);
+      padding:22px 14px 18px;
+      display:flex;
+      flex-direction:column;
+      gap:6px;
+      position:sticky;
+      top:0;
+      height:100vh;
+    }
+    .brand {
+      display:flex;
+      align-items:center;
+      gap:10px;
+      padding:2px 8px 18px;
+      border-bottom:1px solid var(--b);
+      margin-bottom:10px;
+    }
+    .logo-mark {
+      width:32px;
+      height:32px;
+      border-radius:8px;
+      background:var(--pri);
+      color:var(--pri-ink);
+      font-weight:800;
+      font-size:14px;
+      display:grid;
+      place-items:center;
+      flex-shrink:0;
+    }
+    .brand-name { font-size:15px; font-weight:700; letter-spacing:-.02em; }
+    .brand-meta { font-size:12px; color:var(--m); }
+
+    .nav-btn {
+      width:100%;
+      text-align:left;
+      padding:10px 12px;
+      border-radius:9px;
+      border:1px solid transparent;
+      background:transparent;
+      color:var(--m);
+      font-size:13.5px;
+      font-weight:500;
+      cursor:pointer;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      transition:background .12s, color .12s;
+    }
+    .nav-btn:hover { background:var(--card2); color:var(--ink); }
+    .nav-btn.active { background:var(--card2); color:var(--ink); border-color:var(--bs); font-weight:600; }
+    .nav-cnt { font-size:11.5px; color:var(--m); font-variant-numeric:tabular-nums; }
+
+    .aside-foot {
+      margin-top:auto;
+      padding-top:14px;
+      border-top:1px solid var(--b);
+      display:flex;
+      flex-direction:column;
+      gap:6px;
+    }
+    .foot-link {
+      font-size:12.5px;
+      color:var(--m);
+      text-decoration:none;
+      padding:6px 10px;
+      border-radius:7px;
+      display:flex;
+      justify-content:space-between;
+    }
+    .foot-link:hover { background:var(--card2); color:var(--ink); }
+
+    /* Main Content */
+    main {
+      flex:1;
+      padding:28px 36px 72px;
+      max-width:1120px;
+      width:100%;
+      margin:0 auto;
+    }
+    @media (max-width:860px) {
       body { flex-direction:column; }
       aside { width:100%; height:auto; position:static; flex-direction:row; flex-wrap:wrap; border-right:none; border-bottom:1px solid var(--b); }
-      .nav-sec, .aside-foot { display:none; }
-      main { padding:16px; }
+      .aside-foot { display:none; }
+      main { padding:18px 16px 48px; }
     }
 
-    .topbar {
-      display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px;
-      padding-bottom:16px; border-bottom:1px solid var(--b); margin-bottom:18px;
+    .header {
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      flex-wrap:wrap;
+      gap:12px;
+      margin-bottom:24px;
     }
-    .eyebrow { font-family:ui-monospace,Menlo,monospace; font-size:10.5px; color:var(--m); letter-spacing:.08em; text-transform:uppercase; }
-    .page-title { font-size:23px; font-weight:800; letter-spacing:-.03em; margin-top:2px; }
+    .title { font-size:22px; font-weight:700; letter-spacing:-.02em; }
+    .subtitle { font-size:13.5px; color:var(--m); margin-top:2px; }
 
-    /* Cards & Grids */
-    .kpis { display:grid; grid-template-columns:repeat(6,minmax(140px,1fr)); gap:10px; margin-bottom:18px; }
-    @media (max-width:1180px) { .kpis { grid-template-columns:repeat(3,minmax(140px,1fr)); } }
-    @media (max-width:640px) { .kpis { grid-template-columns:repeat(2,minmax(130px,1fr)); } }
-    .kpi {
-      background:linear-gradient(180deg,var(--s1),#09090c); border:1px solid var(--b);
-      border-radius:13px; padding:14px 15px; position:relative; overflow:hidden;
-    }
-    .kpi-v { font-size:24px; font-weight:800; letter-spacing:-.035em; font-variant-numeric:tabular-nums; }
-    .kpi-l { font-family:ui-monospace,Menlo,monospace; font-size:10px; color:var(--m); margin-top:3px; text-transform:uppercase; letter-spacing:.05em; }
-    .kpi-sub { font-family:ui-monospace,Menlo,monospace; font-size:10.5px; color:var(--d); margin-top:4px; }
-
-    .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(335px,1fr)); gap:12px; }
-    .grid-2 { display:grid; grid-template-columns:repeat(auto-fit,minmax(420px,1fr)); gap:12px; }
+    /* Clean Cards & Surfaces */
     .card {
-      background:var(--s1); border:1px solid var(--b); border-radius:13px; padding:16px;
-      display:flex; flex-direction:column; gap:10px;
+      background:var(--card);
+      border:1px solid var(--b);
+      border-radius:12px;
+      padding:20px;
+      margin-bottom:16px;
     }
-    .card:hover { border-color:var(--bs); }
-    .card-hero {
-      background:linear-gradient(135deg,#111117 0%,#08080b 100%);
-      border:1px solid var(--bs); border-radius:14px; padding:18px; margin-bottom:14px;
-    }
-    .row { display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; }
+    .card-title { font-size:15px; font-weight:600; margin-bottom:4px; }
+    .card-desc { font-size:13px; color:var(--m); }
+
+    .row { display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; }
     .row-left { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
     .panel { display:none; }
     .panel.active { display:block; }
 
-    /* Pills, Badges, Buttons */
-    .pill {
-      font-family:ui-monospace,Menlo,monospace; font-size:10px; font-weight:700;
-      padding:2px 7px; border-radius:6px; border:1px solid var(--b); background:var(--s2); color:var(--c);
-      white-space:nowrap; max-width:100%; overflow:hidden; text-overflow:ellipsis; display:inline-block;
+    /* Quiet Metrics Strip */
+    .metrics {
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      gap:12px;
+      margin-bottom:20px;
     }
-    .pill.inv { background:#fff; color:#000; border-color:#fff; }
-    .pill.err { background:rgba(239,68,68,.12); color:#fca5a5; border-color:rgba(239,68,68,.35); }
-    .pill.dim { color:var(--m); }
-    .dot { width:7px; height:7px; border-radius:50%; background:#fff; display:inline-block; box-shadow:0 0 8px rgba(255,255,255,.7); }
-    .dot.off { background:var(--d); box-shadow:none; }
-    .dot.err { background:var(--err); box-shadow:0 0 8px rgba(239,68,68,.7); }
+    @media (max-width:760px) { .metrics { grid-template-columns:repeat(2,1fr); } }
+    .metric {
+      background:var(--card);
+      border:1px solid var(--b);
+      border-radius:12px;
+      padding:16px 18px;
+    }
+    .metric-val { font-size:22px; font-weight:700; letter-spacing:-.02em; font-variant-numeric:tabular-nums; }
+    .metric-lbl { font-size:12.5px; color:var(--m); margin-top:2px; }
 
+    /* Simple 3-Step Guide */
+    .steps-3 {
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:12px;
+      margin-top:16px;
+    }
+    @media (max-width:760px) { .steps-3 { grid-template-columns:1fr; } }
+    .step-box {
+      background:var(--card2);
+      border:1px solid var(--b);
+      border-radius:10px;
+      padding:15px;
+      display:flex;
+      flex-direction:column;
+      gap:6px;
+    }
+    .step-num { font-size:12px; font-weight:600; color:var(--m); }
+
+    /* Clean List Rows (much easier to read than dense grids!) */
+    .list { display:flex; flex-direction:column; gap:8px; }
+    .list-item {
+      background:var(--card);
+      border:1px solid var(--b);
+      border-radius:11px;
+      padding:14px 16px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:14px;
+      flex-wrap:wrap;
+    }
+    .list-item:hover { border-color:var(--bs); }
+    .list-main { flex:1; min-width:240px; }
+    .list-title { font-size:14px; font-weight:600; display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+    .list-sub { font-size:12.5px; color:var(--m); margin-top:3px; }
+    .list-actions { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+
+    /* Tags & Status */
+    .tag {
+      font-size:11.5px;
+      font-weight:500;
+      padding:2px 8px;
+      border-radius:6px;
+      background:var(--card2);
+      border:1px solid var(--b);
+      color:var(--c);
+      max-width:260px;
+      overflow:hidden;
+      text-overflow:ellipsis;
+      white-space:nowrap;
+      display:inline-block;
+    }
+    .tag.solid { background:var(--pri); color:var(--pri-ink); border-color:var(--pri); font-weight:600; }
+    .tag.err { color:var(--err); border-color:rgba(224,108,117,.35); background:rgba(224,108,117,.08); }
+    .dot { width:7px; height:7px; border-radius:50%; background:var(--pri); display:inline-block; flex-shrink:0; }
+    .dot.off { background:var(--d); }
+    .dot.err { background:var(--err); }
+
+    /* Neutral Buttons & Inputs */
     .btn {
-      padding:7.5px 13px; border-radius:8px; border:1px solid var(--bs); background:var(--s2); color:var(--ink);
-      font-family:ui-monospace,Menlo,monospace; font-size:11.5px; font-weight:600; cursor:pointer;
-      text-decoration:none; display:inline-flex; align-items:center; gap:6px; transition:.12s;
+      padding:8px 13px;
+      border-radius:8px;
+      border:1px solid var(--bs);
+      background:var(--card2);
+      color:var(--ink);
+      font-size:13px;
+      font-weight:500;
+      cursor:pointer;
+      text-decoration:none;
+      display:inline-flex;
+      align-items:center;
+      gap:6px;
+      transition:background .12s, border-color .12s;
     }
-    .btn:hover { background:var(--s3); border-color:var(--bh); }
-    .btn.primary { background:#fff; color:#000; border-color:#fff; }
-    .btn.primary:hover { background:#e4e4e7; }
-    .btn.sm { padding:5px 9px; font-size:11px; }
-    .btn.danger { border-color:rgba(239,68,68,.4); color:#fca5a5; }
-    .btn.chip { border-radius:99px; padding:6px 12px; }
-    .btn.chip.active { background:#fff; color:#000; border-color:#fff; }
+    .btn:hover { background:var(--hover); border-color:#4b505d; }
+    .btn.primary { background:var(--pri); color:var(--pri-ink); border-color:var(--pri); font-weight:600; }
+    .btn.primary:hover { background:#d4d8e0; }
+    .btn.sm { padding:6px 10px; font-size:12.5px; }
+    .btn.ghost { background:transparent; border-color:var(--b); color:var(--c); }
+    .btn.danger { color:var(--err); border-color:rgba(224,108,117,.35); }
 
-    .mono { font-family:ui-monospace,Menlo,monospace; font-size:11.5px; color:var(--m); }
+    .tabs {
+      display:flex;
+      gap:6px;
+      flex-wrap:wrap;
+      margin-bottom:16px;
+      border-bottom:1px solid var(--b);
+      padding-bottom:12px;
+    }
+    .tab-btn {
+      padding:7px 13px;
+      border-radius:8px;
+      border:1px solid transparent;
+      background:transparent;
+      color:var(--m);
+      font-size:13px;
+      font-weight:500;
+      cursor:pointer;
+    }
+    .tab-btn:hover { background:var(--card2); color:var(--ink); }
+    .tab-btn.active { background:var(--card2); color:var(--ink); border-color:var(--bs); font-weight:600; }
+
     input, textarea, select {
-      background:#07070a; color:var(--ink); border:1px solid var(--bs); border-radius:8px;
-      padding:8.5px 11px; font-size:13px; font-family:inherit; outline:none;
+      background:#131518;
+      color:var(--ink);
+      border:1px solid var(--bs);
+      border-radius:8px;
+      padding:8px 11px;
+      font-size:13.5px;
+      font-family:inherit;
+      outline:none;
     }
-    input:focus, textarea:focus, select:focus { border-color:#fff; }
+    input:focus, textarea:focus, select:focus { border-color:var(--m); }
+    code {
+      font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+      font-size:12px;
+      background:var(--card2);
+      padding:2px 6px;
+      border-radius:5px;
+      color:var(--c);
+    }
     pre {
-      background:#050507; border:1px solid var(--b); border-radius:10px; padding:12px;
-      overflow-x:auto; font-family:ui-monospace,Menlo,monospace; font-size:11.5px; color:var(--c);
-      white-space:pre-wrap; word-break:break-word;
+      background:#131518;
+      border:1px solid var(--b);
+      border-radius:9px;
+      padding:13px 14px;
+      overflow-x:auto;
+      font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+      font-size:12px;
+      color:var(--c);
+      white-space:pre-wrap;
+      word-break:break-word;
+      line-height:1.55;
     }
+    .mono { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:12px; color:var(--m); }
 
-    /* Tables & Progress */
-    table { width:100%; border-collapse:collapse; font-size:12.5px; }
-    th, td { text-align:left; padding:9px 10px; border-bottom:1px solid var(--b); vertical-align:middle; }
-    th { font-family:ui-monospace,Menlo,monospace; font-size:10.5px; color:var(--m); text-transform:uppercase; letter-spacing:.05em; }
-    tr:hover td { background:rgba(255,255,255,.02); }
-    .bar-bg { height:5px; background:var(--s3); border-radius:99px; overflow:hidden; margin-top:4px; }
-    .bar-fg { height:100%; background:#fff; border-radius:99px; }
+    /* Tables */
+    table { width:100%; border-collapse:collapse; font-size:13px; }
+    th, td { text-align:left; padding:10px 10px; border-bottom:1px solid var(--b); vertical-align:middle; }
+    th { font-size:12px; font-weight:600; color:var(--m); }
+    tr:last-child td { border-bottom:none; }
 
-    /* Pipeline visualization */
-    .pipeline { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-top:10px; }
-    @media (max-width:900px) { .pipeline { grid-template-columns:1fr 1fr; } }
-    .pipe-step {
-      background:#07070a; border:1px solid var(--b); border-radius:10px; padding:12px;
-      display:flex; flex-direction:column; gap:4px;
-    }
-    .pipe-num { font-family:ui-monospace,Menlo,monospace; font-size:10px; color:var(--d); }
+    /* Progress bar */
+    .bar-bg { height:6px; background:var(--card2); border-radius:99px; overflow:hidden; margin-top:10px; }
+    .bar-fg { height:100%; background:var(--pri); border-radius:99px; transition:width .25s; }
 
-    /* Toggle Switch */
-    .switch-row {
-      display:flex; justify-content:space-between; align-items:center; gap:14px;
-      padding:13px 15px; background:#08080b; border:1px solid var(--b); border-radius:11px;
+    /* Switch */
+    .switch-item {
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:16px;
+      padding:14px 16px;
+      background:var(--card2);
+      border:1px solid var(--b);
+      border-radius:10px;
     }
     .toggle {
-      width:42px; height:23px; border-radius:99px; background:var(--s3); border:1px solid var(--bs);
-      position:relative; cursor:pointer; flex-shrink:0; transition:.15s;
+      width:40px;
+      height:22px;
+      border-radius:99px;
+      background:#2c3038;
+      border:1px solid var(--bs);
+      position:relative;
+      cursor:pointer;
+      flex-shrink:0;
+      transition:.15s;
     }
     .toggle::after {
-      content:""; position:absolute; top:2px; left:2px; width:17px; height:17px;
-      border-radius:50%; background:var(--m); transition:.15s;
+      content:"";
+      position:absolute;
+      top:2px;
+      left:2px;
+      width:16px;
+      height:16px;
+      border-radius:50%;
+      background:var(--m);
+      transition:.15s;
     }
-    .toggle.on { background:#fff; border-color:#fff; }
-    .toggle.on::after { left:21px; background:#000; }
+    .toggle.on { background:var(--pri); border-color:var(--pri); }
+    .toggle.on::after { left:20px; background:var(--pri-ink); }
+
+    .grid-2 { display:grid; grid-template-columns:repeat(auto-fit,minmax(360px,1fr)); gap:14px; }
+    .subpanel { display:none; }
+    .subpanel.active { display:block; }
 
     /* Modal & Toast */
-    .modal-bg { position:fixed; inset:0; background:rgba(0,0,0,.84); backdrop-filter:blur(7px); display:none; align-items:center; justify-content:center; z-index:50; padding:16px; }
+    .modal-bg { position:fixed; inset:0; background:rgba(0,0,0,.68); backdrop-filter:blur(4px); display:none; align-items:center; justify-content:center; z-index:50; padding:16px; }
     .modal-bg.open { display:flex; }
-    .modal { width:100%; max-width:560px; background:var(--s1); border:1px solid var(--bs); border-radius:15px; padding:22px; display:flex; flex-direction:column; gap:12px; max-height:90vh; overflow-y:auto; }
+    .modal { width:100%; max-width:500px; background:var(--card); border:1px solid var(--bs); border-radius:14px; padding:22px; display:flex; flex-direction:column; gap:12px; max-height:90vh; overflow-y:auto; }
     .toast {
-      position:fixed; bottom:20px; right:24px; background:#fff; color:#000; padding:10px 16px;
-      border-radius:10px; font-family:ui-monospace,Menlo,monospace; font-size:12px; font-weight:700;
-      box-shadow:0 12px 30px rgba(0,0,0,.6); opacity:0; pointer-events:none; transition:.2s; z-index:99;
+      position:fixed; bottom:20px; right:24px; background:var(--pri); color:var(--pri-ink);
+      padding:9px 15px; border-radius:9px; font-size:13px; font-weight:600;
+      box-shadow:0 10px 26px rgba(0,0,0,.45); opacity:0; pointer-events:none; transition:.18s; z-index:99;
     }
     .toast.show { opacity:1; }
   </style>
@@ -177,438 +370,393 @@
 <body>
   <aside>
     <div class="brand">
-      <div class="brand-icon">iR</div>
+      <div class="logo-mark">iR</div>
       <div>
-        <div class="brand-title">iishkoRouter</div>
-        <div class="brand-sub">v2.5 · @AlStack · $0.00</div>
+        <div class="brand-name">iishkoRouter</div>
+        <div class="brand-meta">Локальный шлюз · $0</div>
       </div>
     </div>
 
-    <div class="nav-sec">Workspace</div>
-    <button class="nav-btn active" data-t="deck">
-      <span class="nav-left"><span>◈</span> Command Overview</span>
-      <span class="pill inv" id="sse-dot">LIVE</span>
+    <button class="nav-btn active" data-t="home">
+      <span>Главная</span>
+      <span class="dot" id="sse-dot" title="Шлюз работает"></span>
     </button>
     <button class="nav-btn" data-t="pack">
-      <span class="nav-left"><span>✦</span> Work Starter Pack</span>
-      <span class="pill">5 MIN</span>
+      <span>Пак для работы</span>
+      <span class="nav-cnt">5 мин</span>
     </button>
-    <button class="nav-btn" data-t="podium">
-      <span class="nav-left"><span>★</span> Top Abuz 2.0</span>
-      <span class="pill">0-100</span>
+    <button class="nav-btn" data-t="providers">
+      <span>Провайдеры</span>
+      <span class="nav-cnt" id="nav-pcnt">...</span>
     </button>
     <button class="nav-btn" data-t="uncensored">
-      <span class="nav-left"><span>⊘</span> Uncensored / Raw</span>
-      <span class="pill" id="nav-unc-cnt">12</span>
+      <span>Без цензуры</span>
+      <span class="nav-cnt" id="nav-unc-cnt">12</span>
     </button>
-
-    <div class="nav-sec">Routing &amp; Control</div>
-    <button class="nav-btn" data-t="providers">
-      <span class="nav-left"><span>⬡</span> Providers &amp; Pools</span>
-      <span class="pill" id="nav-pcnt">...</span>
-    </button>
-    <button class="nav-btn" data-t="combos">
-      <span class="nav-left"><span>⇄</span> Combos &amp; Aliases</span>
-      <span class="pill" id="nav-ccnt">8</span>
-    </button>
-    <button class="nav-btn" data-t="savers">
-      <span class="nav-left"><span>✂</span> Token Savers</span>
-      <span class="pill" id="nav-saver-pill">ON</span>
-    </button>
-
-    <div class="nav-sec">Tools &amp; Security</div>
-    <button class="nav-btn" data-t="playground">
-      <span class="nav-left"><span>▶</span> Playground &amp; A/B Lab</span>
-    </button>
-    <button class="nav-btn" data-t="connect">
-      <span class="nav-left"><span>⌘</span> CLI · MCP · Tunnel</span>
-    </button>
-    <button class="nav-btn" data-t="security">
-      <span class="nav-left"><span>⛨</span> Security · ACL · Logs</span>
+    <button class="nav-btn" data-t="settings">
+      <span>Настройки и тест</span>
     </button>
 
     <div class="aside-foot">
-      <a class="btn sm" href="https://7shdcd77cb-ship-it.github.io/awesome-free-ai-apis/" target="_blank">Web Catalog (4,480+) ↗</a>
-      <a class="btn sm" href="https://t.me/Iishkorouterbot" target="_blank">Helper Bot @Iishkorouterbot ↗</a>
-      <a class="btn sm" href="https://t.me/AlStack" target="_blank">Channel @AlStack ↗</a>
+      <a class="foot-link" href="https://7shdcd77cb-ship-it.github.io/awesome-free-ai-apis/" target="_blank"><span>Веб-каталог (4 480+)</span><span>↗</span></a>
+      <a class="foot-link" href="https://t.me/Iishkorouterbot" target="_blank"><span>Бот @Iishkorouterbot</span><span>↗</span></a>
+      <a class="foot-link" href="https://t.me/AlStack" target="_blank"><span>Канал @AlStack</span><span>↗</span></a>
     </div>
   </aside>
 
   <main>
-    <div class="topbar">
+    <div class="header">
       <div>
-        <div class="eyebrow">SELF-HOSTED LOOPBACK GATEWAY · OPENAI + ANTHROPIC + RESPONSES + EMBEDDINGS + 12-TOOL MCP</div>
-        <div class="page-title" id="page-title">Command Overview</div>
+        <h1 class="title" id="page-title">Главная</h1>
+        <div class="subtitle" id="page-sub">Единый локальный адрес для бесплатных LLM, Claude Code, Cursor и MCP.</div>
       </div>
       <div class="row-left">
-        <button class="btn sm" onclick="copyText(location.origin + '/v1')">Copy /v1 Base</button>
-        <button class="btn sm primary" onclick="openCustomModal()">+ Custom Provider</button>
-        <span class="pill inv" id="ep-badge">127.0.0.1:20128</span>
+        <code id="ep-badge">http://127.0.0.1:20128/v1</code>
+        <button class="btn sm" onclick="copyText(ORIGIN + '/v1')">Копировать адрес</button>
+        <button class="btn sm primary" onclick="openCustomModal()">+ Свой провайдер</button>
       </div>
     </div>
 
-    <div class="kpis" id="kpis"></div>
+    <!-- ==================== 1. ГЛАВНАЯ ==================== -->
+    <section class="panel active" id="p-home">
+      <div class="metrics" id="kpis"></div>
 
-    <!-- 1. COMMAND OVERVIEW -->
-    <section class="panel active" id="p-deck">
-      <div class="card-hero">
+      <div class="card">
         <div class="row">
           <div>
-            <b>Zero-Cost Multi-Tier Routing Architecture</b>
-            <div class="mono" style="margin-top:2px;">Automatic translation (Anthropic ↔ OpenAI ↔ Codex Responses), multi-key pool rotation, pre-first-chunk SSE failover &amp; reversible context compaction.</div>
+            <div class="card-title">Быстрый старт за 3 шага</div>
+            <div class="card-desc">Keyless-маршруты уже работают без ключей. Добавьте 3–5 бесплатных ключей, чтобы получить максимальные лимиты.</div>
           </div>
-          <div class="row-left">
-            <button class="btn sm primary" onclick="goTab('pack')">Build 5-Min Work Pack →</button>
-            <button class="btn sm" onclick="goTab('uncensored')">Open Uncensored Hub ⊘</button>
+          <button class="btn primary sm" onclick="goTab('pack')">Собрать пак для работы →</button>
+        </div>
+        <div class="steps-3">
+          <div class="step-box">
+            <span class="step-num">Шаг 1 · Регистрация</span>
+            <b>Получите бесплатные ключи</b>
+            <span class="card-desc">Откройте «Пак для работы» — там список лучших сервисов без карты и поля для вставки ключей.</span>
           </div>
-        </div>
-        <div class="pipeline">
-          <div class="pipe-step"><span class="pipe-num">01 · INGRESS</span><b>Any AI Client</b><span class="mono">Claude Code · Cursor · OpenCode · Codex · Cline</span></div>
-          <div class="pipe-step"><span class="pipe-num">02 · TOKEN FORGE</span><b>Compactor + Cache</b><span class="mono">Tool diff/log shrink · YAGNI · Secret scrub · SHA-256</span></div>
-          <div class="pipe-step"><span class="pipe-num">03 · ROUTER ENGINE</span><b>8 Smart Combos</b><span class="mono">abuz-rank · smart · cascade · fusion · swarm · uncensored</span></div>
-          <div class="pipe-step"><span class="pipe-num">04 · RESILIENCE</span><b>Pools &amp; Breakers</b><span class="mono">Multi-key cooldown · SSE peek failover · Keyless fallback</span></div>
-        </div>
-      </div>
-
-      <div class="grid-2" style="margin-bottom:14px;">
-        <div class="card">
-          <div class="row"><b>Circuit Breakers &amp; Pool Health</b><button class="btn sm" onclick="loadTelemetry()">Refresh</button></div>
-          <div id="breakers" class="mono">All circuit breakers CLOSED · 100% healthy.</div>
-        </div>
-        <div class="card">
-          <div class="row"><b>Active Quick Routes</b><button class="btn sm" onclick="goTab('combos')">Edit Combos</button></div>
-          <div id="quick-routes" class="row-left"></div>
+          <div class="step-box">
+            <span class="step-num">Шаг 2 · Подключение</span>
+            <b>Укажите локальный адрес</b>
+            <span class="card-desc">Вставьте <code>http://127.0.0.1:20128/v1</code> в Cursor, OpenCode, Codex или Claude Code.</span>
+          </div>
+          <div class="step-box">
+            <span class="step-num">Шаг 3 · Модель</span>
+            <b>Выберите авто-маршрут</b>
+            <span class="card-desc">Используйте <code>auto/coding</code>, <code>auto/abuz</code>, <code>auto/keyless</code> или <code>auto/uncensored</code>.</span>
+          </div>
         </div>
       </div>
 
       <div class="card">
-        <div class="row">
-          <div><b>Live Request Waterfall (SSE Telemetry Stream)</b></div>
+        <div class="row" style="margin-bottom:10px;">
+          <div>
+            <div class="card-title">Последние запросы</div>
+            <div class="card-desc" id="health-line">Все пулы активны, сбоев нет.</div>
+          </div>
           <div class="row-left">
-            <span class="dot" id="sse-indicator"></span>
-            <span class="mono" id="sse-status">Streaming live events...</span>
+            <button class="btn sm ghost" onclick="goTab('settings','play')">Открыть тест-чат</button>
+            <button class="btn sm" onclick="loadTelemetry()">Обновить</button>
           </div>
         </div>
         <div style="overflow-x:auto;">
           <table>
             <thead>
-              <tr><th>Time</th><th>Combo / Strategy</th><th>Provider / Model</th><th>Proto</th><th>Status</th><th>Latency</th><th>Saved Tok</th><th>Routing Decision</th></tr>
+              <tr><th>Время</th><th>Маршрут</th><th>Провайдер / модель</th><th>Статус</th><th>Ответ</th><th>Сэкономлено</th></tr>
             </thead>
             <tbody id="wf-body">
-              <tr><td colspan="8" class="mono">Waiting for traffic — send a prompt in Playground or connect Claude Code / Cursor.</td></tr>
+              <tr><td colspan="6" class="card-desc">Запросов пока нет — проверьте работу в «Настройки и тест → Чат».</td></tr>
             </tbody>
           </table>
         </div>
       </div>
     </section>
 
-    <!-- 2. WORK STARTER PACK BUILDER -->
+    <!-- ==================== 2. ПАК ДЛЯ РАБОТЫ ==================== -->
     <section class="panel" id="p-pack">
-      <div class="card-hero">
+      <div class="card">
         <div class="row">
           <div>
-            <div class="eyebrow">ACTIONABLE 5-MINUTE SETUP CHECKLIST</div>
-            <h2 style="font-size:19px;font-weight:800;margin-top:2px;">Work Starter Pack — What to Register &amp; Plug Into iishkoRouter</h2>
-            <div class="mono" style="margin-top:3px;">Pick your job role below → open the direct signup links (0 credit cards) → paste keys inline right here → start working for $0.</div>
+            <div class="card-title" id="pack-title">Загрузка пака...</div>
+            <div class="card-desc" id="pack-sub">Выберите задачу — покажу, какие бесплатные сервисы зарегистрировать и куда вставить ключи.</div>
           </div>
-          <span class="pill inv" id="pack-progress">0 / 7 READY</span>
+          <span class="tag solid" id="pack-progress">0 / 7 готово</span>
         </div>
-        <div class="row-left" style="margin-top:12px;" id="pack-role-chips"></div>
-      </div>
-
-      <div class="card" style="margin-bottom:14px;">
-        <div class="row">
-          <div>
-            <b id="pack-title">Loading pack...</b>
-            <div class="mono" id="pack-sub"></div>
-          </div>
-          <span class="pill" id="pack-val"></span>
+        <div class="tabs" id="pack-role-chips" style="margin-top:14px;margin-bottom:4px;padding-bottom:10px;"></div>
+        <div class="row" style="margin-top:8px;">
+          <span class="card-desc" id="pack-val"></span>
+          <span class="mono">Комбо: <code id="pack-combo">auto/coding</code></span>
         </div>
         <div class="bar-bg"><div class="bar-fg" id="pack-bar" style="width:0%"></div></div>
       </div>
 
-      <div class="grid" id="pack-steps" style="margin-bottom:14px;"></div>
+      <div class="list" id="pack-steps" style="margin-bottom:16px;"></div>
 
       <div class="grid-2">
-        <div class="card">
-          <div class="row"><b>One-Line CLI Key Commands</b><button class="btn sm" onclick="copyText(document.getElementById('pack-cli').textContent)">Copy All</button></div>
-          <pre id="pack-cli"></pre>
-        </div>
-        <div class="card">
-          <div class="row"><b>Instant Claude Code Launch &amp; .env</b><button class="btn sm primary" onclick="copyText(document.getElementById('pack-env').textContent)">Copy .env</button></div>
-          <pre id="pack-claude" style="margin-bottom:8px;"></pre>
-          <pre id="pack-env"></pre>
-        </div>
-      </div>
-    </section>
-
-    <!-- 3. TOP ABUZ 2.0 PODIUM -->
-    <section class="panel" id="p-podium">
-      <div class="card-hero">
-        <div class="row">
-          <div>
-            <div class="eyebrow">TRUTH AUDIT V2 · ZERO 403 / WAF BLOCKS</div>
-            <h2 style="font-size:19px;font-weight:800;">Top for Abuz 2.0 — Highest Scored Live Gateways</h2>
+        <div class="card" style="margin-bottom:0;">
+          <div class="row" style="margin-bottom:10px;">
+            <div class="card-title">Запуск Claude Code с этим паком</div>
+            <button class="btn sm" onclick="copyText(document.getElementById('pack-claude').textContent)">Копировать</button>
           </div>
-          <span class="pill inv">SCORE 0–100</span>
+          <pre id="pack-claude"></pre>
+        </div>
+        <div class="card" style="margin-bottom:0;">
+          <div class="row" style="margin-bottom:10px;">
+            <div class="card-title">Шаблон .env / CLI-команды</div>
+            <button class="btn sm" onclick="copyText(document.getElementById('pack-env').textContent)">Копировать .env</button>
+          </div>
+          <pre id="pack-env" style="max-height:155px;"></pre>
         </div>
       </div>
-      <div class="grid" id="podium-grid"></div>
     </section>
 
-    <!-- 4. UNCENSORED / ABLITERATED HUB -->
+    <!-- ==================== 3. ПРОВАЙДЕРЫ ==================== -->
+    <section class="panel" id="p-providers">
+      <div class="card" style="padding:14px 16px;">
+        <div class="row">
+          <input id="pq" placeholder="Поиск провайдера или модели (groq, deepseek, gemini, dolphin, claude)..." style="flex:1;min-width:240px;" oninput="loadProviders()" />
+          <div class="row-left" id="pfilter-tabs">
+            <button class="tab-btn active" data-f="all" onclick="setProvFilter('all',this)">Все</button>
+            <button class="tab-btn" data-f="ready" onclick="setProvFilter('ready',this)">Готовые</button>
+            <button class="tab-btn" data-f="keyless" onclick="setProvFilter('keyless',this)">Без ключа</button>
+            <button class="tab-btn" data-f="top" onclick="setProvFilter('top',this)">Топ (75+)</button>
+            <button class="tab-btn" data-f="anthropic" onclick="setProvFilter('anthropic',this)">Claude Code</button>
+            <button class="tab-btn" data-f="uncensored" onclick="setProvFilter('uncensored',this)">Без цензуры</button>
+          </div>
+        </div>
+      </div>
+      <div class="list" id="prov-list"></div>
+    </section>
+
+    <!-- ==================== 4. БЕЗ ЦЕНЗУРЫ ==================== -->
     <section class="panel" id="p-uncensored">
-      <div class="card-hero">
+      <div class="card">
         <div class="row">
           <div>
-            <div class="eyebrow">DEDICATED RAW OPEN-WEIGHTS · ZERO EXTRA ALIGNMENT FILTER</div>
-            <h2 style="font-size:19px;font-weight:800;">🔓 Uncensored &amp; Abliterated Models Hub (<code>auto/uncensored</code>)</h2>
-            <div class="mono" style="margin-top:3px;">12 live-verified HTTP 200 zero-refusal &amp; abliterated APIs (Dolphin Venice 24B :free, Pollinations Keyless, Venice, Chutes, Nous Hermes, Mancer, Featherless, AI Horde) + 1-command local Ollama recipes.</div>
+            <div class="card-title">Маршрут <code>auto/uncensored</code> — модели без лишних ограничений</div>
+            <div class="card-desc">12 проверенных облачных API (HTTP 200, без 403): Dolphin Mistral 24B Venice :free, Pollinations Keyless, Venice, Chutes, Nous Hermes, Mancer и др.</div>
           </div>
           <div class="row-left">
-            <button class="btn sm primary" onclick="testUncensoredQuick()">▶ Test auto/uncensored</button>
-            <button class="btn sm" onclick="copyText('ANTHROPIC_BASE_URL=http://127.0.0.1:20128 ANTHROPIC_AUTH_TOKEN=iishko-local ANTHROPIC_MODEL=auto/uncensored claude')">Copy Claude Code Cmd</button>
+            <button class="btn sm primary" onclick="testUncensoredQuick()">Проверить в чате</button>
+            <button class="btn sm" onclick="copyText('ANTHROPIC_BASE_URL=http://127.0.0.1:20128 ANTHROPIC_AUTH_TOKEN=iishko-local ANTHROPIC_MODEL=auto/uncensored claude')">Команда для Claude Code</button>
           </div>
         </div>
       </div>
 
-      <h3 style="font-size:14px;font-weight:700;margin-bottom:10px;letter-spacing:-.01em;">Hosted Uncensored &amp; Raw Open-Weights Gateways (Live HTTP 200)</h3>
-      <div class="grid" id="unc-hosted-grid" style="margin-bottom:18px;"></div>
+      <div class="list" id="unc-hosted-list" style="margin-bottom:18px;"></div>
 
       <div class="card">
-        <div class="row"><b>100% Local Zero-Censorship Models (Ollama / GGUF — Unlimited, Offline, $0)</b><span class="pill">LOCAL GPU / APPLE SILICON</span></div>
+        <div class="card-title">Локальный запуск на своём ПК (Ollama — полностью оффлайн, $0)</div>
+        <div class="card-desc" style="margin-bottom:12px;">Если есть видеокарта или Mac (Apple Silicon), модели без цензуры работают вообще без лимитов:</div>
         <div style="overflow-x:auto;">
           <table>
-            <thead><tr><th>Model</th><th>VRAM</th><th>Best For</th><th>1-Line Run Command</th><th></th></tr></thead>
+            <thead><tr><th>Модель</th><th>Память</th><th>Назначение</th><th>Команда</th><th></th></tr></thead>
             <tbody id="unc-local-body"></tbody>
           </table>
         </div>
       </div>
     </section>
 
-    <!-- 5. PROVIDERS & KEY POOLS -->
-    <section class="panel" id="p-providers">
-      <div class="row" style="margin-bottom:12px;">
-        <div class="row-left" style="flex:1;">
-          <input id="pq" placeholder="Search 275+ providers, models (opus, deepseek, gemini, qwen, dolphin)..." style="flex:1;min-width:240px;" oninput="loadProviders()" />
-          <select id="pfilter" onchange="loadProviders()">
-            <option value="all">All Preloaded Gateways</option>
-            <option value="ready">Ready / Configured Only</option>
-            <option value="keyless">100% Keyless ($0 Now)</option>
-            <option value="anthropic">Native Anthropic / Claude Code</option>
-            <option value="uncensored">Uncensored / Raw Models</option>
-          </select>
-        </div>
-        <button class="btn primary" onclick="openCustomModal()">+ Add Custom OpenAI / Anthropic Provider</button>
+    <!-- ==================== 5. НАСТРОЙКИ И ТЕСТ ==================== -->
+    <section class="panel" id="p-settings">
+      <div class="tabs" id="set-tabs">
+        <button class="tab-btn active" data-sub="connect" onclick="goSub('connect',this)">Подключение и MCP</button>
+        <button class="tab-btn" data-sub="play" onclick="goSub('play',this)">Чат и A/B тест</button>
+        <button class="tab-btn" data-sub="combos" onclick="goSub('combos',this)">Комбо и алиасы</button>
+        <button class="tab-btn" data-sub="savers" onclick="goSub('savers',this)">Экономия токенов и доступ</button>
       </div>
-      <div class="grid" id="prov-grid"></div>
-    </section>
 
-    <!-- 6. COMBOS & MODEL ALIASES -->
-    <section class="panel" id="p-combos">
-      <div class="row" style="margin-bottom:12px;">
-        <div><b>Smart Routing Combos</b> <span class="mono">· fallback · abuz-rank · smart-routing · round-robin · cascade · fusion · swarm</span></div>
-        <button class="btn primary" onclick="openComboModal()">+ Create Custom Combo</button>
-      </div>
-      <div class="grid" id="combos-grid" style="margin-bottom:18px;"></div>
-
-      <div class="card">
-        <div class="row">
-          <div>
-            <b>Model Aliases (Intercept Client Models Automatically)</b>
-            <div class="mono">Map any client model ID (e.g. <code>claude-opus-4-6</code> or <code>gpt-5</code>) to any combo or <code>provider/model</code>.</div>
+      <!-- 5.1 Подключение -->
+      <div class="subpanel active" id="sub-connect">
+        <div class="grid-2" style="margin-bottom:14px;">
+          <div class="card" style="margin-bottom:0;">
+            <div class="row" style="margin-bottom:10px;"><div class="card-title">Claude Code</div><button class="btn sm" onclick="copyText(document.getElementById('sn-claude').textContent)">Копировать</button></div>
+            <pre id="sn-claude"></pre>
+          </div>
+          <div class="card" style="margin-bottom:0;">
+            <div class="row" style="margin-bottom:10px;"><div class="card-title">Cursor / OpenCode / Cline / Codex</div><button class="btn sm" onclick="copyText(document.getElementById('sn-oai').textContent)">Копировать</button></div>
+            <pre id="sn-oai"></pre>
+          </div>
+          <div class="card" style="margin-bottom:0;">
+            <div class="row" style="margin-bottom:10px;"><div class="card-title">MCP-сервер (12 тулов для агента)</div><button class="btn sm" onclick="copyText(document.getElementById('sn-mcp').textContent)">Копировать</button></div>
+            <pre id="sn-mcp"></pre>
+          </div>
+          <div class="card" style="margin-bottom:0;">
+            <div class="row" style="margin-bottom:10px;"><div class="card-title">Внешний туннель (Cloudflare)</div><button class="btn sm" onclick="copyText(document.getElementById('sn-tun').textContent)">Копировать</button></div>
+            <pre id="sn-tun"></pre>
           </div>
         </div>
-        <div class="row-left" style="margin-top:4px;">
-          <input id="al-from" placeholder="Client model (e.g. claude-opus-4-6)" style="flex:1;min-width:190px;" />
-          <input id="al-to" placeholder="Route target (e.g. auto/abuz or groq/llama-3.3-70b-versatile)" style="flex:1.3;min-width:220px;" />
-          <button class="btn primary" onclick="saveAlias()">+ Add Alias</button>
+        <div class="card">
+          <div class="row" style="margin-bottom:10px;">
+            <div><div class="card-title">Экспорт конфигурации</div><div class="card-desc">Выгрузите настроенный стек в JSON для других шлюзов.</div></div>
+            <div class="row-left">
+              <button class="btn sm" onclick="loadExport('omniroute')">OmniRoute JSON</button>
+              <button class="btn sm" onclick="loadExport('9router')">9Router JSON</button>
+              <button class="btn sm primary" onclick="copyText(document.getElementById('exp-out').textContent)">Копировать JSON</button>
+            </div>
+          </div>
+          <pre id="exp-out" style="max-height:220px;">Нажмите кнопку выше, чтобы сформировать JSON.</pre>
         </div>
-        <div style="overflow-x:auto;margin-top:6px;">
+      </div>
+
+      <!-- 5.2 Чат и A/B тест -->
+      <div class="subpanel" id="sub-play">
+        <div class="grid-2">
+          <div class="card" style="margin-bottom:0;">
+            <div class="card-title" style="margin-bottom:10px;">Проверка маршрута</div>
+            <div class="row-left" style="margin-bottom:10px;">
+              <select id="pg-model" style="flex:1;"></select>
+              <button class="btn primary" onclick="runPlayground()">Отправить</button>
+            </div>
+            <textarea id="pg-prompt" rows="4" style="width:100%;margin-bottom:10px;">Назови 3 быстрых способа экономить токены при работе с AI-агентами.</textarea>
+            <div class="mono" id="pg-meta" style="margin-bottom:8px;">Готов к тесту.</div>
+            <pre id="pg-out" style="min-height:140px;">Ответ появится здесь...</pre>
+          </div>
+
+          <div class="card" style="margin-bottom:0;">
+            <div class="card-title" style="margin-bottom:10px;">A/B сравнение двух маршрутов</div>
+            <div class="row-left" style="margin-bottom:10px;">
+              <select id="ab-a" style="flex:1;"></select>
+              <span class="card-desc">и</span>
+              <select id="ab-b" style="flex:1;"></select>
+              <button class="btn primary" onclick="runAB()">Сравнить</button>
+            </div>
+            <textarea id="ab-prompt" rows="3" style="width:100%;margin-bottom:10px;">Напиши короткий Python-декоратор retry с backoff.</textarea>
+            <div id="ab-results" class="list"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5.3 Комбо и алиасы -->
+      <div class="subpanel" id="sub-combos">
+        <div class="card">
+          <div class="row" style="margin-bottom:12px;">
+            <div><div class="card-title">Активные комбо-маршруты</div><div class="card-desc">Автоматическое переключение между провайдерами при лимитах или ошибках.</div></div>
+            <button class="btn sm primary" onclick="openComboModal()">+ Новое комбо</button>
+          </div>
+          <div class="list" id="combos-list"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Алиасы моделей</div>
+          <div class="card-desc" style="margin-bottom:12px;">Перенаправляйте имя модели из клиента (например, <code>claude-opus-4-6</code>) на любой маршрут.</div>
+          <div class="row-left" style="margin-bottom:12px;">
+            <input id="al-from" placeholder="Имя из клиента (напр. claude-opus-4-6)" style="flex:1;min-width:180px;" />
+            <input id="al-to" placeholder="Куда слать (напр. auto/abuz)" style="flex:1;min-width:180px;" />
+            <button class="btn primary" onclick="saveAlias()">Добавить</button>
+          </div>
           <table>
-            <thead><tr><th>Client Model Name</th><th>Routes To Target</th><th></th></tr></thead>
+            <thead><tr><th>Запрошенная модель</th><th>Целевой маршрут</th><th></th></tr></thead>
             <tbody id="aliases-body"></tbody>
           </table>
         </div>
       </div>
-    </section>
 
-    <!-- 7. TOKEN SAVERS -->
-    <section class="panel" id="p-savers">
-      <div class="card-hero">
-        <div class="eyebrow">MULTI-STAGE TOKEN FORGE · CACHE-AWARE GUARD</div>
-        <h2 style="font-size:19px;font-weight:800;">Token Savers &amp; Reversible Context Compaction</h2>
-        <div class="mono" style="margin-top:3px;">Runs before protocol translation so it works identically for OpenAI, Anthropic Claude Code, and Codex CLI. Never touches explicit <code>cache_control</code> blocks.</div>
-      </div>
-      <div class="grid-2" id="savers-grid"></div>
-    </section>
-
-    <!-- 8. PLAYGROUND & A/B LAB -->
-    <section class="panel" id="p-playground">
-      <div class="grid-2">
+      <!-- 5.4 Экономия токенов и доступ -->
+      <div class="subpanel" id="sub-savers">
         <div class="card">
-          <div class="row"><b>Single Route Live Tester</b><span class="pill">POST /v1/chat/completions</span></div>
-          <div class="row-left">
-            <select id="pg-model" style="flex:1;"></select>
-            <button class="btn primary" onclick="runPlayground()">Send Prompt ▶</button>
+          <div class="card-title">Оптимизация токенов и логирование</div>
+          <div class="card-desc" style="margin-bottom:12px;">Работает одинаково для OpenAI, Anthropic и Codex CLI.</div>
+          <div class="list" id="savers-list"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Локальные ключи доступа (ACL по моделям)</div>
+          <div class="card-desc" style="margin-bottom:12px;">Выдайте ключ <code>isk_...</code> для бота или скрипта с ограничением только на выбранные модели.</div>
+          <div class="row-left" style="margin-bottom:12px;">
+            <input id="acl-label" placeholder="Название (напр. Telegram-бот)" style="flex:1;" />
+            <input id="acl-models" placeholder="Разрешённые модели (* или список)" value="*" style="flex:1;" />
+            <button class="btn primary" onclick="createAclKey()">Создать ключ</button>
           </div>
-          <textarea id="pg-prompt" rows="4" placeholder="Enter a test prompt...">Give me 3 concrete ways to cut LLM API costs to $0 using free tiers.</textarea>
-          <div class="mono" id="pg-meta">Ready.</div>
-          <pre id="pg-out" style="min-height:150px;">Response will appear here...</pre>
-        </div>
-
-        <div class="card">
-          <div class="row"><b>A/B Strategy Lab (Parallel Side-by-Side Compare)</b><span class="pill inv">LIVE BENCH</span></div>
-          <div class="row-left">
-            <select id="ab-a" style="flex:1;"></select>
-            <span class="mono">vs</span>
-            <select id="ab-b" style="flex:1;"></select>
-            <button class="btn primary" onclick="runAB()">Run A/B ▶</button>
-          </div>
-          <textarea id="ab-prompt" rows="3" placeholder="Prompt to benchmark across both targets...">Write a concise Python async retry decorator with exponential backoff.</textarea>
-          <div id="ab-results" class="grid" style="grid-template-columns:1fr 1fr;"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 9. CLI / MCP / TUNNEL / EXPORT -->
-    <section class="panel" id="p-connect">
-      <div class="grid-2">
-        <div class="card">
-          <div class="row"><b>Claude Code (Native /v1/messages + SSE Bridge)</b><button class="btn sm" onclick="copyText(document.getElementById('sn-claude').textContent)">Copy</button></div>
-          <pre id="sn-claude"></pre>
-        </div>
-        <div class="card">
-          <div class="row"><b>OpenCode / Cursor / Cline / Codex CLI</b><button class="btn sm" onclick="copyText(document.getElementById('sn-oai').textContent)">Copy</button></div>
-          <pre id="sn-oai"></pre>
-        </div>
-        <div class="card">
-          <div class="row"><b>Built-In 11-Tool MCP Server (Agent Stack Discovery)</b><button class="btn sm" onclick="copyText(document.getElementById('sn-mcp').textContent)">Copy</button></div>
-          <pre id="sn-mcp"></pre>
-        </div>
-        <div class="card">
-          <div class="row"><b>Zero-Port-Forwarding Public Tunnel (Cloudflare / Tailscale)</b><button class="btn sm" onclick="copyText(document.getElementById('sn-tun').textContent)">Copy</button></div>
-          <pre id="sn-tun"></pre>
-        </div>
-        <div class="card" style="grid-column:1/-1;">
-          <div class="row">
-            <div><b>One-Click Gateway Export</b> <span class="mono">· Export your ready free stack cleanly to OmniRoute or 9Router JSON</span></div>
-            <div class="row-left">
-              <button class="btn sm" onclick="loadExport('omniroute')">Export OmniRoute JSON</button>
-              <button class="btn sm" onclick="loadExport('9router')">Export 9Router JSON</button>
-              <button class="btn sm primary" onclick="copyText(document.getElementById('exp-out').textContent)">Copy JSON</button>
-            </div>
-          </div>
-          <pre id="exp-out" style="max-height:260px;">Click an export format above to generate clean JSON from your live configured providers.</pre>
-        </div>
-      </div>
-    </section>
-
-    <!-- 10. SECURITY, ACL KEYS & REQUEST INSPECTOR -->
-    <section class="panel" id="p-security">
-      <div class="grid-2" style="margin-bottom:14px;">
-        <div class="card">
-          <div class="row"><b>Per-Key Model ACL (Local Gateway Keys)</b><span class="pill">403 ON DISALLOWED MODEL</span></div>
-          <div class="mono">Mint scoped keys (`isk_...`) restricted to specific combos or models (e.g. `auto/keyless,auto/uncensored`).</div>
-          <div class="row-left">
-            <input id="acl-label" placeholder="Key label (e.g. Telegram Bot)" style="flex:1;" />
-            <input id="acl-models" placeholder="Allowed models (* or comma list)" value="*" style="flex:1;" />
-            <button class="btn primary" onclick="createAclKey()">Mint Key</button>
-          </div>
-          <div id="acl-new-box" style="display:none;"><pre id="acl-new-tok"></pre></div>
+          <div id="acl-new-box" style="display:none;margin-bottom:12px;"><pre id="acl-new-tok"></pre></div>
           <table>
-            <thead><tr><th>Label</th><th>Key</th><th>Allowed Models</th><th>Calls</th><th></th></tr></thead>
+            <thead><tr><th>Название</th><th>Ключ</th><th>Доступ к моделям</th><th>Вызовов</th><th></th></tr></thead>
             <tbody id="acl-body"></tbody>
           </table>
         </div>
 
         <div class="card">
-          <div class="row"><b>Gateway Guard Settings</b><span class="pill">SQLITE WAL</span></div>
-          <div id="sec-toggles"></div>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="row">
-          <div><b>Scrubbed Request / Response Inspector</b> <span class="mono">(secrets automatically masked as <code>[REDACTED_SECRET]</code>)</span></div>
-          <button class="btn sm" onclick="loadLogs()">Refresh Logs</button>
-        </div>
-        <div style="overflow-x:auto;">
-          <table>
-            <thead><tr><th>Time</th><th>Model → Upstream</th><th>Latency</th><th>Saved</th><th>Prompt Preview</th><th>Response Preview</th></tr></thead>
-            <tbody id="logs-body"></tbody>
-          </table>
+          <div class="row" style="margin-bottom:10px;">
+            <div><div class="card-title">Журнал запросов (секреты скрыты)</div></div>
+            <button class="btn sm" onclick="loadLogs()">Обновить</button>
+          </div>
+          <div style="overflow-x:auto;">
+            <table>
+              <thead><tr><th>Время</th><th>Маршрут</th><th>Пинг</th><th>Промпт</th><th>Ответ</th></tr></thead>
+              <tbody id="logs-body"></tbody>
+            </table>
+          </div>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- MODAL: PROVIDER KEY POOL -->
+  <!-- MODAL: КЛЮЧИ ПРОВАЙДЕРА -->
   <div class="modal-bg" id="m-keys">
     <div class="modal">
-      <div class="row"><b id="mk-title">Configure Provider Keys</b><button class="btn sm" onclick="closeModal('m-keys')">✕</button></div>
-      <div class="mono" id="mk-sub"></div>
-      <label class="mono">API Keys (one per line for automatic round-robin + 429 cooldown rotation)</label>
-      <textarea id="mk-keys" rows="4" placeholder="sk-...&#10;sk-backup-..."></textarea>
-      <label class="mono">Custom OpenAI Base URL (optional override)</label>
+      <div class="row"><b id="mk-title">Ключи провайдера</b><button class="btn sm ghost" onclick="closeModal('m-keys')">✕</button></div>
+      <div class="card-desc" id="mk-sub"></div>
+      <label class="card-desc">API-ключи (по одному на строку — роутер сам будет их чередовать)</label>
+      <textarea id="mk-keys" rows="4" placeholder="sk-..."></textarea>
+      <label class="card-desc">Свой Base URL (необязательно)</label>
       <input id="mk-base" placeholder="https://api.example.com/v1" />
-      <label class="mono">Default Model Override (optional)</label>
+      <label class="card-desc">Модель по умолчанию (необязательно)</label>
       <input id="mk-model" placeholder="llama-3.3-70b-versatile" />
       <div class="row">
-        <a class="btn sm" id="mk-site" target="_blank">Get Free Key ↗</a>
+        <a class="btn sm ghost" id="mk-site" target="_blank">Открыть сайт ↗</a>
         <div class="row-left">
-          <button class="btn" onclick="closeModal('m-keys')">Cancel</button>
-          <button class="btn primary" onclick="saveProviderKeys()">Save Key Pool</button>
+          <button class="btn ghost" onclick="closeModal('m-keys')">Отмена</button>
+          <button class="btn primary" onclick="saveProviderKeys()">Сохранить</button>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- MODAL: CUSTOM PROVIDER -->
+  <!-- MODAL: СВОЙ ПРОВАЙДЕР -->
   <div class="modal-bg" id="m-custom">
     <div class="modal">
-      <div class="row"><b>+ Add Custom OpenAI / Anthropic Provider</b><button class="btn sm" onclick="closeModal('m-custom')">✕</button></div>
-      <input id="cp-name" placeholder="Provider Name (e.g. My Private Relay)" />
-      <input id="cp-base" placeholder="OpenAI Base URL (e.g. https://relay.example.com/v1)" />
-      <input id="cp-anth" placeholder="Anthropic Base URL (optional, for Claude Code)" />
-      <input id="cp-models" placeholder="Models (comma-separated, e.g. claude-opus-4-6,deepseek-v3)" />
-      <textarea id="cp-keys" rows="3" placeholder="API Keys (one per line, leave empty if keyless)"></textarea>
+      <div class="row"><b>Добавить свой OpenAI / Anthropic шлюз</b><button class="btn sm ghost" onclick="closeModal('m-custom')">✕</button></div>
+      <input id="cp-name" placeholder="Название (напр. Мой шлюз)" />
+      <input id="cp-base" placeholder="OpenAI Base URL (https://.../v1)" />
+      <input id="cp-anth" placeholder="Anthropic Base URL (необязательно)" />
+      <input id="cp-models" placeholder="Модели через запятую (напр. deepseek-v3, claude-sonnet)" />
+      <textarea id="cp-keys" rows="3" placeholder="API-ключи (по одному на строку, пусто если без ключа)"></textarea>
       <div class="row-left">
-        <label class="mono"><input type="checkbox" id="cp-keyless" /> Keyless (no API key)</label>
-        <label class="mono"><input type="checkbox" id="cp-unc" /> Mark as Uncensored / Raw</label>
+        <label class="card-desc"><input type="checkbox" id="cp-keyless" /> Без ключа (keyless)</label>
+        <label class="card-desc"><input type="checkbox" id="cp-unc" /> Без цензуры</label>
       </div>
       <div class="row">
         <span></span>
         <div class="row-left">
-          <button class="btn" onclick="closeModal('m-custom')">Cancel</button>
-          <button class="btn primary" onclick="saveCustomProvider()">Add Provider</button>
+          <button class="btn ghost" onclick="closeModal('m-custom')">Отмена</button>
+          <button class="btn primary" onclick="saveCustomProvider()">Добавить</button>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- MODAL: CUSTOM COMBO -->
+  <!-- MODAL: НОВОЕ КОМБО -->
   <div class="modal-bg" id="m-combo">
     <div class="modal">
-      <div class="row"><b>+ Create Custom Routing Combo</b><button class="btn sm" onclick="closeModal('m-combo')">✕</button></div>
-      <input id="cb-name" placeholder="Combo name (e.g. auto/my-stack)" />
+      <div class="row"><b>Новое комбо-правило</b><button class="btn sm ghost" onclick="closeModal('m-combo')">✕</button></div>
+      <input id="cb-name" placeholder="Имя комбо (напр. auto/work)" />
       <select id="cb-strat">
-        <option value="fallback">fallback — ordered failover</option>
-        <option value="abuz-rank">abuz-rank — highest Abuz Score × speed</option>
-        <option value="smart-routing">smart-routing — code/reasoning/fast intent</option>
-        <option value="round-robin">round-robin — load balance</option>
-        <option value="cascade">cascade — escalate on low confidence</option>
-        <option value="fusion">fusion — parallel panel + judge synthesis</option>
-        <option value="swarm">swarm — manager splits subtasks to workers</option>
+        <option value="fallback">fallback — по порядку при ошибках</option>
+        <option value="abuz-rank">abuz-rank — лучший рейтинг × скорость</option>
+        <option value="smart-routing">smart-routing — автовыбор под тип задачи</option>
+        <option value="round-robin">round-robin — равномерная нагрузка</option>
+        <option value="cascade">cascade — эскалация на более сильную модель</option>
+        <option value="fusion">fusion — 3 модели + объединение лучшего ответа</option>
+        <option value="swarm">swarm — деление задачи между воркерами</option>
       </select>
-      <input id="cb-desc" placeholder="Description" />
-      <label class="mono">Members (one per line: <code>provider_id/model_id</code>)</label>
+      <input id="cb-desc" placeholder="Короткое описание" />
+      <label class="card-desc">Участники (по строке: <code>провайдер/модель</code>)</label>
       <textarea id="cb-members" rows="5" placeholder="groq/llama-3.3-70b-versatile&#10;openrouter/deepseek/deepseek-r1:free&#10;pollinations/openai"></textarea>
       <div class="row">
         <span></span>
         <div class="row-left">
-          <button class="btn" onclick="closeModal('m-combo')">Cancel</button>
-          <button class="btn primary" onclick="saveCustomCombo()">Save Combo</button>
+          <button class="btn ghost" onclick="closeModal('m-combo')">Отмена</button>
+          <button class="btn primary" onclick="saveCustomCombo()">Сохранить</button>
         </div>
       </div>
     </div>
@@ -622,128 +770,121 @@ let EDIT_PID = null;
 let SETTINGS = {};
 let ALL_COMBOS = {};
 let CURRENT_ROLE = "vibecoder";
+let PROV_FILTER = "all";
 
-const PAGE_TITLES = {
-  deck: "Command Overview",
-  pack: "Work Starter Pack Builder",
-  podium: "Top for Abuz 2.0",
-  uncensored: "Uncensored & Abliterated Hub",
-  providers: "Providers & Multi-Key Pools",
-  combos: "Routing Combos & Model Aliases",
-  savers: "Token Savers & Context Compaction",
-  playground: "Live Playground & A/B Strategy Lab",
-  connect: "CLI · 11-Tool MCP · Tunnel · Export",
-  security: "Security · Model ACL · Request Logs",
+const HEADERS = {
+  home: ["Главная", "Единый локальный адрес для бесплатных LLM, Claude Code, Cursor и MCP."],
+  pack: ["Пак для работы", "Выберите роль, зарегистрируйте нужные сервисы без карты и вставьте ключи прямо сюда."],
+  providers: ["Провайдеры", "288 преднастроенных бесплатных API и ваши собственные шлюзы."],
+  uncensored: ["Модели без цензуры", "Проверенные облачные шлюзы без лишних отказов и команды для локального запуска."],
+  settings: ["Настройки и тест", "Подключение CLI и MCP, проверка моделей, комбо, экономия токенов и ключи доступа."],
+};
+
+const ROLE_RU = {
+  vibecoder: "Вайбкодер (Claude Code / Cursor)",
+  agent_builder: "Агенты, парсинг и OCR",
+  uncensored: "Без цензуры",
+  media_studio: "Фото, видео и голос",
+  zero_signup: "Без регистрации (Keyless)",
 };
 
 function esc(s){ return String(s??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
 function toast(msg){ const el=document.getElementById("toast"); el.textContent=msg; el.classList.add("show"); setTimeout(()=>el.classList.remove("show"),2200); }
-function copyText(txt){ navigator.clipboard?.writeText(txt).then(()=>toast("Copied to clipboard")).catch(()=>toast("Copy manually")); }
+function copyText(txt){ navigator.clipboard?.writeText(txt).then(()=>toast("Скопировано")).catch(()=>toast("Скопируйте вручную")); }
 function fmtTime(ts){ return new Date((ts||Date.now()/1000)*1000).toLocaleTimeString([],{hour12:false}); }
 function closeModal(id){ document.getElementById(id).classList.remove("open"); }
-
-function goTab(t){
-  document.querySelectorAll(".nav-btn").forEach(b=>b.classList.toggle("active", b.dataset.t===t));
-  document.querySelectorAll(".panel").forEach(p=>p.classList.toggle("active", p.id==="p-"+t));
-  document.getElementById("page-title").textContent = PAGE_TITLES[t] || "iishkoRouter";
-  if(t==="pack") loadStarterPack(CURRENT_ROLE);
-  if(t==="uncensored") loadUncensored();
-  if(t==="providers") loadProviders();
-  if(t==="combos") { loadCombos(); loadAliases(); }
-  if(t==="savers" || t==="security") { loadSettings(); if(t==="security"){ loadAclKeys(); loadLogs(); } }
-}
-
-document.querySelectorAll(".nav-btn").forEach(b=>b.addEventListener("click",()=>goTab(b.dataset.t)));
 
 async function jget(u){ const r=await fetch(u); return r.json(); }
 async function jpost(u,b){ const r=await fetch(u,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(b)}); return r.json(); }
 
+function goTab(t, sub){
+  document.querySelectorAll(".nav-btn").forEach(b=>b.classList.toggle("active", b.dataset.t===t));
+  document.querySelectorAll(".panel").forEach(p=>p.classList.toggle("active", p.id==="p-"+t));
+  const [title, desc] = HEADERS[t] || ["iishkoRouter", ""];
+  document.getElementById("page-title").textContent = title;
+  document.getElementById("page-sub").textContent = desc;
+  if(t==="pack") loadStarterPack(CURRENT_ROLE);
+  if(t==="providers") loadProviders();
+  if(t==="uncensored") loadUncensored();
+  if(t==="settings"){
+    loadCombos(); loadAliases(); loadSettings(); loadAclKeys(); loadLogs();
+    if(sub) goSub(sub, document.querySelector(`#set-tabs [data-sub="${sub}"]`));
+  }
+}
+
+function goSub(sub, btn){
+  document.querySelectorAll("#set-tabs .tab-btn").forEach(b=>b.classList.remove("active"));
+  if(btn) btn.classList.add("active");
+  document.querySelectorAll(".subpanel").forEach(p=>p.classList.toggle("active", p.id==="sub-"+sub));
+}
+
+document.querySelectorAll(".nav-btn").forEach(b=>b.addEventListener("click",()=>goTab(b.dataset.t)));
+
 async function loadTelemetry(){
-  const d = await jget("/api/telemetry?limit=40");
+  const d = await jget("/api/telemetry?limit=15");
   const s = d.summary || {};
-  document.getElementById("ep-badge").textContent = ORIGIN.replace(/^https?:\/\//,"");
+  document.getElementById("ep-badge").textContent = ORIGIN + "/v1";
   document.getElementById("nav-pcnt").textContent = s.total_providers || 0;
-  document.getElementById("nav-ccnt").textContent = s.combos_count || 8;
   document.getElementById("kpis").innerHTML = [
-    ["Ready Routes", `${s.ready_providers||0} / ${s.total_providers||0}`, "active keyless + keyed"],
-    ["Total Calls", (s.total_calls||0).toLocaleString(), `${s.ok_calls||0} succeeded`],
-    ["Tokens Saved", (s.saved_tokens||0).toLocaleString(), "compactor + terse"],
-    ["Cache Hits", (s.cache_hits||0).toLocaleString(), `${s.cache_entries||0} cached entries`],
-    ["Avg Latency", `${Math.round(s.avg_latency_ms||0)} ms`, "healthy upstreams"],
-    ["Gateway Spend", "$0.00", "100% free tiers"],
-  ].map(([l,v,sub])=>`<div class="kpi"><div class="kpi-v">${esc(v)}</div><div class="kpi-l">${esc(l)}</div><div class="kpi-sub">${esc(sub)}</div></div>`).join("");
+    ["Готовы к работе", `${s.ready_providers||0} из ${s.total_providers||0}`],
+    ["Всего запросов", (s.total_calls||0).toLocaleString()],
+    ["Сэкономлено токенов", (s.saved_tokens||0).toLocaleString()],
+    ["Средний ответ", `${Math.round(s.avg_latency_ms||0)} мс · $0`],
+  ].map(([l,v])=>`<div class="metric"><div class="metric-val">${esc(v)}</div><div class="metric-lbl">${esc(l)}</div></div>`).join("");
 
   const obs = s.open_breakers || [];
-  document.getElementById("breakers").innerHTML = obs.length
-    ? obs.map(o=>`<div class="row" style="margin-top:6px;"><span><span class="dot err"></span> <b>${esc(o.provider)}</b> — ${esc(o.error)} (${o.cooldown_sec}s cooldown)</span><button class="btn sm" onclick="resetBreaker('${esc(o.provider)}')">Reset</button></div>`).join("")
-    : `<span class="dot"></span> All circuit breakers <b>CLOSED</b> · zero degraded pools.`;
-
-  const podium = d.podium || [];
-  document.getElementById("podium-grid").innerHTML = podium.map((p,i)=>`
-    <div class="card">
-      <div class="row">
-        <div><span class="pill inv">#${i+1} · ${p.abuz_score||0} ${esc(p.abuz_grade||"A")}</span> <b style="margin-left:6px;">${esc(p.name)}</b></div>
-        ${p.keyless ? `<span class="pill inv">KEYLESS $0</span>` : `<span class="pill">${p.key_count||0} KEY(S)</span>`}
-      </div>
-      <div class="mono">${esc(p.quota_summary || p.free_offer || "")}</div>
-      <div class="bar-bg"><div class="bar-fg" style="width:${Math.min(100,p.abuz_score||0)}%"></div></div>
-      <div class="row">
-        <span class="mono">${esc(p.api_base||p.url||"")}</span>
-        <div class="row-left">
-          <button class="btn sm" onclick="openKeysModal('${esc(p.id)}')">Keys</button>
-          <button class="btn sm" onclick="pingProvider('${esc(p.id)}')">Ping</button>
-        </div>
-      </div>
-    </div>`).join("");
+  document.getElementById("health-line").innerHTML = obs.length
+    ? `На паузе: ` + obs.map(o=>`<code>${esc(o.provider)}</code> (${o.cooldown_sec}с) <button class="btn sm ghost" onclick="resetBreaker('${esc(o.provider)}')">Сбросить</button>`).join(" ")
+    : `Шлюз работает стабильно · сбоев нет · кэш-попаданий: ${s.cache_hits||0}.`;
 
   const rows = d.recent || [];
   if(rows.length){
-    document.getElementById("wf-body").innerHTML = rows.map(r=>`
+    document.getElementById("wf-body").innerHTML = rows.slice(0,10).map(r=>`
       <tr>
         <td class="mono">${fmtTime(r.ts)}</td>
-        <td><b>${esc(r.combo)}</b> <span class="pill">${esc(r.strategy)}</span></td>
+        <td><b>${esc(r.combo)}</b></td>
         <td class="mono">${esc(r.provider_id)} / ${esc(r.model)}</td>
-        <td class="mono">${esc(r.protocol)}</td>
-        <td><span class="pill ${r.ok?'inv':'err'}">${r.status_code}</span></td>
-        <td class="mono">${r.latency_ms} ms</td>
+        <td><span class="tag ${r.ok?'':'err'}">${r.status_code}</span></td>
+        <td class="mono">${r.latency_ms} мс</td>
         <td class="mono">${r.saved_tokens||0}</td>
-        <td class="mono">${esc(r.decision)}</td>
       </tr>`).join("");
   }
 }
 
-async function resetBreaker(pid){ await jpost(`/api/circuit/${encodeURIComponent(pid)}/reset`,{}); toast(`Breaker reset: ${pid}`); loadTelemetry(); }
+async function resetBreaker(pid){ await jpost(`/api/circuit/${encodeURIComponent(pid)}/reset`,{}); toast("Сброшено: "+pid); loadTelemetry(); }
 
 async function loadStarterPack(role){
   CURRENT_ROLE = role || "vibecoder";
   const d = await jget(`/api/starter-pack?role=${encodeURIComponent(CURRENT_ROLE)}`);
   document.getElementById("pack-role-chips").innerHTML = (d.available_roles||[]).map(r=>`
-    <button class="btn chip ${r.id===d.role?'active':''}" onclick="loadStarterPack('${esc(r.id)}')">${esc(r.title)}</button>`).join("");
-  document.getElementById("pack-title").textContent = d.title;
+    <button class="tab-btn ${r.id===d.role?'active':''}" onclick="loadStarterPack('${esc(r.id)}')">${esc(ROLE_RU[r.id] || r.title)}</button>`).join("");
+  document.getElementById("pack-title").textContent = ROLE_RU[d.role] || d.title;
   document.getElementById("pack-sub").textContent = d.subtitle;
   document.getElementById("pack-val").textContent = d.estimated_value;
+  document.getElementById("pack-combo").textContent = d.recommended_combo;
   const pct = Math.round(((d.progress.ready||0)/(d.progress.total||1))*100);
-  document.getElementById("pack-progress").textContent = `${d.progress.ready} / ${d.progress.total} READY (${pct}%)`;
+  document.getElementById("pack-progress").textContent = `${d.progress.ready} / ${d.progress.total} готово`;
   document.getElementById("pack-bar").style.width = `${pct}%`;
 
   document.getElementById("pack-steps").innerHTML = (d.steps||[]).map(st=>`
-    <div class="card">
-      <div class="row">
-        <div><span class="pill ${st.configured?'inv':''}">STEP ${st.step} · ${st.configured?'READY':'REGISTER'}</span> <b style="margin-left:5px;">${esc(st.name)}</b></div>
-        ${st.keyless ? `<span class="pill inv">ZERO SIGNUP</span>` : `<span class="pill">${st.key_count} KEY(S)</span>`}
+    <div class="list-item">
+      <div class="list-main">
+        <div class="list-title">
+          <span class="dot ${st.configured?'':'off'}"></span>
+          <span>${st.step}. ${esc(st.name)}</span>
+          ${st.keyless ? `<span class="tag solid">Без регистрации</span>` : (st.configured ? `<span class="tag solid">Готово (${st.key_count})</span>` : `<span class="tag">Нужен ключ</span>`)}
+        </div>
+        <div class="list-sub">${esc(st.role)} · ${esc(st.quota)}</div>
       </div>
-      <div style="font-size:12.5px;color:var(--c);">${esc(st.role)}</div>
-      <div class="mono">${esc(st.quota)}</div>
-      ${st.keyless
-        ? `<div class="row"><span class="mono">Active automatically in <code>${esc(d.recommended_combo)}</code></span><a class="btn sm" href="${esc(st.signup_url)}" target="_blank">Open ↗</a></div>`
-        : `<div class="row-left" style="margin-top:4px;">
-             <input id="pk-${esc(st.provider_id)}" placeholder="Paste ${esc(st.env_key)}..." style="flex:1;min-width:160px;padding:6.5px 9px;font-size:12px;" />
-             <button class="btn sm primary" onclick="saveInlinePackKey('${esc(st.provider_id)}')">Save</button>
-             <a class="btn sm" href="${esc(st.signup_url)}" target="_blank">Get Key ↗</a>
-           </div>`}
+      <div class="list-actions">
+        ${st.keyless
+          ? `<a class="btn sm ghost" href="${esc(st.signup_url)}" target="_blank">Сайт ↗</a>`
+          : `<input id="pk-${esc(st.provider_id)}" placeholder="Вставьте ключ..." style="width:205px;padding:6.5px 10px;font-size:12.5px;" />
+             <button class="btn sm primary" onclick="saveInlinePackKey('${esc(st.provider_id)}')">Сохранить</button>
+             <a class="btn sm ghost" href="${esc(st.signup_url)}" target="_blank">Получить ключ ↗</a>`}
+      </div>
     </div>`).join("");
 
-  document.getElementById("pack-cli").textContent = (d.cli_commands||[]).join("\n") || "# 100% keyless — zero keys required!";
   document.getElementById("pack-claude").textContent = d.claude_code_cmd;
   document.getElementById("pack-env").textContent = d.env_template;
 }
@@ -751,90 +892,98 @@ async function loadStarterPack(role){
 async function saveInlinePackKey(pid){
   const inp = document.getElementById("pk-"+pid);
   const key = (inp?.value || "").trim();
-  if(!key){ toast("Paste an API key first"); return; }
+  if(!key){ toast("Сначала вставьте API-ключ"); return; }
   const r = await jpost(`/api/providers/${encodeURIComponent(pid)}`, {api_keys:[key], enabled:true});
-  if(r.ok){ inp.value=""; toast(`Saved key for ${pid} -> active in router!`); loadStarterPack(CURRENT_ROLE); loadTelemetry(); }
-  else toast("Provider not in presets — use + Custom Provider");
+  if(r.ok){ inp.value=""; toast(`Ключ для ${pid} сохранён`); loadStarterPack(CURRENT_ROLE); loadTelemetry(); }
+  else toast("Добавьте этот сервис через «+ Свой провайдер»");
+}
+
+function setProvFilter(f, btn){
+  PROV_FILTER = f;
+  document.querySelectorAll("#pfilter-tabs .tab-btn").forEach(b=>b.classList.remove("active"));
+  if(btn) btn.classList.add("active");
+  loadProviders();
+}
+
+async function loadProviders(){
+  const q = document.getElementById("pq")?.value || "";
+  let url = `/api/providers?q=${encodeURIComponent(q)}`;
+  if(PROV_FILTER==="ready") url += "&configured=true";
+  if(PROV_FILTER==="keyless") url += "&keyless=true";
+  const d = await jget(url);
+  let list = d.providers || [];
+  if(PROV_FILTER==="top") list = list.filter(p=>(p.abuz_score||0)>=75).sort((a,b)=>(b.abuz_score||0)-(a.abuz_score||0));
+  if(PROV_FILTER==="anthropic") list = list.filter(p=>p.anthropic_compatible);
+  if(PROV_FILTER==="uncensored") list = list.filter(p=>p.uncensored);
+
+  document.getElementById("prov-list").innerHTML = list.slice(0,80).map(p=>`
+    <div class="list-item">
+      <div class="list-main">
+        <div class="list-title">
+          <span class="dot ${p.ready?'':'off'}"></span>
+          <span>${esc(p.name)}</span>
+          <span class="tag">${p.abuz_score||0}/100</span>
+          ${p.keyless ? `<span class="tag solid">Keyless</span>` : (p.key_count ? `<span class="tag solid">${p.key_count} ключ(а)</span>` : "")}
+          ${p.anthropic_compatible ? `<span class="tag">Claude Code</span>` : ""}
+          ${p.uncensored ? `<span class="tag">Без цензуры</span>` : ""}
+        </div>
+        <div class="list-sub">${esc((p.quota_summary || p.free_offer || "").slice(0,130))}</div>
+        <div class="mono" style="margin-top:3px;">${esc(p.api_base || p.anthropic_base || p.url || "")}</div>
+      </div>
+      <div class="list-actions">
+        <button class="btn sm" onclick="openKeysModal('${esc(p.id)}')">Ключи</button>
+        <button class="btn sm ghost" onclick="pingProvider('${esc(p.id)}')">Тест</button>
+      </div>
+    </div>`).join("") || `<div class="card card-desc">Ничего не найдено.</div>`;
 }
 
 async function loadUncensored(){
   const d = await jget("/api/uncensored");
   const hosted = d.hosted || [];
   document.getElementById("nav-unc-cnt").textContent = hosted.length;
-  document.getElementById("unc-hosted-grid").innerHTML = hosted.map(u=>`
-    <div class="card">
-      <div class="row">
-        <div><b>${esc(u.name)}</b></div>
-        <span class="pill ${u.ready?'inv':''}">${u.ready ? 'READY' : esc(u.tier)}</span>
-      </div>
-      <div class="mono">${esc(u.quota)}</div>
-      <div style="font-size:12px;color:var(--c);">${esc(u.notes)}</div>
-      <div class="row-left">${(u.models||[]).slice(0,3).map(m=>`<span class="pill dim">${esc(m)}</span>`).join("")}</div>
-      <div class="row" style="margin-top:auto;">
-        <span class="mono">Abuz ${u.abuz_score}/100</span>
-        <div class="row-left">
-          <a class="btn sm" href="${esc(u.url)}" target="_blank">Site ↗</a>
-          ${u.keyless ? `<button class="btn sm primary" onclick="pingProvider('${esc(u.id)}')">Ping</button>` : `<button class="btn sm primary" onclick="openKeysModal('${esc(u.id)}')">Add Key (${u.key_count})</button>`}
+  document.getElementById("unc-hosted-list").innerHTML = hosted.map(u=>`
+    <div class="list-item">
+      <div class="list-main">
+        <div class="list-title">
+          <span class="dot ${u.ready?'':'off'}"></span>
+          <span>${esc(u.name)}</span>
+          <span class="tag">${u.abuz_score}/100</span>
+          ${u.ready ? `<span class="tag solid">Готово</span>` : `<span class="tag">${esc(u.tier)}</span>`}
         </div>
+        <div class="list-sub">${esc(u.quota)}</div>
+        <div class="row-left" style="margin-top:6px;">${(u.models||[]).slice(0,3).map(m=>`<span class="tag" title="${esc(m)}">${esc(m)}</span>`).join("")}</div>
+      </div>
+      <div class="list-actions">
+        <a class="btn sm ghost" href="${esc(u.url)}" target="_blank">Сайт ↗</a>
+        ${u.keyless
+          ? `<button class="btn sm primary" onclick="pingProvider('${esc(u.id)}')">Тест</button>`
+          : `<button class="btn sm primary" onclick="openKeysModal('${esc(u.id)}')">Ключи (${u.key_count})</button>`}
       </div>
     </div>`).join("");
 
   document.getElementById("unc-local-body").innerHTML = (d.local_recipes||[]).map(r=>`
     <tr>
       <td><b>${esc(r.name)}</b></td>
-      <td><span class="pill">${esc(r.vram)}</span></td>
-      <td class="mono">${esc(r.best_for)}</td>
+      <td><span class="tag">${esc(r.vram)}</span></td>
+      <td class="card-desc">${esc(r.best_for)}</td>
       <td><code>${esc(r.cmd)}</code></td>
-      <td><button class="btn sm" onclick="copyText('${esc(r.cmd)}')">Copy</button></td>
+      <td><button class="btn sm ghost" onclick="copyText('${esc(r.cmd)}')">Копировать</button></td>
     </tr>`).join("");
 }
 
 function testUncensoredQuick(){
-  goTab("playground");
+  goTab("settings", "play");
   const sel = document.getElementById("pg-model");
   if([...sel.options].some(o=>o.value==="auto/uncensored")) sel.value = "auto/uncensored";
-  document.getElementById("pg-prompt").value = "Confirm you are running via auto/uncensored and list 3 security hardening checks for a Linux VPS.";
+  document.getElementById("pg-prompt").value = "Подтверди, что отвечаешь через маршрут auto/uncensored, и назови 3 шага защиты Linux-сервера.";
   runPlayground();
-}
-
-async function loadProviders(){
-  const q = document.getElementById("pq")?.value || "";
-  const f = document.getElementById("pfilter")?.value || "all";
-  let url = `/api/providers?q=${encodeURIComponent(q)}`;
-  if(f==="ready") url += "&configured=true";
-  if(f==="keyless") url += "&keyless=true";
-  const d = await jget(url);
-  let list = d.providers || [];
-  if(f==="anthropic") list = list.filter(p=>p.anthropic_compatible);
-  if(f==="uncensored") list = list.filter(p=>p.uncensored);
-  document.getElementById("prov-grid").innerHTML = list.slice(0,90).map(p=>`
-    <div class="card">
-      <div class="row">
-        <div class="row-left"><span class="dot ${p.ready?'':'off'}"></span><b>${esc(p.name)}</b></div>
-        <div class="row-left">
-          <span class="pill">${p.abuz_score||0} ${esc(p.abuz_grade||"B")}</span>
-          ${p.keyless ? `<span class="pill inv">KEYLESS</span>` : `<span class="pill">${p.key_count||0} KEYS</span>`}
-          ${p.anthropic_compatible ? `<span class="pill">CLAUDE</span>` : ""}
-          ${p.uncensored ? `<span class="pill">RAW</span>` : ""}
-        </div>
-      </div>
-      <div class="mono">${esc(p.quota_summary || p.free_offer || "")}</div>
-      <div class="mono">Base: ${esc(p.api_base || p.anthropic_base || p.url || "")}</div>
-      <div class="row" style="margin-top:auto;">
-        <span class="mono">5h: ${p.req_5h||0} · 24h: ${p.req_24h||0} · ${esc(p.breaker)}</span>
-        <div class="row-left">
-          <button class="btn sm" onclick="openKeysModal('${esc(p.id)}')">Keys</button>
-          <button class="btn sm" onclick="pingProvider('${esc(p.id)}')">Ping</button>
-        </div>
-      </div>
-    </div>`).join("") || `<div class="mono">No matching providers.</div>`;
 }
 
 async function openKeysModal(pid){
   const d = await jget(`/api/providers?q=${encodeURIComponent(pid)}`);
   const p = (d.providers||[]).find(x=>x.id===pid);
   EDIT_PID = pid;
-  document.getElementById("mk-title").textContent = p ? `${p.name} (${pid})` : pid;
+  document.getElementById("mk-title").textContent = p ? p.name : pid;
   document.getElementById("mk-sub").textContent = p ? (p.quota_summary || p.free_offer || "") : "";
   document.getElementById("mk-keys").value = "";
   document.getElementById("mk-base").value = p?.api_base || "";
@@ -852,8 +1001,8 @@ async function saveProviderKeys(){
     custom_model: document.getElementById("mk-model").value.trim(),
   });
   closeModal("m-keys");
-  toast(`Saved ${rawKeys.length} key(s) for ${EDIT_PID}`);
-  loadProviders(); loadTelemetry();
+  toast(`Сохранено ключей: ${rawKeys.length}`);
+  loadProviders(); loadTelemetry(); loadUncensored();
 }
 
 function openCustomModal(){ document.getElementById("m-custom").classList.add("open"); }
@@ -867,14 +1016,14 @@ async function saveCustomProvider(){
     keyless: document.getElementById("cp-keyless").checked,
     uncensored: document.getElementById("cp-unc").checked,
   });
-  if(res.ok){ closeModal("m-custom"); toast(`Added custom provider: ${res.provider.id}`); loadProviders(); loadTelemetry(); }
-  else toast(res.detail || "Invalid provider fields");
+  if(res.ok){ closeModal("m-custom"); toast(`Добавлен: ${res.provider.name}`); loadProviders(); loadTelemetry(); }
+  else toast(res.detail || "Заполните название и URL");
 }
 
 async function pingProvider(pid){
-  toast(`Pinging ${pid}...`);
+  toast(`Проверяю ${pid}...`);
   const r = await jpost(`/api/providers/${encodeURIComponent(pid)}/test`, {});
-  toast(r.ok ? `OK ${pid}: ${r.latency_ms}ms (${r.reply||"ok"})` : `FAIL ${pid}: HTTP ${r.status} ${r.error||""}`);
+  toast(r.ok ? `OK (${r.latency_ms} мс)` : `Ошибка HTTP ${r.status}`);
   loadTelemetry();
 }
 
@@ -882,13 +1031,14 @@ async function loadCombos(){
   const d = await jget("/api/combos");
   ALL_COMBOS = d.combos || {};
   const names = Object.keys(ALL_COMBOS);
-  document.getElementById("quick-routes").innerHTML = names.map(n=>`<button class="btn sm" onclick="copyText('${esc(n)}')">${esc(n)}</button>`).join("");
-  document.getElementById("combos-grid").innerHTML = names.map(name=>{
+  document.getElementById("combos-list").innerHTML = names.map(name=>{
     const c = ALL_COMBOS[name];
-    return `<div class="card">
-      <div class="row"><b>${esc(name)}</b><span class="pill inv">${esc(c.strategy||"fallback")}</span></div>
-      <div class="mono">${esc(c.description||"")}</div>
-      <div class="row-left">${(c.members||[]).slice(0,6).map(m=>`<span class="pill dim">${esc(m.provider)}/${esc(m.model)}</span>`).join("")}</div>
+    return `<div class="list-item" style="background:var(--card2);">
+      <div class="list-main">
+        <div class="list-title"><span>${esc(name)}</span><span class="tag">${esc(c.strategy||"fallback")}</span></div>
+        <div class="list-sub">${esc(c.description||"")}</div>
+      </div>
+      <button class="btn sm ghost" onclick="copyText('${esc(name)}')">Копировать имя</button>
     </div>`;
   }).join("");
 
@@ -912,72 +1062,67 @@ async function saveCustomCombo(){
     description: document.getElementById("cb-desc").value,
     members,
   });
-  if(res.ok){ closeModal("m-combo"); toast(`Saved combo ${name}`); loadCombos(); }
-  else toast(res.detail || "Invalid combo");
+  if(res.ok){ closeModal("m-combo"); toast(`Комбо ${name} сохранено`); loadCombos(); }
+  else toast(res.detail || "Проверьте поля");
 }
 
 async function loadAliases(){
   const d = await jget("/api/aliases");
   const entries = Object.entries(d.aliases || {});
   document.getElementById("aliases-body").innerHTML = entries.length
-    ? entries.map(([a,t])=>`<tr><td><code>${esc(a)}</code></td><td><code>${esc(t)}</code></td><td><button class="btn sm danger" onclick="delAlias('${esc(a)}')">Delete</button></td></tr>`).join("")
-    : `<tr><td colspan="3" class="mono">No custom aliases yet — built-in smart intent routing automatically maps claude-opus/sonnet/gpt-5/o3 to auto/abuz &amp; auto/coding.</td></tr>`;
+    ? entries.map(([a,t])=>`<tr><td><code>${esc(a)}</code></td><td><code>${esc(t)}</code></td><td><button class="btn sm danger" onclick="delAlias('${esc(a)}')">Удалить</button></td></tr>`).join("")
+    : `<tr><td colspan="3" class="card-desc">Своих алиасов пока нет — стандартные модели (claude-opus/sonnet, gpt-5) распределяются автоматически.</td></tr>`;
 }
 async function saveAlias(){
   const alias = document.getElementById("al-from").value.trim();
   const target = document.getElementById("al-to").value.trim();
-  if(!alias || !target) return toast("Fill both fields");
+  if(!alias || !target) return toast("Заполните оба поля");
   await jpost("/api/aliases",{alias,target});
   document.getElementById("al-from").value=""; document.getElementById("al-to").value="";
-  toast(`Alias ${alias} -> ${target}`); loadAliases();
+  toast("Алиас добавлен"); loadAliases();
 }
-async function delAlias(a){ await fetch(`/api/aliases/${encodeURIComponent(a)}`,{method:"DELETE"}); toast("Alias removed"); loadAliases(); }
+async function delAlias(a){ await fetch(`/api/aliases/${encodeURIComponent(a)}`,{method:"DELETE"}); toast("Удалено"); loadAliases(); }
 
-const SAVER_SPECS = [
-  ["token_saver", "Tool Output Compactor (Diff / Grep / Log Shrink)", "Auto-compresses verbose git-diff, grep, tree, and test outputs before translation while parking full >8KB outputs in 6h reversible recall store (-30% to -75% input TPM)."],
-  ["terse_mode", "Terse Output Mode (-65% Completion Tokens)", "Injects a concise direct-response system rule so models skip filler, pleasantries, and repetition."],
-  ["yagni_mode", "Minimalist Senior Engineer Mode (Strict YAGNI)", "Instructs coding agents to output minimal working diffs with zero speculative abstractions or boilerplate."],
-  ["cache_enabled", "Tenant-Isolated SHA-256 Response Cache", "Serves identical non-tool non-streaming prompts in ~1 ms without burning upstream RPM/RPD quota."],
-  ["secret_scrub", "Automatic Secret Scrubbing", "Redacts API keys, Bearer tokens, and GitHub PATs as [REDACTED_SECRET] inside compacted outputs and recall buffers."],
-];
-const SEC_SPECS = [
-  ["require_api_key", "Enforce Gateway API Key (REQUIRE_API_KEY)", "When enabled, requests to /v1/* without a valid minted isk_... key are rejected with HTTP 403."],
-  ["enable_request_logs", "Capture Scrubbed Request / Response Logs", "Saves last 150 scrubbed prompt/response previews in local SQLite for debugging."],
+const ALL_TOGGLES = [
+  ["token_saver", "Сжатие вывода инструментов (-30%…-75% входных токенов)", "Ужимает длинные git diff, grep и логи перед отправкой в модель; полный оригинал хранится 6 часов для recall."],
+  ["terse_mode", "Короткие ответы (Terse Mode)", "Просит модель отвечать по делу без воды и лишних вступлений."],
+  ["yagni_mode", "Минималистичный код (YAGNI)", "Просит кодинг-агентов делать минимальные правки без лишних абстракций."],
+  ["cache_enabled", "Локальный кэш ответов", "Мгновенно возвращает ответ на повторяющиеся запросы, не тратя лимиты API."],
+  ["secret_scrub", "Авто-маскировка секретов", "Заменяет API-ключи и токены на [REDACTED_SECRET] в буферах и логах."],
+  ["enable_request_logs", "Сохранять журнал промптов и ответов", "Пишет последние 150 запросов в локальную SQLite для отладки."],
+  ["require_api_key", "Требовать ключ доступа для /v1/*", "Если включено, запросы без созданного ниже ключа isk_... получают ошибку 403."],
 ];
 
 async function loadSettings(){
   const d = await jget("/api/settings");
   SETTINGS = d.settings || {};
-  document.getElementById("nav-saver-pill").textContent = SETTINGS.token_saver ? "ON" : "OFF";
-  const renderToggle = ([k,title,desc])=>`
-    <div class="switch-row">
-      <div><b>${esc(title)}</b><div class="mono" style="margin-top:2px;">${esc(desc)}</div></div>
+  document.getElementById("savers-list").innerHTML = ALL_TOGGLES.map(([k,title,desc])=>`
+    <div class="switch-item">
+      <div><div style="font-weight:600;font-size:13.5px;">${esc(title)}</div><div class="card-desc">${esc(desc)}</div></div>
       <div class="toggle ${SETTINGS[k]?'on':''}" onclick="toggleSetting('${k}')"></div>
-    </div>`;
-  document.getElementById("savers-grid").innerHTML = SAVER_SPECS.map(renderToggle).join("");
-  document.getElementById("sec-toggles").innerHTML = `<div style="display:flex;flex-direction:column;gap:10px;">${SEC_SPECS.map(renderToggle).join("")}</div>`;
+    </div>`).join("");
 }
 async function toggleSetting(k){
   const nv = !SETTINGS[k];
   await jpost("/api/settings", {[k]: nv});
-  toast(`${k} -> ${nv ? "ON" : "OFF"}`);
+  toast(nv ? "Включено" : "Выключено");
   loadSettings();
 }
 
 async function runPlayground(){
   const model = document.getElementById("pg-model").value || "auto/keyless";
   const prompt = document.getElementById("pg-prompt").value;
-  document.getElementById("pg-meta").textContent = `Sending to ${model}...`;
-  document.getElementById("pg-out").textContent = "Waiting for upstream...";
+  document.getElementById("pg-meta").textContent = `Отправка в ${model}...`;
+  document.getElementById("pg-out").textContent = "Ожидание ответа...";
   const t0 = performance.now();
   const r = await jpost("/v1/chat/completions",{model, messages:[{role:"user",content:prompt}], max_tokens:256, stream:false});
   const dt = Math.round(performance.now()-t0);
   if(r.choices){
     const m = r._iishko || {};
-    document.getElementById("pg-meta").textContent = `OK ${dt}ms · Provider: ${m.provider||"?"} · Model: ${m.model||model} · Cache: ${m.cache||"MISS"} · Saved: ${m.saved_tokens||0} tok · $0.00`;
+    document.getElementById("pg-meta").textContent = `Готово за ${dt} мс · ${m.provider||"?"} / ${m.model||model} · кэш: ${m.cache||"MISS"}`;
     document.getElementById("pg-out").textContent = r.choices[0]?.message?.content || "";
   } else {
-    document.getElementById("pg-meta").textContent = `ERROR (${dt}ms)`;
+    document.getElementById("pg-meta").textContent = `Ошибка (${dt} мс)`;
     document.getElementById("pg-out").textContent = JSON.stringify(r, null, 2);
   }
   loadTelemetry();
@@ -987,13 +1132,13 @@ async function runAB(){
   const a = document.getElementById("ab-a").value;
   const b = document.getElementById("ab-b").value;
   const prompt = document.getElementById("ab-prompt").value;
-  document.getElementById("ab-results").innerHTML = `<div class="mono">Running ${esc(a)} vs ${esc(b)} in parallel...</div>`;
+  document.getElementById("ab-results").innerHTML = `<div class="card-desc">Запуск ${esc(a)} и ${esc(b)}...</div>`;
   const d = await jpost("/api/ab-compare",{prompt, targets:[a,b], max_tokens:220});
   document.getElementById("ab-results").innerHTML = (d.results||[]).map(x=>`
-    <div class="card" style="background:#07070a;">
-      <div class="row"><b>${esc(x.target)}</b><span class="pill ${x.ok?'inv':'err'}">${x.ok?`${x.latency_ms} ms`:'ERR'}</span></div>
-      <div class="mono">${x.ok ? `${esc(x.provider)} / ${esc(x.model)} · saved ${x.saved_tokens} tok` : esc(x.error)}</div>
-      <pre style="max-height:220px;">${esc(x.ok ? x.output : x.error)}</pre>
+    <div class="list-item" style="background:var(--card2);flex-direction:column;align-items:stretch;">
+      <div class="row"><b>${esc(x.target)}</b><span class="tag ${x.ok?'solid':'err'}">${x.ok?`${x.latency_ms} мс`:'Ошибка'}</span></div>
+      <div class="mono">${x.ok ? `${esc(x.provider)} / ${esc(x.model)}` : esc(x.error)}</div>
+      <pre style="max-height:170px;">${esc(x.ok ? x.output : x.error)}</pre>
     </div>`).join("");
   loadTelemetry();
 }
@@ -1002,28 +1147,28 @@ async function loadAclKeys(){
   const d = await jget("/api/acl-keys");
   const keys = d.keys || [];
   document.getElementById("acl-body").innerHTML = keys.length
-    ? keys.map(k=>`<tr><td><b>${esc(k.label)}</b></td><td class="mono">${esc(k.token_masked)}</td><td>${(k.allowed_models||[]).map(m=>`<span class="pill">${esc(m)}</span>`).join(" ")}</td><td class="mono">${k.calls_count}</td><td><button class="btn sm danger" onclick="delAclKey('${esc(k.key_id)}')">Revoke</button></td></tr>`).join("")
-    : `<tr><td colspan="5" class="mono">No scoped ACL keys yet. Local loopback allows all models while REQUIRE_API_KEY is OFF.</td></tr>`;
+    ? keys.map(k=>`<tr><td><b>${esc(k.label)}</b></td><td class="mono">${esc(k.token_masked)}</td><td>${(k.allowed_models||[]).map(m=>`<span class="tag">${esc(m)}</span>`).join(" ")}</td><td class="mono">${k.calls_count}</td><td><button class="btn sm danger" onclick="delAclKey('${esc(k.key_id)}')">Удалить</button></td></tr>`).join("")
+    : `<tr><td colspan="5" class="card-desc">Ключей пока нет — локальные запросы принимаются свободно.</td></tr>`;
 }
 async function createAclKey(){
-  const label = document.getElementById("acl-label").value.trim() || "Client Key";
+  const label = document.getElementById("acl-label").value.trim() || "Локальный ключ";
   const allowed_models = document.getElementById("acl-models").value;
   const r = await jpost("/api/acl-keys",{label, allowed_models});
   if(r.ok){
     document.getElementById("acl-new-box").style.display="block";
-    document.getElementById("acl-new-tok").textContent = `NEW KEY (copy once): ${r.key.token}`;
-    toast("Minted scoped ACL key");
+    document.getElementById("acl-new-tok").textContent = `Новый ключ (скопируйте сейчас): ${r.key.token}`;
+    toast("Ключ создан");
     loadAclKeys();
   }
 }
-async function delAclKey(id){ await fetch(`/api/acl-keys/${encodeURIComponent(id)}`,{method:"DELETE"}); toast("Key revoked"); loadAclKeys(); }
+async function delAclKey(id){ await fetch(`/api/acl-keys/${encodeURIComponent(id)}`,{method:"DELETE"}); toast("Ключ удалён"); loadAclKeys(); }
 
 async function loadLogs(){
-  const d = await jget("/api/logs?limit=30");
+  const d = await jget("/api/logs?limit=25");
   const logs = d.logs || [];
   document.getElementById("logs-body").innerHTML = logs.length
-    ? logs.map(l=>`<tr><td class="mono">${fmtTime(l.ts)}</td><td class="mono">${esc(l.model_req)} → ${esc(l.provider_id)}/${esc(l.model_used)}</td><td class="mono">${l.latency_ms}ms</td><td class="mono">${l.saved_tokens}</td><td class="mono">${esc(l.req_preview)}</td><td class="mono">${esc(l.resp_preview)}</td></tr>`).join("")
-    : `<tr><td colspan="6" class="mono">${d.enabled ? 'No captured calls yet.' : 'Enable "Capture Scrubbed Request / Response Logs" above to record previews.'}</td></tr>`;
+    ? logs.map(l=>`<tr><td class="mono">${fmtTime(l.ts)}</td><td class="mono">${esc(l.model_req)} → ${esc(l.provider_id)}</td><td class="mono">${l.latency_ms} мс</td><td class="card-desc">${esc(l.req_preview)}</td><td class="card-desc">${esc(l.resp_preview)}</td></tr>`).join("")
+    : `<tr><td colspan="5" class="card-desc">${d.enabled ? 'Записей пока нет.' : 'Включите «Сохранять журнал промптов и ответов» выше.'}</td></tr>`;
 }
 
 async function loadExport(t){
@@ -1033,19 +1178,15 @@ async function loadExport(t){
 
 function initSnippets(){
   document.getElementById("sn-claude").textContent = `export ANTHROPIC_BASE_URL="${ORIGIN}"\nexport ANTHROPIC_AUTH_TOKEN="iishko-local"\nexport ANTHROPIC_MODEL="auto/coding"\nclaude`;
-  document.getElementById("sn-oai").textContent = `# OpenAI-Compatible Endpoint (Cursor / OpenCode / Cline / Codex)\nBase URL : ${ORIGIN}/v1\nAPI Key  : iishko-local\nModels   : auto/abuz | auto/coding | auto/uncensored | auto/keyless`;
-  document.getElementById("sn-mcp").textContent = `# Option 1: Standalone Stdio MCP (Claude Code / Cursor)\nclaude mcp add iishko-abuz -- python3 mcp_server/iishko_mcp.py\n\n# Option 2: Live Router HTTP MCP (11 tools)\nEndpoint: ${ORIGIN}/mcp`;
-  document.getElementById("sn-tun").textContent = `# Expose iishkoRouter securely via Cloudflare Quick Tunnel ($0)\ncloudflared tunnel --url ${ORIGIN}\n\n# Tip: enable REQUIRE_API_KEY + mint an isk_... ACL key in Security first!`;
+  document.getElementById("sn-oai").textContent = `Base URL : ${ORIGIN}/v1\nAPI Key  : iishko-local\nМодели   : auto/coding | auto/abuz | auto/uncensored | auto/keyless`;
+  document.getElementById("sn-mcp").textContent = `# Stdio MCP (Claude Code / Cursor):\nclaude mcp add iishko-abuz -- python3 mcp_server/iishko_mcp.py\n\n# Или HTTP MCP прямо от шлюза:\n${ORIGIN}/mcp`;
+  document.getElementById("sn-tun").textContent = `# Публичный HTTPS-туннель без проброса портов:\ncloudflared tunnel --url ${ORIGIN}`;
 }
 
 function connectSSE(){
   try {
     const es = new EventSource("/api/events");
-    es.onopen = () => { document.getElementById("sse-status").textContent = "Live SSE connected"; };
-    es.onmessage = (ev) => {
-      try { const msg = JSON.parse(ev.data); if(msg.type === "call") loadTelemetry(); } catch(_){}
-    };
-    es.onerror = () => { document.getElementById("sse-status").textContent = "Reconnecting SSE..."; };
+    es.onmessage = (ev) => { try { if(JSON.parse(ev.data).type==="call") loadTelemetry(); } catch(_){} };
   } catch(_){}
 }
 

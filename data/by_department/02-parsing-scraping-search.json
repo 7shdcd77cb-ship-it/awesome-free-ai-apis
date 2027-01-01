@@ -1,7 +1,7 @@
 {
   "department": "02-parsing-scraping-search",
   "verified_at": "2027-01-01",
-  "count": 643,
+  "count": 644,
   "providers": [
     {
       "name": "AWS Knowledge MCP Server",
@@ -18066,6 +18066,29 @@
       "anthropic_base": "",
       "caveat": "",
       "flagship": false
+    },
+    {
+      "id": "voidllm-self-hosted-llm-proxy-gateway-with-budgets-and-failo",
+      "name": "VoidLLM - Self-Hosted LLM Proxy & Gateway with Budgets and Failover",
+      "department": "02-parsing-scraping-search",
+      "subcat": "scrapers-and-headless",
+      "tier": "renewable",
+      "url": "https://voidllm.ai/",
+      "api_base": "",
+      "anthropic_base": "",
+      "free_offer": "API key management, usage\n\n#### Proxy\nPoint your apps at the proxy. Any OpenAI-compatible SDK works - just change the base URL and start routing.\n\n### Community\nFree\nFree forever\n- 1 organization + 3 teams\n- Unlimited us",
+      "free_offer_ru": "",
+      "limits": "See official dashboard",
+      "signup": "email",
+      "card_required": false,
+      "openai_compatible": false,
+      "anthropic_compatible": false,
+      "models_sample": [],
+      "caveat": "Verify current free limits on provider site.",
+      "flagship": false,
+      "priority": 88,
+      "http_status": 200,
+      "verified_at": "2027-01-01"
     }
   ]
 }

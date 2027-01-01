@@ -4481,3 +4481,35 @@ chutes-ai,Chutes AI,01-llm-inference,renewable-and-gateways,renewable,https://ch
 featherless-ai,Featherless AI,01-llm-inference,renewable-and-gateways,renewable,https://featherless.ai,https://api.featherless.ai/v1,,"Serverless OpenAI API over 3,000+ HuggingFace abliterated, Dolphin, Stheno & Cydonia open-weight models","Serverless OpenAI API over 3,000+ HuggingFace abliterated, Dolphin, Stheno & Cydonia open-weight models",email,False,True,False,,False,200,2027-01-01
 arliai,ArliAI,01-llm-inference,renewable-and-gateways,renewable,https://www.arliai.com,https://api.arliai.com/v1,,"Uncensored & creative open-weights LLM API (Mistral-Nemo, Llama-3.3 abliterated variants, free tier)","Uncensored & creative open-weights LLM API (Mistral-Nemo, Llama-3.3 abliterated variants, free tier)",email,False,True,False,,False,200,2027-01-01
 nanogpt,NanoGPT,01-llm-inference,renewable-and-gateways,renewable,https://nano-gpt.com,https://nano-gpt.com/api/v1,,Zero-log gateway with free daily open-weights + Venice/Dolphin/Hermes uncensored models,Zero-log gateway with free daily open-weights + Venice/Dolphin/Hermes uncensored models,email,False,True,False,,False,200,2027-01-01
+perceptron-free-models-go-to-https-perceptron-cloud-web-mode,PERCEPTRON – Free Models Go to : https://perceptron.cloud/web/models,01-llm-inference,renewable-and-gateways,renewable,https://perceptron.cloud/web/models/deepseek/deepseek-v4.1-flash-free,,,eek-v4.1-flash-free Required Deposit $5,See official dashboard,email,False,False,False,Verify current free limits on provider site.,False,200,2027-01-01
+free-ai-models-free-tokens-46-free-llms-and-apis-2026,Free AI Models & Free Tokens - 46 Free LLMs and APIs (2026),03-coding-agents-ide,app-builders-and-review,renewable,https://freemodels.net/en,,,"| DeepSeek V4.1 Flash Free | OpenCode | 200K | $0 (client) |
+
+SDK by changing only `base_url` and `api_key`. Gemini uses the `/v1beta/openai/chat/completions` compatibility endpoint, and Cloudflare
+
+```bash
+# Example: ca",See official dashboard,email,False,False,False,Verify current free limits on provider site.,False,200,2027-01-01
+voidllm-self-hosted-llm-proxy-gateway-with-budgets-and-failo,VoidLLM - Self-Hosted LLM Proxy & Gateway with Budgets and Failover,02-parsing-scraping-search,scrapers-and-headless,renewable,https://voidllm.ai/,,,"API key management, usage
+
+#### Proxy
+Point your apps at the proxy. Any OpenAI-compatible SDK works - just change the base URL and start routing.
+
+### Community
+Free
+Free forever
+- 1 organization + 3 teams
+- Unlimited us",See official dashboard,email,False,False,False,Verify current free limits on provider site.,False,200,2027-01-01
+llm-ai,Локальные LLM и контроль лимитов AI-сервисов Небольшие проекты для з,01-llm-inference,renewable-and-gateways,renewable,https://github.com/Vikram1526/local-ai-api,,,у себя и отслеживания квот. Что внутри local-ai-api — пример CRUD API на FastAPI и Ollama с моделью llama3.2:1b; мало деталей AIUsageWi,See official dashboard,email,False,False,False,Verify current free limits on provider site.,False,200,2027-01-01
+nvidia-nim-free-api-limits-models-and-what-happened-when-we-,"NVIDIA NIM free API: limits, models, and what happened when we tried it",01-llm-inference,renewable-and-gateways,renewable,https://llmperks.com/blog/nvidia-nim-free-api-limits,,,"models served from `https://integrate.api.nvidia.com/v1`. These are the ones most people come for:
+| Model | Model ID | Intelligence Index |
+|---|---|---|
+| [Kimi K3.1 Pro](https://llmperks.com/kimi/kimi-k3-1-pro) | `moo",See official dashboard,email,False,False,False,Verify current free limits on provider site.,False,200,2027-01-01
+bf16-ai,bf16.ai,01-llm-inference,renewable-and-gateways,renewable,https://artificialintelligencetoolslist.com/ai-tools/bf16-ai,,,"bf16.ai hosts open-weight language models with their refusal behavior removed and serves them through an API. The current lineup is Uncensored DeepSeek V4.1 Flash (also in a low-latency Fast version), GLM-5.3 Flash, GLM-",See official dashboard,email,False,False,False,Verify current free limits on provider site.,False,200,2027-01-01
+api,"Бесплатный API для ИИ: модели, за которые не нужно платить",01-llm-inference,renewable-and-gateways,renewable,https://anubisrouter.com/ru/articles/free-ai-api-models,,,"аккаунт, выпускаете ключ и обращаетесь к ним через тот же API, что и к платным, без карты и
+
+Создайте аккаунт, выпустите ключ в разделе API-ключи и сохраните его в переменной `ANUBIS_API_KEY`. Через cURL:
+```
+curl https:",See official dashboard,email,False,False,False,Verify current free limits on provider site.,False,200,2027-01-01
+free-ai-api-for-developers-enrai-dev,Free AI API for developers - Enrai Dev,01-llm-inference,renewable-and-gateways,renewable,https://enrai.web.id/,,,"# A free AI API for developers. Sign up, get a key, start building.
+Enrai gives you access to LLM models through an OpenAI-compatible endpoint. One API key, many models — free to start, no credit card required.
+- No cred",See official dashboard,email,False,False,False,Verify current free limits on provider site.,False,200,2027-01-01
+little-mungbean-codex-claude-antigravit,"Little Mungbean: общий локальный шлюз для Codex, Claude и Antigravit",01-llm-inference,renewable-and-gateways,renewable,https://github.com/znnz-api/Little-Mungbean,,,стольное приложение на Rust подключает разные API-провайдеры к нескольким агентам. Что внутри Управление несколькими API-провайдерами и,See official dashboard,email,False,False,False,Verify current free limits on provider site.,False,200,2027-01-01

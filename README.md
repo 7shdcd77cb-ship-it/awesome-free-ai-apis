@@ -1,7 +1,7 @@
 <div align="center">
 
 <a href="https://7shdcd77cb-ship-it.github.io/awesome-free-ai-apis/demo.html">
-  <img alt="iishkoRouter v2.0 & Awesome Free AI APIs by иишко (@AlStack): 4,482 live truth-audited free APIs with Abuz Score (0-100)" src="assets/iishkorouter-preview.gif" width="100%">
+  <img alt="iishkoRouter v2.0 & Awesome Free AI APIs by иишко (@AlStack): 4,491 live truth-audited free APIs with Abuz Score (0-100)" src="assets/iishkorouter-preview.gif" width="100%">
 </a>
 
 <sub>▶ <a href="https://7shdcd77cb-ship-it.github.io/awesome-free-ai-apis/demo.html"><b>Watch HD MP4 (iishkoRouter + Catalog, silent)</b></a> &nbsp;·&nbsp; <a href="TOP-FOR-ABUZ.md"><b>🏆 Top for Abuz 2.0</b></a> &nbsp;·&nbsp; <a href="iishkorouter/README.md"><b>⚡ iishkoRouter v2.0</b></a> &nbsp;·&nbsp; <a href="https://t.me/Iishkorouterbot"><b>🤖 @Iishkorouterbot</b></a> &nbsp;·&nbsp; <a href="VERIFICATION.md">Honest Audit</a></sub>
@@ -9,12 +9,12 @@
 <br/><br/>
 
 [![Stars](https://img.shields.io/github/stars/7shdcd77cb-ship-it/awesome-free-ai-apis?style=flat-square&logo=github&labelColor=09090B&color=27272A)](https://github.com/7shdcd77cb-ship-it/awesome-free-ai-apis/stargazers)
-[![Verified Free](https://img.shields.io/badge/verified_free-4,482-09090B?style=flat-square&labelColor=18181B)](#-9-departments--full-directory)
-[![No Card](https://img.shields.io/badge/no_card-4,405-09090B?style=flat-square&labelColor=18181B)](providers/no-card.md)
+[![Verified Free](https://img.shields.io/badge/verified_free-4,491-09090B?style=flat-square&labelColor=18181B)](#-9-departments--full-directory)
+[![No Card](https://img.shields.io/badge/no_card-4,414-09090B?style=flat-square&labelColor=18181B)](providers/no-card.md)
 [![Keyless](https://img.shields.io/badge/keyless_$0-1,559-09090B?style=flat-square&labelColor=18181B)](providers/keyless.md)
 [![Top for Abuz 2.0](https://img.shields.io/badge/Abuz_Score-0--100_ranked-09090B?style=flat-square&labelColor=18181B)](TOP-FOR-ABUZ.md)
 [![Photo & Media](https://img.shields.io/badge/photo_%26_media-655-09090B?style=flat-square&labelColor=18181B)](departments/04-multimodal-media/README.md)
-[![Parsing & SERP](https://img.shields.io/badge/parsing_%26_SERP-643-09090B?style=flat-square&labelColor=18181B)](departments/02-parsing-scraping-search/README.md)
+[![Parsing & SERP](https://img.shields.io/badge/parsing_%26_SERP-644-09090B?style=flat-square&labelColor=18181B)](departments/02-parsing-scraping-search/README.md)
 [![Claude Code](https://img.shields.io/badge/Claude_Code-117-09090B?style=flat-square&labelColor=18181B)](providers/anthropic-compatible.md)
 [![Auto-Audit](https://img.shields.io/github/actions/workflow/status/7shdcd77cb-ship-it/awesome-free-ai-apis/checks.yml?branch=main&style=flat-square&label=daily_auto--audit&labelColor=09090B&color=27272A&logo=github)](https://github.com/7shdcd77cb-ship-it/awesome-free-ai-apis/actions/workflows/checks.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-09090B?style=flat-square&labelColor=18181B)](LICENSE)
@@ -44,7 +44,7 @@
 
 ## ⚡ v2.5: `iishkoRouter`, `MCP Server`, `Work Starter Pack`, `Uncensored Hub` & `@Iishkorouterbot`
 
-The largest **brutally honest, dual-probed** open-source catalog of **`4,482` free AI, Photo/Video Gen, Parsing/SERP, AI Coworker, Uncensored, Sandbox, Dev & Grant APIs** (`4,405` no-card · `1,559` keyless `$0` · `117` native Claude Code) — powered by our own **self-hosted `iishkoRouter` v2.5**, **standalone + built-in MCP Server**, **Truth Audit v2** (`Abuz Score 0–100`), and 24/7 Telegram bot **`@Iishkorouterbot`**.
+The largest **brutally honest, dual-probed** open-source catalog of **`4,491` free AI, Photo/Video Gen, Parsing/SERP, AI Coworker, Uncensored, Sandbox, Dev & Grant APIs** (`4,414` no-card · `1,559` keyless `$0` · `117` native Claude Code) — powered by our own **self-hosted `iishkoRouter` v2.5**, **standalone + built-in MCP Server**, **Truth Audit v2** (`Abuz Score 0–100`), and 24/7 Telegram bot **`@Iishkorouterbot`**.
 
 | How you want to use it | Instant command / link |
 |---|---|
@@ -69,10 +69,10 @@ The largest **brutally honest, dual-probed** open-source catalog of **`4,482` fr
 
 | What you need right now | Start here | Top picks inside |
 |---|---|---|
-| 🧠 **Free LLM API (OpenAI / Claude Code)** | [LLM Dept (621)](departments/01-llm-inference/README.md) · [Claude Code Guide](guides/claude-code-with-free-models.md) | Opper (1,215 models), SilvR (`$3.50/day`), OpenRouter `:free`, Groq, Google AI Studio, Z.AI |
+| 🧠 **Free LLM API (OpenAI / Claude Code)** | [LLM Dept (628)](departments/01-llm-inference/README.md) · [Claude Code Guide](guides/claude-code-with-free-models.md) | Opper (1,215 models), SilvR (`$3.50/day`), OpenRouter `:free`, Groq, Google AI Studio, Z.AI |
 | 🎨 **Free Photo, Video, Voice, Music & 3D Gen** | [Photo & Media Guide](guides/free-photo-and-media-gen.md) · [Media Dept (655)](departments/04-multimodal-media/README.md) | Qwen-Image, Raphael AI (FLUX), Veida AI, PixelAPI, WithoutBG, NoBG, Photopea, HeyGen, Deepgram `$200` |
-| 🔎 **Free Web Scraping, SERP, OCR & Proxies** | [Parsing Playbook](guides/parsing-and-scraping-stack.md) · [Parsing Dept (643)](departments/02-parsing-scraping-search/README.md) | Keenable (100K/mo), FreeSERP, url2md, Crawl4AI, ScrapingAnt, TextIn OCR, StructOCR, IPinfo Lite |
-| 🧑‍💻 **Autonomous AI Coworkers (`$100` No Card)** | [AI Coworkers Guide](guides/autonomous-ai-coworkers.md) · [Agents Dept (265)](departments/03-coding-agents-ide/README.md) | Viktor (`$100`), Dash (`$100`), Appy.AI (`$100`), Tray.ai (`$100`), Siteglade (3 Cloud PCs), Gemini CLI |
+| 🔎 **Free Web Scraping, SERP, OCR & Proxies** | [Parsing Playbook](guides/parsing-and-scraping-stack.md) · [Parsing Dept (644)](departments/02-parsing-scraping-search/README.md) | Keenable (100K/mo), FreeSERP, url2md, Crawl4AI, ScrapingAnt, TextIn OCR, StructOCR, IPinfo Lite |
+| 🧑‍💻 **Autonomous AI Coworkers (`$100` No Card)** | [AI Coworkers Guide](guides/autonomous-ai-coworkers.md) · [Agents Dept (266)](departments/03-coding-agents-ide/README.md) | Viktor (`$100`), Dash (`$100`), Appy.AI (`$100`), Tray.ai (`$100`), Siteglade (3 Cloud PCs), Gemini CLI |
 | 🖥️ **Free Sandboxes, Linux VPS & GPUs** | [Compute Dept (355)](departments/05-compute-vps-sandboxes/README.md) | Vercel Sandbox, Docker Sandboxes (`$50`), WarpBuild (`$50`), Momentic (`$50/mo`), Oracle Free, Kaggle 30h GPU |
 | 🛠️ **Free Analytics, Forms, PDF, Icons, DBs & MCP** | [Backend & Utils Dept (649)](departments/07-backend-data-infra/README.md) | Cloudflare D1, Remote MCPs (Cloudflare/Notion/MS Learn), Descope, PropelAuth, Clarity, Tally, BentoPDF |
 | 🌍 **Keyless Finance, OSINT, Science & Gov Data** | [Public Data Dept (643)](departments/08-public-data-osint-finance/README.md) | DBnomics (800M), GoPlus, RugCheck, Ransomware.live, CVE.org, Envio HyperSync, DefiLlama, NASA |
@@ -81,15 +81,15 @@ The largest **brutally honest, dual-probed** open-source catalog of **`4,482` fr
 
 ---
 
-## 📂 9 Departments — Full Directory (4,482 Live Entries)
+## 📂 9 Departments — Full Directory (4,491 Live Entries)
 
 Every department lives in its own folder under `departments/` with focused sub-catalogs and a matching JSON slice in `data/by_department/`.
 
 | Department | Live | No Card | Keyless | Sub-Catalogs |
 |---|---:|---:|---:|---|
-| **[🧠 LLM Inference & Multi-Model Gateways](departments/01-llm-inference/README.md)** | **621** | 607 | 38 | [Keyless](departments/01-llm-inference/keyless-and-permanent.md) · [Renewable Credits](departments/01-llm-inference/renewable-and-gateways.md) · [Trial Credits](departments/01-llm-inference/trials-and-regional.md) · [Embeddings](departments/01-llm-inference/embeddings-and-rerank.md) |
-| **[🔎 Parsing, Web Scraping, SERP, OCR & Proxies](departments/02-parsing-scraping-search/README.md)** | **643** | 635 | 219 | [AI Web Search](departments/02-parsing-scraping-search/ai-search-and-serp.md) · [Web Scrapers](departments/02-parsing-scraping-search/scrapers-and-headless.md) · [PDF](departments/02-parsing-scraping-search/pdf-ocr-and-documents.md) · [Social](departments/02-parsing-scraping-search/social-news-and-feeds.md) · [Free Proxies](departments/02-parsing-scraping-search/proxies-and-unblockers.md) |
-| **[💻 Coding Agents, AI Coworkers, CLIs & IDEs](departments/03-coding-agents-ide/README.md)** | **265** | 253 | 60 | [Terminal](departments/03-coding-agents-ide/cli-and-terminal.md) · [AI IDEs](departments/03-coding-agents-ide/ides-and-editors.md) · [AI Coworkers](departments/03-coding-agents-ide/app-builders-and-review.md) |
+| **[🧠 LLM Inference & Multi-Model Gateways](departments/01-llm-inference/README.md)** | **628** | 614 | 38 | [Keyless](departments/01-llm-inference/keyless-and-permanent.md) · [Renewable Credits](departments/01-llm-inference/renewable-and-gateways.md) · [Trial Credits](departments/01-llm-inference/trials-and-regional.md) · [Embeddings](departments/01-llm-inference/embeddings-and-rerank.md) |
+| **[🔎 Parsing, Web Scraping, SERP, OCR & Proxies](departments/02-parsing-scraping-search/README.md)** | **644** | 636 | 219 | [AI Web Search](departments/02-parsing-scraping-search/ai-search-and-serp.md) · [Web Scrapers](departments/02-parsing-scraping-search/scrapers-and-headless.md) · [PDF](departments/02-parsing-scraping-search/pdf-ocr-and-documents.md) · [Social](departments/02-parsing-scraping-search/social-news-and-feeds.md) · [Free Proxies](departments/02-parsing-scraping-search/proxies-and-unblockers.md) |
+| **[💻 Coding Agents, AI Coworkers, CLIs & IDEs](departments/03-coding-agents-ide/README.md)** | **266** | 254 | 60 | [Terminal](departments/03-coding-agents-ide/cli-and-terminal.md) · [AI IDEs](departments/03-coding-agents-ide/ides-and-editors.md) · [AI Coworkers](departments/03-coding-agents-ide/app-builders-and-review.md) |
 | **[🎨 Multimodal Media (Audio, Image, Video & 3D)](departments/04-multimodal-media/README.md)** | **655** | 650 | 159 | [Audio](departments/04-multimodal-media/audio-tts-stt-music.md) · [Image Generation](departments/04-multimodal-media/image-and-vision.md) · [Video Generation](departments/04-multimodal-media/video-and-3d.md) |
 | **[🖥️ Compute, Agent Sandboxes, VPS & GPU Cloud](departments/05-compute-vps-sandboxes/README.md)** | **355** | 338 | 44 | [Agent Sandboxes](departments/05-compute-vps-sandboxes/agent-sandboxes-microvms.md) · [Always-Free VPS](departments/05-compute-vps-sandboxes/free-vps-and-paas.md) · [Free GPUs](departments/05-compute-vps-sandboxes/gpu-and-serverless-compute.md) |
 | **[🏛️ No-Card Credit Bundles, Startup & OSS Grants](departments/06-cloud-credits-and-grants/README.md)** | **155** | 139 | 0 | [No-Card Credit Bundles](departments/06-cloud-credits-and-grants/nocard-credit-bundles.md) · [Startup](departments/06-cloud-credits-and-grants/startup-oss-research-grants.md) |
@@ -220,7 +220,7 @@ Every department lives in its own folder under `departments/` with focused sub-c
 
 </details>
 
-<sub>Browse the full **Abuz Score (0–100)** podium in [`TOP-FOR-ABUZ.md`](TOP-FOR-ABUZ.md), all **322 flagship setup cards** in [`providers/README.md`](providers/README.md), or all **621 LLM APIs** in [`departments/01-llm-inference/`](departments/01-llm-inference/README.md).</sub>
+<sub>Browse the full **Abuz Score (0–100)** podium in [`TOP-FOR-ABUZ.md`](TOP-FOR-ABUZ.md), all **322 flagship setup cards** in [`providers/README.md`](providers/README.md), or all **628 LLM APIs** in [`departments/01-llm-inference/`](departments/01-llm-inference/README.md).</sub>
 
 ---
 

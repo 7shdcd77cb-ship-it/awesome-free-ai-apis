@@ -3,7 +3,7 @@
 
 Daily/weekly/monthly renewing allowances and multi-model gateways behind one key.
 
-**198 live-verified entries** · **189 no card** · **0 keyless** · Verified `2027-01-01`
+**205 live-verified entries** · **196 no card** · **0 keyless** · Verified `2027-01-01`
 
 [← 🧠 LLM Inference & Multi-Model Gateways](README.md) · [🏠 Home](../../README.md) · [🇷🇺 Русская версия](../../README.ru.md) · [🔑 Flagships](../../providers/README.md)
 
@@ -209,6 +209,13 @@ Daily/weekly/monthly renewing allowances and multi-model gateways behind one key
 | **[Featherless AI](https://featherless.ai)** | 🔁 Renewable | ✉️ Email | Serverless OpenAI API over 3,000+ HuggingFace abliterated, Dolphin, Stheno & Cydonia open-weight models | Serverless OpenAI API over 3,000+ HuggingFace abliterated, Dolphin, Stheno & Cydonia open-weight mo… | — |
 | **[ArliAI](https://www.arliai.com)** | 🔁 Renewable | ✉️ Email | Uncensored & creative open-weights LLM API (Mistral-Nemo, Llama-3.3 abliterated variants, free tier) | Uncensored & creative open-weights LLM API (Mistral-Nemo, Llama-3.3 abliterated variants, free tier) | — |
 | **[NanoGPT](https://nano-gpt.com)** | 🔁 Renewable | ✉️ Email | Zero-log gateway with free daily open-weights + Venice/Dolphin/Hermes uncensored models | Zero-log gateway with free daily open-weights + Venice/Dolphin/Hermes uncensored models | — |
+| **[PERCEPTRON – Free Models Go to : https://perceptron.cloud/web/models](https://perceptron.cloud/web/models/deepseek/deepseek-v4.1-flash-free)** | 🔁 Renewable | ✉️ Email | eek-v4.1-flash-free Required Deposit $5 | See official dashboard | Verify current free limits on provider site. |
+| **[Локальные LLM и контроль лимитов AI-сервисов Небольшие проекты для з](https://github.com/Vikram1526/local-ai-api)** | 🔁 Renewable | ✉️ Email | у себя и отслеживания квот. Что внутри local-ai-api — пример CRUD API на FastAPI и Ollama с моделью llama3.2:1b; мало деталей AIUsageWi | See official dashboard | Verify current free limits on provider site. |
+| **[NVIDIA NIM free API: limits, models, and what happened when we tried it](https://llmperks.com/blog/nvidia-nim-free-api-limits)** | 🔁 Renewable | ✉️ Email | models served from `https://integrate.api.nvidia.com/v1`. These are the ones most people come for: \| Model \| Model ID \| Intelligence Index \|… | See official dashboard | Verify current free limits on provider site. |
+| **[bf16.ai](https://artificialintelligencetoolslist.com/ai-tools/bf16-ai)** | 🔁 Renewable | ✉️ Email | bf16.ai hosts open-weight language models with their refusal behavior removed and serves them through an API. The current lineup is Uncensored D… | See official dashboard | Verify current free limits on provider site. |
+| **[Бесплатный API для ИИ: модели, за которые не нужно платить](https://anubisrouter.com/ru/articles/free-ai-api-models)** | 🔁 Renewable | ✉️ Email | аккаунт, выпускаете ключ и обращаетесь к ним через тот же API, что и к платным, без карты и Создайте аккаунт, выпустите ключ в разделе API-ключи… | See official dashboard | Verify current free limits on provider site. |
+| **[Free AI API for developers - Enrai Dev](https://enrai.web.id/)** | 🔁 Renewable | ✉️ Email | # A free AI API for developers. Sign up, get a key, start building. Enrai gives you access to LLM models through an OpenAI-compatible endpoint.… | See official dashboard | Verify current free limits on provider site. |
+| **[Little Mungbean: общий локальный шлюз для Codex, Claude и Antigravit](https://github.com/znnz-api/Little-Mungbean)** | 🔁 Renewable | ✉️ Email | стольное приложение на Rust подключает разные API-провайдеры к нескольким агентам. Что внутри Управление несколькими API-провайдерами и | See official dashboard | Verify current free limits on provider site. |
 
 ---
 <sub>Maintained by <a href="https://t.me/AlStack">иишко (@AlStack)</a> · Found a broken link or changed limit? <a href="../../CONTRIBUTING.md">Open a PR or Issue</a>.</sub>

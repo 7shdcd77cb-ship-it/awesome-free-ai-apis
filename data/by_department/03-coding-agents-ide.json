@@ -1,7 +1,7 @@
 {
   "department": "03-coding-agents-ide",
   "verified_at": "2027-01-01",
-  "count": 265,
+  "count": 266,
   "providers": [
     {
       "name": "AgentPrizm",
@@ -7666,6 +7666,31 @@
       "anthropic_base": "",
       "caveat": "",
       "flagship": false
+    },
+    {
+      "id": "free-ai-models-free-tokens-46-free-llms-and-apis-2026",
+      "name": "Free AI Models & Free Tokens - 46 Free LLMs and APIs (2026)",
+      "department": "03-coding-agents-ide",
+      "subcat": "app-builders-and-review",
+      "tier": "renewable",
+      "url": "https://freemodels.net/en",
+      "api_base": "",
+      "anthropic_base": "",
+      "free_offer": "| DeepSeek V4.1 Flash Free | OpenCode | 200K | $0 (client) |\n\nSDK by changing only `base_url` and `api_key`. Gemini uses the `/v1beta/openai/chat/completions` compatibility endpoint, and Cloudflare\n\n```bash\n# Example: ca",
+      "free_offer_ru": "",
+      "limits": "See official dashboard",
+      "signup": "email",
+      "card_required": false,
+      "openai_compatible": false,
+      "anthropic_compatible": false,
+      "models_sample": [
+        "DeepSeek V4.1"
+      ],
+      "caveat": "Verify current free limits on provider site.",
+      "flagship": false,
+      "priority": 88,
+      "http_status": 200,
+      "verified_at": "2027-01-01"
     }
   ]
 }

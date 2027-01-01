@@ -1,5 +1,5 @@
 # Awesome Free AI & Dev APIs v2.0 (by иишко / @AlStack)
-> 4,482 live-verified free AI APIs, web scrapers, SERP, OCR, coding agents, sandboxes, free VPS/GPU, backend infra, public datasets, and OSS tools with deterministic Abuz Score (0-100) and self-hosted iishkoRouter v2.0 (verified 2027-01-01).
+> 4,491 live-verified free AI APIs, web scrapers, SERP, OCR, coding agents, sandboxes, free VPS/GPU, backend infra, public datasets, and OSS tools with deterministic Abuz Score (0-100) and self-hosted iishkoRouter v2.0 (verified 2027-01-01).
 
 ## Machine-Readable Data & Tools
 - Top for Abuz 2.0 leaderboard (S/A-tier, zero 403): TOP-FOR-ABUZ.md
@@ -12,18 +12,18 @@
 - 24/7 Telegram helper bot: https://t.me/Iishkorouterbot
 
 ## 9 Departments
-- departments/01-llm-inference/README.md: 🧠 LLM Inference & Multi-Model Gateways (621 entries) — OpenAI & Anthropic-compatible inference APIs, keyless endpoints, `:free` routers, permanent free tiers, and embeddings.
+- departments/01-llm-inference/README.md: 🧠 LLM Inference & Multi-Model Gateways (628 entries) — OpenAI & Anthropic-compatible inference APIs, keyless endpoints, `:free` routers, permanent free tiers, and embeddings.
   - departments/01-llm-inference/keyless-and-permanent.md: Keyless & Permanent Free LLM APIs
   - departments/01-llm-inference/renewable-and-gateways.md: Renewable Credits & Multi-Model Gateways
   - departments/01-llm-inference/trials-and-regional.md: Trial Credits & Sovereign / Regional Clouds
   - departments/01-llm-inference/embeddings-and-rerank.md: Embeddings, Rerankers & Moderation
-- departments/02-parsing-scraping-search/README.md: 🔎 Parsing, Web Scraping, SERP, OCR & Proxies (643 entries) — Everything needed for $0 web data pipelines: AI search, SERP JSON, anti-bot scrapers, headless browsers, PDF/OCR, social feeds, proxies & WHOIS/DNS.
+- departments/02-parsing-scraping-search/README.md: 🔎 Parsing, Web Scraping, SERP, OCR & Proxies (644 entries) — Everything needed for $0 web data pipelines: AI search, SERP JSON, anti-bot scrapers, headless browsers, PDF/OCR, social feeds, proxies & WHOIS/DNS.
   - departments/02-parsing-scraping-search/ai-search-and-serp.md: AI Web Search, Grounding & SERP APIs
   - departments/02-parsing-scraping-search/scrapers-and-headless.md: Web Scrapers, Anti-Bot & Headless Browsers
   - departments/02-parsing-scraping-search/pdf-ocr-and-documents.md: PDF, OCR, Tables & Document Parsing
   - departments/02-parsing-scraping-search/social-news-and-feeds.md: Social, News, Jobs, Transcripts & RSS APIs
   - departments/02-parsing-scraping-search/proxies-and-unblockers.md: Free Proxies, Tunnels, IP, DNS & WHOIS
-- departments/03-coding-agents-ide/README.md: 💻 Coding Agents, AI Coworkers, CLIs & IDEs (265 entries) — Autonomous cloud-computer AI coworkers ($50–$100 free credits), terminal coding agents, AI IDEs, app builders & PR review bots.
+- departments/03-coding-agents-ide/README.md: 💻 Coding Agents, AI Coworkers, CLIs & IDEs (266 entries) — Autonomous cloud-computer AI coworkers ($50–$100 free credits), terminal coding agents, AI IDEs, app builders & PR review bots.
   - departments/03-coding-agents-ide/cli-and-terminal.md: Terminal & CLI Coding Agents
   - departments/03-coding-agents-ide/ides-and-editors.md: AI IDEs, Editors & Autocomplete Extensions
   - departments/03-coding-agents-ide/app-builders-and-review.md: AI Coworkers, App Builders & PR Review

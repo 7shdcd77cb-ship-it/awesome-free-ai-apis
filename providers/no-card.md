@@ -1,6 +1,6 @@
 # 💳 No-Credit-Card Providers (Top 400)
 
-Top 400 live-verified no-card providers out of 4,405 total (browse full lists in `departments/`).
+Top 400 live-verified no-card providers out of 4,414 total (browse full lists in `departments/`).
 
 **400 live-verified entries** · Last verified: `2027-01-01`
 
