@@ -54,6 +54,13 @@ from v34_tools import (
     run_deep_authenticity_probe,
     translate_protocol_payload,
 )
+from v36_tools import (
+    analyze_tokens_and_cost,
+    compute_ab_diff,
+    compute_cosine_ranking,
+    extract_and_validate_json,
+    run_bulk_key_check,
+)
 
 DASHBOARD_PATH = ROUTER_DIR / "dashboard.html"
 engine: IishkoRouterEngine | None = None
@@ -70,7 +77,7 @@ async def lifespan(_app: FastAPI):
             await engine.close()
 
 
-app = FastAPI(title="iishkoRouter", version="3.5.0", lifespan=lifespan)
+app = FastAPI(title="iishkoRouter", version="3.6.0", lifespan=lifespan)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],
@@ -123,7 +130,7 @@ async def health() -> dict[str, Any]:
     return {
         "ok": True,
         "service": "iishkoRouter",
-        "version": "3.5.0",
+        "version": "3.6.0",
         "runtime": "python-fastapi",
         "uptime_sec": int(time.time() - getattr(e, "started_at", time.time())),
         "providers_total": len(e.providers),
@@ -1093,7 +1100,7 @@ async def api_prod_status() -> dict[str, Any]:
     keyless_live = [pid for pid in ready if e.providers[pid].get("keyless")]
     return {
         "ok": True,
-        "version": "3.5.0",
+        "version": "3.6.0",
         "uptime_sec": int(time.time() - getattr(e, "started_at", time.time())),
         "memory_rss_mb": rss_mb,
         "sqlite_wal_kb": db_kb,
@@ -1629,12 +1636,240 @@ async def api_tools_telemetry(limit: int = 80) -> dict[str, Any]:
     return compute_telemetry_summary(logs, cache_stats=cstats)
 
 
+# --- v3.6 Pro Studio: 8 Additional Power Tools (Total 25 Built-In Tools) ---
+
+def _extract_msg_text(res: Any) -> str:
+    if not isinstance(res, dict):
+        return ""
+    msg = (res.get("choices") or [{}])[0].get("message") or {}
+    return (msg.get("content") or msg.get("reasoning_content") or msg.get("reasoning") or "").strip()
+
+
+@app.post("/api/tools/token-calc")
+async def api_tools_token_calc(request: Request) -> dict[str, Any]:
+    body = await request.json()
+    text = str(body.get("text") or "")
+    out_tok = max(50, min(100000, int(body.get("expected_output_tokens") or 800)))
+    cpd = max(1, min(100000, int(body.get("calls_per_day") or 100)))
+    return analyze_tokens_and_cost(text, expected_output_tokens=out_tok, calls_per_day=cpd)
+
+
+@app.post("/api/tools/bulk-key-check")
+async def api_tools_bulk_key_check(request: Request) -> dict[str, Any]:
+    body = await request.json()
+    raw = str(body.get("keys_text") or "").strip()
+    auto_import = bool(body.get("auto_import", False))
+    res = await run_bulk_key_check(raw)
+    imported = 0
+    if auto_import and res.get("ok"):
+        e = _eng()
+        for row in res.get("results") or []:
+            if row.get("alive") and row.get("key_raw"):
+                pid = row["provider_id"]
+                if pid in e.providers:
+                    e.set_provider_keys(pid, [row["key_raw"]])
+                else:
+                    e.add_custom_provider({"id": pid, "name": row["provider"], "url": row["base_url"], "api_base": row["base_url"], "api_keys": [row["key_raw"]], "models": ["auto"]})
+                imported += 1
+    res["imported"] = imported
+    return res
+
+
+@app.post("/api/tools/eval-matrix")
+async def api_tools_eval_matrix(request: Request) -> dict[str, Any]:
+    body = await request.json()
+    targets = [str(t).strip() for t in (body.get("targets") or ["free-ai-api/auto-coding", "apisfreellm/free-ai"]) if str(t).strip()][:3]
+    cases = body.get("cases") or [
+        {"name": "Math 17*19", "prompt": "Return ONLY the integer result of 17 * 19.", "expect": "323"},
+        {"name": "Strict JSON", "prompt": "Return ONLY raw JSON: {\"ok\": true, \"code\": 200}", "expect": "200"},
+        {"name": "Python One-Liner", "prompt": "Write a Python function def rev(s) that reverses a string. Short answer.", "expect": "[::-1]"},
+    ]
+    cases = cases[:5]
+    e = _eng()
+
+    async def _eval_cell(target: str, case: dict[str, Any]) -> dict[str, Any]:
+        t0 = time.perf_counter()
+        try:
+            r = await asyncio.wait_for(
+                e.chat_completions({"model": target, "messages": [{"role": "user", "content": str(case.get("prompt") or "")}], "max_tokens": 180, "temperature": 0, "stream": False}),
+                timeout=18.0,
+            )
+            lat = int((time.perf_counter() - t0) * 1000)
+            txt = _extract_msg_text(r)
+            exp = str(case.get("expect") or "").strip()
+            passed = bool(re.search(exp, txt, re.I)) if exp.startswith("/") else (exp.lower() in txt.lower() if exp else bool(txt))
+            return {"target": target, "case": case.get("name", "Case"), "passed": passed, "latency_ms": lat, "reply": txt[:200]}
+        except Exception as exc:
+            return {"target": target, "case": case.get("name", "Case"), "passed": False, "latency_ms": int((time.perf_counter() - t0) * 1000), "reply": f"ERR: {str(exc)[:100]}"}
+
+    tasks = [_eval_cell(t, c) for t in targets for c in cases]
+    cells = await asyncio.gather(*tasks)
+    summary = []
+    for t in targets:
+        tc = [x for x in cells if x["target"] == t]
+        ok_n = sum(1 for x in tc if x["passed"])
+        avg_ms = int(sum(x["latency_ms"] for x in tc) / max(1, len(tc)))
+        summary.append({"target": t, "passed": ok_n, "total": len(tc), "score_pct": round(100.0 * ok_n / max(1, len(tc)), 1), "avg_ms": avg_ms})
+    return {"ok": True, "targets": targets, "cases": [c.get("name", "Case") for c in cases], "summary": summary, "cells": cells}
+
+
+@app.post("/api/tools/json-schema")
+async def api_tools_json_schema(request: Request) -> dict[str, Any]:
+    body = await request.json()
+    mode = str(body.get("mode") or "live")  # live | validate_only
+    schema = body.get("schema")
+    if isinstance(schema, str):
+        try:
+            schema = json.loads(schema)
+        except Exception as exc:
+            raise HTTPException(status_code=400, detail=f"Invalid schema JSON: {exc}")
+
+    if mode == "validate_only":
+        return extract_and_validate_json(str(body.get("raw_json") or ""), schema)
+
+    target = str(body.get("target") or "free-ai-api/auto-coding").strip()
+    prompt = str(body.get("prompt") or "Generate a developer profile matching the JSON schema.").strip()
+    sys_msg = f"Respond ONLY with valid JSON strictly matching this JSON Schema (no markdown, no explanation): {json.dumps(schema or {}, ensure_ascii=False)}"
+    t0 = time.perf_counter()
+    try:
+        r = await asyncio.wait_for(
+            _eng().chat_completions({"model": target, "messages": [{"role": "system", "content": sys_msg}, {"role": "user", "content": prompt}], "max_tokens": 320, "temperature": 0, "stream": False}),
+            timeout=20.0,
+        )
+        lat = int((time.perf_counter() - t0) * 1000)
+        raw = _extract_msg_text(r)
+        verdict = extract_and_validate_json(raw, schema)
+        verdict.update({"target": target, "latency_ms": lat, "raw_output": raw[:1200]})
+        return verdict
+    except Exception as exc:
+        return {"ok": False, "valid_json": False, "schema_valid": False, "latency_ms": int((time.perf_counter() - t0) * 1000), "error": str(exc)[:200], "raw_output": "", "violations": [str(exc)[:180]]}
+
+
+@app.post("/api/tools/embeddings-lab")
+async def api_tools_embeddings_lab(request: Request) -> dict[str, Any]:
+    body = await request.json()
+    query = str(body.get("query") or "").strip()
+    docs = body.get("documents") or []
+    if isinstance(docs, str):
+        docs = [ln.strip() for ln in docs.splitlines() if ln.strip()]
+    return compute_cosine_ranking(query, docs)
+
+
+@app.post("/api/tools/tool-lab")
+async def api_tools_tool_lab(request: Request) -> dict[str, Any]:
+    body = await request.json()
+    target = str(body.get("target") or "free-ai-api/auto-coding").strip()
+    prompt = str(body.get("prompt") or "Check the current weather in Kyiv in Celsius.").strip()
+    tools = body.get("tools")
+    if isinstance(tools, str):
+        try:
+            tools = json.loads(tools)
+        except Exception as exc:
+            raise HTTPException(status_code=400, detail=f"Invalid tools JSON: {exc}")
+    if not tools:
+        tools = [{"type": "function", "function": {"name": "get_weather", "description": "Get live weather for a city", "parameters": {"type": "object", "properties": {"city": {"type": "string"}, "unit": {"type": "string", "enum": ["celsius", "fahrenheit"]}}, "required": ["city"]}}}]
+
+    t0 = time.perf_counter()
+    try:
+        r = await asyncio.wait_for(
+            _eng().chat_completions({"model": target, "messages": [{"role": "user", "content": prompt}], "tools": tools, "tool_choice": "auto", "max_tokens": 260, "stream": False}),
+            timeout=20.0,
+        )
+        lat = int((time.perf_counter() - t0) * 1000)
+        choice = (r.get("choices") or [{}])[0] if isinstance(r, dict) else {}
+        msg = choice.get("message") or {}
+        tcalls = msg.get("tool_calls") or []
+        return {
+            "ok": True,
+            "target": target,
+            "model_used": r.get("model", target) if isinstance(r, dict) else target,
+            "latency_ms": lat,
+            "finish_reason": choice.get("finish_reason", ""),
+            "native_tool_calls": len(tcalls) > 0,
+            "tool_calls": tcalls,
+            "text_reply": (msg.get("content") or "")[:600],
+        }
+    except Exception as exc:
+        return {"ok": False, "target": target, "latency_ms": int((time.perf_counter() - t0) * 1000), "native_tool_calls": False, "tool_calls": [], "error": str(exc)[:220]}
+
+
+@app.post("/api/tools/load-test")
+async def api_tools_load_test(request: Request) -> dict[str, Any]:
+    body = await request.json()
+    target = str(body.get("target") or "auto/keyless").strip()
+    concurrency = max(2, min(10, int(body.get("concurrency") or 4)))
+    prompt = str(body.get("prompt") or "Reply with OK").strip()
+    e = _eng()
+    t_all = time.perf_counter()
+
+    async def _hit(idx: int) -> dict[str, Any]:
+        t0 = time.perf_counter()
+        try:
+            r = await asyncio.wait_for(
+                e.chat_completions({"model": target, "messages": [{"role": "user", "content": f"{prompt} #{idx}"}], "max_tokens": 24, "stream": False}),
+                timeout=16.0,
+            )
+            lat = int((time.perf_counter() - t0) * 1000)
+            meta = (r.get("_iishko") or {}) if isinstance(r, dict) else {}
+            return {"idx": idx, "ok": True, "status": 200, "latency_ms": lat, "provider": meta.get("provider", target.split("/")[0])}
+        except Exception as exc:
+            s = str(exc)
+            code = 429 if "429" in s else (502 if "50" in s else 500)
+            return {"idx": idx, "ok": False, "status": code, "latency_ms": int((time.perf_counter() - t0) * 1000), "error": s[:90]}
+
+    hits = await asyncio.gather(*(_hit(i + 1) for i in range(concurrency)))
+    wall = max(0.05, time.perf_counter() - t_all)
+    lats = sorted(h["latency_ms"] for h in hits)
+    ok_n = sum(1 for h in hits if h["ok"])
+    rl_n = sum(1 for h in hits if h["status"] == 429)
+    return {
+        "ok": True,
+        "target": target,
+        "concurrency": concurrency,
+        "wall_ms": int(wall * 1000),
+        "rps": round(concurrency / wall, 2),
+        "ok_count": ok_n,
+        "rate_limited_429": rl_n,
+        "error_count": concurrency - ok_n,
+        "min_ms": lats[0] if lats else 0,
+        "p50_ms": lats[len(lats) // 2] if lats else 0,
+        "p95_ms": lats[min(len(lats) - 1, int(len(lats) * 0.95))] if lats else 0,
+        "max_ms": lats[-1] if lats else 0,
+        "hits": hits,
+    }
+
+
+@app.post("/api/tools/prompt-diff")
+async def api_tools_prompt_diff(request: Request) -> dict[str, Any]:
+    body = await request.json()
+    target = str(body.get("target") or "free-ai-api/auto-coding").strip()
+    user_msg = str(body.get("user_prompt") or "Explain how circuit breakers protect an AI gateway.").strip()
+    sys_a = str(body.get("system_a") or "Explain clearly in 3 sentences.").strip()
+    sys_b = str(body.get("system_b") or "Answer as a terse staff engineer: 3 bullet points, max 10 words each.").strip()
+    e = _eng()
+
+    async def _run(sys_p: str) -> dict[str, Any]:
+        t0 = time.perf_counter()
+        try:
+            r = await asyncio.wait_for(
+                e.chat_completions({"model": target, "messages": [{"role": "system", "content": sys_p}, {"role": "user", "content": user_msg}], "max_tokens": 260, "stream": False}),
+                timeout=20.0,
+            )
+            return {"ok": True, "latency_ms": int((time.perf_counter() - t0) * 1000), "text": _extract_msg_text(r)}
+        except Exception as exc:
+            return {"ok": False, "latency_ms": int((time.perf_counter() - t0) * 1000), "text": f"ERR: {str(exc)[:180]}"}
+
+    ra, rb = await asyncio.gather(_run(sys_a), _run(sys_b))
+    diff = compute_ab_diff(ra["text"], rb["text"])
+    return {"ok": True, "target": target, "a": ra, "b": rb, **diff}
+
+
 def main() -> None:
-    ap = argparse.ArgumentParser(description="iishkoRouter v3.5 Ultimate — Production Free AI Gateway by @AlStack")
+    ap = argparse.ArgumentParser(description="iishkoRouter v3.6 Pro Studio — 25-Tool Free AI Gateway by @AlStack")
     ap.add_argument("--host", default=os.environ.get("IISHKO_HOST", "127.0.0.1"), help="Bind host (default loopback 127.0.0.1)")
     ap.add_argument("--port", type=int, default=int(os.environ.get("IISHKO_PORT", "20128")), help="Bind port (default 20128)")
     args = ap.parse_args()
-    print(f"\n  iishkoRouter v3.5 Ultimate (@AlStack) live on http://{args.host}:{args.port}")
+    print(f"\n  iishkoRouter v3.6 Pro Studio (@AlStack) live on http://{args.host}:{args.port}")
     print(f"  Dashboard:   http://{args.host}:{args.port}/")
     print(f"  OpenAI /v1:  http://{args.host}:{args.port}/v1/chat/completions")
     print(f"  Claude Code: ANTHROPIC_BASE_URL=http://{args.host}:{args.port} ANTHROPIC_AUTH_TOKEN=iishko-local claude")

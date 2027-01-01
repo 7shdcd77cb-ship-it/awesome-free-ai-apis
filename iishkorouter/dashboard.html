@@ -496,7 +496,7 @@ table.tbl tr:hover td{background:var(--surface-hover)}
         </div>
         <div>
           <div class="brand-name">iishkoRouter</div>
-          <div class="brand-ver">v3.5 · @AlStack</div>
+          <div class="brand-ver">v3.6 · @AlStack</div>
         </div>
       </div>
     </div>
@@ -533,15 +533,35 @@ table.tbl tr:hover td{background:var(--surface-hover)}
       </button>
 
       <div class="nav-sec" data-i18n="nav_tools_sec">Инструменты</div>
+      <button class="nav-item" data-tool="hub" onclick="openTool('hub')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+        <span>Все инструменты</span>
+        <span class="nav-badge" style="background:var(--accent-soft);color:var(--accent);border-color:color-mix(in srgb,var(--accent) 40%,transparent)">25</span>
+      </button>
       <button class="nav-item" data-tool="authprobe" onclick="openTool('authprobe')">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
         <span>Чекер оригинала</span>
         <span class="nav-badge">6L</span>
       </button>
+      <button class="nav-item" data-tool="bulkkeys" onclick="openTool('bulkkeys')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="7.5" cy="15.5" r="4.5"/><path d="m21 2-9.6 9.6M15.5 7.5 19 11"/></svg>
+        <span>Чекер ключей</span>
+        <span class="nav-badge">30x</span>
+      </button>
       <button class="nav-item" data-tool="arena" onclick="openTool('arena')">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>
         <span>Арена моделей</span>
         <span class="nav-badge">$0</span>
+      </button>
+      <button class="nav-item" data-tool="eval" onclick="openTool('eval')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+        <span>Eval-матрица</span>
+        <span class="nav-badge">QA</span>
+      </button>
+      <button class="nav-item" data-tool="tokencalc" onclick="openTool('tokencalc')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 10h8M8 14h3M13 14h3M8 18h3M13 18h3"/></svg>
+        <span>Токены и Цены</span>
+        <span class="nav-badge">$</span>
       </button>
       <button class="nav-item" data-tool="translator" onclick="openTool('translator')">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 16V4m0 0L3 8m4-4 4 4M17 8v12m0 0 4-4m-4 4-4-4"/></svg>
@@ -553,30 +573,10 @@ table.tbl tr:hover td{background:var(--surface-hover)}
         <span>Guardrails &amp; PII</span>
         <span class="nav-badge">FW</span>
       </button>
-      <button class="nav-item" data-tool="promptpolicy" onclick="openTool('promptpolicy')">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6h16M4 12h10M4 18h14"/><circle cx="19" cy="12" r="2"/></svg>
-        <span>Промпт &amp; Thinking</span>
-        <span class="nav-badge">SYS</span>
-      </button>
-      <button class="nav-item" data-tool="telemetry" onclick="openTool('telemetry')">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg>
-        <span>Логи и p50/p95</span>
-        <span class="nav-badge">LIVE</span>
-      </button>
-      <button class="nav-item" data-tool="rotation" onclick="openTool('rotation')">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
-        <span>Ротация и Правила</span>
-        <span class="nav-badge">7x</span>
-      </button>
       <button class="nav-item" data-tool="configs" onclick="openTool('configs')">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></svg>
         <span>Конфиги IDE &amp; MCP</span>
         <span class="nav-badge">12</span>
-      </button>
-      <button class="nav-item" data-view="lab" onclick="switchView('lab')">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3"/></svg>
-        <span data-i18n="nav_lab">Вся Лаборатория</span>
-        <span class="nav-badge">17</span>
       </button>
       <button class="nav-item" data-view="settings" onclick="switchView('settings')">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 17l6-6-6-6M12 19h8"/></svg>
@@ -915,30 +915,57 @@ table.tbl tr:hover td{background:var(--surface-hover)}
         </div>
       </section>
 
-      <!-- VIEW 5B: POWER TOOLS LAB (17 Ultimate OSS Gateway Tools) -->
+      <!-- VIEW 5B: POWER TOOLS STUDIO (25 Built-In Production Gateway Tools) -->
       <section class="view" id="view-lab">
-        <div class="subtabs">
-          <button class="subtab active" data-lab="playground" onclick="switchLab('playground')" data-i18n="lab_play">Playground</button>
-          <button class="subtab" data-lab="authprobe" onclick="switchLab('authprobe')">Чекер оригинала</button>
-          <button class="subtab" data-lab="arena" onclick="switchLab('arena')">Арена моделей</button>
-          <button class="subtab" data-lab="translator" onclick="switchLab('translator')">Транслятор API</button>
-          <button class="subtab" data-lab="guardrails" onclick="switchLab('guardrails')">Guardrails / PII</button>
-          <button class="subtab" data-lab="promptpolicy" onclick="switchLab('promptpolicy')">Промпт и Thinking</button>
-          <button class="subtab" data-lab="telemetry" onclick="switchLab('telemetry')">Логи и p50/p95</button>
-          <button class="subtab" data-lab="inspector" onclick="switchLab('inspector')">Инспектор и Replay</button>
-          <button class="subtab" data-lab="rotation" onclick="switchLab('rotation')">Ротация и Правила</button>
-          <button class="subtab" data-lab="configs" onclick="switchLab('configs')">Конфиги IDE & MCP</button>
-          <button class="subtab" data-lab="benchmark" onclick="switchLab('benchmark')" data-i18n="lab_bench">Бенчмарк</button>
-          <button class="subtab" data-lab="quotas" onclick="switchLab('quotas')" data-i18n="lab_quotas">Квоты и Кэш</button>
-          <button class="subtab" data-lab="prompts" onclick="switchLab('prompts')" data-i18n="lab_prompts">Промпты</button>
-          <button class="subtab" data-lab="tokenlab" onclick="switchLab('tokenlab')">RTK Token & Cost</button>
-          <button class="subtab" data-lab="prober" onclick="switchLab('prober')">Endpoint Prober</button>
-          <button class="subtab" data-lab="webhooks" onclick="switchLab('webhooks')" data-i18n="lab_hooks">Вебхуки / Metrics</button>
-          <button class="subtab" data-lab="prod" onclick="switchLab('prod')">Прод и Health</button>
+        <div class="subtabs" style="gap:6px">
+          <button class="subtab active" data-lab="hub" onclick="switchLab('hub')" style="font-weight:700">Все 25 инструментов</button>
+          <button class="subtab" data-lab="authprobe" onclick="switchLab('authprobe')">Чекер 6L</button>
+          <button class="subtab" data-lab="bulkkeys" onclick="switchLab('bulkkeys')">Ключи 30x</button>
+          <button class="subtab" data-lab="arena" onclick="switchLab('arena')">Арена $0</button>
+          <button class="subtab" data-lab="eval" onclick="switchLab('eval')">Eval QA</button>
+          <button class="subtab" data-lab="tokencalc" onclick="switchLab('tokencalc')">Токены и $</button>
+          <button class="subtab" data-lab="jsonschema" onclick="switchLab('jsonschema')">JSON Schema</button>
+          <button class="subtab" data-lab="toollab" onclick="switchLab('toollab')">Tool-Calls</button>
+          <button class="subtab" data-lab="embeddings" onclick="switchLab('embeddings')">RAG Cosine</button>
+          <button class="subtab" data-lab="loadtest" onclick="switchLab('loadtest')">Стресс RPM</button>
+          <button class="subtab" data-lab="promptdiff" onclick="switchLab('promptdiff')">A/B Diff</button>
+          <button class="subtab" data-lab="translator" onclick="switchLab('translator')">Транслятор 4x</button>
+          <button class="subtab" data-lab="guardrails" onclick="switchLab('guardrails')">Guardrails PII</button>
+          <button class="subtab" data-lab="promptpolicy" onclick="switchLab('promptpolicy')">Промпт/Thinking</button>
+          <button class="subtab" data-lab="telemetry" onclick="switchLab('telemetry')">Логи p50/p95</button>
+          <button class="subtab" data-lab="inspector" onclick="switchLab('inspector')">Инспектор</button>
+          <button class="subtab" data-lab="rotation" onclick="switchLab('rotation')">Ротация 7x</button>
+          <button class="subtab" data-lab="configs" onclick="switchLab('configs')">12 IDE &amp; MCP</button>
+          <button class="subtab" data-lab="playground" onclick="switchLab('playground')">Playground</button>
+          <button class="subtab" data-lab="benchmark" onclick="switchLab('benchmark')">Бенчмарк</button>
+          <button class="subtab" data-lab="quotas" onclick="switchLab('quotas')">Квоты и Кэш</button>
+          <button class="subtab" data-lab="prompts" onclick="switchLab('prompts')">Промпты</button>
+          <button class="subtab" data-lab="tokenlab" onclick="switchLab('tokenlab')">RTK Lab</button>
+          <button class="subtab" data-lab="prober" onclick="switchLab('prober')">Prober</button>
+          <button class="subtab" data-lab="webhooks" onclick="switchLab('webhooks')">Вебхуки</button>
+          <button class="subtab" data-lab="prod" onclick="switchLab('prod')">Прод</button>
+        </div>
+
+        <!-- LAB 0: 25-TOOL CONTROL CENTER HUB -->
+        <div id="lab-hub" class="lab-pane">
+          <div class="toolbar" style="margin-bottom:14px">
+            <div class="search-box">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+              <input class="input" id="hubSearch" placeholder="Найти любой из 25 инструментов (чекер, ключи, json, rag, rpm, diff, mcp)…" oninput="renderToolsHub()">
+            </div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap" id="hubCats">
+              <button class="btn btn-sm btn-primary" data-hcat="all" onclick="setHubCat('all',this)">Все (25)</button>
+              <button class="btn btn-sm" data-hcat="verify" onclick="setHubCat('verify',this)">Проверка и Защита (6)</button>
+              <button class="btn btn-sm" data-hcat="test" onclick="setHubCat('test',this)">Тесты и Нагрузка (7)</button>
+              <button class="btn btn-sm" data-hcat="prompt" onclick="setHubCat('prompt',this)">Промпты, JSON и RAG (6)</button>
+              <button class="btn btn-sm" data-hcat="ops" onclick="setHubCat('ops',this)">Роутинг, IDE и Прод (6)</button>
+            </div>
+          </div>
+          <div class="tile-grid-3" id="toolsHubGrid"></div>
         </div>
 
         <!-- LAB 1: PLAYGROUND -->
-        <div id="lab-playground" class="lab-pane">
+        <div id="lab-playground" class="lab-pane" style="display:none">
           <div class="tile-grid-2">
             <div class="panel" style="margin:0">
               <div class="panel-head" style="margin-bottom:10px">
@@ -1607,6 +1634,252 @@ ERROR 2027-01-01 upstream 429 rate limit -> failover to kilo-ai-gateway (200 OK)
             </div>
           </div>
         </div>
+
+        <!-- LAB 18: EVAL MATRIX (MULTI-CASE LLM REGRESSION SUITE) -->
+        <div id="lab-eval" class="lab-pane" style="display:none">
+          <div class="panel" style="margin-bottom:14px">
+            <div class="panel-head" style="margin-bottom:10px">
+              <div>
+                <div class="panel-title">Eval-матрица моделей (QA / Regression Suite)</div>
+                <div class="panel-sub">Прогоняет набор тест-кейсов с проверками (expect / regex) параллельно по 2–3 моделям и считает точность %</div>
+              </div>
+              <button class="btn btn-primary" id="evRunBtn" onclick="runEvalMatrix()">Запустить Eval-матрицу</button>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px">
+              <input class="input mono" id="evTargets" value="free-ai-api/auto-coding, apisfreellm/free-ai" placeholder="Targets через запятую (до 3)">
+              <div style="font-size:12px;color:var(--text-3);display:flex;align-items:center">Кейсы в формате JSON: name, prompt, expect (подстрока или /regex)</div>
+            </div>
+            <textarea class="textarea mono" id="evCases" style="min-height:110px;font-size:11.5px">[
+  {"name": "Math 17*19", "prompt": "Return ONLY the integer result of 17 * 19.", "expect": "323"},
+  {"name": "Strict JSON", "prompt": "Return ONLY raw JSON: {\"ok\": true, \"code\": 200}", "expect": "200"},
+  {"name": "Python Reverse", "prompt": "Write a 1-line Python expression to reverse string s.", "expect": "[::-1]"}
+]</textarea>
+          </div>
+          <div id="evOut" class="panel" style="margin:0"><div style="color:var(--text-3);text-align:center;padding:16px">Нажмите «Запустить Eval-матрицу» — проверим все кейсы за $0</div></div>
+        </div>
+
+        <!-- LAB 19: TOKENIZER, CONTEXT WINDOW & COST CALCULATOR -->
+        <div id="lab-tokencalc" class="lab-pane" style="display:none">
+          <div class="tile-grid-2">
+            <div class="panel" style="margin:0">
+              <div class="panel-head" style="margin-bottom:10px">
+                <div>
+                  <div class="panel-title">Токенизатор, Контекст и Расчёт цен</div>
+                  <div class="panel-sub">Точный расчёт токенов (RU/EN/код), % окна контекста, экономия RTK и чек за месяц по 10 флагманам</div>
+                </div>
+                <button class="btn btn-primary" onclick="runTokenCalc()">Посчитать</button>
+              </div>
+              <textarea class="textarea mono" id="tcText" style="min-height:185px;font-size:11.5px" oninput="runTokenCalc()">def route_request(provider, model, prompt):
+    # iishkoRouter v3.6 token & cost lab
+    headers = {"Authorization": "Bearer iishko-local"}
+    return {"provider": provider, "model": model, "tokens": len(prompt) // 4}
+
+Напиши архитектуру отказоустойчивого AI-шлюза с circuit breaker, кэшем ответов и автоматической ротацией ключей.</textarea>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px">
+                <div class="field"><label>Запросов в день</label><input class="input mono" id="tcCpd" type="number" value="200" oninput="runTokenCalc()"></div>
+                <div class="field"><label>Ожидаемый ответ (токенов)</label><input class="input mono" id="tcOut" type="number" value="800" oninput="runTokenCalc()"></div>
+              </div>
+              <div class="kpi-strip" style="grid-template-columns:repeat(3,minmax(0,1fr));margin:10px 0 0">
+                <div class="kpi-card"><div class="kpi-k">Токенов</div><div class="kpi-v mono" id="tcBase">0</div></div>
+                <div class="kpi-card"><div class="kpi-k">После RTK</div><div class="kpi-v c-ok mono" id="tcComp">0</div></div>
+                <div class="kpi-card"><div class="kpi-k">Экономия RTK</div><div class="kpi-v c-blue mono" id="tcSave">0%</div></div>
+              </div>
+            </div>
+            <div class="panel" style="margin:0">
+              <div class="panel-head" style="margin-bottom:8px">
+                <div><div class="panel-title">Сравнение стоимости по 10 флагманам 2027</div><div class="panel-sub">Официальный биллинг vs $0 через iishkoRouter</div></div>
+              </div>
+              <div class="tbl-wrap" style="max-height:480px;overflow-y:auto">
+                <table class="tbl" style="font-size:12px"><thead><tr><th>Модель</th><th>Токены</th><th>Контекст</th><th>Официально/мес</th><th>Роутер</th></tr></thead><tbody id="tcTableBody"></tbody></table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- LAB 20: BULK API KEY & QUOTA CHECKER (30x CONCURRENT) -->
+        <div id="lab-bulkkeys" class="lab-pane" style="display:none">
+          <div class="tile-grid-2">
+            <div class="panel" style="margin:0">
+              <div class="panel-head" style="margin-bottom:10px">
+                <div>
+                  <div class="panel-title">Массовый чекер API-ключей и квот (до 30 шт)</div>
+                  <div class="panel-sub">Параллельно проверяет OpenRouter, Groq, NVIDIA NIM, Gemini, OpenAI, Anthropic, Together, Fireworks, Cerebras и любые URL | key</div>
+                </div>
+              </div>
+              <textarea class="textarea mono" id="bkInput" style="min-height:190px;font-size:11.5px" placeholder="sk-or-v1-...
+gsk_...
+nvapi-...
+AIza...
+https://api.free.ai/v1 | keyless">https://api.free.ai/v1 | keyless
+https://api.kilo.ai/api/gateway | keyless</textarea>
+              <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">
+                <button class="btn btn-primary" id="bkCheckBtn" onclick="runBulkKeyCheck(false)">Проверить все ключи</button>
+                <button class="btn" onclick="runBulkKeyCheck(true)">Проверить + Импорт живых в роутер</button>
+              </div>
+            </div>
+            <div class="panel" style="margin:0">
+              <div class="panel-head" style="margin-bottom:10px">
+                <div><div class="panel-title">Результаты проверки ключей</div><div class="panel-sub" id="bkSub">Автоопределение провайдера, HTTP-статус, модели и баланс</div></div>
+              </div>
+              <div class="tbl-wrap" style="max-height:300px;overflow-y:auto">
+                <table class="tbl"><thead><tr><th>Провайдер</th><th>Ключ</th><th>Статус</th><th>Пинг</th><th>Квота / Детали</th></tr></thead><tbody id="bkBody"><tr><td colspan="5" style="color:var(--text-3)">Вставьте ключи слева и нажмите «Проверить»</td></tr></tbody></table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- LAB 21: STRUCTURED JSON SCHEMA TESTER & AUTO-REPAIR -->
+        <div id="lab-jsonschema" class="lab-pane" style="display:none">
+          <div class="tile-grid-2">
+            <div class="panel" style="margin:0">
+              <div class="panel-head" style="margin-bottom:10px">
+                <div>
+                  <div class="panel-title">JSON Schema Tester &amp; Auto-Repair</div>
+                  <div class="panel-sub">Проверяет соблюдение JSON Schema живой моделью, сам снимает markdown-обёртку и чинит запятые</div>
+                </div>
+                <button class="btn btn-primary" id="jsRunBtn" onclick="runJsonSchemaLab()">Тест модели</button>
+              </div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px">
+                <input class="input mono" id="jsTarget" value="free-ai-api/auto-coding" placeholder="provider/model">
+                <input class="input" id="jsPrompt" value="Return a JSON profile for a senior Rust developer named Alex, age 29, with 3 skills.">
+              </div>
+              <div class="field">
+                <label>JSON Schema</label>
+                <textarea class="textarea mono" id="jsSchema" style="min-height:165px;font-size:11.5px">{
+  "type": "object",
+  "required": ["name", "age", "skills"],
+  "properties": {
+    "name": {"type": "string"},
+    "age": {"type": "integer"},
+    "skills": {"type": "array"}
+  }
+}</textarea>
+              </div>
+            </div>
+            <div class="panel" style="margin:0">
+              <div class="panel-head" style="margin-bottom:10px">
+                <div><div class="panel-title">Результат валидации схемы</div><div class="panel-sub" id="jsSub">Готов к проверке</div></div>
+                <span class="pill-mini" id="jsBadge">—</span>
+              </div>
+              <div id="jsViolations" style="margin-bottom:8px"></div>
+              <div class="codebox" id="jsOut" style="min-height:210px;max-height:300px;overflow-y:auto;white-space:pre-wrap;font-size:11.5px">// Распарсенный JSON появится здесь…</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- LAB 22: EMBEDDINGS & COSINE SIMILARITY RAG DEBUGGER -->
+        <div id="lab-embeddings" class="lab-pane" style="display:none">
+          <div class="tile-grid-2">
+            <div class="panel" style="margin:0">
+              <div class="panel-head" style="margin-bottom:10px">
+                <div>
+                  <div class="panel-title">Embeddings &amp; RAG Cosine Debugger ($0)</div>
+                  <div class="panel-sub">Считает косинусное сходство запроса против чанков базы знаний для отладки RAG-поиска без платных ключей</div>
+                </div>
+                <button class="btn btn-primary" onclick="runEmbeddingsLab()">Ранжировать</button>
+              </div>
+              <div class="field">
+                <label>Поисковый запрос (Query)</label>
+                <input class="input" id="embQuery" value="Как защитить AI-шлюз от HTTP 429 и подмены моделей?">
+              </div>
+              <div class="field" style="margin-top:8px">
+                <label>Чанки / документы (по 1 на строку)</label>
+                <textarea class="textarea" id="embDocs" style="min-height:175px">Автоматическая ротация ключей, circuit breaker и автодобой на keyless-пул спасают шлюз от ошибок HTTP 429.
+6-слойный чекер оригинальности выявляет подмену моделей и скрытый system-prompt у недобросовестных реселлеров.
+Установка Docker Compose и настройка локальной Ollama на видеокарте NVIDIA RTX 4090.
+Генерация картинок через FLUX и удаление фона без привязки банковской карты.</textarea>
+              </div>
+            </div>
+            <div class="panel" style="margin:0">
+              <div class="panel-head" style="margin-bottom:10px">
+                <div><div class="panel-title">Рейтинг Cosine Similarity (0.000–1.000)</div><div class="panel-sub" id="embSub">Топ релевантных чанков</div></div>
+              </div>
+              <div id="embOut" style="display:flex;flex-direction:column;gap:8px"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- LAB 23: FUNCTION / TOOL-CALLING LAB -->
+        <div id="lab-toollab" class="lab-pane" style="display:none">
+          <div class="tile-grid-2">
+            <div class="panel" style="margin:0">
+              <div class="panel-head" style="margin-bottom:10px">
+                <div>
+                  <div class="panel-title">Tool-Calling / Function Calling Lab</div>
+                  <div class="panel-sub">Проверяет, поддерживает ли бесплатная модель нативные OpenAI tool_calls (критично для Claude Code / Cursor)</div>
+                </div>
+                <button class="btn btn-primary" id="tlRunBtn" onclick="runToolCallingLab()">Тест Tool-Calls</button>
+              </div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px">
+                <input class="input mono" id="tlTarget" value="free-ai-api/auto-coding">
+                <input class="input" id="tlPrompt" value="Check the current weather in Kyiv in Celsius.">
+              </div>
+              <textarea class="textarea mono" id="tlTools" style="min-height:170px;font-size:11.5px">[
+  {
+    "type": "function",
+    "function": {
+      "name": "get_weather",
+      "description": "Get live weather for a city",
+      "parameters": {"type": "object", "properties": {"city": {"type": "string"}, "unit": {"type": "string", "enum": ["celsius", "fahrenheit"]}}, "required": ["city"]}
+    }
+  }
+]</textarea>
+            </div>
+            <div class="panel" style="margin:0">
+              <div class="panel-head" style="margin-bottom:10px">
+                <div><div class="panel-title">Ответ функции (tool_calls)</div><div class="panel-sub" id="tlSub">finish_reason и распарсенные аргументы</div></div>
+                <span class="pill-mini" id="tlBadge">—</span>
+              </div>
+              <div class="codebox" id="tlOut" style="min-height:220px;max-height:300px;overflow-y:auto;white-space:pre-wrap;font-size:11.5px">// Нажмите «Тест Tool-Calls» для проверки…</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- LAB 24: CONCURRENCY & RATE-LIMIT STRESS TESTER -->
+        <div id="lab-loadtest" class="lab-pane" style="display:none">
+          <div class="panel" style="margin-bottom:14px">
+            <div class="panel-head" style="margin-bottom:10px">
+              <div>
+                <div class="panel-title">Стресс-тест RPM и порога HTTP 429</div>
+                <div class="panel-sub">Шлёт N параллельных запросов в шлюз/комбо, замеряет реальный req/s, min/p50/p95/max и ловит лимиты 429</div>
+              </div>
+              <button class="btn btn-primary" id="ltRunBtn" onclick="runLoadTest()">Запустить стресс-тест</button>
+            </div>
+            <div style="display:grid;grid-template-columns:2fr 1fr 2fr;gap:8px">
+              <input class="input mono" id="ltTarget" value="auto/keyless" placeholder="auto/keyless или provider/model">
+              <select class="select" id="ltConc" style="height:36px;border-radius:var(--r-md)">
+                <option value="3">3 параллельно</option>
+                <option value="4" selected>4 параллельно</option>
+                <option value="6">6 параллельно</option>
+                <option value="8">8 параллельно</option>
+              </select>
+              <input class="input" id="ltPrompt" value="Reply with OK">
+            </div>
+          </div>
+          <div id="ltOut" class="panel" style="margin:0"><div style="color:var(--text-3);text-align:center;padding:16px">Нажмите «Запустить стресс-тест» — замерим реальный throughput и 429</div></div>
+        </div>
+
+        <!-- LAB 25: PROMPT A/B DIFF LAB -->
+        <div id="lab-promptdiff" class="lab-pane" style="display:none">
+          <div class="panel" style="margin-bottom:14px">
+            <div class="panel-head" style="margin-bottom:10px">
+              <div>
+                <div class="panel-title">Prompt A/B Diff Lab (сравнение системных промптов)</div>
+                <div class="panel-sub">Запускает Prompt A и Prompt B на одной модели параллельно и строит unified diff + % совпадения</div>
+              </div>
+              <button class="btn btn-primary" id="pdRunBtn" onclick="runPromptDiff()">Сравнить A vs B</button>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 2fr;gap:8px;margin-bottom:8px">
+              <input class="input mono" id="pdTarget" value="free-ai-api/auto-coding">
+              <input class="input" id="pdUser" value="Объясни, зачем AI-шлюзу нужен circuit breaker при работе с бесплатными API.">
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+              <textarea class="textarea" id="pdSysA" style="min-height:66px">Объясни подробно и понятно в 3 предложениях.</textarea>
+              <textarea class="textarea" id="pdSysB" style="min-height:66px">Ответь как жёсткий Staff Engineer: 3 коротких пункта, максимум 8 слов в каждом.</textarea>
+            </div>
+          </div>
+          <div id="pdOut" class="panel" style="margin:0"><div style="color:var(--text-3);text-align:center;padding:16px">Нажмите «Сравнить A vs B» для параллельного прогона</div></div>
+        </div>
       </section>
 
       <!-- VIEW 6: CLI TOOLS, TOKEN SAVER & ACL -->
@@ -2017,7 +2290,7 @@ const I18N = {
     v_pack:['Пак для работы','Сборка бесплатного стека под Claude Opus 5.6, GPT-6.3 Astra, Gemini 4 и DeepSeek V4.1'],
     v_uncensored:['Модели без цензуры','Прямой пул auto/uncensored: Venice 1.2, DeepSeek V4.1 Raw, GLM-5.4 Heretic, Hermes 4 405B'],
     v_routing:['Комбо, Smart Routing и Swarm','9 каскадов с бюджетами, 5-стадийный Swarm, мониторинг здоровья и A/B-тест'],
-    v_lab:['Инструменты и Лаборатория (17)','Чекер оригинала 6L, Арена $0, Транслятор 4x, Guardrails PII, Промпт/Thinking, Логи p50/p95, Ротация и 12 IDE'],
+    v_lab:['Инструменты и Studio (25)','Чекер 6L, Ключи 30x, Арена $0, Eval QA, Токены/$, JSON Schema, Tool-Calls, RAG Cosine, Стресс RPM, A/B Diff, Транслятор 4x и др.'],
     v_settings:['CLI, Token Saver и ACL','Подключение Claude Code / Codex / OpenCode в 1 клик, RTK, туннель и MCP']
   },
   en: {
@@ -2247,6 +2520,9 @@ function switchLab(tab){
   if(tab==='guardrails')loadGuardrails();
   if(tab==='inspector')loadInspector();
   if(tab==='configs')loadConfigSnippets();
+  if(tab==='hub')renderToolsHub();
+  if(tab==='tokencalc')runTokenCalc();
+  if(tab==='embeddings')runEmbeddingsLab();
   if(tab==='translator')runProtocolTranslate();
   if(tab==='promptpolicy')loadPromptPolicy();
   if(tab==='telemetry')loadTelemetryConsole();
@@ -3542,6 +3818,202 @@ async function loadTelemetryConsole(){
     const prs=d.providers||[];
     tb.innerHTML=prs.length?prs.map(p=>`<tr><td class="td-strong">${esc(p.provider)}</td><td class="mono">${p.calls}</td><td class="mono" style="color:${p.success_rate>=90?'var(--ok)':'var(--warn)'}">${p.success_rate}%</td><td class="mono">${p.p50_ms}ms</td><td class="mono">${p.p95_ms}ms</td></tr>`).join(''):'<tr><td colspan="5" style="color:var(--text-3)">Пока нет вызовов</td></tr>';
   }catch(_){}
+}
+
+/* v3.6 PRO STUDIO: 25-TOOL HUB & 8 NEW POWER TOOLS */
+const TOOLS_REGISTRY=[
+  {id:'authprobe',cat:'verify',tag:'6L + FRAUD',name:'Чекер оригинальности API',desc:'6-слойный forensic-аудит моделей, Fraud A vs B (Opus vs Haiku) и карантин фейков'},
+  {id:'bulkkeys',cat:'verify',tag:'30x BULK',name:'Массовый чекер API-ключей',desc:'Параллельная проверка до 30 ключей (OpenRouter/Groq/NIM/Gemini/URL) + баланс и импорт'},
+  {id:'guardrails',cat:'verify',tag:'FIREWALL',name:'Guardrails & PII Firewall',desc:'Живая маскировка ключей, карт, email и блок prompt-injection прямо в engine.py'},
+  {id:'prober',cat:'verify',tag:'/MODELS',name:'Endpoint Prober (/models)',desc:'Проверка живых моделей, OpenAI/Anthropic совместимости и latency любого зеркала'},
+  {id:'toollab',cat:'verify',tag:'TOOLS',name:'Tool-Calling / Function Lab',desc:'Тестирует нативную поддержку tool_calls у бесплатных моделей (важно для Claude Code)'},
+  {id:'jsonschema',cat:'verify',tag:'SCHEMA',name:'JSON Schema & Auto-Repair',desc:'Проверка строгого JSON-вывода по схеме + автоснятие markdown-обёртки и запятых'},
+  {id:'arena',cat:'test',tag:'$0 BATTLE',name:'Арена моделей $0',desc:'Параллельный баттл 2–4 бесплатных шлюзов с FASTEST-бейджем, пингом и tok/s'},
+  {id:'eval',cat:'test',tag:'QA MATRIX',name:'Eval-матрица (Regression)',desc:'Прогон набора тест-кейсов с expect/regex проверками по 2–3 моделям и расчёт точности %'},
+  {id:'loadtest',cat:'test',tag:'RPM / 429',name:'Стресс-тест RPM и 429',desc:'N параллельных запросов в комбо/шлюз: реальный req/s, min/p50/p95/max и порог 429'},
+  {id:'promptdiff',cat:'test',tag:'A/B DIFF',name:'Prompt A/B Diff Lab',desc:'Параллельное сравнение System Prompt A vs B на одной модели + unified diff'},
+  {id:'benchmark',cat:'test',tag:'LATENCY',name:'Latency Arena Бенчмарк',desc:'Массовый замер отклика всех активных шлюзов с сортировкой по скорости'},
+  {id:'playground',cat:'test',tag:'CHAT',name:'Интерактивный Playground',desc:'Быстрый тест любого комбо или флагмана 2027 + экспорт готового cURL / Python'},
+  {id:'telemetry',cat:'test',tag:'p50/p95',name:'Живые Логи и p50/p95/p99',desc:'Консоль вызовов, процент ошибок, перцентили задержек и SLA по провайдерам'},
+  {id:'translator',cat:'prompt',tag:'4 FORMATS',name:'Транслятор протоколов (4x)',desc:'Живая конвертация JSON и tools: OpenAI ↔ Anthropic /messages ↔ Gemini ↔ Responses'},
+  {id:'tokencalc',cat:'prompt',tag:'$ VS $0',name:'Токенизатор, Контекст и Цены',desc:'Токены RU/EN/код, окно контекста, RTK-сжатие и чек по 10 флагманам vs $0'},
+  {id:'embeddings',cat:'prompt',tag:'RAG $0',name:'Embeddings & RAG Cosine Lab',desc:'Ранжирование чанков по косинусному сходству для отладки RAG-поиска без ключей'},
+  {id:'promptpolicy',cat:'prompt',tag:'THINKING',name:'Глобальный Промпт & Thinking',desc:'Единый System Prompt, язык ответа RU/EN и контроль reasoning-токенов на шлюзе'},
+  {id:'prompts',cat:'prompt',tag:'LIBRARY',name:'Библиотека промптов',desc:'Сохранение и быстрый запуск рабочих системных промптов и шаблонов'},
+  {id:'tokenlab',cat:'prompt',tag:'RTK 40%',name:'RTK Token Saver & Scrub Lab',desc:'Сжатие длинных логов/диффов и вырезание секретов перед отправкой в LLM'},
+  {id:'configs',cat:'ops',tag:'12 IDE',name:'12 Конфигов IDE + MCP Inspector',desc:'Готовые конфиги для Claude Code, Cursor, Cline, OpenCode, Codex, Aider, Zed, n8n и /mcp'},
+  {id:'rotation',cat:'ops',tag:'7 MODES',name:'Ротация, Правила и Фоллбеки',desc:'7 стратегий ротации, regex/tool-правила маршрутизации и симулятор цепочки фоллбеков'},
+  {id:'inspector',cat:'ops',tag:'REPLAY',name:'Request Inspector & 1-Click Replay',desc:'SQLite ring-буфер всех вызовов и перепрогон любого промпта на другой модели в 1 клик'},
+  {id:'quotas',cat:'ops',tag:'SQLITE',name:'Квоты, Бюджеты и Кэш',desc:'Дневные лимиты комбо, hit-rate локального кэша ответов и сброс кэша'},
+  {id:'webhooks',cat:'ops',tag:'PROM',name:'Вебхуки и Prometheus /metrics',desc:'Алерты в Telegram/Discord/Slack при 429/сбоях и экспорт метрик в Grafana'},
+  {id:'prod',cat:'ops',tag:'HEALTH',name:'Прод-диагностика и Health Sweep',desc:'Параллельный пинг шлюзов, статус SQLite WAL, RAM RSS, Docker и Blood 0.0.30'},
+];
+let _hubCat='all';
+function setHubCat(c,btn){
+  _hubCat=c;
+  document.querySelectorAll('#hubCats button').forEach(b=>{b.classList.toggle('btn-primary',b.dataset.hcat===c)});
+  renderToolsHub();
+}
+function renderToolsHub(){
+  const q=(document.getElementById('hubSearch')?.value||'').trim().toLowerCase();
+  const rows=TOOLS_REGISTRY.filter(t=>(_hubCat==='all'||t.cat===_hubCat)&&(!q||`${t.name} ${t.desc} ${t.tag} ${t.id}`.toLowerCase().includes(q)));
+  const el=document.getElementById('toolsHubGrid');
+  if(!el)return;
+  el.innerHTML=rows.map(t=>`
+    <div class="cat-card" style="cursor:pointer" onclick="openTool('${t.id}')">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+        <div class="td-strong">${esc(t.name)}</div>
+        <span class="pill-mini" style="color:var(--accent)">${esc(t.tag)}</span>
+      </div>
+      <div style="font-size:12px;color:var(--text-3);line-height:1.45">${esc(t.desc)}</div>
+      <div class="cat-foot" style="padding-top:6px">
+        <span class="mono" style="font-size:10.5px;color:var(--text-3)">#${esc(t.id)}</span>
+        <span style="font-size:11.5px;font-weight:600;color:var(--accent)">Открыть →</span>
+      </div>
+    </div>`).join('')||'<div style="color:var(--text-3);padding:20px">Инструменты не найдены</div>';
+}
+
+async function runTokenCalc(){
+  const text=document.getElementById('tcText')?.value||'';
+  const cpd=Number(document.getElementById('tcCpd')?.value)||200;
+  const out=Number(document.getElementById('tcOut')?.value)||800;
+  try{
+    const d=await api('/api/tools/token-calc',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text,calls_per_day:cpd,expected_output_tokens:out})});
+    document.getElementById('tcBase').textContent=d.base_tokens||0;
+    document.getElementById('tcComp').textContent=d.compacted_tokens||0;
+    document.getElementById('tcSave').textContent=(d.rtk_saved_pct||0)+'%';
+    document.getElementById('tcTableBody').innerHTML=(d.models||[]).map(m=>`<tr><td class="td-strong">${esc(m.model)}</td><td class="mono">${m.input_tokens}</td><td class="mono" style="color:var(--text-3)">${m.ctx_pct}%</td><td class="mono" style="color:var(--warn)">$${m.monthly_usd.toFixed(2)}</td><td class="mono" style="color:var(--ok);font-weight:700">$0.00</td></tr>`).join('');
+  }catch(_){}
+}
+
+async function runBulkKeyCheck(autoImport){
+  const raw=document.getElementById('bkInput')?.value||'';
+  const btn=document.getElementById('bkCheckBtn');
+  if(btn)btn.disabled=true;
+  document.getElementById('bkSub').textContent='Проверяем ключи параллельно…';
+  try{
+    const d=await api('/api/tools/bulk-key-check',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({keys_text:raw,auto_import:!!autoImport})});
+    document.getElementById('bkSub').textContent=`Проверено: ${d.checked||0} · Живых: ${d.alive||0} · Ошибок: ${d.dead||0}`+(d.imported?` · Импортировано: ${d.imported}`:'');
+    document.getElementById('bkBody').innerHTML=(d.results||[]).map(r=>`<tr><td class="td-strong">${esc(r.provider)}</td><td class="mono">${esc(r.key_masked)}</td><td><span class="sig-pill" style="background:${r.alive?'rgba(34,197,94,.16)':'rgba(239,68,68,.16)'};color:${r.alive?'var(--ok)':'var(--err)'}">${r.alive?'ALIVE 200':'ERR '+r.status}</span></td><td class="mono">${r.latency_ms}ms</td><td style="font-size:11.5px;color:var(--text-2)">${esc(r.quota)}</td></tr>`).join('');
+    if(d.imported)refreshAll();
+  }catch(e){document.getElementById('bkSub').textContent='Ошибка: '+e.message}
+  finally{if(btn)btn.disabled=false}
+}
+
+async function runEvalMatrix(){
+  const btn=document.getElementById('evRunBtn');
+  btn.disabled=true;
+  const out=document.getElementById('evOut');
+  out.innerHTML='<div style="color:var(--text-3);padding:16px">Прогоняем кейсы по моделям параллельно…</div>';
+  try{
+    const targets=(document.getElementById('evTargets')?.value||'').split(',').map(s=>s.trim()).filter(Boolean);
+    const cases=JSON.parse(document.getElementById('evCases')?.value||'[]');
+    const d=await api('/api/tools/eval-matrix',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({targets,cases})});
+    const sumHtml=`<div class="kpi-strip" style="grid-template-columns:repeat(${Math.max(1,(d.summary||[]).length)},minmax(0,1fr));margin-bottom:12px">`+(d.summary||[]).map(s=>`<div class="kpi-card"><div class="kpi-k">${esc(s.target)}</div><div class="kpi-v ${s.score_pct>=80?'c-ok':'c-warn'}">${s.score_pct}% (${s.passed}/${s.total})</div><div class="kpi-sub">avg ${s.avg_ms}ms</div></div>`).join('')+'</div>';
+    const rowsHtml=`<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Модель</th><th>Кейс</th><th>Статус</th><th>Пинг</th><th>Ответ</th></tr></thead><tbody>`+(d.cells||[]).map(c=>`<tr><td class="mono">${esc(c.target)}</td><td class="td-strong">${esc(c.case)}</td><td><span class="sig-pill" style="background:${c.passed?'rgba(34,197,94,.16)':'rgba(239,68,68,.16)'};color:${c.passed?'var(--ok)':'var(--err)'}">${c.passed?'PASS':'FAIL'}</span></td><td class="mono">${c.latency_ms}ms</td><td class="mono" style="font-size:11px;color:var(--text-2)">${esc((c.reply||'').slice(0,95))}</td></tr>`).join('')+'</tbody></table></div>';
+    out.innerHTML=sumHtml+rowsHtml;
+  }catch(e){out.innerHTML=`<div style="color:var(--err);padding:12px">Ошибка: ${esc(e.message)}</div>`}
+  finally{btn.disabled=false}
+}
+
+async function runJsonSchemaLab(){
+  const btn=document.getElementById('jsRunBtn');
+  btn.disabled=true;
+  document.getElementById('jsSub').textContent='Отправляем запрос со строгой JSON Schema…';
+  try{
+    const schema=JSON.parse(document.getElementById('jsSchema')?.value||'{}');
+    const target=document.getElementById('jsTarget')?.value||'free-ai-api/auto-coding';
+    const prompt=document.getElementById('jsPrompt')?.value||'';
+    const d=await api('/api/tools/json-schema',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({mode:'live',target,prompt,schema})});
+    const ok=!!(d.valid_json&&d.schema_valid);
+    document.getElementById('jsBadge').textContent=ok?(d.repaired?'VALID (AUTO-REPAIRED)':'STRICT VALID'):'SCHEMA FAIL';
+    document.getElementById('jsBadge').style.color=ok?'var(--ok)':'var(--err)';
+    document.getElementById('jsSub').textContent=`${target} · ${d.latency_ms||0}ms · repaired=${!!d.repaired}`;
+    document.getElementById('jsViolations').innerHTML=(d.violations||[]).map(v=>`<span class="sig-pill" style="background:rgba(239,68,68,.16);color:var(--err);margin-right:6px">${esc(v)}</span>`).join('');
+    document.getElementById('jsOut').textContent=d.parsed?JSON.stringify(d.parsed,null,2):(d.raw_output||d.error||'Нет ответа');
+  }catch(e){document.getElementById('jsOut').textContent='Ошибка: '+e.message}
+  finally{btn.disabled=false}
+}
+
+async function runEmbeddingsLab(){
+  const query=document.getElementById('embQuery')?.value||'';
+  const documents=document.getElementById('embDocs')?.value||'';
+  try{
+    const d=await api('/api/tools/embeddings-lab',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({query,documents})});
+    document.getElementById('embSub').textContent=`Движок: ${d.engine||'local'} · Чанков: ${(d.rankings||[]).length}`;
+    document.getElementById('embOut').innerHTML=(d.rankings||[]).map((r,i)=>`
+      <div style="padding:10px 12px;border-radius:10px;background:var(--surface-2);border:1px solid ${i===0?'var(--accent)':'var(--border)'}">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px">
+          <span class="mono" style="font-size:11.5px;font-weight:700;color:${i===0?'var(--accent)':'var(--text-2)'}">#${r.index} · Cosine ${r.score.toFixed(4)} (${r.pct}%)</span>
+          <span style="font-size:11px;color:var(--text-3)">${(r.overlap||[]).map(w=>'#'+esc(w)).join(' ')}</span>
+        </div>
+        <div style="height:5px;border-radius:99px;background:var(--border);overflow:hidden;margin-bottom:7px"><div style="height:100%;width:${Math.min(100,Math.max(4,r.pct*2))}%;background:var(--accent)"></div></div>
+        <div style="font-size:12px;color:var(--text)">${esc(r.text)}</div>
+      </div>`).join('');
+  }catch(_){}
+}
+
+async function runToolCallingLab(){
+  const btn=document.getElementById('tlRunBtn');
+  btn.disabled=true;
+  document.getElementById('tlSub').textContent='Проверяем нативные tool_calls…';
+  try{
+    const target=document.getElementById('tlTarget')?.value||'free-ai-api/auto-coding';
+    const prompt=document.getElementById('tlPrompt')?.value||'';
+    const tools=JSON.parse(document.getElementById('tlTools')?.value||'[]');
+    const d=await api('/api/tools/tool-lab',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({target,prompt,tools})});
+    document.getElementById('tlBadge').textContent=d.native_tool_calls?'NATIVE TOOL_CALLS OK':'NO TOOL CALL';
+    document.getElementById('tlBadge').style.color=d.native_tool_calls?'var(--ok)':'var(--warn)';
+    document.getElementById('tlSub').textContent=`${d.model_used||target} · finish_reason=${d.finish_reason||'—'} · ${d.latency_ms||0}ms`;
+    document.getElementById('tlOut').textContent=d.native_tool_calls?JSON.stringify(d.tool_calls,null,2):(d.text_reply||d.error||'Модель ответила текстом без вызова функции');
+  }catch(e){document.getElementById('tlOut').textContent='Ошибка: '+e.message}
+  finally{btn.disabled=false}
+}
+
+async function runLoadTest(){
+  const btn=document.getElementById('ltRunBtn');
+  btn.disabled=true;
+  const out=document.getElementById('ltOut');
+  out.innerHTML='<div style="color:var(--text-3);padding:16px">Шлём пачку параллельных запросов…</div>';
+  try{
+    const target=document.getElementById('ltTarget')?.value||'auto/keyless';
+    const concurrency=Number(document.getElementById('ltConc')?.value)||4;
+    const prompt=document.getElementById('ltPrompt')?.value||'Reply with OK';
+    const d=await api('/api/tools/load-test',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({target,concurrency,prompt})});
+    out.innerHTML=`
+      <div class="kpi-strip" style="grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:12px">
+        <div class="kpi-card"><div class="kpi-k">Успех / Всего</div><div class="kpi-v c-ok">${d.ok_count} / ${d.concurrency}</div></div>
+        <div class="kpi-card"><div class="kpi-k">Throughput</div><div class="kpi-v c-blue mono">${d.rps} req/s</div></div>
+        <div class="kpi-card"><div class="kpi-k">p50 / p95</div><div class="kpi-v mono">${d.p50_ms} / ${d.p95_ms}ms</div></div>
+        <div class="kpi-card"><div class="kpi-k">HTTP 429</div><div class="kpi-v ${d.rate_limited_429?'c-warn':'c-ok'} mono">${d.rate_limited_429}</div></div>
+      </div>
+      <div class="tbl-wrap"><table class="tbl"><thead><tr><th>#</th><th>HTTP</th><th>Провайдер</th><th>Задержка</th><th>Детали</th></tr></thead><tbody>${(d.hits||[]).map(h=>`<tr><td class="mono">#${h.idx}</td><td><span class="sig-pill" style="background:${h.ok?'rgba(34,197,94,.16)':'rgba(239,68,68,.16)'};color:${h.ok?'var(--ok)':'var(--err)'}">${h.status}</span></td><td class="td-strong">${esc(h.provider||'—')}</td><td class="mono">${h.latency_ms}ms</td><td style="font-size:11.5px;color:var(--text-3)">${esc(h.error||'200 OK')}</td></tr>`).join('')}</tbody></table></div>`;
+  }catch(e){out.innerHTML=`<div style="color:var(--err);padding:12px">Ошибка: ${esc(e.message)}</div>`}
+  finally{btn.disabled=false}
+}
+
+async function runPromptDiff(){
+  const btn=document.getElementById('pdRunBtn');
+  btn.disabled=true;
+  const out=document.getElementById('pdOut');
+  out.innerHTML='<div style="color:var(--text-3);padding:16px">Запускаем Prompt A и Prompt B параллельно…</div>';
+  try{
+    const target=document.getElementById('pdTarget')?.value||'free-ai-api/auto-coding';
+    const user_prompt=document.getElementById('pdUser')?.value||'';
+    const system_a=document.getElementById('pdSysA')?.value||'';
+    const system_b=document.getElementById('pdSysB')?.value||'';
+    const d=await api('/api/tools/prompt-diff',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({target,user_prompt,system_a,system_b})});
+    out.innerHTML=`
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;flex-wrap:wrap;gap:8px">
+        <span class="td-strong">Сравнение A vs B на <code>${esc(d.target)}</code></span>
+        <span class="pill-mini" style="color:var(--accent)">Сходство: ${d.similarity_pct}% · A: ${d.chars_a} зн. (${d.a.latency_ms}ms) · B: ${d.chars_b} зн. (${d.b.latency_ms}ms)</span>
+      </div>
+      <div class="tile-grid-2">
+        <div class="codebox" style="white-space:pre-wrap;font-size:11.5px;max-height:210px;overflow-y:auto"><b>PROMPT A (${d.a.latency_ms}ms):</b>\n${esc(d.a.text)}</div>
+        <div class="codebox" style="white-space:pre-wrap;font-size:11.5px;max-height:210px;overflow-y:auto"><b>PROMPT B (${d.b.latency_ms}ms):</b>\n${esc(d.b.text)}</div>
+      </div>`;
+  }catch(e){out.innerHTML=`<div style="color:var(--err);padding:12px">Ошибка: ${esc(e.message)}</div>`}
+  finally{btn.disabled=false}
 }
 
 /* BOOTSTRAP */
