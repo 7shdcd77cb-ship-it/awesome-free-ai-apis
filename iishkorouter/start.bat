@@ -1,11 +1,11 @@
 @echo off
 setlocal
-title iishkoRouter v3.8 - Self-Hosted $0 AI Gateway (@AlStack)
+title iishkoRouter v3.9 - Self-Hosted $0 AI Gateway (@AlStack)
 cd /d "%~dp0"
 
 echo.
 echo   ============================================================
-echo    iishkoRouter v3.8 - Self-Hosted $0 AI Gateway (@AlStack)
+echo    iishkoRouter v3.9 - Self-Hosted $0 AI Gateway (@AlStack)
 echo   ============================================================
 echo.
 

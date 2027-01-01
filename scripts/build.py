@@ -460,10 +460,10 @@ def build_readme_en(providers: list[dict[str, Any]], graveyard: list[dict[str, s
     return f"""<div align="center">
 
 <a href="https://7shdcd77cb-ship-it.github.io/awesome-free-ai-apis/">
-  <img alt="iishkoRouter v3.8 & Awesome Free AI APIs by иишко (@AlStack): {n_total:,} live truth-audited free APIs for 2027 flagship models" src="assets/iishkorouter-preview.gif" width="100%">
+  <img alt="iishkoRouter v3.9 & Awesome Free AI APIs by иишко (@AlStack): {n_total:,} live truth-audited free APIs for 2027 flagship models" src="assets/iishkorouter-preview.gif" width="100%">
 </a>
 
-<sub>▶ <a href="https://7shdcd77cb-ship-it.github.io/awesome-free-ai-apis/"><b>Live Website &amp; HD Demo</b></a> &nbsp;·&nbsp; <a href="https://t.me/iishkoai"><b>✨ @iishkoai (All Free in TG)</b></a> &nbsp;·&nbsp; <a href="iishkorouter/README.md"><b>⚡ iishkoRouter v3.8</b></a> &nbsp;·&nbsp; <a href="TOP-FOR-ABUZ.md"><b>🏆 Top for Abuz 2.0</b></a> &nbsp;·&nbsp; <a href="https://t.me/Iishkorouterbot"><b>🤖 @Iishkorouterbot</b></a></sub>
+<sub>▶ <a href="https://7shdcd77cb-ship-it.github.io/awesome-free-ai-apis/"><b>Live Website &amp; HD Demo</b></a> &nbsp;·&nbsp; <a href="https://t.me/iishkoai"><b>✨ @iishkoai (All Free in TG)</b></a> &nbsp;·&nbsp; <a href="iishkorouter/README.md"><b>⚡ iishkoRouter v3.9</b></a> &nbsp;·&nbsp; <a href="TOP-FOR-ABUZ.md"><b>🏆 Top for Abuz 2.0</b></a> &nbsp;·&nbsp; <a href="https://t.me/Iishkorouterbot"><b>🤖 @Iishkorouterbot</b></a></sub>
 
 <br/><br/>
 
@@ -471,7 +471,7 @@ def build_readme_en(providers: list[dict[str, Any]], graveyard: list[dict[str, s
 [![Verified Free](https://img.shields.io/badge/verified_free-{n_total:,}-09090B?style=flat-square&labelColor=18181B)](#-9-departments--full-directory)
 [![No Card](https://img.shields.io/badge/no_card-{n_nocard:,}-09090B?style=flat-square&labelColor=18181B)](providers/no-card.md)
 [![Keyless](https://img.shields.io/badge/keyless_$0-{n_keyless:,}-09090B?style=flat-square&labelColor=18181B)](providers/keyless.md)
-[![iishkoRouter v3.8](https://img.shields.io/badge/iishkoRouter-v3.8_1--Click_Studio_(16_IDEs_·_7L)-2563EB?style=flat-square&labelColor=09090B)](iishkorouter/README.md)
+[![iishkoRouter v3.9](https://img.shields.io/badge/iishkoRouter-v3.9_1--Click_Studio_(16_IDEs_·_7L)-2563EB?style=flat-square&labelColor=09090B)](iishkorouter/README.md)
 [![Photo & Media](https://img.shields.io/badge/photo_%26_media-{n_media:,}-09090B?style=flat-square&labelColor=18181B)](departments/04-multimodal-media/README.md)
 [![Parsing & SERP](https://img.shields.io/badge/parsing_%26_SERP-{n_parsing:,}-09090B?style=flat-square&labelColor=18181B)](departments/02-parsing-scraping-search/README.md)
 [![Claude Code](https://img.shields.io/badge/Claude_Code-{n_anth}-09090B?style=flat-square&labelColor=18181B)](providers/anthropic-compatible.md)
@@ -489,7 +489,7 @@ def build_readme_en(providers: list[dict[str, Any]], graveyard: list[dict[str, s
 <br/>
 
 **[✨ @iishkoai (Free Bot)](https://t.me/iishkoai)** &nbsp;·&nbsp;
-**[⚡ iishkoRouter v3.8 (16 Auto-Configs)](iishkorouter/README.md)** &nbsp;·&nbsp;
+**[⚡ iishkoRouter v3.9 (16 Auto-Configs)](iishkorouter/README.md)** &nbsp;·&nbsp;
 **[🏆 Top for Abuz 2.0](TOP-FOR-ABUZ.md)** &nbsp;·&nbsp;
 **[🔓 Uncensored Hub](guides/uncensored-free-models.md)** &nbsp;·&nbsp;
 **[🔌 MCP Server](mcp_server/README.md)** &nbsp;·&nbsp;
@@ -502,30 +502,30 @@ def build_readme_en(providers: list[dict[str, Any]], graveyard: list[dict[str, s
 
 ---
 
-## ⚡ v3.8 1-Click Studio: `iishkoRouter v3.8` (Glyph-Dark UI · 16 1-Click IDE Auto-Configs · 7-Layer Forensic Probe · 25 Tools) & `Blood 0.0.30`
+## ⚡ v3.9 1-Click Studio: `iishkoRouter v3.9` (Glyph-Dark UI · 16 1-Click IDE Auto-Configs · 7-Layer Forensic Probe · 25 Tools) & `Blood 0.0.30`
 
-The largest **brutally honest, dual-probed** open-source catalog of **`{n_total:,}` free AI, Photo/Video Gen, Parsing/SERP, AI Coworker, Uncensored, Sandbox, Dev & Grant APIs** (`{n_nocard:,}` no-card · `{n_keyless:,}` keyless `$0` · `{n_anth}` native Claude Code) — wired for **2027 frontier flagship models** (`Claude Opus 5.6`, `Sonnet 5.6`, `GPT-6.3 Astra`, `Gemini 4 Carbon`, `DeepSeek V4.1 Pro`, `Kimi K3.1 Pro`, `GLM-5.4`, `Grok 4.7`) via our production **`iishkoRouter` v3.8** (Python + Docker/systemd + Native **Blood 0.0.30**) OR instantly free with zero setup in **`@iishkoai`**.
+The largest **brutally honest, dual-probed** open-source catalog of **`{n_total:,}` free AI, Photo/Video Gen, Parsing/SERP, AI Coworker, Uncensored, Sandbox, Dev & Grant APIs** (`{n_nocard:,}` no-card · `{n_keyless:,}` keyless `$0` · `{n_anth}` native Claude Code) — wired for **2027 frontier flagship models** (`Claude Opus 5.6`, `Sonnet 5.6`, `GPT-6.3 Astra`, `Gemini 4 Carbon`, `DeepSeek V4.1 Pro`, `Kimi K3.1 Pro`, `GLM-5.4`, `Grok 4.7`) via our production **`iishkoRouter` v3.9** (Python + Docker/systemd + Native **Blood 0.0.30**) OR instantly free with zero setup in **`@iishkoai`**.
 
 | How you want to use it | Instant command / link |
 |---|---|
 | **✨ Zero Setup: Free Bot [`@iishkoai`](https://t.me/iishkoai)** | **[t.me/iishkoai](https://t.me/iishkoai)** — aggregates all these free API pools automatically inside Telegram: **Claude Opus 5.6, GPT-6.3 Astra, Gemini 4 Carbon, DeepSeek V4.1 Pro, Grok 4.7**, image generation & live web search for **$0** (no keys, no server) |
-| **⚡ 1-Click Studio Gateway (`iishkoRouter` v3.8)** | `docker compose -f iishkorouter/docker-compose.yml up -d` (or `iishkorouter start --open && iishkorouter setup --all`) — **Glyph-Dark Studio UI** (live routing canvas), **16-IDE/CLI 1-Click Auto-Config with `.iishko.bak` backups & rollback**, **7-Layer Forensic Authenticity Engine (OpenAI + Anthropic, wrapper bloat, BPE delta, native tools, closure 67)**, **25 built-in tools**, live `200 OK` keyless pool (`Kilo AI`, `Vireonix`, `FLM Stonechat`, `TensorNet`), **all `{n_total:,}` APIs** ([docs](iishkorouter/README.md)) |
+| **⚡ 1-Click Studio Gateway (`iishkoRouter` v3.9)** | `docker compose -f iishkorouter/docker-compose.yml up -d` (or `iishkorouter start --open && iishkorouter setup --all`) — **Glyph-Dark Studio UI** (live routing canvas), **16-IDE/CLI 1-Click Auto-Config with `.iishko.bak` backups & rollback**, **7-Layer Forensic Authenticity Engine (OpenAI + Anthropic, wrapper bloat, BPE delta, native tools, closure 67)**, **25 built-in tools**, live `200 OK` keyless pool (`Kilo AI`, `Vireonix`, `FLM Stonechat`, `TensorNet`), **all `{n_total:,}` APIs** ([docs](iishkorouter/README.md)) |
 | **🩸 Native Blood `0.0.30` Edition (`651 KB` ELF)** | **[`iishkorouter-blood/`](iishkorouter-blood/README.md)** — real compiled native Blood `0.0.30` gateway (`blood check`, 5/5 zero-socket `MemFs` tests, `blood build --release` → **651 KB** stripped binary serving `/`, `/health`, `/v1/models`, `/v1/chat/completions`, `/v1/messages`, `/api/catalog`, `/metrics`) |
 | **🏆 Top for Abuz 2.0 (S/A-Tier, Zero 403)** | **[`TOP-FOR-ABUZ.md`](TOP-FOR-ABUZ.md)** — ranked leaderboard across all categories using live `Abuz Score (0–100)` with 403/WAF/401 sites strictly excluded |
 | **🔓 Uncensored & Abliterated Models (`$0`)** | **[`guides/uncensored-free-models.md`](guides/uncensored-free-models.md)** + dedicated **Uncensored tab** (`auto/uncensored`: Venice 1.2, DeepSeek V4.1 Raw, GLM-5.4 Heretic, Dolphin Venice, Hermes 4 405B + Ollama) |
 | **🔌 Connect Any AI Agent via MCP** | `claude mcp add iishko-abuz -- python3 mcp_server/iishko_mcp.py` — stdio + HTTP MCP exposing `recommend_stack`, `build_starter_pack`, `find_abuz`, `live_validate_api`, & `list_hf_spaces` ([docs](mcp_server/README.md)) |
-| **🤖 24/7 Repo Helper Bot (`@Iishkorouterbot` v3.8)** | **[t.me/Iishkorouterbot](https://t.me/Iishkorouterbot)** — `/tools` hub, `/verify` 7-layer forensic probe (OpenAI + Anthropic), `/fraud` A vs B check, `/pack` 2027 flagship packs, `/arena` live `$0` battle, `/keyless` live ping monitor, `/config` 16 IDE auto-configs, `/curl` parser, `/match`, `/alerts` |
+| **🤖 24/7 Repo Helper Bot (`@Iishkorouterbot` v3.9)** | **[t.me/Iishkorouterbot](https://t.me/Iishkorouterbot)** — `/tools` hub, `/verify` 7-layer forensic probe (OpenAI + Anthropic), `/fraud` A vs B check, `/pack` 2027 flagship packs, `/arena` live `$0` battle, `/keyless` live ping monitor, `/config` 16 IDE auto-configs, `/curl` parser, `/match`, `/alerts` |
 | **🌐 Flagship Web Explorer & Model Index** | **[7shdcd77cb-ship-it.github.io/awesome-free-ai-apis](https://7shdcd77cb-ship-it.github.io/awesome-free-ai-apis/)** — search 4,491 APIs & 1,688 model endpoints with live RPM/RPD limits and Abuz Score |
 | **📦 Machine-Readable Data** | [`llms.txt`](llms.txt) &nbsp;·&nbsp; [`.mcp.json`](.mcp.json) &nbsp;·&nbsp; [`data/models_index.json`](data/models_index.json) &nbsp;·&nbsp; [`data/catalog.json`](data/catalog.json) &nbsp;·&nbsp; [`iishkorouter/presets.json`](iishkorouter/presets.json) |
 
 <details>
-<summary><b>🖥️ Preview: iishkoRouter v3.8 Glyph-Dark Studio Dashboard (16 1-Click Auto-Configs · 7L Forensic Probe · 25 Tools)</b></summary>
+<summary><b>🖥️ Preview: iishkoRouter v3.9 Glyph-Dark Studio Dashboard (16 1-Click Auto-Configs · 7L Forensic Probe · 25 Tools)</b></summary>
 
-<img alt="iishkoRouter v3.8 — 312 Providers & Live Routing Topology" src="assets/iishkorouter-dashboard.png" width="100%">
+<img alt="iishkoRouter v3.9 — 312 Providers & Live Routing Topology" src="assets/iishkorouter-dashboard.png" width="100%">
 <br/><br/>
-<img alt="iishkoRouter v3.8 — 16-IDE 1-Click Auto-Config Hub" src="docs/v35_configs.png" width="100%">
+<img alt="iishkoRouter v3.9 — 16-IDE 1-Click Auto-Config Hub" src="docs/v35_configs.png" width="100%">
 <br/><br/>
-<img alt="iishkoRouter v3.8 — 7-Layer Forensic Authenticity Checker" src="docs/v35_authprobe.png" width="100%">
+<img alt="iishkoRouter v3.9 — 7-Layer Forensic Authenticity Checker" src="docs/v35_authprobe.png" width="100%">
 
 </details>
 
@@ -721,7 +721,7 @@ def build_readme_ru(providers: list[dict[str, Any]], graveyard: list[dict[str, s
 [![Verified Free](https://img.shields.io/badge/живых_API-{n_total:,}-09090B?style=flat-square&labelColor=18181B)](#-9-отделов--полный-каталог)
 [![No Card](https://img.shields.io/badge/без_карты-{n_nocard:,}-09090B?style=flat-square&labelColor=18181B)](providers/no-card.md)
 [![Keyless](https://img.shields.io/badge/без_ключа_$0-{n_keyless:,}-09090B?style=flat-square&labelColor=18181B)](providers/keyless.md)
-[![iishkoRouter v3.8](https://img.shields.io/badge/iishkoRouter-v3.8_1--Click_Studio_(16_IDE_·_7L)-2563EB?style=flat-square&labelColor=09090B)](iishkorouter/README.md)
+[![iishkoRouter v3.9](https://img.shields.io/badge/iishkoRouter-v3.9_1--Click_Studio_(16_IDE_·_7L)-2563EB?style=flat-square&labelColor=09090B)](iishkorouter/README.md)
 [![Photo & Media](https://img.shields.io/badge/фото_и_медиа-{n_media:,}-09090B?style=flat-square&labelColor=18181B)](departments/04-multimodal-media/README.md)
 [![Parsing](https://img.shields.io/badge/парсинг_и_SERP-{n_parsing:,}-09090B?style=flat-square&labelColor=18181B)](departments/02-parsing-scraping-search/README.md)
 [![Claude Code](https://img.shields.io/badge/Claude_Code-{n_anth}-09090B?style=flat-square&labelColor=18181B)](providers/anthropic-compatible.md)
@@ -738,7 +738,7 @@ def build_readme_ru(providers: list[dict[str, Any]], graveyard: list[dict[str, s
 <br/>
 
 **[✨ @iishkoai (всё бесплатно)](https://t.me/iishkoai)** &nbsp;·&nbsp;
-**[⚡ iishkoRouter v3.8 (16 IDE в 1 клик)](iishkorouter/README.md)** &nbsp;·&nbsp;
+**[⚡ iishkoRouter v3.9 (16 IDE в 1 клик)](iishkorouter/README.md)** &nbsp;·&nbsp;
 **[🏆 Топ для абуза 2.0](TOP-FOR-ABUZ.md)** &nbsp;·&nbsp;
 **[🔓 Модели без цензуры](guides/uncensored-free-models.md)** &nbsp;·&nbsp;
 **[🔌 MCP-сервер](mcp_server/README.md)** &nbsp;·&nbsp;
@@ -751,30 +751,30 @@ def build_readme_ru(providers: list[dict[str, Any]], graveyard: list[dict[str, s
 
 ---
 
-## ⚡ Версия 3.8 1-Click Studio: `iishkoRouter v3.8` (Glyph-Dark UI · 5 протоколов SSE · Автоконфиг 16 IDE · Forensic Чекер 7L · 25 инструментов) и `Blood 0.0.30`
+## ⚡ Версия 3.9 1-Click Studio: `iishkoRouter v3.9` (Hedged Race · Live SSE Playground · 16 MCP-инструментов · 5 протоколов · 16 IDE · 25 инструментов) и `Blood 0.0.30`
 
-Самая большая **честно прогнанная вживую база бесплатных AI, фото/видео-генераторов, парсинга, AI-сотрудников, моделей без цензуры, песочниц, VPS/GPU и грантов** — **`{n_total:,}` сервисов** (`{n_nocard:,}` без карты · `{n_keyless:,}` keyless `$0` · `{n_anth}` под Claude Code). Настроена под **флагманские модели 2027** (`Claude Opus 5.6`, `Sonnet 5.6`, `GPT-6.3 Astra`, `Gemini 4 Carbon`, `DeepSeek V4.1 Pro`, `Kimi K3.1 Pro`, `GLM-5.4`, `Grok 4.7`) через продакшн-шлюз **`iishkoRouter` v3.8** (Python + Docker/systemd + нативный **Blood `0.0.30`**) — либо **бесплатно и без настройки в боте `@iishkoai`**.
+Самая большая **честно прогнанная вживую база бесплатных AI, фото/видео-генераторов, парсинга, AI-сотрудников, моделей без цензуры, песочниц, VPS/GPU и грантов** — **`{n_total:,}` сервисов** (`{n_nocard:,}` без карты · `{n_keyless:,}` keyless `$0` · `{n_anth}` под Claude Code). Настроена под **флагманские модели 2027** (`Claude Opus 5.6`, `Sonnet 5.6`, `GPT-6.3 Astra`, `Gemini 4 Carbon`, `DeepSeek V4.1 Pro`, `Kimi K3.1 Pro`, `GLM-5.4`, `Grok 4.7`) через продакшн-шлюз **`iishkoRouter` v3.9** (Python + Docker/systemd + нативный **Blood `0.0.30`**) — либо **бесплатно и без настройки в боте `@iishkoai`**.
 
 | Как пользоваться | Команда / ссылка |
 |---|---|
 | **✨ Без ключей и настройки: бот [`@iishkoai`](https://t.me/iishkoai)** | **[t.me/iishkoai](https://t.me/iishkoai)** — уже собрал все эти бесплатные сервисы в одном месте и раздаёт **Claude Opus 5.6, GPT-6.3 Astra, Gemini 4 Carbon, DeepSeek V4.1 Pro, Grok 4.7**, фото и веб-поиск **бесплатно в Telegram** |
-| **⚡ Флагманский шлюз (`iishkoRouter` v3.8)** | `docker compose -f iishkorouter/docker-compose.yml up -d` (или `iishkorouter start --open && iishkorouter setup --all`) — **Glyph-Dark Studio UI** (живая сетка маршрутизации), **автоконфиг 16 IDE и CLI в 1 клик с бэкапом `.iishko.bak` и откатом**, **7-слойный Forensic Чекер оригинала (OpenAI + Anthropic, wrapper bloat, BPE delta, tools, closure 67)**, **25 встроенных инструментов**, живой `200 OK` keyless-пул (`Kilo AI`, `Vireonix`, `FLM Stonechat`, `TensorNet`), **все `{n_total:,}` API** ([гайд](iishkorouter/README.md)) |
+| **⚡ Флагманский шлюз (`iishkoRouter` v3.9)** | `docker compose -f iishkorouter/docker-compose.yml up -d` (или `iishkorouter start --open && iishkorouter setup --all`) — **Glyph-Dark Studio UI** (живая сетка маршрутизации), **автоконфиг 16 IDE и CLI в 1 клик с бэкапом `.iishko.bak` и откатом**, **7-слойный Forensic Чекер оригинала (OpenAI + Anthropic, wrapper bloat, BPE delta, tools, closure 67)**, **25 встроенных инструментов**, живой `200 OK` keyless-пул (`Kilo AI`, `Vireonix`, `FLM Stonechat`, `TensorNet`), **все `{n_total:,}` API** ([гайд](iishkorouter/README.md)) |
 | **🩸 Нативная сборка на Blood `0.0.30` (`651 КБ` ELF)** | **[`iishkorouter-blood/`](iishkorouter-blood/README.md)** — реальный скомпилированный бинарник на языке Blood `0.0.30` (`blood check`, 5/5 тестов на `MemFs` без сокетов, `blood build --release` → **651 КБ** бинарник с `/`, `/health`, `/v1/models`, `/v1/chat/completions`, `/v1/messages`, `/api/catalog`, `/metrics`) |
 | **🏆 Топ для абуза 2.0 (S/A-тир без 403)** | **[`TOP-FOR-ABUZ.md`](TOP-FOR-ABUZ.md)** — плотный рейтинг лучших живых сервисов по оценке `Abuz Score (0–100)`, все `403`/WAF и `401` выкинуты из топа |
 | **🔓 Модели без цензуры (`$0` + локально)** | **[`guides/uncensored-free-models.md`](guides/uncensored-free-models.md)** + отдельная вкладка **Без цензуры** (`auto/uncensored`: Venice 1.2, DeepSeek V4.1 Raw, GLM-5.4 Heretic, Dolphin Venice, Hermes 4 405B + Ollama) |
 | **🔌 MCP-сервер для агентов (Claude Code / Cursor)** | `claude mcp add iishko-abuz -- python3 mcp_server/iishko_mcp.py` — агент сам подберёт `$0` стек (`recommend_stack`, `build_starter_pack`, `find_abuz`, `live_validate_api`, `list_hf_spaces`) ([гайд](mcp_server/README.md)) |
-| **🤖 Telegram-бот помощник (`@Iishkorouterbot` v3.8)** | **[t.me/Iishkorouterbot](https://t.me/Iishkorouterbot)** — `/tools` центр инструментов, `/verify` 7-слойный forensic-чекер (OpenAI + Anthropic), `/fraud` детектор подмен A vs B, `/pack` флагманские паки 2027, `/arena` живой баттл `$0`, `/keyless` живой пинг-монитор, `/config` 16 автоконфигов IDE, `/curl` парсер, `/match`, `/alerts` |
+| **🤖 Telegram-бот помощник (`@Iishkorouterbot` v3.9)** | **[t.me/Iishkorouterbot](https://t.me/Iishkorouterbot)** — `/tools` центр инструментов, `/verify` 7-слойный forensic-чекер (OpenAI + Anthropic), `/fraud` детектор подмен A vs B, `/pack` флагманские паки 2027, `/arena` живой баттл `$0`, `/keyless` живой пинг-монитор, `/config` 16 автоконфигов IDE, `/curl` парсер, `/match`, `/alerts` |
 | **🌐 Флагманский сайт, Инструменты и Поиск** | **[7shdcd77cb-ship-it.github.io/awesome-free-ai-apis/#tools](https://7shdcd77cb-ship-it.github.io/awesome-free-ai-apis/#tools)** — живые браузерные инструменты (конфиги IDE, cURL-парсер, Транслятор 4x, PII Firewall, Калькулятор экономии) + поиск по 4 491 API и 1 688 моделям |
 | **📦 Для ИИ-агентов** | [`llms.txt`](llms.txt) &nbsp;·&nbsp; [`.mcp.json`](.mcp.json) &nbsp;·&nbsp; [`data/models_index.json`](data/models_index.json) &nbsp;·&nbsp; [`data/catalog.json`](data/catalog.json) &nbsp;·&nbsp; [`iishkorouter/presets.json`](iishkorouter/presets.json) |
 
 <details>
-<summary><b>🖥️ Превью: Дашборд iishkoRouter v3.8 Glyph-Dark Studio (Автоконфиг 16 IDE · Forensic Чекер 7L · 25 инструментов)</b></summary>
+<summary><b>🖥️ Превью: Дашборд iishkoRouter v3.9 Glyph-Dark Studio (Автоконфиг 16 IDE · Forensic Чекер 7L · 25 инструментов)</b></summary>
 
-<img alt="iishkoRouter v3.8 — 312 провайдеров и живая сетка маршрутизации" src="assets/iishkorouter-dashboard.png" width="100%">
+<img alt="iishkoRouter v3.9 — 312 провайдеров и живая сетка маршрутизации" src="assets/iishkorouter-dashboard.png" width="100%">
 <br/><br/>
-<img alt="iishkoRouter v3.8 — Автоконфиг 16 IDE и CLI в 1 клик" src="docs/v35_configs.png" width="100%">
+<img alt="iishkoRouter v3.9 — Автоконфиг 16 IDE и CLI в 1 клик" src="docs/v35_configs.png" width="100%">
 <br/><br/>
-<img alt="iishkoRouter v3.8 — 7-слойный Forensic Чекер оригинальности" src="docs/v35_authprobe.png" width="100%">
+<img alt="iishkoRouter v3.9 — 7-слойный Forensic Чекер оригинальности" src="docs/v35_authprobe.png" width="100%">
 
 </details>
 
@@ -992,7 +992,12 @@ def main() -> None:
     CL_DIR.mkdir(parents=True, exist_ok=True)
     (CL_DIR / "graveyard.md").write_text(build_graveyard_md(graveyard, verified_at), encoding="utf-8")
     (ROOT / "CHANGELOG.md").write_text(
-        f"# Changelog\n\n## v3.8.0 — Full 5-Protocol Streaming, Visual Combo Builder, Live SSE & CI Test Suite — {verified_at}\n\n"
+        f"# Changelog\n\n## v3.9.0 — Hedged TTFT Race, Live SSE Playground, 16-Tool MCP, Auto-Webhooks & Power CLI — {verified_at}\n\n"
+        f"- **Hedged TTFT Race Strategy #8 (`auto/fastest`) & Real SSE Telemetry (`iishkorouter/engine.py`):** Fires top-2 ready gateways concurrently and returns the first `200 OK` response or SSE stream while canceling the slower sibling; tracks true streaming **TTFT (`X-Iishko-TTFT-Ms`)** and streamed token counts across telemetry and request logs.\n"
+        f"- **Live SSE Streaming Playground (`iishkorouter/dashboard.html`):** Token-by-token `ReadableStream` output with live TTFT/tok-s speedometer, collapsible Reasoning/Thinking trace drawer, multi-turn chat history, Stop (`AbortController`), and `race` strategy support in Combo Builder.\n"
+        f"- **16-Tool Built-In MCP Server (`iishkorouter/mcp_server.py`):** Added 5 live agent control tools (`forensic_verify_model`, `verify_keyless_pool`, `discover_provider_models`, `manage_combo`, `run_arena_compare`) alongside all 7 catalog discovery tools.\n"
+        f"- **Power Terminal CLI & Auto-Webhooks (`iishkorouter/cli.py`, `engine.py`):** Added `iishkorouter chat` (streaming terminal REPL), `iishkorouter bench`, `iishkorouter watch` (live SSE log tail), `iishkorouter sync export|import`, automatic circuit-open Discord/Slack/HTTP webhooks, and expanded CI suite to **16 offline tests**.\n\n"
+        f"## v3.8.0 — Full 5-Protocol Streaming, Visual Combo Builder, Live SSE & CI Test Suite — {verified_at}\n\n"
         f"- **Full 5-Protocol Streaming (`iishkorouter/translator.py`, `engine.py`, `server.py`):** Added true Codex CLI `/v1/responses` SSE streaming + `function_call` / `function_call_output` round-trips, Gemini `/v1beta/models/...:streamGenerateContent` SSE + `functionDeclarations`, and native Anthropic `/v1/messages` `thinking_delta` streaming for reasoning models.\n"
         f"- **Visual Combo Builder & Live Studio UX (`iishkorouter/dashboard.html`):** Added create/edit/reorder/delete Combo Builder modal (`POST/DELETE /api/combos`), live `/api/events` SSE telemetry updates, 1-click Live Keyless verifier ranking verified `200 OK` gateways first (`Kilo AI`, `Vireonix`, `FLM Stonechat`, `TensorNet`, `Pollinations`, `deRouter TEE`), Provider Modal `/models` discovery + `Forensic 7L ↗` shortcut + safe key preservation.\n"
         f"- **Local GPU & CLI Auto-Import + Fixed Docker Persistence + CI Tests:** Extended PC Auto-Import to detect `Ollama`, `LM Studio`, `vLLM`, `llama.cpp`, `gh auth token`, `~/.claude`, `~/.codex`, and `opencode`; fixed `docker-compose.yml` SQLite volume persistence (`IISHKO_DB_PATH`); added deterministic 11-test offline CI suite (`iishkorouter/test_router.py`).\n\n"

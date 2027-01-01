@@ -1,5 +1,12 @@
 # Changelog
 
+## v3.9.0 — Hedged TTFT Race, Live SSE Playground, 16-Tool MCP, Auto-Webhooks & Power CLI — 2027-01-01
+
+- **Hedged TTFT Race Strategy #8 (`auto/fastest`) & Real SSE Telemetry (`iishkorouter/engine.py`):** Fires top-2 ready gateways concurrently and returns the first `200 OK` response or SSE stream while canceling the slower sibling; tracks true streaming **TTFT (`X-Iishko-TTFT-Ms`)** and streamed token counts across telemetry and request logs.
+- **Live SSE Streaming Playground (`iishkorouter/dashboard.html`):** Token-by-token `ReadableStream` output with live TTFT/tok-s speedometer, collapsible Reasoning/Thinking trace drawer, multi-turn chat history, Stop (`AbortController`), and `race` strategy support in Combo Builder.
+- **16-Tool Built-In MCP Server (`iishkorouter/mcp_server.py`):** Added 5 live agent control tools (`forensic_verify_model`, `verify_keyless_pool`, `discover_provider_models`, `manage_combo`, `run_arena_compare`) alongside all 7 catalog discovery tools.
+- **Power Terminal CLI & Auto-Webhooks (`iishkorouter/cli.py`, `engine.py`):** Added `iishkorouter chat` (streaming terminal REPL), `iishkorouter bench`, `iishkorouter watch` (live SSE log tail), `iishkorouter sync export|import`, automatic circuit-open Discord/Slack/HTTP webhooks, and expanded CI suite to **16 offline tests**.
+
 ## v3.8.0 — Full 5-Protocol Streaming, Visual Combo Builder, Live SSE & CI Test Suite — 2027-01-01
 
 - **Full 5-Protocol Streaming (`iishkorouter/translator.py`, `engine.py`, `server.py`):** Added true Codex CLI `/v1/responses` SSE streaming + `function_call` / `function_call_output` round-trips, Gemini `/v1beta/models/...:streamGenerateContent` SSE + `functionDeclarations`, and native Anthropic `/v1/messages` `thinking_delta` streaming for reasoning models.

@@ -97,6 +97,7 @@ class IishkoRouterEngine:
         self.rr_cursor: dict[str, int] = {}
         self.req_timestamps: dict[str, list[float]] = {}
         self.sse_subscribers: list[asyncio.Queue[dict[str, Any]]] = []
+        self._webhook_cooldowns: dict[str, float] = {}
         self.started_at = time.time()
         self.client = httpx.AsyncClient(
             timeout=httpx.Timeout(90.0, connect=12.0),
@@ -390,6 +391,20 @@ class IishkoRouterEngine:
                     {"provider": "free-ai-api", "model": "auto-coding"},
                 ],
             }
+            base_combos["auto/fastest"] = {
+                "strategy": "race",
+                "description": "Hedged TTFT Race ($0): параллельно шлёт запрос в топ-2 живых шлюза и мгновенно отдаёт первый ответ, отменяя второй.",
+                "token_saver": True,
+                "terse": False,
+                "cache": True,
+                "members": [
+                    {"provider": "kilo-ai-gateway", "model": "kilo-auto/free"},
+                    {"provider": "vireonix", "model": "auto"},
+                    {"provider": "flm-stonechat", "model": "auto"},
+                    {"provider": "tensornet-app", "model": "auto"},
+                    {"provider": "groq", "model": "llama-3.3-70b-versatile"},
+                ],
+            }
             if "auto/abuz" not in base_combos:
                 top_abuz = sorted(
                     [p for p in self.providers.values() if p.get("api_base") and p.get("auth_mode") != "cookie"],
@@ -550,7 +565,7 @@ class IishkoRouterEngine:
         if not name:
             raise ValueError("Combo name required")
         strategy = config.get("strategy", "fallback")
-        if strategy not in ("fallback", "round-robin", "smart-routing", "abuz-rank", "cascade", "fusion", "swarm"):
+        if strategy not in ("fallback", "round-robin", "smart-routing", "abuz-rank", "cascade", "fusion", "swarm", "race"):
             raise ValueError(f"Unsupported strategy: {strategy}")
         clean = {
             "strategy": strategy,
@@ -642,6 +657,27 @@ class IishkoRouterEngine:
         self.req_timestamps[pid] = ts
         self._record_health_sample(pid, True, latency_ms, 200)
 
+    async def _dispatch_webhooks(self, event_type: str, summary: str, detail: dict[str, Any]) -> None:
+        hooks = self.cp.get_settings().get("webhooks") or []
+        if not isinstance(hooks, list) or not hooks:
+            return
+        payload = {
+            "event": event_type,
+            "service": "iishkoRouter",
+            "text": summary,
+            "content": summary,
+            "detail": detail,
+            "ts": int(time.time()),
+        }
+        for h in hooks[:10]:
+            url = str((h or {}).get("url") or "").strip()
+            if not url.startswith(("http://", "https://")):
+                continue
+            try:
+                await self.client.post(url, json=payload, timeout=5.0)
+            except Exception:
+                pass
+
     def _record_failure(self, pid: str, slot: KeySlot | None, status: int, err: str, latency_ms: int = 0) -> None:
         now = time.time()
         if slot:
@@ -651,6 +687,7 @@ class IishkoRouterEngine:
             elif status in (401, 402, 403):
                 slot.cooldown_until = now + 300
         br = self.breakers.setdefault(pid, BreakerState())
+        prev_state = br.state
         br.failures += 1
         br.last_error = f"HTTP {status}: {err[:160]}"
         pool = self.key_pools.get(pid) or []
@@ -658,6 +695,20 @@ class IishkoRouterEngine:
         if all_cool or br.failures >= 3 or (status in (401, 402) and len(pool) <= 1):
             br.state = "OPEN"
             br.open_until = now + (120 if status in (401, 402) else 45)
+            if prev_state != "OPEN" and now - self._webhook_cooldowns.get(pid, 0.0) >= 60.0:
+                self._webhook_cooldowns[pid] = now
+                self._emit_event({"type": "circuit_open", "ts": now, "provider_id": pid, "status": status, "error": err[:140]})
+                try:
+                    loop = asyncio.get_running_loop()
+                    loop.create_task(
+                        self._dispatch_webhooks(
+                            "circuit_open",
+                            f"[iishkoRouter] Circuit OPEN for {pid} (HTTP {status}): {err[:120]}",
+                            {"provider_id": pid, "status": status, "error": err[:160]},
+                        )
+                    )
+                except RuntimeError:
+                    pass
         self._record_health_sample(pid, False, latency_ms, status)
 
     def get_health_monitor(self) -> dict[str, Any]:
@@ -1433,6 +1484,73 @@ class IishkoRouterEngine:
         if max_out_cap > 0 and (not oai_req.get("max_tokens") or int(oai_req["max_tokens"]) > max_out_cap):
             oai_req["max_tokens"] = max_out_cap
 
+        est_prompt_tok = estimate_tokens(json.dumps(compacted_msgs, ensure_ascii=False))
+        last_user_preview = next((str(m.get("content", "")) for m in reversed(raw_messages) if m.get("role") == "user"), "")
+        smart_meta = self._last_smart_meta
+
+        def _make_tracked_stream(
+            line_iter: AsyncIterator[str],
+            *,
+            pid: str,
+            mid: str,
+            ttft_ms: int,
+            dec_note: str,
+        ) -> tuple[AsyncIterator[bytes], dict[str, str]]:
+            async def _byte_stream() -> AsyncIterator[bytes]:
+                out_parts: list[str] = []
+                in_tok = est_prompt_tok
+                out_tok = 0
+                try:
+                    async for ln in line_iter:
+                        yield (ln + "\n").encode("utf-8")
+                        s = ln.strip()
+                        if s.startswith("data:") and s[5:].strip() not in ("", "[DONE]"):
+                            try:
+                                ch = json.loads(s[5:].strip())
+                                d = ((ch.get("choices") or [{}])[0].get("delta") or {})
+                                piece = d.get("content") or d.get("reasoning_content") or d.get("reasoning") or ""
+                                if piece:
+                                    out_parts.append(str(piece))
+                                u = ch.get("usage")
+                                if isinstance(u, dict):
+                                    if u.get("prompt_tokens"):
+                                        in_tok = int(u["prompt_tokens"])
+                                    if u.get("completion_tokens"):
+                                        out_tok = int(u["completion_tokens"])
+                            except Exception:
+                                pass
+                finally:
+                    full_out = "".join(out_parts)
+                    if out_tok <= 0:
+                        out_tok = estimate_tokens(full_out)
+                    self._log_telemetry(
+                        combo=combo, strategy=strategy, provider_id=pid, model=mid, protocol="openai-sse",
+                        status_code=200, ok=True, latency_ms=ttft_ms, prompt_tokens=in_tok,
+                        completion_tokens=out_tok, saved_tokens=saved_tokens, decision=dec_note,
+                    )
+                    if smart_meta:
+                        self.cp.add_smart_routing_log(
+                            combo=combo, task_type=smart_meta["task_type"], reason=smart_meta["reason"],
+                            selected_pool=smart_meta["desired_role"], excluded_lanes=smart_meta["excluded_lanes"],
+                            provider_id=pid, model=mid, latency_ms=ttft_ms, ok=True,
+                        )
+                    if settings.get("enable_request_logs"):
+                        self.cp.add_request_log(
+                            protocol="openai-sse", model_req=req_model, provider_id=pid, model_used=mid,
+                            status_code=200, latency_ms=ttft_ms, saved_tokens=saved_tokens,
+                            req_preview=last_user_preview, resp_preview=full_out[:400],
+                        )
+
+            hdrs = {
+                "X-Iishko-Provider": pid,
+                "X-Iishko-Model": mid,
+                "X-Iishko-Strategy": strategy,
+                "X-Iishko-TTFT-Ms": str(ttft_ms),
+                "X-Iishko-Saved-Tokens": str(saved_tokens),
+                "X-Iishko-Cache": "MISS",
+            }
+            return _byte_stream(), hdrs
+
         self.active_inflight[tenant_id] = self.active_inflight.get(tenant_id, 0) + 1
         try:
             if not stream and strategy == "fusion":
@@ -1440,30 +1558,106 @@ class IishkoRouterEngine:
             if not stream and strategy == "swarm":
                 return await self._run_swarm(targets, oai_req, combo, saved_tokens, budget_cfg=budget_cfg)
 
+            # Strategy #8: Hedged TTFT Race (fire top-2 ready gateways concurrently, return first 200 OK!)
+            if strategy == "race" and len(targets) >= 2:
+                racers = targets[:2]
+                if stream:
+                    t_race0 = time.perf_counter()
+
+                    async def _race_s(tgt: dict[str, Any]):
+                        st, it, err = await self._stream_openai_upstream(tgt["provider"], tgt["model"], oai_req)
+                        return tgt, st, it, err, int((time.perf_counter() - t_race0) * 1000)
+
+                    pending = {asyncio.create_task(_race_s(t)) for t in racers}
+                    winner = None
+                    while pending:
+                        done, pending = await asyncio.wait(pending, return_when=asyncio.FIRST_COMPLETED)
+                        for task in done:
+                            try:
+                                res_tuple = task.result()
+                            except Exception:
+                                continue
+                            if res_tuple[1] == 200 and res_tuple[2] is not None and winner is None:
+                                winner = res_tuple
+                            elif res_tuple[2] is not None:
+                                # Close losing stream cleanly
+                                aclose = getattr(res_tuple[2], "aclose", None)
+                                if callable(aclose):
+                                    try:
+                                        await aclose()
+                                    except Exception:
+                                        pass
+                        if winner is not None:
+                            for ptask in pending:
+                                ptask.cancel()
+                            break
+                    if winner is not None:
+                        wtgt, _st, witer, _err, wttft = winner
+                        return _make_tracked_stream(
+                            witer, pid=wtgt["provider"], mid=wtgt["model"], ttft_ms=wttft,
+                            dec_note=f"race-sse winner of {len(racers)} ({wttft}ms)",
+                        )
+                    targets = targets[2:]
+                else:
+                    async def _race_n(tgt: dict[str, Any]):
+                        st, data, err, lat = await self._call_openai_upstream(tgt["provider"], tgt["model"], oai_req)
+                        return tgt, st, data, err, lat
+
+                    pending = {asyncio.create_task(_race_n(t)) for t in racers}
+                    winner_n = None
+                    while pending:
+                        done, pending = await asyncio.wait(pending, return_when=asyncio.FIRST_COMPLETED)
+                        for task in done:
+                            try:
+                                res_tuple = task.result()
+                            except Exception:
+                                continue
+                            if res_tuple[1] == 200 and res_tuple[2] and winner_n is None:
+                                winner_n = res_tuple
+                        if winner_n is not None:
+                            for ptask in pending:
+                                ptask.cancel()
+                            break
+                    if winner_n is not None:
+                        wtgt, _st, wdata, _err, wlat = winner_n
+                        pid, mid = wtgt["provider"], wtgt["model"]
+                        if wants_json and settings.get("json_unwrap", True):
+                            self._unwrap_json_fence(wdata)
+                        txt = ((wdata.get("choices") or [{}])[0].get("message") or {}).get("content") or ""
+                        usage = wdata.get("usage") or {}
+                        self._log_telemetry(
+                            combo=combo, strategy="race", provider_id=pid, model=mid, protocol="openai", status_code=200, ok=True,
+                            latency_ms=wlat, prompt_tokens=int(usage.get("prompt_tokens") or est_prompt_tok),
+                            completion_tokens=int(usage.get("completion_tokens") or estimate_tokens(txt)),
+                            saved_tokens=saved_tokens, decision=f"race winner of {len(racers)} ({wlat}ms)",
+                        )
+                        if settings.get("enable_request_logs"):
+                            self.cp.add_request_log(
+                                protocol="openai", model_req=req_model, provider_id=pid, model_used=mid,
+                                status_code=200, latency_ms=wlat, saved_tokens=saved_tokens,
+                                req_preview=last_user_preview, resp_preview=txt,
+                            )
+                        wdata["_iishko"] = {"provider": pid, "model": mid, "strategy": "race", "latency_ms": wlat, "saved_tokens": saved_tokens, "cache": "MISS", "decision": f"race winner ({wlat}ms)"}
+                        if ckey:
+                            self._cache_put(ckey, wdata, pid, mid)
+                        return wdata
+                    targets = targets[2:]
+
             errors: list[str] = []
-            last_user_preview = next((str(m.get("content", "")) for m in reversed(raw_messages) if m.get("role") == "user"), "")
-            smart_meta = self._last_smart_meta
 
             for idx, target in enumerate(targets):
                 pid, mid = target["provider"], target["model"]
                 if stream:
+                    t_s0 = time.perf_counter()
                     st, line_iter, err = await self._stream_openai_upstream(pid, mid, oai_req)
+                    ttft_ms = int((time.perf_counter() - t_s0) * 1000)
                     if st == 200 and line_iter is not None:
-                        self._log_telemetry(combo=combo, strategy=strategy, provider_id=pid, model=mid, protocol="openai-sse", status_code=200, ok=True, latency_ms=0, saved_tokens=saved_tokens, decision=f"{decision} try={idx+1}")
-                        if smart_meta:
-                            self.cp.add_smart_routing_log(
-                                combo=combo, task_type=smart_meta["task_type"], reason=smart_meta["reason"],
-                                selected_pool=smart_meta["desired_role"], excluded_lanes=smart_meta["excluded_lanes"],
-                                provider_id=pid, model=mid, latency_ms=0, ok=True,
-                            )
-
-                        async def _byte_stream() -> AsyncIterator[bytes]:
-                            async for ln in line_iter:
-                                yield (ln + "\n").encode("utf-8")
-
-                        return _byte_stream(), {"X-Iishko-Provider": pid, "X-Iishko-Model": mid, "X-Iishko-Strategy": strategy, "X-Iishko-Saved-Tokens": str(saved_tokens), "X-Iishko-Cache": "MISS"}
+                        return _make_tracked_stream(
+                            line_iter, pid=pid, mid=mid, ttft_ms=ttft_ms,
+                            dec_note=f"{decision} try={idx+1} ttft={ttft_ms}ms",
+                        )
                     errors.append(f"{pid}/{mid}: HTTP {st}")
-                    self._log_telemetry(combo=combo, strategy=strategy, provider_id=pid, model=mid, protocol="openai-sse", status_code=st, ok=False, latency_ms=0, saved_tokens=saved_tokens, decision=f"failover: {err[:120]}")
+                    self._log_telemetry(combo=combo, strategy=strategy, provider_id=pid, model=mid, protocol="openai-sse", status_code=st, ok=False, latency_ms=ttft_ms, saved_tokens=saved_tokens, decision=f"failover: {err[:120]}")
                 else:
                     st, data, err, lat = await self._call_openai_upstream(pid, mid, oai_req)
                     if st == 200 and data:
@@ -1476,7 +1670,7 @@ class IishkoRouterEngine:
                         usage = data.get("usage") or {}
                         self._log_telemetry(
                             combo=combo, strategy=strategy, provider_id=pid, model=mid, protocol="openai", status_code=200, ok=True,
-                            latency_ms=lat, prompt_tokens=int(usage.get("prompt_tokens") or estimate_tokens(json.dumps(compacted_msgs))),
+                            latency_ms=lat, prompt_tokens=int(usage.get("prompt_tokens") or est_prompt_tok),
                             completion_tokens=int(usage.get("completion_tokens") or estimate_tokens(txt)), saved_tokens=saved_tokens, decision=f"{decision} try={idx+1}",
                         )
                         if smart_meta:

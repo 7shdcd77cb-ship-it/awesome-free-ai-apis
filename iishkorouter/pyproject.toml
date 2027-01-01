@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "iishkorouter"
-version = "3.8.0"
-description = "Self-hosted $0 AI gateway with 312+ preloaded free providers, 5 streaming protocols (OpenAI, Anthropic, Codex Responses, Gemini, MCP), 16-IDE 1-click auto-config, 7L Forensic checker & 25-Tool Studio by @AlStack"
+version = "3.9.0"
+description = "Self-hosted $0 AI gateway with 312+ preloaded free providers, 5 streaming protocols, 8 routing strategies (incl. hedged TTFT race), 16-tool MCP server, 16-IDE 1-click auto-config, Live SSE Playground & 25-Tool Studio by @AlStack"
 readme = "README.md"
 license = { text = "MIT" }
 requires-python = ">=3.10"

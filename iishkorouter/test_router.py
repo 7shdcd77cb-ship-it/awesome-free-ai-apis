@@ -250,8 +250,9 @@ class TestEngineAndServerIntegration(unittest.TestCase):
         self.assertEqual(r.status_code, 200)
         body = r.json()
         self.assertTrue(body["ok"])
-        self.assertEqual(body["version"], "3.8.0")
+        self.assertEqual(body["version"], "3.9.0")
         self.assertGreater(body["providers_total"], 200)
+        self.assertIn("auto/fastest", body["combos"])
 
         provs = self.eng.list_providers()
         top_ids = [p["id"] for p in provs[:6]]
@@ -277,14 +278,18 @@ class TestEngineAndServerIntegration(unittest.TestCase):
 
     def test_combo_crud_persists_and_deletes(self) -> None:
         payload = {
-            "strategy": "fallback",
-            "description": "Unit test stack",
-            "members": [{"provider": "kilo-ai-gateway", "model": "kilo-auto/free"}],
+            "strategy": "race",
+            "description": "Unit test race stack",
+            "members": [
+                {"provider": "kilo-ai-gateway", "model": "kilo-auto/free"},
+                {"provider": "vireonix", "model": "auto"},
+            ],
         }
         r1 = self.client.post("/api/combos/my/unit-stack", json=payload)
         self.assertEqual(r1.status_code, 200)
         self.eng.reload()
         self.assertIn("my/unit-stack", self.eng.combos)
+        self.assertEqual(self.eng.combos["my/unit-stack"]["strategy"], "race")
 
         r2 = self.client.delete("/api/combos/my/unit-stack")
         self.assertEqual(r2.status_code, 200)
@@ -322,6 +327,113 @@ class TestEngineAndServerIntegration(unittest.TestCase):
             self.assertIn("text/event-stream", g_sse.headers["content-type"])
             self.assertIn('"text": "Hello "', g_sse.text)
             self.assertIn('"finishReason": "STOP"', g_sse.text)
+
+    def test_hedged_race_strategy_picks_fastest_winner(self) -> None:
+        async def _fake_upstream(pid: str, mid: str, payload: dict[str, Any]):
+            if pid == "kilo-ai-gateway":
+                await asyncio.sleep(0.25)
+                return 200, {"choices": [{"message": {"role": "assistant", "content": "SLOW"}}]}, "", 250
+            await asyncio.sleep(0.01)
+            return 200, {"choices": [{"message": {"role": "assistant", "content": "FAST_WIN"}}], "usage": {"prompt_tokens": 5, "completion_tokens": 3}}, "", 10
+
+        with patch.object(self.eng, "_call_openai_upstream", side_effect=_fake_upstream):
+            res = asyncio.run(
+                self.eng.chat_completions(
+                    {"model": "auto/fastest", "messages": [{"role": "user", "content": "ping race"}], "stream": False},
+                    tenant_id="race_test",
+                )
+            )
+            self.assertIsInstance(res, dict)
+            self.assertEqual(res["choices"][0]["message"]["content"], "FAST_WIN")
+            self.assertEqual(res["_iishko"]["provider"], "vireonix")
+            self.assertEqual(res["_iishko"]["strategy"], "race")
+
+    def test_streaming_telemetry_records_real_ttft_and_tokens(self) -> None:
+        async def _fake_stream(pid: str, mid: str, payload: dict[str, Any]):
+            await asyncio.sleep(0.02)
+            chunks = [
+                {"choices": [{"delta": {"content": "Streaming telemetry works cleanly across tokens!"}}]},
+                {"choices": [{"delta": {}, "finish_reason": "stop"}], "usage": {"prompt_tokens": 11, "completion_tokens": 19}},
+            ]
+            return 200, _mock_oai_sse(chunks, as_bytes=False), ""
+
+        with patch.object(self.eng, "_stream_openai_upstream", side_effect=_fake_stream):
+            r = self.client.post(
+                "/v1/chat/completions",
+                json={"model": "auto/keyless", "messages": [{"role": "user", "content": "stream test"}], "stream": True},
+            )
+            self.assertEqual(r.status_code, 200)
+            self.assertIn("x-iishko-ttft-ms", {k.lower() for k in r.headers.keys()})
+            self.assertIn("Streaming telemetry works", r.text)
+
+        tel = self.eng.get_telemetry(limit=5)
+        self.assertGreaterEqual(tel["summary"]["total_calls"], 1)
+        latest = tel["recent"][0]
+        self.assertEqual(latest["protocol"], "openai-sse")
+        self.assertGreaterEqual(latest["completion_tokens"], 1)
+        self.assertGreaterEqual(latest["latency_ms"], 10)
+
+    def test_mcp_server_lists_16_tools_and_manages_combo(self) -> None:
+        init_r = self.client.post("/mcp", json={"jsonrpc": "2.0", "id": 1, "method": "initialize"}).json()
+        self.assertEqual(init_r["result"]["serverInfo"]["version"], "3.9.0")
+
+        list_r = self.client.post("/mcp", json={"jsonrpc": "2.0", "id": 2, "method": "tools/list"}).json()
+        names = {t["name"] for t in list_r["result"]["tools"]}
+        self.assertGreaterEqual(len(names), 16)
+        for req_tool in ("forensic_verify_model", "verify_keyless_pool", "discover_provider_models", "manage_combo", "run_arena_compare"):
+            self.assertIn(req_tool, names)
+
+        save_r = self.client.post(
+            "/mcp",
+            json={
+                "jsonrpc": "2.0",
+                "id": 3,
+                "method": "tools/call",
+                "params": {
+                    "name": "manage_combo",
+                    "arguments": {
+                        "action": "save",
+                        "name": "my/mcp-race",
+                        "strategy": "race",
+                        "members": [{"provider": "kilo-ai-gateway", "model": "kilo-auto/free"}],
+                    },
+                },
+            },
+        ).json()
+        self.assertIn("my/mcp-race", self.eng.combos)
+        self.assertIn('"ok": true', save_r["result"]["content"][0]["text"].lower())
+
+        del_r = self.client.post(
+            "/mcp",
+            json={
+                "jsonrpc": "2.0",
+                "id": 4,
+                "method": "tools/call",
+                "params": {"name": "manage_combo", "arguments": {"action": "delete", "name": "my/mcp-race"}},
+            },
+        ).json()
+        self.assertNotIn("my/mcp-race", self.eng.combos)
+        self.assertIn('"deleted": true', del_r["result"]["content"][0]["text"].lower())
+
+    def test_circuit_breaker_open_emits_sse_alert(self) -> None:
+        q: asyncio.Queue[dict[str, Any]] = asyncio.Queue(maxsize=10)
+        self.eng.sse_subscribers.append(q)
+        try:
+            for _ in range(3):
+                self.eng._record_failure("kilo-ai-gateway", None, 502, "upstream timeout")
+            self.assertEqual(self.eng.breakers["kilo-ai-gateway"].state, "OPEN")
+            events = []
+            while not q.empty():
+                events.append(q.get_nowait())
+            self.assertTrue(any(ev.get("type") == "circuit_open" and ev.get("provider_id") == "kilo-ai-gateway" for ev in events))
+        finally:
+            self.eng.sse_subscribers.remove(q)
+
+    def test_cli_v39_subcommands_registered(self) -> None:
+        import cli as router_cli
+
+        for fn_name in ("cmd_chat", "cmd_bench", "cmd_watch", "cmd_sync", "cmd_setup", "cmd_restore", "cmd_verify"):
+            self.assertTrue(callable(getattr(router_cli, fn_name, None)), f"Missing CLI handler {fn_name}")
 
 
 if __name__ == "__main__":

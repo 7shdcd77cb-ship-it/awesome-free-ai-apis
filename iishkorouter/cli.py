@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""iishkoRouter v3.8 CLI — Launch Glyph-Dark Studio gateway, manage multi-key pools,
+"""iishkoRouter v3.9 CLI — Launch Glyph-Dark Studio gateway, manage multi-key pools,
 auto-configure 16 IDEs/CLIs in 1 command (with .iishko.bak backups & rollback),
 run 7-Layer Forensic Authenticity probes (OpenAI + Anthropic), and live smoke tests.
 
@@ -66,7 +66,7 @@ def cmd_start(args: argparse.Namespace) -> int:
 
     print("")
     print("  ┌──────────────────────────────────────────────────────────────────┐")
-    print("  │  iishkoRouter v3.8  ·  1-Click Studio & $0 AI Gateway (@AlStack) │")
+    print("  │  iishkoRouter v3.9  ·  1-Click Studio & $0 AI Gateway (@AlStack) │")
     print("  ├──────────────────────────────────────────────────────────────────┤")
     print(f"  │  Studio Dashboard   :  {url + '/':<41s}│")
     print(f"  │  OpenAI Base URL    :  {url + '/v1':<41s}│")
@@ -308,7 +308,7 @@ def cmd_doctor(args: argparse.Namespace) -> int:
     try:
         with urllib.request.urlopen(url, timeout=4) as r:
             d = json.loads(r.read().decode("utf-8"))
-        print(f"OK | iishkoRouter v3.8 LIVE on http://127.0.0.1:{args.port}")
+        print(f"OK | iishkoRouter v3.9 LIVE on http://127.0.0.1:{args.port}")
         print(f"   Providers total: {d.get('providers_total')} | Ready now: {d.get('providers_ready')}")
         print(f"   Combos ({len(d.get('combos', []))}): {', '.join(d.get('combos', []))}")
         return 0
@@ -352,15 +352,217 @@ def cmd_export(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_chat(args: argparse.Namespace) -> int:
+    """Interactive live streaming SSE terminal REPL against running iishkoRouter."""
+    import httpx
+
+    base = f"http://127.0.0.1:{args.port}"
+    model = args.model
+    history: list[dict[str, str]] = []
+    if args.system:
+        history.append({"role": "system", "content": args.system})
+
+    print(f"\n  iishkoRouter v3.9 Live Chat REPL -> {base} (model: {model})")
+    print("  Commands: /model <name> | /combos | /clear | /quit\n")
+
+    with httpx.Client(timeout=httpx.Timeout(90.0, connect=8.0)) as client:
+        while True:
+            try:
+                user_in = input(f"[{model}] > ").strip()
+            except (EOFError, KeyboardInterrupt):
+                print("\nBye.")
+                return 0
+            if not user_in:
+                continue
+            if user_in in ("/quit", "/exit", "exit", "quit"):
+                return 0
+            if user_in == "/clear":
+                history = [{"role": "system", "content": args.system}] if args.system else []
+                print("  (history cleared)\n")
+                continue
+            if user_in == "/combos":
+                try:
+                    d = client.get(f"{base}/api/combos", timeout=5.0).json()
+                    for cname, cfg in (d.get("combos") or {}).items():
+                        print(f"  - {cname:<18s} [{cfg.get('strategy','fallback'):13s}] {cfg.get('description','')[:60]}")
+                except Exception as exc:
+                    print(f"  [ERR] {exc}")
+                print("")
+                continue
+            if user_in.startswith("/model "):
+                model = user_in.split(" ", 1)[1].strip() or model
+                print(f"  Switched model -> {model}\n")
+                continue
+
+            history.append({"role": "user", "content": user_in})
+            t0 = time.perf_counter()
+            ttft = 0
+            acc: list[str] = []
+            try:
+                with client.stream(
+                    "POST",
+                    f"{base}/v1/chat/completions",
+                    headers={"Authorization": "Bearer iishko-local", "Content-Type": "application/json"},
+                    json={"model": model, "messages": history[-12:], "stream": True, "max_tokens": args.max_tokens},
+                ) as resp:
+                    if resp.status_code != 200:
+                        err = resp.read().decode("utf-8", errors="ignore")[:220]
+                        print(f"  [HTTP {resp.status_code}] {err}\n")
+                        history.pop()
+                        continue
+                    prov = resp.headers.get("X-Iishko-Provider", "gateway")
+                    used = resp.headers.get("X-Iishko-Model", model)
+                    strat = resp.headers.get("X-Iishko-Strategy", "")
+                    for raw in resp.iter_lines():
+                        ln = raw.strip()
+                        if not ln.startswith("data:"):
+                            continue
+                        ds = ln[5:].strip()
+                        if ds == "[DONE]":
+                            break
+                        try:
+                            ch = json.loads(ds)
+                            delta = ((ch.get("choices") or [{}])[0].get("delta") or {})
+                            tok = delta.get("content") or ""
+                            if tok:
+                                if not ttft:
+                                    ttft = int((time.perf_counter() - t0) * 1000)
+                                acc.append(tok)
+                                sys.stdout.write(tok)
+                                sys.stdout.flush()
+                        except Exception:
+                            pass
+                wall = max(0.05, time.perf_counter() - t0)
+                full = "".join(acc)
+                tok_est = max(1, len(full) // 4)
+                history.append({"role": "assistant", "content": full})
+                print(f"\n  [{prov}/{used} · {strat or 'sse'} · TTFT {ttft}ms · ~{tok_est/wall:.1f} tok/s]\n")
+            except Exception as exc:
+                print(f"\n  [ERR] {exc}\n")
+                if history and history[-1]["role"] == "user":
+                    history.pop()
+
+
+def cmd_bench(args: argparse.Namespace) -> int:
+    """Run live parallel keyless gateway benchmark against running iishkoRouter."""
+    url = f"http://127.0.0.1:{args.port}/api/providers/verify-keyless?limit={args.limit}"
+    req = urllib.request.Request(url, data=b"{}", headers={"Content-Type": "application/json"}, method="POST")
+    print(f"Benchmarking top {args.limit} keyless gateways via http://127.0.0.1:{args.port} ...")
+    try:
+        with urllib.request.urlopen(req, timeout=35) as r:
+            d = json.loads(r.read().decode("utf-8"))
+    except Exception as exc:
+        print(f"[ERR] Is iishkoRouter running? ({exc})")
+        return 1
+    results = sorted(d.get("results") or [], key=lambda x: (0 if x.get("ok") else 1, x.get("latency_ms", 99999)))
+    print(f"\nAlive: {d.get('alive', 0)} / {d.get('checked', 0)}\n")
+    print(f"{'PROVIDER':<22s} {'STATUS':<8s} {'LATENCY':>9s}  {'MODEL':<26s} {'DETAIL'}")
+    print("-" * 92)
+    for row in results:
+        st = f"200 OK" if row.get("ok") else f"ERR {row.get('status', 0)}"
+        detail = (row.get("reply") or row.get("error") or "").replace("\n", " ")[:36]
+        print(f"{str(row.get('provider','')):<22s} {st:<8s} {int(row.get('latency_ms',0)):>7d}ms  {str(row.get('model',''))[:26]:<26s} {detail}")
+    return 0
+
+
+def cmd_watch(args: argparse.Namespace) -> int:
+    """Live tail of /api/events SSE telemetry stream in terminal."""
+    import httpx
+
+    url = f"http://127.0.0.1:{args.port}/api/events"
+    print(f"Watching live iishkoRouter events on {url} (Ctrl+C to stop) ...\n")
+    try:
+        with httpx.Client(timeout=None) as client:
+            with client.stream("GET", url) as resp:
+                for raw in resp.iter_lines():
+                    ln = raw.strip()
+                    if not ln.startswith("data:"):
+                        continue
+                    try:
+                        ev = json.loads(ln[5:].strip())
+                    except Exception:
+                        continue
+                    if ev.get("type") == "hello":
+                        print("  [CONNECTED] gateway SSE stream live")
+                        continue
+                    ts = time.strftime("%H:%M:%S", time.localtime(ev.get("ts") or time.time()))
+                    if ev.get("type") in ("circuit_open", "health_degraded"):
+                        print(f"  [{ts}] ALERT {ev.get('type')} | {ev.get('provider_id')} | {ev.get('error') or ev.get('status')}")
+                    else:
+                        ok_s = "OK " if ev.get("ok") else "ERR"
+                        print(
+                            f"  [{ts}] {ok_s} {ev.get('status_code',200):>3} | "
+                            f"{str(ev.get('provider_id','')):<18s} | {str(ev.get('model',''))[:24]:<24s} | "
+                            f"{int(ev.get('latency_ms',0)):>5d}ms | saved={int(ev.get('saved_tokens',0))} | {ev.get('decision','')[:40]}"
+                        )
+    except KeyboardInterrupt:
+        print("\nStopped.")
+        return 0
+    except Exception as exc:
+        print(f"[ERR] {exc}")
+        return 1
+    return 0
+
+
+def cmd_sync(args: argparse.Namespace) -> int:
+    """Export or import full iishkoRouter sync bundle (combos, aliases, settings, keys)."""
+    base = f"http://127.0.0.1:{args.port}"
+    target = Path(args.file)
+    if args.action == "export":
+        qs = "?include_secrets=true" if args.secrets else ""
+        try:
+            with urllib.request.urlopen(f"{base}/api/sync/export{qs}", timeout=10) as r:
+                raw = r.read().decode("utf-8")
+            target.write_text(raw, encoding="utf-8")
+            print(f"[OK] Exported sync bundle -> {target} (include_secrets={bool(args.secrets)})")
+            return 0
+        except Exception as exc:
+            print(f"[ERR] Export failed: {exc}")
+            return 1
+    else:
+        if not target.is_file():
+            print(f"[ERR] File not found: {target}")
+            return 1
+        data = target.read_bytes()
+        req = urllib.request.Request(f"{base}/api/sync/import", data=data, headers={"Content-Type": "application/json"}, method="POST")
+        try:
+            with urllib.request.urlopen(req, timeout=10) as r:
+                res = json.loads(r.read().decode("utf-8"))
+            print(f"[OK] Imported sync bundle: {res.get('applied')}")
+            return 0
+        except Exception as exc:
+            print(f"[ERR] Import failed: {exc}")
+            return 1
+
+
 def main() -> int:
-    ap = argparse.ArgumentParser(description="iishkoRouter v3.8 CLI — Gateway, 16-Tool Auto-Config, 7L Forensic Verify & Key Pools")
+    ap = argparse.ArgumentParser(description="iishkoRouter v3.9 CLI — Gateway, Live Chat REPL, Bench, Watch, 16-Tool Auto-Config & 7L Forensic Verify")
     ap.add_argument("--port", type=int, default=20128)
     sub = ap.add_subparsers(dest="cmd", required=True)
 
-    p_st = sub.add_parser("start", help="Launch iishkoRouter v3.8 gateway + Glyph-Dark Studio UI")
+    p_st = sub.add_parser("start", help="Launch iishkoRouter v3.9 gateway + Glyph-Dark Studio UI")
     p_st.add_argument("--host", default="127.0.0.1")
     p_st.add_argument("--open", action="store_true", help="Open Studio UI in default browser")
     p_st.set_defaults(func=cmd_start)
+
+    p_ch = sub.add_parser("chat", help="Interactive live SSE streaming terminal chat REPL")
+    p_ch.add_argument("--model", "-m", default="auto/fastest")
+    p_ch.add_argument("--system", "-s", default="")
+    p_ch.add_argument("--max-tokens", type=int, default=1024)
+    p_ch.set_defaults(func=cmd_chat)
+
+    p_bn = sub.add_parser("bench", help="Live parallel latency benchmark across $0 keyless gateways")
+    p_bn.add_argument("--limit", "-n", type=int, default=6)
+    p_bn.set_defaults(func=cmd_bench)
+
+    p_wt = sub.add_parser("watch", help="Live terminal tail of /api/events SSE telemetry stream")
+    p_wt.set_defaults(func=cmd_watch)
+
+    p_sy = sub.add_parser("sync", help="Export or import full cross-device sync bundle JSON")
+    p_sy.add_argument("action", choices=["export", "import"])
+    p_sy.add_argument("file", help="Path to JSON bundle file")
+    p_sy.add_argument("--secrets", action="store_true", help="Include raw API keys on export")
+    p_sy.set_defaults(func=cmd_sync)
 
     p_k = sub.add_parser("keys", help="Manage multi-key pools in providers.json (add, list, remove)")
     p_k.add_argument("action", choices=["add", "list", "remove"])
@@ -375,7 +577,7 @@ def main() -> int:
     p_t.set_defaults(func=cmd_top)
 
     p_ts = sub.add_parser("test", help="Fire a live smoke test request against running iishkoRouter")
-    p_ts.add_argument("--model", default="auto/keyless")
+    p_ts.add_argument("--model", default="auto/fastest")
     p_ts.add_argument("--prompt", default="Reply with OK and your model name in 5 words.")
     p_ts.set_defaults(func=cmd_test)
 

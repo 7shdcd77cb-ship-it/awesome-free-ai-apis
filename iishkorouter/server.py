@@ -81,13 +81,14 @@ async def lifespan(_app: FastAPI):
             await engine.close()
 
 
-app = FastAPI(title="iishkoRouter", version="3.8.0", lifespan=lifespan)
+app = FastAPI(title="iishkoRouter", version="3.9.0", lifespan=lifespan)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
+    expose_headers=["*"],
 )
 
 
@@ -134,7 +135,7 @@ async def health() -> dict[str, Any]:
     return {
         "ok": True,
         "service": "iishkoRouter",
-        "version": "3.8.0",
+        "version": "3.9.0",
         "runtime": "python-fastapi",
         "uptime_sec": int(time.time() - getattr(e, "started_at", time.time())),
         "providers_total": len(e.providers),
@@ -1945,11 +1946,11 @@ async def api_tools_prompt_diff(request: Request) -> dict[str, Any]:
 
 
 def main() -> None:
-    ap = argparse.ArgumentParser(description="iishkoRouter v3.8 — 1-Click Studio & 25-Tool Free AI Gateway by @AlStack")
+    ap = argparse.ArgumentParser(description="iishkoRouter v3.9 — 1-Click Studio & 25-Tool Free AI Gateway by @AlStack")
     ap.add_argument("--host", default=os.environ.get("IISHKO_HOST", "127.0.0.1"), help="Bind host (default loopback 127.0.0.1)")
     ap.add_argument("--port", type=int, default=int(os.environ.get("IISHKO_PORT", "20128")), help="Bind port (default 20128)")
     args = ap.parse_args()
-    print(f"\n  iishkoRouter v3.8 — 1-Click Studio (@AlStack) live on http://{args.host}:{args.port}")
+    print(f"\n  iishkoRouter v3.9 — 1-Click Studio (@AlStack) live on http://{args.host}:{args.port}")
     print(f"  Dashboard:   http://{args.host}:{args.port}/")
     print(f"  OpenAI /v1:  http://{args.host}:{args.port}/v1/chat/completions")
     print(f"  Codex SSE:   http://{args.host}:{args.port}/v1/responses")
