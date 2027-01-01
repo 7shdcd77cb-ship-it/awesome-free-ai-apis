@@ -395,6 +395,48 @@ table.tbl tr:hover td{background:var(--surface-hover)}
 
 .toast{position:fixed;right:22px;bottom:22px;background:var(--surface);border:1px solid var(--border-strong);color:var(--text);padding:10px 15px;border-radius:10px;font-size:12.5px;font-weight:500;z-index:99;opacity:0;transform:translateY(8px);pointer-events:none;transition:all 160ms var(--ease);box-shadow:var(--shadow-md)}
 .toast.show{opacity:1;transform:translateY(0)}
+
+/* Language pill, Catalog 4491 cards, chips & Lab helpers */
+.lang-sel{
+  height:36px;padding:0 11px;border-radius:var(--r-pill);
+  background:var(--surface);border:1px solid var(--border);color:var(--text);
+  font-size:12px;font-weight:600;cursor:pointer;box-shadow:var(--shadow-sm);outline:none;
+  transition:border-color 150ms var(--ease);
+}
+.lang-sel:hover,.lang-sel:focus{border-color:var(--accent)}
+.dept-chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.chip{
+  display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 12px;
+  border-radius:var(--r-pill);border:1px solid var(--border);background:var(--surface);
+  color:var(--text-2);font-size:12px;font-weight:600;cursor:pointer;
+  transition:all 140ms var(--ease);white-space:nowrap;
+}
+.chip:hover{border-color:var(--border-strong);color:var(--text);background:var(--surface-hover)}
+.chip.active{background:var(--accent);border-color:var(--accent);color:#fff}
+.chip .chip-n{font-family:var(--mono);font-size:10.5px;opacity:.78}
+.chk-pill{
+  display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 12px;
+  border-radius:var(--r-pill);border:1px solid var(--border);background:var(--surface);
+  color:var(--text-2);font-size:12px;font-weight:600;cursor:pointer;user-select:none;
+  transition:all 140ms var(--ease);
+}
+.chk-pill input{accent-color:var(--accent);cursor:pointer}
+.chk-pill.on{border-color:var(--accent-border);background:var(--accent-soft);color:var(--text)}
+.cat-card{
+  background:color-mix(in srgb,var(--surface) 92%,transparent);
+  border:1px solid var(--border);border-radius:var(--r-md);
+  padding:14px;display:flex;flex-direction:column;gap:9px;min-width:0;
+  box-shadow:var(--shadow-sm);
+  transition:transform 150ms var(--ease),border-color 150ms var(--ease),box-shadow 150ms var(--ease);
+}
+.cat-card:hover{transform:translateY(-1px);border-color:var(--border-strong);box-shadow:var(--shadow-md)}
+.cat-desc{font-size:12px;color:var(--text-2);line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:34px}
+.cat-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;padding-top:9px;border-top:1px solid var(--border)}
+.pager{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px;padding-top:14px;border-top:1px solid var(--border);flex-wrap:wrap}
+.bench-bar-wrap{width:110px;height:6px;border-radius:99px;background:var(--surface-2);overflow:hidden;display:inline-block;vertical-align:middle;margin-right:8px}
+.bench-bar{height:100%;border-radius:99px;background:var(--accent)}
+.bench-bar.ok{background:var(--ok)}
+.bench-bar.err{background:var(--err)}
 </style>
 </head>
 <body>
@@ -411,7 +453,7 @@ table.tbl tr:hover td{background:var(--surface-hover)}
         </div>
         <div>
           <div class="brand-name">iishkoRouter</div>
-          <div class="brand-ver">v3.0 · @AlStack</div>
+          <div class="brand-ver">v3.1 · @AlStack</div>
         </div>
       </div>
     </div>
@@ -419,49 +461,59 @@ table.tbl tr:hover td{background:var(--surface-hover)}
     <nav class="nav-wrap">
       <button class="nav-item" data-view="overview" onclick="switchView('overview')">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
-        <span>Эндпоинт и Обзор</span>
+        <span data-i18n="nav_overview">Эндпоинт и Обзор</span>
         <span class="nav-badge" id="navKeyBadge">3</span>
       </button>
       <button class="nav-item active" data-view="providers" onclick="switchView('providers')">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="6" rx="2"/><rect x="3" y="14" width="18" height="6" rx="2"/><circle cx="7" cy="7" r="1" fill="currentColor"/><circle cx="7" cy="17" r="1" fill="currentColor"/></svg>
-        <span>Провайдеры</span>
+        <span data-i18n="nav_providers">Провайдеры</span>
         <span class="nav-badge" id="navProvCount">312</span>
+      </button>
+      <button class="nav-item" data-view="catalog" onclick="switchView('catalog')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
+        <span data-i18n="nav_catalog">Каталог API</span>
+        <span class="nav-badge" id="navCatCount">4 491</span>
       </button>
       <button class="nav-item" data-view="routing" onclick="switchView('routing')">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M8 7.5 11 16M16 7.5 13 16"/></svg>
-        <span>Комбо и Swarm</span>
+        <span data-i18n="nav_routing">Комбо и Swarm</span>
         <span class="nav-badge" id="navComboCount">9</span>
       </button>
       <button class="nav-item" data-view="pack" onclick="switchView('pack')">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
-        <span>Пак для работы</span>
+        <span data-i18n="nav_pack">Пак для работы</span>
         <span class="nav-badge" id="navPackProg">0/7</span>
       </button>
       <button class="nav-item" data-view="uncensored" onclick="switchView('uncensored')">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 9.5-2"/></svg>
-        <span>Без цензуры</span>
+        <span data-i18n="nav_uncensored">Без цензуры</span>
       </button>
 
-      <div class="nav-sec">Инструменты</div>
+      <div class="nav-sec" data-i18n="nav_tools_sec">Инструменты</div>
+      <button class="nav-item" data-view="lab" onclick="switchView('lab')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3"/></svg>
+        <span data-i18n="nav_lab">Лаборатория / Lab</span>
+        <span class="nav-badge">5</span>
+      </button>
       <button class="nav-item" data-view="settings" onclick="switchView('settings')">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 17l6-6-6-6M12 19h8"/></svg>
-        <span>CLI, Token Saver и ACL</span>
+        <span data-i18n="nav_settings">CLI, Token Saver и ACL</span>
       </button>
     </nav>
 
     <div class="rail-foot">
-      <div class="sys-label">Система</div>
+      <div class="sys-label" data-i18n="sys_label">Система</div>
       <div class="sys-pill"><span class="dot-ok" id="sysDot"></span><span id="sysState">gateway · healthy</span></div>
       <div class="sys-card">
         <div>
-          <div class="sys-card-k">Провайдеры</div>
+          <div class="sys-card-k" data-i18n="nav_providers">Провайдеры</div>
           <div class="sys-card-v" id="sysReadyTxt">22 / 312 активно</div>
         </div>
         <div class="ring-ico"></div>
       </div>
       <a class="bot-link" href="https://t.me/iishkoai" target="_blank" rel="noopener">
         <span style="width:20px;height:20px;border-radius:6px;background:#229ed9;color:#fff;display:grid;place-items:center;flex-shrink:0"><svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><path d="M21.9 4.2 18.6 19.8c-.2 1-.9 1.3-1.8.8l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.2-8.3c.4-.4-.1-.6-.6-.2L6 13.3 1.1 11.8c-1-.3-1-1 .2-1.5L20.4 2.9c.9-.3 1.7.2 1.5 1.3z"/></svg></span>
-        <span><b>@iishkoai</b> · всё бесплатно</span>
+        <span><b>@iishkoai</b> · <span data-i18n="bot_free">всё бесплатно</span></span>
         <span style="margin-left:auto">↗</span>
       </a>
     </div>
@@ -482,13 +534,25 @@ table.tbl tr:hover td{background:var(--surface-hover)}
       <div class="top-right">
         <button class="cmd-trigger" onclick="openCmd()">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-          <span>Поиск</span>
+          <span data-i18n="btn_search">Поиск</span>
           <span class="kbd">Ctrl K</span>
         </button>
+        <select class="lang-sel" id="langSel" aria-label="Language" onchange="setLang(this.value)">
+          <option value="ru">RU</option>
+          <option value="en">EN</option>
+          <option value="uk">UK</option>
+          <option value="zh">中文</option>
+          <option value="es">ES</option>
+          <option value="de">DE</option>
+          <option value="fr">FR</option>
+          <option value="ja">日本語</option>
+          <option value="ko">한국어</option>
+          <option value="pt">PT</option>
+        </select>
         <button class="ico-btn" onclick="toggleTheme()" title="Светлая / тёмная тема" aria-label="Сменить тему">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg>
         </button>
-        <button class="btn btn-primary" onclick="openQuickAdd()">+ Добавить</button>
+        <button class="btn btn-primary" onclick="openQuickAdd()" data-i18n="btn_add">+ Добавить</button>
       </div>
     </header>
 
@@ -502,18 +566,57 @@ table.tbl tr:hover td{background:var(--surface-hover)}
           </div>
           <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
             <select class="select" id="provCat" onchange="renderProviders()">
-              <option value="all">Все (312)</option>
-              <option value="ready">Активные</option>
-              <option value="flagship">Флагманские API</option>
-              <option value="cookie">Web-Cookie (24)</option>
-              <option value="keyless">Без ключа</option>
-              <option value="uncensored">Без цензуры</option>
+              <option value="all" data-i18n="cat_all">Все (312)</option>
+              <option value="ready" data-i18n="cat_ready">Активные</option>
+              <option value="flagship" data-i18n="cat_flagship">Флагманские API</option>
+              <option value="cookie" data-i18n="cat_cookie">Web-Cookie (24)</option>
+              <option value="keyless" data-i18n="cat_keyless">Без ключа</option>
+              <option value="uncensored" data-i18n="cat_uncensored">Без цензуры</option>
             </select>
-            <button class="btn" onclick="autoImportPC()">Импорт с ПК</button>
-            <button class="btn" onclick="enableKeyless()">Вкл. Keyless</button>
+            <select class="select" id="provSort" onchange="renderProviders()">
+              <option value="score_desc" data-i18n="sort_score">По рейтингу ↓</option>
+              <option value="ready_first" data-i18n="sort_ready">Сначала активные</option>
+              <option value="name_asc" data-i18n="sort_az">Имя A → Z</option>
+              <option value="name_desc" data-i18n="sort_za">Имя Z → A</option>
+              <option value="cookie_first" data-i18n="sort_cookie">Сначала Web-Cookie</option>
+              <option value="keyless_first" data-i18n="sort_keyless">Сначала Keyless $0</option>
+            </select>
+            <button class="btn" onclick="autoImportPC()" data-i18n="btn_import_pc">Импорт с ПК</button>
+            <button class="btn" onclick="enableKeyless()" data-i18n="btn_enable_keyless">Вкл. Keyless</button>
           </div>
         </div>
         <div id="provSections"></div>
+      </section>
+
+      <!-- VIEW 1B: FULL CATALOG 4,491 LIVE SERVICES + MULTI-SORT -->
+      <section class="view" id="view-catalog">
+        <div class="toolbar">
+          <div class="search-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <input class="input" id="catSearch" placeholder="Поиск по всем 4 491 API (LLM, парсинг, фото, прокси, голос, VPS)…" oninput="debouncedCatalog()">
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+            <select class="select" id="catSort" onchange="loadCatalog(1)">
+              <option value="score_desc" data-i18n="csort_score">По Abuz Score ↓</option>
+              <option value="name_asc" data-i18n="sort_az">Имя A → Z</option>
+              <option value="name_desc" data-i18n="sort_za">Имя Z → A</option>
+              <option value="keyless_first" data-i18n="sort_keyless">Сначала Keyless $0</option>
+              <option value="nocard_first" data-i18n="csort_nocard">Сначала без карты</option>
+              <option value="anthropic_first" data-i18n="csort_anthropic">Сначала Anthropic API</option>
+              <option value="stars_desc" data-i18n="csort_stars">GitHub ★ ↓</option>
+            </select>
+            <label class="chk-pill" id="lblNoCard"><input type="checkbox" id="catNoCard" onchange="toggleChk(this);loadCatalog(1)"><span data-i18n="flt_nocard">Без карты</span></label>
+            <label class="chk-pill" id="lblKeyless"><input type="checkbox" id="catKeyless" onchange="toggleChk(this);loadCatalog(1)"><span>Keyless $0</span></label>
+            <label class="chk-pill" id="lblAnthropic"><input type="checkbox" id="catAnthropic" onchange="toggleChk(this);loadCatalog(1)"><span>Anthropic API</span></label>
+          </div>
+        </div>
+        <div class="dept-chips" id="catDepts"></div>
+        <div class="sec-head" style="margin-top:4px">
+          <div class="sec-title"><span id="catSummary">Загрузка каталога 4 491 API…</span></div>
+          <button class="btn btn-sm" onclick="resetCatalogFilters()" data-i18n="btn_reset">Сбросить</button>
+        </div>
+        <div class="tile-grid-3" id="catGrid"></div>
+        <div class="pager" id="catPager"></div>
       </section>
 
       <!-- VIEW 2: ENDPOINT & ANALYTICS -->
@@ -724,6 +827,158 @@ table.tbl tr:hover td{background:var(--surface-hover)}
               <textarea class="textarea" id="abPrompt" style="min-height:68px">Напиши быстрый retry-декоратор на Python с exponential backoff.</textarea>
               <div style="margin-top:8px;display:flex;justify-content:flex-end"><button class="btn" onclick="runAB()">Сравнить</button></div>
               <div id="abResult" style="margin-top:10px"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 5B: POWER TOOLS LAB (Playground, Benchmark, Quotas & Cache, Prompts, Webhooks & Prometheus) -->
+      <section class="view" id="view-lab">
+        <div class="subtabs">
+          <button class="subtab active" data-lab="playground" onclick="switchLab('playground')" data-i18n="lab_play">Playground</button>
+          <button class="subtab" data-lab="benchmark" onclick="switchLab('benchmark')" data-i18n="lab_bench">Бенчмарк</button>
+          <button class="subtab" data-lab="quotas" onclick="switchLab('quotas')" data-i18n="lab_quotas">Квоты и Кэш</button>
+          <button class="subtab" data-lab="prompts" onclick="switchLab('prompts')" data-i18n="lab_prompts">Библиотека промптов</button>
+          <button class="subtab" data-lab="webhooks" onclick="switchLab('webhooks')" data-i18n="lab_hooks">Вебхуки и Metrics</button>
+        </div>
+
+        <!-- LAB 1: PLAYGROUND -->
+        <div id="lab-playground" class="lab-pane">
+          <div class="tile-grid-2">
+            <div class="panel" style="margin:0">
+              <div class="panel-head" style="margin-bottom:10px">
+                <div><div class="panel-title" data-i18n="lab_play">Playground</div><div class="panel-sub" data-i18n="lab_play_sub">Быстрый тест любого комбо или модели 2027 + экспорт в cURL / Python</div></div>
+              </div>
+              <div class="field">
+                <label data-i18n="lbl_model">Модель или комбо</label>
+                <div style="display:flex;gap:8px">
+                  <select class="select" id="pgModelSel" style="flex:1;border-radius:var(--r-md)" onchange="document.getElementById('pgModel').value=this.value">
+                    <option value="auto/smart">auto/smart (Opus 5.6 · GPT-6.3 Astra · Gemini 4)</option>
+                    <option value="auto/coding">auto/coding (Opus 5.6 → Sonnet 5.6 → DeepSeek V4.1)</option>
+                    <option value="auto/abuz">auto/abuz (Top Free Credits Rotation)</option>
+                    <option value="auto/free">auto/free (Keyless + High-Quota Pool)</option>
+                    <option value="auto/keyless">auto/keyless ($0 No-Account Pool)</option>
+                    <option value="auto/cascade">auto/cascade (Draft → Frontier Escalation)</option>
+                    <option value="auto/fusion">auto/fusion (Multi-Model Consensus)</option>
+                    <option value="auto/swarm">auto/swarm (5-Stage Hierarchical Swarm)</option>
+                    <option value="auto/uncensored">auto/uncensored (Venice 1.2 · Raw)</option>
+                  </select>
+                  <input class="input mono" id="pgModel" value="auto/smart" style="width:190px">
+                </div>
+              </div>
+              <div class="field">
+                <label>System Prompt</label>
+                <textarea class="textarea" id="pgSys" style="min-height:56px" placeholder="Optional system persona or pick from Prompt Library…"></textarea>
+              </div>
+              <div class="field">
+                <label>Prompt</label>
+                <textarea class="textarea" id="pgPrompt" style="min-height:94px">Write a clean Python async rate limiter with token bucket in 20 lines.</textarea>
+              </div>
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">
+                <div style="display:flex;gap:7px">
+                  <button class="btn btn-sm" onclick="copyPgSnippet('curl')">Copy cURL</button>
+                  <button class="btn btn-sm" onclick="copyPgSnippet('python')">Copy Python</button>
+                </div>
+                <button class="btn btn-primary" id="pgRunBtn" onclick="runPlayground()" data-i18n="btn_send">Отправить</button>
+              </div>
+            </div>
+            <div class="panel" style="margin:0;display:flex;flex-direction:column">
+              <div class="panel-head" style="margin-bottom:10px">
+                <div><div class="panel-title" data-i18n="lbl_response">Ответ шлюза</div><div class="panel-sub" id="pgMeta">Готов к запуску · http://127.0.0.1:20128/v1</div></div>
+                <button class="btn btn-sm" onclick="copyText(document.getElementById('pgOut').textContent,'Ответ скопирован')">Copy</button>
+              </div>
+              <div class="codebox" id="pgOut" style="flex:1;min-height:240px;white-space:pre-wrap;word-break:break-word">// Отправьте запрос слева или выберите промпт из библиотеки.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- LAB 2: SPEED BENCHMARK / LATENCY ARENA -->
+        <div id="lab-benchmark" class="lab-pane" style="display:none">
+          <div class="panel">
+            <div class="panel-head">
+              <div><div class="panel-title" data-i18n="lab_bench_t">Latency Arena — живой замер скорости шлюзов</div><div class="panel-sub" data-i18n="lab_bench_sub">Параллельный пинг активных провайдеров с сортировкой по реальной задержке</div></div>
+              <div style="display:flex;gap:8px;align-items:center">
+                <select class="select" id="benchLim" style="min-width:110px;height:32px">
+                  <option value="6">Top 6</option>
+                  <option value="8" selected>Top 8</option>
+                  <option value="12">Top 12</option>
+                  <option value="16">Top 16</option>
+                </select>
+                <button class="btn btn-primary btn-sm" id="benchBtn" onclick="runBenchmark()" data-i18n="btn_run_bench">Запустить замер</button>
+              </div>
+            </div>
+            <div class="tbl-wrap">
+              <table class="tbl">
+                <thead><tr><th>#</th><th>Провайдер</th><th>Модель</th><th>Статус</th><th>Задержка</th><th>Детали</th></tr></thead>
+                <tbody id="benchTbody"><tr><td colspan="6" style="text-align:center;color:var(--text-3);padding:20px">Нажмите «Запустить замер» для параллельного бенчмарка активных шлюзов</td></tr></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- LAB 3: QUOTAS, COOLDOWNS & CACHE INSPECTOR -->
+        <div id="lab-quotas" class="lab-pane" style="display:none">
+          <div class="kpi-strip" style="grid-template-columns:repeat(4,minmax(0,1fr))">
+            <div class="kpi-card"><div class="kpi-k">Записей кэша</div><div class="kpi-v" id="cEntries">0</div><div class="kpi-sub">SQLite response_cache</div></div>
+            <div class="kpi-card"><div class="kpi-k">Cache HIT</div><div class="kpi-v c-ok" id="cHits">0</div><div class="kpi-sub">$0 за повторы</div></div>
+            <div class="kpi-card"><div class="kpi-k">Сэкономлено токенов</div><div class="kpi-v c-blue" id="cSavedTok">0</div><div class="kpi-sub">RTK + локальный кэш</div></div>
+            <div class="kpi-card"><div class="kpi-k">Экономия API</div><div class="kpi-v c-warn" id="cSavedUsd">$0.00</div><div class="kpi-sub" style="display:flex;align-items:center;justify-content:space-between"><span>оценка</span><button class="btn btn-sm btn-danger" style="height:22px;padding:0 8px;font-size:10.5px" onclick="clearCache()">Очистить</button></div></div>
+          </div>
+          <div class="panel">
+            <div class="panel-head">
+              <div><div class="panel-title">Трекер квот, ключей и cooldown</div><div class="panel-sub">Реальное состояние пула ключей, бесплатные лимиты и таймеры восстановления circuit breaker</div></div>
+              <button class="btn btn-sm" onclick="loadQuotasAndCache()">Обновить</button>
+            </div>
+            <div class="tbl-wrap">
+              <table class="tbl">
+                <thead><tr><th>Провайдер</th><th>Режим</th><th>Ключей</th><th>Квота / лимит</th><th>Успех</th><th>Cooldown</th></tr></thead>
+                <tbody id="quotasTbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- LAB 4: PROMPT LIBRARY -->
+        <div id="lab-prompts" class="lab-pane" style="display:none">
+          <div class="panel">
+            <div class="panel-head">
+              <div><div class="panel-title" data-i18n="lab_prompts">Библиотека системных промптов</div><div class="panel-sub">Готовые рабочие персоны + свои шаблоны с мгновенной отправкой в Playground</div></div>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 140px auto;gap:8px;margin-bottom:8px">
+              <input class="input" id="prTitle" placeholder="Название шаблона (например: Senior Go Reviewer)">
+              <input class="input mono" id="prTag" placeholder="tag (coding)">
+              <button class="btn btn-primary btn-rect" onclick="savePrompt()">+ Сохранить</button>
+            </div>
+            <textarea class="textarea" id="prText" style="min-height:60px;margin-bottom:14px" placeholder="Текст системного промпта…"></textarea>
+            <div class="tile-grid-2" id="promptsGrid"></div>
+          </div>
+        </div>
+
+        <!-- LAB 5: WEBHOOKS & PROMETHEUS /metrics -->
+        <div id="lab-webhooks" class="lab-pane" style="display:none">
+          <div class="tile-grid-2">
+            <div class="panel" style="margin:0">
+              <div class="panel-title">Outbound Webhooks</div>
+              <div class="panel-sub" style="margin-bottom:12px">Уведомления в Discord / Slack / Telegram при circuit_open, quota_80 и завершении Swarm</div>
+              <div style="display:flex;gap:8px;margin-bottom:12px">
+                <input class="input" id="whUrl" placeholder="https://hooks.slack.com/services/…">
+                <button class="btn btn-primary btn-rect" onclick="addWebhook()">Добавить</button>
+              </div>
+              <div id="webhooksList"></div>
+            </div>
+            <div class="panel" style="margin:0">
+              <div class="panel-head" style="margin-bottom:10px">
+                <div><div class="panel-title">Prometheus /metrics & Export</div><div class="panel-sub">Живые метрики шлюза для Grafana + экспорт пулов JSON</div></div>
+                <div style="display:flex;gap:6px">
+                  <button class="btn btn-sm" onclick="loadWebhooksAndMetrics()">Обновить</button>
+                  <button class="btn btn-sm" onclick="copyText(location.origin+'/metrics','URL /metrics скопирован')">Copy URL</button>
+                </div>
+              </div>
+              <div class="codebox" id="metricsBox" style="max-height:220px;overflow-y:auto">Загрузка /metrics…</div>
+              <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">
+                <button class="btn btn-sm" onclick="copyExportFormat('omniroute')">Export OmniRoute JSON</button>
+                <button class="btn btn-sm" onclick="copyExportFormat('9router')">Export 9Router JSON</button>
+              </div>
             </div>
           </div>
         </div>
@@ -1016,23 +1271,194 @@ function providerLogoHtml(p){
   return `<div class="logo-box"><span class="logo-fb">${mon}</span></div>`;
 }
 
-/* 3. APP STATE & API LOGIC */
+/* 3. APP STATE, 10-LANGUAGE I18N & API LOGIC */
 const S = {
   providers: [], combos: {}, telemetry: null,
   packRole: 'vibecoder', packData: null, uncensored: null,
   settings: {}, acl: {keys:[]}, cliTools: [],
   smartLogs: [], swarmRuns: [], health: null, budgets: {}, aliases: {}, tunnel: null,
-  chartMode: 'tokens', activeProv: null, view: 'providers'
+  catalog: {items:[], total_catalog:4491, total_filtered:0, page:1, total_pages:1, dept:'all', dept_counts:{}},
+  prompts: [], webhooks: [],
+  chartMode: 'tokens', activeProv: null, view: 'providers', lang: 'ru'
 };
 
-const VIEW_META = {
-  providers: ['провайдеры и эндпоинты', '312 бесплатных шлюзов, 24 Web-Cookie сессии и флагманы 2027 в 1 клик'],
-  overview: ['эндпоинт и аналитика', 'Локальный шлюз 127.0.0.1:20128, динамика токенов, экономия и трассировка запросов'],
-  pack: ['пак для работы', 'Сборка бесплатного стека под Claude Opus 5.6, GPT-6.3 Astra, Gemini 4 и DeepSeek V4.1'],
-  uncensored: ['модели без цензуры', 'Прямой пул auto/uncensored: Venice 1.2, DeepSeek V4.1 Raw, GLM-5.4 Heretic, Hermes 4 405B'],
-  routing: ['комбо, smart routing и swarm', '9 каскадов с бюджетами, 5-стадийный Swarm, мониторинг здоровья и A/B-тест'],
-  settings: ['cli, token saver и acl', 'Подключение Claude Code / Codex / OpenCode в 1 клик, RTK, туннель и MCP']
+const I18N = {
+  ru: {
+    nav_overview:'Эндпоинт и Обзор', nav_providers:'Провайдеры', nav_catalog:'Каталог API', nav_routing:'Комбо и Swarm',
+    nav_pack:'Пак для работы', nav_uncensored:'Без цензуры', nav_tools_sec:'Инструменты', nav_lab:'Лаборатория / Lab',
+    nav_settings:'CLI, Token Saver и ACL', sys_label:'Система', bot_free:'всё бесплатно', btn_search:'Поиск', btn_add:'+ Добавить',
+    cat_all:'Все (312)', cat_ready:'Активные', cat_flagship:'Флагманские API', cat_cookie:'Web-Cookie (24)', cat_keyless:'Без ключа', cat_uncensored:'Без цензуры',
+    sort_score:'По рейтингу ↓', sort_ready:'Сначала активные', sort_az:'Имя A → Z', sort_za:'Имя Z → A', sort_cookie:'Сначала Web-Cookie', sort_keyless:'Сначала Keyless $0',
+    csort_score:'По Abuz Score ↓', csort_nocard:'Сначала без карты', csort_anthropic:'Сначала Anthropic API', csort_stars:'GitHub ★ ↓',
+    flt_nocard:'Без карты', btn_import_pc:'Импорт с ПК', btn_enable_keyless:'Вкл. Keyless', btn_reset:'Сбросить',
+    lab_play:'Playground', lab_play_sub:'Быстрый тест любого комбо или модели 2027 + экспорт в cURL / Python',
+    lab_bench:'Бенчмарк', lab_bench_t:'Latency Arena — живой замер скорости шлюзов', lab_bench_sub:'Параллельный пинг активных провайдеров с сортировкой по реальной задержке',
+    lab_quotas:'Квоты и Кэш', lab_prompts:'Библиотека промптов', lab_hooks:'Вебхуки и Metrics',
+    lbl_model:'Модель или комбо', btn_send:'Отправить', lbl_response:'Ответ шлюза', btn_run_bench:'Запустить замер',
+    btn_to_router:'+ В роутер', btn_site:'Сайт ↗',
+    v_providers:['провайдеры и эндпоинты','312 бесплатных шлюзов, 24 Web-Cookie сессии и флагманы 2027 в 1 клик'],
+    v_catalog:['каталог 4 491 api','Вся живая база бесплатных LLM, парсинга, фото, прокси, голоса и VPS с сортировкой'],
+    v_overview:['эндпоинт и аналитика','Локальный шлюз 127.0.0.1:20128, динамика токенов, экономия и трассировка запросов'],
+    v_pack:['пак для работы','Сборка бесплатного стека под Claude Opus 5.6, GPT-6.3 Astra, Gemini 4 и DeepSeek V4.1'],
+    v_uncensored:['модели без цензуры','Прямой пул auto/uncensored: Venice 1.2, DeepSeek V4.1 Raw, GLM-5.4 Heretic, Hermes 4 405B'],
+    v_routing:['комбо, smart routing и swarm','9 каскадов с бюджетами, 5-стадийный Swarm, мониторинг здоровья и A/B-тест'],
+    v_lab:['лаборатория и инструменты','Playground, Latency Arena, трекер квот и кэша, промпты, вебхуки и Prometheus /metrics'],
+    v_settings:['cli, token saver и acl','Подключение Claude Code / Codex / OpenCode в 1 клик, RTK, туннель и MCP']
+  },
+  en: {
+    nav_overview:'Endpoint & Analytics', nav_providers:'Providers', nav_catalog:'4,491 API Catalog', nav_routing:'Combos & Swarm',
+    nav_pack:'Starter Pack', nav_uncensored:'Uncensored', nav_tools_sec:'Tools', nav_lab:'Power Lab',
+    nav_settings:'CLI, Token Saver & ACL', sys_label:'System', bot_free:'all free in TG', btn_search:'Search', btn_add:'+ Add',
+    cat_all:'All (312)', cat_ready:'Active', cat_flagship:'Flagship APIs', cat_cookie:'Web-Cookie (24)', cat_keyless:'Keyless', cat_uncensored:'Uncensored',
+    sort_score:'Score ↓', sort_ready:'Active First', sort_az:'Name A → Z', sort_za:'Name Z → A', sort_cookie:'Web-Cookie First', sort_keyless:'Keyless $0 First',
+    csort_score:'Abuz Score ↓', csort_nocard:'No Card First', csort_anthropic:'Anthropic API First', csort_stars:'GitHub ★ ↓',
+    flt_nocard:'No Card', btn_import_pc:'Import PC', btn_enable_keyless:'Enable Keyless', btn_reset:'Reset',
+    lab_play:'Playground', lab_play_sub:'Instant test for any 2027 flagship combo + 1-click cURL / Python export',
+    lab_bench:'Benchmark', lab_bench_t:'Latency Arena — Live Gateway Speed Benchmark', lab_bench_sub:'Parallel ping of active providers ranked by real latency',
+    lab_quotas:'Quotas & Cache', lab_prompts:'Prompt Library', lab_hooks:'Webhooks & Metrics',
+    lbl_model:'Model or Combo', btn_send:'Run', lbl_response:'Gateway Response', btn_run_bench:'Run Benchmark',
+    btn_to_router:'+ To Router', btn_site:'Open ↗',
+    v_providers:['providers & endpoints','312 free AI gateways, 24 Web-Cookie lanes, and 2027 flagship models in 1 click'],
+    v_catalog:['full 4,491 api catalog','Every live free LLM, scraping, photo, proxy, voice & VPS service with multi-sort'],
+    v_overview:['endpoint & analytics','Local gateway 127.0.0.1:20128, token flow, cost savings & request traces'],
+    v_pack:['work starter pack','Build a zero-cost stack for Claude Opus 5.6, GPT-6.3 Astra, Gemini 4 & DeepSeek V4.1'],
+    v_uncensored:['uncensored models','Direct auto/uncensored pool: Venice 1.2, DeepSeek V4.1 Raw, GLM-5.4 Heretic, Hermes 4 405B'],
+    v_routing:['combos, smart routing & swarm','9 budgeted cascades, 5-stage Swarm, sliding-window health & A/B arena'],
+    v_lab:['power tools lab','Playground, Latency Arena, quota & cache inspector, prompt library, webhooks & Prometheus'],
+    v_settings:['cli, token saver & acl','1-click Claude Code / Codex / OpenCode setup, RTK compression, tunnel & MCP']
+  },
+  uk: {
+    nav_overview:'Ендпоінт і Огляд', nav_providers:'Провайдери', nav_catalog:'Каталог API', nav_routing:'Комбо і Swarm',
+    nav_pack:'Пак для роботи', nav_uncensored:'Без цензури', nav_tools_sec:'Інструменти', nav_lab:'Лабораторія / Lab',
+    nav_settings:'CLI, Token Saver і ACL', sys_label:'Система', bot_free:'все безкоштовно', btn_search:'Пошук', btn_add:'+ Додати',
+    sort_score:'За рейтингом ↓', sort_ready:'Спочатку активні', sort_az:'Назва A → Z', sort_za:'Назва Z → A',
+    csort_score:'За Abuz Score ↓', csort_nocard:'Без картки', csort_anthropic:'Anthropic API', csort_stars:'GitHub ★ ↓',
+    flt_nocard:'Без картки', btn_import_pc:'Імпорт з ПК', btn_enable_keyless:'Увімк. Keyless', btn_reset:'Скинути',
+    lab_play:'Playground', lab_bench:'Бенчмарк', lab_quotas:'Квоти і Кеш', lab_prompts:'Бібліотека промптів', lab_hooks:'Вебхуки і Metrics',
+    btn_send:'Надіслати', btn_run_bench:'Запустити тест', btn_to_router:'+ У роутер', btn_site:'Сайт ↗',
+    v_providers:['провайдери та ендпоінти','312 безкоштовних шлюзів, 24 Web-Cookie сесії та флагмани 2027 в 1 клік'],
+    v_catalog:['каталог 4 491 api','Уся жива база безкоштовних LLM, парсингу, фото, проксі, голосу та VPS із сортуванням'],
+    v_lab:['лабораторія та інструменти','Playground, Latency Arena, трекер квот і кешу, промпти, вебхуки та Prometheus']
+  },
+  zh: {
+    nav_overview:'端点与分析', nav_providers:'服务商', nav_catalog:'4,491 API 目录', nav_routing:'组合与 Swarm',
+    nav_pack:'工作启动包', nav_uncensored:'无审查模型', nav_tools_sec:'高级工具', nav_lab:'实验室 Lab',
+    nav_settings:'CLI、省 Token 与 ACL', sys_label:'系统状态', bot_free:'Telegram 免费用', btn_search:'搜索', btn_add:'+ 添加',
+    cat_all:'全部 (312)', cat_ready:'已激活', cat_flagship:'旗舰 API', cat_cookie:'Web-Cookie (24)', cat_keyless:'免密钥', cat_uncensored:'无审查',
+    sort_score:'评分 ↓', sort_ready:'已激活优先', sort_az:'名称 A → Z', sort_za:'名称 Z → A', sort_cookie:'Web-Cookie 优先', sort_keyless:'Keyless $0 优先',
+    csort_score:'Abuz 评分 ↓', csort_nocard:'免绑卡优先', csort_anthropic:'Anthropic 优先', csort_stars:'GitHub ★ ↓',
+    flt_nocard:'免绑卡', btn_import_pc:'本机导入', btn_enable_keyless:'启用 Keyless', btn_reset:'重置',
+    lab_play:'演练场', lab_bench:'测速竞技场', lab_quotas:'配额与缓存', lab_prompts:'提示词库', lab_hooks:'Webhook 与指标',
+    lbl_model:'模型或组合', btn_send:'发送', lbl_response:'网关响应', btn_run_bench:'开始测速', btn_to_router:'+ 加入路由', btn_site:'访问 ↗',
+    v_providers:['服务商与端点','312 个免费 AI 网关、24 个 Web-Cookie 通道与 2027 旗舰模型一键接入'],
+    v_catalog:['4,491 免费 API 全库','覆盖 LLM、爬虫、图像、代理、语音与 VPS，支持多维排序与一键加入'],
+    v_lab:['工具实验室','Playground、延迟测速、配额与缓存检查、提示词库、Webhook 与 Prometheus']
+  },
+  es: {
+    nav_overview:'Endpoint y Analítica', nav_providers:'Proveedores', nav_catalog:'Catálogo 4.491 API', nav_routing:'Combos y Swarm',
+    nav_pack:'Pack de Trabajo', nav_uncensored:'Sin Censura', nav_tools_sec:'Herramientas', nav_lab:'Laboratorio',
+    nav_settings:'CLI, Token Saver y ACL', sys_label:'Sistema', bot_free:'todo gratis', btn_search:'Buscar', btn_add:'+ Añadir',
+    sort_score:'Puntuación ↓', sort_ready:'Activos primero', sort_az:'Nombre A → Z', sort_za:'Nombre Z → A',
+    flt_nocard:'Sin tarjeta', btn_import_pc:'Importar PC', btn_enable_keyless:'Activar Keyless', btn_reset:'Reiniciar',
+    lab_play:'Playground', lab_bench:'Benchmark', lab_quotas:'Cuotas y Caché', lab_prompts:'Prompts', lab_hooks:'Webhooks y Metrics',
+    btn_send:'Enviar', btn_run_bench:'Medir latencia', btn_to_router:'+ Al Router', btn_site:'Abrir ↗',
+    v_providers:['proveedores y endpoints','312 pasarelas gratis, 24 sesiones Web-Cookie y modelos flagship 2027'],
+    v_catalog:['catálogo 4.491 api','Toda la base de LLM, scraping, imagen, voz y VPS con ordenación inteligente'],
+    v_lab:['laboratorio de herramientas','Playground, Latency Arena, cuotas, caché, prompts, webhooks y Prometheus']
+  },
+  de: {
+    nav_overview:'Endpunkt & Analyse', nav_providers:'Anbieter', nav_catalog:'4.491 API-Katalog', nav_routing:'Kombos & Swarm',
+    nav_pack:'Starter-Paket', nav_uncensored:'Unzensiert', nav_tools_sec:'Werkzeuge', nav_lab:'Labor / Tools',
+    nav_settings:'CLI, Token Saver & ACL', sys_label:'System', bot_free:'alles kostenlos', btn_search:'Suchen', btn_add:'+ Hinzufügen',
+    sort_score:'Bewertung ↓', sort_ready:'Aktive zuerst', sort_az:'Name A → Z', sort_za:'Name Z → A',
+    flt_nocard:'Ohne Karte', btn_import_pc:'PC-Import', btn_enable_keyless:'Keyless ein', btn_reset:'Zurücksetzen',
+    lab_play:'Playground', lab_bench:'Benchmark', lab_quotas:'Quotas & Cache', lab_prompts:'Prompt-Bibliothek', lab_hooks:'Webhooks & Metrics',
+    btn_send:'Senden', btn_run_bench:'Test starten', btn_to_router:'+ Zum Router', btn_site:'Öffnen ↗',
+    v_providers:['anbieter & endpunkte','312 kostenlose Gateways, 24 Web-Cookie-Sessions & 2027 Flaggschiffe'],
+    v_catalog:['4.491 api-katalog','Alle kostenlosen LLM-, Parsing-, Foto-, Proxy- & VPS-Dienste sortierbar'],
+    v_lab:['werkzeug-labor','Playground, Latency Arena, Quotas, Cache, Prompts, Webhooks & Prometheus']
+  },
+  fr: {
+    nav_overview:'Endpoint & Analytique', nav_providers:'Fournisseurs', nav_catalog:'Catalogue 4 491 API', nav_routing:'Combos & Swarm',
+    nav_pack:'Pack Démarrage', nav_uncensored:'Sans Censure', nav_tools_sec:'Outils', nav_lab:'Laboratoire',
+    nav_settings:'CLI, Token Saver & ACL', sys_label:'Système', bot_free:'tout gratuit', btn_search:'Rechercher', btn_add:'+ Ajouter',
+    sort_score:'Score ↓', sort_ready:'Actifs d’abord', sort_az:'Nom A → Z', sort_za:'Nom Z → A',
+    flt_nocard:'Sans carte', btn_import_pc:'Importer PC', btn_enable_keyless:'Activer Keyless', btn_reset:'Réinitialiser',
+    lab_play:'Playground', lab_bench:'Benchmark', lab_quotas:'Quotas & Cache', lab_prompts:'Prompts', lab_hooks:'Webhooks & Metrics',
+    btn_send:'Envoyer', btn_run_bench:'Lancer le test', btn_to_router:'+ Routeur', btn_site:'Ouvrir ↗',
+    v_providers:['fournisseurs & endpoints','312 passerelles gratuites, 24 sessions Web-Cookie et modèles 2027'],
+    v_catalog:['catalogue 4 491 api','Tous les services LLM, scraping, photo, audio et VPS avec tri avancé'],
+    v_lab:['laboratoire d’outils','Playground, Latency Arena, quotas, cache, prompts, webhooks et Prometheus']
+  },
+  ja: {
+    nav_overview:'エンドポイント分析', nav_providers:'プロバイダー', nav_catalog:'4,491 APIカタログ', nav_routing:'コンボ & Swarm',
+    nav_pack:'スターターパック', nav_uncensored:'検閲なしモデル', nav_tools_sec:'ツール', nav_lab:'ラボ / ツール',
+    nav_settings:'CLI・省トークン・ACL', sys_label:'システム', bot_free:'TGで無料利用', btn_search:'検索', btn_add:'+ 追加',
+    sort_score:'スコア順 ↓', sort_ready:'有効優先', sort_az:'名前 A → Z', sort_za:'名前 Z → A',
+    flt_nocard:'カード不要', btn_import_pc:'PC取込', btn_enable_keyless:'Keyless有効化', btn_reset:'リセット',
+    lab_play:'プレイグラウンド', lab_bench:'速度ベンチマーク', lab_quotas:'クォータとキャッシュ', lab_prompts:'プロンプト集', lab_hooks:'Webhook & Metrics',
+    btn_send:'送信', btn_run_bench:'計測開始', btn_to_router:'+ 追加', btn_site:'開く ↗',
+    v_providers:['プロバイダーとエンドポイント','312個の無料ゲートウェイ、24 Web-Cookie、2027フラッグシップをワンクリック接続'],
+    v_catalog:['4,491 無料APIカタログ','LLM・スクレイピング・画像・音声・VPSを並び替え＆即ルーター追加'],
+    v_lab:['パワーラボ','Playground、レイテンシ計測、クォータ/キャッシュ管理、プロンプト集、Prometheus']
+  },
+  ko: {
+    nav_overview:'엔드포인트 및 분석', nav_providers:'프로바이더', nav_catalog:'4,491 API 카탈로그', nav_routing:'콤보 & Swarm',
+    nav_pack:'스타터 팩', nav_uncensored:'무검열 모델', nav_tools_sec:'도구', nav_lab:'파워 랩',
+    nav_settings:'CLI · 토큰절약 · ACL', sys_label:'시스템', bot_free:'텔레그램 무료', btn_search:'검색', btn_add:'+ 추가',
+    sort_score:'점수순 ↓', sort_ready:'활성 우선', sort_az:'이름 A → Z', sort_za:'이름 Z → A',
+    flt_nocard:'카드 불필요', btn_import_pc:'PC 가져오기', btn_enable_keyless:'Keyless 켜기', btn_reset:'초기화',
+    lab_play:'플레이그라운드', lab_bench:'속도 벤치마크', lab_quotas:'쿼터 및 캐시', lab_prompts:'프롬프트 라이브러리', lab_hooks:'웹훅 & Metrics',
+    btn_send:'실행', btn_run_bench:'벤치마크 실행', btn_to_router:'+ 라우터 추가', btn_site:'열기 ↗',
+    v_providers:['프로바이더 및 엔드포인트','312개 무료 게이트웨이, 24 Web-Cookie 세션 및 2027 플래그십 원클릭'],
+    v_catalog:['4,491 무료 API 카탈로그','LLM·파싱·이미지·음성·VPS 전체 정렬 및 라우터 즉시 추가'],
+    v_lab:['파워 툴 랩','Playground, 지연시간 아레나, 쿼터/캐시, 프롬프트, 웹훅 및 Prometheus']
+  },
+  pt: {
+    nav_overview:'Endpoint e Analítica', nav_providers:'Provedores', nav_catalog:'Catálogo 4.491 API', nav_routing:'Combos e Swarm',
+    nav_pack:'Pacote Inicial', nav_uncensored:'Sem Censura', nav_tools_sec:'Ferramentas', nav_lab:'Laboratório',
+    nav_settings:'CLI, Token Saver e ACL', sys_label:'Sistema', bot_free:'tudo grátis', btn_search:'Buscar', btn_add:'+ Adicionar',
+    sort_score:'Pontuação ↓', sort_ready:'Ativos primeiro', sort_az:'Nome A → Z', sort_za:'Nome Z → A',
+    flt_nocard:'Sem cartão', btn_import_pc:'Importar PC', btn_enable_keyless:'Ativar Keyless', btn_reset:'Limpar',
+    lab_play:'Playground', lab_bench:'Benchmark', lab_quotas:'Cotas e Cache', lab_prompts:'Prompts', lab_hooks:'Webhooks e Metrics',
+    btn_send:'Enviar', btn_run_bench:'Testar velocidade', btn_to_router:'+ No Router', btn_site:'Abrir ↗',
+    v_providers:['provedores e endpoints','312 gateways grátis, 24 sessões Web-Cookie e modelos 2027 em 1 clique'],
+    v_catalog:['catálogo 4.491 api','Todos os serviços gratuitos de LLM, scraping, foto, voz e VPS com ordenação'],
+    v_lab:['laboratório de ferramentas','Playground, Latency Arena, cotas, cache, prompts, webhooks e Prometheus']
+  }
 };
+
+function t(key){
+  const cur = I18N[S.lang] || I18N.ru;
+  return cur[key] ?? I18N.en[key] ?? I18N.ru[key] ?? key;
+}
+
+function setLang(lang){
+  S.lang = I18N[lang] ? lang : 'ru';
+  try{localStorage.setItem('iishko_lang', S.lang)}catch(_){}
+  applyLang();
+}
+
+function applyLang(){
+  document.documentElement.lang = S.lang;
+  const sel = document.getElementById('langSel');
+  if(sel) sel.value = S.lang;
+  document.querySelectorAll('[data-i18n]').forEach(el=>{
+    const v = t(el.dataset.i18n);
+    if(typeof v === 'string') el.textContent = v;
+  });
+  const ps=document.getElementById('provSearch');
+  if(ps) ps.placeholder = S.lang==='ru'?'Поиск провайдеров и моделей (Opus 5.6, Astra, DeepSeek, Venice)…':S.lang==='zh'?'搜索服务商与模型 (Opus 5.6, Astra, DeepSeek, Venice)…':'Search providers & models (Opus 5.6, Astra, DeepSeek, Venice)…';
+  const cs=document.getElementById('catSearch');
+  if(cs) cs.placeholder = S.lang==='ru'?'Поиск по всем 4 491 API (LLM, парсинг, фото, прокси, голос, VPS)…':S.lang==='zh'?'搜索全部 4,491 个 API (LLM、爬虫、图像、代理、语音、VPS)…':'Search all 4,491 APIs (LLM, scraping, image, proxy, voice, VPS)…';
+  const vm = t('v_'+S.view);
+  if(Array.isArray(vm)){
+    document.getElementById('topTitle').textContent = vm[0];
+    document.getElementById('topSub').textContent = vm[1];
+  }
+  if(S.providers.length) renderProviders();
+  if(S.view==='catalog') renderCatalog();
+}
 
 const DEMO_RECENT = [
   {ts:'2м назад', provider:'aclide', model:'claude-opus-5-6', proto:'Anthropic', ttft:184, lat:640, tokens:2840, cached:1120, saved:0.084, ok:true},
@@ -1058,34 +1484,50 @@ function toggleTheme(){
   if(window.redrawGlyphBg)window.redrawGlyphBg();
   renderUsageChart();
 }
-(function(){try{const t=localStorage.getItem('iishko_theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(_){}})();
+(function(){
+  try{
+    const th=localStorage.getItem('iishko_theme');if(th==='light'||th==='dark')document.documentElement.setAttribute('data-theme',th);
+    const lg=localStorage.getItem('iishko_lang');if(lg&&I18N[lg])S.lang=lg;
+  }catch(_){}
+})();
 
 function switchView(v){
   S.view=v;
   document.querySelectorAll('.nav-item').forEach(b=>b.classList.toggle('active',b.dataset.view===v));
   document.querySelectorAll('.view').forEach(s=>s.classList.toggle('active',s.id==='view-'+v));
-  const [t,sub]=VIEW_META[v]||['iishkoRouter',''];
-  document.getElementById('topTitle').textContent=t;
-  document.getElementById('topSub').textContent=sub;
+  const vm=t('v_'+v);
+  document.getElementById('topTitle').textContent=Array.isArray(vm)?vm[0]:'iishkoRouter';
+  document.getElementById('topSub').textContent=Array.isArray(vm)?vm[1]:'';
+  if(v==='catalog'&&!S.catalog.items.length)loadCatalog(1);
   if(v==='pack'&&!S.packData)loadPack(S.packRole);
   if(v==='uncensored'&&!S.uncensored)loadUncensored();
   if(v==='routing'){renderCombos();refreshSmart();refreshSwarm();refreshHealth();loadAliases()}
+  if(v==='lab'){loadQuotasAndCache();loadPrompts();loadWebhooksAndMetrics()}
   if(v==='settings'){loadCli();loadSettings();loadAcl();loadTunnel()}
 }
 
 function switchRt(tab){
-  document.querySelectorAll('.subtab').forEach(b=>b.classList.toggle('active',b.dataset.rt===tab));
+  document.querySelectorAll('#view-routing .subtab').forEach(b=>b.classList.toggle('active',b.dataset.rt===tab));
   document.querySelectorAll('.rt-pane').forEach(p=>p.style.display=p.id==='rt-'+tab?'block':'none');
+}
+function switchLab(tab){
+  document.querySelectorAll('#view-lab .subtab').forEach(b=>b.classList.toggle('active',b.dataset.lab===tab));
+  document.querySelectorAll('.lab-pane').forEach(p=>p.style.display=p.id==='lab-'+tab?'block':'none');
+  if(tab==='quotas')loadQuotasAndCache();
+  if(tab==='prompts')loadPrompts();
+  if(tab==='webhooks')loadWebhooksAndMetrics();
 }
 function openModal(id){document.getElementById(id).classList.add('open')}
 function closeModal(id){document.getElementById(id).classList.remove('open')}
-function openQuickAdd(){document.getElementById('qaInput').value='';document.getElementById('qaStatus').textContent='';openModal('quickAddModal');setTimeout(()=>document.getElementById('qaInput').focus(),50)}
+function openQuickAdd(prefill){document.getElementById('qaInput').value=prefill||'';document.getElementById('qaStatus').textContent='';openModal('quickAddModal');setTimeout(()=>document.getElementById('qaInput').focus(),50)}
 
 function openCmd(){openModal('cmdModal');const i=document.getElementById('cmdInput');i.value='';renderCmd();setTimeout(()=>i.focus(),40)}
 function renderCmd(){
   const q=(document.getElementById('cmdInput').value||'').trim().toLowerCase();
   const acts=[
     {t:'+ Добавить ключ или Web-Cookie',k:'quick-add',fn:()=>{closeModal('cmdModal');openQuickAdd()}},
+    {t:'Каталог всех 4 491 API + сортировка',k:'catalog',fn:()=>{closeModal('cmdModal');switchView('catalog')}},
+    {t:'Лаборатория: Playground, Бенчмарк, Квоты',k:'lab',fn:()=>{closeModal('cmdModal');switchView('lab')}},
     {t:'Импорт ключей с ПК (.env / Ollama)',k:'import',fn:()=>{closeModal('cmdModal');autoImportPC()}},
     {t:'Пак для работы (2027 флагманы)',k:'pack',fn:()=>{closeModal('cmdModal');switchView('pack')}},
     {t:'Модели без цензуры (auto/uncensored)',k:'uncensored',fn:()=>{closeModal('cmdModal');switchView('uncensored')}},
@@ -1105,10 +1547,11 @@ document.addEventListener('keydown',e=>{
   if(e.key==='Escape')['quickAddModal','provModal','cmdModal'].forEach(closeModal);
 });
 
-/* PROVIDERS GRID (uncluttered Glyph-edition cards with real logos!) */
+/* PROVIDERS GRID (uncluttered Glyph-edition cards with real logos + multi-sort!) */
 function renderProviders(){
   const q=(document.getElementById('provSearch').value||'').trim().toLowerCase();
   const cat=document.getElementById('provCat').value;
+  const sortMode=(document.getElementById('provSort')?.value)||'score_desc';
   let list=S.providers.filter(p=>{
     if(q){
       const hay=`${p.name} ${p.id} ${p.default_model||''} ${(p.models||[]).join(' ')} ${p.quota||''}`.toLowerCase();
@@ -1122,47 +1565,65 @@ function renderProviders(){
     return true;
   });
 
+  const sorter=(a,b)=>{
+    if(sortMode==='name_asc')return (a.name||'').localeCompare(b.name||'');
+    if(sortMode==='name_desc')return (b.name||'').localeCompare(a.name||'');
+    if(sortMode==='ready_first')return (b.ready?1:0)-(a.ready?1:0)||((b.abuz_score||0)-(a.abuz_score||0));
+    if(sortMode==='cookie_first')return ((b.auth_mode==='cookie')?1:0)-((a.auth_mode==='cookie')?1:0)||((b.abuz_score||0)-(a.abuz_score||0));
+    if(sortMode==='keyless_first')return (b.keyless?1:0)-(a.keyless?1:0)||((b.abuz_score||0)-(a.abuz_score||0));
+    return ((b.abuz_score||0)-(a.abuz_score||0))||(a.name||'').localeCompare(b.name||'');
+  };
+  list.sort(sorter);
+
   const active=list.filter(p=>p.has_key||p.keyless);
   const cookies=list.filter(p=>!p.has_key&&p.auth_mode==='cookie');
   const apiList=list.filter(p=>!p.has_key&&!p.keyless&&p.auth_mode!=='cookie');
 
-  // Connected / Ready card (with status badge + clean toggle switch)
+  const lblConn = S.lang==='ru'?'1 подключён':S.lang==='zh'?'已连接':'Connected';
+  const lblFree = S.lang==='ru'?'Готов · $0':S.lang==='zh'?'就绪 · $0':'Ready · $0';
+  const lblNone = S.lang==='ru'?'Нет подключений':S.lang==='zh'?'未配置':'Not connected';
   const activeTile=p=>`
     <div class="ptile connected" onclick="openProvModal('${esc(p.id)}')">
       ${providerLogoHtml(p)}
       <div class="ptile-body">
         <div class="ptile-name">${esc(p.name)}</div>
-        <div class="ptile-sub"><span class="badge-ok">${p.has_key?'1 подключён':'Готов · $0'}</span><span class="pill-mini">${esc((p.default_model||'auto').split('/').pop().slice(0,18))}</span></div>
+        <div class="ptile-sub"><span class="badge-ok">${p.has_key?lblConn:lblFree}</span><span class="pill-mini">${esc((p.default_model||'auto').split('/').pop().slice(0,18))}</span></div>
       </div>
       <div class="sw ${p.enabled!==false?'on':''}" onclick="event.stopPropagation();toggleProv('${esc(p.id)}',${p.enabled===false?'true':'false'})"></div>
     </div>`;
 
-  // Clean Unconnected card (zero toggle/pill noise — pure logo + name + quiet model/status!)
   const cleanTile=p=>`
     <div class="ptile" onclick="openProvModal('${esc(p.id)}')">
       ${providerLogoHtml(p)}
       <div class="ptile-body">
         <div class="ptile-name">${esc(p.name)}</div>
-        <div class="ptile-sub">${esc(p.auth_mode==='cookie'?(p.default_model||'Web-Cookie'):(p.default_model&&p.default_model!=='auto'?p.default_model:'Нет подключений'))}</div>
+        <div class="ptile-sub">${esc(p.auth_mode==='cookie'?(p.default_model||'Web-Cookie'):(p.default_model&&p.default_model!=='auto'?p.default_model:lblNone))}</div>
       </div>
     </div>`;
 
   let out='';
-  if(active.length){
+  if(sortMode==='name_asc'||sortMode==='name_desc'||sortMode==='ready_first'||sortMode==='cookie_first'||sortMode==='keyless_first'){
     out+=`<div class="sec-head">
-      <div class="sec-title">Активные шлюзы и Keyless <span class="sec-meta">${active.length}</span></div>
-      <button class="btn btn-sm" onclick="openQuickAdd()">+ Подключить ключ</button>
-    </div><div class="tile-grid-3">${active.slice(0,q?30:6).map(activeTile).join('')}</div>`;
-  }
-  if(cookies.length){
-    out+=`<div class="sec-head">
-      <div class="sec-title">Флагманские Web-Cookie сессии (без API-ключа) <span class="sec-meta">${cookies.length} платформ</span></div>
-    </div><div class="tile-grid">${cookies.slice(0,q?40:16).map(cleanTile).join('')}</div>`;
-  }
-  if(apiList.length){
-    out+=`<div class="sec-head">
-      <div class="sec-title">API-провайдеры 2027 (OpenAI / Anthropic / Gemini) <span class="sec-meta">${apiList.length} в базе</span></div>
-    </div><div class="tile-grid">${apiList.slice(0,q?100:24).map(cleanTile).join('')}</div>`;
+      <div class="sec-title">${esc(t('nav_providers'))} <span class="sec-meta">${list.length}</span></div>
+      <button class="btn btn-sm" onclick="switchView('catalog')">${esc(t('nav_catalog'))} (4 491) ↗</button>
+    </div><div class="tile-grid">${list.slice(0,q?120:48).map(p=>(p.has_key||p.keyless)?activeTile(p):cleanTile(p)).join('')}</div>`;
+  }else{
+    if(active.length){
+      out+=`<div class="sec-head">
+        <div class="sec-title">Активные шлюзы и Keyless <span class="sec-meta">${active.length}</span></div>
+        <button class="btn btn-sm" onclick="openQuickAdd()">+ Подключить ключ</button>
+      </div><div class="tile-grid-3">${active.slice(0,q?30:6).map(activeTile).join('')}</div>`;
+    }
+    if(cookies.length){
+      out+=`<div class="sec-head">
+        <div class="sec-title">Флагманские Web-Cookie сессии (без API-ключа) <span class="sec-meta">${cookies.length} платформ</span></div>
+      </div><div class="tile-grid">${cookies.slice(0,q?40:16).map(cleanTile).join('')}</div>`;
+    }
+    if(apiList.length){
+      out+=`<div class="sec-head">
+        <div class="sec-title">API-провайдеры 2027 (OpenAI / Anthropic / Gemini) <span class="sec-meta">${apiList.length} в базе</span></div>
+      </div><div class="tile-grid">${apiList.slice(0,q?100:24).map(cleanTile).join('')}</div>`;
+    }
   }
   document.getElementById('provSections').innerHTML=out||'<div class="panel" style="text-align:center;color:var(--text-3)">Провайдеры не найдены</div>';
 }
@@ -1385,6 +1846,283 @@ async function stopTunnel(){await api('/api/tunnel/stop',{method:'POST'});toast(
 async function exportSync(){copyText(JSON.stringify(await api('/api/sync/export'),null,2),'JSON конфига скопирован')}
 async function openSyncImport(){const raw=prompt('Вставьте JSON конфига:');if(!raw)return;try{await api('/api/sync/import',{method:'POST',headers:{'Content-Type':'application/json'},body:raw});toast('Импортировано');refreshAll()}catch(e){toast('Ошибка JSON: '+e.message)}}
 
+/* 4. FULL CATALOG 4,491 API EXPLORER + SORTING */
+const DEPT_META = [
+  ['all','Все'],
+  ['01-llm-inference','LLM и шлюзы'],
+  ['02-parsing-scraping-search','Парсинг / SERP'],
+  ['03-coding-agents-ide','Кодинг / IDE'],
+  ['04-multimodal-media','Фото / Видео / Аудио'],
+  ['05-compute-vps-sandboxes','VPS / Песочницы'],
+  ['06-cloud-credits-and-grants','Облако / Гранты'],
+  ['07-backend-data-infra','БД / Инфра'],
+  ['08-public-data-osint-finance','OSINT / Финансы'],
+  ['09-local-and-selfhosted-oss','OSS / Локально']
+];
+let _catTimer=null;
+function debouncedCatalog(){clearTimeout(_catTimer);_catTimer=setTimeout(()=>loadCatalog(1),180)}
+function toggleChk(el){el.closest('.chk-pill')?.classList.toggle('on',el.checked)}
+function setCatalogDept(d){S.catalog.dept=d;loadCatalog(1)}
+function resetCatalogFilters(){
+  document.getElementById('catSearch').value='';
+  document.getElementById('catSort').value='score_desc';
+  ['catNoCard','catKeyless','catAnthropic'].forEach(id=>{const el=document.getElementById(id);if(el){el.checked=false;toggleChk(el)}});
+  S.catalog.dept='all';
+  loadCatalog(1);
+}
+async function loadCatalog(page){
+  const q=(document.getElementById('catSearch')?.value||'').trim();
+  const sort=(document.getElementById('catSort')?.value)||'score_desc';
+  const noCard=!!document.getElementById('catNoCard')?.checked;
+  const keyless=!!document.getElementById('catKeyless')?.checked;
+  const anthropic=!!document.getElementById('catAnthropic')?.checked;
+  const p=Math.max(1,page||1);
+  const qs=new URLSearchParams({q,dept:S.catalog.dept||'all',sort,page:String(p),limit:'36'});
+  if(noCard)qs.set('no_card','true');
+  if(keyless)qs.set('keyless','true');
+  if(anthropic)qs.set('anthropic','true');
+  try{
+    const d=await api('/api/catalog?'+qs.toString());
+    S.catalog={...S.catalog,...d,dept:S.catalog.dept||'all'};
+    const tot=d.total_catalog||4491;
+    const badge=document.getElementById('navCatCount');
+    if(badge)badge.textContent=tot.toLocaleString('ru-RU');
+    renderCatalog();
+  }catch(e){
+    const g=document.getElementById('catGrid');
+    if(g)g.innerHTML=`<div class="panel" style="grid-column:1/-1;color:var(--err)">Ошибка каталога: ${esc(e.message)}</div>`;
+  }
+}
+function renderCatalog(){
+  const c=S.catalog;
+  const dc=c.dept_counts||{};
+  const deptsEl=document.getElementById('catDepts');
+  if(deptsEl){
+    deptsEl.innerHTML=DEPT_META.map(([id,lbl])=>{
+      const cnt=id==='all'?(c.total_catalog||4491):(dc[id]||0);
+      return `<button class="chip ${c.dept===id?'active':''}" onclick="setCatalogDept('${id}')"><span>${esc(lbl)}</span><span class="chip-n">${cnt.toLocaleString('ru-RU')}</span></button>`;
+    }).join('');
+  }
+  const sumEl=document.getElementById('catSummary');
+  if(sumEl){
+    sumEl.innerHTML=`${(c.total_filtered||0).toLocaleString('ru-RU')} / ${(c.total_catalog||4491).toLocaleString('ru-RU')} API <span class="sec-meta">p.${c.page||1}/${c.total_pages||1}</span>`;
+  }
+  const grid=document.getElementById('catGrid');
+  if(grid){
+    const items=c.items||[];
+    if(!items.length){
+      grid.innerHTML='<div class="panel" style="grid-column:1/-1;text-align:center;color:var(--text-3)">Ничего не найдено — измените фильтры</div>';
+    }else{
+      grid.innerHTML=items.map((it,idx)=>{
+        const isKeyless=it.signup==='no_account'||it.tier==='keyless';
+        const score=it.abuz_score||0;
+        const stars=it.stars?`★ ${(it.stars>=1000?(it.stars/1000).toFixed(1)+'K':it.stars)}`:'';
+        const offer=(S.lang==='ru'&&it.free_offer_ru)?it.free_offer_ru:(it.free_offer||it.limits||'');
+        const badges=[
+          score?`<span class="pill-mini">Score ${score}</span>`:'',
+          isKeyless?`<span class="badge-ok">Keyless $0</span>`:'',
+          !it.card_required?`<span class="pill-mini">${esc(t('flt_nocard'))}</span>`:'',
+          it.anthropic_compatible?`<span class="pill-mini">Anthropic</span>`:'',
+          stars?`<span class="pill-mini">${esc(stars)}</span>`:''
+        ].filter(Boolean).slice(0,3).join('');
+        return `<div class="cat-card">
+          <div style="display:flex;align-items:center;gap:11px;min-width:0">
+            ${providerLogoHtml(it)}
+            <div style="min-width:0;flex:1">
+              <div class="ptile-name">${esc(it.name)}</div>
+              <div class="ptile-sub">${esc(it.subcat||it.department||'')}</div>
+            </div>
+          </div>
+          <div class="cat-desc">${esc(offer)}</div>
+          <div style="display:flex;flex-wrap:wrap;gap:5px">${badges}</div>
+          <div class="cat-foot">
+            <a class="btn btn-sm" href="${esc(it.url||'#')}" target="_blank" rel="noopener">${esc(t('btn_site'))}</a>
+            <button class="btn btn-sm btn-primary" onclick="addCatalogToRouter(${idx})">${esc(t('btn_to_router'))}</button>
+          </div>
+        </div>`;
+      }).join('');
+    }
+  }
+  const pager=document.getElementById('catPager');
+  if(pager){
+    const p=c.page||1, tp=c.total_pages||1;
+    pager.innerHTML=`
+      <span class="mono" style="color:var(--text-3)">${(c.total_filtered||0).toLocaleString('ru-RU')} services · page ${p} / ${tp}</span>
+      <div style="display:flex;gap:8px">
+        <button class="btn btn-sm" ${p<=1?'disabled style="opacity:.45;cursor:default"':''} onclick="loadCatalog(${p-1})">← Prev</button>
+        <button class="btn btn-sm" ${p>=tp?'disabled style="opacity:.45;cursor:default"':''} onclick="loadCatalog(${p+1})">Next →</button>
+      </div>`;
+  }
+}
+async function addCatalogToRouter(idx){
+  const it=(S.catalog.items||[])[idx];if(!it)return;
+  const existing=S.providers.find(p=>p.id===it.id);
+  if(existing){openProvModal(existing.id);return}
+  const base=(it.api_base||it.anthropic_base||'').trim();
+  const model=(it.models_sample&&it.models_sample[0])||'auto';
+  if(base&&(it.signup==='no_account'||it.tier==='keyless')){
+    try{
+      await api('/api/providers/custom',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:it.id,name:it.name,url:it.url,api_base:it.api_base||'',anthropic_base:it.anthropic_base||'',keyless:true,models:it.models_sample||[model],quota_summary:it.free_offer||''})});
+      toast(it.name+' добавлен в роутер!');
+      await refreshAll();
+      return;
+    }catch(_){}
+  }
+  const target=base||it.url||'https://api.example.com/v1';
+  openQuickAdd(`${target} | PASTE_API_KEY | ${model}`);
+  toast(`Вставьте ключ для ${it.name}`);
+}
+
+/* 5. POWER TOOLS LAB (Playground, Benchmark, Quotas & Cache, Prompts, Webhooks & Prometheus) */
+async function runPlayground(){
+  const btn=document.getElementById('pgRunBtn');
+  const out=document.getElementById('pgOut');
+  const meta=document.getElementById('pgMeta');
+  const model=(document.getElementById('pgModel').value||'auto/smart').trim();
+  const prompt=(document.getElementById('pgPrompt').value||'').trim();
+  const system=(document.getElementById('pgSys').value||'').trim();
+  if(!prompt){toast('Введите промпт');return}
+  btn.disabled=true;out.textContent='// Выполняем запрос через '+model+'…';
+  try{
+    const r=await api('/api/playground',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model,prompt,system,max_tokens:512})});
+    if(r.ok){
+      const prov=(r.meta&&r.meta.provider)||'gateway';
+      const cacheTag=(r.meta&&r.meta.cache)||'MISS';
+      meta.textContent=`${r.model||model} · ${prov} · ${r.latency_ms||0}ms · Cache ${cacheTag}`;
+      out.textContent=r.reply||'(empty response)';
+    }else{
+      meta.textContent=`Ошибка · ${r.latency_ms||0}ms`;
+      out.textContent='Error: '+(r.error||'No ready providers configured. Add a key or enable Keyless first.');
+    }
+  }catch(e){
+    meta.textContent='Ошибка запроса';
+    out.textContent='Error: '+e.message;
+  }finally{btn.disabled=false}
+}
+function copyPgSnippet(kind){
+  const model=(document.getElementById('pgModel').value||'auto/smart').trim();
+  const prompt=(document.getElementById('pgPrompt').value||'Hello!').replace(/"/g,'\\"');
+  const base=location.origin+'/v1';
+  if(kind==='curl'){
+    copyText(`curl ${base}/chat/completions \\\n  -H "Authorization: Bearer iishko-local" \\\n  -H "Content-Type: application/json" \\\n  -d '{"model":"${model}","messages":[{"role":"user","content":"${prompt}"}]}'`,'cURL скопирован');
+  }else{
+    copyText(`from openai import OpenAI\nclient = OpenAI(base_url="${base}", api_key="iishko-local")\nres = client.chat.completions.create(model="${model}", messages=[{"role":"user","content":"${prompt}"}])\nprint(res.choices[0].message.content)`,'Python-код скопирован');
+  }
+}
+async function runBenchmark(){
+  const btn=document.getElementById('benchBtn');
+  const tb=document.getElementById('benchTbody');
+  const lim=parseInt(document.getElementById('benchLim').value||'8',10);
+  btn.disabled=true;
+  tb.innerHTML='<tr><td colspan="6" style="text-align:center;color:var(--text-3);padding:20px">Замеряем скорость активных шлюзов параллельно…</td></tr>';
+  try{
+    const r=await api('/api/benchmark',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({limit:lim})});
+    const rows=r.results||[];
+    const maxLat=Math.max(...rows.map(x=>x.latency_ms||1),500);
+    tb.innerHTML=rows.length?rows.map((x,i)=>{
+      const pct=Math.max(6,Math.min(100,Math.round(((x.latency_ms||0)/maxLat)*100)));
+      return `<tr>
+        <td class="mono">${i+1}</td>
+        <td><div style="display:flex;align-items:center;gap:9px">${providerLogoHtml({id:x.provider_id,name:x.name,url:x.url})}<span class="td-strong">${esc(x.name)}</span></div></td>
+        <td class="mono">${esc(x.model||'auto')}</td>
+        <td><span class="sdot ${x.ok?'ok':'err'}" style="margin-right:6px"></span><span class="mono">${x.ok?'OK':'ERR'} (${x.status_code||0})</span></td>
+        <td class="mono"><span class="bench-bar-wrap"><span class="bench-bar ${x.ok?'ok':'err'}" style="width:${pct}%"></span></span>${x.latency_ms||0}ms</td>
+        <td style="max-width:220px;overflow:hidden;text-overflow:ellipsis">${esc(x.note||'')}</td>
+      </tr>`;
+    }).join(''):'<tr><td colspan="6" style="text-align:center;color:var(--text-3);padding:20px">Нет активных провайдеров — включите Keyless или добавьте ключ</td></tr>';
+  }catch(e){
+    tb.innerHTML=`<tr><td colspan="6" style="text-align:center;color:var(--err);padding:20px">${esc(e.message)}</td></tr>`;
+  }finally{btn.disabled=false}
+}
+async function loadQuotasAndCache(){
+  try{
+    const [q,c]=await Promise.all([api('/api/quotas'),api('/api/cache')]);
+    document.getElementById('cEntries').textContent=String(c.entries_count||0);
+    document.getElementById('cHits').textContent=String(c.cache_hits||0);
+    document.getElementById('cSavedTok').textContent=Number(c.saved_tokens||0).toLocaleString();
+    document.getElementById('cSavedUsd').textContent='$'+Number(c.saved_usd_est||0).toFixed(2);
+    const items=q.items||[];
+    document.getElementById('quotasTbody').innerHTML=items.length?items.slice(0,25).map(it=>`
+      <tr>
+        <td><div style="display:flex;align-items:center;gap:9px">${providerLogoHtml({id:it.provider_id,name:it.name,url:it.url})}<span class="td-strong">${esc(it.name)}</span></div></td>
+        <td><span class="pill-mini">${esc(it.auth_mode)}</span></td>
+        <td class="mono">${it.keys_count||0}</td>
+        <td style="max-width:260px;overflow:hidden;text-overflow:ellipsis">${esc(it.quota||'Free tier')}</td>
+        <td class="mono">${Math.round(it.success_rate||100)}% · ${it.avg_latency_ms||0}ms</td>
+        <td class="mono">${it.cooldown_sec>0?`<span style="color:var(--err)">${it.cooldown_sec}s</span>`:`<span style="color:var(--ok)">ready</span>`}</td>
+      </tr>`).join(''):'<tr><td colspan="6" style="text-align:center;color:var(--text-3);padding:18px">Нет активных квот</td></tr>';
+  }catch(_){}
+}
+async function clearCache(){
+  try{const r=await api('/api/cache/clear',{method:'POST'});toast(`Кэш очищен (${r.cleared||0})`);loadQuotasAndCache()}catch(e){toast(e.message)}
+}
+async function loadPrompts(){
+  try{
+    const r=await api('/api/prompts');
+    S.prompts=r.prompts||[];
+    document.getElementById('promptsGrid').innerHTML=S.prompts.map((p,i)=>`
+      <div class="cat-card">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+          <div class="td-strong">${esc(p.title)}</div>
+          <span class="pill-mini">${esc(p.tag||'custom')}</span>
+        </div>
+        <div class="cat-desc" style="-webkit-line-clamp:3;min-height:48px">${esc(p.text)}</div>
+        <div class="cat-foot">
+          <div style="display:flex;gap:6px">
+            <button class="btn btn-sm btn-primary" onclick="usePromptInPlayground(${i})">→ Playground</button>
+            <button class="btn btn-sm" onclick="copyText(S.prompts[${i}].text,'Промпт скопирован')">Copy</button>
+          </div>
+          <button class="btn btn-sm btn-danger" onclick="deletePrompt('${esc(p.id)}')">✕</button>
+        </div>
+      </div>`).join('');
+  }catch(_){}
+}
+async function savePrompt(){
+  const title=(document.getElementById('prTitle').value||'').trim();
+  const tag=(document.getElementById('prTag').value||'custom').trim();
+  const text=(document.getElementById('prText').value||'').trim();
+  if(!title||!text){toast('Заполните название и текст');return}
+  try{
+    await api('/api/prompts',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({title,tag,text})});
+    document.getElementById('prTitle').value='';document.getElementById('prTag').value='';document.getElementById('prText').value='';
+    toast('Промпт сохранён');loadPrompts();
+  }catch(e){toast(e.message)}
+}
+async function deletePrompt(id){try{await api('/api/prompts/'+encodeURIComponent(id),{method:'DELETE'});toast('Удалено');loadPrompts()}catch(e){toast(e.message)}}
+function usePromptInPlayground(idx){
+  const p=S.prompts[idx];if(!p)return;
+  document.getElementById('pgSys').value=p.text;
+  switchLab('playground');
+  toast(`Промпт «${p.title}» загружен в Playground`);
+}
+async function loadWebhooksAndMetrics(){
+  try{
+    const wh=await api('/api/webhooks');
+    S.webhooks=wh.webhooks||[];
+    document.getElementById('webhooksList').innerHTML=S.webhooks.length?S.webhooks.map(w=>`
+      <div class="list-row">
+        <div class="lr-main"><div class="lr-title mono" style="word-break:break-all">${esc(w.url)}</div><div class="lr-sub">${esc((w.events||[]).join(' · '))}</div></div>
+        <button class="btn btn-sm btn-danger" onclick="delWebhook('${esc(w.id)}')">Удалить</button>
+      </div>`).join(''):'<div style="color:var(--text-3);font-size:12px">Вебхуки не настроены. Добавьте Discord, Slack или Telegram webhook URL.</div>';
+  }catch(_){}
+  try{
+    const r=await fetch('/metrics');
+    document.getElementById('metricsBox').textContent=await r.text();
+  }catch(_){}
+}
+async function addWebhook(){
+  const url=(document.getElementById('whUrl').value||'').trim();
+  if(!url.startsWith('http')){toast('Укажите http(s) URL');return}
+  try{
+    await api('/api/webhooks',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({url})});
+    document.getElementById('whUrl').value='';toast('Webhook добавлен');loadWebhooksAndMetrics();
+  }catch(e){toast(e.message)}
+}
+async function delWebhook(id){try{await api('/api/webhooks/'+encodeURIComponent(id),{method:'DELETE'});toast('Удалено');loadWebhooksAndMetrics()}catch(e){toast(e.message)}}
+async function copyExportFormat(target){
+  try{const d=await api('/api/export/'+encodeURIComponent(target));copyText(JSON.stringify(d,null,2),`${target} JSON скопирован`)}catch(e){toast(e.message)}
+}
+
 /* BOOTSTRAP */
 async function refreshAll(){
   try{
@@ -1409,6 +2147,7 @@ async function refreshAll(){
     document.getElementById('sysDot').style.background='var(--err)';
   }
 }
+applyLang();
 refreshAll();
 loadPack('vibecoder');
 </script>

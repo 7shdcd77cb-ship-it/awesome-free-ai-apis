@@ -20,6 +20,7 @@ import argparse
 import asyncio
 import hashlib
 import json
+import sqlite3
 import sys
 import time
 from contextlib import asynccontextmanager
@@ -77,11 +78,29 @@ def _tenant_from_request(request: Request) -> str:
     return hashlib.sha256(auth.encode("utf-8")).hexdigest()[:16]
 
 
+_CATALOG_CACHE: dict[str, Any] = {"mtime": 0.0, "providers": []}
+CATALOG_PATH = Path(__file__).resolve().parent.parent / "data" / "catalog.json"
+
+
+def _load_full_catalog() -> list[dict[str, Any]]:
+    if not CATALOG_PATH.exists():
+        return []
+    mt = CATALOG_PATH.stat().st_mtime
+    if _CATALOG_CACHE["mtime"] != mt:
+        try:
+            raw = json.loads(CATALOG_PATH.read_text(encoding="utf-8"))
+            _CATALOG_CACHE["providers"] = raw.get("providers") or []
+            _CATALOG_CACHE["mtime"] = mt
+        except Exception:
+            return _CATALOG_CACHE["providers"]
+    return _CATALOG_CACHE["providers"]
+
+
 @app.get("/", response_class=HTMLResponse)
 async def dashboard() -> HTMLResponse:
     if DASHBOARD_PATH.exists():
         return HTMLResponse(DASHBOARD_PATH.read_text(encoding="utf-8"))
-    return HTMLResponse("<h1>iishkoRouter v2.0</h1><p>Gateway live on /v1 and /mcp</p>")
+    return HTMLResponse("<h1>iishkoRouter v3.0</h1><p>Gateway live on /v1 and /mcp</p>")
 
 
 @app.get("/health")
@@ -90,11 +109,78 @@ async def health() -> dict[str, Any]:
     return {
         "ok": True,
         "service": "iishkoRouter",
-        "version": "2.0.0",
+        "version": "3.0.0",
+        "runtime": "python-fastapi",
         "providers_total": len(e.providers),
+        "catalog_total": len(_load_full_catalog()),
         "providers_ready": sum(1 for pid in e.providers if e.is_provider_ready(pid)),
         "combos": list(e.combos.keys()),
         "aliases": e.aliases,
+    }
+
+
+@app.get("/api/catalog")
+async def api_catalog(
+    q: str = "",
+    dept: str = "all",
+    no_card: bool = False,
+    keyless: bool = False,
+    anthropic: bool = False,
+    sort: str = "score_desc",
+    page: int = 1,
+    limit: int = 48,
+) -> dict[str, Any]:
+    items = _load_full_catalog()
+    ql = q.strip().lower()
+    out: list[dict[str, Any]] = []
+    for p in items:
+        if dept != "all" and p.get("department") != dept:
+            continue
+        if no_card and p.get("card_required"):
+            continue
+        if keyless and p.get("signup") != "no_account" and p.get("tier") != "keyless":
+            continue
+        if anthropic and not p.get("anthropic_compatible"):
+            continue
+        if ql:
+            hay = f"{p.get('name','')} {p.get('id','')} {p.get('free_offer','')} {p.get('limits','')} {p.get('subcat','')} {p.get('url','')}".lower()
+            if ql not in hay:
+                continue
+        out.append(p)
+
+    if sort == "name_asc":
+        out.sort(key=lambda x: (x.get("name") or "").lower())
+    elif sort == "name_desc":
+        out.sort(key=lambda x: (x.get("name") or "").lower(), reverse=True)
+    elif sort == "keyless_first":
+        out.sort(key=lambda x: (0 if (x.get("signup") == "no_account" or x.get("tier") == "keyless") else 1, -(x.get("abuz_score") or 0), (x.get("name") or "").lower()))
+    elif sort == "nocard_first":
+        out.sort(key=lambda x: (0 if not x.get("card_required") else 1, -(x.get("abuz_score") or 0), (x.get("name") or "").lower()))
+    elif sort == "anthropic_first":
+        out.sort(key=lambda x: (0 if x.get("anthropic_compatible") else 1, -(x.get("abuz_score") or 0), (x.get("name") or "").lower()))
+    elif sort == "stars_desc":
+        out.sort(key=lambda x: (-(x.get("stars") or 0), -(x.get("abuz_score") or 0)))
+    else:  # score_desc
+        out.sort(key=lambda x: (-(x.get("abuz_score") or 0), -(x.get("stars") or 0), (x.get("name") or "").lower()))
+
+    total = len(out)
+    limit = max(12, min(limit, 120))
+    total_pages = max(1, (total + limit - 1) // limit)
+    page = max(1, min(page, total_pages))
+    start = (page - 1) * limit
+    dept_counts: dict[str, int] = {}
+    for p in items:
+        d = p.get("department") or ""
+        if d:
+            dept_counts[d] = dept_counts.get(d, 0) + 1
+    return {
+        "total_catalog": len(items),
+        "total_filtered": total,
+        "page": page,
+        "total_pages": total_pages,
+        "limit": limit,
+        "dept_counts": dept_counts,
+        "items": out[start : start + limit],
     }
 
 
@@ -353,7 +439,13 @@ async def api_add_custom_provider(request: Request) -> dict[str, Any]:
 @app.post("/api/providers/{provider_id}")
 async def api_save_provider(provider_id: str, request: Request) -> dict[str, Any]:
     body = await request.json()
-    keys_raw = body.get("api_keys", [])
+    keys_raw = body.get("api_keys")
+    if keys_raw is None:
+        keys_raw = body.get("keys")
+    if keys_raw is None and body.get("api_key"):
+        keys_raw = [str(body.get("api_key"))]
+    if keys_raw is None:
+        keys_raw = []
     if isinstance(keys_raw, str):
         keys_raw = [k.strip() for k in keys_raw.replace(",", "\n").splitlines() if k.strip()]
     try:
@@ -362,7 +454,7 @@ async def api_save_provider(provider_id: str, request: Request) -> dict[str, Any
             api_keys=keys_raw,
             enabled=bool(body.get("enabled", True)),
             custom_base=str(body.get("custom_base", "")),
-            custom_model=str(body.get("custom_model", "")),
+            custom_model=str(body.get("custom_model") or body.get("default_model") or ""),
         )
     except KeyError as exc:
         raise HTTPException(status_code=404, detail=str(exc)) from exc
@@ -454,8 +546,9 @@ async def api_create_acl_key(request: Request) -> dict[str, Any]:
     allowed = body.get("allowed_models") or ["*"]
     if isinstance(allowed, str):
         allowed = [x.strip() for x in allowed.replace("\n", ",").split(",") if x.strip()]
-    created = _eng().cp.create_acl_key(str(body.get("label") or "Client Key"), allowed)
-    return {"ok": True, "key": created}
+    label = str(body.get("label") or body.get("name") or "Client Key")
+    created = _eng().cp.create_acl_key(label, allowed)
+    return {"ok": True, "key": created, "api_key": created.get("raw_key") or created.get("api_key", "")}
 
 
 @app.delete("/api/acl-keys/{key_id}")
@@ -474,7 +567,9 @@ async def api_ab_compare(request: Request) -> dict[str, Any]:
     prompt = str(body.get("prompt") or "").strip()
     if not prompt:
         raise HTTPException(status_code=400, detail="prompt is required")
-    targets = body.get("targets") or ["auto/abuz", "auto/coding"]
+    targets = body.get("targets")
+    if not targets:
+        targets = [str(body.get("model_a") or "auto/coding"), str(body.get("model_b") or "auto/smart")]
     return await _eng().ab_compare(prompt, list(targets), max_tokens=int(body.get("max_tokens") or 256))
 
 
@@ -513,8 +608,8 @@ async def api_cli_status() -> dict[str, Any]:
 async def api_cli_apply(request: Request) -> dict[str, Any]:
     body = await request.json()
     return _eng().cli_tools.apply(
-        str(body.get("tool") or ""),
-        combo=str(body.get("combo") or "auto/coding"),
+        str(body.get("tool") or body.get("tool_id") or ""),
+        combo=str(body.get("combo") or body.get("model") or "auto/coding"),
         api_key=str(body.get("api_key") or "iishko-local"),
     )
 
@@ -522,7 +617,7 @@ async def api_cli_apply(request: Request) -> dict[str, Any]:
 @app.post("/api/cli/restore")
 async def api_cli_restore(request: Request) -> dict[str, Any]:
     body = await request.json()
-    return _eng().cli_tools.restore(str(body.get("tool") or ""))
+    return _eng().cli_tools.restore(str(body.get("tool") or body.get("tool_id") or ""))
 
 
 @app.get("/api/tunnel/status")
@@ -549,6 +644,241 @@ async def api_sync_export(include_secrets: bool = False) -> dict[str, Any]:
 @app.post("/api/sync/import")
 async def api_sync_import(request: Request) -> dict[str, Any]:
     return _eng().import_sync_bundle(await request.json())
+
+
+# --- Enterprise Power Tools (Quotas, Cache, Benchmark, Playground, Prompts, Webhooks, Prometheus) ---
+
+DEFAULT_PROMPTS: list[dict[str, str]] = [
+    {"id": "code-review", "title": "Strict Code Review", "tag": "coding", "text": "Review this diff for race conditions, security flaws, memory leaks, and edge cases. Be concise and list fixes with exact line patches."},
+    {"id": "minimal-patch", "title": "YAGNI Minimal Patch", "tag": "coding", "text": "Implement ONLY the requested change with the smallest possible diff. Do not refactor unrelated code or add unnecessary abstractions."},
+    {"id": "arch-swarm", "title": "System Architecture Audit", "tag": "swarm", "text": "Break this system design into failure modes, bottlenecks, scaling math, and concrete production mitigations."},
+    {"id": "sql-opt", "title": "SQL Query Optimizer", "tag": "data", "text": "Analyze this SQL query, identify index gaps and full table scans, and return the fastest equivalent query with composite index DDL."},
+    {"id": "uncensored-raw", "title": "Direct Raw Analyst", "tag": "uncensored", "text": "Answer directly, objectively, and thoroughly with zero filler disclaimers or moralizing lectures."},
+]
+
+
+@app.get("/metrics")
+async def prometheus_metrics() -> Response:
+    e = _eng()
+    tel = e.get_telemetry(limit=10).get("summary") or {}
+    ready = sum(1 for pid in e.providers if e.is_provider_ready(pid))
+    lines = [
+        "# HELP iishkorouter_providers_total Total configured providers in gateway",
+        "# TYPE iishkorouter_providers_total gauge",
+        f"iishkorouter_providers_total {len(e.providers)}",
+        "# HELP iishkorouter_providers_ready Active ready providers",
+        "# TYPE iishkorouter_providers_ready gauge",
+        f"iishkorouter_providers_ready {ready}",
+        "# HELP iishkorouter_catalog_total Total live catalog services",
+        "# TYPE iishkorouter_catalog_total gauge",
+        f"iishkorouter_catalog_total {len(_load_full_catalog())}",
+        "# HELP iishkorouter_requests_total Total routed requests",
+        "# TYPE iishkorouter_requests_total counter",
+        f"iishkorouter_requests_total {int(tel.get('total_calls') or 0)}",
+        "# HELP iishkorouter_tokens_saved_total Total tokens saved by RTK & cache",
+        "# TYPE iishkorouter_tokens_saved_total counter",
+        f"iishkorouter_tokens_saved_total {int(tel.get('saved_tokens') or 0)}",
+        "# HELP iishkorouter_cache_hits_total Total local cache hits",
+        "# TYPE iishkorouter_cache_hits_total counter",
+        f"iishkorouter_cache_hits_total {int(tel.get('cache_hits') or 0)}",
+    ]
+    return Response("\n".join(lines) + "\n", media_type="text/plain; version=0.0.4")
+
+
+@app.get("/api/quotas")
+async def api_quotas() -> dict[str, Any]:
+    e = _eng()
+    now = time.time()
+    hm = e.get_health_monitor()
+    items = []
+    for it in (hm.get("items") or [])[:40]:
+        pid = it["provider_id"]
+        p = e.providers.get(pid) or {}
+        st = e.breakers.get(pid) if hasattr(e, "breakers") else None
+        cooldown = max(0, int((getattr(st, "open_until", 0) or 0) - now)) if st else 0
+        items.append({
+            "provider_id": pid,
+            "name": p.get("name", pid),
+            "url": p.get("url", ""),
+            "auth_mode": it.get("auth_mode", "api_key"),
+            "abuz_score": p.get("abuz_score", 80),
+            "quota": p.get("quota") or p.get("quota_summary") or "Free tier",
+            "status": it.get("status", "healthy"),
+            "success_rate": it.get("success_rate", 100.0),
+            "avg_latency_ms": it.get("avg_latency_ms", 0),
+            "cooldown_sec": cooldown,
+            "keys_count": len(e.key_pools.get(pid) or []),
+        })
+    return {"items": items, "budgets": e.cp.get_combo_budgets()}
+
+
+@app.get("/api/cache")
+async def api_cache_stats() -> dict[str, Any]:
+    e = _eng()
+    tel = e.get_telemetry(limit=10).get("summary") or {}
+    entries_count = 0
+    recent_entries: list[dict[str, Any]] = []
+    try:
+        with sqlite3.connect(e.db_path) as conn:
+            entries_count = int(conn.execute("SELECT COUNT(*) FROM response_cache").fetchone()[0])
+            rows = conn.execute(
+                "SELECT substr(cache_key,1,12), provider_id, model, hits, created_at FROM response_cache ORDER BY created_at DESC LIMIT 15"
+            ).fetchall()
+            recent_entries = [
+                {"key": r[0], "provider": r[1], "model": r[2], "hits": int(r[3] or 0), "created_at": r[4]}
+                for r in rows
+            ]
+    except Exception:
+        pass
+    return {
+        "enabled": bool(e.cp.get_settings().get("cache_enabled", True)),
+        "entries_count": entries_count,
+        "cache_hits": int(tel.get("cache_hits") or 0),
+        "saved_tokens": int(tel.get("saved_tokens") or 0),
+        "saved_usd_est": float(tel.get("saved_usd_est") or 0.0),
+        "entries": recent_entries,
+    }
+
+
+@app.post("/api/cache/clear")
+async def api_cache_clear() -> dict[str, Any]:
+    e = _eng()
+    cleared = 0
+    try:
+        with sqlite3.connect(e.db_path) as conn:
+            cleared = int(conn.execute("SELECT COUNT(*) FROM response_cache").fetchone()[0])
+            conn.execute("DELETE FROM response_cache")
+            conn.commit()
+    except Exception:
+        pass
+    return {"ok": True, "cleared": cleared}
+
+
+@app.post("/api/benchmark")
+async def api_benchmark(request: Request) -> dict[str, Any]:
+    e = _eng()
+    body = await request.json() if request.headers.get("content-type", "").startswith("application/json") else {}
+    limit = max(3, min(int(body.get("limit") or 8), 16))
+    candidates = [pid for pid in e.providers if e.is_provider_ready(pid)][:limit]
+
+    async def _probe(pid: str) -> dict[str, Any]:
+        p = e.providers[pid]
+        t0 = time.perf_counter()
+        try:
+            res = await e.test_provider(pid)
+            lat = int(res.get("latency_ms") or ((time.perf_counter() - t0) * 1000))
+            return {
+                "provider_id": pid,
+                "name": p.get("name", pid),
+                "url": p.get("url", ""),
+                "model": p.get("default_model", "auto"),
+                "ok": bool(res.get("ok")),
+                "status_code": res.get("status_code") or (200 if res.get("ok") else 502),
+                "latency_ms": lat,
+                "note": res.get("message") or res.get("error") or "OK",
+            }
+        except Exception as exc:
+            return {
+                "provider_id": pid,
+                "name": p.get("name", pid),
+                "url": p.get("url", ""),
+                "model": p.get("default_model", "auto"),
+                "ok": False,
+                "status_code": 0,
+                "latency_ms": int((time.perf_counter() - t0) * 1000),
+                "note": str(exc)[:120],
+            }
+
+    results = await asyncio.gather(*(_probe(pid) for pid in candidates))
+    results.sort(key=lambda r: (0 if r["ok"] else 1, r["latency_ms"]))
+    return {"tested": len(results), "results": results}
+
+
+@app.post("/api/playground")
+async def api_playground(request: Request) -> dict[str, Any]:
+    e = _eng()
+    body = await request.json()
+    model = str(body.get("model") or "auto/smart")
+    prompt = str(body.get("prompt") or "").strip()
+    system_prompt = str(body.get("system") or "").strip()
+    if not prompt:
+        raise HTTPException(status_code=400, detail="prompt is required")
+    msgs: list[dict[str, str]] = []
+    if system_prompt:
+        msgs.append({"role": "system", "content": system_prompt})
+    msgs.append({"role": "user", "content": prompt})
+    t0 = time.perf_counter()
+    try:
+        res = await e.chat_completions({"model": model, "messages": msgs, "max_tokens": int(body.get("max_tokens") or 512), "stream": False}, tenant_id="playground")
+        lat = int((time.perf_counter() - t0) * 1000)
+        if isinstance(res, dict) and res.get("choices"):
+            msg = res["choices"][0].get("message", {}).get("content", "")
+            return {"ok": True, "model": res.get("model", model), "latency_ms": lat, "reply": msg, "usage": res.get("usage") or {}, "meta": res.get("_iishko") or {}}
+        return {"ok": False, "latency_ms": lat, "error": str(res)[:300]}
+    except Exception as exc:
+        return {"ok": False, "latency_ms": int((time.perf_counter() - t0) * 1000), "error": str(exc)[:300]}
+
+
+@app.get("/api/prompts")
+async def api_list_prompts() -> dict[str, Any]:
+    saved = _eng().cp.get_settings().get("prompt_library")
+    if not isinstance(saved, list) or not saved:
+        return {"prompts": DEFAULT_PROMPTS}
+    return {"prompts": saved}
+
+
+@app.post("/api/prompts")
+async def api_save_prompt(request: Request) -> dict[str, Any]:
+    body = await request.json()
+    title = str(body.get("title") or "").strip()
+    text = str(body.get("text") or "").strip()
+    if not title or not text:
+        raise HTTPException(status_code=400, detail="title and text required")
+    e = _eng()
+    cur = e.cp.get_settings().get("prompt_library")
+    items = list(cur) if isinstance(cur, list) and cur else list(DEFAULT_PROMPTS)
+    pid = str(body.get("id") or f"p-{int(time.time())}")
+    items = [x for x in items if x.get("id") != pid]
+    items.insert(0, {"id": pid, "title": title, "tag": str(body.get("tag") or "custom"), "text": text})
+    e.cp.update_settings({"prompt_library": items})
+    return {"ok": True, "prompts": items}
+
+
+@app.delete("/api/prompts/{prompt_id}")
+async def api_delete_prompt(prompt_id: str) -> dict[str, Any]:
+    e = _eng()
+    cur = e.cp.get_settings().get("prompt_library")
+    items = [x for x in (list(cur) if isinstance(cur, list) else list(DEFAULT_PROMPTS)) if x.get("id") != prompt_id]
+    e.cp.update_settings({"prompt_library": items})
+    return {"ok": True, "prompts": items}
+
+
+@app.get("/api/webhooks")
+async def api_list_webhooks() -> dict[str, Any]:
+    hooks = _eng().cp.get_settings().get("webhooks")
+    return {"webhooks": hooks if isinstance(hooks, list) else []}
+
+
+@app.post("/api/webhooks")
+async def api_add_webhook(request: Request) -> dict[str, Any]:
+    body = await request.json()
+    url = str(body.get("url") or "").strip()
+    if not url.startswith(("http://", "https://")):
+        raise HTTPException(status_code=400, detail="Valid http(s) URL required")
+    e = _eng()
+    hooks = list(e.cp.get_settings().get("webhooks") or [])
+    wid = f"wh-{int(time.time())}"
+    hooks.append({"id": wid, "url": url, "events": body.get("events") or ["circuit_open", "quota_80", "swarm_done"], "enabled": True})
+    e.cp.update_settings({"webhooks": hooks})
+    return {"ok": True, "webhooks": hooks}
+
+
+@app.delete("/api/webhooks/{wh_id}")
+async def api_del_webhook(wh_id: str) -> dict[str, Any]:
+    e = _eng()
+    hooks = [h for h in (e.cp.get_settings().get("webhooks") or []) if h.get("id") != wh_id]
+    e.cp.update_settings({"webhooks": hooks})
+    return {"ok": True, "webhooks": hooks}
 
 
 @app.get("/api/export/{target}")

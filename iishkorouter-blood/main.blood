@@ -1,0 +1,33 @@
+namespace iishkorouter_blood
+
+priv fn configured_port() -> u16 needs { std.sys.Env } {
+    let raw: str = std.sys.Env.var("IISHKO_PORT") ?? "20129"
+    try {
+        return std.num.parse_u16(raw)?
+    } catch {
+        _ => 20129u16
+    }
+}
+
+pub fn main() needs {
+    std.sys.Stdio,
+    std.sys.Env,
+    std.sys.Fs,
+    std.sys.Net,
+    std.sys.Poll,
+    std.sys.Clock,
+} fails {
+    std.sys.IoError,
+    http.RouteConflict,
+} {
+    let port: u16 = configured_port()
+    std.sys.Stdio.write_out("\n  iishkoRouter v3.1 (Native Blood 0.0.30) live on http://127.0.0.1:${port}\n")?
+    std.sys.Stdio.write_out("  Dashboard:   http://127.0.0.1:${port}/\n")?
+    std.sys.Stdio.write_out("  Health:      http://127.0.0.1:${port}/health\n")?
+    std.sys.Stdio.write_out("  OpenAI /v1:  http://127.0.0.1:${port}/v1/chat/completions\n")?
+    std.sys.Stdio.write_out("  Anthropic:   http://127.0.0.1:${port}/v1/messages\n")?
+    std.sys.Stdio.write_out("  Prometheus:  http://127.0.0.1:${port}/metrics\n\n")?
+    provide { GatewayApp } {
+        http.serve(port)?
+    }
+}

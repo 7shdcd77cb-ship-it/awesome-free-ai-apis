@@ -42,14 +42,15 @@
 
 ---
 
-## ⚡ Версия 3.0: `@iishkoai`, `iishkoRouter v3.0` (Флагманы 2027), `Без цензуры` и `MCP`
+## ⚡ Версия 3.1: `@iishkoai`, `iishkoRouter v3.1` (10 языков · 4 491 API · Lab) и `Blood 0.0.30`
 
-Самая большая **честно прогнанная вживую база бесплатных AI, фото/видео-генераторов, парсинга, AI-сотрудников, моделей без цензуры, песочниц, VPS/GPU и грантов** — **`4,491` сервисов** (`4,414` без карты · `1,559` keyless `$0` · `117` под Claude Code). Настроена под **флагманские модели 2027** (`Claude Opus 5.6`, `Sonnet 5.6`, `GPT-6.3 Astra`, `Gemini 4 Carbon`, `DeepSeek V4.1 Pro`, `Kimi K3.1 Pro`, `GLM-5.4`, `Grok 4.7`) через локальный **`iishkoRouter` v3.0** — либо **бесплатно и без настройки в боте `@iishkoai`**.
+Самая большая **честно прогнанная вживую база бесплатных AI, фото/видео-генераторов, парсинга, AI-сотрудников, моделей без цензуры, песочниц, VPS/GPU и грантов** — **`4,491` сервисов** (`4,414` без карты · `1,559` keyless `$0` · `117` под Claude Code). Настроена под **флагманские модели 2027** (`Claude Opus 5.6`, `Sonnet 5.6`, `GPT-6.3 Astra`, `Gemini 4 Carbon`, `DeepSeek V4.1 Pro`, `Kimi K3.1 Pro`, `GLM-5.4`, `Grok 4.7`) через локальный **`iishkoRouter` v3.1** (Python + нативный **Blood `0.0.30`**) — либо **бесплатно и без настройки в боте `@iishkoai`**.
 
 | Как пользоваться | Команда / ссылка |
 |---|---|
 | **✨ Без ключей и настройки: бот [`@iishkoai`](https://t.me/iishkoai)** | **[t.me/iishkoai](https://t.me/iishkoai)** — уже собрал все эти бесплатные сервисы в одном месте и раздаёт **Claude Opus 5.6, GPT-6.3 Astra, Gemini 4 Carbon, DeepSeek V4.1 Pro, Grok 4.7**, фото и веб-поиск **бесплатно в Telegram** |
-| **⚡ Свой локальный шлюз (`iishkoRouter` v3.0)** | `bash iishkorouter/install.sh` (или `python3 iishkorouter/cli.py start --open`) — **312 провайдеров (включая 24 Web-Cookie сессии)**, **добавление в 1 клик + авто-импорт с ПК**, **Smart Routing**, **5-стадийный Swarm**, **1-клик CLI** (Claude Code / Codex / OpenCode / Aider), **Token Saver (RTK/Caveman/Ponytail)**, **Gemini `v1beta` + мультимодалка**, **Cloudflare/Tailscale туннель** и чистый студийный UI на `:20128` ([гайд](iishkorouter/README.md)) |
+| **⚡ Свой локальный шлюз (`iishkoRouter` v3.1)** | `bash iishkorouter/install.sh` (или `python3 iishkorouter/cli.py start --open`) — **10 языков UI (`RU/EN/UK/ZH/ES/DE/FR/JA/KO/PT`)**, **все `4,491` API прямо в дашборде с 7 сортировками и логотипами**, **312 шлюзов (24 Web-Cookie)**, **Лаборатория Lab** (Playground, Latency Arena бенчмарк, трекер квот и SQLite-кэша, библиотека промптов, вебхуки, Prometheus `/metrics`), **5-стадийный Swarm**, **Token Saver** и **1-клик CLI** ([гайд](iishkorouter/README.md)) |
+| **🩸 Нативная сборка на Blood `0.0.30` (`651 КБ` ELF)** | **[`iishkorouter-blood/`](iishkorouter-blood/README.md)** — реальный скомпилированный бинарник на языке Blood `0.0.30` (`blood check`, 5/5 тестов на `MemFs` без сокетов, `blood build --release` → **651 КБ** бинарник с `/`, `/health`, `/v1/models`, `/v1/chat/completions`, `/v1/messages`, `/api/catalog`, `/metrics`) |
 | **🏆 Топ для абуза 2.0 (S/A-тир без 403)** | **[`TOP-FOR-ABUZ.md`](TOP-FOR-ABUZ.md)** — плотный рейтинг лучших живых сервисов по оценке `Abuz Score (0–100)`, все `403`/WAF и `401` выкинуты из топа |
 | **🔓 Модели без цензуры (`$0` + локально)** | **[`guides/uncensored-free-models.md`](guides/uncensored-free-models.md)** + отдельная вкладка **Без цензуры** (`auto/uncensored`: Venice 1.2, DeepSeek V4.1 Raw, GLM-5.4 Heretic, Dolphin Venice, Hermes 4 405B + Ollama) |
 | **🔌 MCP-сервер для агентов (Claude Code / Cursor)** | `claude mcp add iishko-abuz -- python3 mcp_server/iishko_mcp.py` — агент сам подберёт `$0` стек (`recommend_stack`, `build_starter_pack`, `find_abuz`, `live_validate_api`, `list_hf_spaces`) ([гайд](mcp_server/README.md)) |
@@ -58,9 +59,9 @@
 | **📦 Для ИИ-агентов** | [`llms.txt`](llms.txt) &nbsp;·&nbsp; [`.mcp.json`](.mcp.json) &nbsp;·&nbsp; [`data/models_index.json`](data/models_index.json) &nbsp;·&nbsp; [`data/catalog.json`](data/catalog.json) &nbsp;·&nbsp; [`iishkorouter/presets.json`](iishkorouter/presets.json) |
 
 <details>
-<summary><b>🖥️ Превью: Студийный дашборд iishkoRouter v3.0 (тёмная и светлая тема)</b></summary>
+<summary><b>🖥️ Превью: Студийный дашборд iishkoRouter v3.1 (10 языков · тёмная и светлая тема)</b></summary>
 
-<img alt="iishkoRouter v3.0 Studio Dashboard" src="assets/iishkorouter-dashboard.png" width="100%">
+<img alt="iishkoRouter v3.1 Studio Dashboard" src="assets/iishkorouter-dashboard.png" width="100%">
 
 </details>
 

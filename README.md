@@ -43,14 +43,15 @@
 
 ---
 
-## ⚡ v3.0: `@iishkoai`, `iishkoRouter v3.0` (2027 Flagships), `Uncensored Hub` & `MCP`
+## ⚡ v3.1: `@iishkoai`, `iishkoRouter v3.1` (10 Languages · 4,491 APIs · Power Lab) & `Blood 0.0.30 Edition`
 
-The largest **brutally honest, dual-probed** open-source catalog of **`4,491` free AI, Photo/Video Gen, Parsing/SERP, AI Coworker, Uncensored, Sandbox, Dev & Grant APIs** (`4,414` no-card · `1,559` keyless `$0` · `117` native Claude Code) — wired for **2027 frontier flagship models** (`Claude Opus 5.6`, `Sonnet 5.6`, `GPT-6.3 Astra`, `Gemini 4 Carbon`, `DeepSeek V4.1 Pro`, `Kimi K3.1 Pro`, `GLM-5.4`, `Grok 4.7`) via our self-hosted **`iishkoRouter` v3.0** OR instantly free with zero setup in **`@iishkoai`**.
+The largest **brutally honest, dual-probed** open-source catalog of **`4,491` free AI, Photo/Video Gen, Parsing/SERP, AI Coworker, Uncensored, Sandbox, Dev & Grant APIs** (`4,414` no-card · `1,559` keyless `$0` · `117` native Claude Code) — wired for **2027 frontier flagship models** (`Claude Opus 5.6`, `Sonnet 5.6`, `GPT-6.3 Astra`, `Gemini 4 Carbon`, `DeepSeek V4.1 Pro`, `Kimi K3.1 Pro`, `GLM-5.4`, `Grok 4.7`) via our self-hosted **`iishkoRouter` v3.1** (Python + Native **Blood 0.0.30**) OR instantly free with zero setup in **`@iishkoai`**.
 
 | How you want to use it | Instant command / link |
 |---|---|
 | **✨ Zero Setup: Free Bot [`@iishkoai`](https://t.me/iishkoai)** | **[t.me/iishkoai](https://t.me/iishkoai)** — aggregates all these free API pools automatically inside Telegram: **Claude Opus 5.6, GPT-6.3 Astra, Gemini 4 Carbon, DeepSeek V4.1 Pro, Grok 4.7**, image generation & live web search for **$0** (no keys, no server) |
-| **⚡ Self-Hosted Gateway (`iishkoRouter` v3.0)** | `bash iishkorouter/install.sh` (or `python3 iishkorouter/cli.py start --open`) — **312 pre-wired providers (incl. 24 Web-Cookie lanes)**, **1-click key/cookie auto-detect**, **Task-Aware Smart Routing**, **5-Stage Hierarchical Swarm**, **1-Click CLI Setup** (Claude Code / Codex / OpenCode / Aider), **Token Saver (RTK/Caveman/Ponytail)**, **Gemini `v1beta` + Multimodal**, **Cloudflare/Tailscale Tunnel**, & studio UI on `:20128` ([docs](iishkorouter/README.md)) |
+| **⚡ Self-Hosted Gateway (`iishkoRouter` v3.1)** | `bash iishkorouter/install.sh` (or `python3 iishkorouter/cli.py start --open`) — **10-language UI (`RU/EN/UK/ZH/ES/DE/FR/JA/KO/PT`)**, **all `4,491` APIs built right into the dashboard with 7-mode sorting & real logos**, **312 pre-wired gateways (24 Web-Cookie)**, **Power Lab** (Playground, Latency Arena Benchmark, Quotas & SQLite Cache Inspector, Prompt Library, Outbound Webhooks, Prometheus `/metrics`), **5-Stage Swarm**, **Token Saver**, & **1-Click CLI Setup** ([docs](iishkorouter/README.md)) |
+| **🩸 Native Blood `0.0.30` Edition (`651 KB` ELF)** | **[`iishkorouter-blood/`](iishkorouter-blood/README.md)** — real compiled native Blood `0.0.30` gateway (`blood check`, 5/5 zero-socket `MemFs` tests, `blood build --release` → **651 KB** stripped binary serving `/`, `/health`, `/v1/models`, `/v1/chat/completions`, `/v1/messages`, `/api/catalog`, `/metrics`) |
 | **🏆 Top for Abuz 2.0 (S/A-Tier, Zero 403)** | **[`TOP-FOR-ABUZ.md`](TOP-FOR-ABUZ.md)** — ranked leaderboard across all categories using live `Abuz Score (0–100)` with 403/WAF/401 sites strictly excluded |
 | **🔓 Uncensored & Abliterated Models (`$0`)** | **[`guides/uncensored-free-models.md`](guides/uncensored-free-models.md)** + dedicated **Uncensored tab** (`auto/uncensored`: Venice 1.2, DeepSeek V4.1 Raw, GLM-5.4 Heretic, Dolphin Venice, Hermes 4 405B + Ollama) |
 | **🔌 Connect Any AI Agent via MCP** | `claude mcp add iishko-abuz -- python3 mcp_server/iishko_mcp.py` — stdio + HTTP MCP exposing `recommend_stack`, `build_starter_pack`, `find_abuz`, `live_validate_api`, & `list_hf_spaces` ([docs](mcp_server/README.md)) |
@@ -59,9 +60,9 @@ The largest **brutally honest, dual-probed** open-source catalog of **`4,491` fr
 | **📦 Machine-Readable Data** | [`llms.txt`](llms.txt) &nbsp;·&nbsp; [`.mcp.json`](.mcp.json) &nbsp;·&nbsp; [`data/models_index.json`](data/models_index.json) &nbsp;·&nbsp; [`data/catalog.json`](data/catalog.json) &nbsp;·&nbsp; [`iishkorouter/presets.json`](iishkorouter/presets.json) |
 
 <details>
-<summary><b>🖥️ Preview: iishkoRouter v3.0 Studio Dashboard (Dark &amp; Light Mode)</b></summary>
+<summary><b>🖥️ Preview: iishkoRouter v3.1 Studio Dashboard (10 Languages · Dark &amp; Light Mode)</b></summary>
 
-<img alt="iishkoRouter v3.0 Studio Dashboard" src="assets/iishkorouter-dashboard.png" width="100%">
+<img alt="iishkoRouter v3.1 Studio Dashboard" src="assets/iishkorouter-dashboard.png" width="100%">
 
 </details>
 

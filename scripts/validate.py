@@ -108,6 +108,7 @@ def main() -> None:
         + list((ROOT / "router").glob("*.html"))
         + list((ROOT / "iishkorouter").glob("*.py"))
         + list((ROOT / "iishkorouter").glob("*.html"))
+        + list((ROOT / "iishkorouter-blood").glob("*.blood"))
         + list((ROOT / "mcp_server").glob("*.py"))
         + list((ROOT / "docs").glob("*.html"))
         + [ROOT / "llms.txt", ROOT / ".mcp.json"]

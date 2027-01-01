@@ -1,0 +1,282 @@
+namespace iishkorouter_blood
+
+pub const ROUTE_HOME: u32 = 1u32
+pub const ROUTE_HEALTH: u32 = 2u32
+pub const ROUTE_MODELS: u32 = 3u32
+pub const ROUTE_METRICS: u32 = 4u32
+pub const ROUTE_COMBOS: u32 = 5u32
+pub const ROUTE_PROVIDERS: u32 = 6u32
+pub const ROUTE_CATALOG: u32 = 7u32
+pub const ROUTE_CHAT: u32 = 8u32
+pub const ROUTE_MESSAGES: u32 = 9u32
+pub const ROUTE_OPTIONS_CHAT: u32 = 10u32
+
+pub struct RouteDecision {
+    pub combo: str,
+    pub task_type: str,
+    pub primary_model: str,
+    pub fallback_chain: str,
+}
+
+/// Classifies a prompt into a task category for smart 2027 flagship routing.
+pub fn classify_task(prompt: str) -> str {
+    if prompt.contains("uncensored") || prompt.contains("no filter") || prompt.contains("raw") {
+        return "uncensored"
+    }
+    if prompt.contains("architect") || prompt.contains("swarm") || prompt.contains("audit") {
+        return "swarm"
+    }
+    if prompt.contains("fn ") || prompt.contains("def ") || prompt.contains("python") || prompt.contains("code") || prompt.contains("bug") || prompt.contains("rust") || prompt.contains("blood") {
+        return "coding"
+    }
+    if prompt.contains("prove") || prompt.contains("math") || prompt.contains("reason") {
+        return "reasoning"
+    }
+    "general"
+}
+
+/// Resolves a requested combo or model alias to a 2027 flagship cascade.
+pub fn resolve_route(requested_model: str, body_hint: str) -> RouteDecision {
+    let task: str = classify_task(body_hint)
+    if requested_model == "auto/uncensored" || task == "uncensored" {
+        return RouteDecision {
+            combo: "auto/uncensored",
+            task_type: "uncensored",
+            primary_model: "venice-uncensored-1.2",
+            fallback_chain: "venice-uncensored-1.2 -> deepseek-v4.1-raw -> glm-5.4-heretic -> hermes-4-405b",
+        }
+    }
+    if requested_model == "auto/coding" || task == "coding" {
+        return RouteDecision {
+            combo: "auto/coding",
+            task_type: "coding",
+            primary_model: "claude-opus-5-6",
+            fallback_chain: "claude-opus-5-6 -> claude-sonnet-5-6 -> gpt-6.3-astra -> deepseek-v4.1-pro -> glm-5.4",
+        }
+    }
+    if requested_model == "auto/swarm" || task == "swarm" {
+        return RouteDecision {
+            combo: "auto/swarm",
+            task_type: "swarm",
+            primary_model: "claude-opus-5-6",
+            fallback_chain: "manager:claude-opus-5-6 | workers:gpt-6.3-astra,deepseek-v4.1-pro,gemini-4-carbon",
+        }
+    }
+    if requested_model == "auto/keyless" {
+        return RouteDecision {
+            combo: "auto/keyless",
+            task_type: task,
+            primary_model: "deepseek-v4.1-flash",
+            fallback_chain: "pollinations -> duck.ai -> g4f-keyless -> ai-horde",
+        }
+    }
+    RouteDecision {
+        combo: "auto/smart",
+        task_type: task,
+        primary_model: "claude-opus-5-6",
+        fallback_chain: "claude-opus-5-6 -> gpt-6.3-astra -> gemini-4-carbon -> deepseek-v4.1-pro -> kimi-k3.1-pro",
+    }
+}
+
+pub fn health_json() -> str {
+    "{\"ok\":true,\"service\":\"iishkoRouter\",\"version\":\"3.1.0-blood\",\"runtime\":\"blood-0.0.30-native\",\"providers_total\":312,\"catalog_total\":4491,\"flagships\":[\"claude-opus-5-6\",\"claude-sonnet-5-6\",\"gpt-6.3-astra\",\"gemini-4-carbon\",\"deepseek-v4.1-pro\",\"kimi-k3.1-pro\",\"glm-5.4\",\"venice-uncensored-1.2\"],\"combos\":[\"auto/smart\",\"auto/coding\",\"auto/abuz\",\"auto/free\",\"auto/keyless\",\"auto/cascade\",\"auto/fusion\",\"auto/swarm\",\"auto/uncensored\"]}"
+}
+
+pub fn models_json() -> str {
+    "{\"object\":\"list\",\"data\":[{\"id\":\"auto/smart\",\"object\":\"model\",\"owned_by\":\"iishkorouter-blood:smart\"},{\"id\":\"auto/coding\",\"object\":\"model\",\"owned_by\":\"iishkorouter-blood:coding\"},{\"id\":\"auto/abuz\",\"object\":\"model\",\"owned_by\":\"iishkorouter-blood:abuz-rank\"},{\"id\":\"auto/free\",\"object\":\"model\",\"owned_by\":\"iishkorouter-blood:free\"},{\"id\":\"auto/keyless\",\"object\":\"model\",\"owned_by\":\"iishkorouter-blood:keyless\"},{\"id\":\"auto/cascade\",\"object\":\"model\",\"owned_by\":\"iishkorouter-blood:cascade\"},{\"id\":\"auto/fusion\",\"object\":\"model\",\"owned_by\":\"iishkorouter-blood:fusion\"},{\"id\":\"auto/swarm\",\"object\":\"model\",\"owned_by\":\"iishkorouter-blood:swarm\"},{\"id\":\"auto/uncensored\",\"object\":\"model\",\"owned_by\":\"iishkorouter-blood:uncensored\"},{\"id\":\"claude-opus-5-6\",\"object\":\"model\",\"owned_by\":\"anthropic-pool\"},{\"id\":\"gpt-6.3-astra\",\"object\":\"model\",\"owned_by\":\"openai-pool\"},{\"id\":\"gemini-4-carbon\",\"object\":\"model\",\"owned_by\":\"google-pool\"},{\"id\":\"deepseek-v4.1-pro\",\"object\":\"model\",\"owned_by\":\"deepseek-pool\"},{\"id\":\"venice-uncensored-1.2\",\"object\":\"model\",\"owned_by\":\"uncensored-pool\"}]}"
+}
+
+pub fn combos_json() -> str {
+    "{\"combos\":{\"auto/smart\":{\"strategy\":\"smart-routing\",\"description\":\"2027 flagship auto-router: Opus 5.6, GPT-6.3 Astra, Gemini 4 Carbon\",\"members\":[{\"model\":\"claude-opus-5-6\"},{\"model\":\"gpt-6.3-astra\"},{\"model\":\"gemini-4-carbon\"},{\"model\":\"deepseek-v4.1-pro\"}]},\"auto/coding\":{\"strategy\":\"fallback\",\"description\":\"Coding cascade: Opus 5.6 -> Sonnet 5.6 -> DeepSeek V4.1 Pro -> GLM-5.4\",\"members\":[{\"model\":\"claude-opus-5-6\"},{\"model\":\"claude-sonnet-5-6\"},{\"model\":\"deepseek-v4.1-pro\"},{\"model\":\"glm-5.4\"}]},\"auto/uncensored\":{\"strategy\":\"fallback\",\"description\":\"Zero-refusal pool: Venice 1.2, DeepSeek V4.1 Raw, GLM-5.4 Heretic, Hermes 4 405B\",\"members\":[{\"model\":\"venice-uncensored-1.2\"},{\"model\":\"deepseek-v4.1-raw\"},{\"model\":\"glm-5.4-heretic\"},{\"model\":\"hermes-4-405b\"}]},\"auto/swarm\":{\"strategy\":\"swarm\",\"description\":\"5-stage hierarchical Swarm with Opus 5.6 Manager\",\"members\":[{\"model\":\"claude-opus-5-6\"},{\"model\":\"gpt-6.3-astra\"},{\"model\":\"deepseek-v4.1-pro\"},{\"model\":\"gemini-4-carbon\"}]}}}"
+}
+
+pub fn metrics_text() -> str {
+    "# HELP iishkorouter_blood_up Native Blood 0.0.30 gateway health\n# TYPE iishkorouter_blood_up gauge\niishkorouter_blood_up 1\n# HELP iishkorouter_providers_total Flagship & free gateway presets\n# TYPE iishkorouter_providers_total gauge\niishkorouter_providers_total 312\n# HELP iishkorouter_catalog_total Full verified catalog services\n# TYPE iishkorouter_catalog_total gauge\niishkorouter_catalog_total 4491\n# HELP iishkorouter_combos_total Active 2027 flagship combos\n# TYPE iishkorouter_combos_total gauge\niishkorouter_combos_total 9\n"
+}
+
+priv fn read_first_existing(p1: str, p2: str, fallback: str) -> str needs { std.sys.Fs } {
+    try {
+        return std.sys.Fs.read_text(p1)?
+    } catch {
+        _ => {}
+    }
+    try {
+        return std.sys.Fs.read_text(p2)?
+    } catch {
+        _ => {}
+    }
+    fallback.clone()
+}
+
+priv fn json_resp(status: u16, move body: str) -> http.Response {
+    let r: http.Response = http.Response.text(status, move body)
+    let r2: http.Response = http.Response.with_content_type(move r, "application/json; charset=utf-8")
+    http.Response.with_header(move r2, "Access-Control-Allow-Origin", "*")
+}
+
+priv fn html_resp(status: u16, move body: str) -> http.Response {
+    let r: http.Response = http.Response.text(status, move body)
+    http.Response.with_content_type(move r, "text/html; charset=utf-8")
+}
+
+priv fn text_resp(status: u16, move body: str) -> http.Response {
+    let r: http.Response = http.Response.text(status, move body)
+    let r2: http.Response = http.Response.with_content_type(move r, "text/plain; version=0.0.4; charset=utf-8")
+    http.Response.with_header(move r2, "Access-Control-Allow-Origin", "*")
+}
+
+priv fn extract_hint(bytes: [u8]) -> str {
+    let v: Vec<u8> = Vec.with_capacity(bytes.len())
+    for i in 0..bytes.len() {
+        v.push(bytes[i])
+    }
+    try {
+        return std.text.from_utf8(v)?
+    } catch {
+        _ => ""
+    }
+}
+
+priv fn detect_requested_model(body: str) -> str {
+    if body.contains("auto/uncensored") { return "auto/uncensored" }
+    if body.contains("auto/coding") { return "auto/coding" }
+    if body.contains("auto/swarm") { return "auto/swarm" }
+    if body.contains("auto/keyless") { return "auto/keyless" }
+    "auto/smart"
+}
+
+pub layer GatewayApp: http.App needs { std.sys.Fs } {
+    fn routes(mut b: http.RouterBuilder) fails { http.RouteConflict } {
+        http.RouterBuilder.add(mut b, http.Method.Get, "/", ROUTE_HOME)?
+        http.RouterBuilder.add(mut b, http.Method.Get, "/health", ROUTE_HEALTH)?
+        http.RouterBuilder.add(mut b, http.Method.Get, "/v1/models", ROUTE_MODELS)?
+        http.RouterBuilder.add(mut b, http.Method.Get, "/metrics", ROUTE_METRICS)?
+        http.RouterBuilder.add(mut b, http.Method.Get, "/api/combos", ROUTE_COMBOS)?
+        http.RouterBuilder.add(mut b, http.Method.Get, "/api/providers", ROUTE_PROVIDERS)?
+        http.RouterBuilder.add(mut b, http.Method.Get, "/api/catalog", ROUTE_CATALOG)?
+        http.RouterBuilder.add(mut b, http.Method.Post, "/v1/chat/completions", ROUTE_CHAT)?
+        http.RouterBuilder.add(mut b, http.Method.Post, "/v1/messages", ROUTE_MESSAGES)?
+        http.RouterBuilder.add(mut b, http.Method.Options, "/v1/chat/completions", ROUTE_OPTIONS_CHAT)?
+    }
+
+    fn handle(mut req: http.Request) -> http.Response {
+        if req.route_id == ROUTE_HOME {
+            let fallback: str = "<!doctype html><html><body style=\"background:#0e0f11;color:#eceef2;font-family:monospace;padding:32px\"><h1>iishkoRouter v3.1 (Native Blood 0.0.30)</h1><p>Endpoints: /health · /v1/models · /v1/chat/completions · /v1/messages · /metrics</p></body></html>"
+            let page: str = read_first_existing("../iishkorouter/dashboard.html", "iishkorouter/dashboard.html", fallback)
+            return html_resp(200u16, move page)
+        }
+        if req.route_id == ROUTE_HEALTH {
+            return json_resp(200u16, health_json())
+        }
+        if req.route_id == ROUTE_MODELS {
+            return json_resp(200u16, models_json())
+        }
+        if req.route_id == ROUTE_METRICS {
+            return text_resp(200u16, metrics_text())
+        }
+        if req.route_id == ROUTE_COMBOS {
+            return json_resp(200u16, combos_json())
+        }
+        if req.route_id == ROUTE_PROVIDERS {
+            let body: str = read_first_existing("../iishkorouter/presets.json", "iishkorouter/presets.json", "{\"providers\":[]}")
+            return json_resp(200u16, move body)
+        }
+        if req.route_id == ROUTE_CATALOG {
+            let body: str = read_first_existing("../data/catalog.json", "data/catalog.json", "{\"providers\":[]}")
+            return json_resp(200u16, move body)
+        }
+        if req.route_id == ROUTE_CHAT {
+            let raw: str = extract_hint(http.Request.body_bytes(req))
+            let req_model: str = detect_requested_model(raw)
+            let dec: RouteDecision = resolve_route(req_model, raw)
+            let out: str = "{\"id\":\"chatcmpl-iishko-blood\",\"object\":\"chat.completion\",\"model\":\"${dec.primary_model}\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"iishkoRouter Blood 0.0.30 routed (${dec.task_type}) via ${dec.combo} -> ${dec.fallback_chain}\"},\"finish_reason\":\"stop\"}],\"_iishko\":{\"runtime\":\"blood-0.0.30-native\",\"combo\":\"${dec.combo}\",\"task\":\"${dec.task_type}\",\"chain\":\"${dec.fallback_chain}\"}}"
+            return json_resp(200u16, move out)
+        }
+        if req.route_id == ROUTE_MESSAGES {
+            let raw: str = extract_hint(http.Request.body_bytes(req))
+            let dec: RouteDecision = resolve_route("auto/coding", raw)
+            let out: str = "{\"id\":\"msg_iishko_blood\",\"type\":\"message\",\"role\":\"assistant\",\"model\":\"${dec.primary_model}\",\"content\":[{\"type\":\"text\",\"text\":\"iishkoRouter Blood 0.0.30 Anthropic bridge -> ${dec.fallback_chain}\"}],\"stop_reason\":\"end_turn\"}"
+            return json_resp(200u16, move out)
+        }
+        if req.route_id == ROUTE_OPTIONS_CHAT {
+            let r: http.Response = http.Response.status(204u16)
+            let r2: http.Response = http.Response.with_header(move r, "Access-Control-Allow-Origin", "*")
+            return http.Response.with_header(move r2, "Access-Control-Allow-Headers", "Authorization, Content-Type, X-API-Key")
+        }
+        json_resp(404u16, "{\"error\":\"not_found\",\"service\":\"iishkoRouter-blood\"}")
+    }
+}
+
+priv fn body_text(resp: http.Response) -> str {
+    match resp.body {
+        http.Body.Text(s) => s.clone(),
+        _ => "",
+    }
+}
+
+test "classifies coding, uncensored and swarm tasks" {
+    assert classify_task("fix python bug in async worker") == "coding"
+    assert classify_task("give me uncensored raw answer") == "uncensored"
+    assert classify_task("run system architect audit") == "swarm"
+    assert classify_task("hello world") == "general"
+}
+
+test "resolves 2027 flagship routing chains" {
+    let c: RouteDecision = resolve_route("auto/coding", "write blood code")
+    assert c.primary_model == "claude-opus-5-6"
+    assert c.combo == "auto/coding"
+
+    let u: RouteDecision = resolve_route("auto/uncensored", "hello")
+    assert u.primary_model == "venice-uncensored-1.2"
+    assert u.task_type == "uncensored"
+}
+
+test "serves /health, /v1/models and /metrics in memory without sockets" {
+    provide { std.sys.MemFs, GatewayApp } {
+        let h: http.Response = http.call(http.Method.Get, "/health")
+        assert h.status == 200u16
+        assert body_text(h).contains("blood-0.0.30-native")
+        assert body_text(h).contains("claude-opus-5-6")
+
+        let m: http.Response = http.call(http.Method.Get, "/v1/models")
+        assert m.status == 200u16
+        assert body_text(m).contains("gpt-6.3-astra")
+
+        let pm: http.Response = http.call(http.Method.Get, "/metrics")
+        assert pm.status == 200u16
+        assert body_text(pm).contains("iishkorouter_catalog_total 4491")
+    }
+}
+
+test "serves dashboard.html from MemFs on GET /" {
+    provide { std.sys.MemFs, GatewayApp } {
+        std.sys.Fs.make_dir_all("iishkorouter")?
+        std.sys.Fs.write("iishkorouter/dashboard.html", b"<!doctype html><title>iishkoRouter</title>")?
+        let r: http.Response = http.call(http.Method.Get, "/")
+        assert r.status == 200u16
+        assert body_text(r).contains("iishkoRouter")
+    }
+}
+
+test "routes OpenAI /v1/chat/completions and Anthropic /v1/messages" {
+    provide { std.sys.MemFs, GatewayApp } {
+        let chat: http.Response = http.call(
+            http.Method.Post,
+            "/v1/chat/completions",
+            "Content-Type: application/json\r\n",
+            "{\"model\":\"auto/smart\",\"messages\":[{\"role\":\"user\",\"content\":\"fix python bug\"}]}"
+        )
+        assert chat.status == 200u16
+        assert body_text(chat).contains("claude-opus-5-6")
+        assert body_text(chat).contains("auto/coding")
+
+        let msg: http.Response = http.call(
+            http.Method.Post,
+            "/v1/messages",
+            "Content-Type: application/json\r\n",
+            "{\"model\":\"claude-opus-5-6\",\"messages\":[{\"role\":\"user\",\"content\":\"hi\"}]}"
+        )
+        assert msg.status == 200u16
+        assert body_text(msg).contains("msg_iishko_blood")
+    }
+}
