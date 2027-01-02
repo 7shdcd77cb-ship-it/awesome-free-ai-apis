@@ -1,7 +1,8 @@
 """iishkoRouter control plane extensions:
   - Work Starter Pack Generator (5-minute signup & key-setup packs by role)
   - Dedicated Uncensored / Abliterated / Raw Open-Weights Hub
-  - 1-Click Quick-Add (auto-detect key prefix, .env bulk import, URL|key)
+  - Web-Cookie & Browser-Session Protocol Adapters (22 platforms, real per-site drivers)
+  - 1-Click Quick-Add (auto-detect key prefix, .env bulk import, URL|key, cookies/cURL/JSON/Netscape)
   - 1-Click Local Auto-Import & 1-Click CLI Tool Config Writer (+ backup restore)
   - Cloudflare Quick Tunnel / Tailscale Manager & Cross-Device Sync
   - Smart Routing Telemetry, Hierarchical Swarm Run Store & Combo Budgets (SQLite WAL)
@@ -18,16 +19,34 @@ import sqlite3
 import subprocess
 import threading
 import time
+from collections import deque
 from pathlib import Path
 from typing import Any
 from urllib.parse import urlsplit
 
+from routing_extras import split_variants
 from token_compactor import scrub_secrets
 try:
     import config_patch as cfgp
+    from cookie_adapters import (
+        COOKIE_ADAPTERS,
+        COOKIE_PROVIDER_ALIASES,
+        HAS_CURL_CFFI,
+        WEB_COOKIE_PROVIDERS,
+        parse_cookie_blob,
+        scan_local_cookie_sessions,
+    )
     from security import db_conn
 except ImportError:
     from iishkorouter import config_patch as cfgp
+    from iishkorouter.cookie_adapters import (
+        COOKIE_ADAPTERS,
+        COOKIE_PROVIDER_ALIASES,
+        HAS_CURL_CFFI,
+        WEB_COOKIE_PROVIDERS,
+        parse_cookie_blob,
+        scan_local_cookie_sessions,
+    )
     from iishkorouter.security import db_conn
 
 DEFAULT_SETTINGS: dict[str, Any] = {
@@ -37,6 +56,7 @@ DEFAULT_SETTINGS: dict[str, Any] = {
     "secret_scrub": True,
     "cache_enabled": True,
     "json_unwrap": True,
+    "smart_exclude_cookies_on_tools": True,
     "enable_request_logs": True,
     "require_api_key": False,
     "max_output_tokens": 0,
@@ -50,6 +70,15 @@ DEFAULT_SETTINGS: dict[str, Any] = {
     "routing_rules": None,
     "prompt_policy": {},
 }
+
+# Limits of an access key, 0 means no limit. `expires_at` is a Unix time.
+KEY_LIMITS = ("max_calls_min", "max_calls_day", "max_tokens_day", "expires_at")
+
+
+def _today() -> str:
+    """Limits start again at 00:00 UTC."""
+    return time.strftime("%Y-%m-%d", time.gmtime())
+
 
 DEFAULT_ROUTING_POLICY: dict[str, Any] = {
     "rotation_mode": "combo-default",
@@ -83,7 +112,7 @@ SERVICE_PROVIDERS: list[dict[str, Any]] = [
     {"id": "keenable", "name": "Keenable (поиск для /v1/search)", "url": "https://keenable.ai/", "api_base": "", "search_base": "https://api.keenable.ai/v1", "quota_summary": "100 000 поисков в месяц"},
 ]
 
-# Short and former names -> id in presets.json
+# Short and former names -> id in presets.json / WEB_COOKIE_PROVIDERS
 PROVIDER_ALIASES: dict[str, str] = {
     "nvidia": "nvidia-nim-build-nvidia-com",
     "nvidia-nim": "nvidia-nim-build-nvidia-com",
@@ -92,6 +121,7 @@ PROVIDER_ALIASES: dict[str, str] = {
     "cerebras": "cerebras-inference",
     "mancer-tech": "mancer",
     "mistral-la-plateforme": "mistral",
+    **COOKIE_PROVIDER_ALIASES,
 }
 
 # The one table of key looks: quick add and the bulk key checker both use it. A bare `sk-...` is not here on
@@ -141,6 +171,26 @@ ENV_NAME_TO_PROVIDER: dict[str, str] = {
     "ARLIAI_API_KEY": "arliai",
     "ELECTRONHUB_API_KEY": "electronhub",
     "KEENABLE_API_KEY": "keenable",
+    # Web-cookie / browser-session env variables
+    "CLAUDE_WEB_COOKIE": "claude-web",
+    "CHATGPT_WEB_COOKIE": "chatgpt-web",
+    "GEMINI_WEB_COOKIE": "gemini-web",
+    "GROK_WEB_COOKIE": "grok-web",
+    "QWEN_WEB_COOKIE": "qwen-web",
+    "ZAI_GLM_WEB_COOKIE": "zai-glm-web",
+    "DEEPSEEK_WEB_COOKIE": "deepseek-web",
+    "KIMI_WEB_COOKIE": "kimi-web",
+    "GITHUB_COPILOT_TOKEN": "github-copilot-session",
+    "PERPLEXITY_WEB_COOKIE": "perplexity-web",
+    "HUGGINGFACE_CHAT_WEB_COOKIE": "huggingface-chat-web",
+    "MISTRAL_WEB_COOKIE": "mistral-web",
+    "POE_WEB_COOKIE": "poe-web",
+    "MINIMAX_WEB_COOKIE": "minimax-web",
+    "YOU_WEB_COOKIE": "you-web",
+    "VENICE_WEB_COOKIE": "venice-web",
+    "PUTER_AUTH_TOKEN": "puter-web",
+    "BLACKBOX_WEB_COOKIE": "blackbox-web",
+    "STEPFUN_WEB_COOKIE": "stepfun-web",
 }
 
 # A key next to one of these belongs to whatever the variable points at, not to the vendor.
@@ -485,6 +535,7 @@ class ControlPlaneStore:
 
     def __init__(self, db_path: Path | str) -> None:
         self.db_path = Path(db_path)
+        self._key_calls: dict[str, deque[float]] = {}  # key id -> times of its calls in the last minute
         self._init()
 
     def _init(self) -> None:
@@ -572,6 +623,19 @@ class ControlPlaneStore:
                     updated_at REAL NOT NULL
                 )"""
             )
+            conn.execute(
+                """CREATE TABLE IF NOT EXISTS key_usage (
+                    key_id TEXT NOT NULL,
+                    day TEXT NOT NULL,
+                    calls INTEGER NOT NULL DEFAULT 0,
+                    tokens INTEGER NOT NULL DEFAULT 0,
+                    PRIMARY KEY (key_id, day)
+                )"""
+            )
+            have = {row[1] for row in conn.execute("PRAGMA table_info(client_acl_keys)")}
+            for column in KEY_LIMITS:
+                if column not in have:
+                    conn.execute(f"ALTER TABLE client_acl_keys ADD COLUMN {column} REAL NOT NULL DEFAULT 0")
             conn.commit()
 
     def get_settings(self) -> dict[str, Any]:
@@ -598,7 +662,7 @@ class ControlPlaneStore:
         return self.get_settings()
 
     # --- Per-Key Model ACL ---
-    def create_acl_key(self, label: str, allowed_models: list[str] | None = None) -> dict[str, Any]:
+    def create_acl_key(self, label: str, allowed_models: list[str] | None = None, limits: dict[str, Any] | None = None) -> dict[str, Any]:
         kid = f"k_{secrets.token_hex(4)}"
         token = f"isk_{secrets.token_urlsafe(24)}"
         allowed = [m.strip() for m in (allowed_models or ["*"]) if m.strip()] or ["*"]
@@ -609,12 +673,60 @@ class ControlPlaneStore:
                 (kid, token, label.strip() or "Local Key", json.dumps(allowed), now),
             )
             conn.commit()
+        self.set_key_limits(kid, limits or {})
         return {"key_id": kid, "token": token, "label": label.strip() or "Local Key", "allowed_models": allowed, "enabled": True, "calls_count": 0}
+
+    def set_key_limits(self, key_id: str, limits: dict[str, Any]) -> bool:
+        """Changes only the limits that are given."""
+        values = {k: max(0.0, float(limits[k] or 0)) for k in KEY_LIMITS if k in limits}
+        if not values:
+            return False
+        with db_conn(self.db_path) as conn:
+            cur = conn.execute(f"UPDATE client_acl_keys SET {', '.join(f'{k}=?' for k in values)} WHERE key_id=?", (*values.values(), key_id))
+            conn.commit()
+        return cur.rowcount > 0
+
+    def take_key_call(self, raw_token: str) -> tuple[str, str]:
+        """Count one call of an issued key. Returns (key id, what limit it has hit); the key id is "" without such a key."""
+        found = self._find_acl_key(raw_token)
+        if not found:
+            return "", ""
+        kid, now = found[0], time.time()
+        with db_conn(self.db_path) as conn:
+            per_min, per_day, tokens_day = conn.execute("SELECT max_calls_min, max_calls_day, max_tokens_day FROM client_acl_keys WHERE key_id=?", (kid,)).fetchone()
+            calls, tokens = conn.execute("SELECT calls, tokens FROM key_usage WHERE key_id=? AND day=?", (kid, _today())).fetchone() or (0, 0)
+            recent = self._key_calls.setdefault(kid, deque())
+            while recent and now - recent[0] >= 60:
+                recent.popleft()
+            if per_min and len(recent) >= per_min:
+                return kid, f"This access key may make {int(per_min)} requests per minute"
+            if per_day and calls >= per_day:
+                return kid, f"This access key has used its {int(per_day)} requests for today, the count starts again at 00:00 UTC"
+            if tokens_day and tokens >= tokens_day:
+                return kid, f"This access key has used its {int(tokens_day)} tokens for today, the count starts again at 00:00 UTC"
+            recent.append(now)
+            conn.execute("UPDATE client_acl_keys SET calls_count=calls_count+1, last_used_at=? WHERE key_id=?", (now, kid))
+            self._add_usage(conn, kid, calls=1)
+        return kid, ""
+
+    def add_key_tokens(self, key_id: str, tokens: int) -> None:
+        if tokens > 0:
+            with db_conn(self.db_path) as conn:
+                self._add_usage(conn, key_id, tokens=tokens)
+
+    @staticmethod
+    def _add_usage(conn: sqlite3.Connection, key_id: str, calls: int = 0, tokens: int = 0) -> None:
+        conn.execute(
+            "INSERT INTO key_usage(key_id, day, calls, tokens) VALUES(?,?,?,?) ON CONFLICT(key_id, day) DO UPDATE SET calls=calls+excluded.calls, tokens=tokens+excluded.tokens",
+            (key_id, _today(), calls, tokens),
+        )
+        conn.commit()
 
     def list_acl_keys(self) -> list[dict[str, Any]]:
         with db_conn(self.db_path) as conn:
             conn.row_factory = sqlite3.Row
-            rows = conn.execute("SELECT key_id, token, label, allowed_models_json, enabled, calls_count, created_at, last_used_at FROM client_acl_keys ORDER BY created_at DESC").fetchall()
+            rows = conn.execute("SELECT * FROM client_acl_keys ORDER BY created_at DESC").fetchall()
+            used = {r["key_id"]: r for r in conn.execute("SELECT key_id, calls, tokens FROM key_usage WHERE day=?", (_today(),))}
         out = []
         for r in rows:
             tok = r["token"]
@@ -628,6 +740,10 @@ class ControlPlaneStore:
                     "calls_count": r["calls_count"],
                     "created_at": r["created_at"],
                     "last_used_at": r["last_used_at"],
+                    **{k: r[k] for k in KEY_LIMITS},
+                    "expired": bool(r["expires_at"] and r["expires_at"] <= time.time()),
+                    "calls_today": used[r["key_id"]]["calls"] if r["key_id"] in used else 0,
+                    "tokens_today": used[r["key_id"]]["tokens"] if r["key_id"] in used else 0,
                 }
             )
         return out
@@ -635,18 +751,19 @@ class ControlPlaneStore:
     def delete_acl_key(self, key_id: str) -> bool:
         with db_conn(self.db_path) as conn:
             cur = conn.execute("DELETE FROM client_acl_keys WHERE key_id=?", (key_id,))
+            conn.execute("DELETE FROM key_usage WHERE key_id=?", (key_id,))
             conn.commit()
         return cur.rowcount > 0
 
     def _find_acl_key(self, raw_token: str) -> tuple[str, list[str], bool] | None:
-        """(key id, allowed models, enabled) of an issued key."""
+        """(key id, allowed models, enabled) of an issued key. An expired key is not enabled."""
         tok = (raw_token or "").strip()
         if tok.lower().startswith("bearer "):
             tok = tok[7:].strip()
         if not tok:
             return None
         with db_conn(self.db_path) as conn:
-            row = conn.execute("SELECT key_id, allowed_models_json, enabled FROM client_acl_keys WHERE token=?", (tok,)).fetchone()
+            row = conn.execute("SELECT key_id, allowed_models_json, enabled AND (expires_at=0 OR expires_at>?) FROM client_acl_keys WHERE token=?", (time.time(), tok)).fetchone()
         return (row[0], json.loads(row[1]), bool(row[2])) if row else None
 
     def is_acl_key(self, raw_token: str) -> bool:
@@ -654,23 +771,22 @@ class ControlPlaneStore:
         return bool(found and found[2])
 
     def verify_acl(self, raw_token: str, model_req: str) -> tuple[bool, str]:
-        """Model list and call counter of an issued key. Who needs a key at all is decided by `access_guard` in server.py."""
+        """Model list of an issued key, an empty name asks only if the key is valid. Who needs a key at all is decided by `access_guard` in server.py."""
         found = self._find_acl_key(raw_token)
         if not found:
             return True, ""
-        key_id, allowed, enabled = found
+        _, allowed, enabled = found
         if not enabled:
-            return False, "API key is disabled"
-        if "*" not in allowed and model_req not in allowed and not any(a.endswith("*") and model_req.startswith(a[:-1]) for a in allowed):
+            return False, "This access key is disabled or expired"
+        model_req = split_variants(model_req)[0]  # `auto/coding:fast` is still `auto/coding`
+        if model_req and "*" not in allowed and model_req not in allowed and not any(a.endswith("*") and model_req.startswith(a[:-1]) for a in allowed):
             return False, f"Model '{model_req}' is not allowed for this API key (allowed: {', '.join(allowed)})"
-        with db_conn(self.db_path) as conn:
-            conn.execute("UPDATE client_acl_keys SET calls_count=calls_count+1, last_used_at=? WHERE key_id=?", (time.time(), key_id))
         return True, ""
 
     def tunnel_key(self) -> str:
         """The key for requests that come through the tunnel. It stays the same between starts."""
         with db_conn(self.db_path) as conn:
-            row = conn.execute("SELECT token FROM client_acl_keys WHERE label='tunnel' AND enabled=1 ORDER BY created_at LIMIT 1").fetchone()
+            row = conn.execute("SELECT token FROM client_acl_keys WHERE label='tunnel' AND enabled=1 AND (expires_at=0 OR expires_at>?) ORDER BY created_at LIMIT 1", (time.time(),)).fetchone()
         return row[0] if row else self.create_acl_key("tunnel")["token"]
 
     # --- Custom Providers ---
@@ -894,22 +1010,49 @@ def _custom_endpoint(url: str, key: str, model: str = "", name: str = "") -> dic
 
 
 def parse_quick_add_input(raw_text: str, providers_map: dict[str, dict[str, Any]]) -> list[dict[str, Any]]:
-    """Turn pasted text into keys and endpoints, one per line:
+    """Turn pasted text into keys, cookies and endpoints:
 
-      - a bare key with a vendor's prefix (`KEY_PREFIXES`)
-      - `NAME=value` or `export NAME=value` for known variables
-      - `https://api.example.com/v1 | key [| model]`, `name | https://... | key [| model]` or a bare URL
-      - `provider: key`
+      - EditThisCookie JSON array, Netscape cookies.txt or browser `curl` with `Cookie:`
+      - a bare key or session token with a known prefix (`KEY_PREFIXES`, `sk-ant-sid01-`, `ghu_`)
+      - `NAME=value` or `export NAME=value` for known variables (incl. `*_COOKIE`)
+      - `https://api.example.com/v1 | key [| model]` or `https://panel.example.com | session=...`
+      - `provider: key` (including `claude-web: sessionKey=...`, `qwen-web: token=...`, etc.)
+      - raw browser `Cookie:` lines with recognizable cookie names (`sessionKey=`, `__Secure-1PSID=`, `p-b=`, `kimi-auth=`, ...)
 
     A line that fits none of these comes back as `{"kind": "unknown", "error": ...}`, never silently dropped.
     """
+    raw_stripped = (raw_text or "").strip()
+    if not raw_stripped:
+        return []
+
+    # Whole-blob cookie formats (EditThisCookie JSON, Netscape cookies.txt, browser Copy-as-cURL)
+    if (
+        raw_stripped.startswith("[")
+        or (raw_stripped.startswith("{") and '"cookies"' in raw_stripped)
+        or "# Netscape" in raw_stripped
+        or ("\t" in raw_stripped and bool(re.search(r"(?m)^[^\s#]+\t(?:TRUE|FALSE)\t/", raw_stripped)))
+        or (re.match(r"^curl\s+", raw_stripped, re.I) and re.search(r"(?:cookie\s*:|-b\s|--cookie\s)", raw_stripped, re.I))
+    ):
+        blob = parse_cookie_blob(raw_stripped)
+        if blob["ok"] and blob["provider_id"] in providers_map:
+            return [{
+                "kind": "cookie",
+                "provider_id": blob["provider_id"],
+                "key": blob["cookie"],
+                "api_base": blob.get("api_base", ""),
+                "source": f"cookie:{blob['format']}",
+            }]
+
     by_env = {str(m.get("env_key")).upper(): pid for pid, m in providers_map.items() if m.get("env_key")}
     results: list[dict[str, Any]] = []
 
-    def _key(pid: str, key: str, source: str) -> None:
-        results.append({"kind": "key", "provider_id": pid, "key": key, "source": source})
+    def _key(pid: str, key: str, source: str, kind: str = "key", api_base: str = "") -> None:
+        item: dict[str, Any] = {"kind": kind, "provider_id": pid, "key": key, "source": source}
+        if api_base:
+            item["api_base"] = api_base
+        results.append(item)
 
-    for raw_line in (raw_text or "").splitlines():
+    for raw_line in raw_stripped.splitlines():
         line = raw_line.strip().removeprefix("export ").strip()
         if not line or line.startswith("#"):
             continue
@@ -919,6 +1062,12 @@ def parse_quick_add_input(raw_text: str, providers_map: dict[str, dict[str, Any]
             name = "" if parts[0].startswith("http") else parts.pop(0)
             if parts and parts[0].startswith("http"):
                 url, key, model = (parts + ["", ""])[:3]
+                # Panel URL | session=... / token=... -> real cookie bridge
+                if not name and re.match(r"^(?:cookie\s*:\s*)?(?:session|token|new-api-user)\s*=", key, re.I):
+                    blob = parse_cookie_blob(f"{url} | {key}")
+                    if blob["ok"] and blob["provider_id"] in providers_map:
+                        _key(blob["provider_id"], blob["cookie"], "cookie:url", kind="cookie", api_base=blob["api_base"])
+                        continue
                 results.append(_custom_endpoint(url, key, model, name))
                 continue
         if line.startswith(("http://", "https://")):
@@ -932,26 +1081,44 @@ def parse_quick_add_input(raw_text: str, providers_map: dict[str, dict[str, Any]
                 continue
             pid = ENV_NAME_TO_PROVIDER.get(var) or by_env.get(var, "")
             if pid in providers_map:
-                _key(pid, val, f"env:{var}")
+                is_c = (providers_map[pid].get("auth_mode") == "cookie")
+                _key(pid, val, f"env:{var}", kind="cookie" if is_c else "key")
                 continue
-            if re.search(r"KEY|TOKEN", var):  # a .env also holds ports, flags and database URLs: not worth a complaint
+            if re.search(r"KEY|TOKEN|COOKIE", var):  # a .env also holds ports, flags and database URLs: not worth a complaint
                 results.append({"kind": "unknown", "error": f"{var}: не знаю такого провайдера. Если это OpenAI-совместимый API, добавь строкой «https://адрес/v1 | ключ»"})
             continue
 
         head, colon, tail = line.partition(":")
-        if colon and tail.strip():
+        if colon and tail.strip() and head.strip().lower() != "cookie":
             pid = resolve_provider_id(head, providers_map)
             if pid:
-                _key(pid, tail.strip(), "explicit")
+                is_c = (providers_map[pid].get("auth_mode") == "cookie")
+                val_s = tail.strip()
+                if is_c:
+                    blob = parse_cookie_blob(val_s, pid)
+                    _key(pid, blob["cookie"] or val_s, "cookie:explicit", kind="cookie", api_base=blob.get("api_base", ""))
+                else:
+                    _key(pid, val_s, "explicit")
             else:
                 results.append({"kind": "unknown", "error": f"Провайдера «{head.strip()[:20]}» в роутере нет"})
             continue
 
+        # Distinctive browser session / cookie header lines
+        if line.startswith("sk-ant-sid01-") and "claude-web" in providers_map:
+            _key("claude-web", f"sessionKey={line}", "cookie:auto-prefix", kind="cookie")
+            continue
+        if line.startswith("ghu_") and "github-copilot-session" in providers_map:
+            _key("github-copilot-session", line, "cookie:auto-prefix", kind="cookie")
+            continue
+        if "=" in line and not line.startswith("sk-"):
+            blob = parse_cookie_blob(line)
+            if blob["ok"] and blob["provider_id"] in providers_map:
+                _key(blob["provider_id"], blob["cookie"], f"cookie:{blob['format']}", kind="cookie")
+                continue
+
         pid = next((target for prefix, target in KEY_PREFIXES if line.startswith(prefix)), "")
         if pid in providers_map:
             _key(pid, line, "auto-prefix")
-        elif line.startswith("sk-ant-"):
-            results.append({"kind": "unknown", "error": f"«{line[:10]}…» это сессия или токен подписки Claude, а не API-ключ. Такой роутер не использует и не сохраняет"})
         else:
             hint = "так начинаются ключи OpenAI, DeepSeek и большинства шлюзов" if line.startswith("sk-") else "префикс незнаком"
             results.append({"kind": "unknown", "error": f"«{line[:6]}…»: {hint}. Напиши «провайдер: ключ» или «https://адрес/v1 | ключ»"})
@@ -964,7 +1131,7 @@ def _same_host(url: str, provider: dict[str, Any]) -> bool:
 
 
 def scan_local_environment(providers_map: dict[str, dict[str, Any]], env: dict[str, str] | None = None, home: Path | None = None) -> list[dict[str, Any]]:
-    """Look for API keys in the environment, .env files and CLI configs. Nothing leaves this machine.
+    """Look for API keys and local IDE session tokens in the environment, .env files and CLI configs. Nothing leaves this machine.
 
     Each item is `{"provider_id", "key", "source"}`, or `{"provider_id", "source", "skip": why}` for a key that
     is there but must not be taken.
@@ -1010,6 +1177,9 @@ def scan_local_environment(providers_map: dict[str, dict[str, Any]], env: dict[s
     for pname, pval in (_json(home / ".config" / "opencode" / "opencode.json").get("provider") or {}).items():
         opts = (pval.get("options") if isinstance(pval, dict) else None) or {}
         _add(resolve_provider_id(pname, providers_map), str(opts.get("apiKey") or ""), "cli:opencode.json", str(opts.get("baseURL") or ""))
+
+    for sess in scan_local_cookie_sessions(home):
+        _add(sess["provider_id"], sess["key"], sess["source"])
 
     return found
 

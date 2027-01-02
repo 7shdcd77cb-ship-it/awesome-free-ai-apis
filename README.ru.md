@@ -62,9 +62,9 @@
 | **📦 Для ИИ-агентов** | [`llms.txt`](llms.txt) &nbsp;·&nbsp; [`.mcp.json`](.mcp.json) &nbsp;·&nbsp; [`data/models_index.json`](data/models_index.json) &nbsp;·&nbsp; [`data/catalog.json`](data/catalog.json) &nbsp;·&nbsp; [`iishkorouter/presets.json`](iishkorouter/presets.json) |
 
 <details>
-<summary><b>🖥️ Превью: Дашборд iishkoRouter v4.1 Glyph-Dark Studio (Автоконфиг 16 IDE · Forensic Чекер 7L)</b></summary>
+<summary><b>🖥️ Превью: дашборд iishkoRouter v4.1 (Автоконфиг 16 IDE · Forensic Чекер 7L)</b></summary>
 
-<img alt="iishkoRouter v4.1 — Живая сетка маршрутизации и пул шлюзов" src="assets/iishkorouter-dashboard.png" width="100%">
+<img alt="Дашборд iishkoRouter: схема метро, где комбо это линии, а шлюзы это станции" src="assets/iishkorouter-dashboard.png" width="100%">
 <br/><br/>
 <img alt="iishkoRouter v4.1 — Автоконфиг 16 IDE и CLI в 1 клик" src="docs/v35_configs.png" width="100%">
 <br/><br/>

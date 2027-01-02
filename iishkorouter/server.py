@@ -40,8 +40,13 @@ from fastapi.responses import HTMLResponse, JSONResponse, Response, StreamingRes
 import uvicorn
 
 from engine import GuardrailBlocked, IishkoRouterEngine
-from features import DEFAULT_ROUTING_POLICY
+from features import DEFAULT_ROUTING_POLICY, KEY_LIMITS, resolve_provider_id
+try:
+    from cookie_adapters import HAS_CURL_CFFI, parse_cookie_blob
+except ImportError:
+    from iishkorouter.cookie_adapters import HAS_CURL_CFFI, parse_cookie_blob
 from mcp_server import handle_mcp_rpc
+from routing_extras import CLIENT_KEY, OPTION_HEADERS, REQUEST_OPTS, daily_limit, usage_report, used_last_day
 from token_compactor import compact_text, estimate_payload_tokens, estimate_tokens, scrub_secrets
 from translator import (
     chat_to_responses_response,
@@ -304,10 +309,24 @@ async def list_models() -> dict[str, Any]:
     return {"object": "list", "data": data}
 
 
-def _check_acl(e: IishkoRouterEngine, request: Request, model_req: str) -> None:
-    ok, reason = e.cp.verify_acl(_raw_auth_token(request), model_req)
-    if not ok:
-        raise HTTPException(status_code=403, detail=reason)
+def _check_acl(e: IishkoRouterEngine, request: Request, *models: str) -> None:
+    """Models and limits of the access key, if the request has one. Also keeps the per-request options for the engine."""
+    token = _raw_auth_token(request)
+    for model in models or ("",):
+        ok, reason = e.cp.verify_acl(token, model)
+        if not ok:
+            raise HTTPException(status_code=403, detail=reason)
+    key_id, limit = e.cp.take_key_call(token)
+    if limit:
+        raise HTTPException(status_code=429, detail=limit)
+    CLIENT_KEY.set(key_id)
+    REQUEST_OPTS.set({name: request.headers[h].strip().lower() for h, name in OPTION_HEADERS.items() if h in request.headers})
+
+
+def _asked_models(payload: dict[str, Any], default: str) -> list[str]:
+    """`model` and the fallbacks in `models`. An access key has to allow every one of them."""
+    more = payload.get("models") if isinstance(payload.get("models"), list) else []
+    return list(dict.fromkeys(str(m) for m in (payload.get("model"), *more) if m)) or [default]
 
 
 def _refused(exc: PermissionError) -> HTTPException:
@@ -319,7 +338,7 @@ def _refused(exc: PermissionError) -> HTTPException:
 async def chat_completions(request: Request):
     e = _eng()
     payload = await request.json()
-    _check_acl(e, request, str(payload.get("model") or "auto/abuz"))
+    _check_acl(e, request, *_asked_models(payload, "auto/abuz"))
     try:
         res = await e.chat_completions(payload, tenant_id=_tenant_from_request(request))
     except PermissionError as exc:
@@ -393,6 +412,7 @@ async def openai_audio_tts(request: Request):
 @app.post("/v1/search")
 async def v1_web_search(request: Request):
     e = _eng()
+    _check_acl(e, request)
     payload = await request.json()
     try:
         return JSONResponse(await e.web_search(str(payload.get("query") or ""), limit=int(payload.get("limit") or 5)))
@@ -405,6 +425,7 @@ async def v1_web_search(request: Request):
 @app.post("/v1/web/fetch")
 async def v1_web_fetch(request: Request):
     e = _eng()
+    _check_acl(e, request)
     payload = await request.json()
     try:
         return JSONResponse(await e.web_fetch(str(payload.get("url") or "")))
@@ -417,7 +438,7 @@ async def v1_web_fetch(request: Request):
 @app.post("/v1beta/models/{model_action:path}")
 async def gemini_v1beta(model_action: str, request: Request):
     e = _eng()
-    model = model_action.split(":", 1)[0] if ":" in model_action else model_action
+    model = model_action.rsplit(":", 1)[0]  # the name may have a colon too: `auto/coding:fast:generateContent`
     is_stream = ("streamGenerateContent" in model_action) or (request.query_params.get("alt") == "sse")
     _check_acl(e, request, model)
     payload = await request.json()
@@ -440,7 +461,7 @@ async def gemini_v1beta(model_action: str, request: Request):
 async def anthropic_messages(request: Request):
     e = _eng()
     payload = await request.json()
-    _check_acl(e, request, str(payload.get("model") or "auto/coding"))
+    _check_acl(e, request, *_asked_models(payload, "auto/coding"))
     try:
         # Claude Code needs all of them to arrive: https://code.claude.com/docs/en/llm-gateway-protocol
         passed_on = {k: v for k, v in request.headers.items() if k.startswith("anthropic-")}
@@ -588,12 +609,11 @@ async def api_add_custom_provider(request: Request) -> dict[str, Any]:
 @app.post("/api/providers/{provider_id}")
 async def api_save_provider(provider_id: str, request: Request) -> dict[str, Any]:
     body = await request.json()
+    e = _eng()
+    prov_meta = e.providers.get(provider_id) or {}
+    is_cookie_prov = prov_meta.get("auth_mode") == "cookie"
     cbase = None if body.get("custom_base") is None else str(body["custom_base"]).strip()
     cmodel = body.get("custom_model", body.get("default_model"))
-    if cbase:
-        ok_u, err_u = validate_external_url(cbase, allow_local=bool(body.get("allow_local")))
-        if not ok_u:
-            raise HTTPException(status_code=400, detail=err_u)
     clear_keys = bool(body.get("clear_keys", False))
     keys_raw = body.get("api_keys")
     if keys_raw is None:
@@ -607,12 +627,25 @@ async def api_save_provider(provider_id: str, request: Request) -> dict[str, Any
         parsed_keys = None
     else:
         if isinstance(keys_raw, str):
-            lst = [k.strip() for k in keys_raw.replace(",", "\n").splitlines() if k.strip()]
+            if is_cookie_prov:
+                blob = parse_cookie_blob(keys_raw, provider_id)
+                if blob.get("ok") and blob.get("cookie") and blob.get("format") in ("curl", "json_cookies", "netscape_txt", "url_cookie"):
+                    lst = [str(blob["cookie"])]
+                    if not cbase and blob.get("api_base") and provider_id in ("openwebui-cookie", "newapi-cookie-bridge"):
+                        cbase = str(blob["api_base"]).strip()
+                else:
+                    lst = [ln.strip() for ln in keys_raw.splitlines() if ln.strip()]
+            else:
+                lst = [k.strip() for k in keys_raw.replace(",", "\n").splitlines() if k.strip()]
         else:
             lst = [str(k).strip() for k in keys_raw if str(k).strip()]
         parsed_keys = lst if lst else None
+    if cbase:
+        ok_u, err_u = validate_external_url(cbase, allow_local=bool(body.get("allow_local")))
+        if not ok_u:
+            raise HTTPException(status_code=400, detail=err_u)
     try:
-        updated = _eng().save_provider_config(
+        updated = e.save_provider_config(
             provider_id,
             api_keys=parsed_keys,
             enabled=bool(body.get("enabled", True)),
@@ -682,6 +715,12 @@ async def api_telemetry(limit: int = 50) -> dict[str, Any]:
     return _eng().get_telemetry(limit=min(max(1, limit), 200))
 
 
+@app.get("/api/usage")
+async def api_usage(hours: int = 24, tz_offset_min: int = 0) -> dict[str, Any]:
+    with db_conn(_eng().db_path) as conn:
+        return usage_report(conn, hours if hours in (24, 168, 720) else 24, max(-840, min(tz_offset_min, 840)))
+
+
 @app.get("/api/starter-pack")
 async def api_starter_pack(role: str = "vibecoder") -> dict[str, Any]:
     return _eng().get_starter_pack(role=role)
@@ -715,8 +754,27 @@ async def api_create_acl_key(request: Request) -> dict[str, Any]:
     if isinstance(allowed, str):
         allowed = [x.strip() for x in allowed.replace("\n", ",").split(",") if x.strip()]
     label = str(body.get("label") or body.get("name") or "Client Key")
-    created = _eng().cp.create_acl_key(label, allowed)
+    created = _eng().cp.create_acl_key(label, allowed, _key_limits(body))
     return {"ok": True, "key": created, "api_key": created["token"]}
+
+
+def _key_limits(body: dict[str, Any]) -> dict[str, float]:
+    """`expires_days` is counted from now, 0 takes the date away."""
+    try:
+        limits = {k: float(body[k] or 0) for k in KEY_LIMITS if k in body}
+        if "expires_days" in body:
+            days = float(body["expires_days"] or 0)
+            limits["expires_at"] = time.time() + days * 86400 if days > 0 else 0
+    except (TypeError, ValueError) as exc:
+        raise HTTPException(status_code=400, detail="A limit has to be a number, 0 means no limit") from exc
+    return limits
+
+
+@app.post("/api/acl-keys/{key_id}")
+async def api_update_acl_key(key_id: str, request: Request) -> dict[str, Any]:
+    if not _eng().cp.set_key_limits(key_id, _key_limits(await request.json())):
+        raise HTTPException(status_code=404, detail="No such access key, or no limits given")
+    return {"ok": True}
 
 
 @app.delete("/api/acl-keys/{key_id}")
@@ -899,6 +957,8 @@ async def api_quotas() -> dict[str, Any]:
     e = _eng()
     now = time.time()
     hm = e.get_health_monitor()
+    with db_conn(e.db_path) as conn:
+        used = used_last_day(conn)
     items = []
     for it in (hm.get("items") or [])[:40]:
         pid = it["provider_id"]
@@ -918,6 +978,10 @@ async def api_quotas() -> dict[str, Any]:
             "avg_latency_ms": it["avg_latency_ms"],
             "cooldown_sec": cooldown,
             "keys_count": len(e.key_pools.get(pid) or []),
+            "used_24h": used.get(pid, 0),
+            "limit_day": (daily_limit(p) or 0) * max(1, len(e.key_pools.get(pid) or [])) or None,
+            "live_left": e.ratelimit_telemetry.get(pid),
+            "locked_models": e.models.locked(pid),
         })
     return {"items": items, "budgets": e.cp.get_combo_budgets()}
 
@@ -1303,7 +1367,7 @@ async def api_set_routing_policy(request: Request) -> dict[str, Any]:
     e = _eng()
     st = e.cp.get_settings()
     cur = {**DEFAULT_ROUTING_POLICY, **(st.get("routing_policy") or {})}
-    allowed_modes = {"combo-default", "priority-fallback", "round-robin", "least-latency", "weighted-abuz", "hedged-race", "sticky-session"}
+    allowed_modes = {"combo-default", "priority-fallback", "round-robin", "least-latency", "weighted-abuz", "hedged-race", "sticky-session", "quota-aware", "last-good"}
     rm = body.get("rotation_mode") or body.get("rotation_strategy")
     if rm in allowed_modes:
         cur["rotation_mode"] = str(rm)
@@ -1350,7 +1414,7 @@ async def api_simulate_failover(request: Request) -> dict[str, Any]:
     sample_prompt = str(body.get("prompt") or "Refactor this Python async function and fix race condition")
     has_tools = bool(body.get("has_tools", False))
     e = _eng()
-    cname, strategy, tok_saver, terse, cache, members, decision, _ = e._resolve_targets(
+    cname, strategy, tok_saver, terse, cache, members, decision, *_ = e._resolve_targets(
         combo, [{"role": "user", "content": sample_prompt}], has_tools
     )
     chain = []
@@ -1673,6 +1737,36 @@ async def api_import_curl(request: Request) -> dict[str, Any]:
     raw = str(body.get("curl") or body.get("curl_cmd") or "").strip()
     if not raw:
         raise HTTPException(status_code=400, detail="Paste a curl command")
+    e = _eng()
+    # If this is a DevTools Copy-as-cURL with browser Cookie headers for a supported Web-Cookie platform,
+    # connect it directly to its real protocol adapter instead of creating a broken generic OpenAI gateway.
+    if re.search(r"(?:^|\s)(?:-b|--cookie)\s+|cookie\s*:", raw, re.I):
+        parsed_ck = parse_cookie_blob(raw)
+        ck_pid = str(parsed_ck.get("provider_id") or "")
+        if parsed_ck.get("ok") and ck_pid in e.providers and e.providers[ck_pid].get("auth_mode") == "cookie" and parsed_ck.get("cookie"):
+            cbase = str(parsed_ck.get("api_base") or "").strip() if ck_pid in ("openwebui-cookie", "newapi-cookie-bridge") else ""
+            if cbase:
+                ok_u, err_u = validate_external_url(cbase, allow_local=bool(body.get("allow_local")))
+                if not ok_u:
+                    raise HTTPException(status_code=400, detail=err_u)
+            existing = [s.key for s in (e.key_pools.get(ck_pid) or [])]
+            hdr = str(parsed_ck["cookie"])
+            if hdr not in existing:
+                existing = [*existing, hdr]
+            prov = e.save_provider_config(ck_pid, api_keys=existing, enabled=True, custom_base=cbase or None)
+            return {
+                "ok": True,
+                "cookie_session": True,
+                "provider": prov,
+                "extracted": {
+                    "provider_id": ck_pid,
+                    "protocol": "web-cookie",
+                    "adapter": prov.get("protocol_adapter", ""),
+                    "cookie_names": parsed_ck.get("cookie_names") or [],
+                    "has_key": True,
+                },
+            }
+
     m_url = re.search(r"https?://[^\s'\"\\]+", raw)
     if not m_url:
         raise HTTPException(status_code=400, detail="No http(s) URL found in curl command")
@@ -1685,7 +1779,7 @@ async def api_import_curl(request: Request) -> dict[str, Any]:
     host = re.sub(r"^https?://", "", base).split("/")[0].replace("www.", "")
     pid = re.sub(r"[^a-z0-9]+", "-", host.lower()).strip("-") or "curl-provider"
     is_anth = "/messages" in full_url
-    prov = _eng().add_custom_provider({
+    prov = e.add_custom_provider({
         "id": pid,
         "name": str(body.get("name") or host),
         "url": f"https://{host}",
@@ -1697,6 +1791,118 @@ async def api_import_curl(request: Request) -> dict[str, Any]:
         "quota_summary": f"Imported from cURL ({host})",
     })
     return {"ok": True, "provider": prov, "extracted": {"base_url": base, "model": model, "has_key": bool(api_key), "protocol": "anthropic" if is_anth else "openai"}}
+
+
+# --- Web-Cookie & Browser-Session Protocol Adapters Control Plane (44 Platforms) ---
+
+def _mask_cookie_preview(cookie_names: list[str], raw_hdr: str) -> str:
+    if cookie_names:
+        shown = ", ".join(f"{n}=***" for n in cookie_names[:5])
+        extra = f" (+{len(cookie_names) - 5})" if len(cookie_names) > 5 else ""
+        return f"{shown}{extra}"
+    s = (raw_hdr or "").strip()
+    if len(s) > 10:
+        return f"{s[:4]}…{s[-3:]} ({len(s)} chars)"
+    return "***" if s else ""
+
+
+@app.get("/api/cookies/providers")
+async def api_cookies_providers() -> dict[str, Any]:
+    e = _eng()
+    items = [p for p in e.list_providers() if p.get("auth_mode") == "cookie"]
+    items.sort(key=lambda x: (0 if x.get("ready") else 1, -(x.get("abuz_score") or 0), x.get("name", "").lower()))
+    return {
+        "ok": True,
+        "total": len(items),
+        "ready": sum(1 for x in items if x.get("ready")),
+        "has_curl_cffi": HAS_CURL_CFFI,
+        "curl_cffi_install_cmd": "pip install curl_cffi",
+        "providers": items,
+    }
+
+
+@app.post("/api/cookies/parse")
+async def api_cookies_parse(request: Request) -> dict[str, Any]:
+    body = await request.json()
+    raw = str(body.get("raw") or body.get("cookie") or "").strip()
+    hint = str(body.get("provider_id") or "").strip()
+    e = _eng()
+    if hint:
+        hint = resolve_provider_id(hint, e.providers) or hint
+    parsed = parse_cookie_blob(raw, hint)
+    pid = str(parsed.get("provider_id") or hint or "")
+    p_meta = e.providers.get(pid) if pid in e.providers else None
+    names = list(parsed.get("cookie_names") or [])
+    hdr = str(parsed.get("cookie") or "")
+    return {
+        "ok": bool(parsed.get("ok")),
+        "provider_id": pid,
+        "provider_name": p_meta.get("name", "") if p_meta else "",
+        "protocol_adapter": p_meta.get("protocol_adapter", "") if p_meta else "",
+        "format": str(parsed.get("format") or "empty"),
+        "cookie_names": names,
+        "api_base": str(parsed.get("api_base") or ""),
+        "masked_preview": _mask_cookie_preview(names, hdr),
+        "error": str(parsed.get("error") or ""),
+    }
+
+
+@app.post("/api/cookies/import")
+async def api_cookies_import(request: Request) -> dict[str, Any]:
+    body = await request.json()
+    raw = str(body.get("cookie") or body.get("raw") or "").strip()
+    explicit_pid = str(body.get("provider_id") or "").strip()
+    custom_base = str(body.get("custom_base") or body.get("api_base") or "").strip()
+    replace_pool = bool(body.get("replace", False))
+    do_verify = bool(body.get("verify", False))
+    e = _eng()
+    hint = resolve_provider_id(explicit_pid, e.providers) or explicit_pid if explicit_pid else ""
+    parsed = parse_cookie_blob(raw, hint) if raw else {"ok": False, "provider_id": hint, "cookie": "", "cookie_names": [], "format": "empty"}
+    pid = hint or str(parsed.get("provider_id") or "")
+    if not pid or pid not in e.providers or e.providers[pid].get("auth_mode") != "cookie":
+        raise HTTPException(status_code=400, detail="Выберите Web-Cookie платформу или вставьте Cookie/cURL/JSON с доменом известного сервиса")
+    cookie_hdr = str(parsed.get("cookie") or raw).strip()
+    if not cookie_hdr and pid != "duck-ai":
+        raise HTTPException(status_code=400, detail="Вставьте Cookie, Copy-as-cURL, EditThisCookie JSON, Netscape cookies.txt или токен сессии")
+    if pid == "duck-ai" and not cookie_hdr:
+        cookie_hdr = "vqd=auto"
+    eff_base = custom_base or (str(parsed.get("api_base") or "").strip() if pid in ("openwebui-cookie", "newapi-cookie-bridge") else "")
+    if eff_base:
+        ok_u, err_u = validate_external_url(eff_base, allow_local=bool(body.get("allow_local")))
+        if not ok_u:
+            raise HTTPException(status_code=400, detail=err_u)
+    if replace_pool:
+        new_keys = [cookie_hdr]
+    else:
+        existing = [s.key for s in (e.key_pools.get(pid) or [])]
+        new_keys = existing if cookie_hdr in existing else [*existing, cookie_hdr]
+    updated = e.save_provider_config(pid, api_keys=new_keys, enabled=True, custom_base=eff_base or None)
+    verification = await e.verify_cookie_session(pid) if do_verify else None
+    return {
+        "ok": True,
+        "provider": updated,
+        "format": str(parsed.get("format") or "raw"),
+        "cookie_names": list(parsed.get("cookie_names") or []),
+        "masked_preview": _mask_cookie_preview(list(parsed.get("cookie_names") or []), cookie_hdr),
+        "verification": verification,
+    }
+
+
+@app.post("/api/cookies/test")
+async def api_cookies_test(request: Request) -> dict[str, Any]:
+    body = await request.json()
+    pid = str(body.get("provider_id") or "").strip()
+    raw = str(body.get("cookie") or body.get("raw") or "").strip()
+    cbase = str(body.get("custom_base") or body.get("api_base") or "").strip()
+    if not pid:
+        parsed = parse_cookie_blob(raw)
+        pid = str(parsed.get("provider_id") or "")
+    if not pid:
+        raise HTTPException(status_code=400, detail="Укажите provider_id или вставьте Cookie/cURL известной платформы")
+    try:
+        return await _eng().verify_cookie_session(pid, raw_cookie=raw, custom_base=cbase)
+    except KeyError as exc:
+        raise HTTPException(status_code=404, detail=str(exc)) from exc
 
 
 LOCAL_ENGINE_PRESETS: dict[str, tuple[str, str, str]] = {
