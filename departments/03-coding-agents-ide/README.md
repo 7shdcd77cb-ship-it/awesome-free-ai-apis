@@ -3,7 +3,7 @@
 
 Autonomous cloud-computer AI coworkers ($50–$100 free credits), terminal coding agents, AI IDEs, app builders & PR review bots.
 
-**266 live-verified entries** · **254 no credit card** · **60 keyless** · Last verified `2027-01-01`
+**266 live-verified entries** · **254 no credit card** · **60 keyless** · Last verified `2027-01-02`
 
 [🏠 Home](../../README.md) · [🇷🇺 Русская версия](../../README.ru.md) · [🔑 Flagships](../../providers/README.md) · [🪦 Graveyard](../../changelog/graveyard.md)
 

@@ -3,7 +3,7 @@
 
 Free vector embedding models, RAG rerankers, classification, and guardrail APIs.
 
-**37 live-verified entries** · **37 no card** · **5 keyless** · Verified `2027-01-01`
+**36 live-verified entries** · **36 no card** · **5 keyless** · Verified `2027-01-02`
 
 [← 🧠 LLM Inference & Multi-Model Gateways](README.md) · [🏠 Home](../../README.md) · [🇷🇺 Русская версия](../../README.ru.md) · [🔑 Flagships](../../providers/README.md)
 
@@ -25,7 +25,6 @@ Free vector embedding models, RAG rerankers, classification, and guardrail APIs.
 | **[Classifier.dev](https://classifier.dev/)** | 🔓 Keyless | 🔓 No account | Keyless, zero-account zero-shot text classification & structured decision API over plain HTTP (POST /v1/classify and /v1/systemone) | Standard Fast text classification (jev-1.13.0) is free with no key; OpenAPI 3.1 spec at /openapi.js… | Only standard Fast text classification is keyless/free; media inputs, long documents, traces, and S… |
 | **[Detoxify.sh Moderation API](https://www.detoxify.sh/pricing/)** | 🔁 Renewable | ✉️ Email | $0/month free toxicity and content-moderation API (Perspective API alternative) with zero payment method required | 150,000 units/month hard cap (stops cleanly at allowance with no surprise bills) | Hard monthly stop at 150K units; Pro ($9/mo) unlocks overage billing. |
 | **[Enkrypt AI Guardrails](https://www.enkryptai.com/pricing)** | 🔁 Renewable | ✉️ Email | $0/month free forever developer tier with full Guardrails API (injection, toxicity, PII, bias, NSFW, hallucination) and basic red-teaming, no ca… | 500 starter credits + 50 recurring credits/month, full API access, risk dashboards, and community s… | 50 monthly renewal credits after the 500 starter credits; OWASP compliance suites require Launch ($… |
-| **[Hubris Free Models Gateway](https://hubris.pro/docs/concepts/free-models)** | 🔁 Renewable | ✉️ Email | Zero-cost (0 RUB/1M tokens) open-source LLM and multilingual embedding models (BGE, MiniLM, GTE) flagged is_free | 20 free trial requests before first balance top-up; 100 free requests per rolling 24h window once b… | Russian-language docs/platform; 20-request trial cap before any top-up, and rotating free model cat… |
 | **[Kiprio Moderation API](https://kiprio.com/pricing/)** | 🔁 Renewable | ✉️ Email | $0 forever sub-50ms toxicity, profanity, spam, hate speech, and NSFW moderation API (plus 25 other focused HTTP APIs under 1 key), no card | 100-500 requests/day per API endpoint, no expiry, one API key covers all 26 endpoints | Per-endpoint daily rate caps (100-500/day); Pro starts at $9/mo per API. |
 | **[Nyckel](https://www.nyckel.com/pricing/)** | 🟢 Permanent | ✉️ Email | Managed custom text, image, and tabular ML classification API with permanent Free tier and no credit card | 100 invokes/month and up to 200 training samples on Free tier | Uses OAuth2 client-credentials token exchange (/connect/token) before calling /v1/functions/{id}/in… |
 | **[OOPSpam Anti-Spam & Content Moderation API](https://www.oopspam.com/pricing)** | 🔁 Renewable | ✉️ Email | Forever-free tier (no credit card): 40 privacy-first spam, disposable email & abusive-comment moderation checks/month via REST API | 40 API requests/month; evaluates IP reputation, content semantics, language & country filters with… | Small 40-check/month free quota (ideal for low-traffic contact forms or testing before upgrading). |

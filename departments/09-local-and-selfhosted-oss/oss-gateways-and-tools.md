@@ -3,7 +3,7 @@
 
 Self-hosted LLM proxies, free-key rotators, Crawl4AI/Scrapling/Camoucat, Docling/MinerU, SearXNG & status pages.
 
-**436 live-verified entries** · **436 no card** · **436 keyless** · Verified `2027-01-01`
+**436 live-verified entries** · **436 no card** · **436 keyless** · Verified `2027-01-02`
 
 [← 🔓 Local AI Runners & Self-Hosted OSS Gateways/Scrapers](README.md) · [🏠 Home](../../README.md) · [🇷🇺 Русская версия](../../README.ru.md) · [🔑 Flagships](../../providers/README.md)
 

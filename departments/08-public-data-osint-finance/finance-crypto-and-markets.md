@@ -3,7 +3,7 @@
 
 Real-time market data, DeFi TVL, DEX pairs, free RPC nodes, stocks, SEC EDGAR, and ECB FX.
 
-**143 live-verified entries** · **143 no card** · **100 keyless** · Verified `2027-01-01`
+**143 live-verified entries** · **143 no card** · **100 keyless** · Verified `2027-01-02`
 
 [← 🌍 Public Data, Finance, Crypto, Maps, Science & OSINT](README.md) · [🏠 Home](../../README.md) · [🇷🇺 Русская версия](../../README.ru.md) · [🔑 Flagships](../../providers/README.md)
 

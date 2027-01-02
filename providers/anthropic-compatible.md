@@ -2,7 +2,7 @@
 
 Free endpoints speaking the Anthropic Messages API (`/v1/messages`) natively.
 
-**117 live-verified entries** · Last verified: `2027-01-01`
+**117 live-verified entries** · Last verified: `2027-01-02`
 
 [🏠 Home](../README.md) · [🔑 All Flagships](README.md) · [🔓 Keyless](keyless.md) · [💳 No Card](no-card.md) · [🤖 Anthropic / Claude Code](anthropic-compatible.md) · [🟢 Permanent Free](permanent-free.md)
 

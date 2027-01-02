@@ -1,6 +1,6 @@
 {
-  "updated_at": "2027-01-01",
-  "total": 42,
+  "updated_at": "2027-01-02",
+  "total": 75,
   "entries": [
     {
       "name": "Hetzner Inference API",
@@ -252,6 +252,204 @@
       "name": "Unsplash API",
       "ended": "2027-01-01",
       "reason": "Auto-pruned by truth_audit v2 (04-multimodal-media): HTTP_403_BLOCKED",
+      "replacement": "See TOP-FOR-ABUZ.md & live departments/"
+    },
+    {
+      "name": "AssayLayer AI Detector & Provenance API",
+      "ended": "2027-01-02",
+      "reason": "Auto-pruned by truth_audit v2 (01-llm-inference): ERR:ConnectError",
+      "replacement": "See TOP-FOR-ABUZ.md & live departments/"
+    },
+    {
+      "name": "Atelier AI",
+      "ended": "2027-01-02",
+      "reason": "Auto-pruned by truth_audit v2 (04-multimodal-media): HTTP_403_BLOCKED",
+      "replacement": "See TOP-FOR-ABUZ.md & live departments/"
+    },
+    {
+      "name": "Cleveland Museum of Art Open Access API",
+      "ended": "2027-01-02",
+      "reason": "Auto-pruned by truth_audit v2 (08-public-data-osint-finance): TIMEOUT",
+      "replacement": "See TOP-FOR-ABUZ.md & live departments/"
+    },
+    {
+      "name": "Extracta.ai Document Extraction API",
+      "ended": "2027-01-02",
+      "reason": "Auto-pruned by truth_audit v2 (02-parsing-scraping-search): HTTP_403_BLOCKED",
+      "replacement": "See TOP-FOR-ABUZ.md & live departments/"
+    },
+    {
+      "name": "Friendly Captcha",
+      "ended": "2027-01-02",
+      "reason": "Auto-pruned by truth_audit v2 (07-backend-data-infra): ERR:RemoteProtocolError",
+      "replacement": "See TOP-FOR-ABUZ.md & live departments/"
+    },
+    {
+      "name": "Hubris Free Models Gateway",
+      "ended": "2027-01-02",
+      "reason": "Auto-pruned by truth_audit v2 (01-llm-inference): TIMEOUT",
+      "replacement": "See TOP-FOR-ABUZ.md & live departments/"
+    },
+    {
+      "name": "ip-api.com",
+      "ended": "2027-01-02",
+      "reason": "Auto-pruned by truth_audit v2 (02-parsing-scraping-search): TIMEOUT",
+      "replacement": "See TOP-FOR-ABUZ.md & live departments/"
+    },
+    {
+      "name": "Jdenticon",
+      "ended": "2027-01-02",
+      "reason": "Auto-pruned by truth_audit v2 (04-multimodal-media): HTTP_403_BLOCKED",
+      "replacement": "See TOP-FOR-ABUZ.md & live departments/"
+    },
+    {
+      "name": "nafnaf.ai",
+      "ended": "2027-01-02",
+      "reason": "Auto-pruned by truth_audit v2 (05-compute-vps-sandboxes): ERR:ConnectError",
+      "replacement": "See TOP-FOR-ABUZ.md & live departments/"
+    },
+    {
+      "name": "NSF ACCESS (ACCESS-CI)",
+      "ended": "2027-01-02",
+      "reason": "Auto-pruned by truth_audit v2 (05-compute-vps-sandboxes): HTTP_403_BLOCKED",
+      "replacement": "See TOP-FOR-ABUZ.md & live departments/"
+    },
+    {
+      "name": "Open Tree of Life API v3",
+      "ended": "2027-01-02",
+      "reason": "Auto-pruned by truth_audit v2 (08-public-data-osint-finance): TIMEOUT",
+      "replacement": "See TOP-FOR-ABUZ.md & live departments/"
+    },
+    {
+      "name": "OpenMoji Open-Source Emoji Catalog API",
+      "ended": "2027-01-02",
+      "reason": "Auto-pruned by truth_audit v2 (02-parsing-scraping-search): HTTP_403_BLOCKED",
+      "replacement": "See TOP-FOR-ABUZ.md & live departments/"
+    },
+    {
+      "name": "OQMD (Open Quantum Materials Database) REST API",
+      "ended": "2027-01-02",
+      "reason": "Auto-pruned by truth_audit v2 (08-public-data-osint-finance): TIMEOUT",
+      "replacement": "See TOP-FOR-ABUZ.md & live departments/"
+    },
+    {
+      "name": "Prototype Fund Germany",
+      "ended": "2027-01-02",
+      "reason": "Auto-pruned by truth_audit v2 (06-cloud-credits-and-grants): HTTP_403_BLOCKED",
+      "replacement": "See TOP-FOR-ABUZ.md & live departments/"
+    },
+    {
+      "name": "SearchIQ",
+      "ended": "2027-01-02",
+      "reason": "Auto-pruned by truth_audit v2 (07-backend-data-infra): HTTP_403_BLOCKED",
+      "replacement": "See TOP-FOR-ABUZ.md & live departments/"
+    },
+    {
+      "name": "Speechma",
+      "ended": "2027-01-02",
+      "reason": "Auto-pruned by truth_audit v2 (04-multimodal-media): HTTP_429_BLOCKED",
+      "replacement": "See TOP-FOR-ABUZ.md & live departments/"
+    },
+    {
+      "name": "Airtop",
+      "ended": "2027-01-02",
+      "reason": "Auto-pruned by truth_audit v2 (02-parsing-scraping-search): HTTP_404",
+      "replacement": "See TOP-FOR-ABUZ.md & live departments/"
+    },
+    {
+      "name": "Catbox.moe File Host API",
+      "ended": "2027-01-02",
+      "reason": "Auto-pruned by truth_audit v2 (05-compute-vps-sandboxes): TIMEOUT",
+      "replacement": "See TOP-FOR-ABUZ.md & live departments/"
+    },
+    {
+      "name": "ChadGPT / Chad API",
+      "ended": "2027-01-02",
+      "reason": "Auto-pruned by truth_audit v2 (01-llm-inference): TIMEOUT",
+      "replacement": "See TOP-FOR-ABUZ.md & live departments/"
+    },
+    {
+      "name": "GenAPI",
+      "ended": "2027-01-02",
+      "reason": "Auto-pruned by truth_audit v2 (04-multimodal-media): TIMEOUT",
+      "replacement": "See TOP-FOR-ABUZ.md & live departments/"
+    },
+    {
+      "name": "GoGPT",
+      "ended": "2027-01-02",
+      "reason": "Auto-pruned by truth_audit v2 (01-llm-inference): TIMEOUT",
+      "replacement": "See TOP-FOR-ABUZ.md & live departments/"
+    },
+    {
+      "name": "Immers.Cloud",
+      "ended": "2027-01-02",
+      "reason": "Auto-pruned by truth_audit v2 (05-compute-vps-sandboxes): TIMEOUT",
+      "replacement": "See TOP-FOR-ABUZ.md & live departments/"
+    },
+    {
+      "name": "Kakao Developers (Kanana / Vision / Local)",
+      "ended": "2027-01-02",
+      "reason": "Auto-pruned by truth_audit v2 (01-llm-inference): TIMEOUT",
+      "replacement": "See TOP-FOR-ABUZ.md & live departments/"
+    },
+    {
+      "name": "paste.rs",
+      "ended": "2027-01-02",
+      "reason": "Auto-pruned by truth_audit v2 (05-compute-vps-sandboxes): TIMEOUT",
+      "replacement": "See TOP-FOR-ABUZ.md & live departments/"
+    },
+    {
+      "name": "PGS AI (Phoenix Grove)",
+      "ended": "2027-01-02",
+      "reason": "Auto-pruned by truth_audit v2 (01-llm-inference): HTTP_451",
+      "replacement": "See TOP-FOR-ABUZ.md & live departments/"
+    },
+    {
+      "name": "Polza AI",
+      "ended": "2027-01-02",
+      "reason": "Auto-pruned by truth_audit v2 (01-llm-inference): TIMEOUT",
+      "replacement": "See TOP-FOR-ABUZ.md & live departments/"
+    },
+    {
+      "name": "Selectel AI / Token Factory",
+      "ended": "2027-01-02",
+      "reason": "Auto-pruned by truth_audit v2 (01-llm-inference): TIMEOUT",
+      "replacement": "See TOP-FOR-ABUZ.md & live departments/"
+    },
+    {
+      "name": "Språkbanken Text (Sparv v3 API)",
+      "ended": "2027-01-02",
+      "reason": "Auto-pruned by truth_audit v2 (01-llm-inference): ERR:ConnectError",
+      "replacement": "See TOP-FOR-ABUZ.md & live departments/"
+    },
+    {
+      "name": "Stockmark (Stockmark-2 100B)",
+      "ended": "2027-01-02",
+      "reason": "Auto-pruned by truth_audit v2 (01-llm-inference): TIMEOUT",
+      "replacement": "See TOP-FOR-ABUZ.md & live departments/"
+    },
+    {
+      "name": "VK Cloud AI Space & Cloud Voice",
+      "ended": "2027-01-02",
+      "reason": "Auto-pruned by truth_audit v2 (04-multimodal-media): TIMEOUT",
+      "replacement": "See TOP-FOR-ABUZ.md & live departments/"
+    },
+    {
+      "name": "India API (api.dharun.dev)",
+      "ended": "2027-01-02",
+      "reason": "Auto-pruned by truth_audit v2 (07-backend-data-infra): HTTP_502",
+      "replacement": "See TOP-FOR-ABUZ.md & live departments/"
+    },
+    {
+      "name": "Vectorpea",
+      "ended": "2027-01-02",
+      "reason": "Auto-pruned by truth_audit v2 (04-multimodal-media): HTTP_521",
+      "replacement": "See TOP-FOR-ABUZ.md & live departments/"
+    },
+    {
+      "name": "Litterbox (1 GB Temporary File Upload API)",
+      "ended": "2027-01-02",
+      "reason": "Auto-pruned by truth_audit v2 (07-backend-data-infra): TIMEOUT",
       "replacement": "See TOP-FOR-ABUZ.md & live departments/"
     }
   ]

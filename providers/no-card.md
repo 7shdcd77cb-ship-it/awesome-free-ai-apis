@@ -1,8 +1,8 @@
 # 💳 No-Credit-Card Providers (Top 400)
 
-Top 400 live-verified no-card providers out of 4,414 total (browse full lists in `departments/`).
+Top 400 live-verified no-card providers out of 4,381 total (browse full lists in `departments/`).
 
-**400 live-verified entries** · Last verified: `2027-01-01`
+**400 live-verified entries** · Last verified: `2027-01-02`
 
 [🏠 Home](../README.md) · [🔑 All Flagships](README.md) · [🔓 Keyless](keyless.md) · [💳 No Card](no-card.md) · [🤖 Anthropic / Claude Code](anthropic-compatible.md) · [🟢 Permanent Free](permanent-free.md)
 
