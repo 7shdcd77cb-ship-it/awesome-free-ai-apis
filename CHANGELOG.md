@@ -19,7 +19,7 @@
 - **Router, strategies:** `quota-aware` and `last-good`.
 - **Router, access keys with limits:** requests per minute, requests and tokens per day, an end date.
 - **Router, dashboard:** drawn as a metro map. A combo is a line, a gateway is a station, and a request rides along the line as a train, so you see who refused and who answered. The first page also lists all 25 tools, usage for a day, a week or a month, and how many free requests are left today. It works on a phone, where it used to have no menu.
-- **Pictures:** new banners and preview, and a gallery of 12 screenshots in both READMEs: the dashboard, the website and the phone.
+- **Pictures:** new banners and preview, and 13 screenshots in both READMEs: the dashboard, the website and the phone. The first seven stand at the very top.
 - **Film:** 29 seconds about the router with sound, in Russian and English, made in code with Remotion, also as a vertical version for phones. Its source is in [`video/`](video/README.md).
 
 **Fixed**

@@ -394,37 +394,48 @@ def build_provider_index(title: str, subtitle: str, items: list[dict[str, Any]],
     return "\n".join(lines)
 
 
-# [picture, English caption, Russian caption]. Two in a row, phones four in a row.
-GALLERY_WIDE = [
-    ("assets/iishkorouter-dashboard.png", "Router: who answers on each line", "Роутер: кто отвечает на каждой линии"),
-    ("assets/screens/dashboard-light.png", "The same page in the light theme", "Та же страница в светлой теме"),
-    ("docs/v36_hub.png", "All 25 tools", "Все 25 инструментов"),
+# [picture, English caption, Russian caption]
+FIRST_SCREEN = [  # rows at the very top of both READMEs, each with the width of one picture
+    (100, [("assets/iishkorouter-dashboard.png", "Router: who answers on each line", "Роутер: кто отвечает на каждой линии")]),
+    (49, [
+        ("docs/v36_hub.png", "All 25 tools of the router", "Все 25 инструментов роутера"),
+        ("assets/screens/site-dark.png", "The catalog website", "Сайт каталога"),
+    ]),
+    (23, [
+        ("assets/screens/phone-overview.png", "The router on a phone", "Роутер на телефоне"),
+        ("assets/screens/phone-tools.png", "The tools on a phone", "Инструменты на телефоне"),
+        ("assets/screens/phone-limits.png", "The limits on a phone, demo data", "Лимиты на телефоне, данные тестовые"),
+        ("assets/screens/phone-site.png", "The website on a phone", "Сайт на телефоне"),
+    ]),
+]
+GALLERY = [  # the rest, two in a row, further down
+    ("assets/screens/dashboard-light.png", "The router in the light theme", "Роутер в светлой теме"),
+    ("assets/screens/site-light.png", "The website in the light theme", "Сайт в светлой теме"),
     ("assets/screens/combos.png", "Combos: which gateways stand behind a name", "Комбо: какие шлюзы стоят за именем"),
     ("assets/screens/limits.png", "Limits and savings, demo data", "Лимиты и экономия, данные тестовые"),
     ("assets/screens/catalog.png", "The catalog inside the router", "Каталог внутри роутера"),
-    ("assets/screens/site-dark.png", "The website", "Сайт каталога"),
-    ("assets/screens/site-light.png", "The website in the light theme", "Сайт в светлой теме"),
+    ("docs/v35_configs.png", "Setup of 16 apps in one click", "Настройка 16 программ в один клик"),
 ]
-GALLERY_PHONE = [
-    ("assets/screens/phone-overview.png", "Router", "Роутер"),
-    ("assets/screens/phone-tools.png", "Tools", "Инструменты"),
-    ("assets/screens/phone-limits.png", "Limits, demo data", "Лимиты, данные тестовые"),
-    ("assets/screens/phone-site.png", "Website", "Сайт"),
-]
+
+
+def first_screen(lang: str) -> str:
+    """The pictures a visitor sees before any text. Plain images, because a table on GitHub adds borders."""
+    rows = []
+    for width, pictures in FIRST_SCREEN:
+        row = "\n".join(f'<img alt="{ru if lang == "ru" else en}" src="{path}" width="{width}%">' for path, en, ru in pictures)
+        rows.append(f"<p>\n{row}\n</p>")
+    return "\n".join(rows)
 
 
 def gallery(lang: str) -> str:
-    """The screenshots of both READMEs as tables, because GitHub drops styles."""
-    rows = []
-    for pictures, columns in ((GALLERY_WIDE, 2), (GALLERY_PHONE, 4)):
-        rows.append("<table>")
-        for i in range(0, len(pictures), columns):
-            cells = []
-            for path, en, ru in pictures[i : i + columns]:
-                caption = ru if lang == "ru" else en
-                cells.append(f'<td width="{100 // columns}%" align="center"><img alt="{caption}" src="{path}" width="100%"><br/><sub>{caption}</sub></td>')
-            rows.append("<tr>" + "".join(cells) + "</tr>")
-        rows.append("</table>\n")
+    rows = ["<table>"]
+    for i in range(0, len(GALLERY), 2):
+        cells = []
+        for path, en, ru in GALLERY[i : i + 2]:
+            caption = ru if lang == "ru" else en
+            cells.append(f'<td width="50%" align="center"><img alt="{caption}" src="{path}" width="100%"><br/><sub>{caption}</sub></td>')
+        rows.append("<tr>" + "".join(cells) + "</tr>")
+    rows.append("</table>\n")
     return "\n".join(rows)
 
 
@@ -446,7 +457,7 @@ UNRELEASED = """## Unreleased
 - **Router, the route in the request:** `:fast`, `:best` and `:online` after the name of a combo, and the OpenRouter fields `models` and `provider`. See [Choose the Route in the Request](iishkorouter/README.md#choose-the-route-in-the-request).
 - **Router, strategies:** `quota-aware` and `last-good`.
 - **Router, access keys with limits:** requests per minute, requests and tokens per day, an end date.
-- **Router, dashboard:** drawn as a metro map. A combo is a line, a gateway is a station, and a request rides along the line as a train, so you see who refused and who answered. The first page also lists all 25 tools, usage for a day, a week or a month, and how many free requests are left today. It works on a phone, where it used to have no menu.\n- **Pictures:** new banners and preview, and a gallery of 12 screenshots in both READMEs: the dashboard, the website and the phone.\n- **Film:** 29 seconds about the router with sound, in Russian and English, made in code with Remotion, also as a vertical version for phones. Its source is in [`video/`](video/README.md).
+- **Router, dashboard:** drawn as a metro map. A combo is a line, a gateway is a station, and a request rides along the line as a train, so you see who refused and who answered. The first page also lists all 25 tools, usage for a day, a week or a month, and how many free requests are left today. It works on a phone, where it used to have no menu.\n- **Pictures:** new banners and preview, and 13 screenshots in both READMEs: the dashboard, the website and the phone. The first seven stand at the very top.\n- **Film:** 29 seconds about the router with sound, in Russian and English, made in code with Remotion, also as a vertical version for phones. Its source is in [`video/`](video/README.md).
 
 **Fixed**
 
@@ -546,11 +557,15 @@ def build_readme_en(providers: list[dict[str, Any]], graveyard: list[dict[str, s
 
     return f"""<div align="center">
 
+{first_screen("en")}
+
+<sub>The router dashboard, its tools, the website and the phone version. The numbers on the limits screen are demo data.</sub>
+
+<sub>▶ <a href="https://7shdcd77cb-ship-it.github.io/awesome-free-ai-apis/"><b>Live Website</b></a> &nbsp;·&nbsp; <a href="https://7shdcd77cb-ship-it.github.io/awesome-free-ai-apis/iishkorouter-demo-en.mp4"><b>🎬 Film with sound (29 s)</b></a> &nbsp;·&nbsp; <a href="https://t.me/iishkoai"><b>✨ @iishkoai (All Free in TG)</b></a> &nbsp;·&nbsp; <a href="iishkorouter/README.md"><b>⚡ iishkoRouter v4.1</b></a> &nbsp;·&nbsp; <a href="TOP-FOR-ABUZ.md"><b>🏆 Top for Abuz 2.0</b></a> &nbsp;·&nbsp; <a href="https://t.me/Iishkorouterbot"><b>🤖 @Iishkorouterbot</b></a></sub>
+
 <a href="https://7shdcd77cb-ship-it.github.io/awesome-free-ai-apis/">
   <img alt="iishkoRouter v4.1 & Awesome Free AI APIs by иишко (@AlStack): {n_total:,} free APIs, {n_keyless_direct} direct 200-OK keyless APIs, 6 live keyless LLM gateways. In the film a request rides a metro line past a gateway that refuses to one that answers" src="assets/film-en.gif" width="100%">
 </a>
-
-<sub>▶ <a href="https://7shdcd77cb-ship-it.github.io/awesome-free-ai-apis/"><b>Live Website</b></a> &nbsp;·&nbsp; <a href="https://7shdcd77cb-ship-it.github.io/awesome-free-ai-apis/iishkorouter-demo-en.mp4"><b>🎬 Film with sound (29 s)</b></a> &nbsp;·&nbsp; <a href="https://t.me/iishkoai"><b>✨ @iishkoai (All Free in TG)</b></a> &nbsp;·&nbsp; <a href="iishkorouter/README.md"><b>⚡ iishkoRouter v4.1</b></a> &nbsp;·&nbsp; <a href="TOP-FOR-ABUZ.md"><b>🏆 Top for Abuz 2.0</b></a> &nbsp;·&nbsp; <a href="https://t.me/Iishkorouterbot"><b>🤖 @Iishkorouterbot</b></a></sub>
 
 <br/><br/>
 
@@ -608,15 +623,13 @@ When a free tier hits its rate limit, **`iishkoRouter v4.1`** automatically rota
 | **🌐 Flagship Web Explorer & Model Index** | **[7shdcd77cb-ship-it.github.io/awesome-free-ai-apis](https://7shdcd77cb-ship-it.github.io/awesome-free-ai-apis/)** — search {n_total:,} APIs and the model index with live RPM/RPD limits and Abuz Score |
 | **📦 Machine-Readable Data** | [`llms.txt`](llms.txt) &nbsp;·&nbsp; [`.mcp.json`](.mcp.json) &nbsp;·&nbsp; [`data/models_index.json`](data/models_index.json) &nbsp;·&nbsp; [`data/catalog.json`](data/catalog.json) &nbsp;·&nbsp; [`iishkorouter/presets.json`](iishkorouter/presets.json) |
 
-## 📸 Screenshots
+## 📸 More Screenshots
 
 {gallery("en")}
 <details>
-<summary><b>🖥️ More: the dashboard in motion, auto-configs for 16 apps, model authenticity check</b></summary>
+<summary><b>🖥️ The dashboard in motion and the model authenticity check</b></summary>
 
 <img alt="iishkoRouter dashboard: a metro map where combos are lines and gateways are stations. The preview shows demo traffic" src="assets/iishkorouter-preview.gif" width="100%">
-<br/><br/>
-<img alt="iishkoRouter v4.1 — 16-IDE 1-Click Auto-Config Hub" src="docs/v35_configs.png" width="100%">
 <br/><br/>
 <img alt="iishkoRouter v4.1 — 7-Layer Forensic Authenticity Checker" src="docs/v35_authprobe.png" width="100%">
 
@@ -808,11 +821,15 @@ def build_readme_ru(providers: list[dict[str, Any]], graveyard: list[dict[str, s
 
     return f"""<div align="center">
 
+{first_screen("ru")}
+
+<sub>Панель роутера, инструменты, сайт каталога и версия для телефона. Цифры на экране лимитов тестовые.</sub>
+
+<sub>▶ <a href="https://7shdcd77cb-ship-it.github.io/awesome-free-ai-apis/"><b>Открыть сайт</b></a> &nbsp;·&nbsp; <a href="https://7shdcd77cb-ship-it.github.io/awesome-free-ai-apis/iishkorouter-demo.mp4"><b>🎬 Ролик со звуком (29 с)</b></a> &nbsp;·&nbsp; <a href="https://t.me/iishkoai"><b>✨ @iishkoai (всё бесплатно в TG)</b></a> &nbsp;·&nbsp; <a href="iishkorouter/README.md"><b>⚡ iishkoRouter v4.1</b></a> &nbsp;·&nbsp; <a href="TOP-FOR-ABUZ.md"><b>🏆 Топ для абуза 2.0</b></a> &nbsp;·&nbsp; <a href="https://t.me/Iishkorouterbot"><b>🤖 @Iishkorouterbot</b></a></sub>
+
 <a href="https://7shdcd77cb-ship-it.github.io/awesome-free-ai-apis/">
   <img alt="iishkoRouter v4.1 и Awesome Free AI APIs от иишко (@AlStack): авто-фоллбек бесплатных AI API для Claude Code, Cursor и Codex. В ролике запрос едет по линии метро мимо шлюза, который отказал, к тому, который ответил" src="assets/film-ru.gif" width="100%">
 </a>
-
-<sub>▶ <a href="https://7shdcd77cb-ship-it.github.io/awesome-free-ai-apis/"><b>Открыть сайт</b></a> &nbsp;·&nbsp; <a href="https://7shdcd77cb-ship-it.github.io/awesome-free-ai-apis/iishkorouter-demo.mp4"><b>🎬 Ролик со звуком (29 с)</b></a> &nbsp;·&nbsp; <a href="https://t.me/iishkoai"><b>✨ @iishkoai (всё бесплатно в TG)</b></a> &nbsp;·&nbsp; <a href="iishkorouter/README.md"><b>⚡ iishkoRouter v4.1</b></a> &nbsp;·&nbsp; <a href="TOP-FOR-ABUZ.md"><b>🏆 Топ для абуза 2.0</b></a> &nbsp;·&nbsp; <a href="https://t.me/Iishkorouterbot"><b>🤖 @Iishkorouterbot</b></a></sub>
 
 <br/><br/>
 
@@ -869,15 +886,13 @@ def build_readme_ru(providers: list[dict[str, Any]], graveyard: list[dict[str, s
 | **🌐 Флагманский сайт, Инструменты и Поиск** | **[7shdcd77cb-ship-it.github.io/awesome-free-ai-apis/#tools](https://7shdcd77cb-ship-it.github.io/awesome-free-ai-apis/#tools)** — живые браузерные инструменты (конфиги IDE, cURL-парсер, Транслятор 4x, Firewall, Калькулятор экономии) + поиск по {n_total:,} API и 1 688 моделям |
 | **📦 Для ИИ-агентов** | [`llms.txt`](llms.txt) &nbsp;·&nbsp; [`.mcp.json`](.mcp.json) &nbsp;·&nbsp; [`data/models_index.json`](data/models_index.json) &nbsp;·&nbsp; [`data/catalog.json`](data/catalog.json) &nbsp;·&nbsp; [`iishkorouter/presets.json`](iishkorouter/presets.json) |
 
-## 📸 Скриншоты
+## 📸 Ещё скриншоты
 
 {gallery("ru")}
 <details>
-<summary><b>🖥️ Ещё: панель в движении, настройка 16 программ, проверка модели на подделку</b></summary>
+<summary><b>🖥️ Панель в движении и проверка модели на подделку</b></summary>
 
 <img alt="Дашборд iishkoRouter: схема метро, где комбо это линии, а шлюзы это станции. Ответы шлюзов на записи тестовые" src="assets/iishkorouter-preview.gif" width="100%">
-<br/><br/>
-<img alt="iishkoRouter v4.1 — Автоконфиг 16 IDE и CLI в 1 клик" src="docs/v35_configs.png" width="100%">
 <br/><br/>
 <img alt="iishkoRouter v4.1 — 7-слойный Forensic Чекер оригинальности" src="docs/v35_authprobe.png" width="100%">
 
