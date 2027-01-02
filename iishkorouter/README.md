@@ -1,16 +1,16 @@
 <div align="center">
 
 <a href="https://7shdcd77cb-ship-it.github.io/awesome-free-ai-apis/demo.html">
-  <img alt="iishkoRouter v4.1 — Hardened Self-Hosted Free AI Gateway · 5 Streaming Protocols · 17 MCP Tools · 16 1-Click Auto-Configs · Studio UI" src="../assets/iishkorouter-preview.gif" width="100%">
+  <img alt="iishkoRouter v4.1 — Hardened Self-Hosted Free AI Gateway · 5 Streaming Protocols · 17 MCP Tools · 16 1-Click Auto-Configs · Studio UI. The preview shows demo traffic" src="../assets/iishkorouter-preview.gif" width="100%">
 </a>
 
-<sub>▶ <a href="https://7shdcd77cb-ship-it.github.io/awesome-free-ai-apis/demo.html"><b>Watch HD MP4 (1920×1080, silent)</b></a> &nbsp;·&nbsp; <a href="https://t.me/Iishkorouterbot"><b>🤖 @Iishkorouterbot</b></a> &nbsp;·&nbsp; <a href="https://t.me/iishkoai"><b>✨ @iishkoai (Free in TG)</b></a> &nbsp;·&nbsp; <a href="https://t.me/AlStack"><b>@AlStack</b></a></sub>
+<sub>▶ <a href="https://7shdcd77cb-ship-it.github.io/awesome-free-ai-apis/demo.html"><b>Watch the video (22 s, silent)</b></a> &nbsp;·&nbsp; <a href="https://t.me/Iishkorouterbot"><b>🤖 @Iishkorouterbot</b></a> &nbsp;·&nbsp; <a href="https://t.me/iishkoai"><b>✨ @iishkoai (Free in TG)</b></a> &nbsp;·&nbsp; <a href="https://t.me/AlStack"><b>@AlStack</b></a></sub>
 
 </div>
 
 # ⚡ iishkoRouter v4.1 — Hardened Self-Hosted Free AI Gateway (`@AlStack`)
 
-Self-hosted local AI gateway (`http://127.0.0.1:20128`) featuring **8 routing strategies** (including **`auto/fastest` Hedged TTFT Race** — fires top-2 healthy gateways in parallel and returns the first `200 OK` response/stream while canceling the slower sibling), **5 streaming protocols** (`OpenAI /v1/chat/completions`, `Anthropic /v1/messages` with native `thinking_delta`, `cache_control` prompt caching & vision, `Codex CLI /v1/responses` SSE + tool calling, `Gemini /v1beta/:streamGenerateContent` SSE + `functionDeclarations`, and **17-tool MCP Server `/mcp`**), **zero-leak SQLite WAL persistence**, **localhost-locked CORS + anti-CSRF admin auth + SSRF guards**, **pre-emptive `Retry-After` / `x-ratelimit-*` cooldowns**, **16-Tool 1-Click IDE/CLI Auto-Config** (`.iishko.bak` backups + rollback), **import of local models and of keys you already have** (`Ollama`, `LM Studio`, `vLLM`, `llama.cpp`, `.env`), and an **offline test suite**.
+Self-hosted local AI gateway (`http://127.0.0.1:20128`) featuring **10 routing strategies** (including **`auto/fastest` Hedged TTFT Race** — fires top-2 healthy gateways in parallel and returns the first `200 OK` response/stream while canceling the slower sibling), **5 streaming protocols** (`OpenAI /v1/chat/completions`, `Anthropic /v1/messages` with native `thinking_delta`, `cache_control` prompt caching & vision, `Codex CLI /v1/responses` SSE + tool calling, `Gemini /v1beta/:streamGenerateContent` SSE + `functionDeclarations`, and **17-tool MCP Server `/mcp`**), **zero-leak SQLite WAL persistence**, **localhost-locked CORS + anti-CSRF admin auth + SSRF guards**, **pre-emptive `Retry-After` / `x-ratelimit-*` cooldowns**, **16-Tool 1-Click IDE/CLI Auto-Config** (`.iishko.bak` backups + rollback), **import of local models and of keys you already have** (`Ollama`, `LM Studio`, `vLLM`, `llama.cpp`, `.env`), and an **offline test suite**.
 
 > **Who answers you.** Without any key, **6 gateways** do (`auto/keyless`): `Kilo AI Gateway`, `Vireonix`, `FLM`, `Free.ai API`, `APIsFreeLLM`, `FreeAPIAI`. They pick the model themselves, and they see your prompts, code included. Every other combo falls back to them too: `auto/coding` reaches Opus or GPT only after you add a key for a provider that has them. All other presets (`OpenRouter`, `Groq`, `NVIDIA NIM`, `Google AI Studio`, `Cerebras`, …) wait for your own free keys.
 >
@@ -64,6 +64,24 @@ python3 -m unittest iishkorouter/test_router.py -v   # offline tests
 
 Open **`http://127.0.0.1:20128/`** — **`auto/fastest`**, **`auto/keyless`**, **`auto/smart`**, **`auto/coding`**, **`auto/cookies`**, and **`auto/uncensored`** work immediately via the verified keyless pool (ranked by your own requests and, for the first 3 days after an update, by the public probes in `status.json`), and get better as you add your own free API keys or browser cookie sessions. What the experimental 7-Layer Forensic Probe can and cannot tell is described in [`FORENSIC_CALIBRATION.md`](FORENSIC_CALIBRATION.md), and all 44 real Web-Cookie protocol adapters are documented in [`../guides/web-cookie-sessions.md`](../guides/web-cookie-sessions.md).
 
+## Choose the Route in the Request
+
+| What you send | What happens |
+|---|---|
+| `auto/coding:fast` (or `:nitro`) | The fastest gateway of the combo is asked first |
+| `auto/coding:best` (or `:exacto`) | The most reliable gateway is asked first |
+| `auto/smart:online` | The router searches the web for your question and puts the results into the prompt. Your question goes to Keenable if you have its key, otherwise to DuckDuckGo Instant Answers, which knows only short topic summaries |
+| `"models": ["auto/coding", "groq/gpt-oss-120b"]` | The next model is asked if the first one fails |
+| `"provider": {"order": ["groq"], "only": [...], "ignore": [...], "allow_fallbacks": false}` | Narrows or reorders the gateways of a combo, as at OpenRouter |
+| Header `X-Iishko-Token-Saver: off` | This request is sent without compression and style prompts |
+| Header `X-Iishko-Cache: off` or `refresh` | No cached answer. `refresh` also stores the new one |
+
+Endings can be joined (`auto/coding:online:fast`) and work with combos and aliases. `models` and `provider` are read in `/v1/chat/completions` and `/v1/messages`. A request straight to `openrouter/…` keeps both fields for OpenRouter.
+
+Two strategies for your own combos: **`quota-aware`** asks the gateway with the most free requests left today, **`last-good`** the one that answered last time.
+
+**What the router remembers by itself.** A model that is gone is set aside for 10 minutes, then longer each time, and the other models of that provider go on working. A gateway that refuses a prompt as too long does not get prompts of that size for an hour.
+
 ## Who May Use Your Router
 
 Programs on your own computer need no key: any API key they send is fine. Everybody else needs an **access key**, because requests through the router spend your keys and your limits.
@@ -75,7 +93,7 @@ Programs on your own computer need no key: any API key they send is fine. Everyb
 | Other computers in your network | An access key. `IISHKO_TRUST_LAN=1` lets the whole private network in without one, and opens the dashboard with your keys to it too |
 | A website open in your browser | An access key, or its address in `IISHKO_CORS_ORIGINS`, for example `https://chat.example.com` |
 
-Create and revoke access keys in the dashboard: **«Настройки и ACL» → «Ключи доступа»** (Settings → Access keys). Use one as `Authorization: Bearer isk_…` or wherever the program expects its API key.
+Create and revoke access keys in the dashboard: **«Настройки и ACL» → «Ключи доступа»** (Settings → Access keys). Use one as `Authorization: Bearer isk_…` or wherever the program expects its API key. A key can have limits: models, requests per minute, requests and tokens per day (counted from 00:00 UTC), and an end date.
 
 The dashboard itself opens without a password only on this computer. From anywhere else it asks for the admin token. That is the text in the file `.iishko_admin_token` next to `iishko_state.db`, or your own value in `IISHKO_ADMIN_TOKEN`.
 

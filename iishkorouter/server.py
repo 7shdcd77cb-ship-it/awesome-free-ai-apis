@@ -40,12 +40,13 @@ from fastapi.responses import HTMLResponse, JSONResponse, Response, StreamingRes
 import uvicorn
 
 from engine import GuardrailBlocked, IishkoRouterEngine
-from features import DEFAULT_ROUTING_POLICY, resolve_provider_id
+from features import DEFAULT_ROUTING_POLICY, KEY_LIMITS, resolve_provider_id
 try:
     from cookie_adapters import HAS_CURL_CFFI, parse_cookie_blob
 except ImportError:
     from iishkorouter.cookie_adapters import HAS_CURL_CFFI, parse_cookie_blob
 from mcp_server import handle_mcp_rpc
+from routing_extras import CLIENT_KEY, OPTION_HEADERS, REQUEST_OPTS, daily_limit, usage_report, used_last_day
 from token_compactor import compact_text, estimate_payload_tokens, estimate_tokens, scrub_secrets
 from translator import (
     chat_to_responses_response,
@@ -308,10 +309,24 @@ async def list_models() -> dict[str, Any]:
     return {"object": "list", "data": data}
 
 
-def _check_acl(e: IishkoRouterEngine, request: Request, model_req: str) -> None:
-    ok, reason = e.cp.verify_acl(_raw_auth_token(request), model_req)
-    if not ok:
-        raise HTTPException(status_code=403, detail=reason)
+def _check_acl(e: IishkoRouterEngine, request: Request, *models: str) -> None:
+    """Models and limits of the access key, if the request has one. Also keeps the per-request options for the engine."""
+    token = _raw_auth_token(request)
+    for model in models or ("",):
+        ok, reason = e.cp.verify_acl(token, model)
+        if not ok:
+            raise HTTPException(status_code=403, detail=reason)
+    key_id, limit = e.cp.take_key_call(token)
+    if limit:
+        raise HTTPException(status_code=429, detail=limit)
+    CLIENT_KEY.set(key_id)
+    REQUEST_OPTS.set({name: request.headers[h].strip().lower() for h, name in OPTION_HEADERS.items() if h in request.headers})
+
+
+def _asked_models(payload: dict[str, Any], default: str) -> list[str]:
+    """`model` and the fallbacks in `models`. An access key has to allow every one of them."""
+    more = payload.get("models") if isinstance(payload.get("models"), list) else []
+    return list(dict.fromkeys(str(m) for m in (payload.get("model"), *more) if m)) or [default]
 
 
 def _refused(exc: PermissionError) -> HTTPException:
@@ -323,7 +338,7 @@ def _refused(exc: PermissionError) -> HTTPException:
 async def chat_completions(request: Request):
     e = _eng()
     payload = await request.json()
-    _check_acl(e, request, str(payload.get("model") or "auto/abuz"))
+    _check_acl(e, request, *_asked_models(payload, "auto/abuz"))
     try:
         res = await e.chat_completions(payload, tenant_id=_tenant_from_request(request))
     except PermissionError as exc:
@@ -397,6 +412,7 @@ async def openai_audio_tts(request: Request):
 @app.post("/v1/search")
 async def v1_web_search(request: Request):
     e = _eng()
+    _check_acl(e, request)
     payload = await request.json()
     try:
         return JSONResponse(await e.web_search(str(payload.get("query") or ""), limit=int(payload.get("limit") or 5)))
@@ -409,6 +425,7 @@ async def v1_web_search(request: Request):
 @app.post("/v1/web/fetch")
 async def v1_web_fetch(request: Request):
     e = _eng()
+    _check_acl(e, request)
     payload = await request.json()
     try:
         return JSONResponse(await e.web_fetch(str(payload.get("url") or "")))
@@ -421,7 +438,7 @@ async def v1_web_fetch(request: Request):
 @app.post("/v1beta/models/{model_action:path}")
 async def gemini_v1beta(model_action: str, request: Request):
     e = _eng()
-    model = model_action.split(":", 1)[0] if ":" in model_action else model_action
+    model = model_action.rsplit(":", 1)[0]  # the name may have a colon too: `auto/coding:fast:generateContent`
     is_stream = ("streamGenerateContent" in model_action) or (request.query_params.get("alt") == "sse")
     _check_acl(e, request, model)
     payload = await request.json()
@@ -444,7 +461,7 @@ async def gemini_v1beta(model_action: str, request: Request):
 async def anthropic_messages(request: Request):
     e = _eng()
     payload = await request.json()
-    _check_acl(e, request, str(payload.get("model") or "auto/coding"))
+    _check_acl(e, request, *_asked_models(payload, "auto/coding"))
     try:
         # Claude Code needs all of them to arrive: https://code.claude.com/docs/en/llm-gateway-protocol
         passed_on = {k: v for k, v in request.headers.items() if k.startswith("anthropic-")}
@@ -698,6 +715,12 @@ async def api_telemetry(limit: int = 50) -> dict[str, Any]:
     return _eng().get_telemetry(limit=min(max(1, limit), 200))
 
 
+@app.get("/api/usage")
+async def api_usage(hours: int = 24, tz_offset_min: int = 0) -> dict[str, Any]:
+    with db_conn(_eng().db_path) as conn:
+        return usage_report(conn, hours if hours in (24, 168, 720) else 24, max(-840, min(tz_offset_min, 840)))
+
+
 @app.get("/api/starter-pack")
 async def api_starter_pack(role: str = "vibecoder") -> dict[str, Any]:
     return _eng().get_starter_pack(role=role)
@@ -731,8 +754,27 @@ async def api_create_acl_key(request: Request) -> dict[str, Any]:
     if isinstance(allowed, str):
         allowed = [x.strip() for x in allowed.replace("\n", ",").split(",") if x.strip()]
     label = str(body.get("label") or body.get("name") or "Client Key")
-    created = _eng().cp.create_acl_key(label, allowed)
+    created = _eng().cp.create_acl_key(label, allowed, _key_limits(body))
     return {"ok": True, "key": created, "api_key": created["token"]}
+
+
+def _key_limits(body: dict[str, Any]) -> dict[str, float]:
+    """`expires_days` is counted from now, 0 takes the date away."""
+    try:
+        limits = {k: float(body[k] or 0) for k in KEY_LIMITS if k in body}
+        if "expires_days" in body:
+            days = float(body["expires_days"] or 0)
+            limits["expires_at"] = time.time() + days * 86400 if days > 0 else 0
+    except (TypeError, ValueError) as exc:
+        raise HTTPException(status_code=400, detail="A limit has to be a number, 0 means no limit") from exc
+    return limits
+
+
+@app.post("/api/acl-keys/{key_id}")
+async def api_update_acl_key(key_id: str, request: Request) -> dict[str, Any]:
+    if not _eng().cp.set_key_limits(key_id, _key_limits(await request.json())):
+        raise HTTPException(status_code=404, detail="No such access key, or no limits given")
+    return {"ok": True}
 
 
 @app.delete("/api/acl-keys/{key_id}")
@@ -915,6 +957,8 @@ async def api_quotas() -> dict[str, Any]:
     e = _eng()
     now = time.time()
     hm = e.get_health_monitor()
+    with db_conn(e.db_path) as conn:
+        used = used_last_day(conn)
     items = []
     for it in (hm.get("items") or [])[:40]:
         pid = it["provider_id"]
@@ -934,6 +978,10 @@ async def api_quotas() -> dict[str, Any]:
             "avg_latency_ms": it["avg_latency_ms"],
             "cooldown_sec": cooldown,
             "keys_count": len(e.key_pools.get(pid) or []),
+            "used_24h": used.get(pid, 0),
+            "limit_day": (daily_limit(p) or 0) * max(1, len(e.key_pools.get(pid) or [])) or None,
+            "live_left": e.ratelimit_telemetry.get(pid),
+            "locked_models": e.models.locked(pid),
         })
     return {"items": items, "budgets": e.cp.get_combo_budgets()}
 
@@ -1319,7 +1367,7 @@ async def api_set_routing_policy(request: Request) -> dict[str, Any]:
     e = _eng()
     st = e.cp.get_settings()
     cur = {**DEFAULT_ROUTING_POLICY, **(st.get("routing_policy") or {})}
-    allowed_modes = {"combo-default", "priority-fallback", "round-robin", "least-latency", "weighted-abuz", "hedged-race", "sticky-session"}
+    allowed_modes = {"combo-default", "priority-fallback", "round-robin", "least-latency", "weighted-abuz", "hedged-race", "sticky-session", "quota-aware", "last-good"}
     rm = body.get("rotation_mode") or body.get("rotation_strategy")
     if rm in allowed_modes:
         cur["rotation_mode"] = str(rm)
@@ -1366,7 +1414,7 @@ async def api_simulate_failover(request: Request) -> dict[str, Any]:
     sample_prompt = str(body.get("prompt") or "Refactor this Python async function and fix race condition")
     has_tools = bool(body.get("has_tools", False))
     e = _eng()
-    cname, strategy, tok_saver, terse, cache, members, decision, _ = e._resolve_targets(
+    cname, strategy, tok_saver, terse, cache, members, decision, *_ = e._resolve_targets(
         combo, [{"role": "user", "content": sample_prompt}], has_tools
     )
     chain = []

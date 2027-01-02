@@ -4,78 +4,50 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>iishkoRouter v4.1 — Hardened Self-Hosted $0 AI Gateway · 16 Автоконфигов · 7L Forensic</title>
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230e0f11'/%3E%3Crect x='2' y='2' width='28' height='28' rx='6' fill='none' stroke='%233b82f6' stroke-width='1.5'/%3E%3Cpath d='M10 10h4v12h-4zM17 10h5c2 0 3 1.2 3 3s-1 3-3 3h-1.5l3.5 6h-4l-3-5.5V22h-3V10zm3 2.5v2h1.5c.7 0 1-.4 1-1s-.3-1-1-1H20z' fill='%23eceef2'/%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231d1c1b'/%3E%3Cpath d='M0 11h9l10 10h13' fill='none' stroke='%23f2693a' stroke-width='5'/%3E%3Cpath d='M0 21h9l10-10h13' fill='none' stroke='%235b9dff' stroke-width='5'/%3E%3Ccircle cx='14' cy='16' r='5' fill='%231d1c1b' stroke='%23f5f2ec' stroke-width='3'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geologica:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#f6f6f3;
-  --rail:rgba(250,250,248,.86);
-  --surface:#fbfbf9;
-  --surface-2:#eef0f3;
-  --surface-hover:#e4e7ec;
-  --border:rgba(22,24,29,.10);
-  --border-strong:rgba(22,24,29,.18);
-  --text:#16181d;
-  --text-2:#4b525d;
-  --text-3:#646b76;
-  --accent:#2f5bd3;
-  --accent-ink:#ffffff;
-  --accent-hover:#2447ad;
-  --accent-soft:rgba(47,91,211,.10);
-  --accent-border:rgba(47,91,211,.30);
-  --ok:#256743;
-  --ok-soft:rgba(37,103,67,.12);
-  --ok-border:rgba(37,103,67,.28);
-  --warn:#84560c;
-  --warn-soft:rgba(132,86,12,.12);
-  --err:#b3362b;
-  --err-soft:rgba(179,54,43,.11);
-  --gridline:rgba(22,24,29,.045);
-  --shadow-sm:0 1px 2px rgba(22,24,29,.06);
-  --shadow-md:0 1px 0 rgba(255,255,255,.6) inset,0 4px 16px -4px rgba(22,24,29,.10);
-  --logo-bg:#eef0f3;
-  --r-sm:8px;--r-md:12px;--r-lg:16px;--r-pill:999px;
-  --font:'Manrope',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  --bg:#f5f5f3;--rail:#ffffff;--surface:#ffffff;--surface-2:#ebebe8;--surface-hover:#efefec;
+  --border:#dcdcd7;--border-strong:#b9b9b2;
+  --text:#1d1c1b;--text-2:#4d4a46;--text-3:#6c6862;
+  --l1:#c93a12;--l2:#2f6fdb;--l3:#0c9478;--l4:#d9a000;--on-line:#ffffff;
+  --map:#ffffff;--river:#dbe8f1;--ring:#1d1c1b;--closed:#aaa69f;
+  --accent:#c93a12;--accent-ink:#ffffff;--accent-hover:#a92f0d;--accent-soft:#f7e6df;--accent-border:#e0a48f;
+  --ok:#1c7a46;--ok-soft:transparent;--ok-border:#bfd9ca;
+  --warn:#8a5a00;--warn-soft:transparent;
+  --err:#b3123f;--err-soft:rgba(179,18,63,.08);
+  --shadow-sm:none;--shadow-md:0 8px 24px -12px rgba(29,28,27,.3);
+  --logo-bg:#ebebe8;--fill:#2f6fdb;
+  --r-sm:6px;--r-md:8px;--r-lg:14px;--r-pill:8px;
+  --font:'Geologica',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
   --mono:'IBM Plex Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
-  --ease:cubic-bezier(.22,1,.36,1);
+  --ease:cubic-bezier(.23,1,.32,1);
 }
 [data-theme="dark"]{
-  --bg:#0e0f11;
-  --rail:rgba(16,17,20,.92);
-  --surface:#14161b;
-  --surface-2:#1b1e25;
-  --surface-hover:#222630;
-  --border:rgba(236,238,242,.095);
-  --border-strong:rgba(236,238,242,.17);
-  --text:#eceef2;
-  --text-2:#9ca3b0;
-  --text-3:#737b89;
-  --accent:#3b82f6;
-  --accent-ink:#ffffff;
-  --accent-hover:#5a98fa;
-  --accent-soft:rgba(59,130,246,.13);
-  --accent-border:rgba(59,130,246,.36);
-  --ok:#5fc58a;
-  --ok-soft:rgba(95,197,138,.12);
-  --ok-border:rgba(95,197,138,.30);
-  --warn:#e0a447;
-  --warn-soft:rgba(224,164,71,.13);
-  --err:#ff7a6b;
-  --err-soft:rgba(255,122,107,.13);
-  --gridline:rgba(236,238,242,.034);
-  --shadow-sm:0 1px 0 rgba(255,255,255,.04) inset,0 2px 6px rgba(0,0,0,.38);
-  --shadow-md:0 1px 0 rgba(255,255,255,.05) inset,0 6px 20px -4px rgba(0,0,0,.55),0 0 18px -6px rgba(59,130,246,.22);
-  --logo-bg:#1c1f27;
+  --bg:#1d1c1b;--rail:#181716;--surface:#1d1c1b;--surface-2:#2a2826;--surface-hover:#272523;
+  --border:#35322f;--border-strong:#504c47;
+  --text:#f5f2ec;--text-2:#c2bcb2;--text-3:#9a938a;
+  --l1:#f2693a;--l2:#5b9dff;--l3:#2bb598;--l4:#f2c53d;--on-line:#1d1c1b;
+  --map:#262321;--river:#22343a;--ring:#f5f2ec;--closed:#6b655e;
+  --accent:#f2693a;--accent-ink:#1d1c1b;--accent-hover:#ff8257;--accent-soft:#3a2720;--accent-border:#8a4a32;
+  --ok:#5fcb8c;--ok-soft:transparent;--ok-border:#33573f;
+  --warn:#e5b04c;--warn-soft:transparent;
+  --err:#ff6b81;--err-soft:rgba(255,107,129,.12);
+  --shadow-md:0 12px 30px -12px rgba(0,0,0,.6);
+  --logo-bg:#2a2826;--fill:#5b9dff;
 }
 
-*{box-sizing:border-box;margin:0;padding:0}
+*,*::before,*::after{box-sizing:border-box}
+*{margin:0;padding:0}
+[hidden]{display:none!important}
 html,body{
   height:100%;
   background-color:var(--bg);
   color:var(--text);font-family:var(--font);
-  font-size:13.5px;line-height:1.5;letter-spacing:-0.006em;
+  font-size:14px;line-height:1.5;
   -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;
 }
 .mono,.kpi-v,.nav-badge,.chip-n,table.tbl td{font-variant-numeric:tabular-nums}
@@ -87,7 +59,7 @@ a{color:inherit;text-decoration:none}
 
 .rail{
   display:flex;flex-direction:column;height:100vh;overflow:hidden;
-  background:var(--rail);backdrop-filter:blur(20px);
+  background:var(--rail);
   border-right:1px solid var(--border);z-index:20;
 }
 .rail-head{
@@ -96,11 +68,8 @@ a{color:inherit;text-decoration:none}
 }
 .brand-mark{
   width:34px;height:34px;border-radius:10px;
-  background:linear-gradient(145deg,#1d2433,#11141c);
-  border:1px solid var(--accent-border);
-  color:#eceef2;display:grid;place-items:center;flex-shrink:0;
+  background:var(--accent);border:0;color:var(--accent-ink);display:grid;place-items:center;flex-shrink:0;
   font-weight:800;font-size:13px;letter-spacing:-.04em;
-  box-shadow:0 0 16px -4px rgba(59,130,246,.45);
 }
 .brand-name{font-size:15px;font-weight:700;letter-spacing:-.02em;color:var(--text);line-height:1.15}
 .brand-ver{font-family:var(--mono);font-size:10.5px;color:var(--text-3);margin-top:1px}
@@ -115,7 +84,7 @@ a{color:inherit;text-decoration:none}
   height:34px;padding:0 11px;margin-bottom:2px;border-radius:10px;
   border:1px solid transparent;background:transparent;
   color:var(--text-2);font-size:12.5px;font-weight:500;cursor:pointer;
-  white-space:nowrap;transition:all 150ms var(--ease);text-align:left;
+  white-space:nowrap;transition:background-color 150ms var(--ease);text-align:left;
 }
 .nav-item:hover{background:var(--surface-2);color:var(--text)}
 .nav-item.active{
@@ -125,7 +94,6 @@ a{color:inherit;text-decoration:none}
 .nav-item.active::before{
   content:"";position:absolute;left:-1px;top:7px;bottom:7px;width:3px;
   border-radius:0 4px 4px 0;background:var(--accent);
-  box-shadow:0 0 10px var(--accent);
 }
 .nav-item svg{width:14.5px;height:14.5px;flex-shrink:0;opacity:.75}
 .nav-item.active svg{opacity:1;color:var(--accent)}
@@ -140,65 +108,32 @@ a{color:inherit;text-decoration:none}
   padding:10px 12px 12px;border-top:1px solid var(--border);
   display:flex;flex-direction:column;gap:8px;flex-shrink:0;
 }
-.sys-pill{
-  display:inline-flex;align-items:center;gap:7px;align-self:flex-start;
-  padding:4px 10px;border-radius:999px;
-  background:var(--surface);border:1px solid var(--border);
-  font-family:var(--mono);font-size:11px;color:var(--text-2);font-weight:500;
-}
-.dot-ok{width:6.5px;height:6.5px;border-radius:50%;background:var(--ok);flex-shrink:0;box-shadow:0 0 7px var(--ok)}
-.sys-box{
-  display:flex;align-items:center;justify-content:space-between;gap:10px;
-  padding:9px 11px;border-radius:11px;
-  background:var(--surface);border:1px solid var(--border);
-}
-.sys-k{font-size:9.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--text-3)}
-.sys-v{font-size:12px;font-weight:700;color:var(--text);margin-top:1px}
-.sys-ring{
-  width:18px;height:18px;border-radius:50%;
-  border:2.5px solid var(--accent);display:grid;place-items:center;flex-shrink:0;
-  box-shadow:0 0 12px rgba(59,130,246,.55);
-}
-.sys-ring::after{content:"";width:5px;height:5px;border-radius:50%;background:var(--accent)}
-.rail-links{display:flex;align-items:center;gap:6px;font-size:10.5px;color:var(--text-3);padding:0 2px;flex-wrap:wrap}
+.dot-ok{width:6.5px;height:6.5px;border-radius:50%;background:var(--ok);flex-shrink:0}
+.rail-links{display:flex;align-items:center;gap:5px;font-size:10.5px;letter-spacing:-.03em;color:var(--text-3);padding:0 2px;flex-wrap:wrap}
 .rail-links a:hover{color:var(--accent)}
 
 .lab-bar{
   display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
   padding:10px 14px;margin-bottom:16px;border-radius:var(--r-md);
-  background:color-mix(in srgb,var(--surface) 88%,transparent);backdrop-filter:blur(10px);
+  background:var(--surface);
   border:1px solid var(--border);box-shadow:var(--shadow-sm);
 }
 .lab-bar-left{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0}
 .lab-peer{
   height:27px;padding:0 10px;border-radius:7px;border:1px solid transparent;
   background:transparent;color:var(--text-2);font-size:12px;font-weight:500;cursor:pointer;
-  white-space:nowrap;transition:all 140ms var(--ease);
+  white-space:nowrap;transition:background-color 140ms var(--ease);
 }
 .lab-peer:hover{background:var(--surface-2);color:var(--text)}
 .lab-peer.active{background:var(--accent-soft);color:var(--accent);border-color:var(--accent-border);font-weight:600}
 
 .main{position:relative;display:flex;flex-direction:column;min-width:0;min-height:0;overflow:hidden}
-#routingCanvas{
-  position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;
-  background-image:
-    linear-gradient(to right,var(--gridline) 1px,transparent 1px),
-    linear-gradient(to bottom,var(--gridline) 1px,transparent 1px);
-  background-size:12px 12px;
-}
 .topbar{
-  position:relative;z-index:10;height:66px;padding:0 26px;flex-shrink:0;
+  position:relative;z-index:10;height:72px;padding:0 28px;flex-shrink:0;
   display:flex;align-items:center;justify-content:space-between;gap:16px;
-  background:linear-gradient(to bottom,color-mix(in srgb,var(--bg) 92%,transparent),color-mix(in srgb,var(--bg) 72%,transparent));
-  backdrop-filter:blur(10px);border-bottom:1px solid var(--border);
+  background:var(--bg);border-bottom:1px solid var(--border);
 }
 .top-left{display:flex;align-items:center;gap:12px;min-width:0}
-.top-ico{
-  width:34px;height:34px;border-radius:10px;
-  background:var(--accent-soft);border:1px solid var(--accent-border);
-  color:var(--accent);display:grid;place-items:center;flex-shrink:0;
-}
-.top-ico svg{width:17px;height:17px}
 .top-title{font-size:21px;font-weight:700;letter-spacing:-.025em;color:var(--text);line-height:1.15}
 .top-sub{font-size:12px;color:var(--text-3);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
@@ -227,12 +162,11 @@ a{color:inherit;text-decoration:none}
   height:34px;padding:0 15px;border-radius:var(--r-pill);
   font-size:12.5px;font-weight:600;cursor:pointer;
   border:1px solid var(--border-strong);background:var(--surface);color:var(--text);
-  white-space:nowrap;transition:all 150ms var(--ease);
+  white-space:nowrap;transition:background-color 150ms var(--ease);
 }
 .btn:hover{background:var(--surface-hover);border-color:var(--border-strong)}
 .btn-primary{
   background:var(--accent);border-color:var(--accent);color:var(--accent-ink);
-  box-shadow:0 2px 14px -3px rgba(59,130,246,.55);
 }
 .btn-primary:hover{background:var(--accent-hover);border-color:var(--accent-hover)}
 .btn-sm{height:29px;padding:0 12px;font-size:12px;border-radius:var(--r-pill)}
@@ -246,13 +180,14 @@ a{color:inherit;text-decoration:none}
 
 /* Translucent Glass Panels floating cleanly over ASCII Routing Grid */
 .panel{
-  background:color-mix(in srgb,var(--surface) 88%,transparent);
-  backdrop-filter:blur(10px);
+  background:var(--surface);
   border:1px solid var(--border);border-radius:var(--r-lg);
   padding:18px 20px;margin-bottom:16px;box-shadow:var(--shadow-sm);
 }
 .panel-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:14px}
-.panel-head > :last-child{flex-shrink:0}
+.panel-head > :last-child{flex-shrink:0;max-width:100%}
+.content .panel-head{flex-wrap:wrap}
+.content .panel-head > :first-child{flex:1 1 260px}
 .panel-title{font-size:14.5px;font-weight:700;color:var(--text);letter-spacing:-.015em}
 .panel-sub{font-size:12px;color:var(--text-3);margin-top:2px}
 
@@ -291,10 +226,10 @@ a{color:inherit;text-decoration:none}
 .tile-grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .tile-grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 @media(max-width:1200px){.tile-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:920px){.app{grid-template-columns:1fr}.rail{display:none}.tile-grid,.tile-grid-3,.tile-grid-2{grid-template-columns:1fr}}
+@media(max-width:920px){.app{grid-template-columns:1fr}.tile-grid,.tile-grid-3,.tile-grid-2{grid-template-columns:1fr}}
 
 .ptile{
-  background:color-mix(in srgb,var(--surface) 92%,transparent);
+  background:var(--surface);
   border:1px solid var(--border);border-radius:var(--r-md);
   padding:13px 14px;display:flex;align-items:center;gap:12px;
   cursor:pointer;min-width:0;text-align:left;
@@ -307,7 +242,7 @@ a{color:inherit;text-decoration:none}
   background:var(--surface-hover);
   box-shadow:var(--shadow-md);
 }
-.ptile.connected{border-color:var(--ok-border);background:color-mix(in srgb,var(--surface) 94%,var(--ok) 3%)}
+.ptile.connected{border-color:var(--border-strong)}
 .ptile-body{flex:1;min-width:0}
 .ptile-name{font-size:13.5px;font-weight:600;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:-.01em}
 .ptile-sub{font-size:11.5px;color:var(--text-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px;display:flex;align-items:center;gap:6px}
@@ -326,7 +261,7 @@ a{color:inherit;text-decoration:none}
 }
 
 /* Switch (shown cleanly on active cards and settings) */
-.sw{position:relative;width:34px;height:19px;border-radius:var(--r-pill);background:var(--surface-2);border:1px solid var(--border-strong);cursor:pointer;flex-shrink:0;transition:all 150ms var(--ease)}
+.sw{position:relative;width:34px;height:19px;border-radius:var(--r-pill);background:var(--surface-2);border:1px solid var(--border-strong);cursor:pointer;flex-shrink:0;transition:background-color 150ms var(--ease)}
 .sw::after{content:"";position:absolute;top:2px;left:2px;width:13px;height:13px;border-radius:50%;background:var(--text-2);transition:transform 150ms var(--ease),background 150ms var(--ease)}
 .sw.on{background:var(--accent);border-color:var(--accent)}
 .sw.on::after{transform:translateX(15px);background:var(--accent-ink)}
@@ -335,15 +270,13 @@ a{color:inherit;text-decoration:none}
 .kpi-strip{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:11px;margin-bottom:16px}
 @media(max-width:1120px){.kpi-strip{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .kpi-card{
-  background:color-mix(in srgb,var(--surface) 92%,transparent);
+  background:var(--surface);
   border:1px solid var(--border);border-radius:var(--r-md);
   padding:14px 15px;box-shadow:var(--shadow-sm);min-width:0;
 }
 .kpi-k{font-size:10.5px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--text-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .kpi-v{font-family:var(--font);font-size:24px;font-weight:700;letter-spacing:-.025em;margin-top:8px;font-variant-numeric:tabular-nums;color:var(--text);line-height:1.15}
-.kpi-v.c-blue{color:var(--accent)}
 .kpi-v.c-ok{color:var(--ok)}
-.kpi-v.c-warn{color:var(--warn)}
 .kpi-sub{font-size:11.5px;color:var(--text-3);margin-top:4px;font-variant-numeric:tabular-nums}
 
 /* Endpoint rows (Local / Tunnel / Tailscale) */
@@ -357,7 +290,7 @@ a{color:inherit;text-decoration:none}
 
 /* Segmented pills & Subtabs */
 .seg{display:inline-flex;background:var(--surface-2);border:1px solid var(--border);border-radius:8px;padding:3px;gap:2px}
-.seg button{border:0;background:transparent;color:var(--text-2);padding:5px 12px;border-radius:6px;font-size:12px;font-weight:600;cursor:pointer;transition:all 140ms var(--ease)}
+.seg button{border:0;background:transparent;color:var(--text-2);padding:5px 12px;border-radius:6px;font-size:12px;font-weight:600;cursor:pointer;transition:background-color 140ms var(--ease)}
 .seg button.active{background:var(--accent);color:var(--accent-ink)}
 .seg button:not(.active):hover{color:var(--text)}
 
@@ -394,7 +327,7 @@ table.tbl td.mono{font-family:var(--font);font-size:12.5px;font-weight:500;font-
 .tg-strip{
   display:flex;align-items:center;justify-content:space-between;gap:14px;
   padding:12px 16px;border-radius:var(--r-md);
-  background:color-mix(in srgb,var(--surface) 92%,transparent);
+  background:var(--surface);
   border:1px solid var(--border);margin-bottom:16px;box-shadow:var(--shadow-sm);
 }
 .tg-strip-left{display:flex;align-items:center;gap:11px;min-width:0}
@@ -430,7 +363,7 @@ table.tbl td.mono{font-family:var(--font);font-size:12.5px;font-weight:500;font-
 .cmd-item{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 10px;border-radius:9px;cursor:pointer;color:var(--text-2);font-size:12.5px}
 .cmd-item:hover{background:var(--surface-hover);color:var(--text)}
 
-.toast{position:fixed;right:22px;bottom:22px;background:var(--surface);border:1px solid var(--border-strong);color:var(--text);padding:10px 15px;border-radius:10px;font-size:12.5px;font-weight:500;z-index:99;opacity:0;transform:translateY(8px);pointer-events:none;transition:all 160ms var(--ease);box-shadow:var(--shadow-md)}
+.toast{position:fixed;right:22px;bottom:22px;background:var(--surface);border:1px solid var(--border-strong);color:var(--text);padding:10px 15px;border-radius:10px;font-size:12.5px;font-weight:500;z-index:99;opacity:0;transform:translateY(8px);pointer-events:none;transition:background-color 160ms var(--ease);box-shadow:var(--shadow-md)}
 .toast.show{opacity:1;transform:translateY(0)}
 
 /* Language pill, Catalog 4491 cards, chips & Lab helpers */
@@ -446,7 +379,7 @@ table.tbl td.mono{font-family:var(--font);font-size:12.5px;font-weight:500;font-
   display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 12px;
   border-radius:8px;border:1px solid var(--border);background:var(--surface);
   color:var(--text-2);font-size:12px;font-weight:600;cursor:pointer;
-  transition:all 140ms var(--ease);white-space:nowrap;
+  transition:background-color 140ms var(--ease);white-space:nowrap;
 }
 .chip:hover{border-color:var(--border-strong);color:var(--text);background:var(--surface-hover)}
 .chip.active{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
@@ -455,12 +388,12 @@ table.tbl td.mono{font-family:var(--font);font-size:12.5px;font-weight:500;font-
   display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 12px;
   border-radius:var(--r-pill);border:1px solid var(--border);background:var(--surface);
   color:var(--text-2);font-size:12px;font-weight:600;cursor:pointer;user-select:none;
-  transition:all 140ms var(--ease);
+  transition:background-color 140ms var(--ease);
 }
 .chk-pill input{accent-color:var(--accent);cursor:pointer}
 .chk-pill.on{border-color:var(--accent-border);background:var(--accent-soft);color:var(--text)}
 .cat-card{
-  background:color-mix(in srgb,var(--surface) 92%,transparent);
+  background:var(--surface);
   border:1px solid var(--border);border-radius:var(--r-md);
   padding:14px;display:flex;flex-direction:column;gap:9px;min-width:0;
   box-shadow:var(--shadow-sm);
@@ -479,7 +412,7 @@ table.tbl td.mono{font-family:var(--font);font-size:12.5px;font-weight:500;font-
 .hub-tab{
   padding:6px 12px;border-radius:var(--r-pill);border:1px solid var(--border);
   background:var(--surface-2);color:var(--text-2);font-size:12px;font-weight:600;cursor:pointer;
-  transition:all 150ms var(--ease);
+  transition:background-color 150ms var(--ease);
 }
 .hub-tab:hover{color:var(--text);border-color:var(--border-strong)}
 .hub-tab.active{background:var(--accent-soft);border-color:var(--accent-border);color:var(--accent)}
@@ -487,13 +420,13 @@ table.tbl td.mono{font-family:var(--font);font-size:12.5px;font-weight:500;font-
 .local-card{
   display:flex;align-items:center;justify-content:space-between;gap:10px;
   padding:11px 13px;border-radius:var(--r-md);border:1px solid var(--border);
-  background:var(--surface-2);transition:all 150ms var(--ease);
+  background:var(--surface-2);transition:background-color 150ms var(--ease);
 }
 .local-card:hover{border-color:var(--border-strong);background:var(--surface-hover)}
 .rot-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:14px}
 .rot-card{
   padding:10px 12px;border-radius:var(--r-md);border:1px solid var(--border);
-  background:var(--surface-2);cursor:pointer;text-align:left;transition:all 150ms var(--ease);
+  background:var(--surface-2);cursor:pointer;text-align:left;transition:background-color 150ms var(--ease);
 }
 .rot-card:hover{border-color:var(--border-strong)}
 .rot-card.active{background:var(--accent-soft);border-color:var(--accent-border);box-shadow:var(--shadow-sm)}
@@ -510,6 +443,260 @@ table.tbl td.mono{font-family:var(--font);font-size:12.5px;font-weight:500;font-
 .sig-pill{display:inline-flex;align-items:center;padding:2.5px 9px;border-radius:var(--r-pill);font-family:var(--font);font-size:10.5px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;font-variant-numeric:tabular-nums}
 .sig-pill.pass{background:var(--ok-soft);color:var(--ok);border:1px solid var(--ok-border)}
 .sig-pill.warn{background:var(--warn-soft);color:var(--warn);border:1px solid rgba(224,164,71,.35)}
+
+/* The router is drawn as a metro map: a combo is a line, a gateway is a station, a request is a train */
+.brand-mark{border-radius:9px;background:var(--map);overflow:hidden}
+.brand-mark svg{width:100%;height:100%;display:block}
+.nav-item{border-radius:7px;border:0;transition:color 120ms ease,background-color 120ms ease}
+.nav-item.active,.nav-item.active:hover{background:transparent}
+.nav-item.active svg{color:inherit}
+.rail-scroll{position:relative}
+.nav-mark{position:absolute;left:10px;right:10px;top:0;height:34px;border-radius:7px;background:var(--surface-2);transition:transform 240ms var(--ease);pointer-events:none}
+.nav-mark::before{content:"";position:absolute;left:0;top:8px;bottom:8px;width:4px;border-radius:2px;background:var(--accent)}
+.nav-item.active::before{display:none}
+.nav-badge,.nav-item.active .nav-badge{background:none;border:0;padding:0;color:var(--text-3);font-family:var(--font);font-size:11.5px;font-weight:400}
+.rail-sec,.sys-k,.kpi-k,table.tbl th{text-transform:none;letter-spacing:0;font-size:12px;font-weight:400}
+.topbar{height:68px}
+.top-title{font-size:22px;font-weight:600;letter-spacing:-.025em}
+.sw{border-radius:99px}
+.seg{background:none;border:0;padding:0;gap:14px}
+.seg button{padding:4px 0;border-radius:0;font-weight:400;color:var(--text-3)}
+.seg button.active{background:none;color:var(--text);box-shadow:0 1px 0 var(--text)}
+.badge-ok{padding:0;font-weight:400}
+.pill-mini{background:none;border:0;padding:0;font-weight:400;color:var(--text-3)}
+.ptile.connected{border-color:var(--border)}
+.ptile:hover,.cat-card:hover{transform:none}
+.panel-title,.sec-title{font-size:16px;font-weight:600;letter-spacing:-.015em}
+.ep-stack{gap:0}
+.ep-item{background:none;border:0;border-top:1px solid var(--border);border-radius:0;padding:11px 0}
+.kpi-strip{gap:0;border:1px solid var(--border);border-radius:var(--r-lg);overflow:hidden}
+.kpi-card{border:0;border-radius:0;box-shadow:0 0 0 1px var(--border)}
+.kpi-v{font-size:21px;font-weight:600;margin-top:5px}
+
+.cmd-trigger,.ico-btn{border-radius:8px}
+.btn{transition:background-color 140ms ease,border-color 140ms ease,transform 140ms var(--ease)}
+.btn:active,.station:active .st-dot,.line-chip:active{transform:scale(.97)}
+.btn:disabled{opacity:.55;cursor:default}
+.modal-bg{backdrop-filter:none;background:rgba(15,14,13,.66)}
+.modal-bg.open{animation:fade 160ms ease-out}
+.modal-bg.open .modal{animation:rise 220ms var(--ease)}
+.view.active{animation:fade 160ms ease-out}
+@keyframes fade{from{opacity:0}}
+@keyframes rise{from{opacity:0;transform:translateY(8px) scale(.97)}}
+.logo-box{width:32px;height:32px;border-radius:6px;border-color:transparent}
+.logo-box img{width:20px;height:20px;border-radius:3px}
+.logo-box svg{width:18px;height:18px}
+.logo-box:not(.light-pad) img{position:absolute;opacity:0}
+.logo-box.light-pad .logo-fb{display:none}
+.content .panel{border:0;border-top:1px solid var(--border);border-radius:0;padding:22px 0;margin-bottom:0}
+.content .view>.panel:first-child,.content .lab-pane>.panel:first-child{border-top:0;padding-top:4px}
+.content .tile-grid-2{column-gap:48px}
+.tile-grid{gap:0 28px}
+.ptile{border:0;border-top:1px solid var(--border);border-radius:0;padding:12px 0}
+.ptile:hover{background:var(--surface-hover);border-color:var(--border)}
+.tile-grid-3{column-gap:28px}
+#labQuickJump{display:none}
+.lab-bar{border:0;border-radius:0;padding:0 0 6px;background:none;flex-wrap:nowrap;align-items:flex-start}
+.lab-bar-left{flex:1;flex-wrap:nowrap;align-items:flex-start;gap:26px}
+.lab-bar .status-sep{display:none}
+#labPeerStrip{flex:1;display:flex;gap:0!important;flex-wrap:nowrap!important;align-items:flex-start!important}
+.lab-peer{position:relative;flex:1;height:auto;min-width:0;padding:24px 6px 0 0;border:0!important;border-radius:0;background:none!important;white-space:normal;text-align:left;font-size:12.5px;line-height:1.3;color:var(--text-3)}
+.lab-peer.active{color:var(--text)}
+.lab-peer::before{content:"";position:absolute;left:0;right:0;top:6px;height:5px;background:var(--c)}
+.lab-peer:last-child::before{right:auto;width:14px}
+.lab-peer::after{content:"";position:absolute;left:0;top:1px;width:15px;height:15px;border-radius:50%;border:3.5px solid var(--ring);background:var(--bg);transition:transform 160ms var(--ease),background-color 160ms ease}
+.lab-peer.active::after{background:var(--c)}
+@media(hover:hover){.lab-peer:hover::after{transform:scale(1.25)}}
+
+/* Tools: every group is a line, every tool a station on it */
+.g-verify{--c:var(--l1)}.g-test{--c:var(--l2)}.g-prompt{--c:var(--l3)}.g-ops{--c:var(--l4)}
+.tools{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:30px 28px}
+.hub{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 56px;margin-top:22px}
+.stops h3{display:inline-block;background:var(--c);color:var(--on-line);font-size:14px;font-weight:600;border-radius:6px;padding:4px 10px;margin-bottom:8px}
+.g-ops h3{color:#1d1c1b}
+.stops button{position:relative;display:block;width:100%;text-align:left;background:none;border:0;padding:7px 0 7px 30px;font-size:14px;font-weight:500;line-height:1.35;color:var(--text);cursor:pointer}
+.stops button::before{content:"";position:absolute;left:8px;top:0;bottom:0;width:5px;background:var(--c)}
+.stops button:first-of-type::before{top:-8px}
+.stops button:last-of-type::before{bottom:auto;height:17px}
+.stops button::after{content:"";position:absolute;left:3px;top:8px;width:15px;height:15px;border-radius:50%;border:3.5px solid var(--ring);background:var(--bg);transition:transform 160ms var(--ease),background-color 160ms ease}
+.hub button{padding:9px 0 13px 34px}
+.hub button b{display:block;font-size:15px;font-weight:600}
+.hub button small{display:block;font-size:13px;font-weight:400;line-height:1.45;color:var(--text-2);margin-top:2px}
+.hub button::after{top:12px}
+.hub button:last-of-type::before{height:20px}
+@media(hover:hover){.stops button:hover::after{transform:scale(1.25);background:var(--c)}}
+
+#railTools .nav-item{height:30px;font-weight:400}
+
+/* Overview: one column of sections, no boxes around them */
+.ov{padding:34px 0;border-top:1px solid var(--border)}
+.metro+.ov{border-top:0}
+.ov-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px 24px;flex-wrap:wrap;margin-bottom:18px}
+.ov-head h2{font-size:22px;font-weight:600;letter-spacing:-.025em}
+.ov-head p{font-size:13.5px;color:var(--text-3);flex:1;min-width:200px}
+.metro{position:relative;background:var(--map);border-radius:var(--r-lg);overflow:hidden;margin-bottom:10px}
+.metro-top{position:relative;z-index:2;display:flex;align-items:flex-start;justify-content:space-between;gap:18px 32px;flex-wrap:wrap;padding:26px 28px 0}
+.addr{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.addr #epUrl{font-size:clamp(20px,2.7vw,34px);font-weight:600;letter-spacing:-.03em;line-height:1.1;overflow-wrap:anywhere}
+.addr-note{font-size:13.5px;color:var(--text-2);margin-top:8px;max-width:62ch}
+.ride{display:flex;flex-direction:column;align-items:flex-end;gap:7px;max-width:330px;text-align:right;font-size:13px;color:var(--text-2)}
+.ride p{min-height:20px}
+.map{position:relative}
+.map svg{position:absolute;inset:0;width:100%;height:100%;display:block;overflow:visible}
+.map path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.map .river{stroke:var(--river);stroke-width:78}
+.map .rail-line{stroke:var(--c);stroke-width:9}
+.map .rail-line.off{stroke-dasharray:1 12;stroke-width:7}
+.map .train{stroke:var(--ring);stroke-width:5;stroke-linecap:butt;opacity:0}
+.m1{--c:var(--l1)}.m2{--c:var(--l2)}.m3{--c:var(--l3)}.m4{--c:var(--l4)}
+.station{position:absolute;display:flex;flex-direction:column;align-items:center;gap:5px;background:none;border:0;padding:0 2px;cursor:pointer;font-size:12.5px;font-weight:500;line-height:1.2;color:var(--text);text-align:center}
+.st-dot{display:block;width:21px;height:21px;border-radius:50%;border:4.5px solid var(--ring);background:var(--map);flex-shrink:0;transition:transform 160ms var(--ease),background-color 160ms ease}
+.station.closed{color:var(--text-3);font-weight:400}
+.station.closed .st-dot{width:15px;height:15px;margin:3px;border:3px solid var(--map);background:var(--closed)}
+.station.hit .st-dot{background:var(--ok)}
+.station.miss .st-dot{background:var(--err)}
+.station.hit .st-dot::after,.station.miss .st-dot::after{display:block;font:700 9px/12px var(--font);color:#1d1c1b;text-align:center}
+.station.hit .st-dot::after{content:"✓"}.station.miss .st-dot::after{content:"✕"}
+.station .ping{position:absolute;top:0;left:50%;width:21px;height:21px;margin-left:-10.5px;border-radius:50%;background:var(--ok);pointer-events:none}
+.station.miss .ping{background:var(--err)}
+@media(hover:hover){.station:hover .st-dot{transform:scale(1.22)}}
+.line-chip{position:absolute;display:inline-flex;align-items:baseline;gap:9px;background:none;border:0;padding:0;cursor:pointer;font-size:12.5px;color:var(--text-3);white-space:nowrap}
+.line-chip b{background:var(--c);color:var(--on-line);border-radius:6px;padding:3px 9px;font-size:13.5px;font-weight:600}
+.m4 b,.line-chip.m4 b{color:#1d1c1b}
+.hub-stop{position:absolute;width:26px;border:5px solid var(--ring);border-radius:14px;background:var(--map)}
+.hub-name{position:absolute;font-size:13px;font-weight:600;line-height:1.2}
+.map-tabs{display:none}
+.combo-sign{display:inline-block;background:var(--c,var(--surface-2));color:var(--text);border-radius:6px;padding:4px 10px;font-size:15px;font-weight:600;margin-bottom:6px}
+.combo-sign.m1,.combo-sign.m2,.combo-sign.m3{color:var(--on-line)}.combo-sign.m4{color:#1d1c1b}
+.stop-mini{display:inline-flex;align-items:center;gap:7px;font-size:12px;color:var(--text-3);overflow-wrap:anywhere}
+.stop-mini::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--closed)}
+.stop-mini.open{color:var(--text)}
+.stop-mini.open::before{width:10px;height:10px;border:2.5px solid var(--ring);background:none}
+.list-row .btn-primary,.cat-card .btn-primary{background:none;border-color:var(--border-strong);color:var(--text)}
+.list-row .btn-primary:hover,.cat-card .btn-primary:hover{background:var(--surface-2)}
+.content .tile-grid-2:first-child>.panel:nth-child(-n+2){border-top:0;padding-top:4px}
+@media(prefers-reduced-motion:no-preference){
+  .map.intro .rail-line:not(.off){stroke-dasharray:1;animation:draw 900ms cubic-bezier(.65,0,.35,1) backwards}
+  .map.intro .m2.rail-line{animation-delay:90ms}.map.intro .m3.rail-line{animation-delay:180ms}.map.intro .m4.rail-line{animation-delay:270ms}
+  .map.intro .station,.map.intro .line-chip{animation:pop 260ms var(--ease) backwards;animation-delay:var(--d)}
+  .bars.grow .bar i{transform-origin:bottom;animation:grow 420ms var(--ease) backwards;animation-delay:calc(var(--i)*12ms)}
+}
+@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes pop{from{opacity:0;transform:scale(.9)}}
+@keyframes grow{from{transform:scaleY(0)}}
+.link{background:none;border:0;color:var(--text-2);font-size:12.5px;cursor:pointer;text-decoration:underline;text-decoration-color:var(--border-strong);text-underline-offset:3px;padding:4px 0}
+.link:hover{color:var(--text)}
+.gw{width:100%;border-collapse:collapse;font-size:14px}
+.gw th{text-align:right;font-weight:400;font-size:12px;color:var(--text-3);padding:0 0 7px 20px}
+.gw td{text-align:right;padding:9px 0 9px 20px;border-top:1px solid var(--border);color:var(--text-2);font-variant-numeric:tabular-nums;white-space:nowrap;transition:background 900ms}
+.gw th:first-child,.gw td:first-child{text-align:left;padding-left:0;width:40%}
+.gw tbody tr{cursor:pointer}
+.gw tbody tr:hover td{background:var(--surface-hover)}
+.gw tr.live td{background:var(--surface-2);transition-duration:0ms}
+.gw tr.live.bad td{background:var(--err-soft)}
+.gw button{background:none;border:0;color:var(--text);font-weight:500;cursor:pointer;text-align:left;white-space:normal}
+.gw .sdot{margin-right:10px;vertical-align:1px}
+.gw .low{color:var(--warn)}.gw .out{color:var(--err)}
+.stats{display:flex;flex-wrap:wrap;gap:16px 44px;margin-bottom:26px}
+.stats div{font-size:13px;color:var(--text-3)}
+.stats b{display:block;font-size:28px;line-height:1.25;font-weight:600;color:var(--text);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.ov-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 56px}
+
+/* Usage chart */
+.bars{display:flex;align-items:flex-end;gap:2px;height:180px;border-bottom:1px solid var(--border-strong);position:relative}
+.bar{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;gap:2px;border:0;background:transparent;padding:0;min-width:0;cursor:default;border-radius:4px 4px 0 0}
+.bar:hover,.bar:focus-visible{background:var(--surface-2)}
+.bar i{display:block;width:100%;max-width:38px;margin:0 auto;background:var(--fill)}
+.bar i:first-child{border-radius:4px 4px 0 0}
+.bar i.bad{background:var(--err)}
+.bars-max{position:absolute;right:0;top:-18px;font-size:11px;color:var(--text-3);font-variant-numeric:tabular-nums}
+.bars-x{display:flex;justify-content:space-between;font-size:11px;color:var(--text-3);margin-top:6px;font-variant-numeric:tabular-nums}
+.bars-tip{position:absolute;bottom:calc(100% - 46px);transform:translateX(-50%);background:var(--text);color:var(--bg);border-radius:8px;padding:7px 10px;font-size:11.5px;line-height:1.45;white-space:nowrap;pointer-events:none;z-index:3}
+.legend{display:flex;gap:14px;font-size:11.5px;color:var(--text-2)}
+.legend span::before{content:"";display:inline-block;width:9px;height:9px;border-radius:2px;background:var(--fill);margin-right:6px}
+.legend span.bad::before{background:var(--err)}
+.quick{display:flex;flex-wrap:wrap;gap:8px 28px;font-size:13px;color:var(--text-3);margin-top:16px}
+.tip-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px}
+.tip-list button{display:block;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--border);padding:10px 0;cursor:pointer}
+.tip-list button:hover code{text-decoration:underline}
+.tip-list code{font-family:var(--mono);font-size:12.5px;color:var(--accent);font-weight:600;overflow-wrap:anywhere}
+.tip-list small{display:block;font-size:12px;color:var(--text-2);margin-top:2px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* Phone: a bar at the bottom, the rail slides in from it */
+.tabbar,.rail-shade{display:none}
+@media(max-width:920px){
+  .app{height:100dvh}
+  .rail{position:fixed;left:0;top:0;bottom:0;width:min(300px,84vw);height:100dvh;z-index:60;transform:translateX(-102%);visibility:hidden;transition:transform 240ms var(--ease),visibility 240ms}
+  .rail .nav-item{height:44px;font-size:14px}
+  .app.menu .rail{transform:none;visibility:visible}
+  .app.menu .rail-shade{display:block;position:fixed;inset:0;background:rgba(15,14,13,.6);z-index:55;border:0}
+  .tabbar{display:grid;grid-template-columns:repeat(5,1fr);flex-shrink:0;background:var(--rail);border-top:1px solid var(--border);padding-bottom:env(safe-area-inset-bottom);z-index:10}
+  .tabbar button{display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 2px 7px;border:0;background:none;color:var(--text-3);font-size:11px;font-weight:500;min-width:0}
+  .tabbar svg{width:20px;height:20px}
+  .tabbar button.active{color:var(--accent);font-weight:600}
+  .topbar{height:58px;padding:0 16px}
+  .top-sub,.cmd-trigger span{display:none}
+  .top-title{font-size:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .cmd-trigger{width:40px;height:40px;padding:0;justify-content:center}
+  .top-right .btn{height:40px}
+  .content{padding:14px 16px 28px}
+  .input,.select,.textarea{font-size:16px!important}  /* iOS zooms into smaller ones */
+  .btn-sm{height:36px}
+  
+  .panel-head{flex-wrap:wrap}
+  .kpi-strip{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  .kpi-k,.kpi-sub{white-space:normal}
+  .ov-two,.tip-list,.rot-grid,.local-grid{grid-template-columns:minmax(0,1fr)}
+  .ov-two{gap:26px 0}
+  .ov-head p{flex-basis:100%;order:3}
+  .tools{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 14px}
+  .tools button{padding:10px 0 10px 27px}
+  .tools button::after{top:11px}
+  .tools button:last-of-type::before{height:20px}
+  .hub{grid-template-columns:minmax(0,1fr);gap:30px}
+  .metro{margin:-14px -16px 6px;border-radius:0}
+  .metro-top{padding:22px 16px 0}
+  .ride{align-items:flex-start;text-align:left;max-width:none}
+  .station{flex-direction:row;align-items:center;gap:13px;text-align:left;font-size:14.5px;white-space:nowrap}
+  .station small{margin-left:auto}
+  .station .ping{left:0;margin-left:0;top:50%;margin-top:-10.5px}
+  .line-chip{font-size:13px}
+  .ride p:empty{display:none}
+  .map-tabs{position:relative;z-index:2;display:flex;gap:7px;padding:18px 16px 0;overflow-x:auto;scrollbar-width:none}
+  .map-tabs button{flex:none;min-height:36px;border:2px solid var(--c);background:none;color:var(--text);border-radius:8px;padding:0 11px;font-size:13px;font-weight:600;cursor:pointer}
+  .map-tabs button.active{background:var(--c);color:var(--on-line)}
+  .map-tabs .m4.active{color:#1d1c1b}
+  .nav-mark{height:44px}
+  #railTools .nav-item{height:42px}
+  #labQuickJump{display:block}
+  .gw td:first-child{position:relative;padding-left:20px}
+  .gw .sdot{position:absolute;left:0;top:17px;margin:0}
+  .ov{padding:26px 0}
+  .gw{font-size:14px}
+  .gw th:nth-child(3),.gw td:nth-child(3){display:none}
+  .gw th,.gw td{padding-left:10px}
+  .stats{display:grid;grid-template-columns:1fr 1fr}
+  #labPeerStrip,.lab-bar .status-sep{display:none!important}
+  .lab-bar{flex-wrap:wrap;gap:8px}
+  .lab-bar-left{flex:none}
+  .subtabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+  .toolbar>div,.search-box{width:100%;max-width:none}
+  .toolbar .select{flex:1 1 calc(50% - 4px);min-width:0}
+  .tg-strip{flex-wrap:wrap}
+  .ep-item,.list-row:has(.lr-act),.list-row:has(.btn){flex-wrap:wrap}
+  .toast{left:16px;right:16px;bottom:78px}
+  /* Old panels set their columns inline for a desktop */
+  .content [style*="grid-template-columns"]:not(.kpi-strip){grid-template-columns:minmax(0,1fr)!important}
+  .content [style*="display:flex"]:not([style*="column"]){flex-wrap:wrap}
+  .tile-grid>*,.tile-grid-2>*,.tile-grid-3>*,.content .input,.content .select,.content code{min-width:0;max-width:100%}
+  .panel-head>:last-child{flex-shrink:1;max-width:100%}
+  .seg{max-width:100%;overflow-x:auto}
+  .pill-mini,.content .btn{max-width:100%;overflow:hidden;text-overflow:ellipsis}
+  .codebox{white-space:pre-wrap}
+  .codebox,.lr-sub,.lr-title{overflow-wrap:anywhere}
+}
+@media(prefers-reduced-motion:reduce){*{transition-duration:0ms!important;animation-duration:1ms!important;animation-delay:0ms!important}}
 .sig-pill.fail{background:var(--err-soft);color:var(--err);border:1px solid rgba(255,122,107,.35)}
 </style>
 </head>
@@ -517,132 +704,75 @@ table.tbl td.mono{font-family:var(--font);font-size:12.5px;font-weight:500;font-
 <div class="app">
   <!-- LEFT SIDEBAR RAIL (Glyph-Dark Edition) -->
   <aside class="rail">
-    <div class="rail-head" onclick="switchView('providers')">
-      <div class="brand-mark">iR</div>
+    <div class="rail-head" onclick="switchView('overview')">
+      <div class="brand-mark"><svg viewBox="0 0 34 34" aria-hidden="true"><path d="M0 11h9l12 12h13" fill="none" stroke="var(--l1)" stroke-width="5"/><path d="M0 23h9l12-12h13" fill="none" stroke="var(--l2)" stroke-width="5"/><circle cx="15" cy="17" r="5" fill="var(--map)" stroke="var(--ring)" stroke-width="3.5"/></svg></div>
       <div style="min-width:0">
         <div class="brand-name">iishkoRouter</div>
-        <div class="brand-ver">v4.1 · Hardened Studio</div>
+        <div class="brand-ver"><span class="dot-ok" id="sysDot" style="display:inline-block;margin-right:5px"></span><span id="sysState">подключаюсь</span></div>
       </div>
     </div>
 
     <div class="rail-scroll">
-      <button class="nav-item active" data-view="providers" onclick="switchView('providers')">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="6" rx="2"/><rect x="3" y="14" width="18" height="6" rx="2"/><circle cx="7" cy="7" r="1" fill="currentColor"/><circle cx="7" cy="17" r="1" fill="currentColor"/></svg>
+      <div class="nav-mark" id="navMark" aria-hidden="true"></div>
+      <button class="nav-item active" data-view="overview" onclick="switchView('overview')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h5l2-6 3 12 2-6h4"/></svg>
+        <span data-i18n="nav_overview">Обзор</span>
+      </button>
+      <button class="nav-item" data-view="lab" data-tool="hub" onclick="openTool('hub')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+        <span data-i18n="nav_lab">Инструменты</span>
+        <span class="nav-badge">25</span>
+      </button>
+      <button class="nav-item" data-view="providers" onclick="switchView('providers')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="6" rx="2"/><rect x="3" y="14" width="18" height="6" rx="2"/><path d="M7 7h.01M7 17h.01"/></svg>
         <span data-i18n="nav_providers">Провайдеры</span>
-        <span class="nav-badge" id="navProvCount">288</span>
+        <span class="nav-badge" id="navProvCount">—</span>
+      </button>
+      <button class="nav-item" data-view="routing" onclick="switchView('routing')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M8 7.5 11 16M16 7.5 13 16"/></svg>
+        <span data-i18n="nav_routing">Комбо</span>
+        <span class="nav-badge" id="navComboCount">—</span>
+      </button>
+      <button class="nav-item" data-view="lab" data-tool="quotas" onclick="openTool('quotas')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 18a8 8 0 1 1 16 0"/><path d="m12 18 4-6"/></svg>
+        <span>Лимиты и кэш</span>
       </button>
       <button class="nav-item" data-view="lab" data-tool="configs" onclick="openTool('configs')">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 17l6-6-6-6M12 19h8"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17l6-6-6-6M12 19h8"/></svg>
         <span>Подключить IDE</span>
         <span class="nav-badge">16</span>
       </button>
-      <button class="nav-item" data-view="routing" onclick="switchView('routing')">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M8 7.5 11 16M16 7.5 13 16"/></svg>
-        <span data-i18n="nav_routing">Комбо и Модели</span>
-        <span class="nav-badge" id="navComboCount">9</span>
-      </button>
       <button class="nav-item" data-view="catalog" onclick="switchView('catalog')">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
-        <span data-i18n="nav_catalog">Каталог API</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
+        <span data-i18n="nav_catalog">Каталог</span>
         <span class="nav-badge" id="navCatCount">4 400+</span>
       </button>
       <button class="nav-item" data-view="uncensored" onclick="switchView('uncensored')">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 9.5-2"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 9.5-2"/></svg>
         <span data-i18n="nav_uncensored">Без цензуры</span>
       </button>
+      <button class="nav-item" data-view="pack" onclick="switchView('pack')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+        <span data-i18n="nav_pack">Пак</span>
+        <span class="nav-badge" id="navPackProg">0/7</span>
+      </button>
       <button class="nav-item" data-view="settings" onclick="switchView('settings')">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-        <span>Настройки и ACL</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>
+        <span>Настройки</span>
+        <span title="Ключей доступа" class="nav-badge" id="navKeyBadge">0</span>
       </button>
 
       <details id="advDrawer" style="margin-top:10px;border-top:1px solid var(--border);padding-top:8px">
         <summary class="rail-sec" style="cursor:pointer;list-style:none;user-select:none;padding:6px 8px;border-radius:8px">
-          <span>ADVANCED ▾</span><span>25</span>
+          <span>Инструменты списком ▾</span>
         </summary>
-        <div style="display:flex;flex-direction:column;gap:2px;margin-top:4px">
-          <button class="nav-item" data-view="lab" data-tool="hub" onclick="openTool('hub')">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
-            <span>Все инструменты</span>
-            <span class="nav-badge">25</span>
-          </button>
-          <button class="nav-item" data-view="overview" onclick="switchView('overview')">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
-            <span data-i18n="nav_overview">Обзор и Ключи</span>
-            <span class="nav-badge" id="navKeyBadge">0</span>
-          </button>
-          <button class="nav-item" data-view="pack" onclick="switchView('pack')">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
-            <span data-i18n="nav_pack">Пак 2027</span>
-            <span class="nav-badge" id="navPackProg">0/7</span>
-          </button>
-          <button class="nav-item" data-view="lab" data-tool="authprobe" onclick="openTool('authprobe')">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l7 4v5c0 5-3.5 8.5-7 9.5-3.5-1-7-4.5-7-9.5V7l7-4z"/><path d="m9 12 2 2 4-4"/></svg>
-            <span>Forensic Чекер 7L</span>
-          </button>
-          <button class="nav-item" data-view="lab" data-tool="bulkkeys" onclick="openTool('bulkkeys')">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="7.5" cy="15.5" r="4.5"/><path d="m11 12 9-9M17 6l3 3M14 9l3 3"/></svg>
-            <span>Чекер 30 ключей</span>
-          </button>
-          <button class="nav-item" data-view="lab" data-tool="tokencalc" onclick="openTool('tokencalc')">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
-            <span>Калькулятор токенов</span>
-          </button>
-          <button class="nav-item" data-view="lab" data-tool="translator" onclick="openTool('translator')">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 7h10l-3-3M17 17H7l3 3"/></svg>
-            <span>Транслятор 4x</span>
-          </button>
-          <button class="nav-item" data-view="lab" data-tool="guardrails" onclick="openTool('guardrails')">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="11" width="16" height="9" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
-            <span>Guardrails Firewall</span>
-          </button>
-          <button class="nav-item" data-view="lab" data-tool="loadtest" onclick="openTool('loadtest')">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
-            <span>Стресс RPM / 429</span>
-          </button>
-        </div>
+        <div id="railTools"></div>
       </details>
     </div>
 
     <div class="rail-foot">
-      <div class="sys-pill"><span class="dot-ok" id="sysDot"></span><span id="sysState">gateway · healthy</span></div>
-      <div class="sys-box">
-        <div style="min-width:0">
-          <div class="sys-k">PROVIDERS</div>
-          <div class="sys-v" id="sysReadyTxt">6 keyless активно</div>
-        </div>
-        <div class="sys-ring" title="127.0.0.1:20128"></div>
-      </div>
-      <div class="rail-links">
-        <a href="https://t.me/iishkoai" target="_blank" rel="noopener"><b>@iishkoai</b></a>
-        <span>·</span>
-        <a href="https://t.me/Iishkorouterbot" target="_blank" rel="noopener">@Iishkorouterbot</a>
-        <span>·</span>
-        <a href="https://t.me/AlStack" target="_blank" rel="noopener">@AlStack</a>
-      </div>
-    </div>
-  </aside>
-
-  <!-- MAIN WORKSPACE WITH ANIMATED ASCII ROUTING BACKGROUND -->
-  <div class="main">
-    <canvas id="routingCanvas" aria-hidden="true"></canvas>
-
-    <header class="topbar">
-      <div class="top-left">
-        <div class="top-ico" id="topIco">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="6" rx="2"/><rect x="3" y="14" width="18" height="6" rx="2"/></svg>
-        </div>
-        <div style="min-width:0">
-          <div class="top-title" id="topTitle">Провайдеры и эндпоинты</div>
-          <div class="top-sub" id="topSub">6 живых keyless-шлюзов без ключа + BYOK-пресеты под ваши бесплатные ключи</div>
-        </div>
-      </div>
-      <div class="top-right">
-        <button class="cmd-trigger" onclick="openCmd()" title="Быстрый поиск (Ctrl+K)">
-          <svg width="13.5" height="13.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-          <span>Search</span>
-          <span class="kbd">Ctrl K</span>
-        </button>
-        <select class="lang-sel" id="langSel" aria-label="Language" onchange="setLang(this.value)" style="height:34px;border-radius:999px;padding:0 10px">
+      <div style="display:flex;align-items:center;gap:8px">
+        <select class="lang-sel" id="langSel" aria-label="Language" onchange="setLang(this.value)" style="flex:1">
           <option value="ru">RU</option>
           <option value="en">EN</option>
           <option value="uk">UK</option>
@@ -657,6 +787,35 @@ table.tbl td.mono{font-family:var(--font);font-size:12.5px;font-weight:500;font-
         <button class="ico-btn" onclick="toggleTheme()" title="Светлая / тёмная тема" aria-label="Сменить тему">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg>
         </button>
+        <span class="pill-mini" id="sysReadyTxt" title="Готовых провайдеров">—</span>
+      </div>
+      <div class="rail-links">
+        <a href="https://t.me/iishkoai" target="_blank" rel="noopener"><b>@iishkoai</b></a>
+        <span>·</span>
+        <a href="https://t.me/Iishkorouterbot" target="_blank" rel="noopener">@Iishkorouterbot</a>
+        <span>·</span>
+        <a href="https://t.me/AlStack" target="_blank" rel="noopener">@AlStack</a>
+      </div>
+    </div>
+  </aside>
+
+  <button class="rail-shade" aria-label="Закрыть меню" onclick="toggleMenu(false)"></button>
+
+  <div class="main">
+
+    <header class="topbar">
+      <div class="top-left">
+        <div style="min-width:0">
+          <div class="top-title" id="topTitle">Обзор</div>
+          <div class="top-sub" id="topSub"></div>
+        </div>
+      </div>
+      <div class="top-right">
+        <button class="cmd-trigger" onclick="openCmd()" title="Быстрый поиск (Ctrl+K)" aria-label="Поиск">
+          <svg width="13.5" height="13.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <span data-i18n="btn_search">Поиск</span>
+          <span class="kbd">Ctrl K</span>
+        </button>
         <button class="btn btn-primary" onclick="openQuickAdd()" data-i18n="btn_add">+ Подключить</button>
       </div>
     </header>
@@ -664,33 +823,7 @@ table.tbl td.mono{font-family:var(--font);font-size:12.5px;font-weight:500;font-
     <main class="content">
       <div id="bannerQuickTools" style="display:none"></div>
       <!-- VIEW 1: PROVIDERS (DEFAULT — 3-step quickstart + real-logo tile grid) -->
-      <section class="view active" id="view-providers">
-        <div class="panel" style="margin:0 0 14px;padding:14px 16px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px">
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--surface-2)">
-            <div style="min-width:0">
-              <div style="font-size:11px;font-weight:700;color:var(--accent);letter-spacing:.04em">ШАГ 1</div>
-              <div style="font-size:13px;font-weight:700;margin-top:2px">Подключить IDE / CLI</div>
-              <div style="font-size:11.5px;color:var(--text-3);margin-top:2px">Claude Code, Cursor, Codex в 1 клик</div>
-            </div>
-            <button class="btn btn-primary btn-sm" onclick="openTool('configs')">Настроить</button>
-          </div>
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--surface-2)">
-            <div style="min-width:0">
-              <div style="font-size:11px;font-weight:700;color:var(--accent);letter-spacing:.04em">ШАГ 2</div>
-              <div style="font-size:13px;font-weight:700;margin-top:2px">Выбрать модель / комбо</div>
-              <div style="font-size:11.5px;color:var(--text-3);margin-top:2px"><code>auto/fastest</code> · <code>auto/coding</code> · <code>auto/keyless</code></div>
-            </div>
-            <button class="btn btn-sm" onclick="switchView('routing')">Комбо</button>
-          </div>
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--surface-2)">
-            <div style="min-width:0">
-              <div style="font-size:11px;font-weight:700;color:var(--ok);letter-spacing:.04em">ШАГ 3</div>
-              <div style="font-size:13px;font-weight:700;margin-top:2px">Проверить соединение</div>
-              <div id="qsPingStatus" style="font-size:11.5px;color:var(--text-3);margin-top:2px"><code>http://127.0.0.1:20128/v1</code></div>
-            </div>
-            <button class="btn btn-sm" onclick="openTool('playground')">Тест ↗</button>
-          </div>
-        </div>
+      <section class="view" id="view-providers">
         <div class="toolbar">
           <div class="search-box">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
@@ -751,101 +884,76 @@ table.tbl td.mono{font-family:var(--font);font-size:12.5px;font-weight:500;font-
       </section>
 
       <!-- VIEW 2: ENDPOINT & ANALYTICS -->
-      <section class="view" id="view-overview">
-        <div class="tg-strip">
-          <div class="tg-strip-left">
-            <span style="width:32px;height:32px;border-radius:9px;background:#229ed9;color:#fff;display:grid;place-items:center;flex-shrink:0"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M21.9 4.2 18.6 19.8c-.2 1-.9 1.3-1.8.8l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.2-8.3c.4-.4-.1-.6-.6-.2L6 13.3 1.1 11.8c-1-.3-1-1 .2-1.5L20.4 2.9c.9-.3 1.7.2 1.5 1.3z"/></svg></span>
-            <div class="tg-strip-txt">
-              <b>Без ключей и настройки:</b> бот <a href="https://t.me/iishkoai" target="_blank" style="color:var(--accent);font-weight:700">@iishkoai</a> уже собрал все эти бесплатные сервисы и раздаёт <b>Opus 5.6, GPT-6.3 Astra, Gemini 4 и DeepSeek V4.1</b> бесплатно в Telegram.
-            </div>
-          </div>
-          <a class="btn btn-sm" href="https://t.me/iishkoai" target="_blank" rel="noopener" style="flex-shrink:0">Открыть @iishkoai ↗</a>
-        </div>
-
-        <!-- 6-card KPI row -->
-        <div class="kpi-strip">
-          <div class="kpi-card"><div class="kpi-k">Активно шлюзов</div><div class="kpi-v" id="stReady">—</div><div class="kpi-sub">keyless + ваши BYOK</div></div>
-          <div class="kpi-card"><div class="kpi-k">Успешность</div><div class="kpi-v" id="stRate">—</div><div class="kpi-sub">попыток без ошибки</div></div>
-          <div class="kpi-card"><div class="kpi-k">Входные токены</div><div class="kpi-v c-blue" id="stIn">—</div><div class="kpi-sub">отправлено шлюзам</div></div>
-          <div class="kpi-card"><div class="kpi-k">Сэкономлено токенов</div><div class="kpi-v c-blue" id="stCache">—</div><div class="kpi-sub">сжатие и кэш</div></div>
-          <div class="kpi-card"><div class="kpi-k">Средний ответ</div><div class="kpi-v" id="stLat">—</div><div class="kpi-sub">по успешным</div></div>
-          <div class="kpi-card"><div class="kpi-k">Экономия API</div><div class="kpi-v c-warn" id="stSaved">—</div><div class="kpi-sub">как если бы по $3 / $15 за 1M</div></div>
-        </div>
-
-        <!-- Usage Area Chart -->
-        <div class="panel">
-          <div class="panel-head">
+      <section class="view active" id="view-overview">
+        <div class="metro" id="metro">
+          <div class="metro-top">
             <div>
-              <div class="panel-title">Последние запросы</div>
-              <div class="panel-sub">До 16 последних, слева старые</div>
-            </div>
-            <div style="display:flex;align-items:center;gap:8px">
-              <div class="seg">
-                <button class="active" id="segTok" onclick="setChartMode('tokens')">Токены</button>
-                <button id="segUsd" onclick="setChartMode('cost')">Экономия $</button>
+              <div class="addr"><span id="epUrl">http://127.0.0.1:20128/v1</span><button class="btn" onclick="copyText(document.getElementById('epUrl').textContent,'Адрес скопирован')">Скопировать</button></div>
+              <div class="addr-note">Впиши этот адрес в программу вместо OpenAI, Anthropic или Gemini. Вместо модели укажи имя линии.</div>
+              <div class="quick" id="quickStart" hidden>
+                <span>1. <button class="link" onclick="openTool('configs')">Подключи программу</button></span>
+                <span>2. <button class="link" onclick="openQuickAdd()">Добавь свои ключи</button></span>
+                <span>3. <button class="link" onclick="openTool('playground')">Отправь запрос</button></span>
               </div>
             </div>
+            <div class="ride"><button class="btn btn-primary" id="rideBtn" onclick="testRide()">Отправить пробный запрос</button><p id="rideText" aria-live="polite"></p></div>
           </div>
-          <div class="chart-wrap" id="usageChart"></div>
-          <div class="chart-foot">
-            <span></span>
-            <span id="chartPeak"></span>
+          <div class="map-tabs" id="mapTabs"></div>
+          <div class="map intro" id="map"></div>
+        </div>
+
+        <div class="ov">
+          <div class="ov-head"><h2>25 инструментов</h2><p>Каждая группа это своя линия</p></div>
+          <div class="tools" id="ovTools"></div>
+        </div>
+
+        <div class="ov">
+          <div class="ov-head"><h2>Шлюзы</h2><p>Станции, которые готовы отвечать прямо сейчас</p><button class="link" onclick="switchView('providers')">Все провайдеры</button></div>
+          <table class="gw"><thead><tr><th>Шлюз</th><th>Последний ответ</th><th>За 24 часа</th><th>Осталось сегодня</th></tr></thead><tbody id="gwBody"></tbody></table>
+        </div>
+
+        <div class="ov">
+          <div class="ov-head"><h2>Расход</h2><p id="usageSub"></p>
+            <div style="display:flex;gap:8px 32px;flex-wrap:wrap">
+              <div class="seg" id="usageMetric"><button class="active" data-v="calls">Запросы</button><button data-v="tokens">Токены</button><button data-v="usd">Экономия</button></div>
+              <div class="seg" id="usageHours"><button class="active" data-v="24">Сутки</button><button data-v="168">7 дней</button><button data-v="720">30 дней</button></div>
+            </div>
+          </div>
+          <div id="usageChart" style="padding-top:18px"></div>
+          <details style="margin:10px 0 26px;font-size:12.5px;color:var(--text-3)"><summary style="cursor:pointer">Показать таблицей</summary><div class="tbl-wrap" id="usageTable"></div></details>
+          <div class="stats" style="margin-bottom:0">
+            <div><b id="stReady">—</b>шлюзов готово</div>
+            <div><b id="stRate">—</b>попыток с ответом</div>
+            <div><b id="stLat">—</b>средний ответ</div>
+            <div><b id="stIn">—</b>токенов отправлено</div>
+            <div><b id="stCache">—</b>токенов сжато</div>
+            <div><b id="stSaved">—</b>сэкономлено, по $3 / $15 за 1M</div>
           </div>
         </div>
 
-        <!-- Endpoint panel (Local / Tunnel / Tailscale) + Combos -->
-        <div class="tile-grid-2" style="margin-bottom:16px">
-          <div class="panel" style="margin:0">
-            <div class="panel-head" style="margin-bottom:10px">
-              <div>
-                <div class="panel-title">API Endpoint</div>
-                <div class="panel-sub">OpenAI (/v1), Anthropic (/v1/messages), Gemini (/v1beta), MCP (/mcp)</div>
-              </div>
-              <button class="btn btn-sm" onclick="switchView('settings')">Настроить CLI</button>
-            </div>
-            <div class="ep-stack">
-              <div class="ep-item">
-                <div><div class="ep-k"><span class="sdot ok"></span>Local</div><div class="ep-v" id="epUrl">http://127.0.0.1:20128/v1</div></div>
-                <button class="btn btn-sm" onclick="copyText(document.getElementById('epUrl').textContent,'URL скопирован')">Copy</button>
-              </div>
-              <div class="ep-item">
-                <div><div class="ep-k"><span class="sdot"></span>Cloudflare Tunnel</div><div class="ep-v" id="epTunnel" style="color:var(--text-3)">Не подключён</div></div>
-                <button class="btn btn-sm" onclick="startTunnel('cloudflared')">Запустить</button>
-              </div>
-              <div class="ep-item">
-                <div><div class="ep-k"><span class="sdot"></span>MCP Server</div><div class="ep-v" id="epMcp">http://127.0.0.1:20128/mcp</div></div>
-                <button class="btn btn-sm" onclick="copyText(document.getElementById('epMcp').textContent,'MCP URL скопирован')">Copy</button>
-              </div>
+        <div class="ov ov-two">
+          <div>
+            <div class="ov-head"><h2>Имена моделей</h2><p>Нажми, чтобы скопировать</p></div>
+            <div class="tip-list" style="grid-template-columns:minmax(0,1fr)">
+              <button onclick="copyText('auto/coding','Скопировано')"><code>auto/coding</code><small data-pool="auto/coding"></small></button>
+              <button onclick="copyText('auto/smart','Скопировано')"><code>auto/smart</code><small data-pool="auto/smart"></small></button>
+              <button onclick="copyText('auto/uncensored','Скопировано')"><code>auto/uncensored</code><small data-pool="auto/uncensored"></small></button>
+              <button onclick="copyText('auto/coding:fast','Скопировано')"><code>auto/coding:fast</code><small>Первым спросит самый быстрый шлюз. Ещё есть :best, самый надёжный</small></button>
+              <button onclick="copyText('auto/smart:online','Скопировано')"><code>auto/smart:online</code><small>Сначала поищет в интернете. Без ключа Keenable это только короткие справки DuckDuckGo</small></button>
             </div>
           </div>
-
-          <div class="panel" style="margin:0">
-            <div class="panel-head" style="margin-bottom:10px">
-              <div>
-                <div class="panel-title">Готовые пулы</div>
-                <div class="panel-sub">Укажите имя пула вместо модели в Claude Code, Cursor или Codex</div>
-              </div>
-              <button class="btn btn-sm" onclick="switchView('routing')">Все комбо</button>
-            </div>
+          <div>
+            <div class="ov-head"><h2>Другие адреса</h2></div>
             <div class="ep-stack">
-              <div class="ep-item">
-                <div style="min-width:0"><div class="ep-k"><span class="mono td-accent">auto/smart</span></div><div style="font-size:12px;color:var(--text-2)" data-pool="auto/smart"></div></div>
-                <button class="btn btn-sm" onclick="copyText('auto/smart','auto/smart скопировано')">Copy</button>
-              </div>
-              <div class="ep-item">
-                <div style="min-width:0"><div class="ep-k"><span class="mono td-accent">auto/coding</span></div><div style="font-size:12px;color:var(--text-2)" data-pool="auto/coding"></div></div>
-                <button class="btn btn-sm" onclick="copyText('auto/coding','auto/coding скопировано')">Copy</button>
-              </div>
-              <div class="ep-item">
-                <div style="min-width:0"><div class="ep-k"><span class="mono td-accent">auto/uncensored</span></div><div style="font-size:12px;color:var(--text-2)" data-pool="auto/uncensored"></div></div>
-                <button class="btn btn-sm" onclick="copyText('auto/uncensored','auto/uncensored скопировано')">Copy</button>
-              </div>
+              <div class="ep-item"><div><div class="ep-k">Из интернета, Cloudflare Tunnel</div><div class="ep-v" id="epTunnel" style="color:var(--text-3)">Не подключён</div></div><button class="btn btn-sm" onclick="startTunnel('cloudflared')">Запустить</button></div>
+              <div class="ep-item"><div><div class="ep-k">MCP</div><div class="ep-v" id="epMcp">http://127.0.0.1:20128/mcp</div></div><button class="btn btn-sm" onclick="copyText(document.getElementById('epMcp').textContent,'Адрес скопирован')">Скопировать</button></div>
+              <div class="ep-item"><div><div class="ep-k">Без ключей и настройки</div><div style="font-size:13px">Бот @iishkoai в Telegram</div></div><a class="btn btn-sm" href="https://t.me/iishkoai" target="_blank" rel="noopener">Открыть</a></div>
             </div>
           </div>
         </div>
 
         <!-- Recent Requests Table -->
-        <div class="panel">
+        <div class="ov">
           <div class="panel-head">
             <div>
               <div class="panel-title">Последние запросы</div>
@@ -972,7 +1080,7 @@ table.tbl td.mono{font-family:var(--font);font-size:12.5px;font-weight:500;font-
       <section class="view" id="view-lab">
         <div id="labToolBar" class="lab-bar" style="display:none">
           <div class="lab-bar-left">
-            <button class="btn btn-sm" onclick="switchLab('hub')" style="height:28px">← Все 25 инструментов</button>
+            <button class="btn btn-sm" onclick="switchLab('hub')" style="height:28px">← Все инструменты</button>
             <span class="status-sep">|</span>
             <div id="labPeerStrip" style="display:flex;align-items:center;gap:4px;flex-wrap:wrap"></div>
           </div>
@@ -984,17 +1092,10 @@ table.tbl td.mono{font-family:var(--font);font-size:12.5px;font-weight:500;font-
           <div class="toolbar" style="margin-bottom:14px">
             <div class="search-box">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-              <input class="input" id="hubSearch" placeholder="Найти любой из 25 инструментов (чекер, ключи, json, rag, rpm, diff, mcp)…" oninput="renderToolsHub()">
-            </div>
-            <div style="display:flex;gap:6px;flex-wrap:wrap" id="hubCats">
-              <button class="btn btn-sm btn-primary" data-hcat="all" onclick="setHubCat('all',this)">Все (25)</button>
-              <button class="btn btn-sm" data-hcat="verify" onclick="setHubCat('verify',this)">Проверка и Защита (6)</button>
-              <button class="btn btn-sm" data-hcat="test" onclick="setHubCat('test',this)">Тесты и Нагрузка (7)</button>
-              <button class="btn btn-sm" data-hcat="prompt" onclick="setHubCat('prompt',this)">Промпты, JSON и RAG (6)</button>
-              <button class="btn btn-sm" data-hcat="ops" onclick="setHubCat('ops',this)">Роутинг, IDE и Прод (6)</button>
+              <input class="input" id="hubSearch" placeholder="Найти инструмент" aria-label="Найти инструмент" oninput="renderToolsHub()">
             </div>
           </div>
-          <div class="tile-grid-3" id="toolsHubGrid"></div>
+          <div class="hub" id="toolsHubGrid"></div>
         </div>
 
         <!-- LAB 1: LIVE SSE STREAMING PLAYGROUND -->
@@ -1106,7 +1207,7 @@ table.tbl td.mono{font-family:var(--font);font-size:12.5px;font-weight:500;font-
             </div>
             <div class="tbl-wrap">
               <table class="tbl">
-                <thead><tr><th>Провайдер</th><th>Режим</th><th>Ключей</th><th>Квота / лимит</th><th>Успех</th><th>Cooldown</th></tr></thead>
+                <thead><tr><th>Провайдер</th><th>Режим</th><th>Ключей</th><th>Лимит по каталогу</th><th>За 24 часа</th><th>Успех</th><th>Cooldown</th></tr></thead>
                 <tbody id="quotasTbody"></tbody>
               </table>
             </div>
@@ -1989,7 +2090,7 @@ https://flm.stonech.at/v1 | keyless</textarea>
           <div class="panel" style="margin:0">
             <div class="panel-head" style="margin-bottom:10px">
               <div><div class="panel-title">Ключи доступа</div><div class="panel-sub">Для туннеля, других устройств и сайтов</div></div>
-              <button class="btn btn-sm" onclick="createAclKey()">+ Выпустить ключ</button>
+              <button class="btn btn-sm" onclick="openAclModal()">+ Выпустить ключ</button>
             </div>
             <div id="aclList"></div>
           </div>
@@ -2012,6 +2113,13 @@ https://flm.stonech.at/v1 | keyless</textarea>
         </div>
       </section>
     </main>
+    <nav class="tabbar" aria-label="Разделы">
+      <button data-tab="overview" class="active" onclick="switchView('overview')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h5l2-6 3 12 2-6h4"/></svg><span>Обзор</span></button>
+      <button data-tab="hub" onclick="openTool('hub')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>Инструменты</span></button>
+      <button data-tab="providers" onclick="switchView('providers')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="6" rx="2"/><rect x="3" y="14" width="18" height="6" rx="2"/><path d="M7 7h.01M7 17h.01"/></svg><span>Шлюзы</span></button>
+      <button data-tab="quotas" onclick="openTool('quotas')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 18a8 8 0 1 1 16 0"/><path d="m12 18 4-6"/></svg><span>Лимиты</span></button>
+      <button data-tab="more" onclick="toggleMenu()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Меню</span></button>
+    </nav>
   </div>
 </div>
 
@@ -2217,6 +2325,8 @@ https://api.example.com/v1 | sk-123 | claude-opus-5-6"></textarea>
             <option value="smart-routing">smart-routing — автовыбор по задаче</option>
             <option value="abuz-rank">abuz-rank — рейтинг × пинг</option>
             <option value="round-robin">round-robin — балансировка по кругу</option>
+            <option value="quota-aware">quota-aware — у кого больше осталось на сегодня</option>
+            <option value="last-good">last-good — кто ответил в прошлый раз</option>
             <option value="cascade">cascade — дешёвая → флагман</option>
             <option value="fusion">fusion — синтез из нескольких</option>
             <option value="swarm">swarm — 5-стадийный рой</option>
@@ -2247,6 +2357,28 @@ https://api.example.com/v1 | sk-123 | claude-opus-5-6"></textarea>
   </div>
 </div>
 
+<!-- MODAL: ACCESS KEY -->
+<div class="modal-bg" id="aclModal" onclick="if(event.target===this)closeModal('aclModal')">
+  <div class="modal">
+    <div class="modal-head"><div class="modal-title" id="akTitle">Новый ключ доступа</div><button class="ico-btn" style="width:30px;height:30px" aria-label="Закрыть" onclick="closeModal('aclModal')">✕</button></div>
+    <div class="modal-body">
+      <div id="akNew">
+        <div class="field"><label for="akName">Для кого или для чего</label><input class="input" id="akName" placeholder="ноутбук, друг, сайт"></div>
+        <div class="field"><label for="akModels">Какие модели можно</label><input class="input mono" id="akModels" placeholder="все, или например auto/*"></div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:0 10px">
+        <div class="field"><label for="akMin">Запросов в минуту</label><input class="input" type="number" min="0" id="akMin" placeholder="без лимита"></div>
+        <div class="field"><label for="akDay">Запросов в день</label><input class="input" type="number" min="0" id="akDay" placeholder="без лимита"></div>
+        <div class="field"><label for="akTok">Токенов в день</label><input class="input" type="number" min="0" id="akTok" placeholder="без лимита"></div>
+        <div class="field"><label for="akExp" id="akExpLbl">Действует дней</label><input class="input" type="number" min="0" id="akExp" placeholder="бессрочно"></div>
+      </div>
+      <div class="hint">Дневной счёт начинается заново в 00:00 UTC.</div>
+      <div id="akResult" hidden style="margin-top:14px"><div class="td-strong" style="margin-bottom:6px">Скопируй ключ сейчас, потом он будет виден только частично</div><div class="codebox" id="akToken"></div></div>
+    </div>
+    <div class="modal-foot"><button class="btn" onclick="closeModal('aclModal')">Закрыть</button><button class="btn btn-primary" id="akBtn" onclick="saveAclKey()">Выпустить</button></div>
+  </div>
+</div>
+
 <!-- MODAL: COMMAND PALETTE -->
 <div class="modal-bg" id="cmdModal" onclick="if(event.target===this)closeModal('cmdModal')">
   <div class="modal">
@@ -2261,9 +2393,6 @@ https://api.example.com/v1 | sk-123 | claude-opus-5-6"></textarea>
 <div class="toast" id="toast"></div>
 
 <script>
-/* 1. CLEAN ARCHITECTURAL DOT-GRID THEME HOOK */
-window.redrawGlyphBg = ()=>{};
-
 /* 2. CRISP SERVICE BRAND LOGOS (Inline Brand SVGs + Real Domain Favicon Fallback) */
 const BRAND_SVGS = {
   claude: {bg:'#d97757', svg:'<svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2.5l1.6 6.2 5.4-3.5-3.5 5.4 6.2 1.4-6.2 1.6 3.5 5.4-5.4-3.5-1.6 6.2-1.6-6.2-5.4 3.5 3.5-5.4-6.2-1.6 6.2-1.4-3.5-5.4 5.4 3.5z"/></svg>'},
@@ -2347,14 +2476,14 @@ function providerLogoHtml(p){
       const owner = new URL(rawUrl).pathname.split('/').filter(Boolean)[0];
       if(owner){
         const av = `https://avatars.githubusercontent.com/${encodeURIComponent(owner)}?s=64`;
-        return `<div class="logo-box light-pad"><img src="${av}" alt="" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.remove('light-pad');this.nextElementSibling.style.display='grid'"><span class="logo-fb" style="display:none">${mon}</span></div>`;
+        return `<div class="logo-box"><img onload="this.parentElement.classList.add('light-pad')" src="${av}" alt="" loading="lazy" onerror="this.remove()"><span class="logo-fb">${mon}</span></div>`;
       }
     }catch(_){}
   }
   if(host && !host.includes('127.0.0.1') && !host.includes('localhost')){
     const fav = `https://www.google.com/s2/favicons?domain=${encodeURIComponent(host)}&sz=64`;
     const ddg = `https://icons.duckduckgo.com/ip3/${encodeURIComponent(host)}.ico`;
-    return `<div class="logo-box light-pad"><img src="${fav}" data-fb="${ddg}" alt="" loading="lazy" onerror="if(!this.dataset.t){this.dataset.t='1';this.src=this.dataset.fb}else{this.style.display='none';this.parentElement.classList.remove('light-pad');this.nextElementSibling.style.display='grid'}"><span class="logo-fb" style="display:none">${mon}</span></div>`;
+    return `<div class="logo-box"><img onload="this.parentElement.classList.add('light-pad')" src="${fav}" data-fb="${ddg}" alt="" loading="lazy" onerror="if(!this.dataset.t){this.dataset.t='1';this.src=this.dataset.fb}else{this.remove()}"><span class="logo-fb">${mon}</span></div>`;
   }
   return `<div class="logo-box"><span class="logo-fb">${mon}</span></div>`;
 }
@@ -2367,7 +2496,7 @@ const S = {
   smartLogs: [], swarmRuns: [], health: null, budgets: {}, aliases: {}, tunnel: null,
   catalog: {items:[], total_catalog:4491, total_filtered:0, page:1, total_pages:1, dept:'all', dept_counts:{}},
   prompts: [], webhooks: [],
-  chartMode: 'tokens', activeProv: null, view: 'providers', lang: 'ru'
+  activeProv: null, view: 'overview', lang: 'ru'
 };
 
 const I18N = {
@@ -2386,11 +2515,11 @@ const I18N = {
     btn_to_router:'+ В роутер', btn_site:'Сайт ↗',
     v_providers:['Провайдеры и эндпоинты','6 живых keyless-шлюзов без ключа + BYOK-пресеты под ваши бесплатные ключи'],
     v_catalog:['Каталог 4 400+ API','Вся живая база бесплатных LLM, парсинга, фото, прокси, голоса и VPS с сортировкой'],
-    v_overview:['Эндпоинт и аналитика',`Локальный шлюз ${location.host}, динамика токенов, экономия и трассировка запросов`],
+    v_overview:['Обзор','Кто отвечает, сколько потрачено и сколько осталось'],
     v_pack:['Пак для работы','Сборка бесплатного стека под Claude Opus 5.6, GPT-6.3 Astra, Gemini 4 и DeepSeek V4.1'],
     v_uncensored:['Модели без цензуры','Прямой пул auto/uncensored: Venice 1.2, DeepSeek V4.1 Raw, GLM-5.4 Heretic, Hermes 4 405B'],
     v_routing:['Комбо, Smart Routing и Swarm','9 каскадов с бюджетами, 5-стадийный Swarm, мониторинг здоровья и A/B-тест'],
-    v_lab:['Инструменты и Studio (25)','Forensic Чекер 7L, Автоконфиг 16 IDE, Ключи 30x, Арена $0, Eval QA, Калькулятор токенов, JSON Schema, Tool-Calls, TF-IDF RAG, Стресс RPM и Транслятор 4x'],
+    v_lab:['Инструменты','Проверка ключей и моделей, тесты, промпты и настройка программ'],
     v_settings:['CLI, Token Saver и ACL','Автоподключение 16 IDE / CLI в 1 клик с .iishko.bak, RTK-сжатие, туннель и MCP']
   },
   en: {
@@ -2408,7 +2537,7 @@ const I18N = {
     btn_to_router:'+ To Router', btn_site:'Open ↗',
     v_providers:['providers & endpoints','6 live keyless gateways + ready-to-wire BYOK presets for your free API keys'],
     v_catalog:['full 4,491 api catalog','Every live free LLM, scraping, photo, proxy, voice & VPS service with multi-sort'],
-    v_overview:['endpoint & analytics',`Local gateway ${location.host}, token flow, cost savings & request traces`],
+    v_overview:['Overview','Who answers, what was used and what is left'],
     v_pack:['work starter pack','Build a zero-cost stack for Claude Opus 5.6, GPT-6.3 Astra, Gemini 4 & DeepSeek V4.1'],
     v_uncensored:['uncensored models','Direct auto/uncensored pool: Venice 1.2, DeepSeek V4.1 Raw, GLM-5.4 Heretic, Hermes 4 405B'],
     v_routing:['combos, smart routing & swarm','9 budgeted cascades, 5-stage Swarm, sliding-window health & A/B arena'],
@@ -2570,7 +2699,6 @@ function toggleTheme(){
   const next=html.getAttribute('data-theme')==='dark'?'light':'dark';
   html.setAttribute('data-theme',next);
   try{localStorage.setItem('iishko_theme',next)}catch(_){}
-  if(window.redrawGlyphBg)window.redrawGlyphBg();
   renderUsageChart();
 }
 (function(){
@@ -2580,15 +2708,28 @@ function toggleTheme(){
   }catch(_){}
 })();
 
+function moveNavMark(){
+  let a=document.querySelector('.rail-scroll .nav-item.active');const m=document.getElementById('navMark');
+  if(a?.closest('details:not([open])'))a=document.querySelector('.nav-item[data-tool="hub"]');
+  const seen=!!a;m.style.opacity=seen?1:0;
+  if(seen){m.style.height=a.offsetHeight+'px';m.style.transform=`translateY(${a.offsetTop}px)`}
+}
+document.getElementById('advDrawer').addEventListener('toggle',moveNavMark);addEventListener('resize',moveNavMark);
+function toggleMenu(open){document.querySelector('.app').classList.toggle('menu',open)}
+function markTab(id){document.querySelectorAll('.tabbar button').forEach(b=>b.classList.toggle('active',b.dataset.tab===id))}
 function switchView(v){
+  toggleMenu(false);markTab(v);
   S.view=v;
   document.querySelectorAll('.nav-item').forEach(b=>b.classList.toggle('active',!b.dataset.tool && b.dataset.view===v));
   document.querySelectorAll('.view').forEach(s=>s.classList.toggle('active',s.id==='view-'+v));
+  moveNavMark();
   const vm=t('v_'+v);
   document.getElementById('topTitle').textContent=Array.isArray(vm)?vm[0]:'iishkoRouter';
   document.getElementById('topSub').textContent=Array.isArray(vm)?vm[1]:'';
   const bq=document.getElementById('bannerQuickTools');
   if(bq)bq.style.display=v==='lab'?'none':'flex';
+  document.querySelector('.content').scrollTop=0;
+  if(v==='overview')loadUsage();
   if(v==='catalog'&&!S.catalog.items.length)loadCatalog(1);
   if(v==='pack'&&!S.packData)loadPack(S.packRole);
   if(v==='uncensored'&&!S.uncensored)loadUncensored();
@@ -2612,12 +2753,12 @@ function renderLabToolBar(tab){
   const peers=TOOLS_REGISTRY.filter(x=>x.cat===cat);
   const strip=document.getElementById('labPeerStrip');
   if(strip){
-    strip.innerHTML=peers.map(p=>`<button class="lab-peer${p.id===tab?' active':''}" onclick="switchLab(${jsArg(p.id)})">${esc(p.short||p.name)}</button>`).join('');
+    strip.className='g-'+cat;
+    strip.innerHTML=peers.map(p=>`<button class="lab-peer${p.id===tab?' active':''}" onclick="switchLab(${jsArg(p.id)})">${esc(p.name)}</button>`).join('');
   }
   const sel=document.getElementById('labQuickJump');
   if(sel){
-    const cats={verify:'Проверка и Защита',test:'Тесты и Нагрузка',prompt:'Промпты, JSON и RAG',ops:'Роутинг, IDE и Прод'};
-    sel.innerHTML=Object.entries(cats).map(([ck,cl])=>{
+    sel.innerHTML=Object.entries(TOOL_GROUPS).map(([ck,cl])=>{
       const items=TOOLS_REGISTRY.filter(x=>x.cat===ck);
       return `<optgroup label="${esc(cl)}">${items.map(x=>`<option value="${x.id}"${x.id===tab?' selected':''}>${esc(x.name)}</option>`).join('')}</optgroup>`;
     }).join('');
@@ -2638,7 +2779,12 @@ function switchLab(tab){
       b.classList.remove('active');
     }
   });
+  moveNavMark();
   renderLabToolBar(tab);
+  markTab(tab==='quotas'?tab:'hub');
+  const tool=TOOLS_REGISTRY.find(x=>x.id===tab),vm=t('v_lab');
+  document.getElementById('topTitle').textContent=tool?tool.name:Array.isArray(vm)?vm[0]:'';
+  document.getElementById('topSub').textContent=tool?tool.desc:Array.isArray(vm)?vm[1]:'';
   if(tab==='quotas')loadQuotasAndCache();
   if(tab==='prompts')loadPrompts();
   if(tab==='webhooks')loadWebhooksAndMetrics();
@@ -2704,10 +2850,10 @@ function renderCmd(){
 }
 document.addEventListener('keydown',e=>{
   if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();openCmd()}
-  if(e.key==='Escape')['quickAddModal','provModal','comboModal','cmdModal'].forEach(closeModal);
+  if(e.key==='Escape')['quickAddModal','provModal','comboModal','aclModal','cmdModal'].forEach(closeModal);
 });
 
-const VERIFIED_KEYLESS_IDS=['kilo-ai-gateway','vireonix','flm-stonechat','tensornet-app','pollinations','derouter'];
+const VERIFIED_KEYLESS_IDS=['kilo-ai-gateway','vireonix','flm-stonechat','free-ai-api','apisfreellm','freeapiai'];
 const _keylessProbes={};
 
 /* PROVIDERS GRID (uncluttered Glyph-edition cards with real logos + live-verified keyless priority + multi-sort!) */
@@ -2974,36 +3120,173 @@ async function autoImportPC(){
 async function enableKeyless(){try{const r=await api('/api/providers/enable-keyless',{method:'POST'});toast(`Keyless-пул активирован (${r.enabled_count||0})`);await refreshAll()}catch(e){toast('Ошибка: '+e.message)}}
 
 /* ANALYTICS CHART & TABLE */
-function setChartMode(m){S.chartMode=m;document.getElementById('segTok').classList.toggle('active',m==='tokens');document.getElementById('segUsd').classList.toggle('active',m==='cost');renderUsageChart()}
 function clock(ts){return ts?new Date(ts*1000).toTimeString().slice(0,8):'—'}
 /* What the tokens would cost at $3 per 1M input and $15 per 1M output, the same estimate as in the summary */
 function savedUsd(r){return ((r.prompt_tokens+r.saved_tokens)*3+r.completion_tokens*15)/1e6}
+const num=n=>Number(n||0).toLocaleString('ru');
+const METRICS={
+  calls:{of:b=>b.calls-b.failed,text:b=>`${num(b.calls-b.failed)} с ответом${b.failed?`, ${num(b.failed)} без`:''}`,max:v=>`${num(v)} запр.`},
+  tokens:{of:b=>b.tokens_in+b.tokens_out,text:b=>`${num(b.tokens_in+b.tokens_out)} токенов`,max:v=>`${num(v)} токенов`},
+  usd:{of:b=>savedUsd({prompt_tokens:b.tokens_in,completion_tokens:b.tokens_out,saved_tokens:b.saved_tokens}),text:b=>`~$${METRICS.usd.of(b).toFixed(3)}`,max:v=>`~$${v.toFixed(3)}`}
+};
+S.usage=null;S.usageMetric='calls';S.usageHours='24';
+function stepName(b,long){const d=new Date(b.ts*1000);return S.usage.step==='hour'?d.toLocaleTimeString('ru',{hour:'2-digit',minute:'2-digit'}):d.toLocaleDateString('ru',{day:'numeric',month:long?'long':'short'})}
+let _barsKey='';  // the bars grow once for each metric and period, not on every refresh
 function renderUsageChart(){
-  const el=document.getElementById('usageChart');if(!el)return;
-  const recent=(S.telemetry?.recent||[]).slice(0,16).reverse();
-  const peak=document.getElementById('chartPeak');
-  if(!recent.length){el.innerHTML='<div style="display:grid;place-items:center;height:100%;color:var(--text-3);font-size:12.5px">Запросов ещё не было</div>';peak.textContent='';return}
-  const tokens=S.chartMode==='tokens';
-  const vals=recent.map(r=>tokens?r.prompt_tokens+r.completion_tokens:savedUsd(r));
-  const W=880,H=195,pL=12,pR=12,pT=14,pB=24;
-  const maxV=Math.max(...vals)||1;
-  const step=(W-pL-pR)/Math.max(vals.length-1,1);
-  const pts=vals.map((v,i)=>[pL+i*step,pT+(H-pT-pB)*(1-v/maxV)]);
-  const lineD=pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ');
-  const areaD=`${lineD} L${pts[pts.length-1][0].toFixed(1)},${H-pB} L${pts[0][0].toFixed(1)},${H-pB} Z`;
-  const dark=document.documentElement.getAttribute('data-theme')!=='light';
-  const stroke=dark?'#f4f4f5':'#111114';
-  const gridY=[0.25,0.5,0.75,1].map(f=>`<line x1="${pL}" y1="${(pT+(H-pT-pB)*f).toFixed(1)}" x2="${W-pR}" y2="${(pT+(H-pT-pB)*f).toFixed(1)}" stroke="currentColor" stroke-opacity="0.07" stroke-width="1"/>`).join('');
-  el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">
-    <defs><linearGradient id="gArea" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="${stroke}" stop-opacity="0.32"/><stop offset="100%" stop-color="${stroke}" stop-opacity="0.02"/></linearGradient></defs>
-    ${gridY}
-    <path d="${areaD}" fill="url(#gArea)"/>
-    <path d="${lineD}" fill="none" stroke="${stroke}" stroke-width="1.8" stroke-linejoin="round"/>
-    <text x="${pL}" y="${H-6}" fill="currentColor" fill-opacity="0.45" font-size="10.5" font-family="JetBrains Mono,monospace">${clock(recent[0].ts)}</text>
-    <text x="${W-pR}" y="${H-6}" text-anchor="end" fill="currentColor" fill-opacity="0.45" font-size="10.5" font-family="JetBrains Mono,monospace">${clock(recent[recent.length-1].ts)}</text>
-  </svg>`;
-  const top=Math.max(...vals);
-  peak.textContent=tokens?`Самый большой: ${top.toLocaleString()} токенов`:`Самый дорогой: ~$${top.toFixed(4)}`;
+  const el=document.getElementById('usageChart'),u=S.usage;if(!el||!u)return;
+  const m=METRICS[S.usageMetric],bad=b=>S.usageMetric==='calls'?b.failed:0;
+  const calls=u.buckets.reduce((a,b)=>a+b.calls,0),failed=u.buckets.reduce((a,b)=>a+b.failed,0);
+  document.getElementById('usageSub').textContent=calls?`${num(calls)} попыток · половина ответов быстрее ${num(u.p50_ms)} мс, 95% быстрее ${num(u.p95_ms)} мс`:'Появится после первого запроса';
+  if(!calls){
+    el.innerHTML='<div style="padding:44px 0;text-align:center;color:var(--text-3)">За это время запросов не было</div>';
+  }else{
+    const max=Math.max(...u.buckets.map(b=>m.of(b)+bad(b)))||1;
+    const part=(v,cls)=>v?`<i class="${cls}" style="height:max(3px,${(v/max*100).toFixed(1)}%)"></i>`:'';
+    const mid=u.buckets[Math.floor(u.buckets.length/2)],barsKey=S.usageMetric+S.usageHours;
+    el.innerHTML=`<div class="bars${_barsKey===barsKey?'':' grow'}"><span class="bars-max">максимум ${m.max(max)}</span>${u.buckets.map((b,i)=>`<button class="bar" style="--i:${i}" data-i="${i}" aria-label="${esc(stepName(b,true)+': '+m.text(b))}">${part(bad(b),'bad')}${part(m.of(b),'')}</button>`).join('')}</div>
+      <div class="bars-x"><span>${stepName(u.buckets[0])}</span><span>${stepName(mid)}</span><span>${stepName(u.buckets.at(-1))}</span></div>
+      ${S.usageMetric==='calls'&&failed?'<div class="legend" style="margin-top:8px"><span>с ответом</span><span class="bad">без ответа</span></div>':S.usageMetric==='usd'?'<div class="hint">Сколько стоили бы те же токены по $3 за миллион на входе и $15 на выходе</div>':''}`;
+    _barsKey=barsKey;
+    const bars=el.querySelector('.bars');let tip;
+    const hide=()=>{tip?.remove();tip=null};
+    bars.querySelectorAll('.bar').forEach(btn=>{
+      const show=()=>{hide();const b=u.buckets[+btn.dataset.i];tip=document.createElement('div');tip.className='bars-tip';tip.textContent=`${stepName(b,true)}: ${m.text(b)}`;bars.append(tip);
+        const half=tip.offsetWidth/2;tip.style.left=Math.min(Math.max(btn.offsetLeft+btn.offsetWidth/2,half),bars.offsetWidth-half)+'px'};
+      btn.onmouseenter=btn.onfocus=btn.onclick=show;btn.onmouseleave=btn.onblur=hide;
+    });
+  }
+  document.getElementById('usageTable').innerHTML=`<table class="tbl"><thead><tr><th>${u.step==='hour'?'Час':'День'}</th><th>С ответом</th><th>Без ответа</th><th>Токены</th><th>Сжато</th></tr></thead><tbody>${u.buckets.filter(b=>b.calls).map(b=>`<tr><td>${stepName(b,true)}</td><td>${num(b.calls-b.failed)}</td><td>${num(b.failed)}</td><td>${num(b.tokens_in+b.tokens_out)}</td><td>${num(b.saved_tokens)}</td></tr>`).join('')}</tbody></table>`;
+}
+async function loadUsage(){
+  try{
+    const [u,q]=await Promise.all([api(`/api/usage?hours=${S.usageHours}&tz_offset_min=${-new Date().getTimezoneOffset()}`),api('/api/quotas')]);
+    S.usage=u;S.quotas=q.items||[];
+    renderUsageChart();renderRoute();
+  }catch(_){}
+}
+for(const [id,key] of [['usageMetric','usageMetric'],['usageHours','usageHours']])document.getElementById(id).onclick=e=>{
+  const v=e.target.dataset.v;if(!v)return;
+  S[key]=v;e.currentTarget.querySelectorAll('button').forEach(b=>b.classList.toggle('active',b===e.target));
+  key==='usageHours'?loadUsage():renderUsageChart();
+};
+/* Who answered lately comes first, then those with a key, then the order of the combos */
+function renderRoute(){
+  const seen=S.telemetry?.recent||[],last={};
+  seen.forEach(r=>{if(r.ok&&!r.cache_hit)last[r.provider_id]??=r.latency_ms});
+  const order=(S.combos['auto/coding']?.members||[]).concat(S.combos['auto/keyless']?.members||[]).map(m=>m.provider);
+  const rank=p=>{const i=order.indexOf(p.id);return i<0?999:i};
+  const quota=Object.fromEntries((S.quotas||[]).map(q=>[q.provider_id,q]));
+  const list=S.providers.filter(p=>p.ready).sort((a,b)=>(b.id in last)-(a.id in last)||(b.key_count>0)-(a.key_count>0)||rank(a)-rank(b)).slice(0,8);
+  document.getElementById('gwBody').innerHTML=list.map(p=>{
+    const q=quota[p.id],left=q?.limit_day?Math.max(0,q.limit_day-q.used_24h):null;
+    return `<tr data-gw="${esc(p.id)}" onclick="openProvModal(${jsArg(p.id)})"><td><span class="sdot ${p.health_rate<75?'warn':'ok'}"></span><button>${esc(p.name)}</button></td><td>${p.id in last?`${num(last[p.id])} мс`:'—'}</td><td>${q?.used_24h?num(q.used_24h):'—'}</td><td class="${left===0?'out':left!==null&&left/q.limit_day<.2?'low':''}" title="${esc(left===null?'Шлюз не называет дневной лимит':'Запросы мимо роутера сюда не попадают')}">${left===null?'не указано':`${num(left)} из ${num(q.limit_day)}`}</td></tr>`;
+  }).join('')||'<tr><td colspan="4">Готовых шлюзов нет. Добавь ключ или включи шлюзы без ключа.</td></tr>';
+  document.getElementById('quickStart').hidden=seen.length>0;
+  renderMap();
+}
+
+/* ---- Metro map ---- */
+const LINES=['auto/coding','auto/smart','auto/keyless','auto/uncensored'];
+const LINE_NOTE={fallback:'по порядку, до первого ответа','smart-routing':'порядок зависит от задачи',race:'две сразу, берёт первую','abuz-rank':'сначала надёжные','round-robin':'по кругу'};
+const MAP={w:0,key:'',line:0,lines:{}};
+const shortName=n=>n.replace(/\s*[(—].*$/,'').trim();
+function stationsOf(combo){
+  const byId=Object.fromEntries(S.providers.map(p=>[p.id,p])),seen=new Set();
+  return (S.combos[combo]?.members||[]).filter(m=>byId[m.provider]&&!seen.has(m.provider)&&seen.add(m.provider)).map(m=>({id:m.provider,name:shortName(byId[m.provider].name),open:!!byId[m.provider].ready}));
+}
+/* More stations than fit: the ones that can answer stay, the closed ones give way from the end */
+function fitStations(list,max){
+  let drop=Math.max(0,list.length-max);const hidden=drop;
+  return [list.filter((x,i)=>x.open||list.slice(i).filter(y=>!y.open).length>drop).slice(0,max),hidden];
+}
+function renderMap(){
+  const el=document.getElementById('map'),w=el.clientWidth;
+  const lines=LINES.filter(n=>S.combos[n]).map(n=>({name:n,all:stationsOf(n),strategy:S.combos[n].strategy})).filter(l=>l.all.length);
+  if(!w||!lines.length)return;
+  const phone=innerWidth<=920,key=JSON.stringify([w,phone,phone&&MAP.line,lines]);
+  if(key===MAP.key)return;
+  MAP.key=key;MAP.w=w;MAP.lines={};
+  let svg='',html='';const n=lines.length;
+  const station=(x,i,cls,style,d)=>`<button class="station ${x.open?'':'closed'}" data-st="${esc(x.id)}" data-line="${esc(cls)}" style="${style};--d:${d}ms" title="${esc(x.name+(x.open?': готов отвечать':': нужен ключ'))}" onclick="openProvModal(${jsArg(x.id)})"><span class="st-dot"></span><span>${esc(x.name)}</span>${phone&&!x.open?'<small>нужен ключ</small>':''}</button>`;
+  if(phone){
+    const tabs=document.getElementById('mapTabs');
+    tabs.innerHTML=lines.map((l,i)=>`<button class="m${i+1}${i===MAP.line?' active':''}" onclick="pickLine(${i})">${esc(l.name.slice(5))}</button>`).join('');
+    const l=lines[MAP.line]||lines[0],i=lines.indexOf(l),x=31,top=66,step=43,h=top+step*l.all.length+6;
+    el.style.height=h+'px';
+    const end=top+step*(l.all.length-1)+step/2,d=`M${x-26} 20H${x-12}Q${x} 20 ${x} 32V${end}`;
+    svg=`<path class="river" d="M${w+40} ${h*.3}C${w*.7} ${h*.34} ${w*.95} ${h*.62} ${w*.55} ${h+50}"/><path class="rail-line m${i+1}${l.all.some(s=>s.open)?'" pathLength="1':' off'}" d="${d}"/><path class="train m${i+1}" d="${d}"/>`;
+    html=`<button class="line-chip m${i+1}" style="left:58px;top:20px;--d:120ms" onclick="copyText(${jsArg(l.name)},'Скопировано')"><b>${esc(l.name)}</b>${LINE_NOTE[l.strategy]||''}</button>`+l.all.map((s,k)=>station(s,k,l.name,`left:${x-10.5}px;right:16px;top:${top+step*k}px;height:${step}px`,160+k*45)).join('');
+    MAP.lines[l.name]={end,at:Object.fromEntries(l.all.map((s,k)=>[s.id,top+step*k+step/2]))};
+  }else{
+    const gap=98,top=64,x0=w<900?190:236,x1=w-62,max=Math.floor((x1-x0)/94)+1,h=top+gap*(n-1)+78,mid=top+gap*(n-1)/2,hubX=74;
+    el.style.height=h+'px';
+    svg=`<path class="river" d="M${w*.3} -190C${w*.37} ${h*.22} ${w*.62} ${h*.34} ${w*.66} ${h*.62}S${w*.86} ${h*.9} ${w*.9} ${h+50}"/>`;
+    lines.forEach((l,i)=>{
+      const [st,hidden]=fitStations(l.all,max),y=top+gap*i,yb=mid+(i-(n-1)/2)*13,dy=y-yb,dir=Math.sign(dy),bend=hubX+34+(dy>0?(i-(n-1)/2):((n-1)/2-i))*-9+Math.max(0,0);
+      const step=st.length>1?Math.min(128,(x1-x0)/(st.length-1)):0,last=x0+step*(st.length-1),xb=bend+Math.abs(dy),r=7;
+      const d=`M-12 ${yb}H${bend-r}Q${bend} ${yb} ${bend+r*.7} ${yb+dir*r*.7}L${xb-r*.7} ${y-dir*r*.7}Q${xb} ${y} ${xb+r} ${y}H${last}`;
+      svg+=`<path class="rail-line m${i+1}${l.all.some(s=>s.open)?'" pathLength="1':' off'}" d="${d}"/><path class="train m${i+1}" d="${d}"/>`;
+      html+=`<button class="line-chip m${i+1}" style="left:${x0-12}px;top:${y-41}px;--d:${200+i*90}ms" onclick="copyText(${jsArg(l.name)},'Скопировано')" title="Скопировать имя"><b>${esc(l.name)}</b>${l.all.some(s=>s.open)?LINE_NOTE[l.strategy]||'':'откроется с ключом'}${hidden?`, ещё ${hidden} за ключами`:''}</button>`;
+      html+=st.map((s,k)=>station(s,k,l.name,`left:${x0+step*k-46}px;top:${y-10.5}px;width:92px`,320+i*90+k*40)).join('');
+      MAP.lines[l.name]={end:last,at:Object.fromEntries(st.map((s,k)=>[s.id,x0+step*k]))};
+    });
+    html+=`<span class="hub-stop" style="left:${hubX-26}px;top:${mid-((n-1)*6.5+13)}px;height:${(n-1)*13+26}px"></span><span class="hub-name" style="left:20px;top:${mid+(n-1)*6.5+22}px">iishko<br>Router</span>`;
+  }
+  el.innerHTML=`<svg aria-hidden="true">${svg}</svg>${html}`;
+  if(!MAP.shown){MAP.shown=true;setTimeout(()=>{el.classList.remove('intro');replayLast()},1500)}
+}
+function pickLine(i){MAP.line=i;renderMap()}
+new ResizeObserver(()=>{if(S.providers?.length)renderMap()}).observe(document.getElementById('map'));
+
+/* One train per line. A failed stop is followed by the next one, so the train goes on from where it stood */
+const _trains={};
+function rideTo(line,pid,ok){
+  const q=_trains[line]||={job:Promise.resolve(),pos:0,n:0};
+  if(q.n>5)return;
+  q.n++;q.job=q.job.then(()=>ride(line,pid,ok,q)).catch(()=>{}).finally(()=>q.n--);
+}
+async function ride(line,pid,ok,q){
+  const L=MAP.lines[line],stop=L?.at[pid];if(stop==null)return;
+  const el=document.querySelector(`.station[data-line="${CSS.escape(line)}"][data-st="${CSS.escape(pid)}"]`);
+  const i=LINES.filter(n=>S.combos[n]).indexOf(line)+1,path=document.querySelector(`.map .train.m${i}`);
+  if(!el||!path||document.hidden)return;
+  if(!q.pos)document.querySelectorAll(`.station[data-line="${CSS.escape(line)}"]`).forEach(x=>x.classList.remove('hit','miss'));
+  const len=path.getTotalLength(),to=len-(L.end-stop),from=q.pos<to?q.pos:0,train=46;
+  q.pos=ok?0:to;
+  if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
+    path.style.strokeDasharray=`0 0 14 2 14 2 14 ${len*2}`;
+    await path.animate([{strokeDashoffset:-(from-train),opacity:1},{strokeDashoffset:-(to-train/2),opacity:1}],{duration:Math.min(1300,Math.max(420,(to-from)*1.5)),easing:'cubic-bezier(.5,0,.2,1)'}).finished;
+  }
+  el.classList.remove('hit','miss');el.classList.add(ok?'hit':'miss');
+  const ping=document.createElement('span');ping.className='ping';el.append(ping);
+  ping.animate([{transform:'scale(1)',opacity:.7},{transform:'scale(3)',opacity:0}],{duration:600,easing:'ease-out'}).finished.finally(()=>ping.remove());
+  clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('hit','miss'),4000);
+  await new Promise(r=>setTimeout(r,ok?350:160));
+}
+const provName=id=>shortName(S.providers.find(p=>p.id===id)?.name||id);
+function lineFor(ev){return MAP.lines[ev.combo]?ev.combo:Object.keys(MAP.lines).find(n=>ev.provider_id in MAP.lines[n].at)}
+function replayLast(){
+  const last=(S.telemetry?.recent||[]).find(r=>r.ok&&!r.cache_hit),line=last&&lineFor(last);
+  if(!line||document.getElementById('rideBtn').disabled)return;
+  document.getElementById('rideText').textContent=`Последний запрос: ${provName(last.provider_id)}, ${num(last.latency_ms)} мс`;
+  rideTo(line,last.provider_id,true);
+}
+async function testRide(){
+  const btn=document.getElementById('rideBtn'),out=document.getElementById('rideText'),line=innerWidth<=920?Object.keys(MAP.lines)[0]:'auto/coding';
+  btn.disabled=true;S.lastOk='';out.textContent=`Поехали по линии ${line}`;
+  const t=performance.now();
+  try{
+    const r=await fetch('/v1/chat/completions',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer iishko-local','X-Iishko-Cache':'off'},body:JSON.stringify({model:line,messages:[{role:'user',content:'Ответь одним словом: работает?'}],max_tokens:20})});
+    const j=await r.json().catch(()=>({}));
+    out.textContent=r.ok?`Ответил ${S.lastOk?provName(S.lastOk):'шлюз'} за ${num(Math.round(performance.now()-t))} мс`:`Никто не ответил: ${String(j.error?.message||j.detail||'HTTP '+r.status).slice(0,120)}`;
+  }catch(e){out.textContent='Роутер не отвечает: '+e.message}
+  btn.disabled=false;
+}
+function pulseRoute(ev){
+  if(ev.ok)S.lastOk=ev.provider_id;
+  const line=!ev.cache_hit&&S.view==='overview'&&lineFor(ev);if(line)rideTo(line,ev.provider_id,!!ev.ok);
+  const row=document.querySelector(`[data-gw="${CSS.escape(ev.provider_id)}"]`);if(!row)return;
+  row.classList.add('live');row.classList.toggle('bad',!ev.ok);setTimeout(()=>row.classList.remove('live','bad'),700);
 }
 
 function renderRecentTable(){
@@ -3098,8 +3381,8 @@ function renderCombos(){
   document.getElementById('combosGrid').innerHTML=ent.map(([name,c])=>{
     const b=S.budgets[name]||{};
     return `<div class="panel" style="margin:0">
-      <div class="panel-head" style="margin-bottom:9px"><div><div class="panel-title mono">${esc(name)}${c.custom?' <span class="pill-mini" style="color:var(--accent);margin-left:5px">custom</span>':''}</div><div class="panel-sub">${esc(c.description||'')}</div></div><span class="pill-mini">${esc(c.strategy||'fallback')}</span></div>
-      <div style="display:flex;flex-wrap:wrap;gap:5px;margin-bottom:12px">${(c.members||[]).map(m=>`<span class="pill-mini" title="${esc(m.provider)}">${esc(m.provider)}/${esc(m.model)}</span>`).join('')}</div>
+      <div class="panel-head" style="margin-bottom:9px"><div><div class="combo-sign ${LINES.includes(name)?'m'+(LINES.indexOf(name)+1):''}">${esc(name)}${c.custom?' <span class="pill-mini" style="color:var(--accent);margin-left:5px">custom</span>':''}</div><div class="panel-sub">${esc(c.description||'')}</div></div><span class="pill-mini">${esc(c.strategy||'fallback')}</span></div>
+      <div style="display:flex;flex-wrap:wrap;gap:5px 16px;margin-bottom:14px">${(c.members||[]).map(m=>`<span class="stop-mini${S.providers.find(p=>p.id===m.provider)?.ready?' open':''}" title="${esc(m.provider)}">${esc(m.provider)}/${esc(m.model)}</span>`).join('')}</div>
       <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:10px;border-top:1px solid var(--border);flex-wrap:wrap">
         <span class="mono" style="font-size:11px;color:var(--text-3)">Лимит/день: ${b.max_calls_day||'∞'} вызовов · $${b.max_cost_usd_day||'∞'}</span>
         <div style="display:flex;gap:6px">
@@ -3205,7 +3488,7 @@ async function deleteCurrentCombo(){
 async function setBudget(combo){const v=prompt(`Дневной лимит вызовов для ${combo} (0 = без лимита):`,String((S.budgets[combo]||{}).max_calls_day||0));if(v===null)return;await api('/api/budgets/'+encodeURIComponent(combo),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({max_calls_day:parseInt(v,10)||0})});toast('Лимит сохранён');S.budgets=(await api('/api/budgets')).budgets||{};renderCombos()}
 async function refreshSmart(){try{S.smartLogs=(await api('/api/smart-routing')).logs||[];document.getElementById('smartTbody').innerHTML=S.smartLogs.length?S.smartLogs.map(x=>`<tr><td class="mono">${clock(x.ts)}</td><td><span class="pill-mini">${esc(x.task_type)}</span></td><td class="mono">${x.task_type==='tool_calling'?'yes':'no'}</td><td class="mono">${esc(x.combo)}</td><td class="td-strong">${esc(x.provider_id)}</td><td class="mono td-strong">${esc(x.model)}</td><td class="mono">${x.excluded_lanes.length}</td></tr>`).join(''):'<tr><td colspan="7" style="text-align:center;color:var(--text-3);padding:18px">Smart Routing активируется при запросе к auto/smart</td></tr>'}catch(_){}}
 async function refreshSwarm(){try{S.swarmRuns=(await api('/api/swarm/runs')).runs||[];document.getElementById('swarmTbody').innerHTML=S.swarmRuns.length?S.swarmRuns.map(x=>`<tr><td class="mono">${esc((x.run_id||'').slice(0,10))}</td><td><span class="pill-mini">${esc(x.complexity)}</span></td><td class="mono">${x.worker_count}</td><td class="mono td-strong">${esc(x.final_provider)}</td><td><span class="pill-mini">${x.ok?'ok':'ошибка'}</span></td><td class="mono">${x.latency_ms}ms</td></tr>`).join(''):'<tr><td colspan="6" style="text-align:center;color:var(--text-3);padding:18px">Отправьте сложный запрос на model="auto/swarm" для запуска 5-стадийного роя</td></tr>'}catch(_){}}
-async function refreshHealth(){try{const h=await api('/api/health-monitor');S.health=h;document.getElementById('hmSummary').textContent=`Здоровых: ${h.healthy||0} · Деградация: ${h.degraded||0} · Circuit Open: ${h.open||0}`;document.getElementById('hmTbody').innerHTML=(h.items||[]).slice(0,30).map(it=>`<tr><td class="td-strong">${esc(it.name)}</td><td><span class="pill-mini">${esc(it.auth_mode)}</span></td><td class="mono">${esc(it.breaker)}</td><td><span class="sdot ${it.status==='healthy'?'ok':it.status==='degraded'?'warn':'err'}" style="margin-right:6px"></span>${esc(it.status)}</td><td class="mono">${it.samples?it.success_rate.toFixed(0)+'%':'—'}</td><td class="mono">${it.samples?it.avg_latency_ms+'ms':'—'}</td><td>${it.breaker!=='CLOSED'?`<button class="btn btn-sm" onclick="resetCircuit(${jsArg(it.provider_id)})">Сброс</button>`:''}</td></tr>`).join('')}catch(_){}}
+async function refreshHealth(){try{const h=await api('/api/health-monitor');S.health=h;document.getElementById('hmSummary').textContent=`Здоровых: ${h.healthy||0} · Деградация: ${h.degraded||0} · Circuit Open: ${h.open||0}`;document.getElementById('hmTbody').innerHTML=(h.items||[]).slice(0,30).map(it=>`<tr><td class="td-strong">${esc(it.name)}</td><td><span class="pill-mini">${esc(it.auth_mode)}</span></td><td class="mono">${esc(it.breaker)}${it.locked_models.length?` · без ${esc(it.locked_models.map(m=>m.model).join(', '))}`:''}</td><td><span class="sdot ${it.status==='healthy'?'ok':it.status==='degraded'?'warn':'err'}" style="margin-right:6px"></span>${esc(it.status)}</td><td class="mono">${it.samples?it.success_rate.toFixed(0)+'%':'—'}</td><td class="mono">${it.samples?it.avg_latency_ms+'ms':'—'}</td><td>${it.breaker!=='CLOSED'||it.locked_models.length?`<button class="btn btn-sm" onclick="resetCircuit(${jsArg(it.provider_id)})">Сброс</button>`:''}</td></tr>`).join('')}catch(_){}}
 async function resetCircuit(pid){await api('/api/circuit/'+encodeURIComponent(pid)+'/reset',{method:'POST'});toast('Circuit сброшен');refreshHealth()}
 async function loadAliases(){try{S.aliases=(await api('/api/aliases')).aliases||{};const e=Object.entries(S.aliases);document.getElementById('aliasesList').innerHTML=e.length?e.map(([k,v])=>`<div class="list-row"><div class="mono"><span class="td-strong">${esc(k)}</span> → <span class="td-accent">${esc(v)}</span></div><button class="btn btn-sm btn-danger" onclick="delAlias(${jsArg(k)})">Удалить</button></div>`).join(''):'<div style="color:var(--text-3);font-size:12px">Алиасов пока нет</div>'}catch(_){}}
 async function addAlias(){const a=document.getElementById('alFrom').value.trim(),t=document.getElementById('alTo').value.trim();if(!a||!t)return;await api('/api/aliases',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({alias:a,target:t})});document.getElementById('alFrom').value='';document.getElementById('alTo').value='';toast('Алиас создан');loadAliases()}
@@ -3287,16 +3570,45 @@ async function loadAcl(){
     S.acl=await api('/api/acl-keys');
     const ks=S.acl.keys||[];
     document.getElementById('navKeyBadge').textContent=ks.length;
-    document.getElementById('aclList').innerHTML=ks.length?ks.map(k=>`<div class="list-row"><div class="lr-main"><div class="lr-title mono">${esc(k.label)}</div><div class="lr-sub">${esc(k.token_masked)} · вызовов: ${k.calls_count||0}</div></div><button class="btn btn-sm btn-danger" onclick="delAcl(${jsArg(k.key_id)})">Отозвать</button></div>`).join(''):'<div style="color:var(--text-3);font-size:12px">С этого компьютера ключ не нужен. Для туннеля, другого устройства или сайта выпусти его здесь.</div>';
+    document.getElementById('aclList').innerHTML=ks.length?ks.map(k=>`<div class="list-row"><div class="lr-main"><div class="lr-title mono">${esc(k.label)}</div><div class="lr-sub">${esc(k.token_masked)} · ${esc(aclLine(k))}</div></div><div class="lr-act"><button class="btn btn-sm" onclick="openAclModal(${jsArg(k.key_id)})">Лимиты</button><button class="btn btn-sm btn-danger" onclick="delAcl(${jsArg(k.key_id)})">Отозвать</button></div></div>`).join(''):'<div style="color:var(--text-3);font-size:12px">С этого компьютера ключ не нужен. Для туннеля, другого устройства или сайта выпусти его здесь.</div>';
   }catch(_){}
 }
-async function createAclKey(){
-  const n=prompt('Название ключа:','work-key');if(!n)return;
+let _akEdit='';
+function openAclModal(id){
+  const k=(S.acl?.keys||[]).find(x=>x.key_id===id);
+  const put=(el,v)=>{document.getElementById(el).value=v||''};
+  _akEdit=k?k.key_id:'';
+  document.getElementById('akTitle').textContent=k?`Лимиты: ${k.label}`:'Новый ключ доступа';
+  document.getElementById('akNew').hidden=!!k;
+  document.getElementById('akResult').hidden=true;
+  const btn=document.getElementById('akBtn');btn.hidden=false;btn.textContent=k?'Сохранить':'Выпустить';
+  put('akName','');put('akModels','');
+  put('akMin',k?.max_calls_min);put('akDay',k?.max_calls_day);put('akTok',k?.max_tokens_day);
+  put('akExp',k?.expires_at?Math.max(1,Math.ceil((k.expires_at*1000-Date.now())/864e5)):'');
+  document.getElementById('akExpLbl').textContent=k?'Действует ещё дней':'Действует дней';
+  openModal('aclModal');
+}
+async function saveAclKey(){
+  const val=id=>document.getElementById(id).value.trim();
+  const body={max_calls_min:val('akMin'),max_calls_day:val('akDay'),max_tokens_day:val('akTok'),expires_days:val('akExp')};
+  if(!_akEdit)Object.assign(body,{name:val('akName')||'Ключ',allowed_models:val('akModels')||['*']});
   try{
-    const r=await api('/api/acl-keys',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:n})});
+    const r=await api('/api/acl-keys'+(_akEdit?'/'+encodeURIComponent(_akEdit):''),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
     loadAcl();
-    prompt('Ключ доступа. Скопируй сейчас, потом он будет виден только частично:',r.api_key);
+    if(_akEdit){closeModal('aclModal');toast('Лимиты сохранены');return}
+    document.getElementById('akToken').textContent=r.api_key;
+    document.getElementById('akResult').hidden=false;
+    document.getElementById('akBtn').hidden=true;
+    copyText(r.api_key,'Ключ выпущен и скопирован');
   }catch(e){toast('Ошибка: '+e.message)}
+}
+function aclLine(k){
+  const n=x=>Math.round(x||0).toLocaleString('ru');
+  return [k.expired?'срок вышел':k.expires_at?`до ${new Date(k.expires_at*1000).toLocaleDateString('ru')}`:'',
+    `сегодня ${n(k.calls_today)}${k.max_calls_day?' из '+n(k.max_calls_day):''} запр.`,
+    k.tokens_today||k.max_tokens_day?`${n(k.tokens_today)}${k.max_tokens_day?' из '+n(k.max_tokens_day):''} токенов`:'',
+    k.max_calls_min?`${n(k.max_calls_min)} в минуту`:'',
+    k.allowed_models.includes('*')?'':`только ${k.allowed_models.join(', ')}`].filter(Boolean).join(' · ');
 }
 async function delAcl(id){await api('/api/acl-keys/'+encodeURIComponent(id),{method:'DELETE'});toast('Отозвано');loadAcl()}
 async function loadTunnel(){
@@ -3648,9 +3960,10 @@ async function loadQuotasAndCache(){
         <td><span class="pill-mini">${esc(it.auth_mode)}</span></td>
         <td class="mono">${it.keys_count||0}</td>
         <td style="max-width:260px;overflow:hidden;text-overflow:ellipsis">${esc(it.quota||'—')}</td>
+        <td class="mono">${it.used_24h}${it.limit_day?` из ${it.limit_day.toLocaleString('ru')}`:''}</td>
         <td class="mono">${it.samples?`${Math.round(it.success_rate)}% · ${it.avg_latency_ms}ms`:'—'}</td>
-        <td class="mono">${it.cooldown_sec>0?`<span style="color:var(--err)">${it.cooldown_sec}s</span>`:`<span style="color:var(--ok)">ready</span>`}</td>
-      </tr>`).join(''):'<tr><td colspan="6" style="text-align:center;color:var(--text-3);padding:18px">Нет активных квот</td></tr>';
+        <td class="mono">${it.cooldown_sec>0?`<span style="color:var(--err)">${it.cooldown_sec}s</span>`:`<span style="color:var(--ok)">ready</span>`}${it.locked_models.length?`<div style="font-size:11px;color:var(--warn)" title="${esc(it.locked_models.map(m=>m.reason).join('; '))}">модель пропала: ${esc(it.locked_models.map(m=>m.model).join(', '))}</div>`:''}</td>
+      </tr>`).join(''):'<tr><td colspan="7" style="text-align:center;color:var(--text-3);padding:18px">Нет активных квот</td></tr>';
   }catch(_){}
 }
 async function clearCache(){
@@ -4110,6 +4423,8 @@ const ROTATION_MODES=[
   ['round-robin','Round-Robin','Равномерная ротация шлюзов и ключей по кругу'],
   ['least-latency','Least-Latency','Автовыбор самого быстрого живого шлюза по ms'],
   ['weighted-abuz','Weighted Abuz Score','Приоритет максимальных квот и рейтинга шлюзов'],
+  ['quota-aware','По остатку квоты','Первым идёт тот, у кого осталось больше бесплатных запросов на сегодня'],
+  ['last-good','Последний удачный','Первым спрашивает того, кто ответил в прошлый раз'],
   ['hedged-race','Hedged Race (Fastest)','Гонка 2 шлюзов — побеждает первый ответ'],
   ['sticky-session','Sticky Session','Привязка диалога к одному шлюзу для cache-hit']
 ];
@@ -4548,56 +4863,42 @@ async function loadTelemetryConsole(){
 
 /* v4.1 STUDIO: 25-TOOL HUB & POWER TOOLS */
 const TOOLS_REGISTRY=[
-  {id:'authprobe',cat:'verify',tag:'7L + FRAUD',short:'Forensic 7L',name:'Чекер оригинальности API',desc:'7-слойный forensic-аудит моделей, Fraud A vs B (Opus vs Haiku) и карантин фейков'},
-  {id:'bulkkeys',cat:'verify',tag:'30x BULK',short:'Ключи 30x',name:'Массовый чекер API-ключей',desc:'Параллельная проверка до 30 ключей (OpenRouter/Groq/NIM/Gemini/URL) + баланс и импорт'},
-  {id:'guardrails',cat:'verify',tag:'FIREWALL',short:'Guardrails PII',name:'Guardrails & PII Firewall',desc:'Маскировка ключей/JWT, опциональный Luhn-фильтр карт/телефонов и блок prompt-injection на шлюзе'},
-  {id:'prober',cat:'verify',tag:'/MODELS',short:'Prober /models',name:'Endpoint Prober (/models)',desc:'Проверка живых моделей, OpenAI/Anthropic совместимости и latency любого зеркала'},
-  {id:'toollab',cat:'verify',tag:'TOOLS',short:'Tool-Calls',name:'Tool-Calling / Function Lab',desc:'Тестирует нативную поддержку tool_calls у бесплатных моделей (важно для Claude Code)'},
-  {id:'jsonschema',cat:'verify',tag:'SCHEMA',short:'JSON Schema',name:'JSON Schema & Auto-Repair',desc:'Проверка строгого JSON-вывода по схеме + автоснятие markdown-обёртки и запятых'},
-  {id:'arena',cat:'test',tag:'$0 BATTLE',short:'Арена $0',name:'Арена моделей $0',desc:'Параллельный баттл 2–4 бесплатных шлюзов с FASTEST-бейджем, пингом и tok/s'},
-  {id:'eval',cat:'test',tag:'QA MATRIX',short:'Eval QA',name:'Eval-матрица (Regression)',desc:'Прогон набора тест-кейсов с expect/regex проверками по 2–3 моделям и расчёт точности %'},
-  {id:'loadtest',cat:'test',tag:'RPM / 429',short:'Стресс RPM',name:'Стресс-тест RPM и 429',desc:'N параллельных запросов в комбо/шлюз: реальный req/s, min/p50/p95/max и порог 429'},
-  {id:'promptdiff',cat:'test',tag:'A/B DIFF',short:'A/B Diff',name:'Prompt A/B Diff Lab',desc:'Параллельное сравнение System Prompt A vs B на одной модели + unified diff'},
-  {id:'benchmark',cat:'test',tag:'LATENCY',short:'Бенчмарк',name:'Latency Arena Бенчмарк',desc:'Массовый замер отклика всех активных шлюзов с сортировкой по скорости'},
-  {id:'playground',cat:'test',tag:'CHAT',short:'Playground',name:'Интерактивный Playground',desc:'Быстрый тест любого комбо или флагмана 2027 + экспорт готового cURL / Python'},
-  {id:'telemetry',cat:'test',tag:'p50/p95',short:'Логи p50/p95',name:'Живые Логи и p50/p95/p99',desc:'Консоль вызовов, процент ошибок, перцентили задержек и SLA по провайдерам'},
-  {id:'translator',cat:'prompt',tag:'4 FORMATS',short:'Транслятор 4x',name:'Транслятор протоколов (4x)',desc:'Живая конвертация JSON и tools: OpenAI ↔ Anthropic /messages ↔ Gemini ↔ Responses'},
-  {id:'tokencalc',cat:'prompt',tag:'$ VS $0',short:'Токены и $',name:'Калькулятор токенов (эвристика) и цен',desc:'Оценка токенов RU/EN/код, окна контекста, RTK-сжатия и цен 10 моделей vs $0'},
-  {id:'embeddings',cat:'prompt',tag:'RAG $0',short:'TF-IDF RAG',name:'Lexical TF-IDF RAG Debugger',desc:'Локальное лексическое ранжирование чанков (TF-IDF + стемминг/3-граммы, $0, без нейросети)'},
-  {id:'promptpolicy',cat:'prompt',tag:'THINKING',short:'Промпт/Thinking',name:'Глобальный Промпт & Thinking',desc:'Единый System Prompt, язык ответа RU/EN и контроль reasoning-токенов на шлюзе'},
-  {id:'prompts',cat:'prompt',tag:'LIBRARY',short:'Промпты',name:'Библиотека промптов',desc:'Сохранение и быстрый запуск рабочих системных промптов и шаблонов'},
-  {id:'tokenlab',cat:'prompt',tag:'RTK 40%',short:'RTK Lab',name:'RTK Token Saver & Scrub Lab',desc:'Сжатие длинных логов/диффов и вырезание секретов перед отправкой в LLM'},
-  {id:'configs',cat:'ops',tag:'16 AUTO',short:'16 Конфигов',name:'Автоконфиг 16 IDE и CLI в 1 клик',desc:'Сам находит и настраивает Claude Code, Cursor, Windsurf, Codex, OpenCode, Zed, Cline, Aider, Goose, Shell и MCP с бэкапом'},
-  {id:'rotation',cat:'ops',tag:'7 MODES',short:'Ротация 7x',name:'Ротация, Правила и Фоллбеки',desc:'7 стратегий ротации, regex/tool-правила маршрутизации и симулятор цепочки фоллбеков'},
-  {id:'inspector',cat:'ops',tag:'REPLAY',short:'Инспектор',name:'Request Inspector & 1-Click Replay',desc:'SQLite ring-буфер всех вызовов и перепрогон любого промпта на другой модели в 1 клик'},
-  {id:'quotas',cat:'ops',tag:'SQLITE',short:'Квоты и Кэш',name:'Квоты, Бюджеты и Кэш',desc:'Дневные лимиты комбо, hit-rate локального кэша ответов и сброс кэша'},
-  {id:'webhooks',cat:'ops',tag:'PROM',short:'Вебхуки',name:'Вебхуки и Prometheus /metrics',desc:'Алерты в Telegram/Discord/Slack при 429/сбоях и экспорт метрик в Grafana'},
-  {id:'prod',cat:'ops',tag:'HEALTH',short:'Прод-статус',name:'Прод-диагностика и Health Sweep',desc:'Параллельный пинг шлюзов, статус SQLite WAL, RAM RSS, Docker и systemd'},
+  {id:'authprobe',cat:'verify',name:'Проверка на подделку',desc:'Ищет признаки того, что вместо обещанной модели отвечает другая, попроще',find:'7L + FRAUD Forensic 7L Чекер оригинальности API'},
+  {id:'bulkkeys',cat:'verify',name:'Проверка ключей пачкой',desc:'До 30 ключей сразу: какие живые, какой баланс. Рабочие можно сразу добавить',find:'30x BULK Ключи 30x Массовый чекер API-ключей'},
+  {id:'guardrails',cat:'verify',name:'Защита личных данных',desc:'Прячет ключи перед отправкой, по желанию карты и телефоны, и ловит подставные инструкции',find:'FIREWALL Guardrails PII Guardrails & PII Firewall'},
+  {id:'prober',cat:'verify',name:'Проверка адреса API',desc:'Какие модели отдаёт любой адрес, какой формат понимает и как быстро отвечает',find:'/MODELS Prober /models Endpoint Prober (/models)'},
+  {id:'toollab',cat:'verify',name:'Проверка вызова функций',desc:'Умеет ли модель вызывать инструменты. Без этого не работает Claude Code',find:'TOOLS Tool-Calls Tool-Calling / Function Lab'},
+  {id:'jsonschema',cat:'verify',name:'Проверка JSON',desc:'Отвечает ли модель строго по схеме, плюс починка сломанного JSON',find:'SCHEMA JSON Schema JSON Schema & Auto-Repair'},
+  {id:'arena',cat:'test',name:'Арена моделей',desc:'Один вопрос сразу 2–4 моделям, ответы и скорость рядом',find:'$0 BATTLE Арена $0 Арена моделей $0'},
+  {id:'eval',cat:'test',name:'Тесты с ожидаемым ответом',desc:'Прогоняет набор вопросов по моделям и считает процент верных',find:'QA MATRIX Eval QA Eval-матрица (Regression)'},
+  {id:'loadtest',cat:'test',name:'Стресс-тест',desc:'Много запросов разом: сколько шлюз держит и когда начинает отказывать',find:'RPM / 429 Стресс RPM Стресс-тест RPM и 429'},
+  {id:'promptdiff',cat:'test',name:'Сравнение двух промптов',desc:'Одна модель, два системных промпта, разница в ответах',find:'A/B DIFF A/B Diff Prompt A/B Diff Lab'},
+  {id:'benchmark',cat:'test',name:'Замер скорости шлюзов',desc:'Опрашивает все включённые шлюзы и ставит быстрые вверх',find:'LATENCY Бенчмарк Latency Arena Бенчмарк'},
+  {id:'playground',cat:'test',name:'Чат',desc:'Проверить любую модель или комбо и забрать готовый код cURL или Python',find:'CHAT Playground Интерактивный Playground'},
+  {id:'telemetry',cat:'test',name:'Журнал запросов',desc:'Кто отвечал, с какой задержкой и сколько было ошибок',find:'p50/p95 Логи p50/p95 Живые Логи и p50/p95/p99'},
+  {id:'translator',cat:'prompt',name:'Перевод форматов',desc:'Запрос из формата OpenAI в Anthropic, Gemini или Responses и обратно',find:'4 FORMATS Транслятор 4x Транслятор протоколов (4x)'},
+  {id:'tokencalc',cat:'prompt',name:'Калькулятор токенов',desc:'Примерно считает токены текста и цену в платных моделях',find:'$ VS $0 Токены и $ Калькулятор токенов (эвристика) и цен'},
+  {id:'embeddings',cat:'prompt',name:'Поиск по тексту',desc:'Находит в документе нужные куски по словам. Работает локально, без нейросети',find:'RAG $0 TF-IDF RAG Lexical TF-IDF RAG Debugger'},
+  {id:'promptpolicy',cat:'prompt',name:'Общий промпт',desc:'Один системный промпт, язык ответа и глубина размышлений для всех моделей',find:'THINKING Промпт/Thinking Глобальный Промпт & Thinking'},
+  {id:'prompts',cat:'prompt',name:'Мои промпты',desc:'Сохранённые промпты и шаблоны под рукой',find:'LIBRARY Промпты Библиотека промптов'},
+  {id:'tokenlab',cat:'prompt',name:'Сжатие текста',desc:'Укорачивает длинные логи и вырезает секреты перед отправкой',find:'RTK 40% RTK Lab RTK Token Saver & Scrub Lab'},
+  {id:'configs',cat:'ops',name:'Подключение программ',desc:'Сам настроит Claude Code, Cursor, Codex и ещё 13 программ, с копией старых настроек',find:'16 AUTO 16 Конфигов Автоконфиг 16 IDE и CLI в 1 клик'},
+  {id:'rotation',cat:'ops',name:'Порядок шлюзов',desc:'Кого спрашивать первым, правила выбора и проверка запасной цепочки',find:'9 MODES Ротация 9x Ротация, Правила и Фоллбеки'},
+  {id:'inspector',cat:'ops',name:'Повтор запроса',desc:'История запросов: любой можно отправить заново в другую модель',find:'REPLAY Инспектор Request Inspector & 1-Click Replay'},
+  {id:'quotas',cat:'ops',name:'Лимиты и кэш',desc:'Дневные лимиты комбо и ответы, сохранённые локально',find:'SQLITE Квоты и Кэш Квоты, Бюджеты и Кэш'},
+  {id:'webhooks',cat:'ops',name:'Уведомления о сбоях',desc:'Сообщит в Telegram, Discord или Slack, когда шлюз падает. Метрики для Grafana',find:'PROM Вебхуки Вебхуки и Prometheus /metrics'},
+  {id:'prod',cat:'ops',name:'Состояние сервера',desc:'Память, база данных и проверка всех шлюзов',find:'HEALTH Прод-статус Прод-диагностика и Health Sweep'},
 ];
-let _hubCat='all';
-function setHubCat(c,btn){
-  _hubCat=c;
-  document.querySelectorAll('#hubCats button').forEach(b=>{b.classList.toggle('btn-primary',b.dataset.hcat===c)});
-  renderToolsHub();
+const TOOL_GROUPS={verify:'Проверка',test:'Тесты',prompt:'Тексты и промпты',ops:'Настройка и работа'};
+function toolGroups(q=''){
+  return Object.entries(TOOL_GROUPS).map(([cat,title])=>[title,TOOLS_REGISTRY.filter(x=>x.cat===cat&&(!q||`${x.name} ${x.desc} ${x.find} ${x.id}`.toLowerCase().includes(q)))]).filter(([,list])=>list.length);
 }
 function renderToolsHub(){
-  const q=(document.getElementById('hubSearch')?.value||'').trim().toLowerCase();
-  const rows=TOOLS_REGISTRY.filter(t=>(_hubCat==='all'||t.cat===_hubCat)&&(!q||`${t.name} ${t.desc} ${t.tag} ${t.id}`.toLowerCase().includes(q)));
-  const el=document.getElementById('toolsHubGrid');
-  if(!el)return;
-  el.innerHTML=rows.map(t=>`
-    <div class="cat-card" style="cursor:pointer" onclick="openTool(${jsArg(t.id)})">
-      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
-        <div class="td-strong">${esc(t.name)}</div>
-        <span class="pill-mini" style="color:var(--accent)">${esc(t.tag)}</span>
-      </div>
-      <div style="font-size:12px;color:var(--text-3);line-height:1.45">${esc(t.desc)}</div>
-      <div class="cat-foot" style="padding-top:6px">
-        <span class="mono" style="font-size:10.5px;color:var(--text-3)">#${esc(t.id)}</span>
-        <span style="font-size:11.5px;font-weight:600;color:var(--accent)">Открыть →</span>
-      </div>
-    </div>`).join('')||'<div style="color:var(--text-3);padding:20px">Инструменты не найдены</div>';
+  const q=document.getElementById('hubSearch').value.trim().toLowerCase();
+  document.getElementById('toolsHubGrid').innerHTML=toolGroups(q).map(([title,list])=>`<div class="stops g-${list[0].cat}"><h3>${title}</h3>${list.map(x=>`<button onclick="openTool(${jsArg(x.id)})"><b>${esc(x.name)}</b><small>${esc(x.desc)}</small></button>`).join('')}</div>`).join('')||'<div class="hint">Такого инструмента нет. Попробуй другое слово.</div>';
 }
+document.getElementById('ovTools').innerHTML=toolGroups().map(([title,list])=>`<div class="stops g-${list[0].cat}"><h3>${title}</h3>${list.map(x=>`<button title="${esc(x.desc)}" onclick="openTool(${jsArg(x.id)})">${esc(x.name)}</button>`).join('')}</div>`).join('');
+document.getElementById('railTools').innerHTML=toolGroups().map(([,list])=>list.map(x=>`<button class="nav-item" data-view="lab" data-tool="${x.id}" onclick="openTool(${jsArg(x.id)})"><span>${esc(x.name)}</span></button>`).join('')).join('');
 
 async function runTokenCalc(){
   const text=document.getElementById('tcText')?.value||'';
@@ -4757,7 +5058,7 @@ async function refreshTelemetryOnly(){
     const tel=await api('/api/telemetry');
     S.telemetry=tel;
     renderKpis(tel.summary||{});
-    renderUsageChart();renderRecentTable();
+    renderRecentTable();if(S.view==='overview')loadUsage();
   }catch(_){}
 }
 
@@ -4768,16 +5069,16 @@ async function refreshAll(){
     S.providers=pr.providers||[];S.combos=co.combos||{};S.telemetry=tel;S.budgets=bud.budgets||{};
     const ready=S.providers.filter(p=>p.ready).length;
     document.getElementById('navProvCount').textContent=S.providers.length;
-    document.getElementById('sysReadyTxt').textContent=`${ready} / ${S.providers.length} активно`;
+    document.getElementById('sysReadyTxt').textContent=`${ready} готовы`;
     document.getElementById('stReady').textContent=String(ready);
     renderKpis(tel.summary||{});
     document.getElementById('epUrl').textContent=location.origin+'/v1';
     document.getElementById('epMcp').textContent=location.origin+'/mcp';
-    document.getElementById('sysState').textContent='gateway · live';
+    document.getElementById('sysState').textContent='работает';
     document.getElementById('sysDot').style.background='var(--ok)';
-    renderProviders();renderUsageChart();renderRecentTable();renderCombos();populateAuthProvSelect();
+    moveNavMark();renderProviders();renderRoute();renderRecentTable();loadUsage();renderCombos();populateAuthProvSelect();
   }catch(e){
-    document.getElementById('sysState').textContent='gateway · offline';
+    document.getElementById('sysState').textContent='нет связи';
     document.getElementById('sysDot').style.background='var(--err)';
   }
 }
@@ -4788,13 +5089,14 @@ function initLiveSSE(){
   try{
     const es=new EventSource('/api/events');
     es.onopen=()=>{
-      const st=document.getElementById('sysState');if(st)st.textContent='gateway · live';
+      const st=document.getElementById('sysState');if(st)st.textContent='работает';
       const dot=document.getElementById('sysDot');if(dot)dot.style.background='var(--ok)';
     };
     es.onmessage=e=>{
       try{
         const ev=JSON.parse(e.data||'{}');
         if(ev.type==='hello')return;
+        if(ev.provider_id&&'ok' in ev)pulseRoute(ev);
         const dot=document.getElementById('sysDot');
         if(dot){dot.style.transform='scale(1.45)';setTimeout(()=>{dot.style.transform=''},240)}
         clearTimeout(_sseTimer);
@@ -4802,7 +5104,7 @@ function initLiveSSE(){
       }catch(_){}
     };
     es.onerror=()=>{
-      const st=document.getElementById('sysState');if(st)st.textContent='gateway · reconnecting';
+      const st=document.getElementById('sysState');if(st)st.textContent='переподключаюсь';
     };
   }catch(_){}
 }
@@ -4814,93 +5116,9 @@ if(location.host!=='127.0.0.1:20128'){
 applyLang();
 refreshAll();
 initLiveSSE();
+loadAcl();
 loadPack('vibecoder');
 
-/* LIVE GLYPH ASCII ROUTING TOPOLOGY CANVAS */
-(function initRoutingCanvas(){
-  const cv=document.getElementById('routingCanvas');
-  if(!cv)return;
-  const ctx=cv.getContext('2d');
-  if(!ctx)return;
-  const GLYPHS=['·','+','×','─','│','┌','┐','└','┘','◇','○','0','1'];
-  let W=0,H=0,dpr=1,nodes=[],routes=[],packets=[],t0=performance.now();
-
-  function seeded(n){let x=Math.sin(n*127.1+311.7)*43758.5453;return x-Math.floor(x)}
-  function buildScene(){
-    const rect=cv.parentElement.getBoundingClientRect();
-    W=Math.max(320,Math.floor(rect.width));
-    H=Math.max(320,Math.floor(rect.height));
-    dpr=Math.min(window.devicePixelRatio||1,2);
-    cv.width=Math.floor(W*dpr);cv.height=Math.floor(H*dpr);
-    ctx.setTransform(dpr,0,0,dpr,0,0);
-    const step=52;
-    const cols=Math.ceil(W/step),rows=Math.ceil(H/step);
-    nodes=[];
-    for(let i=0;i<24;i++){
-      const gx=Math.max(1,Math.min(cols-1,Math.floor(seeded(i+1)*cols)));
-      const gy=Math.max(1,Math.min(rows-1,Math.floor(seeded(i+71)*rows)));
-      nodes.push({x:gx*step,y:gy*step,ch:GLYPHS[i%GLYPHS.length]});
-    }
-    routes=[];
-    for(let i=0;i<nodes.length-1;i+=2){
-      const a=nodes[i],b=nodes[i+1];
-      const midX=i%4===0?b.x:a.x,midY=i%4===0?a.y:b.y;
-      routes.push({a,mid:{x:midX,y:midY},b});
-    }
-    packets=routes.map((r,idx)=>({route:r,p:seeded(idx+19),speed:0.045+seeded(idx+37)*0.055}));
-  }
-
-  function draw(now){
-    const dt=Math.min(0.05,(now-t0)/1000);t0=now;
-    const dark=document.documentElement.getAttribute('data-theme')!=='light';
-    ctx.clearRect(0,0,W,H);
-    const lineCol=dark?'rgba(148,163,184,0.065)':'rgba(15,23,42,0.055)';
-    const glyphCol=dark?'rgba(148,163,184,0.14)':'rgba(15,23,42,0.12)';
-    const pulseCol=dark?'rgba(59,130,246,0.52)':'rgba(37,99,235,0.42)';
-    const glowCol=dark?'rgba(59,130,246,0.16)':'rgba(37,99,235,0.12)';
-
-    ctx.lineWidth=1;
-    ctx.strokeStyle=lineCol;
-    for(const r of routes){
-      ctx.beginPath();
-      ctx.moveTo(r.a.x,r.a.y);
-      ctx.lineTo(r.mid.x,r.mid.y);
-      ctx.lineTo(r.b.x,r.b.y);
-      ctx.stroke();
-    }
-    ctx.font='11px "IBM Plex Mono",monospace';
-    ctx.textAlign='center';ctx.textBaseline='middle';
-    ctx.fillStyle=glyphCol;
-    for(const n of nodes)ctx.fillText(n.ch,n.x,n.y);
-
-    for(const pk of packets){
-      pk.p=(pk.p+dt*pk.speed)%1;
-      const r=pk.route;
-      const seg1=Math.hypot(r.mid.x-r.a.x,r.mid.y-r.a.y);
-      const seg2=Math.hypot(r.b.x-r.mid.x,r.b.y-r.mid.y);
-      const tot=Math.max(1,seg1+seg2);
-      const d=pk.p*tot;
-      let px,py;
-      if(d<=seg1){
-        const k=seg1?d/seg1:0;
-        px=r.a.x+(r.mid.x-r.a.x)*k;py=r.a.y+(r.mid.y-r.a.y)*k;
-      }else{
-        const k=seg2?(d-seg1)/seg2:0;
-        px=r.mid.x+(r.b.x-r.mid.x)*k;py=r.mid.y+(r.b.y-r.mid.y)*k;
-      }
-      ctx.fillStyle=glowCol;
-      ctx.beginPath();ctx.arc(px,py,6,0,Math.PI*2);ctx.fill();
-      ctx.fillStyle=pulseCol;
-      ctx.beginPath();ctx.arc(px,py,2.1,0,Math.PI*2);ctx.fill();
-    }
-    if(!document.hidden)requestAnimationFrame(draw);
-  }
-  window.redrawGlyphBg=()=>{buildScene()};
-  window.addEventListener('resize',buildScene,{passive:true});
-  document.addEventListener('visibilitychange',()=>{if(!document.hidden){t0=performance.now();requestAnimationFrame(draw)}});
-  buildScene();
-  requestAnimationFrame(draw);
-})();
 </script>
 </body>
 </html>

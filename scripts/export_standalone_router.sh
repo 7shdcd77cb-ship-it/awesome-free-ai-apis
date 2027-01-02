@@ -19,8 +19,8 @@ mkdir -p "${OUT_DIR}/iishkorouter" "${OUT_DIR}/.github/workflows" "${OUT_DIR}/as
 
 # Copy clean Python package (exclude local state DB, caches, keys)
 for f in \
-  __init__.py __main__.py cli.py config_patch.py dashboard.html engine.py features.py \
-  mcp_server.py presets.json requirements.txt security.py server.py \
+  __init__.py __main__.py cli.py config_patch.py cookie_adapters.py dashboard.html engine.py features.py \
+  mcp_server.py presets.json requirements.txt routing_extras.py security.py server.py \
   test_router.py token_compactor.py translator.py v34_tools.py v36_tools.py \
   version.py FORENSIC_CALIBRATION.md; do
   if [[ -f "${SRC_ROOT}/iishkorouter/${f}" ]]; then

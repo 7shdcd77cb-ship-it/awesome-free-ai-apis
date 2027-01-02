@@ -19,10 +19,12 @@ import sqlite3
 import subprocess
 import threading
 import time
+from collections import deque
 from pathlib import Path
 from typing import Any
 from urllib.parse import urlsplit
 
+from routing_extras import split_variants
 from token_compactor import scrub_secrets
 try:
     import config_patch as cfgp
@@ -68,6 +70,15 @@ DEFAULT_SETTINGS: dict[str, Any] = {
     "routing_rules": None,
     "prompt_policy": {},
 }
+
+# Limits of an access key, 0 means no limit. `expires_at` is a Unix time.
+KEY_LIMITS = ("max_calls_min", "max_calls_day", "max_tokens_day", "expires_at")
+
+
+def _today() -> str:
+    """Limits start again at 00:00 UTC."""
+    return time.strftime("%Y-%m-%d", time.gmtime())
+
 
 DEFAULT_ROUTING_POLICY: dict[str, Any] = {
     "rotation_mode": "combo-default",
@@ -524,6 +535,7 @@ class ControlPlaneStore:
 
     def __init__(self, db_path: Path | str) -> None:
         self.db_path = Path(db_path)
+        self._key_calls: dict[str, deque[float]] = {}  # key id -> times of its calls in the last minute
         self._init()
 
     def _init(self) -> None:
@@ -611,6 +623,19 @@ class ControlPlaneStore:
                     updated_at REAL NOT NULL
                 )"""
             )
+            conn.execute(
+                """CREATE TABLE IF NOT EXISTS key_usage (
+                    key_id TEXT NOT NULL,
+                    day TEXT NOT NULL,
+                    calls INTEGER NOT NULL DEFAULT 0,
+                    tokens INTEGER NOT NULL DEFAULT 0,
+                    PRIMARY KEY (key_id, day)
+                )"""
+            )
+            have = {row[1] for row in conn.execute("PRAGMA table_info(client_acl_keys)")}
+            for column in KEY_LIMITS:
+                if column not in have:
+                    conn.execute(f"ALTER TABLE client_acl_keys ADD COLUMN {column} REAL NOT NULL DEFAULT 0")
             conn.commit()
 
     def get_settings(self) -> dict[str, Any]:
@@ -637,7 +662,7 @@ class ControlPlaneStore:
         return self.get_settings()
 
     # --- Per-Key Model ACL ---
-    def create_acl_key(self, label: str, allowed_models: list[str] | None = None) -> dict[str, Any]:
+    def create_acl_key(self, label: str, allowed_models: list[str] | None = None, limits: dict[str, Any] | None = None) -> dict[str, Any]:
         kid = f"k_{secrets.token_hex(4)}"
         token = f"isk_{secrets.token_urlsafe(24)}"
         allowed = [m.strip() for m in (allowed_models or ["*"]) if m.strip()] or ["*"]
@@ -648,12 +673,60 @@ class ControlPlaneStore:
                 (kid, token, label.strip() or "Local Key", json.dumps(allowed), now),
             )
             conn.commit()
+        self.set_key_limits(kid, limits or {})
         return {"key_id": kid, "token": token, "label": label.strip() or "Local Key", "allowed_models": allowed, "enabled": True, "calls_count": 0}
+
+    def set_key_limits(self, key_id: str, limits: dict[str, Any]) -> bool:
+        """Changes only the limits that are given."""
+        values = {k: max(0.0, float(limits[k] or 0)) for k in KEY_LIMITS if k in limits}
+        if not values:
+            return False
+        with db_conn(self.db_path) as conn:
+            cur = conn.execute(f"UPDATE client_acl_keys SET {', '.join(f'{k}=?' for k in values)} WHERE key_id=?", (*values.values(), key_id))
+            conn.commit()
+        return cur.rowcount > 0
+
+    def take_key_call(self, raw_token: str) -> tuple[str, str]:
+        """Count one call of an issued key. Returns (key id, what limit it has hit); the key id is "" without such a key."""
+        found = self._find_acl_key(raw_token)
+        if not found:
+            return "", ""
+        kid, now = found[0], time.time()
+        with db_conn(self.db_path) as conn:
+            per_min, per_day, tokens_day = conn.execute("SELECT max_calls_min, max_calls_day, max_tokens_day FROM client_acl_keys WHERE key_id=?", (kid,)).fetchone()
+            calls, tokens = conn.execute("SELECT calls, tokens FROM key_usage WHERE key_id=? AND day=?", (kid, _today())).fetchone() or (0, 0)
+            recent = self._key_calls.setdefault(kid, deque())
+            while recent and now - recent[0] >= 60:
+                recent.popleft()
+            if per_min and len(recent) >= per_min:
+                return kid, f"This access key may make {int(per_min)} requests per minute"
+            if per_day and calls >= per_day:
+                return kid, f"This access key has used its {int(per_day)} requests for today, the count starts again at 00:00 UTC"
+            if tokens_day and tokens >= tokens_day:
+                return kid, f"This access key has used its {int(tokens_day)} tokens for today, the count starts again at 00:00 UTC"
+            recent.append(now)
+            conn.execute("UPDATE client_acl_keys SET calls_count=calls_count+1, last_used_at=? WHERE key_id=?", (now, kid))
+            self._add_usage(conn, kid, calls=1)
+        return kid, ""
+
+    def add_key_tokens(self, key_id: str, tokens: int) -> None:
+        if tokens > 0:
+            with db_conn(self.db_path) as conn:
+                self._add_usage(conn, key_id, tokens=tokens)
+
+    @staticmethod
+    def _add_usage(conn: sqlite3.Connection, key_id: str, calls: int = 0, tokens: int = 0) -> None:
+        conn.execute(
+            "INSERT INTO key_usage(key_id, day, calls, tokens) VALUES(?,?,?,?) ON CONFLICT(key_id, day) DO UPDATE SET calls=calls+excluded.calls, tokens=tokens+excluded.tokens",
+            (key_id, _today(), calls, tokens),
+        )
+        conn.commit()
 
     def list_acl_keys(self) -> list[dict[str, Any]]:
         with db_conn(self.db_path) as conn:
             conn.row_factory = sqlite3.Row
-            rows = conn.execute("SELECT key_id, token, label, allowed_models_json, enabled, calls_count, created_at, last_used_at FROM client_acl_keys ORDER BY created_at DESC").fetchall()
+            rows = conn.execute("SELECT * FROM client_acl_keys ORDER BY created_at DESC").fetchall()
+            used = {r["key_id"]: r for r in conn.execute("SELECT key_id, calls, tokens FROM key_usage WHERE day=?", (_today(),))}
         out = []
         for r in rows:
             tok = r["token"]
@@ -667,6 +740,10 @@ class ControlPlaneStore:
                     "calls_count": r["calls_count"],
                     "created_at": r["created_at"],
                     "last_used_at": r["last_used_at"],
+                    **{k: r[k] for k in KEY_LIMITS},
+                    "expired": bool(r["expires_at"] and r["expires_at"] <= time.time()),
+                    "calls_today": used[r["key_id"]]["calls"] if r["key_id"] in used else 0,
+                    "tokens_today": used[r["key_id"]]["tokens"] if r["key_id"] in used else 0,
                 }
             )
         return out
@@ -674,18 +751,19 @@ class ControlPlaneStore:
     def delete_acl_key(self, key_id: str) -> bool:
         with db_conn(self.db_path) as conn:
             cur = conn.execute("DELETE FROM client_acl_keys WHERE key_id=?", (key_id,))
+            conn.execute("DELETE FROM key_usage WHERE key_id=?", (key_id,))
             conn.commit()
         return cur.rowcount > 0
 
     def _find_acl_key(self, raw_token: str) -> tuple[str, list[str], bool] | None:
-        """(key id, allowed models, enabled) of an issued key."""
+        """(key id, allowed models, enabled) of an issued key. An expired key is not enabled."""
         tok = (raw_token or "").strip()
         if tok.lower().startswith("bearer "):
             tok = tok[7:].strip()
         if not tok:
             return None
         with db_conn(self.db_path) as conn:
-            row = conn.execute("SELECT key_id, allowed_models_json, enabled FROM client_acl_keys WHERE token=?", (tok,)).fetchone()
+            row = conn.execute("SELECT key_id, allowed_models_json, enabled AND (expires_at=0 OR expires_at>?) FROM client_acl_keys WHERE token=?", (time.time(), tok)).fetchone()
         return (row[0], json.loads(row[1]), bool(row[2])) if row else None
 
     def is_acl_key(self, raw_token: str) -> bool:
@@ -693,23 +771,22 @@ class ControlPlaneStore:
         return bool(found and found[2])
 
     def verify_acl(self, raw_token: str, model_req: str) -> tuple[bool, str]:
-        """Model list and call counter of an issued key. Who needs a key at all is decided by `access_guard` in server.py."""
+        """Model list of an issued key, an empty name asks only if the key is valid. Who needs a key at all is decided by `access_guard` in server.py."""
         found = self._find_acl_key(raw_token)
         if not found:
             return True, ""
-        key_id, allowed, enabled = found
+        _, allowed, enabled = found
         if not enabled:
-            return False, "API key is disabled"
-        if "*" not in allowed and model_req not in allowed and not any(a.endswith("*") and model_req.startswith(a[:-1]) for a in allowed):
+            return False, "This access key is disabled or expired"
+        model_req = split_variants(model_req)[0]  # `auto/coding:fast` is still `auto/coding`
+        if model_req and "*" not in allowed and model_req not in allowed and not any(a.endswith("*") and model_req.startswith(a[:-1]) for a in allowed):
             return False, f"Model '{model_req}' is not allowed for this API key (allowed: {', '.join(allowed)})"
-        with db_conn(self.db_path) as conn:
-            conn.execute("UPDATE client_acl_keys SET calls_count=calls_count+1, last_used_at=? WHERE key_id=?", (time.time(), key_id))
         return True, ""
 
     def tunnel_key(self) -> str:
         """The key for requests that come through the tunnel. It stays the same between starts."""
         with db_conn(self.db_path) as conn:
-            row = conn.execute("SELECT token FROM client_acl_keys WHERE label='tunnel' AND enabled=1 ORDER BY created_at LIMIT 1").fetchone()
+            row = conn.execute("SELECT token FROM client_acl_keys WHERE label='tunnel' AND enabled=1 AND (expires_at=0 OR expires_at>?) ORDER BY created_at LIMIT 1", (time.time(),)).fetchone()
         return row[0] if row else self.create_acl_key("tunnel")["token"]
 
     # --- Custom Providers ---

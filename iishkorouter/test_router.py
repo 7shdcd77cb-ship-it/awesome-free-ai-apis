@@ -1843,8 +1843,12 @@ class TestV4HardeningAndStability(unittest.TestCase):
         html = (Path(__file__).resolve().parent / "dashboard.html").read_text(encoding="utf-8")
         self.assertTrue('<details id="advDrawer"' in html, "Expected collapsed <details id=\"advDrawer\"> in sidebar")
         self.assertFalse('<details id="advDrawer" open' in html, "Advanced drawer must be collapsed by default")
-        for step in ("ШАГ 1", "ШАГ 2", "ШАГ 3"):
+        for step in (">Подключи программу<", ">Добавь свои ключи<", ">Отправь запрос<"):
             self.assertTrue(step in html, f"Expected 3-step quickstart label {step}")
+        # Every tool page is in the list that the overview, the menu and the tools page are made from
+        listed = set(re.findall(r"^  \{id:'(\w+)',cat:", html, re.M))
+        self.assertEqual(listed, set(re.findall(r'id="lab-(\w+)" class="lab-pane"', html)) - {"hub"})
+        self.assertEqual(len(listed), 25)
         self.assertTrue("Experimental Heuristic" in html, "Forensic Probe must be labeled as Experimental Heuristic")
         self.assertFalse('value="cookie_first"' in html, "Removed cookie_first option must stay gone")
 
@@ -1886,6 +1890,176 @@ class TestV4HardeningAndStability(unittest.TestCase):
 
 
 @unittest.skipUnless(HAS_FASTAPI, "FastAPI / httpx not installed")
+class TestBorrowedFromOtherRouters(unittest.TestCase):
+    """Variants, fallback lists, model lockout, context windows, key limits and usage history, against a fake network."""
+
+    def setUp(self) -> None:
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.eng = IishkoRouterEngine(db_path=Path(tmp.name) / "extras.db")
+        self.addCleanup(lambda: asyncio.run(self.eng.close()))
+        self.calls: list[tuple[str, dict[str, Any]]] = []
+        self.replies: dict[str, tuple[int, str]] = {}  # model -> refusal
+        self.eng.client = httpx.AsyncClient(transport=httpx.MockTransport(self._answer))
+        p = patch.object(router_server, "engine", self.eng)
+        p.start()
+        self.addCleanup(p.stop)
+        self.client = TestClient(router_server.app)
+        members = [{"provider": "kilo-ai-gateway", "model": "a"}, {"provider": "vireonix", "model": "b"}, {"provider": "flm-stonechat", "model": "c"}]
+        self.eng.save_combo("my/three", {"strategy": "fallback", "members": members, "cache": False})
+        self.eng.cp.update_settings({"routing_policy": {"auto_failover_keyless": False}})
+
+    def _answer(self, req: httpx.Request) -> httpx.Response:
+        if req.url.host == "api.duckduckgo.com":
+            return httpx.Response(200, json={"Heading": "Kyiv", "AbstractText": "Capital of Ukraine", "AbstractURL": "https://e.test/kyiv"})
+        body = json.loads(req.content)
+        self.calls.append((body["model"], body))
+        status, err = self.replies.get(body["model"], (200, ""))
+        if status != 200:
+            return httpx.Response(status, json={"error": {"message": err}})
+        return httpx.Response(200, json={"choices": [{"message": {"role": "assistant", "content": "ok"}}], "usage": {"prompt_tokens": 30, "completion_tokens": 20}})
+
+    def _ask(self, model: str = "my/three", headers: dict[str, str] | None = None, text: str = "hi", **more: Any) -> httpx.Response:
+        self.calls.clear()
+        return self.client.post("/v1/chat/completions", headers=headers, json={"model": model, "messages": [{"role": "user", "content": text}], **more})
+
+    def _asked(self) -> list[str]:
+        return [m for m, _ in self.calls]
+
+    def test_variant_changes_the_order_but_not_the_combo(self) -> None:
+        for pid, ms in (("kilo-ai-gateway", 900), ("vireonix", 500), ("flm-stonechat", 100)):
+            self.eng.live_status_map.pop(pid, None)
+            self.eng._record_success(pid, None, ms)
+        self.assertEqual(self.eng.effective_reliability("flm-stonechat")[1], 100)  # it used to be the HTTP status, 200 for everybody
+        self._ask("my/three:fast")
+        self.assertEqual(self._asked(), ["c"])
+        self.assertEqual(self.eng.get_telemetry(1)["recent"][0]["combo"], "my/three")
+        self._ask("my/three")
+        self.assertEqual(self._asked(), ["a"])
+        self.assertEqual(self.eng._resolve_targets("openrouter/google/gemma:free", [], False).targets, [{"provider": "openrouter", "model": "google/gemma:free"}])
+
+    def test_online_puts_search_results_next_to_the_question(self) -> None:
+        r = self._ask("my/three:online", text="What is Kyiv?")
+        self.assertEqual(r.status_code, 200)
+        prompt = self.calls[0][1]["messages"][-1]["content"]
+        self.assertTrue(prompt.startswith("What is Kyiv?"))
+        self.assertIn("Capital of Ukraine", prompt)
+        self.calls.clear()
+        self.client.post("/v1/messages", json={"model": "my/three:online", "max_tokens": 9, "messages": [{"role": "user", "content": "What is Kyiv?"}]})
+        self.assertIn("https://e.test/kyiv", json.dumps(self.calls[0][1]["messages"]))
+        self.client.post("/v1beta/models/my/three:online:generateContent", json={"contents": [{"role": "user", "parts": [{"text": "What is Kyiv?"}]}]})
+        self.assertIn("https://e.test/kyiv", json.dumps(self.calls[1][1]["messages"]))
+
+    def test_openrouter_fields_choose_the_providers(self) -> None:
+        self._ask(provider={"order": ["flm-stonechat"], "ignore": ["kilo-ai-gateway"]})
+        self.assertEqual(self._asked(), ["c"])
+        self.assertNotIn("provider", self.calls[0][1])
+        self.replies = {"a": (500, "down")}
+        r = self._ask(provider={"only": ["kilo-ai-gateway"]})
+        self.assertEqual((r.status_code, self._asked()), (502, ["a"]))
+        self._ask("vireonix/x", models=["my/three"], provider={"ignore": ["kilo-ai-gateway"]})
+        self.assertEqual(self._asked(), ["x"])
+        self.replies["x"] = (500, "down")
+        self._ask("vireonix/x", models=["flm-stonechat/y"])
+        self.assertEqual(self._asked(), ["x", "y"])
+        self.assertNotIn("models", self.calls[-1][1])
+
+    def test_openrouter_itself_gets_its_fields(self) -> None:
+        self.eng.save_provider_config("openrouter", api_keys=["sk-or-v1-test"])
+        self._ask("openrouter/q/w", models=["e/r"], provider={"sort": "price"})
+        self.assertEqual((self.calls[0][1]["models"], self.calls[0][1]["provider"]), (["e/r"], {"sort": "price"}))
+
+    def test_a_model_that_is_gone_is_set_aside_and_its_provider_is_not(self) -> None:
+        self.replies = {"a": (404, "The model `a` does not exist")}
+        for _ in range(4):
+            self.assertEqual(self._ask().status_code, 200)
+        self.assertEqual(self._asked(), ["b"])
+        self.assertEqual(self.eng.breakers["kilo-ai-gateway"].state, "CLOSED")
+        self.assertEqual(self.eng.provider_view("kilo-ai-gateway")["locked_models"][0]["model"], "a")
+        self.eng.reset_circuit("kilo-ai-gateway")
+        self._ask()
+        self.assertEqual(self._asked(), ["a", "b"])
+        self.assertFalse(router_engine.is_model_missing(404, "No endpoints found: this model does not exist with tools"))
+
+    def test_a_long_prompt_skips_models_it_does_not_fit(self) -> None:
+        self.replies = {"a": (400, "This model's maximum context length is 8192 tokens. However, you requested 9000 tokens")}
+        long = "word " * 9000
+        for _ in range(4):
+            self.assertEqual(self._ask(text=long).status_code, 200)
+        self.assertEqual(self._asked(), ["b"])
+        self.replies = {}
+        self._ask()
+        self.assertEqual(self._asked(), ["a"])
+        self.assertEqual(self.eng.breakers["kilo-ai-gateway"].failures, 0)
+
+    def test_quota_aware_and_last_good(self) -> None:
+        for pid, limit in (("kilo-ai-gateway", "2 req/day"), ("vireonix", "4 req/day")):
+            self.eng.providers[pid].update(quota_summary=limit, limits="")
+        self.eng.providers["flm-stonechat"].update(quota_summary="30 RPM", limits="")
+        self.eng.combos["my/three"]["strategy"] = "quota-aware"
+        seen = []
+        for _ in range(6):
+            self._ask()
+            seen += self._asked()
+        self.assertEqual(seen, ["a", "b", "b", "a", "b", "c"])  # "c" states no limit and counts as half full
+        q = {it["provider_id"]: it for it in self.client.get("/api/quotas").json()["items"]}
+        self.assertEqual((q["kilo-ai-gateway"]["used_24h"], q["kilo-ai-gateway"]["limit_day"]), (2, 2))
+        self.assertIsNone(q["flm-stonechat"]["limit_day"])
+        self.eng.combos["my/three"]["strategy"] = "last-good"
+        self.replies = {"a": (500, "down")}
+        self.eng.last_good.clear()
+        self._ask()
+        self.replies = {}
+        self._ask()
+        self.assertEqual(self._asked(), ["b"])
+
+    def test_limits_of_an_access_key(self) -> None:
+        make = lambda **limits: self.client.post("/api/acl-keys", json={"label": "friend", **limits}).json()["key"]
+        per_min, per_day, tokens, expired = make(max_calls_min=2), make(max_calls_day=1), make(max_tokens_day=50), make(expires_days=1)
+        code = lambda key, **more: self._ask(headers={"Authorization": f"Bearer {key['token']}"}, **more).status_code
+        self.assertEqual([code(per_min) for _ in range(3)], [200, 200, 429])
+        self.assertEqual([code(per_day) for _ in range(2)], [200, 429])
+        self.assertEqual([code(tokens) for _ in range(2)], [200, 429])
+        self.assertEqual(code(expired), 200)
+        self.client.post(f"/api/acl-keys/{expired['key_id']}", json={"expires_at": time.time() - 1})
+        self.assertEqual(code(expired), 403)
+        self.assertFalse(self.eng.cp.is_acl_key(expired["token"]))
+        shown = {k["key_id"]: k for k in self.client.get("/api/acl-keys").json()["keys"]}
+        self.assertEqual((shown[tokens["key_id"]]["calls_today"], shown[tokens["key_id"]]["tokens_today"]), (1, 50))
+        self.assertEqual(self.client.post("/api/acl-keys", json={"max_calls_day": "many"}).status_code, 400)
+
+    def test_fallback_list_does_not_go_around_the_models_of_a_key(self) -> None:
+        key = self.client.post("/api/acl-keys", json={"label": "x", "allowed_models": ["my/three"]}).json()["api_key"]
+        head = {"Authorization": f"Bearer {key}"}
+        self.assertEqual(self._ask("my/three:fast", headers=head).status_code, 200)
+        self.assertEqual(self._ask("my/three", headers=head, models=["vireonix/x"]).status_code, 403)
+
+    def test_headers_switch_cache_and_token_saver_for_one_request(self) -> None:
+        self.eng.combos["my/three"]["cache"] = True
+        self._ask()
+        self.assertEqual((self._ask().headers["x-iishko-cache"], self._asked()), ("HIT", []))
+        self._ask(provider={"only": ["vireonix"]})
+        self.assertEqual(self._asked(), ["b"])
+        for value in ("off", "refresh"):
+            self._ask(headers={"X-Iishko-Cache": value})
+            self.assertEqual(self._asked(), ["a"])
+        self.eng.cp.update_settings({"terse_mode": True})
+        self._ask(text="again")
+        self.assertGreater(len(self.calls[0][1]["messages"]), 1)
+        self._ask(text="again", headers={"X-Iishko-Token-Saver": "off"})
+        self.assertEqual(self.calls[0][1]["messages"], [{"role": "user", "content": "again"}])
+
+    def test_usage_by_hour_and_day(self) -> None:
+        self._ask()
+        self.replies = {"a": (500, "down")}
+        self._ask()
+        for hours, steps in ((24, 24), (168, 7), (720, 30)):
+            u = self.client.get(f"/api/usage?hours={hours}&tz_offset_min=180").json()
+            self.assertEqual(len(u["buckets"]), steps)
+            self.assertEqual((u["buckets"][-1]["calls"], u["buckets"][-1]["failed"], u["buckets"][-1]["tokens_in"]), (3, 1, 60))
+        self.assertEqual({p["name"]: p["ok"] for p in u["providers"]}, {"kilo-ai-gateway": 1, "vireonix": 1})
+
+
 class TestNumbersAreMeasured(unittest.TestCase):
     """What the dashboard, the status page and the catalog show must come from data, also when the data is bad news."""
 
