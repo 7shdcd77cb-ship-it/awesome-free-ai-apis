@@ -68,9 +68,9 @@ def _save_user_cfg(cfg: dict[str, Any]) -> None:
 
 
 def _builtin_providers() -> dict[str, dict[str, Any]]:
-    from features import DIRECT_VENDORS, UNCENSORED_HOSTED
+    from features import DIRECT_VENDORS, UNCENSORED_HOSTED, WEB_COOKIE_PROVIDERS
 
-    return {p["id"]: p for p in (*DIRECT_VENDORS, *UNCENSORED_HOSTED, *_load_presets().get("providers", []))}
+    return {p["id"]: p for p in (*DIRECT_VENDORS, *UNCENSORED_HOSTED, *WEB_COOKIE_PROVIDERS, *_load_presets().get("providers", []))}
 
 
 def cmd_start(args: argparse.Namespace) -> int:
@@ -584,8 +584,93 @@ def cmd_sync(args: argparse.Namespace) -> int:
             return 1
 
 
+def cmd_cookies(args: argparse.Namespace) -> int:
+    """Manage real Web-Cookie & Browser-Session providers (list, add from string/@file, live test)."""
+    from cookie_adapters import HAS_CURL_CFFI, WEB_COOKIE_PROVIDERS, parse_cookie_blob
+    from features import resolve_provider_id
+
+    if args.action == "list":
+        cfg = _load_user_cfg().get("providers") or {}
+        print(f"Web-Cookie & Browser-Session Platforms ({len(WEB_COOKIE_PROVIDERS)} real protocol adapters · curl_cffi={'YES' if HAS_CURL_CFFI else 'no (pip install curl_cffi)'}):\n")
+        for idx, wc in enumerate(WEB_COOKIE_PROVIDERS, 1):
+            pid = wc["id"]
+            n_keys = len((cfg.get(pid) or {}).get("api_keys") or [])
+            st = f"SAVED({n_keys})" if n_keys else "ready-to-add"
+            tools = " · TOOLS" if wc.get("supports_tools") else ""
+            cf = " · CF-TLS" if wc.get("needs_cf_tls") else ""
+            print(f"{idx:2d}. {pid:<24s} [{st:<12s}] adapter={wc['protocol_adapter']:<18s}{tools}{cf}")
+            print(f"    {wc['name']} — {wc['cookie_hint']}")
+        print("\nAdd a session:  iishkorouter cookies add claude-web 'sessionKey=sk-ant-sid01-...'")
+        print("Or from file :  iishkorouter cookies add auto @cookies.txt   (supports EditThisCookie JSON, Netscape cookies.txt, DevTools cURL)")
+        return 0
+
+    if args.action == "add":
+        if not args.cookie:
+            print("Error: pass cookie string or @path/to/cookies.json|cookies.txt")
+            return 1
+        raw_val = args.cookie
+        if raw_val.startswith("@"):
+            p_file = Path(raw_val[1:]).expanduser()
+            if not p_file.is_file():
+                print(f"Error: file not found: {p_file}")
+                return 1
+            raw_val = p_file.read_text(encoding="utf-8", errors="ignore")
+        builtin = _builtin_providers()
+        hint_pid = "" if (not args.provider or args.provider.lower() == "auto") else (resolve_provider_id(args.provider, builtin) or args.provider.lower())
+        parsed = parse_cookie_blob(raw_val, hint_pid)
+        pid = hint_pid or str(parsed.get("provider_id") or "")
+        if not pid or pid not in builtin or builtin[pid].get("protocol_adapter") is None:
+            print(f"Error: could not determine Web-Cookie platform (parsed={parsed.get('format')}). Run `iishkorouter cookies list` and pass provider id explicitly.")
+            return 1
+        cookie_hdr = str(parsed.get("cookie") or raw_val).strip()
+        cfg = _load_user_cfg()
+        provs_cfg = cfg.setdefault("providers", {})
+        entry = provs_cfg.setdefault(pid, {"name": builtin[pid].get("name", pid), "api_keys": [], "enabled": True})
+        keys = entry.setdefault("api_keys", [])
+        if cookie_hdr not in keys:
+            keys.append(cookie_hdr)
+        cbase = (args.base or parsed.get("api_base") or "").strip()
+        if cbase:
+            entry["api_base"] = cbase.rstrip("/")
+        entry["enabled"] = True
+        _save_user_cfg(cfg)
+        names = ", ".join(parsed.get("cookie_names") or []) or "session-token"
+        print(f"[OK] Saved {parsed.get('format', 'raw')} session to '{pid}' (cookies: {names}) -> {PROVIDERS_PATH}")
+        if cbase:
+            print(f"     Custom Base URL: {cbase}")
+        print(f"Test live (with router running): iishkorouter cookies test {pid}")
+        return 0
+
+    if args.action == "test":
+        if not args.provider:
+            print("Error: specify provider id, e.g. `iishkorouter cookies test claude-web`")
+            return 1
+        payload = json.dumps({"provider_id": args.provider, "cookie": args.cookie or "", "custom_base": args.base or ""}).encode("utf-8")
+        req = urllib.request.Request(
+            f"http://127.0.0.1:{args.port}/api/cookies/test",
+            data=payload,
+            headers={"Content-Type": "application/json"},
+            method="POST",
+        )
+        try:
+            with urllib.request.urlopen(req, timeout=25) as r:
+                d = json.loads(r.read().decode("utf-8"))
+        except Exception as exc:
+            print(f"[ERR] Failed to reach iishkoRouter on port {args.port}: {exc}")
+            return 1
+        ok = bool(d.get("ok"))
+        print(f"[{'OK' if ok else 'FAIL'}] {d.get('provider_id', args.provider)} (adapter={d.get('adapter', '?')}) | HTTP {d.get('status', 0)} | {d.get('latency_ms', 0)}ms")
+        if d.get("account"):
+            print(f"  Account: {d['account']}")
+        print(f"  Detail : {d.get('detail', '')}")
+        if d.get("needs_curl_cffi"):
+            print("  Tip    : Install Chrome TLS impersonation with `pip install curl_cffi`")
+        return 0 if ok else 1
+    return 0
+
+
 def main() -> int:
-    ap = argparse.ArgumentParser(description=f"iishkoRouter v{VERSION} CLI — Gateway, Live Chat REPL, Bench, Watch, 16-Tool Auto-Config & 7L Forensic Verify")
+    ap = argparse.ArgumentParser(description=f"iishkoRouter v{VERSION} CLI — Gateway, Live Chat REPL, Web-Cookie Sessions, Bench, Watch, 16-Tool Auto-Config & 7L Forensic Verify")
     ap.add_argument("--port", type=int, default=20128)
     sub = ap.add_subparsers(dest="cmd", required=True)
 
@@ -618,6 +703,13 @@ def main() -> int:
     p_k.add_argument("provider", nargs="?", default="")
     p_k.add_argument("key", nargs="?", default="")
     p_k.set_defaults(func=cmd_keys)
+
+    p_ck = sub.add_parser("cookies", help="Manage 44 real Web-Cookie & browser-session providers (list, add, test)")
+    p_ck.add_argument("action", choices=["list", "add", "test"])
+    p_ck.add_argument("provider", nargs="?", default="", help="Provider id (e.g. claude-web, chatgpt-web, gemini-web, or 'auto')")
+    p_ck.add_argument("cookie", nargs="?", default="", help="Cookie header, DevTools cURL, token, or @path/to/cookies.json|txt")
+    p_ck.add_argument("--base", default="", help="Custom Base URL (for openwebui-cookie / newapi-cookie-bridge)")
+    p_ck.set_defaults(func=cmd_cookies)
 
     p_t = sub.add_parser("top", help="Show Top for Abuz 2.0 ranked pre-wired gateways")
     p_t.add_argument("--limit", "-n", type=int, default=15)

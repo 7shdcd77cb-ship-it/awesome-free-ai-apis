@@ -1,7 +1,8 @@
 """iishkoRouter control plane extensions:
   - Work Starter Pack Generator (5-minute signup & key-setup packs by role)
   - Dedicated Uncensored / Abliterated / Raw Open-Weights Hub
-  - 1-Click Quick-Add (auto-detect key prefix, .env bulk import, URL|key)
+  - Web-Cookie & Browser-Session Protocol Adapters (22 platforms, real per-site drivers)
+  - 1-Click Quick-Add (auto-detect key prefix, .env bulk import, URL|key, cookies/cURL/JSON/Netscape)
   - 1-Click Local Auto-Import & 1-Click CLI Tool Config Writer (+ backup restore)
   - Cloudflare Quick Tunnel / Tailscale Manager & Cross-Device Sync
   - Smart Routing Telemetry, Hierarchical Swarm Run Store & Combo Budgets (SQLite WAL)
@@ -27,9 +28,25 @@ from routing_extras import split_variants
 from token_compactor import scrub_secrets
 try:
     import config_patch as cfgp
+    from cookie_adapters import (
+        COOKIE_ADAPTERS,
+        COOKIE_PROVIDER_ALIASES,
+        HAS_CURL_CFFI,
+        WEB_COOKIE_PROVIDERS,
+        parse_cookie_blob,
+        scan_local_cookie_sessions,
+    )
     from security import db_conn
 except ImportError:
     from iishkorouter import config_patch as cfgp
+    from iishkorouter.cookie_adapters import (
+        COOKIE_ADAPTERS,
+        COOKIE_PROVIDER_ALIASES,
+        HAS_CURL_CFFI,
+        WEB_COOKIE_PROVIDERS,
+        parse_cookie_blob,
+        scan_local_cookie_sessions,
+    )
     from iishkorouter.security import db_conn
 
 DEFAULT_SETTINGS: dict[str, Any] = {
@@ -39,6 +56,7 @@ DEFAULT_SETTINGS: dict[str, Any] = {
     "secret_scrub": True,
     "cache_enabled": True,
     "json_unwrap": True,
+    "smart_exclude_cookies_on_tools": True,
     "enable_request_logs": True,
     "require_api_key": False,
     "max_output_tokens": 0,
@@ -94,7 +112,7 @@ SERVICE_PROVIDERS: list[dict[str, Any]] = [
     {"id": "keenable", "name": "Keenable (поиск для /v1/search)", "url": "https://keenable.ai/", "api_base": "", "search_base": "https://api.keenable.ai/v1", "quota_summary": "100 000 поисков в месяц"},
 ]
 
-# Short and former names -> id in presets.json
+# Short and former names -> id in presets.json / WEB_COOKIE_PROVIDERS
 PROVIDER_ALIASES: dict[str, str] = {
     "nvidia": "nvidia-nim-build-nvidia-com",
     "nvidia-nim": "nvidia-nim-build-nvidia-com",
@@ -103,6 +121,7 @@ PROVIDER_ALIASES: dict[str, str] = {
     "cerebras": "cerebras-inference",
     "mancer-tech": "mancer",
     "mistral-la-plateforme": "mistral",
+    **COOKIE_PROVIDER_ALIASES,
 }
 
 # The one table of key looks: quick add and the bulk key checker both use it. A bare `sk-...` is not here on
@@ -152,6 +171,26 @@ ENV_NAME_TO_PROVIDER: dict[str, str] = {
     "ARLIAI_API_KEY": "arliai",
     "ELECTRONHUB_API_KEY": "electronhub",
     "KEENABLE_API_KEY": "keenable",
+    # Web-cookie / browser-session env variables
+    "CLAUDE_WEB_COOKIE": "claude-web",
+    "CHATGPT_WEB_COOKIE": "chatgpt-web",
+    "GEMINI_WEB_COOKIE": "gemini-web",
+    "GROK_WEB_COOKIE": "grok-web",
+    "QWEN_WEB_COOKIE": "qwen-web",
+    "ZAI_GLM_WEB_COOKIE": "zai-glm-web",
+    "DEEPSEEK_WEB_COOKIE": "deepseek-web",
+    "KIMI_WEB_COOKIE": "kimi-web",
+    "GITHUB_COPILOT_TOKEN": "github-copilot-session",
+    "PERPLEXITY_WEB_COOKIE": "perplexity-web",
+    "HUGGINGFACE_CHAT_WEB_COOKIE": "huggingface-chat-web",
+    "MISTRAL_WEB_COOKIE": "mistral-web",
+    "POE_WEB_COOKIE": "poe-web",
+    "MINIMAX_WEB_COOKIE": "minimax-web",
+    "YOU_WEB_COOKIE": "you-web",
+    "VENICE_WEB_COOKIE": "venice-web",
+    "PUTER_AUTH_TOKEN": "puter-web",
+    "BLACKBOX_WEB_COOKIE": "blackbox-web",
+    "STEPFUN_WEB_COOKIE": "stepfun-web",
 }
 
 # A key next to one of these belongs to whatever the variable points at, not to the vendor.
@@ -971,22 +1010,49 @@ def _custom_endpoint(url: str, key: str, model: str = "", name: str = "") -> dic
 
 
 def parse_quick_add_input(raw_text: str, providers_map: dict[str, dict[str, Any]]) -> list[dict[str, Any]]:
-    """Turn pasted text into keys and endpoints, one per line:
+    """Turn pasted text into keys, cookies and endpoints:
 
-      - a bare key with a vendor's prefix (`KEY_PREFIXES`)
-      - `NAME=value` or `export NAME=value` for known variables
-      - `https://api.example.com/v1 | key [| model]`, `name | https://... | key [| model]` or a bare URL
-      - `provider: key`
+      - EditThisCookie JSON array, Netscape cookies.txt or browser `curl` with `Cookie:`
+      - a bare key or session token with a known prefix (`KEY_PREFIXES`, `sk-ant-sid01-`, `ghu_`)
+      - `NAME=value` or `export NAME=value` for known variables (incl. `*_COOKIE`)
+      - `https://api.example.com/v1 | key [| model]` or `https://panel.example.com | session=...`
+      - `provider: key` (including `claude-web: sessionKey=...`, `qwen-web: token=...`, etc.)
+      - raw browser `Cookie:` lines with recognizable cookie names (`sessionKey=`, `__Secure-1PSID=`, `p-b=`, `kimi-auth=`, ...)
 
     A line that fits none of these comes back as `{"kind": "unknown", "error": ...}`, never silently dropped.
     """
+    raw_stripped = (raw_text or "").strip()
+    if not raw_stripped:
+        return []
+
+    # Whole-blob cookie formats (EditThisCookie JSON, Netscape cookies.txt, browser Copy-as-cURL)
+    if (
+        raw_stripped.startswith("[")
+        or (raw_stripped.startswith("{") and '"cookies"' in raw_stripped)
+        or "# Netscape" in raw_stripped
+        or ("\t" in raw_stripped and bool(re.search(r"(?m)^[^\s#]+\t(?:TRUE|FALSE)\t/", raw_stripped)))
+        or (re.match(r"^curl\s+", raw_stripped, re.I) and re.search(r"(?:cookie\s*:|-b\s|--cookie\s)", raw_stripped, re.I))
+    ):
+        blob = parse_cookie_blob(raw_stripped)
+        if blob["ok"] and blob["provider_id"] in providers_map:
+            return [{
+                "kind": "cookie",
+                "provider_id": blob["provider_id"],
+                "key": blob["cookie"],
+                "api_base": blob.get("api_base", ""),
+                "source": f"cookie:{blob['format']}",
+            }]
+
     by_env = {str(m.get("env_key")).upper(): pid for pid, m in providers_map.items() if m.get("env_key")}
     results: list[dict[str, Any]] = []
 
-    def _key(pid: str, key: str, source: str) -> None:
-        results.append({"kind": "key", "provider_id": pid, "key": key, "source": source})
+    def _key(pid: str, key: str, source: str, kind: str = "key", api_base: str = "") -> None:
+        item: dict[str, Any] = {"kind": kind, "provider_id": pid, "key": key, "source": source}
+        if api_base:
+            item["api_base"] = api_base
+        results.append(item)
 
-    for raw_line in (raw_text or "").splitlines():
+    for raw_line in raw_stripped.splitlines():
         line = raw_line.strip().removeprefix("export ").strip()
         if not line or line.startswith("#"):
             continue
@@ -996,6 +1062,12 @@ def parse_quick_add_input(raw_text: str, providers_map: dict[str, dict[str, Any]
             name = "" if parts[0].startswith("http") else parts.pop(0)
             if parts and parts[0].startswith("http"):
                 url, key, model = (parts + ["", ""])[:3]
+                # Panel URL | session=... / token=... -> real cookie bridge
+                if not name and re.match(r"^(?:cookie\s*:\s*)?(?:session|token|new-api-user)\s*=", key, re.I):
+                    blob = parse_cookie_blob(f"{url} | {key}")
+                    if blob["ok"] and blob["provider_id"] in providers_map:
+                        _key(blob["provider_id"], blob["cookie"], "cookie:url", kind="cookie", api_base=blob["api_base"])
+                        continue
                 results.append(_custom_endpoint(url, key, model, name))
                 continue
         if line.startswith(("http://", "https://")):
@@ -1009,26 +1081,44 @@ def parse_quick_add_input(raw_text: str, providers_map: dict[str, dict[str, Any]
                 continue
             pid = ENV_NAME_TO_PROVIDER.get(var) or by_env.get(var, "")
             if pid in providers_map:
-                _key(pid, val, f"env:{var}")
+                is_c = (providers_map[pid].get("auth_mode") == "cookie")
+                _key(pid, val, f"env:{var}", kind="cookie" if is_c else "key")
                 continue
-            if re.search(r"KEY|TOKEN", var):  # a .env also holds ports, flags and database URLs: not worth a complaint
+            if re.search(r"KEY|TOKEN|COOKIE", var):  # a .env also holds ports, flags and database URLs: not worth a complaint
                 results.append({"kind": "unknown", "error": f"{var}: не знаю такого провайдера. Если это OpenAI-совместимый API, добавь строкой «https://адрес/v1 | ключ»"})
             continue
 
         head, colon, tail = line.partition(":")
-        if colon and tail.strip():
+        if colon and tail.strip() and head.strip().lower() != "cookie":
             pid = resolve_provider_id(head, providers_map)
             if pid:
-                _key(pid, tail.strip(), "explicit")
+                is_c = (providers_map[pid].get("auth_mode") == "cookie")
+                val_s = tail.strip()
+                if is_c:
+                    blob = parse_cookie_blob(val_s, pid)
+                    _key(pid, blob["cookie"] or val_s, "cookie:explicit", kind="cookie", api_base=blob.get("api_base", ""))
+                else:
+                    _key(pid, val_s, "explicit")
             else:
                 results.append({"kind": "unknown", "error": f"Провайдера «{head.strip()[:20]}» в роутере нет"})
             continue
 
+        # Distinctive browser session / cookie header lines
+        if line.startswith("sk-ant-sid01-") and "claude-web" in providers_map:
+            _key("claude-web", f"sessionKey={line}", "cookie:auto-prefix", kind="cookie")
+            continue
+        if line.startswith("ghu_") and "github-copilot-session" in providers_map:
+            _key("github-copilot-session", line, "cookie:auto-prefix", kind="cookie")
+            continue
+        if "=" in line and not line.startswith("sk-"):
+            blob = parse_cookie_blob(line)
+            if blob["ok"] and blob["provider_id"] in providers_map:
+                _key(blob["provider_id"], blob["cookie"], f"cookie:{blob['format']}", kind="cookie")
+                continue
+
         pid = next((target for prefix, target in KEY_PREFIXES if line.startswith(prefix)), "")
         if pid in providers_map:
             _key(pid, line, "auto-prefix")
-        elif line.startswith("sk-ant-"):
-            results.append({"kind": "unknown", "error": f"«{line[:10]}…» это сессия или токен подписки Claude, а не API-ключ. Такой роутер не использует и не сохраняет"})
         else:
             hint = "так начинаются ключи OpenAI, DeepSeek и большинства шлюзов" if line.startswith("sk-") else "префикс незнаком"
             results.append({"kind": "unknown", "error": f"«{line[:6]}…»: {hint}. Напиши «провайдер: ключ» или «https://адрес/v1 | ключ»"})
@@ -1041,7 +1131,7 @@ def _same_host(url: str, provider: dict[str, Any]) -> bool:
 
 
 def scan_local_environment(providers_map: dict[str, dict[str, Any]], env: dict[str, str] | None = None, home: Path | None = None) -> list[dict[str, Any]]:
-    """Look for API keys in the environment, .env files and CLI configs. Nothing leaves this machine.
+    """Look for API keys and local IDE session tokens in the environment, .env files and CLI configs. Nothing leaves this machine.
 
     Each item is `{"provider_id", "key", "source"}`, or `{"provider_id", "source", "skip": why}` for a key that
     is there but must not be taken.
@@ -1087,6 +1177,9 @@ def scan_local_environment(providers_map: dict[str, dict[str, Any]], env: dict[s
     for pname, pval in (_json(home / ".config" / "opencode" / "opencode.json").get("provider") or {}).items():
         opts = (pval.get("options") if isinstance(pval, dict) else None) or {}
         _add(resolve_provider_id(pname, providers_map), str(opts.get("apiKey") or ""), "cli:opencode.json", str(opts.get("baseURL") or ""))
+
+    for sess in scan_local_cookie_sessions(home):
+        _add(sess["provider_id"], sess["key"], sess["source"])
 
     return found
 

@@ -1173,11 +1173,19 @@ class TestProvidersAndKeys(unittest.TestCase):
 
     def test_what_is_not_understood_is_reported_and_not_stored(self) -> None:
         before = {pid: len(pool) for pid, pool in self.eng.key_pools.items()}
-        res = self.eng.quick_add("sk-1234567890abcdef1234\nsk-ant-sid01-abcdef1234567890\nTAVILY_API_KEY=tvly-1234567890\nclaude-web:sessionKey=sk-ant-sid01-xyz")
+        res = self.eng.quick_add("sk-1234567890abcdef1234\nTAVILY_API_KEY=tvly-1234567890\nnosuch-provider:some-secret-abcdef1234")
         self.assertFalse(res["ok"])
-        self.assertEqual(len(res["errors"]), 4)
+        self.assertEqual(len(res["errors"]), 3)
         self.assertNotIn("abcdef1234", "".join(res["errors"]))
         self.assertEqual({pid: len(pool) for pid, pool in self.eng.key_pools.items()}, before)
+
+        # Real Web-Cookie sessions and tokens ARE understood and stored safely under their protocol-adapted provider
+        ok_res = self.eng.quick_add("sk-ant-sid01-abcdef1234567890\nghu_1234567890abcdef123456\nclaude-web:sessionKey=sk-ant-sid01-xyz987654321")
+        self.assertTrue(ok_res["ok"])
+        self.assertEqual(ok_res["errors"], [])
+        self.assertEqual([a["provider_id"] for a in ok_res["added"]], ["claude-web", "github-copilot-session", "claude-web"])
+        self.assertTrue(self.eng.is_provider_ready("claude-web"))
+        self.assertTrue(self.eng.is_provider_ready("github-copilot-session"))
 
     def test_a_vendor_is_called_only_for_its_own_models(self) -> None:
         self.eng.quick_add("sk-proj-1234567890abcdef\nsk-ant-api03-1234567890abcdef\ndeepseek: sk-1234567890abcdef")
@@ -1769,12 +1777,18 @@ class TestV4HardeningAndStability(unittest.TestCase):
         self.assertIn("heuristic", tok["estimator"])
 
     def test_v41_no_potemkin_stubs_and_unified_version(self) -> None:
+        from cookie_adapters import COOKIE_ADAPTERS, WEB_COOKIE_PROVIDERS
 
         self.assertEqual(VERSION, "4.1.0")
         self.assertFalse((Path(__file__).resolve().parent.parent / "iishkorouter-blood").exists())
-        # Browser sessions never worked as an API: no provider for them and no field asking for one
-        self.assertEqual(sum(1 for p in self.eng.providers.values() if p.get("auth_mode") == "cookie"), 0)
-        self.assertNotIn("sessionKey", self.client.get("/").text)
+        # Anti-Potemkin invariant: EVERY Web-Cookie provider MUST be backed by a real wire-protocol adapter
+        cookie_provs = [p for p in self.eng.providers.values() if p.get("auth_mode") == "cookie"]
+        self.assertGreaterEqual(len(cookie_provs), 40)
+        self.assertEqual(len(cookie_provs), len(WEB_COOKIE_PROVIDERS))
+        for cp in cookie_provs:
+            adapter_name = cp.get("protocol_adapter")
+            self.assertIn(adapter_name, COOKIE_ADAPTERS, f"Cookie provider {cp['id']} has no real protocol adapter")
+            self.assertTrue(cp.get("models"), f"Cookie provider {cp['id']} has no models")
 
         self.assertEqual(self.client.get("/health").json()["version"], VERSION)
         self.assertEqual(self.client.get("/api/security/status").json()["version"], VERSION)
@@ -2233,6 +2247,344 @@ class TestNumbersAreMeasured(unittest.TestCase):
             ("GPU sandboxes", "05-compute-vps-sandboxes"),
         ):
             self.assertEqual(classify({"title": title})[0], department, title)
+
+
+@unittest.skipUnless(HAS_FASTAPI, "fastapi/httpx not installed")
+class TestCookieProtocolAdapters(unittest.TestCase):
+    """Offline mocked wire-protocol, multi-format parser, SSRF, tool-gating & API tests for 44 Web-Cookie platforms."""
+
+    def setUp(self) -> None:
+        from cookie_adapters import _SESSION_CACHE
+
+        _SESSION_CACHE.clear()
+        self.tmp = tempfile.TemporaryDirectory()
+        self.dir = Path(self.tmp.name)
+        self.eng = IishkoRouterEngine(db_path=self.dir / "state.db", port=20128)
+        self._old_engine = router_server.engine
+        router_server.engine = self.eng
+        self.client = TestClient(router_server.app)
+
+    def tearDown(self) -> None:
+        router_server.engine = self._old_engine
+        asyncio.run(self.eng.close())
+        self.tmp.cleanup()
+
+    def _run_with_mock(self, handler, coro_fn):
+        async def _runner():
+            old = self.eng.client
+            self.eng.client = httpx.AsyncClient(transport=httpx.MockTransport(handler))
+            try:
+                return await coro_fn()
+            finally:
+                await self.eng.client.aclose()
+                self.eng.client = old
+
+        return asyncio.run(_runner())
+
+    def test_all_44_platforms_mapped_and_multi_format_parser(self) -> None:
+        from cookie_adapters import COOKIE_ADAPTERS, WEB_COOKIE_PROVIDERS, parse_cookie_blob
+
+        self.assertGreaterEqual(len(WEB_COOKIE_PROVIDERS), 44)
+        ids = [p["id"] for p in WEB_COOKIE_PROVIDERS]
+        self.assertEqual(len(ids), len(set(ids)), "Duplicate cookie provider IDs")
+        for p in WEB_COOKIE_PROVIDERS:
+            self.assertIn(p["protocol_adapter"], COOKIE_ADAPTERS)
+            self.assertIn(p["id"], self.eng.providers)
+            self.assertEqual(self.eng.providers[p["id"]]["auth_mode"], "cookie")
+
+        # 1. Chrome DevTools Copy as cURL
+        p_curl = parse_cookie_blob("curl 'https://claude.ai/api/organizations' -H 'cookie: sessionKey=sk-ant-sid01-demo123456; __cf_bm=abc'")
+        self.assertTrue(p_curl["ok"])
+        self.assertEqual(p_curl["format"], "curl")
+        self.assertEqual(p_curl["provider_id"], "claude-web")
+        self.assertIn("sessionKey", p_curl["cookie_names"])
+
+        # 2. EditThisCookie JSON + longest-domain disambiguation (aistudio.google.com vs gemini.google.com; x.com vs grok.com)
+        etc_aistudio = json.dumps([
+            {"domain": ".aistudio.google.com", "name": "SAPISID", "value": "sap123456"},
+            {"domain": ".google.com", "name": "__Secure-1PSID", "value": "psid999"},
+        ])
+        p_ai = parse_cookie_blob(etc_aistudio)
+        self.assertTrue(p_ai["ok"])
+        self.assertEqual(p_ai["format"], "json_cookies")
+        self.assertEqual(p_ai["provider_id"], "aistudio-web")
+
+        etc_xgrok = json.dumps([
+            {"domain": ".x.com", "name": "auth_token", "value": "xauth123"},
+            {"domain": ".x.com", "name": "ct0", "value": "csrf456"},
+        ])
+        self.assertEqual(parse_cookie_blob(etc_xgrok)["provider_id"], "grok-x-web")
+        etc_grok = json.dumps([{"domain": ".grok.com", "name": "sso", "value": "sso123"}])
+        self.assertEqual(parse_cookie_blob(etc_grok)["provider_id"], "grok-web")
+
+        # 3. Netscape cookies.txt
+        netscape = "# Netscape HTTP Cookie File\n.gemini.google.com\tTRUE\t/\tTRUE\t2147483647\t__Secure-1PSID\tgpsid123\n.gemini.google.com\tTRUE\t/\tTRUE\t2147483647\t__Secure-1PSIDTS\tgts456\n"
+        p_ns = parse_cookie_blob(netscape)
+        self.assertTrue(p_ns["ok"])
+        self.assertEqual(p_ns["format"], "netscape_txt")
+        self.assertEqual(p_ns["provider_id"], "gemini-web")
+
+        # 4. URL | session=... (NewAPI / OpenWebUI bridge)
+        p_pipe = parse_cookie_blob("https://panel.example.com | session=MTc2 panel_sess; New-Api-User=7")
+        self.assertTrue(p_pipe["ok"])
+        self.assertEqual(p_pipe["provider_id"], "newapi-cookie-bridge")
+        self.assertEqual(p_pipe["api_base"], "https://panel.example.com")
+
+        # 5. Bare tokens
+        self.assertEqual(parse_cookie_blob("sk-ant-sid01-baretoken123456")["provider_id"], "claude-web")
+        self.assertEqual(parse_cookie_blob("ghu_barecopilottoken1234567890")["provider_id"], "github-copilot-session")
+
+    def test_claude_chatgpt_gemini_real_wire_protocols_sync_and_stream(self) -> None:
+        seen_paths: list[str] = []
+
+        def handler(req: httpx.Request) -> httpx.Response:
+            u = str(req.url)
+            seen_paths.append(f"{req.method} {req.url.host}{req.url.path}")
+            # Claude.ai 3-step handshake
+            if u == "https://claude.ai/api/organizations":
+                self.assertIn("sessionKey=sk-ant-sid01-test", req.headers.get("cookie", ""))
+                return httpx.Response(200, json=[{"uuid": "org-111", "name": "TestOrg"}])
+            if u == "https://claude.ai/api/organizations/org-111/chat_conversations":
+                return httpx.Response(201, json={"uuid": "conv-222"})
+            if u == "https://claude.ai/api/organizations/org-111/chat_conversations/conv-222/completion":
+                sse = (
+                    'data: {"delta":{"type":"thinking_delta","thinking":"step1"}}\n\n'
+                    'data: {"delta":{"type":"text_delta","text":"Hello from Claude Web"}}\n\n'
+                    "data: [DONE]\n"
+                )
+                return httpx.Response(200, text=sse, headers={"content-type": "text/event-stream"})
+            # ChatGPT 2-step handshake
+            if u == "https://chatgpt.com/api/auth/session":
+                return httpx.Response(200, json={"accessToken": "eyJ.mock.jwt", "user": {"email": "u@example.com"}})
+            if u == "https://chatgpt.com/backend-api/conversation":
+                self.assertEqual(req.headers.get("authorization"), "Bearer eyJ.mock.jwt")
+                sse = 'data: {"message":{"author":{"role":"assistant"},"content":{"parts":["Hello from ChatGPT Web"]}}}\n\ndata: [DONE]\n'
+                return httpx.Response(200, text=sse)
+            # Gemini SNlM0e + StreamGenerate RPC
+            if u == "https://gemini.google.com/app":
+                return httpx.Response(200, text='<html>"SNlM0e":"AT_NONCE_99","cfb2h":"boq_test_bl"</html>')
+            if "BardFrontendService/StreamGenerate" in u:
+                inner = json.dumps([None, None, None, None, [["rc_1", ["Hello from Gemini Web"]]]])
+                body = ")]}'\n\n" + json.dumps([["wrb.fr", None, inner]]) + "\n"
+                return httpx.Response(200, text=body)
+            return httpx.Response(404, text=f"unexpected {u}")
+
+        self.eng.save_provider_config("claude-web", api_keys=["sessionKey=sk-ant-sid01-test"])
+        self.eng.save_provider_config("chatgpt-web", api_keys=["__Secure-next-auth.session-token=cgpt_tok"])
+        self.eng.save_provider_config("gemini-web", api_keys=["__Secure-1PSID=psid_1; __Secure-1PSIDTS=ts_1"])
+
+        async def _verify_all():
+            # Claude sync + SSE stream
+            c_res = await self.eng.chat_completions({"model": "claude-web/claude-opus-5-6", "messages": [{"role": "user", "content": "hi"}], "stream": False})
+            self.assertEqual(c_res["choices"][0]["message"]["content"], "Hello from Claude Web")
+            self.assertEqual(c_res["choices"][0]["message"]["reasoning_content"], "step1")
+            c_stream, _hdrs = await self.eng.chat_completions({"model": "claude-web/claude-opus-5-6", "messages": [{"role": "user", "content": "hi"}], "stream": True})
+            chunks = "".join([c.decode("utf-8") if isinstance(c, bytes) else c async for c in c_stream])
+            self.assertIn("Hello from Claude Web", chunks)
+            self.assertIn("[DONE]", chunks)
+            # ChatGPT sync
+            g_res = await self.eng.chat_completions({"model": "chatgpt-web/gpt-6.3-astra", "messages": [{"role": "user", "content": "hi"}], "stream": False})
+            self.assertEqual(g_res["choices"][0]["message"]["content"], "Hello from ChatGPT Web")
+            # Gemini sync
+            m_res = await self.eng.chat_completions({"model": "gemini-web/gemini-4-carbon", "messages": [{"role": "user", "content": "hi"}], "stream": False})
+            self.assertEqual(m_res["choices"][0]["message"]["content"], "Hello from Gemini Web")
+
+        self._run_with_mock(handler, _verify_all)
+        self.assertIn("GET claude.ai/api/organizations", seen_paths)
+        self.assertIn("GET chatgpt.com/api/auth/session", seen_paths)
+        self.assertIn("GET gemini.google.com/app", seen_paths)
+
+    def test_copilot_aistudio_xgrok_arena_duck_venice_puter_newapi_protocols(self) -> None:
+        checked_headers: dict[str, str] = {}
+
+        def handler(req: httpx.Request) -> httpx.Response:
+            u = str(req.url)
+            # GitHub Copilot token exchange + native tool_calls
+            if u == "https://api.github.com/copilot_internal/v2/token":
+                return httpx.Response(200, json={"token": "tid=cop_jwt_99", "expires_at": int(time.time()) + 1800})
+            if u == "https://api.githubcopilot.com/chat/completions":
+                self.assertEqual(req.headers.get("authorization"), "Bearer tid=cop_jwt_99")
+                return httpx.Response(200, json={
+                    "id": "cop1", "object": "chat.completion", "model": "claude-sonnet-5-6",
+                    "choices": [{"index": 0, "message": {"role": "assistant", "content": "", "tool_calls": [{"id": "tc1", "type": "function", "function": {"name": "ls", "arguments": "{}"}}]}, "finish_reason": "tool_calls"}],
+                })
+            # AI Studio SHA-1 SAPISIDHASH
+            if "MakerSuiteService/GenerateContent" in u:
+                checked_headers["aistudio_auth"] = req.headers.get("authorization", "")
+                return httpx.Response(200, json={"candidates": [{"content": {"parts": [{"text": "AI Studio OK"}]}}]})
+            # X.com Grok x-csrf-token
+            if u == "https://grok.x.com/2/grok/add_response.json":
+                checked_headers["x_csrf"] = req.headers.get("x-csrf-token", "")
+                return httpx.Response(200, text='{"result":{"message":"X Grok OK"}}\n')
+            # LMArena a0:/ag: stream
+            if u == "https://lmarena.ai/api/stream/create-evaluation":
+                return httpx.Response(200, text='ag:"think"\na0:"Arena "\na0:"OK"\n')
+            # Duck.ai x-vqd-4 handshake
+            if u == "https://duckduckgo.com/duckchat/v1/status":
+                return httpx.Response(200, headers={"x-vqd-4": "vqd_live_42"})
+            if u == "https://duckduckgo.com/duckchat/v1/chat":
+                self.assertEqual(req.headers.get("x-vqd-4"), "vqd_live_42")
+                return httpx.Response(200, text='data: {"message":"Duck OK"}\n\ndata: [DONE]\n')
+            # Venice NDJSON
+            if u == "https://outerface.venice.ai/api/inference/chat":
+                return httpx.Response(200, text='{"kind":"content","content":"Venice Raw OK"}\n')
+            # Puter /drivers/call
+            if u == "https://api.puter.com/drivers/call":
+                return httpx.Response(200, json={"result": {"message": {"content": "Puter OK"}}})
+            # NewAPI cookie -> /api/token/ -> /v1/chat/completions
+            if u == "https://panel.example.com/api/token/?p=0&size=10":
+                return httpx.Response(200, json={"data": [{"name": "default", "key": "abc123456", "status": 1}]})
+            if u == "https://panel.example.com/v1/chat/completions":
+                self.assertEqual(req.headers.get("authorization"), "Bearer sk-abc123456")
+                return httpx.Response(200, json={"id": "na1", "choices": [{"index": 0, "message": {"role": "assistant", "content": "NewAPI Bridge OK"}, "finish_reason": "stop"}]})
+            return httpx.Response(404, text=u)
+
+        self.eng.save_provider_config("github-copilot-session", api_keys=["ghu_test_copilot_token"])
+        self.eng.save_provider_config("aistudio-web", api_keys=["SAPISID=my_sapisid_secret; __Secure-1PSID=psid_ok"])
+        self.eng.save_provider_config("grok-x-web", api_keys=["auth_token=xa_1; ct0=csrf_token_xyz"])
+        self.eng.save_provider_config("arena-web", api_keys=["arena-auth-prod-v1=ar_tok"])
+        self.eng.save_provider_config("duck-ai", api_keys=["vqd=auto"])
+        self.eng.save_provider_config("venice-web", api_keys=["__Secure-authjs.session-token=ven_tok"])
+        self.eng.save_provider_config("puter-web", api_keys=["puter_jwt_token"])
+        self.eng.save_provider_config("newapi-cookie-bridge", api_keys=["session=panel_cookie"], custom_base="https://panel.example.com")
+
+        async def _verify_all():
+            r_cop = await self.eng.chat_completions({"model": "github-copilot-session/claude-sonnet-5-6", "messages": [{"role": "user", "content": "run ls"}], "tools": [{"type": "function", "function": {"name": "ls"}}], "stream": False})
+            self.assertEqual(r_cop["choices"][0]["message"]["tool_calls"][0]["function"]["name"], "ls")
+            r_ais = await self.eng.chat_completions({"model": "aistudio-web/gemini-4-carbon", "messages": [{"role": "user", "content": "hi"}], "stream": False})
+            self.assertEqual(r_ais["choices"][0]["message"]["content"], "AI Studio OK")
+            r_xg = await self.eng.chat_completions({"model": "grok-x-web/grok-4.7", "messages": [{"role": "user", "content": "hi"}], "stream": False})
+            self.assertEqual(r_xg["choices"][0]["message"]["content"], "X Grok OK")
+            r_ar = await self.eng.chat_completions({"model": "arena-web/claude-opus-5-6", "messages": [{"role": "user", "content": "hi"}], "stream": False})
+            self.assertEqual(r_ar["choices"][0]["message"]["content"], "Arena OK")
+            r_dk = await self.eng.chat_completions({"model": "duck-ai/gpt-4o-mini", "messages": [{"role": "user", "content": "hi"}], "stream": False})
+            self.assertEqual(r_dk["choices"][0]["message"]["content"], "Duck OK")
+            r_vn = await self.eng.chat_completions({"model": "venice-web/venice-uncensored-1.2", "messages": [{"role": "user", "content": "hi"}], "stream": False})
+            self.assertEqual(r_vn["choices"][0]["message"]["content"], "Venice Raw OK")
+            r_pt = await self.eng.chat_completions({"model": "puter-web/claude-opus-5-6", "messages": [{"role": "user", "content": "hi"}], "stream": False})
+            self.assertEqual(r_pt["choices"][0]["message"]["content"], "Puter OK")
+            r_na = await self.eng.chat_completions({"model": "newapi-cookie-bridge/claude-opus-5-6", "messages": [{"role": "user", "content": "hi"}], "stream": False})
+            self.assertEqual(r_na["choices"][0]["message"]["content"], "NewAPI Bridge OK")
+
+        self._run_with_mock(handler, _verify_all)
+        self.assertRegex(checked_headers.get("aistudio_auth", ""), r"^SAPISIDHASH \d+_[0-9a-f]{40}$")
+        self.assertEqual(checked_headers.get("x_csrf"), "csrf_token_xyz")
+
+    def test_cloudflare_hint_ssrf_guard_tool_gating_and_api_endpoints(self) -> None:
+        from cookie_adapters import scan_local_cookie_sessions
+
+        # 1. Cloudflare 403 detection returns actionable curl_cffi hint
+        def cf_handler(_req: httpx.Request) -> httpx.Response:
+            return httpx.Response(403, text="<html>Just a moment...</html>", headers={"cf-mitigated": "challenge"})
+
+        cf_res = self._run_with_mock(cf_handler, lambda: self.eng.verify_cookie_session("claude-web", "sessionKey=sk-ant-sid01-cf"))
+        self.assertFalse(cf_res["ok"])
+        self.assertIn("curl_cffi", cf_res["detail"])
+
+        # 2. FastAPI /api/cookies/* endpoints (zero secret echo + SSRF guard)
+        r_list = self.client.get("/api/cookies/providers")
+        self.assertEqual(r_list.status_code, 200)
+        self.assertGreaterEqual(r_list.json()["total"], 44)
+
+        raw_secret = "sessionKey=sk-ant-sid01-SUPER_SECRET_NEVER_ECHO"
+        r_parse = self.client.post("/api/cookies/parse", json={"raw": raw_secret})
+        self.assertEqual(r_parse.status_code, 200)
+        self.assertEqual(r_parse.json()["provider_id"], "claude-web")
+        self.assertNotIn("SUPER_SECRET_NEVER_ECHO", r_parse.text)
+
+        # SSRF blocked on private NewAPI panel URL
+        r_ssrf = self.client.post("/api/cookies/import", json={"provider_id": "newapi-cookie-bridge", "cookie": "session=abc", "custom_base": "http://169.254.169.254/latest"})
+        self.assertEqual(r_ssrf.status_code, 400)
+
+        # Valid import & /api/providers/{id} cookie comma-preservation
+        r_imp = self.client.post("/api/cookies/import", json={"provider_id": "claude-web", "cookie": raw_secret})
+        self.assertEqual(r_imp.status_code, 200)
+        self.assertTrue(r_imp.json()["ok"])
+        self.assertNotIn("SUPER_SECRET_NEVER_ECHO", r_imp.text)
+        self.assertTrue(self.eng.is_provider_ready("claude-web"))
+
+        # Cookie with comma must NOT be split into 2 keys by /api/providers/{id}
+        r_comma = self.client.post("/api/providers/qwen-web", json={"api_keys": "token=eyJabc,def; theme=dark"})
+        self.assertEqual(r_comma.status_code, 200)
+        self.assertEqual(len(self.eng.key_pools["qwen-web"]), 1)
+        self.assertEqual(self.eng.key_pools["qwen-web"][0].key, "token=eyJabc,def; theme=dark")
+
+        # /api/connect/curl auto-routes DevTools browser cookie cURL directly to real adapter
+        r_curl = self.client.post("/api/connect/curl", json={"curl": "curl 'https://chatgpt.com/backend-api/conversation' -H 'cookie: __Secure-next-auth.session-token=cgpt_curl_99'"})
+        self.assertEqual(r_curl.status_code, 200)
+        self.assertTrue(r_curl.json().get("cookie_session"))
+        self.assertEqual(r_curl.json()["provider"]["id"], "chatgpt-web")
+
+        # 3. auto/cookies combo puts tool-capable cookie bridges first when tools are requested
+        self.eng.save_provider_config("github-copilot-session", api_keys=["ghu_tools_ok_123456"])
+        plan_tools = self.eng._resolve_targets("auto/cookies", [{"role": "user", "content": "call tool"}], has_tools=True)
+        self.assertEqual(plan_tools.targets[0]["provider"], "github-copilot-session")
+
+        # 4. Local Copilot hosts.json auto-discovery
+        cop_dir = self.dir / ".config" / "github-copilot"
+        cop_dir.mkdir(parents=True)
+        (cop_dir / "hosts.json").write_text(json.dumps({"github.com": {"oauth_token": "ghu_discovered_local_999"}}), encoding="utf-8")
+        found_local = scan_local_cookie_sessions(self.dir)
+        self.assertEqual(len(found_local), 1)
+        self.assertEqual(found_local[0]["provider_id"], "github-copilot-session")
+        self.assertEqual(found_local[0]["key"], "ghu_discovered_local_999")
+
+    def test_grok_qwen_zai_deepseek_kimi_and_smart_tool_exclusion(self) -> None:
+        def handler(req: httpx.Request) -> httpx.Response:
+            u = str(req.url)
+            if u == "https://grok.com/rest/app-chat/conversations/new":
+                return httpx.Response(200, text='{"result":{"response":{"token":"Grok ","isThinking":false}}}\n{"result":{"response":{"token":"OK","isThinking":false}}}\n')
+            if u == "https://chat.qwen.ai/api/chat/completions":
+                self.assertEqual(req.headers.get("authorization"), "Bearer qwen_jwt")
+                return httpx.Response(200, text='data: {"choices":[{"delta":{"content":"Qwen OK"}}]}\n\ndata: [DONE]\n')
+            if u == "https://chat.z.ai/api/chat/completions":
+                self.assertEqual(req.headers.get("authorization"), "Bearer zai_jwt")
+                return httpx.Response(200, text='data: {"choices":[{"delta":{"content":"Z.AI OK"}}]}\n\ndata: [DONE]\n')
+            if u == "https://chat.deepseek.com/api/v0/chat_session/create":
+                return httpx.Response(200, json={"data": {"biz_data": {"id": "ds_sess_1"}}})
+            if u == "https://chat.deepseek.com/api/v0/chat/completion":
+                return httpx.Response(200, text='data: {"choices":[{"delta":{"content":"DeepSeek OK"}}]}\n\ndata: [DONE]\n')
+            if u == "https://www.kimi.com/api/chat":
+                return httpx.Response(200, json={"id": "kimi_c1"})
+            if u == "https://www.kimi.com/api/chat/kimi_c1/completion/stream":
+                return httpx.Response(200, text='data: {"event":"cmpl","text":"Kimi OK"}\n\ndata: [DONE]\n')
+            return httpx.Response(404, text=u)
+
+        self.eng.save_provider_config("grok-web", api_keys=["sso=grok_sso_tok; sso-rw=grok_rw"])
+        self.eng.save_provider_config("qwen-web", api_keys=["token=qwen_jwt"])
+        self.eng.save_provider_config("zai-glm-web", api_keys=["token=zai_jwt"])
+        self.eng.save_provider_config("deepseek-web", api_keys=['{"value":"ds_user_tok"}'])
+        self.eng.save_provider_config("kimi-web", api_keys=["kimi-auth=kimi_tok"])
+
+        async def _run():
+            for route, expected in (
+                ("grok-web/grok-4.7", "Grok OK"),
+                ("qwen-web/qwen3-235b-a22b", "Qwen OK"),
+                ("zai-glm-web/glm-5.4", "Z.AI OK"),
+                ("deepseek-web/deepseek-v4.1", "DeepSeek OK"),
+                ("kimi-web/kimi-k3", "Kimi OK"),
+            ):
+                res = await self.eng.chat_completions({"model": route, "messages": [{"role": "user", "content": "hi"}], "stream": False})
+                self.assertEqual(res["choices"][0]["message"]["content"], expected, route)
+
+        self._run_with_mock(handler, _run)
+
+        # Smart-routing excludes non-tool cookie chats when tools are requested, while keeping tool-capable bridges
+        self.eng.save_provider_config("github-copilot-session", api_keys=["ghu_smart_ok_123"])
+        self.eng.save_combo(
+            "test/smart-mixed",
+            {
+                "strategy": "smart-routing",
+                "members": [
+                    {"provider": "grok-web", "model": "grok-4.7", "role": "tools"},
+                    {"provider": "github-copilot-session", "model": "claude-sonnet-5-6", "role": "tools"},
+                ],
+            },
+        )
+        plan = self.eng._resolve_targets("test/smart-mixed", [{"role": "user", "content": "run"}], has_tools=True)
+        pids = [t["provider"] for t in plan.targets]
+        self.assertIn("github-copilot-session", pids)
+        self.assertNotIn("grok-web", pids)
 
 
 if __name__ == "__main__":

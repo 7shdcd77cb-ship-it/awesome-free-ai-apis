@@ -33,6 +33,8 @@ iishkorouter chat --model auto/fastest   # Interactive live SSE terminal chat RE
 iishkorouter bench                   # Parallel latency benchmark across $0 keyless gateways
 iishkorouter watch                   # Real-time tail of /api/events SSE telemetry stream
 iishkorouter verify https://api.kilo.ai/api/gateway kilo-auto/free   # 7-Layer Forensic Check
+iishkorouter cookies list            # List all 44 real Web-Cookie & browser-session adapters
+iishkorouter cookies add auto @cookies.txt  # Import EditThisCookie JSON / Netscape cookies.txt / cURL
 iishkorouter sync export backup.json # Export combos, aliases, settings & budgets
 ```
 
@@ -54,11 +56,13 @@ loginctl enable-linger   # keep it running after you log out
 ### Option D — Python Local / Windows
 ```bash
 pip install -r iishkorouter/requirements.txt
+# Optional: Chrome TLS impersonation for Cloudflare-fronted Web-Cookie sites
+pip install curl_cffi
 python3 iishkorouter/server.py --host 127.0.0.1 --port 20128
 python3 -m unittest iishkorouter/test_router.py -v   # offline tests
 ```
 
-Open **`http://127.0.0.1:20128/`** — **`auto/fastest`**, **`auto/keyless`**, **`auto/smart`**, **`auto/coding`**, and **`auto/uncensored`** work immediately via the verified keyless pool (ranked by your own requests and, for the first 3 days after an update, by the public probes in `status.json`), and get better as you add your own free keys. What the experimental 7-Layer Forensic Probe can and cannot tell is described in [`FORENSIC_CALIBRATION.md`](FORENSIC_CALIBRATION.md).
+Open **`http://127.0.0.1:20128/`** — **`auto/fastest`**, **`auto/keyless`**, **`auto/smart`**, **`auto/coding`**, **`auto/cookies`**, and **`auto/uncensored`** work immediately via the verified keyless pool (ranked by your own requests and, for the first 3 days after an update, by the public probes in `status.json`), and get better as you add your own free API keys or browser cookie sessions. What the experimental 7-Layer Forensic Probe can and cannot tell is described in [`FORENSIC_CALIBRATION.md`](FORENSIC_CALIBRATION.md), and all 44 real Web-Cookie protocol adapters are documented in [`../guides/web-cookie-sessions.md`](../guides/web-cookie-sessions.md).
 
 ## Choose the Route in the Request
 
@@ -98,9 +102,10 @@ The dashboard itself opens without a password only on this computer. From anywhe
 | Module | Capabilities |
 |---|---|
 | **Hedged TTFT Race (`auto/fastest`) & Pre-Emptive Failover** | Strategy #8 (`race`) fires top-2 healthy gateways simultaneously and returns the fastest `200 OK` response/stream while canceling the slower sibling. Parses upstream `Retry-After` and `x-ratelimit-remaining-*` headers to proactively switch keys/providers before hitting `429`. |
+| **44 Real Web-Cookie & Browser-Session Adapters (`auto/cookies`)** | Concrete wire-protocol drivers in `cookie_adapters.py` (never blind `Cookie:` + `/chat/completions` stubs) for Claude, ChatGPT, Gemini (`SNlM0e` RPC), AI Studio (`SAPISIDHASH`), Grok / X-Grok (`ct0`), GitHub Copilot (`ghu_` → JWT + native `tool_calls`), LMArena, Qwen, Z.AI, DeepSeek, Kimi, Perplexity, Poe, Mistral, Duck.ai (`x-vqd-4`), Venice, Chub, OpenWebUI, and NewAPI/OneAPI panel cookie-to-token bridge. Multi-format importer accepts raw `Cookie:`, DevTools `Copy as cURL`, EditThisCookie JSON, Netscape `cookies.txt`, and `URL \| session=...`, with live session verification and optional `curl_cffi` Chrome TLS impersonation. |
 | **5 Streaming Protocols + Prompt Caching & Vision** | OpenAI `/v1/chat/completions`, Anthropic `/v1/messages` (native `thinking_delta`, `tool_use`, `cache_control` preservation & image blocks), Codex `/v1/responses` SSE + `function_call`, Gemini `/v1beta/:streamGenerateContent` SSE + `functionDeclarations`, and **17-tool `/mcp` Server** (9 tools if you copy the `iishkorouter/` folder alone, without `mcp_server/` and `data/`). |
 | **Security & Reliability Hardening** | Access keys for everybody who is not on this computer, localhost-locked CORS, SameSite-Strict admin token + anti-CSRF middleware on control-plane routes, SSRF URL validation (blocks loopback/private/metadata IPs & redirects), deterministic `closing()` SQLite connections (zero FD leaks), and at-rest key encryption (`security.py` — protects against accidental DB dumps/copies; set `IISHKO_VAULT_KEY` env var to keep the key off disk). |
-| **16-Tool Auto-Config, Local GPU Auto-Import & Power CLI** | Configures 16 IDEs/CLIs and restores their files exactly as they were; finds `Ollama`, `LM Studio`, `vLLM`, `llama.cpp` and the keys in your environment, `.env`, `~/.claude`, `~/.codex` and `opencode`. A key is taken only if it belongs to the provider itself and not to another proxy, and the GitHub token of `gh` is never taken, because it opens your repositories; terminal `chat`, `bench`, `watch`, `sync`, `verify`, `setup`. |
+| **16-Tool Auto-Config, Local GPU Auto-Import & Power CLI** | Configures 16 IDEs/CLIs and restores their files exactly as they were; finds `Ollama`, `LM Studio`, `vLLM`, `llama.cpp`, local GitHub Copilot sessions (`hosts.json`/`apps.json`), and the keys in your environment, `.env`, `~/.claude`, `~/.codex` and `opencode`. A key is taken only if it belongs to the provider itself and not to another proxy, and the GitHub token of `gh` is never taken, because it opens your repositories; terminal `chat`, `cookies`, `bench`, `watch`, `sync`, `verify`, `setup`. |
 | **Studio Tools & 7-Layer Forensic Probe** | OpenAI + Anthropic 7-Layer Forensic Probe (wire echo, wrapper bloat, usage-delta sanity, native `tool_calls`, dynamic randomized Python closure trace, strict `CANARY_7749` system-role test, speed/headers + Fraud A vs B), SSRF-guarded 30x Bulk Key Checker (append-safe auto-import, masked output), `/regex/` Eval Matrix, Heuristic Token & Cost Estimator (char/script ratios), Recursive JSON Schema Validator & Auto-Repair, Lexical TF-IDF Debugger (`$0`, non-neural), Secret Firewall + optional Luhn-verified PII redaction (supports both string & multimodal list messages). |
 
 ---

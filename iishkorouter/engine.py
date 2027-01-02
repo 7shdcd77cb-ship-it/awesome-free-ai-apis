@@ -76,9 +76,23 @@ from translator import (
 )
 from v34_tools import apply_prompt_policy, evaluate_guardrails, evaluate_routing_rules
 try:
+    from cookie_adapters import (
+        COOKIE_ADAPTERS,
+        HAS_CURL_CFFI,
+        WEB_COOKIE_PROVIDERS,
+        get_cookie_adapter,
+        parse_cookie_blob,
+    )
     from security import AdminAuth, KeyVault, db_conn, parse_ratelimit_headers, validate_external_url
     from version import USER_AGENT
 except ImportError:
+    from iishkorouter.cookie_adapters import (
+        COOKIE_ADAPTERS,
+        HAS_CURL_CFFI,
+        WEB_COOKIE_PROVIDERS,
+        get_cookie_adapter,
+        parse_cookie_blob,
+    )
     from iishkorouter.security import AdminAuth, KeyVault, db_conn, parse_ratelimit_headers, validate_external_url
     from iishkorouter.version import USER_AGENT
 
@@ -321,16 +335,52 @@ class IishkoRouterEngine:
             }
         for v in (*DIRECT_VENDORS, *SERVICE_PROVIDERS):
             self.providers.setdefault(v["id"], vendor_entry(v))
+        for wc in WEB_COOKIE_PROVIDERS:
+            wc_models = list(wc.get("models") or ["auto"])
+            self.providers.setdefault(
+                wc["id"],
+                {
+                    "id": wc["id"],
+                    "name": wc["name"],
+                    "url": wc["url"],
+                    "api_base": wc["api_base"],
+                    "anthropic_base": "",
+                    "openai_compatible": True,
+                    "anthropic_compatible": False,
+                    "keyless": bool(wc.get("keyless", False)),
+                    "uncensored": bool(wc.get("uncensored", False)),
+                    "auth_mode": "cookie",
+                    "protocol_adapter": wc["protocol_adapter"],
+                    "required_cookies": list(wc.get("required_cookies") or []),
+                    "cookie_domains": list(wc.get("cookie_domains") or []),
+                    "cookie_hint": wc.get("cookie_hint", ""),
+                    "needs_cf_tls": bool(wc.get("needs_cf_tls", False)),
+                    "supports_tools": bool(wc.get("supports_tools", False)),
+                    "flagship": False,
+                    "abuz_score": int(wc.get("abuz_score", 82)),
+                    "abuz_grade": "A+" if int(wc.get("abuz_score", 82)) >= 88 else "A",
+                    "default_model": wc_models[0],
+                    "models": wc_models,
+                    "quota_summary": wc.get("quota", ""),
+                    "free_offer": wc.get("quota", ""),
+                    "env_key": wc["id"].upper().replace("-", "_") + "_COOKIE",
+                    "enabled": True,
+                },
+            )
 
         # Keys from the environment. A vendor's key is never picked up by itself: that could cost the user money.
         env_names: dict[str, list[str]] = {}
         for var, pid in ENV_NAME_TO_PROVIDER.items():
-            if var.endswith("_API_KEY"):
+            if var.endswith(("_API_KEY", "_COOKIE", "_TOKEN")):
                 env_names.setdefault(pid, []).append(var)
         for pid, p in self.providers.items():
             if p.get("vendor"):
                 continue
-            keys = [k for var in dict.fromkeys((p.get("env_key") or "", *env_names.get(pid, ()))) if var for k in re.split(r"[\s,;]+", os.environ.get(var, "")) if k]
+            vars_for_pid = dict.fromkeys((p.get("env_key") or "", *env_names.get(pid, ())))
+            if p.get("auth_mode") == "cookie":
+                keys = [ln.strip() for var in vars_for_pid if var for ln in os.environ.get(var, "").splitlines() if ln.strip()]
+            else:
+                keys = [k for var in vars_for_pid if var for k in re.split(r"[\s,;]+", os.environ.get(var, "")) if k]
             if keys:
                 self.key_pools[pid] = [KeySlot(k) for k in dict.fromkeys(keys)]
 
@@ -438,10 +488,23 @@ class IishkoRouterEngine:
                 "members": [
                     {"provider": "venice-ai", "model": "venice-uncensored-1.2"},
                     {"provider": "venice-ai", "model": "deepseek-v4.1-flash-uncensored"},
+                    {"provider": "venice-web", "model": "venice-uncensored-1.2"},
                     {"provider": "openrouter", "model": "cognitivecomputations/dolphin-mistral-24b-venice-edition:free"},
                     {"provider": "nous-research", "model": "Hermes-4-405B"},
                     {"provider": "mancer", "model": "mytholite"},
                     {"provider": "derouter", "model": "coder3101/gemma-4-31B-it-heretic-TEE"},
+                    {"provider": "chub-venus-web", "model": "mythomax"},
+                ],
+            }
+            base_combos["auto/cookies"] = {
+                "strategy": "fallback",
+                "description": f"Web-Cookie и браузерные сессии ({len(WEB_COOKIE_PROVIDERS)} платформ с реальными протокольными адаптерами: Claude, ChatGPT, Gemini, AI Studio, Grok/X, Copilot, LMArena, Qwen, Z.AI, DeepSeek, Kimi, Perplexity, Venice, NewAPI и др.).",
+                "token_saver": True,
+                "terse": False,
+                "cache": True,
+                "members": [
+                    {"provider": wc["id"], "model": (wc.get("models") or ["auto"])[0]}
+                    for wc in WEB_COOKIE_PROVIDERS
                 ],
             }
             base_combos.update(user_file_combos)
@@ -1013,6 +1076,8 @@ class IishkoRouterEngine:
             [self.provider_view(pid) for pid in self.providers],
             key=lambda x: (-(x.get("abuz_score") or 0), -(x.get("api_models_count") or 0), x.get("latency_ms") or 99999),
         )[:12]
+        cookie_pids = [pid for pid, p in self.providers.items() if p.get("auth_mode") == "cookie"]
+        cookie_ready = sum(1 for pid in cookie_pids if self.is_provider_ready(pid))
         return {
             "summary": {
                 **agg,
@@ -1020,6 +1085,9 @@ class IishkoRouterEngine:
                 "cache_entries": cache_rows,
                 "total_providers": len(self.providers),
                 "ready_providers": ready_count,
+                "cookie_providers": len(cookie_pids),
+                "cookie_ready": cookie_ready,
+                "has_curl_cffi": HAS_CURL_CFFI,
                 "combos_count": len(self.combos),
                 "open_breakers": open_breakers,
             },
@@ -1113,12 +1181,22 @@ class IishkoRouterEngine:
             if policy["reject_spoofed_models"] and quarantine:
                 members = [m for m in members if m.get("provider") not in quarantine]
 
+            excl_cookies_on_tools = bool(settings.get("smart_exclude_cookies_on_tools", True))
+            if has_tools and req_clean == "auto/cookies":
+                members.sort(key=lambda m: 0 if (self.providers.get(m["provider"]) or {}).get("supports_tools") else 1)
+
             if eff_strategy == "smart-routing":
                 cls = self._classify_task(messages, has_tools)
                 desired = cls["desired_role"]
                 if desired == "uncensored" and "auto/uncensored" in self.combos:
                     members = list(self.combos["auto/uncensored"].get("members") or []) + members
-                excluded_lanes = [m["provider"] for m in members if has_tools and (self.providers.get(m["provider"]) or {}).get("supports_tools") is False]
+                excluded_lanes = [
+                    m["provider"]
+                    for m in members
+                    if has_tools
+                    and (self.providers.get(m["provider"]) or {}).get("supports_tools") is False
+                    and (excl_cookies_on_tools or (self.providers.get(m["provider"]) or {}).get("auth_mode") != "cookie")
+                ]
                 members = [m for m in members if m["provider"] not in excluded_lanes]
                 members.sort(key=lambda m: (0 if m.get("role") == desired else (1 if m.get("role") != "keyless" else 2)))
                 decision = f"smart-routing task={cls['task_type']} pool={desired} excl={len(excluded_lanes)}"
@@ -1250,6 +1328,9 @@ class IishkoRouterEngine:
     async def discover_models(self, pid: str) -> dict[str, Any]:
         """Ask the provider for its model list and remember it until the next reload."""
         p = self.providers[pid]
+        if p.get("auth_mode") == "cookie":
+            c_models = list(p.get("models") or [p.get("default_model") or "auto"])
+            return {"ok": True, "provider_id": pid, "models": c_models, "models_count": len(c_models), "all_models": c_models, "status_code": 200, "latency_ms": 0}
         base = (p.get("api_base") or "").rstrip("/").removesuffix("/chat/completions")
         if not base and p.get("anthropic_base"):
             base = p["anthropic_base"].rstrip("/").removesuffix("/v1/messages").removesuffix("/v1") + "/v1"
@@ -1284,6 +1365,9 @@ class IishkoRouterEngine:
         """`auto` is a word of ours that most gateways do not know: pick one of their chat models instead."""
         if model != "auto" or pid in VERIFIED_KEYLESS_PRIORITY:
             return model
+        p = self.providers.get(pid) or {}
+        if p.get("auth_mode") == "cookie":
+            return str((p.get("models") or [p.get("default_model") or "auto"])[0])
         known, valid_until = self._auto_models.get(pid, ("", 0.0))
         if valid_until < time.time():
             names = (await self.discover_models(pid)).get("all_models") or []
@@ -1300,9 +1384,57 @@ class IishkoRouterEngine:
             body.update({k: without_cache_marks(body[k]) for k in ("messages", "tools") if body.get(k)})
         return body
 
+    async def _dispatch_cookie_adapter(
+        self,
+        pid: str,
+        model: str,
+        oai_payload: dict[str, Any],
+        *,
+        stream: bool,
+    ) -> tuple[int, Any, str, int]:
+        p = self.providers[pid]
+        adapter = get_cookie_adapter(p)
+        if not adapter:
+            return 400, None, f"No cookie protocol adapter registered for {pid}", 0
+        pool_len = len(self.key_pools.get(pid) or [])
+        max_key_tries = min(max(pool_len, 1), 3)
+        timeout_sec = float(self._policy()["request_timeout_sec"])
+        last_st, last_err, last_lat = 401, "No browser cookie / session token configured", 0
+        for _attempt in range(max_key_tries):
+            slot = self._pick_key(pid)
+            secret = slot.key if slot else ""
+            if not secret and pid != "duck-ai":
+                return 401, None, "No browser cookie / session token configured", 0
+            t0 = time.perf_counter()
+            try:
+                st, out, err, lat = await adapter.complete(
+                    self.client,
+                    secret,
+                    model,
+                    oai_payload,
+                    p,
+                    stream=stream,
+                    timeout=timeout_sec,
+                )
+            except Exception as exc:
+                lat = int((time.perf_counter() - t0) * 1000)
+                self._record_failure(pid, slot, 502, str(exc), latency_ms=lat)
+                return 502, None, str(exc), lat
+            if st == 200 and out is not None:
+                self._record_success(pid, slot, latency_ms=lat)
+                return 200, out, "", lat
+            self._record_failure(pid, slot, st, err, latency_ms=lat)
+            last_st, last_err, last_lat = st, err, lat
+            if st in (401, 403, 429) and pool_len > 1:
+                continue
+            return st, None, err, lat
+        return last_st, None, last_err, last_lat
+
     async def _call_openai_upstream(self, pid: str, model: str, oai_payload: dict[str, Any]) -> tuple[int, dict[str, Any] | None, str, int]:
         asked, model = model, await self._real_model(pid, model)
         p = self.providers[pid]
+        if p.get("auth_mode") == "cookie":
+            return await self._dispatch_cookie_adapter(pid, model, oai_payload, stream=False)
         base = (p.get("api_base") or "").rstrip("/")
         if not base:
             return 400, None, "Provider has no OpenAI api_base", 0
@@ -1354,6 +1486,9 @@ class IishkoRouterEngine:
     async def _stream_openai_upstream(self, pid: str, model: str, oai_payload: dict[str, Any]) -> tuple[int, AsyncIterator[str] | None, str]:
         asked, model = model, await self._real_model(pid, model)
         p = self.providers[pid]
+        if p.get("auth_mode") == "cookie":
+            st, stream_iter, err, _lat = await self._dispatch_cookie_adapter(pid, model, oai_payload, stream=True)
+            return st, stream_iter, err
         base = (p.get("api_base") or "").rstrip("/")
         if not base:
             return 400, None, "Provider has no OpenAI api_base"
@@ -2338,6 +2473,37 @@ class IishkoRouterEngine:
             reply = str(msg.get("content") or msg.get("reasoning_content") or msg.get("reasoning") or "").strip()[:120]
         return {"provider": pid, "model": mid, "ok": st == 200, "status": st, "latency_ms": lat, "reply": reply, "error": err[:200]}
 
+    async def verify_cookie_session(self, pid: str, raw_cookie: str = "", custom_base: str = "") -> dict[str, Any]:
+        resolved = resolve_provider_id(pid, self.providers) or pid
+        if resolved not in self.providers:
+            raise KeyError(f"Unknown provider: {pid}")
+        p = dict(self.providers[resolved])
+        adapter = get_cookie_adapter(p)
+        if not adapter:
+            return {"ok": False, "provider_id": resolved, "status": 400, "detail": "Провайдер не является Web-Cookie адаптером"}
+        if custom_base and custom_base.strip():
+            ok_u, err_u = validate_external_url(custom_base.strip())
+            if not ok_u:
+                return {"ok": False, "provider_id": resolved, "status": 400, "detail": err_u}
+            p["api_base"] = custom_base.strip().rstrip("/")
+        secret = (raw_cookie or "").strip()
+        if secret:
+            parsed = parse_cookie_blob(secret, resolved)
+            if parsed.get("ok") and parsed.get("cookie"):
+                secret = str(parsed["cookie"])
+                if not custom_base and parsed.get("api_base") and resolved in ("openwebui-cookie", "newapi-cookie-bridge"):
+                    ok_u, err_u = validate_external_url(str(parsed["api_base"]))
+                    if not ok_u:
+                        return {"ok": False, "provider_id": resolved, "status": 400, "detail": err_u}
+                    p["api_base"] = str(parsed["api_base"]).rstrip("/")
+        else:
+            slot = self._pick_key(resolved)
+            secret = slot.key if slot else ""
+        if not secret and resolved != "duck-ai":
+            return {"ok": False, "provider_id": resolved, "status": 401, "detail": "Cookie или токен сессии не заданы"}
+        res = await adapter.verify_session(self.client, secret, p)
+        return {"provider_id": resolved, "name": p.get("name", resolved), "has_curl_cffi": HAS_CURL_CFFI, **res}
+
     # ==========================================================================
     # 1-Click Quick-Add, Local Auto-Import, Enable Keyless & Config Sync
     # ==========================================================================
@@ -2357,7 +2523,19 @@ class IishkoRouterEngine:
                 errors.append(item["error"])
                 continue
             pid = item["provider_id"]
-            if item["kind"] == "key":
+            if item["kind"] == "cookie":
+                cbase = str(item.get("api_base") or "").strip()
+                if cbase:
+                    ok_u, err_u = validate_external_url(cbase)
+                    if not ok_u:
+                        errors.append(f"{pid}: {err_u}")
+                        continue
+                keys = [slot.key for slot in self.key_pools.get(pid) or []]
+                ckey = item["key"]
+                if ckey and ckey not in keys:
+                    keys = [*keys, ckey]
+                self.save_provider_config(pid, api_keys=keys, enabled=True, custom_base=cbase or None)
+            elif item["kind"] == "key":
                 self._add_key(pid, item["key"])
             else:
                 key = item["key"]
