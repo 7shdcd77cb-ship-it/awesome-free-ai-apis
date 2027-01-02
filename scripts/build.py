@@ -412,7 +412,7 @@ UNRELEASED = """## Unreleased
 - **Router, the route in the request:** `:fast`, `:best` and `:online` after the name of a combo, and the OpenRouter fields `models` and `provider`. See [Choose the Route in the Request](iishkorouter/README.md#choose-the-route-in-the-request).
 - **Router, strategies:** `quota-aware` and `last-good`.
 - **Router, access keys with limits:** requests per minute, requests and tokens per day, an end date.
-- **Router, dashboard:** plain black, with lines instead of boxes. The first page lists all 25 tools, who answers right now, usage for a day, a week or a month, and how many free requests are left today. It works on a phone, where it used to have no menu.
+- **Router, dashboard:** drawn as a metro map. A combo is a line, a gateway is a station, and a request rides along the line as a train, so you see who refused and who answered. The first page also lists all 25 tools, usage for a day, a week or a month, and how many free requests are left today. It works on a phone, where it used to have no menu.\n- **Pictures:** new banners, preview, video and screenshots.
 
 **Fixed**
 
@@ -513,7 +513,7 @@ def build_readme_en(providers: list[dict[str, Any]], graveyard: list[dict[str, s
     return f"""<div align="center">
 
 <a href="https://7shdcd77cb-ship-it.github.io/awesome-free-ai-apis/">
-  <img alt="iishkoRouter v4.1 & Awesome Free AI APIs by иишко (@AlStack): {n_total:,} free APIs, {n_keyless_direct} direct 200-OK keyless APIs, 6 live keyless LLM gateways" src="assets/iishkorouter-preview.gif" width="100%">
+  <img alt="iishkoRouter v4.1 & Awesome Free AI APIs by иишко (@AlStack): {n_total:,} free APIs, {n_keyless_direct} direct 200-OK keyless APIs, 6 live keyless LLM gateways. The preview shows demo traffic" src="assets/iishkorouter-preview.gif" width="100%">
 </a>
 
 <sub>▶ <a href="https://7shdcd77cb-ship-it.github.io/awesome-free-ai-apis/"><b>Live Website &amp; HD Demo</b></a> &nbsp;·&nbsp; <a href="https://t.me/iishkoai"><b>✨ @iishkoai (All Free in TG)</b></a> &nbsp;·&nbsp; <a href="iishkorouter/README.md"><b>⚡ iishkoRouter v4.1</b></a> &nbsp;·&nbsp; <a href="TOP-FOR-ABUZ.md"><b>🏆 Top for Abuz 2.0</b></a> &nbsp;·&nbsp; <a href="https://t.me/Iishkorouterbot"><b>🤖 @Iishkorouterbot</b></a></sub>
@@ -575,9 +575,9 @@ When a free tier hits its rate limit, **`iishkoRouter v4.1`** automatically rota
 | **📦 Machine-Readable Data** | [`llms.txt`](llms.txt) &nbsp;·&nbsp; [`.mcp.json`](.mcp.json) &nbsp;·&nbsp; [`data/models_index.json`](data/models_index.json) &nbsp;·&nbsp; [`data/catalog.json`](data/catalog.json) &nbsp;·&nbsp; [`iishkorouter/presets.json`](iishkorouter/presets.json) |
 
 <details>
-<summary><b>🖥️ Preview: iishkoRouter v4.1 Glyph-Dark Studio Dashboard (16 1-Click Auto-Configs · 7L Forensic Probe)</b></summary>
+<summary><b>🖥️ Preview: iishkoRouter v4.1 dashboard (16 1-Click Auto-Configs · 7L Forensic Probe)</b></summary>
 
-<img alt="iishkoRouter v4.1 — Live Routing Topology & Keyless/BYOK Providers" src="assets/iishkorouter-dashboard.png" width="100%">
+<img alt="iishkoRouter dashboard: a metro map where combos are lines and gateways are stations" src="assets/iishkorouter-dashboard.png" width="100%">
 <br/><br/>
 <img alt="iishkoRouter v4.1 — 16-IDE 1-Click Auto-Config Hub" src="docs/v35_configs.png" width="100%">
 <br/><br/>
@@ -833,9 +833,9 @@ def build_readme_ru(providers: list[dict[str, Any]], graveyard: list[dict[str, s
 | **📦 Для ИИ-агентов** | [`llms.txt`](llms.txt) &nbsp;·&nbsp; [`.mcp.json`](.mcp.json) &nbsp;·&nbsp; [`data/models_index.json`](data/models_index.json) &nbsp;·&nbsp; [`data/catalog.json`](data/catalog.json) &nbsp;·&nbsp; [`iishkorouter/presets.json`](iishkorouter/presets.json) |
 
 <details>
-<summary><b>🖥️ Превью: Дашборд iishkoRouter v4.1 Glyph-Dark Studio (Автоконфиг 16 IDE · Forensic Чекер 7L)</b></summary>
+<summary><b>🖥️ Превью: дашборд iishkoRouter v4.1 (Автоконфиг 16 IDE · Forensic Чекер 7L)</b></summary>
 
-<img alt="iishkoRouter v4.1 — Живая сетка маршрутизации и пул шлюзов" src="assets/iishkorouter-dashboard.png" width="100%">
+<img alt="Дашборд iishkoRouter: схема метро, где комбо это линии, а шлюзы это станции" src="assets/iishkorouter-dashboard.png" width="100%">
 <br/><br/>
 <img alt="iishkoRouter v4.1 — Автоконфиг 16 IDE и CLI в 1 клик" src="docs/v35_configs.png" width="100%">
 <br/><br/>

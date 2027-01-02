@@ -18,7 +18,8 @@
 - **Router, the route in the request:** `:fast`, `:best` and `:online` after the name of a combo, and the OpenRouter fields `models` and `provider`. See [Choose the Route in the Request](iishkorouter/README.md#choose-the-route-in-the-request).
 - **Router, strategies:** `quota-aware` and `last-good`.
 - **Router, access keys with limits:** requests per minute, requests and tokens per day, an end date.
-- **Router, dashboard:** plain black, with lines instead of boxes. The first page lists all 25 tools, who answers right now, usage for a day, a week or a month, and how many free requests are left today. It works on a phone, where it used to have no menu.
+- **Router, dashboard:** drawn as a metro map. A combo is a line, a gateway is a station, and a request rides along the line as a train, so you see who refused and who answered. The first page also lists all 25 tools, usage for a day, a week or a month, and how many free requests are left today. It works on a phone, where it used to have no menu.
+- **Pictures:** new banners, preview, video and screenshots.
 
 **Fixed**
 

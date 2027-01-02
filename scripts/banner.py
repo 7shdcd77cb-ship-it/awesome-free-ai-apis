@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""Generate dark, light, and GitHub social-preview banners from live data/catalog.json counts.
+"""Draw the dark, light and GitHub social-preview banners from live data/catalog.json counts.
+
+The look is the one of the router's dashboard: a metro map where every line ends at a number.
 
 Usage:
     python3 scripts/banner.py
@@ -14,187 +16,82 @@ from PIL import Image, ImageDraw, ImageFont
 ROOT = Path(__file__).resolve().parent.parent
 CATALOG = json.loads((ROOT / "data/catalog.json").read_text(encoding="utf-8"))
 PROVIDERS = CATALOG["providers"]
-
-N_TOTAL = len(PROVIDERS)
-N_NOCARD = sum(not p.get("card_required", False) for p in PROVIDERS)
-N_KEYLESS = sum(p.get("signup") == "no_account" for p in PROVIDERS)
-N_PARSING = sum(p.get("department") == "02-parsing-scraping-search" for p in PROVIDERS)
-N_DEPTS = len({p["department"] for p in PROVIDERS})
 VERIFIED = CATALOG.get("verified_at", "2027-01-01")
 
-FONT_BOLD = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
-FONT_REG = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
-FONT_MONO = "/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf"
-FONT_MONO_B = "/usr/share/fonts/truetype/dejavu/DejaVuSansMono-Bold.ttf"
+LINES = [
+    (len(PROVIDERS), "free services"),
+    (sum(not p.get("card_required", False) for p in PROVIDERS), "without a card"),
+    (sum(p.get("signup") == "no_account" for p in PROVIDERS), "without an account"),
+    (sum(p.get("department") == "02-parsing-scraping-search" for p in PROVIDERS), "for scraping and search"),
+]
 
+# The same colors as in iishkorouter/dashboard.html
 THEMES = {
-    "dark": {
-        "bg": (0, 0, 0),
-        "bg_grad": (10, 10, 13),
-        "dot": (34, 34, 40),
-        "ink": (255, 255, 255),
-        "sub": (161, 161, 170),
-        "accent": (255, 255, 255),
-        "accent2": (212, 212, 216),
-        "accent_bg": (22, 22, 26),
-        "card": (14, 14, 17),
-        "card_border": (48, 48, 56),
-        "term": (7, 7, 9),
-        "term_bar": (18, 18, 22),
-        "term_txt": (244, 244, 245),
-        "term_dim": (132, 132, 142),
-        "term_str": (228, 228, 231),
-        "term_accent": (255, 255, 255),
-        "term_accent2": (212, 212, 216),
-    },
-    "light": {
-        "bg": (255, 255, 255),
-        "bg_grad": (244, 244, 246),
-        "dot": (212, 212, 216),
-        "ink": (9, 9, 11),
-        "sub": (82, 82, 91),
-        "accent": (9, 9, 11),
-        "accent2": (63, 63, 70),
-        "accent_bg": (244, 244, 245),
-        "card": (250, 250, 250),
-        "card_border": (212, 212, 216),
-        "term": (9, 9, 11),
-        "term_bar": (24, 24, 27),
-        "term_txt": (244, 244, 245),
-        "term_dim": (161, 161, 170),
-        "term_str": (228, 228, 231),
-        "term_accent": (255, 255, 255),
-        "term_accent2": (228, 228, 231),
-    },
+    "dark": {"bg": "#1d1c1b", "river": "#22343a", "ink": "#f5f2ec", "sub": "#c2bcb2", "lines": ["#f2693a", "#5b9dff", "#2bb598", "#f2c53d"]},
+    "light": {"bg": "#ffffff", "river": "#dbe8f1", "ink": "#1d1c1b", "sub": "#4d4a46", "lines": ["#c93a12", "#2f6fdb", "#0c9478", "#d9a000"]},
 }
+SCALE = 3  # drawn larger and then reduced, for smooth edges
 
 
-def font(path: str, size: int) -> ImageFont.FreeTypeFont:
-    return ImageFont.truetype(path, max(8, size))
+def font(weight: int, size: float) -> ImageFont.FreeTypeFont:
+    return ImageFont.truetype(str(ROOT / f"assets/fonts/Geologica-{weight}.ttf"), round(size * SCALE))
+
+
+def curve(points: list[tuple[float, float]], steps: int = 60) -> list[tuple[float, float]]:
+    """A cubic Bezier curve through its four control points."""
+    a, b, c, d = points
+    out = []
+    for i in range(steps + 1):
+        t = i / steps
+        k = ((1 - t) ** 3, 3 * t * (1 - t) ** 2, 3 * t * t * (1 - t), t**3)
+        out.append((sum(w * p[0] for w, p in zip(k, (a, b, c, d))), sum(w * p[1] for w, p in zip(k, (a, b, c, d)))))
+    return out
 
 
 def draw_banner(out_path: Path, width: int, height: int, theme_name: str) -> None:
-    scale = 2
-    W, H = width * scale, height * scale
     th = THEMES[theme_name]
-    img = Image.new("RGB", (W, H), th["bg"])
+    img = Image.new("RGB", (width * SCALE, height * SCALE), th["bg"])
     d = ImageDraw.Draw(img)
 
-    for y in range(0, H, 4):
-        t = y / H
-        c = tuple(int(th["bg"][i] * (1 - t) + th["bg_grad"][i] * t) for i in range(3))
-        d.rectangle([0, y, W, y + 4], fill=c)
+    def stroke(points: list[tuple[float, float]], color: str, w: float) -> None:
+        pts = [(x * SCALE, y * SCALE) for x, y in points]
+        d.line(pts, fill=color, width=round(w * SCALE), joint="curve")
+        r = w * SCALE / 2
+        for x, y in pts:
+            d.ellipse([x - r, y - r, x + r, y + r], fill=color)
 
-    step = int(28 * scale)
-    r_dot = max(1, int(1.3 * scale))
-    for gx in range(step, W, step):
-        for gy in range(step, H, step):
-            d.ellipse([gx - r_dot, gy - r_dot, gx + r_dot, gy + r_dot], fill=th["dot"])
+    def station(x: float, y: float, r: float) -> None:
+        for radius, color in ((r, th["ink"]), (r * 0.56, th["bg"])):
+            d.ellipse([(x - radius) * SCALE, (y - radius) * SCALE, (x + radius) * SCALE, (y + radius) * SCALE], fill=color)
 
-    d.rectangle([0, 0, W, int(6 * scale)], fill=th["accent"])
+    def text(x: float, y: float, s: str, weight: int, size: float, color: str) -> None:
+        d.text((x * SCALE, y * SCALE), s, font=font(weight, size), fill=color, anchor="ls")
 
-    k = H / 1120.0
-    L = int(130 * k)
+    u = min(height / 560, width / 1600)
+    left, hub, end = width * 0.05, width * 0.555, width * 0.72
+    stroke(curve([(width * 0.50, -60), (width * 0.60, height * 0.42), (width * 0.86, height * 0.40), (width * 0.93, height + 60)]), th["river"], 104 * u)
 
-    pill_txt = f"V2.0 HONEST AUDIT {VERIFIED}  ·  iishkoRouter  ·  ABUZ SCORE 0-100"
-    f_pill = font(FONT_BOLD, int(23 * k))
-    pb = d.textbbox((0, 0), pill_txt, font=f_pill)
-    pw = (pb[2] - pb[0]) + int(56 * k)
-    ph = int(58 * k)
-    d.rounded_rectangle([L, int(112 * k), L + pw, int(112 * k) + ph], radius=int(29 * k), fill=th["accent_bg"], outline=th["accent"], width=max(1, int(2 * k)))
-    d.text((L + int(28 * k), int(127 * k)), pill_txt, font=f_pill, fill=th["accent"])
+    gap, mid, pitch = height * 0.2, height / 2, 17 * u
+    for i, ((number, caption), color) in enumerate(zip(LINES, th["lines"])):
+        y, y0 = mid + (i - 1.5) * gap, mid + (i - 1.5) * pitch
+        rise = abs(y - y0)
+        bend = hub + 46 * u - abs(i - 1.5) * 12 * u
+        stroke([(hub, y0), (bend, y0), (bend + rise, y), (end, y)], color, 12 * u)
+        station(end, y, 17 * u)
+        text(end + 38 * u, y + 9 * u, f"{number:,}", 600, 52 * u, th["ink"])
+        text(end + 38 * u, y + 37 * u, caption, 400, 20 * u, th["sub"])
+    half, top = 17 * u, mid - 1.5 * pitch - 24 * u
+    for grow, color in ((0, th["ink"]), (7 * u, th["bg"])):
+        d.rounded_rectangle([(hub - half + grow) * SCALE, (top + grow) * SCALE, (hub + half - grow) * SCALE, (2 * mid - top - grow) * SCALE], radius=(half - grow) * SCALE, fill=color)
 
-    f_title = font(FONT_BOLD, int(122 * k))
-    y_t1 = int(210 * k)
-    t_part1 = "Awesome "
-    d.text((L, y_t1), t_part1, font=f_title, fill=th["ink"])
-    w_p1 = d.textbbox((0, 0), t_part1, font=f_title)[2]
-    d.text((L + w_p1, y_t1), "Free", font=f_title, fill=th["accent"])
-    d.text((L, int(350 * k)), "AI & Dev APIs", font=f_title, fill=th["ink"])
+    text(left, mid - 62 * u, "Awesome Free", 600, 78 * u, th["ink"])
+    text(left, mid + 24 * u, "AI & Dev APIs", 600, 78 * u, th["ink"])
+    text(left, mid + 82 * u, "Checked live, with iishkoRouter: one address,", 400, 24 * u, th["sub"])
+    text(left, mid + 116 * u, "and the first gateway that works answers.", 400, 24 * u, th["sub"])
+    text(left, height - 52 * u, f"t.me/AlStack     t.me/Iishkorouterbot     {VERIFIED}", 400, 19 * u, th["sub"])
 
-    f_sub = font(FONT_REG, int(38 * k))
-    d.text((L, int(510 * k)), f"{N_TOTAL:,}+ live-verified free LLM, photo/video, parsing & dev APIs", font=f_sub, fill=th["sub"])
-    d.text((L, int(565 * k)), "with honest Abuz Score (0-100), iishkoRouter & @Iishkorouterbot.", font=f_sub, fill=th["sub"])
-
-    chips = [
-        (f"{N_TOTAL:,}", "verified free"),
-        (f"{N_NOCARD:,}", "no card"),
-        (f"{N_PARSING:,}", "parsing & SERP"),
-        (f"{N_KEYLESS:,}", "keyless $0"),
-    ]
-    f_big = font(FONT_BOLD, int(48 * k))
-    f_sm = font(FONT_REG, int(23 * k))
-    cx = L
-    cy = int(670 * k)
-    ch = int(152 * k)
-    for big, small in chips:
-        bw = d.textbbox((0, 0), big, font=f_big)[2]
-        sw = d.textbbox((0, 0), small, font=f_sm)[2]
-        cw = max(bw, sw) + int(62 * k)
-        d.rounded_rectangle([cx, cy, cx + cw, cy + ch], radius=int(24 * k), fill=th["card"], outline=th["card_border"], width=max(1, int(2.5 * k)))
-        d.text((cx + int(31 * k), cy + int(24 * k)), big, font=f_big, fill=th["accent"])
-        d.text((cx + int(31 * k), cy + int(96 * k)), small, font=f_sm, fill=th["sub"])
-        cx += cw + int(22 * k)
-
-    f_foot = font(FONT_MONO, int(25 * k))
-    d.text((L, int(920 * k)), "t.me/AlStack  ·  t.me/Iishkorouterbot  ·  iishkoRouter v2.0", font=f_foot, fill=th["sub"])
-
-    term_w = int(1040 * k if width >= 1400 else 860 * k)
-    term_h = int(640 * k if width >= 1400 else 590 * k)
-    tx = W - term_w - int(110 * k if width >= 1400 else 75 * k)
-    ty = int(215 * k)
-    d.rounded_rectangle(
-        [tx + int(24 * k), ty - int(24 * k), tx + term_w + int(24 * k), ty + term_h - int(24 * k)],
-        radius=int(28 * k),
-        fill=th["card"],
-        outline=th["accent"],
-        width=max(1, int(2 * k)),
-    )
-    d.rounded_rectangle(
-        [tx, ty, tx + term_w, ty + term_h],
-        radius=int(28 * k),
-        fill=th["term"],
-        outline=th["card_border"],
-        width=max(1, int(2.5 * k)),
-    )
-    bar_h = int(76 * k)
-    d.rounded_rectangle([tx, ty, tx + term_w, ty + bar_h], radius=int(28 * k), fill=th["term_bar"])
-    d.rectangle([tx, ty + bar_h - int(20 * k), tx + term_w, ty + bar_h], fill=th["term_bar"])
-    for i, col in enumerate([(63, 63, 70), (113, 113, 122), (228, 228, 231)]):
-        bx = tx + int((38 + i * 38) * k)
-        by = ty + int(38 * k)
-        br = int(11 * k)
-        d.ellipse([bx - br, by - br, bx + br, by + br], fill=col)
-    f_tbar = font(FONT_MONO, int(22 * k))
-    d.text((tx + int(165 * k), ty + int(25 * k)), "iishkoRouter v2.0 — 127.0.0.1:20128 ($0.00)", font=f_tbar, fill=th["term_dim"])
-
-    f_code = font(FONT_MONO, int(27 * k if width >= 1400 else 22 * k))
-    f_code_b = font(FONT_MONO_B, int(27 * k if width >= 1400 else 22 * k))
-    ly = ty + bar_h + int(42 * k)
-    lx = tx + int(38 * k)
-    lh = int(58 * k if width >= 1400 else 50 * k)
-
-    rows = [
-        [("$ ", th["term_accent"], f_code_b), ("python3 iishkorouter/server.py", th["term_txt"], f_code)],
-        [("$ ", th["term_accent"], f_code_b), ("python3 iishkorouter/cli.py setup claude", th["term_txt"], f_code)],
-        [("", th["term_txt"], f_code)],
-        [("✓ ", th["term_accent"], f_code_b), ("Gateway  ", th["term_txt"], f_code_b), ("204+ providers · 7 combo modes", th["term_dim"], f_code)],
-        [("✓ ", th["term_accent"], f_code_b), ("Forge    ", th["term_txt"], f_code_b), ("-38% tokens · 6h recall + /mcp", th["term_dim"], f_code)],
-        [("✓ ", th["term_accent"], f_code_b), ("Failover ", th["term_txt"], f_code_b), ("429 auto-hop · cost ", th["term_dim"], f_code), ("$0.00", th["term_accent2"], f_code_b)],
-        [("✓ ", th["term_accent"], f_code_b), ("Audit v2 ", th["term_txt"], f_code_b), (f"{N_TOTAL:,} live · Abuz Score 0-100", th["term_dim"], f_code)],
-        [("✓ ", th["term_accent"], f_code_b), ("TG Bot   ", th["term_txt"], f_code_b), ("@Iishkorouterbot live 24/7", th["term_dim"], f_code)],
-    ]
-    for segs in rows:
-        xx = lx
-        for txt, col, fnt in segs:
-            if txt:
-                d.text((xx, ly), txt, font=fnt, fill=col)
-                xx += d.textbbox((0, 0), txt, font=fnt)[2]
-        ly += lh
-
-    out = img.resize((width, height), Image.Resampling.LANCZOS)
     out_path.parent.mkdir(parents=True, exist_ok=True)
-    out.save(out_path, "PNG", optimize=True)
+    img.resize((width, height), Image.Resampling.LANCZOS).save(out_path, "PNG", optimize=True)
 
 
 if __name__ == "__main__":
@@ -202,4 +99,4 @@ if __name__ == "__main__":
     draw_banner(assets / "banner-dark.png", 1600, 560, "dark")
     draw_banner(assets / "banner-light.png", 1600, 560, "light")
     draw_banner(assets / "social-preview.png", 1280, 640, "dark")
-    print(f"Generated banners for {N_TOTAL} providers ({N_NOCARD} no-card, {N_PARSING} parsing, {N_KEYLESS} keyless) in {assets}")
+    print("Generated banners: " + ", ".join(f"{n:,} {caption}" for n, caption in LINES))
