@@ -3,7 +3,7 @@
 
 Transactional email APIs, temp/inbound agent mail, auth providers, push notifications & WebRTC.
 
-**144 live-verified entries** · **144 no card** · **17 keyless** · Verified `2027-01-02`
+**146 live-verified entries** · **146 no card** · **17 keyless** · Verified `2027-01-02`
 
 [← 🛠️ Backend, Databases, Vector DBs, Auth, Mail & MCP](README.md) · [🏠 Home](../../README.md) · [🇷🇺 Русская версия](../../README.ru.md) · [🔑 Flagships](../../providers/README.md)
 
@@ -155,6 +155,8 @@ Transactional email APIs, temp/inbound agent mail, auth providers, push notifica
 | **[SMTP.dev (Free Email Sandbox & Custom MX API)](https://smtp.dev/pricing/)** | 🟢 Permanent | ✉️ Email | Developer email testing sandbox with a permanent Lite Free tier ($0/mo, no card): 1 custom MX domain, 50 test accounts, 7-day retention, standar… | 1 domain, 50 accounts, 7-day message retention, SMTP + IMAP + POP3 + REST API, email audit, no cred… | Sandbox only (outbound mail is captured rather than delivered to real recipients); catch-all domain… |
 | **[Calljmp](https://calljmp.com)** | 🎁 Trial | ✉️ Email | Free mobile/AI backend-as-a-service with built-in AI & database | Free mobile/AI backend-as-a-service with built-in AI & database | — |
 | **[Virex / PastDev](https://past.dev)** | 🎁 Trial | ✉️ Email | Free persistent AI coding memory & MCP context store | Free persistent AI coding memory & MCP context store | — |
+| **[Forward Email](https://forwardemail.net/en)** | 🟢 Permanent | ✉️ Email | 100% open-source, приватная пересылка почты со своих доменов без хранения писем на диске | безлимитное число доменов и алиасов, вложения до 50 МБ — навсегда $0 | бесплатный план работает только на входящую пересылку (исходящий SMTP и хранение 10 ГБ — от $3/мес)… |
+| **[Friendly Captcha](https://friendlycaptcha.com/)** | 🟢 Permanent | ✉️ Email | GDPR-compliant invisible proof-of-work anti-bot API: 1,000 requests/month free for non-commercial sites, no credit card | 1,000 verifications/month; 1 protected domain; zero tracking cookies or image puzzles | Free tier is strictly non-commercial; commercial projects require Starter (€9/mo) or higher. |
 
 ---
 <sub>Maintained by <a href="https://t.me/AlStack">иишко (@AlStack)</a> · Found a broken link or changed limit? <a href="../../CONTRIBUTING.md">Open a PR or Issue</a>.</sub>

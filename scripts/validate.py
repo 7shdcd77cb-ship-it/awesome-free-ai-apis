@@ -26,6 +26,9 @@ LEAK_PATTERNS = [
 # into the PRIVATE_PATTERNS secret of the repository or into this git-ignored file.
 PRIVATE_PATTERNS_FILE = ROOT / "scripts" / "private_patterns.txt"
 RAW_ENUM = re.compile(r"^[a-z]+(?:_[a-z]+)+$")
+# An entry that says about itself that the free tier is over
+OBITUARY = re.compile(r"permanently retired|completely dead|do not recommend", re.I)
+TIER_OVER = re.compile(r"free (?:tier|plan) (?:is |was )?(?:discontinued|dead|closed|ended)", re.I)  # in a caveat it may be about an older tier
 ALLOWED_DEPARTMENTS = {
     "01-llm-inference",
     "02-parsing-scraping-search",
@@ -59,6 +62,11 @@ def main() -> None:
     if catalog.get("total") != len(providers):
         errors.append(f"catalog.json says total={catalog.get('total')}, but lists {len(providers)} providers")
 
+    grave = json.loads((ROOT / "data/graveyard.json").read_text(encoding="utf-8"))["entries"]
+    buried = {i: g["name"] for g in grave for i in g.get("ids", [])}
+    buried_names = {re.sub(r"\W", "", g["name"].lower()): g["name"] for g in grave}
+    seen_urls: dict[tuple[str, str], str] = {}
+
     seen_ids: set[str] = set()
     for idx, p in enumerate(providers):
         pid = p.get("id", "")
@@ -77,6 +85,15 @@ def main() -> None:
             bad_p = params & FORBIDDEN_URL_PARAMS
             if bad_p:
                 errors.append(f"Affiliate/tracking query param {bad_p} in {pid}: {url}")
+        grave_name = buried.get(pid) or buried_names.get(re.sub(r"\W", "", p.get("name", "").lower()))
+        if grave_name:
+            errors.append(f"{pid} is both in the catalog and in the graveyard ({grave_name}): remove one of them")
+        if OBITUARY.search(f"{p.get('free_offer')} {p.get('caveat')}") or TIER_OVER.search(p.get("free_offer") or ""):
+            errors.append(f"{pid} says itself that it is over: move it to data/graveyard.json")
+        place = (url.lower().rstrip("/"), p.get("subcat", ""))
+        if place in seen_urls:
+            errors.append(f"{pid} repeats {seen_urls[place]}: same URL in the same section")
+        seen_urls[place] = pid
         if not p.get("free_offer"):
             errors.append(f"Missing free_offer for {pid}")
         if RAW_ENUM.match(p.get("limits") or ""):

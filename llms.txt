@@ -1,5 +1,5 @@
 # Awesome Free AI & Dev APIs v2.0 (by иишко / @AlStack)
-> 4,458 live-verified free AI APIs, web scrapers, SERP, OCR, coding agents, sandboxes, free VPS/GPU, backend infra, public datasets, and OSS tools with deterministic Abuz Score (0-100) and self-hosted iishkoRouter v2.0 (verified 2027-01-02).
+> 4,477 live-verified free AI APIs, web scrapers, SERP, OCR, coding agents, sandboxes, free VPS/GPU, backend infra, public datasets, and OSS tools with deterministic Abuz Score (0-100) and self-hosted iishkoRouter v2.0 (verified 2027-01-02).
 
 ## Machine-Readable Data & Tools
 - Top for Abuz 2.0 leaderboard (S/A-tier): TOP-FOR-ABUZ.md
@@ -12,38 +12,38 @@
 - 24/7 Telegram helper bot: https://t.me/Iishkorouterbot
 
 ## 9 Departments
-- departments/01-llm-inference/README.md: 🧠 LLM Inference & Multi-Model Gateways (617 entries) — OpenAI & Anthropic-compatible inference APIs, keyless endpoints, `:free` routers, permanent free tiers, and embeddings.
+- departments/01-llm-inference/README.md: 🧠 LLM Inference & Multi-Model Gateways (619 entries) — OpenAI & Anthropic-compatible inference APIs, keyless endpoints, `:free` routers, permanent free tiers, and embeddings.
   - departments/01-llm-inference/keyless-and-permanent.md: Keyless & Permanent Free LLM APIs
   - departments/01-llm-inference/renewable-and-gateways.md: Renewable Credits & Multi-Model Gateways
   - departments/01-llm-inference/trials-and-regional.md: Trial Credits & Sovereign / Regional Clouds
   - departments/01-llm-inference/embeddings-and-rerank.md: Embeddings, Rerankers & Moderation
-- departments/02-parsing-scraping-search/README.md: 🔎 Parsing, Web Scraping, SERP, OCR & Proxies (640 entries) — Everything needed for $0 web data pipelines: AI search, SERP JSON, anti-bot scrapers, headless browsers, PDF/OCR, social feeds, proxies & WHOIS/DNS.
+- departments/02-parsing-scraping-search/README.md: 🔎 Parsing, Web Scraping, SERP, OCR & Proxies (642 entries) — Everything needed for $0 web data pipelines: AI search, SERP JSON, anti-bot scrapers, headless browsers, PDF/OCR, social feeds, proxies & WHOIS/DNS.
   - departments/02-parsing-scraping-search/ai-search-and-serp.md: AI Web Search, Grounding & SERP APIs
   - departments/02-parsing-scraping-search/scrapers-and-headless.md: Web Scrapers, Anti-Bot & Headless Browsers
   - departments/02-parsing-scraping-search/pdf-ocr-and-documents.md: PDF, OCR, Tables & Document Parsing
   - departments/02-parsing-scraping-search/social-news-and-feeds.md: Social, News, Jobs, Transcripts & RSS APIs
   - departments/02-parsing-scraping-search/proxies-and-unblockers.md: Free Proxies, Tunnels, IP, DNS & WHOIS
-- departments/03-coding-agents-ide/README.md: 💻 Coding Agents, AI Coworkers, CLIs & IDEs (266 entries) — Autonomous cloud-computer AI coworkers ($50–$100 free credits), terminal coding agents, AI IDEs, app builders & PR review bots.
+- departments/03-coding-agents-ide/README.md: 💻 Coding Agents, AI Coworkers, CLIs & IDEs (262 entries) — Autonomous cloud-computer AI coworkers ($50–$100 free credits), terminal coding agents, AI IDEs, app builders & PR review bots.
   - departments/03-coding-agents-ide/cli-and-terminal.md: Terminal & CLI Coding Agents
   - departments/03-coding-agents-ide/ides-and-editors.md: AI IDEs, Editors & Autocomplete Extensions
   - departments/03-coding-agents-ide/app-builders-and-review.md: AI Coworkers, App Builders & PR Review
-- departments/04-multimodal-media/README.md: 🎨 Multimodal Media (Audio, Image, Video & 3D) (649 entries) — Speech-to-text, expressive TTS, voice agents, music, FLUX/SDXL image generation, vision, video synthesis, avatars & 3D models.
+- departments/04-multimodal-media/README.md: 🎨 Multimodal Media (Audio, Image, Video & 3D) (654 entries) — Speech-to-text, expressive TTS, voice agents, music, FLUX/SDXL image generation, vision, video synthesis, avatars & 3D models.
   - departments/04-multimodal-media/audio-tts-stt-music.md: Audio, TTS, STT, Voice Agents & Music
   - departments/04-multimodal-media/image-and-vision.md: Image Generation, Upscalers, Vision & Stock
   - departments/04-multimodal-media/video-and-3d.md: Video Generation, Lip-Sync, Avatars & 3D
-- departments/05-compute-vps-sandboxes/README.md: 🖥️ Compute, Agent Sandboxes, VPS & GPU Cloud (351 entries) — Isolated Firecracker/Docker sandboxes for AI agents, cloud browsers, always-free VPS/PaaS hosting, and free GPU notebooks/serverless.
+- departments/05-compute-vps-sandboxes/README.md: 🖥️ Compute, Agent Sandboxes, VPS & GPU Cloud (357 entries) — Isolated Firecracker/Docker sandboxes for AI agents, cloud browsers, always-free VPS/PaaS hosting, and free GPU notebooks/serverless.
   - departments/05-compute-vps-sandboxes/agent-sandboxes-microvms.md: Agent Sandboxes, MicroVMs & Computer-Use
   - departments/05-compute-vps-sandboxes/free-vps-and-paas.md: Always-Free VPS, Docker PaaS & Edge Hosting
   - departments/05-compute-vps-sandboxes/gpu-and-serverless-compute.md: Free GPUs, Notebooks & Serverless Compute
-- departments/06-cloud-credits-and-grants/README.md: 🏛️ No-Card Credit Bundles, Startup & OSS Grants (154 entries) — High-value $25–$500 no-card starter credit bundles plus $1,000–$150,000 official startup, open-source, student & research grants.
+- departments/06-cloud-credits-and-grants/README.md: 🏛️ No-Card Credit Bundles, Startup & OSS Grants (155 entries) — High-value $25–$500 no-card starter credit bundles plus $1,000–$150,000 official startup, open-source, student & research grants.
   - departments/06-cloud-credits-and-grants/nocard-credit-bundles.md: No-Card Credit Bundles & Cloud Trials
   - departments/06-cloud-credits-and-grants/startup-oss-research-grants.md: Startup, OSS, Student & Research Grants
-- departments/07-backend-data-infra/README.md: 🛠️ Backend, Databases, Vector DBs, Auth, Mail & MCP (645 entries) — Serverless Postgres/SQLite/Redis, vector databases, AI agent memory, transactional email, auth, object storage, observability & remote MCP.
+- departments/07-backend-data-infra/README.md: 🛠️ Backend, Databases, Vector DBs, Auth, Mail & MCP (650 entries) — Serverless Postgres/SQLite/Redis, vector databases, AI agent memory, transactional email, auth, object storage, observability & remote MCP.
   - departments/07-backend-data-infra/databases-and-vectors.md: Serverless SQL/NoSQL, Vector DBs & AI Memory
   - departments/07-backend-data-infra/email-auth-and-messaging.md: Email, Inbound Mail, Auth, SMS & Realtime
   - departments/07-backend-data-infra/storage-cdn-and-edge.md: Object Storage, CDN, DNS, SSL & Media Pipelines
   - departments/07-backend-data-infra/monitoring-mcp-and-utils.md: Hosted MCP, Observability, Secrets, Security & Utils
-- departments/08-public-data-osint-finance/README.md: 🌍 Public Data, Finance, Crypto, Maps, Science & OSINT (640 entries) — Permanent keyless & free-key APIs for DeFi, stocks, FX, weather, maps, threat intel, academic papers, government data & API directories.
+- departments/08-public-data-osint-finance/README.md: 🌍 Public Data, Finance, Crypto, Maps, Science & OSINT (642 entries) — Permanent keyless & free-key APIs for DeFi, stocks, FX, weather, maps, threat intel, academic papers, government data & API directories.
   - departments/08-public-data-osint-finance/finance-crypto-and-markets.md: Crypto, DeFi, Blockchain RPC, Stocks & FX
   - departments/08-public-data-osint-finance/geo-maps-weather-and-osint.md: Maps, Geocoding, Weather, NLP & Threat Intel
   - departments/08-public-data-osint-finance/academic-science-and-gov.md: Science, Space, Biomedical, Gov & Packages
@@ -116,13 +116,11 @@
 - FxTwitter API (https://fxtwitter.com/) | base_url=https://api.fxtwitter.com | abuz_score=78/A: Keyless JSON API returning public X/Twitter post text, media URLs, engagement stats, quotes & user profiles with zero auth [dept=02-parsing-scraping-search, card=False, signup=no_account]
 - GitGuardian (https://www.gitguardian.com/pricing) | base_url=https://api.gitguardian.com/v1 | abuz_score=81/A: Real-time secrets and leaked-credential detection across 550+ secret types for Git repos, CI/CD, and local pre-commit CLI (ggshield) [dept=03-coding-agents-ide, card=False, signup=oauth]
 - GitHub Copilot Free (https://github.com/features/copilot/plans) | abuz_score=74/B: Permanent free IDE completions + agent chat (no card); Pro 100% free for verified students, teachers & popular OSS maintainers [dept=03-coding-agents-ide, card=False, signup=oauth]
-- GitHub Models (https://github.com/) | base_url=https://models.github.ai/inference | abuz_score=84/A: Free OpenAI-compatible inference using any GitHub PAT (no credit card): GPT, DeepSeek, Llama, Grok, Mistral [dept=01-llm-inference, card=False, signup=oauth]
 - Google AI Studio (Gemini API) (https://aistudio.google.com/) | base_url=https://generativelanguage.googleapis.com/v1beta/openai/ | abuz_score=74/B: Permanent free Gemini API tier (no credit card): Gemini Flash & Flash-Lite models + 1M context + multimodal vision/audio [dept=01-llm-inference, card=False, signup=oauth]
-- Google Gemini CLI & Code Assist (https://geminicli.com/docs/resources/quota-and-pricing/) | abuz_score=77/A: Permanent free terminal coding agent (no card): 60 req/min and 1,000 req/day via personal Google login [dept=03-coding-agents-ide, card=False, signup=oauth]
 - Grafana Cloud (https://grafana.com/pricing/) | abuz_score=77/A: Managed Prometheus, Loki, Tempo, Pyroscope & k6 observability stack: 50 GB logs, 50 GB traces, 50 GB profiles & 10K metric series/month free forever, no card [dept=07-backend-data-infra, card=False, signup=oauth]
 - GrexLabs (https://www.grexlabs.in/) | base_url=https://api.grexlabs.in/v1 | abuz_score=93/S: 30 free-marked `:free` routes out of 304 models + $5 bonus on email verification, no card [dept=01-llm-inference, card=False, signup=email]
 - Grok for Builders (https://grok.com/builders) | base_url=https://api.x.ai/v1 | abuz_score=65/B: Free Grok developer & OSS builder perks for qualifying open-source and indie builders [dept=03-coding-agents-ide, card=False, signup=application]
-- Groq (https://console.groq.com/) | base_url=https://api.groq.com/openai/v1 | abuz_score=77/A: Ultra-fast LPU permanent free tier (no card): GPT-OSS 120B, Qwen, Llama 3.3 70B, Whisper STT [dept=01-llm-inference, card=False, signup=oauth]
+- Groq (https://console.groq.com/) | base_url=https://api.groq.com/openai/v1 | abuz_score=77/A: Ultra-fast LPU permanent free tier (no card): GPT-OSS 120B / 20B, Qwen 3.8 27B, Whisper STT [dept=01-llm-inference, card=False, signup=oauth]
 - Harper Cloud (https://www.harper.fast/pricing) | abuz_score=74/B: Free $0/month globally distributed database, caching, and application API platform with 10M reads and 2M writes, no credit card [dept=07-backend-data-infra, card=False, signup=email]
 - Hatchet (https://hatchet.run/pricing) | abuz_score=78/A: Open-source durable execution & background-task orchestration engine for parallel AI agent workflows (Python, TypeScript, Go) [dept=03-coding-agents-ide, card=False, signup=oauth]
 - HN Algolia Search API (https://hn.algolia.com/api) | base_url=https://hn.algolia.com/api/v1 | abuz_score=66/B: Permanent keyless full-text Hacker News search & trends JSON API [dept=02-parsing-scraping-search, card=False, signup=no_account]
@@ -130,7 +128,6 @@
 - Hoplite (https://hoplite.sh/) | base_url=https://api.hoplite.sh | abuz_score=74/B: Launch HN Aug 2026 (YC S26): Cloud coding-agent swarms, Slack agents & PR auto-fix sandboxes; Free $0 forever tier with 5 concurrent agents [dept=05-compute-vps-sandboxes, card=False, signup=oauth]
 - Hopsworks (https://www.hopsworks.ai/pricing) | abuz_score=74/B: Managed ML Feature Store & AI Lakehouse API with $10 signup credit plus first $10/month of project usage free forever, no subscription & no card on file [dept=07-backend-data-infra, card=False, signup=email]
 - Hyperliquid Public API (https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/api) | base_url=https://api.hyperliquid.xyz/info | abuz_score=82/A: 100% keyless JSON POST & WebSocket interface to HyperCore on-chain perpetual and spot order books, candles, funding history, and open interest [dept=08-public-data-osint-finance, card=False, signup=no_account]
-- Inception Labs (Mercury) (https://www.inceptionlabs.ai/) | base_url=https://api.inceptionlabs.ai/v1 | abuz_score=82/A: 100,000,000 free tokens on ultra-fast diffusion LLMs (Mercury / Mercury Coder), no card [dept=01-llm-inference, card=False, signup=email]
 - InfluxDB Cloud Serverless (https://docs.influxdata.com/influxdb3/cloud-serverless/admin/billing/pricing-plans/) | abuz_score=77/A: Free forever InfluxDB 3 serverless time-series database (Arrow/Parquet) with SQL, InfluxQL, Flight SQL, and HTTP Line Protocol APIs, no card [dept=07-backend-data-infra, card=False, signup=email]
 - IPinfo Lite API (https://ipinfo.io/developers/lite-api) | base_url=https://api.ipinfo.io/lite/ | abuz_score=67/B: Unlimited free API requests forever for country-level geolocation and ASN lookups (IPv4 & IPv6) plus daily downloadable MMDB/CSV databases [dept=02-parsing-scraping-search, card=False, signup=email]
 - Jina AI (Embeddings & Reader) (https://jina.ai/) | base_url=https://api.jina.ai/v1 | abuz_score=84/A: Free auto-generated API key (10M starter tokens) for Reader (`r.jina.ai`), Search (`s.jina.ai`), Embeddings v4, and Reranker [dept=02-parsing-scraping-search, card=False, signup=no_account]
@@ -374,4 +371,4 @@
 - OpenViking (https://github.com/volcengine/OpenViking) | abuz_score=69/B: Self-evolving open-source context database for AI agents by Volcengine unifying long-term agent memory, knowledge RAG & reusable skills behind a single filesystem abstraction [dept=09-local-and-selfhosted-oss, card=False, signup=no_account]
 - Langfuse (Self-Hosted OSS) (https://github.com/langfuse/langfuse) | abuz_score=79/A: Self-hostable open-source AI engineering platform combining OpenTelemetry LLM observability & agent tracing, prompt/skill management, automated evals & AI Gateway via Docker Compose or Helm [dept=09-local-and-selfhosted-oss, card=False, signup=no_account]
 - Zvec (https://github.com/alibaba/zvec) | abuz_score=72/B: Lightweight, lightning-fast open-source in-process vector database by Alibaba designed for embedded RAG, semantic search & local AI agent memory with zero external database server overhead [dept=09-local-and-selfhosted-oss, card=False, signup=no_account]
-- Chutes AI (https://chutes.ai) | base_url=https://llm.chutes.ai/v1 | abuz_score=88/S: Decentralized Bittensor serverless raw open-weights (DeepSeek V3/R1, Hermes, Dolphin — free dev tier) [dept=01-llm-inference, card=False, signup=email]
+- AceCloud GPU & Cloud Trial (https://www.acecloud.ai/) | abuz_score=0/D: ₹20,000 (~$200) free cloud & GPU trial credits for 30 days, no credit card [dept=06-cloud-credits-and-grants, card=False, signup=email]

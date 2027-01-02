@@ -1,7 +1,7 @@
 {
   "version": "4.1.0",
   "verified_at": "2027-01-02",
-  "provider_count": 279,
+  "provider_count": 272,
   "combos": {
     "auto/smart": {
       "strategy": "smart-routing",
@@ -17,11 +17,6 @@
         {
           "provider": "silvr-ai",
           "model": "claude-sonnet-5-6",
-          "role": "tools"
-        },
-        {
-          "provider": "github-models",
-          "model": "gpt-6.3-astra",
           "role": "tools"
         },
         {
@@ -111,7 +106,7 @@
     },
     "auto/coding": {
       "strategy": "fallback",
-      "description": "Для Claude Code, Cursor, Cline, Codex и OpenCode. С твоими ключами: Opus 5.6 → Sonnet 5.6 → GPT-6.3 Astra → DeepSeek V4.1 Pro и дальше по списку. Без ключей отвечают Kilo, Vireonix и FLM, модель они выбирают сами.",
+      "description": "Для Claude Code, Cursor, Cline, Codex и OpenCode. С твоими ключами: Opus 5.6 → Sonnet 5.6 → DeepSeek V4.1 Pro и дальше по списку. Без ключей отвечают Kilo, Vireonix и FLM, модель они выбирают сами.",
       "token_saver": true,
       "terse": false,
       "members": [
@@ -122,10 +117,6 @@
         {
           "provider": "silvr-ai",
           "model": "claude-sonnet-5-6"
-        },
-        {
-          "provider": "github-models",
-          "model": "gpt-6.3-astra"
         },
         {
           "provider": "grexlabs",
@@ -256,7 +247,7 @@
         },
         {
           "provider": "groq",
-          "model": "llama-3.3-70b-versatile"
+          "model": "openai/gpt-oss-120b"
         }
       ]
     },
@@ -1272,41 +1263,6 @@
       "env_key": "AQUA_API_API_KEY"
     },
     {
-      "id": "chutes-ai",
-      "name": "Chutes AI",
-      "url": "https://chutes.ai",
-      "api_base": "https://llm.chutes.ai/v1",
-      "anthropic_base": "",
-      "protocol": "openai",
-      "openai_compatible": true,
-      "anthropic_compatible": false,
-      "keyless": false,
-      "card_required": false,
-      "flagship": true,
-      "tier": "renewable",
-      "default_model": "deepseek-ai/DeepSeek-V3-0324",
-      "models": [
-        "deepseek-ai/DeepSeek-V3-0324",
-        "NousResearch/Hermes-3-Llama-3.1-70B"
-      ],
-      "model_families": [
-        "deepseek",
-        "llama"
-      ],
-      "free_offer": "Decentralized Bittensor serverless raw open-weights (DeepSeek V3/R1, Hermes, Dolphin — free dev tier)",
-      "limits": "Decentralized Bittensor serverless raw open-weights (DeepSeek V3/R1, Hermes, Dolphin — free dev tier)",
-      "quota_summary": "Decentralized Bittensor serverless raw open-weights (DeepS",
-      "rpm": 30,
-      "rpd": 1000,
-      "api_models_count": 42,
-      "latency_ms": 819,
-      "abuz_score": 88,
-      "abuz_grade": "S",
-      "audit_status": "verified",
-      "api_probe_status": "api_200_json",
-      "env_key": "CHUTES_AI_API_KEY"
-    },
-    {
       "id": "ekoaham-cloud",
       "name": "EKOAHAM Cloud",
       "url": "https://ekoaham.com/pricing",
@@ -1810,37 +1766,6 @@
       "env_key": "SUPERLINKED_SIE_SERVERLESS_API_KEY"
     },
     {
-      "id": "hanzo-ai",
-      "name": "Hanzo AI",
-      "url": "https://hanzo.ai/",
-      "api_base": "https://api.hanzo.ai/v1",
-      "anthropic_base": "",
-      "protocol": "openai",
-      "openai_compatible": true,
-      "anthropic_compatible": false,
-      "keyless": false,
-      "card_required": false,
-      "flagship": false,
-      "tier": "renewable",
-      "default_model": "auto",
-      "models": [
-        "auto"
-      ],
-      "model_families": [],
-      "free_offer": "Free AI API tier (renewable)",
-      "limits": "50 requests/day (provider's published figure)",
-      "quota_summary": "50 requests/day",
-      "rpm": 30,
-      "rpd": 50,
-      "api_models_count": 619,
-      "latency_ms": 816,
-      "abuz_score": 85,
-      "abuz_grade": "A",
-      "audit_status": "verified",
-      "api_probe_status": "api_200_json",
-      "env_key": "HANZO_AI_API_KEY"
-    },
-    {
       "id": "nanogpt",
       "name": "NanoGPT",
       "url": "https://nano-gpt.com",
@@ -2046,37 +1971,6 @@
       "env_key": "KIOSAPI_ID_API_KEY"
     },
     {
-      "id": "runcrate-free-inference",
-      "name": "Runcrate (free inference)",
-      "url": "https://www.runcrate.ai/inference/free",
-      "api_base": "https://api.runcrate.ai/v1",
-      "anthropic_base": "",
-      "protocol": "openai",
-      "openai_compatible": true,
-      "anthropic_compatible": false,
-      "keyless": false,
-      "card_required": false,
-      "flagship": false,
-      "tier": "renewable",
-      "default_model": "auto",
-      "models": [
-        "auto"
-      ],
-      "model_families": [],
-      "free_offer": "Free inference on selected open models (limits shown in the dashboard)",
-      "limits": "See provider console",
-      "quota_summary": "See provider console",
-      "rpm": 30,
-      "rpd": 1000,
-      "api_models_count": 113,
-      "latency_ms": 868,
-      "abuz_score": 85,
-      "abuz_grade": "A",
-      "audit_status": "verified",
-      "api_probe_status": "api_200_json",
-      "env_key": "RUNCRATE_FREE_INFERENCE_API_KEY"
-    },
-    {
       "id": "saygm-ai",
       "name": "SayGM AI",
       "url": "https://saygm.com",
@@ -2213,45 +2107,6 @@
       "audit_status": "verified",
       "api_probe_status": "api_200_json",
       "env_key": "FREEMODEL_DEV_API_KEY"
-    },
-    {
-      "id": "github-models",
-      "name": "GitHub Models",
-      "url": "https://github.com/",
-      "api_base": "https://models.github.ai/inference",
-      "anthropic_base": "",
-      "protocol": "openai",
-      "openai_compatible": true,
-      "anthropic_compatible": false,
-      "keyless": false,
-      "card_required": false,
-      "flagship": true,
-      "tier": "permanent",
-      "default_model": "openai/gpt-5-mini",
-      "models": [
-        "openai/gpt-5-mini",
-        "deepseek/deepseek-r1",
-        "meta/llama-3.3-70b-instruct"
-      ],
-      "model_families": [
-        "gpt-5",
-        "deepseek",
-        "llama",
-        "mistral",
-        "grok"
-      ],
-      "free_offer": "Free OpenAI-compatible inference using any GitHub PAT (no credit card): GPT, DeepSeek, Llama, Grok, Mistral",
-      "limits": "50–150 req/day depending on model tier (Low/High); Copilot tier raises caps",
-      "quota_summary": "50–150 req/day",
-      "rpm": 30,
-      "rpd": 150,
-      "api_models_count": null,
-      "latency_ms": 375,
-      "abuz_score": 84,
-      "abuz_grade": "A",
-      "audit_status": "verified",
-      "api_probe_status": "api_200",
-      "env_key": "GITHUB_MODELS_API_KEY"
     },
     {
       "id": "token-harbor",
@@ -2774,38 +2629,6 @@
       "audit_status": "verified",
       "api_probe_status": "api_200_json",
       "env_key": "REGOLO_AI_API_KEY"
-    },
-    {
-      "id": "inception-labs-mercury",
-      "name": "Inception Labs (Mercury)",
-      "url": "https://www.inceptionlabs.ai/",
-      "api_base": "https://api.inceptionlabs.ai/v1",
-      "anthropic_base": "",
-      "protocol": "openai",
-      "openai_compatible": true,
-      "anthropic_compatible": false,
-      "keyless": false,
-      "card_required": false,
-      "flagship": true,
-      "tier": "trial",
-      "default_model": "mercury",
-      "models": [
-        "mercury",
-        "mercury-coder-small"
-      ],
-      "model_families": [],
-      "free_offer": "100,000,000 free tokens on ultra-fast diffusion LLMs (Mercury / Mercury Coder), no card",
-      "limits": "1,000 RPM, 1M input TPM, 100K output TPM (one-time 100M token grant)",
-      "quota_summary": "1,000 RPM · 1M ctx",
-      "rpm": 1000,
-      "rpd": 1000,
-      "api_models_count": 4,
-      "latency_ms": 439,
-      "abuz_score": 82,
-      "abuz_grade": "A",
-      "audit_status": "verified",
-      "api_probe_status": "api_200_json",
-      "env_key": "INCEPTION_LABS_MERCURY_API_KEY"
     },
     {
       "id": "llmtr",
@@ -4525,20 +4348,19 @@
       "default_model": "openai/gpt-oss-120b",
       "models": [
         "openai/gpt-oss-120b",
-        "llama-3.3-70b-versatile",
+        "openai/gpt-oss-20b",
         "whisper-large-v3-turbo"
       ],
       "model_families": [
         "gpt-5",
         "qwen",
-        "llama",
         "audio-stt-tts"
       ],
-      "free_offer": "Ultra-fast LPU permanent free tier (no card): GPT-OSS 120B, Qwen, Llama 3.3 70B, Whisper STT",
-      "limits": "30 RPM, 6K–12K TPM, 1,000–14,400 RPD depending on model",
-      "quota_summary": "30 RPM · 1,000–14,400 RPD · 6K–12K TPM",
-      "rpm": 30,
-      "rpd": 14400,
+      "free_offer": "Ultra-fast LPU permanent free tier (no card): GPT-OSS 120B / 20B, Qwen 3.8 27B, Whisper STT",
+      "limits": "10 RPM, 100 req/day, 8K TPM, 200K tokens/day per chat model",
+      "quota_summary": "10 RPM · 100 req/day · 8K TPM",
+      "rpm": 10,
+      "rpd": 100,
       "api_models_count": null,
       "latency_ms": 597,
       "abuz_score": 77,
@@ -4843,39 +4665,6 @@
       "audit_status": "verified",
       "api_probe_status": "api_200_json",
       "env_key": "CANDOR_API_KEY"
-    },
-    {
-      "id": "cheapllm",
-      "name": "CheapLLM",
-      "url": "https://cheapllm.shop/",
-      "api_base": "https://cheapllm.shop/v1",
-      "anthropic_base": "",
-      "protocol": "openai",
-      "openai_compatible": true,
-      "anthropic_compatible": false,
-      "keyless": false,
-      "card_required": false,
-      "flagship": false,
-      "tier": "renewable",
-      "default_model": "auto",
-      "models": [
-        "auto"
-      ],
-      "model_families": [
-        "deepseek"
-      ],
-      "free_offer": "Free daily allowance on DeepSeek V4.1 Flash 1017 (amount not published)",
-      "limits": "No per-key RPM/TPM cap; one request at a time per account",
-      "quota_summary": "No per-key RPM/TPM cap; one request at a time per account",
-      "rpm": 30,
-      "rpd": 1000,
-      "api_models_count": 4,
-      "latency_ms": 1458,
-      "abuz_score": 77,
-      "abuz_grade": "A",
-      "audit_status": "verified",
-      "api_probe_status": "api_200_json",
-      "env_key": "CHEAPLLM_API_KEY"
     },
     {
       "id": "arka-builditomi",
@@ -6501,41 +6290,6 @@
       "env_key": "APIVERVE_TEXT_EMBEDDINGS_SENTIMENT_API_KEY"
     },
     {
-      "id": "arliai",
-      "name": "ArliAI",
-      "url": "https://www.arliai.com",
-      "api_base": "https://api.arliai.com/v1",
-      "anthropic_base": "",
-      "protocol": "openai",
-      "openai_compatible": true,
-      "anthropic_compatible": false,
-      "keyless": false,
-      "card_required": false,
-      "flagship": false,
-      "tier": "renewable",
-      "default_model": "Mistral-Nemo-12B-Instruct-2407",
-      "models": [
-        "Mistral-Nemo-12B-Instruct-2407",
-        "Llama-3.3-70B-Instruct-Abliterated"
-      ],
-      "model_families": [
-        "llama",
-        "mistral"
-      ],
-      "free_offer": "Uncensored & creative open-weights LLM API (Mistral-Nemo, Llama-3.3 abliterated variants, free tier)",
-      "limits": "Uncensored & creative open-weights LLM API (Mistral-Nemo, Llama-3.3 abliterated variants, free tier)",
-      "quota_summary": "Uncensored & creative open-weights LLM API (Mistral-Nemo",
-      "rpm": 30,
-      "rpd": 1000,
-      "api_models_count": null,
-      "latency_ms": 1136,
-      "abuz_score": 72,
-      "abuz_grade": "B",
-      "audit_status": "verified",
-      "api_probe_status": "api_401_needs_key",
-      "env_key": "ARLIAI_API_KEY"
-    },
-    {
       "id": "betterprivacy-tarnkappe-pii-api",
       "name": "BetterPrivacy Tarnkappe PII API",
       "url": "https://betterprivacy.me/developers",
@@ -7961,40 +7715,6 @@
       "audit_status": "verified",
       "api_probe_status": "api_401_needs_key",
       "env_key": "INOLA_API_KEY"
-    },
-    {
-      "id": "munito-ai-2",
-      "name": "Munito AI",
-      "url": "https://munito.ai",
-      "api_base": "https://api.eu.munito.ai/v1",
-      "anthropic_base": "",
-      "protocol": "openai",
-      "openai_compatible": true,
-      "anthropic_compatible": false,
-      "keyless": false,
-      "card_required": false,
-      "flagship": false,
-      "tier": "renewable",
-      "default_model": "llama",
-      "models": [
-        "llama",
-        "mistral"
-      ],
-      "model_families": [
-        "mistral"
-      ],
-      "free_offer": "EU-hosted OpenAI-compatible AI inference API with free tier",
-      "limits": "EU-hosted OpenAI-compatible AI inference API with free tier",
-      "quota_summary": "EU-hosted OpenAI-compatible AI inference API with free tie",
-      "rpm": 30,
-      "rpd": 1000,
-      "api_models_count": null,
-      "latency_ms": 1272,
-      "abuz_score": 69,
-      "abuz_grade": "B",
-      "audit_status": "verified",
-      "api_probe_status": "api_404_needs_path",
-      "env_key": "MUNITO_AI_2_API_KEY"
     },
     {
       "id": "qed-bot-formal-math-api",
@@ -9730,6 +9450,39 @@
       "audit_status": "verified",
       "api_probe_status": "api_401_needs_key",
       "env_key": "TENCENT_CLOUD_TOKENHUB_API_KEY"
+    },
+    {
+      "id": "hubris-free-models-gateway",
+      "name": "Hubris Free Models Gateway",
+      "url": "https://hubris.pro/docs/concepts/free-models",
+      "api_base": "https://api.hubris.pro/v1",
+      "anthropic_base": "",
+      "protocol": "openai",
+      "openai_compatible": true,
+      "anthropic_compatible": false,
+      "keyless": false,
+      "card_required": false,
+      "flagship": false,
+      "tier": "renewable",
+      "default_model": "auto",
+      "models": [
+        "auto"
+      ],
+      "model_families": [
+        "embeddings-rerank"
+      ],
+      "free_offer": "Zero-cost (0 RUB/1M tokens) open-source LLM and multilingual embedding models (BGE, MiniLM, GTE) flagged is_free",
+      "limits": "20 free trial requests before first balance top-up; 100 free requests per rolling 24h window once balance is positive",
+      "quota_summary": "1M ctx",
+      "rpm": 30,
+      "rpd": 1000,
+      "api_models_count": null,
+      "latency_ms": 13091,
+      "abuz_score": 0,
+      "abuz_grade": "D",
+      "audit_status": "unreachable",
+      "api_probe_status": "api_200_json",
+      "env_key": "HUBRIS_FREE_MODELS_GATEWAY_API_KEY"
     },
     {
       "id": "routeway",

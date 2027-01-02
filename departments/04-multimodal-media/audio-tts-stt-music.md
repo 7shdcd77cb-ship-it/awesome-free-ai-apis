@@ -3,7 +3,7 @@
 
 Whisper/Nova transcription, realistic TTS, voice cloning, real-time voice agents, and AI music.
 
-**240 live-verified entries** · **238 no card** · **30 keyless** · Verified `2027-01-02`
+**242 live-verified entries** · **240 no card** · **30 keyless** · Verified `2027-01-02`
 
 [← 🎨 Multimodal Media (Audio, Image, Video & 3D)](README.md) · [🏠 Home](../../README.md) · [🇷🇺 Русская версия](../../README.ru.md) · [🔑 Flagships](../../providers/README.md)
 
@@ -138,7 +138,6 @@ Whisper/Nova transcription, realistic TTS, voice cloning, real-time voice agents
 | **[HiAPI](https://hiapi.ai/)** | 🎁 Trial | ✉️ Email | 200 free signup credits to test unified image, video, audio & LLM APIs (+ 31 free keyless browser tools incl. 10 images/24h) | GPT Image 2, BRIA VRMBG 3.0, Kling, DeepSeek, Video/Audio Gen | Unified generative media and LLM gateway with transparent per-second video and per-image API billin… |
 | **[Hopper (YC F26)](https://withhopper.com/)** | 🎁 Trial | ✉️ Email | YC Fall 2026 design-partner beta & voice inference onboarding credits | Post-Trained Open STT, TTS & Sub-100ms Speech LLMs · OpenAI / WebSocket Voice API | YC Fall 2026 realtime voice inference cloud optimizing and post-training open STT, TTS, and speech… |
 | **[Hume AI (Octave 2 & EVI)](https://www.hume.ai/)** | 🔁 Renewable | ✉️ Email | Free plan (~10 mins/mo TTS API); Starter from $3/mo (~30 mins/mo) + pay-as-you-go API tiers | Octave 2 emotionally expressive TTS (1060 ELO on TTS Arena, voice design from natural text descript… | Verified live Dec 2026; Octave 2 ranked near the top of Artificial Analysis TTS leaderboard. |
-| **[Hyperbolic](https://www.hyperbolic.ai/)** | 🎁 Trial | ✉️ Email | Free trial credits on new developer signup (typically $1-$10 promo credits) | Liquid GPU rental marketplace (RTX 4090, A100, H100, H200) + serverless open-weight LLM/VLM/FLUX/SD… | Raised $30M Series A1 in Oct 2026 and acquired Paper Compute in Dec 2026 — high liquidity and stron… |
 | **[iApp Technology](https://iapp.co.th/en/)** | 🎁 Trial | ✉️ Email | 25 FREE credits (no credit card required) + FREE Chinda Thai LLM 4B endpoint + official MCP server | Thai-specialized AI APIs & MCP server: **Chinda Thai LLM 4B (FREE!)**, DeepSeek-V3.2/V4 routing, Th… | Actively updated Dec 2026 (`iapp.co.th/en/pricing/apis`); launched iApp AI 2.0 MCP server in July 2… |
 | **[Inferless](https://www.inferless.com/)** | 🎁 Trial | ✉️ Email | Free starter credits on signup; pay-per-second compute billing | Scale-to-zero serverless GPU inference platform purpose-built for custom Python, Diffusers, vLLM, S… | Handles model weight import directly from HuggingFace with automated autoscaling & concurrency batc… |
 | **[Internet Archive & Wayback Machine CDX API](https://archive.org/developers/)** | 🟢 Permanent | ✉️ Email | Permanent $0 keyless read/search/CDX APIs (free account unlocks S3-like item upload & higher Save Page Now limits) | 866B+ archived web pages via Wayback CDX & Availability APIs (historical snapshots, diffing deleted… | Wayback CDX endpoint at web.archive.org/cdx/search/cdx returns exact historical timestamps for inst… |
@@ -251,6 +250,9 @@ Whisper/Nova transcription, realistic TTS, voice cloning, real-time voice agents
 | **[Speechify Audio API](https://speechify.com/api)** | 🎁 Trial | ✉️ Email | Free TTS API developer credits (50,000+ chars, no card) | Free TTS API developer credits (50,000+ chars, no card) | — |
 | **[Gladia AI](https://www.gladia.io)** | 🎁 Trial | ✉️ Email | 10 free hours/month Whisper-Zero fast STT & diarization API (no card) | 10 free hours/month Whisper-Zero fast STT & diarization API (no card) | — |
 | **[DeepL API Free](https://www.deepl.com/en/pro-api)** | 🎁 Trial | ✉️ Email | 500,000 free characters/month neural translation API | 500,000 free characters/month neural translation API | — |
+| **[Speechma](https://speechma.com/)** | 🎁 Trial | ✉️ Email | Free tier / starter credits — Free AI voice generator and text to speech online: type text, pick from 2,300+ realistic AI voices in 75+ language… | See official pricing/dashboard | Free AI voice generator and text to speech online: type text, pick from 2,300+ realistic AI voices… |
+| **[GenAPI](https://gen-api.ru/)** | 🎁 Trial | ✉️ Email | Unified RUB API for text, image, audio, and video models with starter promo test access and Russian IT-accredited legal entity | Claude-Opus-5.6, GPT, DeepSeek, Seedance-2.6, Midjourney, Flux | Operated by Russian IT-accredited LLC Infimum; provides synchronous & webhook API for LLMs plus vid… |
+| **[VK Cloud AI Space & Cloud Voice](https://cloud.vk.ru/cloud-voice/)** | 🎁 Trial | ✉️ Email | Free starter cloud grant (RUB bonus on new VK Cloud projects) + low RUB pay-as-you-go rates | VK Cloud Voice (Russian ASR & TTS), VK Cloud Vision (OCR/Face/Object) & VK AI Space multi-model LLM… | Full English & Russian API docs live at cloud.vk.ru/docs/en/ai-products/ai-space/instructions/model… |
 
 ---
 <sub>Maintained by <a href="https://t.me/AlStack">иишко (@AlStack)</a> · Found a broken link or changed limit? <a href="../../CONTRIBUTING.md">Open a PR or Issue</a>.</sub>

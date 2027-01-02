@@ -3,7 +3,7 @@
 
 Free vector embedding models, RAG rerankers, classification, and guardrail APIs.
 
-**36 live-verified entries** · **36 no card** · **5 keyless** · Verified `2027-01-02`
+**37 live-verified entries** · **37 no card** · **5 keyless** · Verified `2027-01-02`
 
 [← 🧠 LLM Inference & Multi-Model Gateways](README.md) · [🏠 Home](../../README.md) · [🇷🇺 Русская версия](../../README.ru.md) · [🔑 Flagships](../../providers/README.md)
 
@@ -47,6 +47,7 @@ Free vector embedding models, RAG rerankers, classification, and guardrail APIs.
 | **[Typesense Cloud](https://cloud.typesense.org/)** | 🎁 Trial | ✉️ Email | Free Cloud evaluation tier + 100% free uncapped self-hosted binary (C++ single executable) | Open-source (GPL-3.0) + Managed Hybrid Full-Text & Vector Search Engine with built-in auto-embeddin… | Sub-10ms in-memory hybrid retrieval; drop-in alternative to Algolia & Elasticsearch. |
 | **[Vectara](https://www.vectara.com/)** | 🎁 Trial | ✉️ Email | 30-day free trial on managed cloud API (plus open-weight HHEM hallucination detector) | Grounded RAG & Neural Search API with proprietary Boomerang multilingual embeddings, neural reranke… | Zero-shot multilingual Boomerang embeddings + Conversational Agent API. |
 | **[NeuralMind](https://neuralmind.ai/)** | 🎁 Trial | ✉️ Email | Open-weight Brazilian Portuguese BERTimbau/retrieval models + enterprise API trials | Brazilian Portuguese enterprise NLP, neural search/reranking (creators of BERTimbau & Portuguese re… | Founded by UNICAMP NLP pioneers (Rodrigo Nogueira / Roberto Lotufo) in Campinas, Brazil. |
+| **[Hubris Free Models Gateway](https://hubris.pro/docs/concepts/free-models)** | 🔁 Renewable | ✉️ Email | Zero-cost (0 RUB/1M tokens) open-source LLM and multilingual embedding models (BGE, MiniLM, GTE) flagged is_free | 20 free trial requests before first balance top-up; 100 free requests per rolling 24h window once b… | Russian-language docs/platform; 20-request trial cap before any top-up, and rotating free model cat… |
 
 ---
 <sub>Maintained by <a href="https://t.me/AlStack">иишко (@AlStack)</a> · Found a broken link or changed limit? <a href="../../CONTRIBUTING.md">Open a PR or Issue</a>.</sub>

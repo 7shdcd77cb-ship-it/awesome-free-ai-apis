@@ -23,7 +23,7 @@ Also see [`BlockRun`](../providers/blockrun.md), [`Kilo AI Gateway`](../provider
 Grab 3 free API keys so you never get blocked by a single provider's rate limit:
 
 1. **[Google AI Studio](../providers/google-ai-studio-gemini-api.md)** — 1M context, multimodal vision/audio, generous Flash quotas.
-2. **[Groq](../providers/groq.md)** — ultra-low-latency LPU inference (`openai/gpt-oss-120b`, `llama-3.3-70b-versatile`, Whisper).
+2. **[Groq](../providers/groq.md)** — ultra-low-latency LPU inference (`openai/gpt-oss-120b`, `openai/gpt-oss-20b`, Whisper).
 3. **[OpenRouter](../providers/openrouter.md)** or **[WowRouter](../providers/wowrouter.md)** — dozens to hundreds of `:free` open models behind one key.
 
 ### Run in Python
@@ -46,6 +46,5 @@ node examples/node/basic.mjs "Explain event loop starvation briefly"
 
 ## Option 3: Free Frontier Coding Models Right Now
 
-- **Terminal agent with 1,000 req/day free:** [Google Gemini CLI](../providers/google-gemini-cli-code-assist.md) (just sign in with a personal Google account).
 - **Claude Code on free Anthropic-compatible endpoints:** see [`guides/claude-code-with-free-models.md`](claude-code-with-free-models.md).
 - **IDE with unlimited free Tab autocomplete:** [Windsurf](../providers/windsurf.md) or [GitHub Copilot Free](../providers/github-copilot-free.md).

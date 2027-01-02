@@ -3,7 +3,7 @@
 
 Turn complex PDFs, scanned invoices, charts, and office docs into clean RAG-ready JSON/Markdown.
 
-**96 live-verified entries** · **93 no card** · **28 keyless** · Verified `2027-01-02`
+**97 live-verified entries** · **94 no card** · **28 keyless** · Verified `2027-01-02`
 
 [← 🔎 Parsing, Web Scraping, SERP, OCR & Proxies](README.md) · [🏠 Home](../../README.md) · [🇷🇺 Русская версия](../../README.ru.md) · [🔑 Flagships](../../providers/README.md)
 
@@ -107,6 +107,7 @@ Turn complex PDFs, scanned invoices, charts, and office docs into clean RAG-read
 | **[PDF Toolkit (@PDFSmithBot)](https://t.me/PDFSmithBot)** | 🔁 Renewable | ✈️ Telegram | Privacy-focused Telegram PDF bot to compress, merge, split, rotate PDFs, and convert images into PDF with zero server file retention. | Free daily quota per Telegram account; files deleted immediately after processing | Daily operation cap on Free tier; English, Spanish, and Russian UI. |
 | **[IMG2TEXT OCR Bot (@IMG2TEXTBot)](https://t.me/IMG2TEXTBot)** | 🟢 Permanent | ✈️ Telegram | Free instant Optical Character Recognition (OCR) Telegram bot that extracts clean text from sent photos and screenshots in DMs and group chats. | Free unlimited casual OCR usage in DMs & groups, no registration or card | Optimized for printed text images rather than dense multi-page scanned PDFs or handwriting. |
 | **[VLM Run](https://vlm.run)** | 🎁 Trial | ✉️ Email | Free visual & document structured extraction API credits (no card) | Free visual & document structured extraction API credits (no card) | — |
+| **[Extracta.ai Document Extraction API](https://www.extracta.ai/)** | 🎁 Trial | ✉️ Email | Free Trial with 50 pages for template-free AI extraction of structured JSON from PDFs, invoices, CVs, contracts & images via REST API | 50 free pages on Trial; pay-per-request thereafter | One-time 50-page free trial allowance. |
 
 ---
 <sub>Maintained by <a href="https://t.me/AlStack">иишко (@AlStack)</a> · Found a broken link or changed limit? <a href="../../CONTRIBUTING.md">Open a PR or Issue</a>.</sub>

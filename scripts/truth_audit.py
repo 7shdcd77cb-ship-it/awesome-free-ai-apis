@@ -111,6 +111,12 @@ _HURDLE_RE = re.compile(r"phone|waitlist|approval|expires in 7|card required|cre
 _NO_HURDLE_RE = re.compile(rf"\b(?:no|not|without|never|нет|не|без)\b[^.;,]{{0,40}}?(?:{_HURDLE_RE.pattern})(?:\s+required)?", re.I)
 
 
+def strikes_to_bury(reason: str) -> int:
+    """How many failed audits in a row bury an entry. An error page is an answer of the service itself. Silence is
+    weaker evidence: many sites drop connections from GitHub's addresses and work fine for people."""
+    return 5 if reason == "TIMEOUT" or reason.startswith("ERR:") else 2
+
+
 def _has_hurdle(caveat: str) -> bool:
     return bool(_HURDLE_RE.search(_NO_HURDLE_RE.sub(" ", caveat)))
 
@@ -335,12 +341,13 @@ async def audit_one(
                 if is_waf:
                     res["status"] = "waf_403"
                     res["reason"] = f"WAF_PROTECTED({code})"
-                else:
-                    res["status"] = "dead"
+                else:  # the server is alive and refuses the robot, so this says nothing about the service
+                    res["status"] = "waf_403"
                     res["reason"] = f"HTTP_{code}_BLOCKED"
-                    res["abuz_score"], res["abuz_grade"] = compute_abuz_score(item, res)
-                    return res
-            elif code in (404, 410, 451) or code >= 500:
+            elif code == 451:
+                res["status"] = "waf_403"
+                res["reason"] = "BLOCKED_IN_ROBOT_REGION(451)"
+            elif code in (404, 410) or code >= 500:
                 res["status"] = "dead"
                 res["reason"] = f"HTTP_{code}"
                 res["abuz_score"], res["abuz_grade"] = compute_abuz_score(item, res)
@@ -666,12 +673,18 @@ async def run_audit(args: argparse.Namespace) -> int:
     res_map = {r["id"]: r for r in results}
     pruned: list[dict[str, Any]] = []
     if args.prune:
-        # One failed night is often the site's bad day or the robot's: such an entry only disappears from the tops.
-        # It goes to the graveyard when the previous audit could not reach it either, or its own page says it is over.
-        last_path = DATA_DIR / "audit_report.json"
-        last = json.loads(last_path.read_text(encoding="utf-8"))["results"] if last_path.exists() else []
-        was_dead = {r["id"] for r in last if r["status"] == "dead"}
-        bad_ids = {r["id"] for r in results if r["status"] == "sunset" or (r["status"] == "dead" and r["id"] in was_dead)}
+        # A failed entry only disappears from the tops. It goes to the graveyard when its own page says it is over,
+        # or after several failed audits in a row: see strikes_to_bury().
+        bad_ids = set()
+        for p in providers:
+            r = res_map.get(p["id"])
+            if not r:
+                continue
+            p["failed_audits"] = p.get("failed_audits", 0) + 1 if r["status"] == "dead" else 0
+            if r["status"] == "sunset" or (r["status"] == "dead" and p["failed_audits"] >= strikes_to_bury(r["reason"])):
+                bad_ids.add(p["id"])
+            if not p["failed_audits"]:
+                del p["failed_audits"]
         if bad_ids:
             pruned = [r for r in results if r["id"] in bad_ids]
             catalog["providers"] = [p for p in providers if p["id"] not in bad_ids]
@@ -685,6 +698,7 @@ async def run_audit(args: argparse.Namespace) -> int:
                         "ended": audited_at[:10],
                         "reason": f"Auto-pruned by truth_audit v2 ({r['department']}): {r['reason']}",
                         "replacement": "See TOP-FOR-ABUZ.md & live departments/",
+                        "ids": [r["id"]],
                     })
                     existing_g.add(r["name"].lower())
             grave["updated_at"] = audited_at[:10]
@@ -747,7 +761,7 @@ def main() -> None:
     ap.add_argument("--workers", type=int, default=65)
     ap.add_argument("--timeout", type=float, default=9.0)
     ap.add_argument("--no-api-probe", action="store_true")
-    ap.add_argument("--prune", action="store_true", help="Move entries that were unreachable in two audits in a row to graveyard.json")
+    ap.add_argument("--prune", action="store_true", help="Move entries that failed several audits in a row to graveyard.json")
     ap.add_argument("--stamp-scores", action="store_true", help="Stamp abuz_score, abuz_grade, api_probe_status & latency_ms into catalog.json")
     ap.add_argument("--write-report", action="store_true", help="Write data/audit_report.json, VERIFICATION.md & TOP-FOR-ABUZ.md")
     args = ap.parse_args()

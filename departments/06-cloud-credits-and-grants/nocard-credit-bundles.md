@@ -3,7 +3,7 @@
 
 Generous cloud, GPU, and API trial credit packages accessible with zero credit card.
 
-**52 live-verified entries** · **48 no card** · **0 keyless** · Verified `2027-01-02`
+**53 live-verified entries** · **49 no card** · **0 keyless** · Verified `2027-01-02`
 
 [← 🏛️ No-Card Credit Bundles, Startup & OSS Grants](README.md) · [🏠 Home](../../README.md) · [🇷🇺 Русская версия](../../README.ru.md) · [🔑 Flagships](../../providers/README.md)
 
@@ -63,6 +63,7 @@ Generous cloud, GPU, and API trial credit packages accessible with zero credit c
 | **[Tencent Cloud Free Tier (32 Cloud & AI Products)](https://www.tencentcloud.com/act/pro/FreeTier)** | 🎁 Trial | ✉️ Email | 32 free cloud & AI trials: LightVela AI Agent Cloud (2 vCPU/8 GB + 4,500 AI credits, 1 mo), Agent Dev Platform (10K credits/mo), TokenHub MaaS (… | Per-product trial durations from 14 days to 12 months; TRTC 10,000 free mins/mo & EdgeOne CDN free… | Available only to first-time users of each specific Tencent Cloud product; canceling an unpaid tria… |
 | **[Microsoft Azure for Students ($100/yr No-Card)](https://azure.microsoft.com/en-us/free/students)** | 🔁 Renewable | ✉️ Email | $100 free Azure credit valid for 12 months (renewable annually while enrolled) + 20+ 12-month free services + 65+ always-free services including… | $100/year Azure credit + 750 hrs/mo B1s/B2pts/B2ats VMs (12 mo), 0.5M neural Speech chars/mo, 2M Tr… | Restricted to full-time accredited university students (verified via academic email); non-commercia… |
 | **[Google Developer Program (Builders Hub & GEAR)](https://developers.google.com/program)** | 🔁 Renewable | 🔑 OAuth | No-cost Google Developer Program & Builders Hub with 35 free monthly Google Skills credits for agentic AI learning paths (GEAR), 1,000+ hands-on… | 35 monthly Google Skills cloud lab credits + unlimited free access to 1,000+ codelabs, badges & Gem… | Free standard tier covers 35 monthly Skills lab credits and learning tools; direct recurring Google… |
+| ⭐ **[AceCloud GPU & Cloud Trial](../../providers/acecloud-gpu-cloud-trial.md)** ([site](https://www.acecloud.ai/)) | 🎁 Trial | ✉️ Email | ₹20,000 (~$200) free cloud & GPU trial credits for 30 days, no credit card | 30-day validity; India/Global cloud instances & AI GPU workloads | Credits expire after 30 days. |
 
 ---
 <sub>Maintained by <a href="https://t.me/AlStack">иишко (@AlStack)</a> · Found a broken link or changed limit? <a href="../../CONTRIBUTING.md">Open a PR or Issue</a>.</sub>

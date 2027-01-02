@@ -3,7 +3,7 @@
 
 Text-to-video, image-to-video, AI avatars, video understanding, and 3D mesh generation.
 
-**151 live-verified entries** · **151 no card** · **9 keyless** · Verified `2027-01-02`
+**150 live-verified entries** · **150 no card** · **9 keyless** · Verified `2027-01-02`
 
 [← 🎨 Multimodal Media (Audio, Image, Video & 3D)](README.md) · [🏠 Home](../../README.md) · [🇷🇺 Русская версия](../../README.ru.md) · [🔑 Flagships](../../providers/README.md)
 
@@ -161,7 +161,6 @@ Text-to-video, image-to-video, AI avatars, video understanding, and 3D mesh gene
 | ⭐ **[Microsoft TRELLIS.2 Image-to-3D (HF Space)](../../providers/hf-space-microsoft-trellis-2.md)** ([site](https://huggingface.co/spaces/microsoft/TRELLIS.2)) | 🔓 Keyless | 🔓 No account | Official Microsoft TRELLIS.2-4B ZeroGPU Space — $0 keyless high-fidelity single-image to structured 3D asset & GLB mesh export via gradio_client… | ZeroGPU (zero-a10g) fair-use daily GPU-second quota per IP · gradio_client Client('microsoft/TRELLI… | Multi-step stateful Gradio pipeline (preprocess -> generate -> export GLB) sharing HuggingFace Zero… |
 | **[TencentARC InstantMesh 3D (HF Space)](https://huggingface.co/spaces/TencentARC/InstantMesh)** | 🔓 Keyless | 🔓 No account | Official TencentARC InstantMesh ZeroGPU Space — $0 keyless 10-second single-image to 3D OBJ/GLB mesh reconstruction via multi-view diffusion & L… | ZeroGPU (zero-a10g) fair-use daily GPU-second quota per IP · gradio_client Client('TencentARC/Insta… | Requires sequential session calls (/preprocess -> /generate_mvs -> /make3d) and shares anonymous Ze… |
 | **[Spectra API (@spectraapi_bot)](https://spectraapi.one/)** | 🎁 Trial | ✈️ Telegram | Unified 50+ multimodal AI model gateway (Kling 4, Veo 3.1, Seedance 2.5, WAN 3.0, Runway Gen-4.5, Suno 5.5, ElevenLabs TTS) accessible via @spec… | 500 never-expiring free credits on first launch (~1 WAN 3.0 video, ~6 Suno songs, or ~16K chars Ele… | 500 credits is a one-time welcome grant shared across Telegram bot, REST API, and MCP. |
-| **[Beyond Presence](https://beyondpresence.ai)** | 🎁 Trial | ✉️ Email | Real-time interactive AI video avatar API with free developer credits | Real-time interactive AI video avatar API with free developer credits | — |
 
 ---
 <sub>Maintained by <a href="https://t.me/AlStack">иишко (@AlStack)</a> · Found a broken link or changed limit? <a href="../../CONTRIBUTING.md">Open a PR or Issue</a>.</sub>

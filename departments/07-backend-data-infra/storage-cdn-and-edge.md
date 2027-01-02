@@ -3,7 +3,7 @@
 
 Zero-egress S3 storage, dynamic DNS, ACME SSL, file/PDF conversion, and media CDNs.
 
-**80 live-verified entries** · **79 no card** · **20 keyless** · Verified `2027-01-02`
+**82 live-verified entries** · **81 no card** · **21 keyless** · Verified `2027-01-02`
 
 [← 🛠️ Backend, Databases, Vector DBs, Auth, Mail & MCP](README.md) · [🏠 Home](../../README.md) · [🇷🇺 Русская версия](../../README.ru.md) · [🔑 Flagships](../../providers/README.md)
 
@@ -91,6 +91,8 @@ Zero-egress S3 storage, dynamic DNS, ACME SSL, file/PDF conversion, and media CD
 | **[Filebin (Keyless Developer File-Bin REST API)](https://filebin.net/)** | 🔓 Keyless | 🔓 No account | Keyless developer file-sharing bin with a clean HTTP REST API (`POST /{bin}/{filename}`, `GET /archive/{bin}/zip`, `DELETE /{bin}`) for quick CI… | Zero account required, REST upload/download/archive API, 6-day rolling retention, QR & shareable bi… | Anyone who knows a bin URL can read or delete its contents; intended for non-sensitive temporary fi… |
 | **[UNPKG (Global Keyless npm CDN)](https://unpkg.com/)** | 🔓 Keyless | 🔓 No account | Always-free global Cloudflare-backed CDN serving any file, bundle, JSON metadata (`/?meta`), or ES module (`esm.unpkg.com`) from any public npm… | Unlimited public npm asset & metadata serving across Cloudflare's global edge, zero account required | Serves public npm registry packages only; always pin exact semver versions in production URLs to av… |
 | **[raw.githack.com (Keyless Git Repo CDN Proxy)](https://raw.githack.com/)** | 🔓 Keyless | 🔓 No account | Always-free keyless CDN proxy serving raw files directly from GitHub, GitLab, and Bitbucket repositories with proper `Content-Type` MIME headers… | Zero signup, unlimited static asset serving via `rawcdn.githack.com` (production immutable) & `raw.… | Production URLs (`rawcdn.githack.com`) are permanently cached — pin a commit hash or release tag ra… |
+| **[FreeDNS.my](https://freedns.my/)** | 🎁 Trial | ✉️ Email | Free second-level developer domains with custom DNS records | See official pricing/dashboard | Free domain names — freedns.my is a free second level domain registry: free names and free DNS host… |
+| **[Litterbox (1 GB Temporary File Upload API)](https://litterbox.catbox.moe/)** | 🔓 Keyless | 🔓 No account | Keyless zero-signup temporary file hosting & multipart `curl` POST API (`litterbox.catbox.moe/resources/internals/api.php`) supporting uploads u… | Up to 1 GB per file, 1h / 12h / 24h / 72h retention windows, direct raw file URLs, zero registratio… | Temporary storage only (max 72h); `.exe`, `.scr`, `.cpl`, `.doc*`, and `.jar` files are blocked, an… |
 
 ---
 <sub>Maintained by <a href="https://t.me/AlStack">иишко (@AlStack)</a> · Found a broken link or changed limit? <a href="../../CONTRIBUTING.md">Open a PR or Issue</a>.</sub>

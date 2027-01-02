@@ -3,7 +3,7 @@
 
 Permanent free VMs, container hosting, serverless functions, and static/edge platforms.
 
-**160 live-verified entries** · **155 no card** · **22 keyless** · Verified `2027-01-02`
+**162 live-verified entries** · **157 no card** · **22 keyless** · Verified `2027-01-02`
 
 [← 🖥️ Compute, Agent Sandboxes, VPS & GPU Cloud](README.md) · [🏠 Home](../../README.md) · [🇷🇺 Русская версия](../../README.ru.md) · [🔑 Flagships](../../providers/README.md)
 
@@ -171,6 +171,8 @@ Permanent free VMs, container hosting, serverless functions, and static/edge pla
 | **[pico.sh](https://pico.sh/)** | 🟢 Permanent | 🔓 No account | Hacker-favorite SSH-powered developer cloud (HN, Lobste.rs, r/selfhosted) authenticated purely via SSH public keys (`ssh pico.sh`): $0 Starter f… | Starter $0 forever: 50 MB static hosting (pages via rsync/sftp), 25 MB prose blog, unlimited SSH pi… | Prose, pages, and pastes require a community invite on the free tier; SSH tunnels (`tuns.sh`) and 5… |
 | **[OpenRun](https://openrun.dev/)** | 🛠️ OSS | 🔓 No account | Lobste.rs feature (v1.0 release, Nov 2026): open-source declarative deployment platform for web apps and internal tools on any VPS, Docker, or K… | Unlimited self-hosted open-source apps, containers, and internal tools on your own server | Self-hosted software; requires supplying your own Linux VPS, Docker host, or Kubernetes cluster. |
 | **[Zeabur OSS](https://zeabur.com/)** | 🛠️ OSS | 🔓 No account | Open-source self-hosted PaaS suite (`Zeabur OSS` + `Zeatend` + `Zeabur Builder`, popular on NodeSeek & V2EX) that turns any Linux VPS into a pas… | Unlimited self-hosted deployments & app catalog templates on your own VPS/cluster | Self-hosted deployment runs on your own Linux server or existing Kubernetes cluster rather than fre… |
+| **[Catbox.moe File Host API](https://catbox.moe/)** | 🎁 Trial | ✉️ Email | 100% free, keyless (no account required; optional free userhash to manage/delete uploaded files) | Dead-simple keyless file & URL-rehost upload API returning direct hotlinkable HTTPS URLs for files… | POST https://catbox.moe/user/api.php with reqtype=fileupload or reqtype=urlupload; avoid sensitive/… |
+| **[paste.rs](https://paste.rs/)** | 🎁 Trial | ✉️ Email | 100% free, keyless (no API key or signup) + open-source Rust server self-hostable | Ultra-fast zero-auth developer pastebin API accepting raw text/code/logs via simple HTTP POST and r… | Append any file extension (e.g. https://paste.rs/abc.json) for instant syntax highlighting and clea… |
 
 ---
 <sub>Maintained by <a href="https://t.me/AlStack">иишко (@AlStack)</a> · Found a broken link or changed limit? <a href="../../CONTRIBUTING.md">Open a PR or Issue</a>.</sub>

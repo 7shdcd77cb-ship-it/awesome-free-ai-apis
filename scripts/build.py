@@ -402,10 +402,17 @@ UNRELEASED = """## Unreleased
 - **The `systemd` unit belongs to your account, not to root.** Remove the old one with `sudo systemctl disable --now iishkorouter`, then follow option C in the README.
 - **Keys of OpenAI, Anthropic, Mistral, DeepSeek, xAI and other paid vendors** can be added. They are used only for the vendor's own models, never by `auto/*`.
 - **The Web-Cookie tab is gone:** it had no providers behind it. The token of the `gh` CLI is no longer imported.
-- **A service leaves the catalog only after two failed audits in a row.** After the first one it only drops out of the tops.
+- **A service leaves the catalog only after several failed audits in a row:** two if it answers with an error page, five if it is silent. A site that refuses the robot with 403, 429 or 451 is alive and stays. Until then it only drops out of the tops. 39 services that had been removed after a single failed check are back.
+
+**New**
+
+- **What's new:** every nightly audit writes which services were added, removed or changed their limits, for the website and as [RSS](https://7shdcd77cb-ship-it.github.io/awesome-free-ai-apis/feed.xml).
+- **Website:** sorting, filters in the address so that a search can be shared, a card with the catch, the base URL and a ready `curl`, and "My stack" that exports a `.env`. It loads a smaller file and opens faster on a phone.
 
 **Fixed**
 
+- Nine closed free tiers are out of the catalog, the tops and the built-in combos: GitHub Models, Gemini CLI with a Google login, Qwen Code OAuth, Inception Mercury, Chutes, Arli AI, CheapLLM, Hanzo, Runcrate. The limits of Groq are the current ones. `validate.py` now fails if a buried service comes back or an entry says itself that it is over.
+- Ten services were listed twice.
 - 1-click setup and its rollback keep what was in your IDE configs, comments included.
 - The token saver no longer cuts fresh files and tables, and it can be switched off for Claude Code.
 - Claude Code, Codex and Gemini requests go through the same settings, limits, cache and logs as OpenAI ones.
@@ -546,18 +553,18 @@ def build_readme_en(providers: list[dict[str, Any]], graveyard: list[dict[str, s
 
 When a free tier hits its rate limit, **`iishkoRouter v4.1`** automatically rotates to the next healthy key or provider on `http://127.0.0.1:20128`.
 
-- **Honest live numbers (same snapshot, see [`VERIFICATION.md`](VERIFICATION.md)):** **`6` live-verified zero-key LLM chat gateways** ready immediately in `auto/keyless` + **`280+` BYOK API-compatible presets** (bring your own free keys for Groq, OpenRouter, NVIDIA NIM, Google AI Studio, Cerebras, Mistral) + **`{n_total:,}` catalog entries** across 9 departments (**`{n_keyless_direct}` direct `200 OK` keyless HTTP APIs**, plus `{n_keyless - n_keyless_direct:,}` zero-signup web tools, REST prefixes, and self-hosted OSS repos).
+- **Honest live numbers (same snapshot, see [`VERIFICATION.md`](VERIFICATION.md)):** **`6` live-verified zero-key LLM chat gateways** ready immediately in `auto/keyless` + **`270+` BYOK API-compatible presets** (bring your own free keys for Groq, OpenRouter, NVIDIA NIM, Google AI Studio, Cerebras, Mistral) + **`{n_total:,}` catalog entries** across 9 departments (**`{n_keyless_direct}` direct `200 OK` keyless HTTP APIs**, plus `{n_keyless - n_keyless_direct:,}` zero-signup web tools, REST prefixes, and self-hosted OSS repos).
 - **Zero setup option:** use **`@iishkoai`** directly in Telegram.
 
 | How you want to use it | Instant command / link |
 |---|---|
 | **✨ Zero Setup: Free Bot [`@iishkoai`](https://t.me/iishkoai)** | **[t.me/iishkoai](https://t.me/iishkoai)** — aggregates free API pools automatically inside Telegram: **Claude Opus 5.6, GPT-6.3 Astra, Gemini 4 Carbon, DeepSeek V4.1 Pro, Grok 4.7**, image generation & live web search for **$0** (no keys, no server) |
-| **⚡ Self-Hosted Gateway (`iishkoRouter` v4.1)** | `docker compose -f iishkorouter/docker-compose.yml up -d` (or `iishkorouter start --open && iishkorouter setup --all`) — **5 streaming protocols** (`OpenAI`, `Anthropic` with prompt caching & vision, `Codex /v1/responses`, `Gemini`, `MCP`), **16-IDE/CLI 1-Click Auto-Config with `.iishko.bak` backups & rollback**, **3-step Quickstart + collapsed `Advanced` drawer**, **6 live `200 OK` keyless gateways + BYOK multi-key rotation**, empirical 24h stability ranking, localhost-locked CORS/anti-CSRF/SSRF guards & **33 offline CI tests** ([docs](iishkorouter/README.md)) |
+| **⚡ Self-Hosted Gateway (`iishkoRouter` v4.1)** | `docker compose -f iishkorouter/docker-compose.yml up -d` (or `iishkorouter start --open && iishkorouter setup --all`) — **5 streaming protocols** (`OpenAI`, `Anthropic` with prompt caching & vision, `Codex /v1/responses`, `Gemini`, `MCP`), **16-IDE/CLI 1-Click Auto-Config with `.iishko.bak` backups & rollback**, **3-step Quickstart + collapsed `Advanced` drawer**, **6 live `200 OK` keyless gateways + BYOK multi-key rotation**, empirical 24h stability ranking, localhost-locked CORS/anti-CSRF/SSRF guards & offline CI tests ([docs](iishkorouter/README.md)) |
 | **🏆 Top for Abuz 2.0 (S/A-Tier)** | **[`TOP-FOR-ABUZ.md`](TOP-FOR-ABUZ.md)** — ranked leaderboard across all categories by `Abuz Score (0–100)`; sites that answer the robot with `403` are left out |
 | **🔓 Uncensored & Abliterated Models (`$0`)** | **[`guides/uncensored-free-models.md`](guides/uncensored-free-models.md)** + dedicated **Uncensored tab** (`auto/uncensored`: Venice 1.2, DeepSeek V4.1 Raw, GLM-5.4 Heretic, Dolphin Venice, Hermes 4 405B + Ollama) |
 | **🔌 Connect Any AI Agent via MCP** | `claude mcp add iishko-abuz -- python3 mcp_server/iishko_mcp.py` — stdio + HTTP MCP exposing `recommend_stack`, `build_starter_pack`, `find_abuz`, `live_validate_api`, & `list_hf_spaces` ([docs](mcp_server/README.md)) |
 | **🤖 24/7 Repo Helper Bot (`@Iishkorouterbot`)** | **[t.me/Iishkorouterbot](https://t.me/Iishkorouterbot)** — `/tools` hub, `/verify` 7-layer forensic probe (OpenAI + Anthropic), `/fraud` A vs B check, `/pack` 2027 flagship packs, `/arena` live `$0` battle, `/keyless` live ping monitor, `/config` 16 IDE auto-configs, `/curl` parser, `/match`, `/alerts` |
-| **🌐 Flagship Web Explorer & Model Index** | **[7shdcd77cb-ship-it.github.io/awesome-free-ai-apis](https://7shdcd77cb-ship-it.github.io/awesome-free-ai-apis/)** — search {n_total:,} APIs & 1,688 model endpoints with live RPM/RPD limits and Abuz Score |
+| **🌐 Flagship Web Explorer & Model Index** | **[7shdcd77cb-ship-it.github.io/awesome-free-ai-apis](https://7shdcd77cb-ship-it.github.io/awesome-free-ai-apis/)** — search {n_total:,} APIs and the model index with live RPM/RPD limits and Abuz Score |
 | **📦 Machine-Readable Data** | [`llms.txt`](llms.txt) &nbsp;·&nbsp; [`.mcp.json`](.mcp.json) &nbsp;·&nbsp; [`data/models_index.json`](data/models_index.json) &nbsp;·&nbsp; [`data/catalog.json`](data/catalog.json) &nbsp;·&nbsp; [`iishkorouter/presets.json`](iishkorouter/presets.json) |
 
 <details>
@@ -580,7 +587,7 @@ When a free tier hits its rate limit, **`iishkoRouter v4.1`** automatically rota
 | 🧠 **Free LLM API (OpenAI / Claude Code)** | [LLM Dept ({len(by_dept['01-llm-inference'])})](departments/01-llm-inference/README.md) · [Claude Code Guide](guides/claude-code-with-free-models.md) | Opper (1,215 models), SilvR (`$3.50/day`), OpenRouter `:free`, Groq, Google AI Studio, Z.AI |
 | 🎨 **Free Photo, Video, Voice, Music & 3D Gen** | [Photo & Media Guide](guides/free-photo-and-media-gen.md) · [Media Dept ({n_media})](departments/04-multimodal-media/README.md) | Qwen-Image, Raphael AI (FLUX), Veida AI, PixelAPI, WithoutBG, NoBG, Photopea, HeyGen, Deepgram `$200` |
 | 🔎 **Free Web Scraping, SERP, OCR & Proxies** | [Parsing Playbook](guides/parsing-and-scraping-stack.md) · [Parsing Dept ({n_parsing})](departments/02-parsing-scraping-search/README.md) | Keenable (100K/mo), FreeSERP, url2md, Crawl4AI, ScrapingAnt, TextIn OCR, StructOCR, IPinfo Lite |
-| 🧑‍💻 **Autonomous AI Coworkers (`$100` No Card)** | [AI Coworkers Guide](guides/autonomous-ai-coworkers.md) · [Agents Dept ({n_agents})](departments/03-coding-agents-ide/README.md) | Viktor (`$100`), Dash (`$100`), Appy.AI (`$100`), Tray.ai (`$100`), Siteglade (3 Cloud PCs), Gemini CLI |
+| 🧑‍💻 **Autonomous AI Coworkers (`$100` No Card)** | [AI Coworkers Guide](guides/autonomous-ai-coworkers.md) · [Agents Dept ({n_agents})](departments/03-coding-agents-ide/README.md) | Viktor (`$100`), Dash (`$100`), Appy.AI (`$100`), Tray.ai (`$100`), Siteglade (3 Cloud PCs) |
 | 🖥️ **Free Sandboxes, Linux VPS & GPUs** | [Compute Dept ({len(by_dept['05-compute-vps-sandboxes'])})](departments/05-compute-vps-sandboxes/README.md) | Vercel Sandbox, Docker Sandboxes (`$50`), WarpBuild (`$50`), Momentic (`$50/mo`), Oracle Free, Kaggle 30h GPU |
 | 🛠️ **Free Analytics, Forms, PDF, Icons, DBs & MCP** | [Backend & Utils Dept ({len(by_dept['07-backend-data-infra'])})](departments/07-backend-data-infra/README.md) | Cloudflare D1, Remote MCPs (Cloudflare/Notion/MS Learn), Descope, PropelAuth, Clarity, Tally, BentoPDF |
 | 🌍 **Keyless Finance, OSINT, Science & Gov Data** | [Public Data Dept ({len(by_dept['08-public-data-osint-finance'])})](departments/08-public-data-osint-finance/README.md) | DBnomics (800M), GoPlus, RugCheck, Ransomware.live, CVE.org, Envio HyperSync, DefiLlama, NASA |
@@ -804,13 +811,13 @@ def build_readme_ru(providers: list[dict[str, Any]], graveyard: list[dict[str, s
 
 Когда бесплатный лимит у одного провайдера заканчивается, **`iishkoRouter v4.1`** автоматически переключает запрос на следующего живого провайдера или ключ на `http://127.0.0.1:20128`.
 
-- **Честные цифры с одного снимка (подробно в [`VERIFICATION.md`](VERIFICATION.md)):** **`6` живых проверенных keyless LLM-шлюзов** работают сразу в `auto/keyless` + **`280+` BYOK-пресетов** под ваши бесплатные ключи (Groq, OpenRouter, NVIDIA NIM, Google AI Studio, Cerebras, Mistral) + **`{n_total:,}` записей в каталоге** по 9 отделам (из них **`{n_keyless_direct}` прямых `200 OK` keyless HTTP API**, а остальные `{n_keyless - n_keyless_direct:,}` записей без регистрации — это веб-инструменты, REST-префиксы и self-hosted OSS-репозитории).
+- **Честные цифры с одного снимка (подробно в [`VERIFICATION.md`](VERIFICATION.md)):** **`6` живых проверенных keyless LLM-шлюзов** работают сразу в `auto/keyless` + **`270+` BYOK-пресетов** под ваши бесплатные ключи (Groq, OpenRouter, NVIDIA NIM, Google AI Studio, Cerebras, Mistral) + **`{n_total:,}` записей в каталоге** по 9 отделам (из них **`{n_keyless_direct}` прямых `200 OK` keyless HTTP API**, а остальные `{n_keyless - n_keyless_direct:,}` записей без регистрации — это веб-инструменты, REST-префиксы и self-hosted OSS-репозитории).
 - **Вариант вообще без настройки:** всё собрано в Telegram-боте **`@iishkoai`**.
 
 | Как пользоваться | Команда / ссылка |
 |---|---|
 | **✨ Без ключей и настройки: бот [`@iishkoai`](https://t.me/iishkoai)** | **[t.me/iishkoai](https://t.me/iishkoai)** — уже собрал бесплатные пулы в одном месте и раздаёт **Claude Opus 5.6, GPT-6.3 Astra, Gemini 4 Carbon, DeepSeek V4.1 Pro, Grok 4.7**, фото и веб-поиск **бесплатно в Telegram** |
-| **⚡ Локальный шлюз (`iishkoRouter` v4.1)** | `docker compose -f iishkorouter/docker-compose.yml up -d` (или `iishkorouter start --open && iishkorouter setup --all`) — **5 стриминг-протоколов** (`OpenAI`, `Anthropic` с `cache_control` и Vision, `Codex /v1/responses`, `Gemini`, `MCP`), **автоконфиг 16 IDE/CLI в 1 клик с бэкапом `.iishko.bak`**, **3-шаговый старт + скрытое меню `Advanced`**, **6 живых `200 OK` keyless-шлюзов + ротация ваших BYOK-ключей**, эмпирический рейтинг по 24ч аптайму/TTFT, CORS/anti-CSRF/SSRF защита и **33 офлайн CI-теста** ([гайд](iishkorouter/README.md)) |
+| **⚡ Локальный шлюз (`iishkoRouter` v4.1)** | `docker compose -f iishkorouter/docker-compose.yml up -d` (или `iishkorouter start --open && iishkorouter setup --all`) — **5 стриминг-протоколов** (`OpenAI`, `Anthropic` с `cache_control` и Vision, `Codex /v1/responses`, `Gemini`, `MCP`), **автоконфиг 16 IDE/CLI в 1 клик с бэкапом `.iishko.bak`**, **3-шаговый старт + скрытое меню `Advanced`**, **6 живых `200 OK` keyless-шлюзов + ротация ваших BYOK-ключей**, эмпирический рейтинг по 24ч аптайму/TTFT, CORS/anti-CSRF/SSRF защита и офлайн-тесты в CI ([гайд](iishkorouter/README.md)) |
 | **🏆 Топ для абуза 2.0 (S/A-тир без 403)** | **[`TOP-FOR-ABUZ.md`](TOP-FOR-ABUZ.md)** — плотный рейтинг лучших живых сервисов по оценке `Abuz Score (0–100)`, все `403`/WAF и `401` выкинуты из топа |
 | **🔓 Модели без цензуры (`$0` + локально)** | **[`guides/uncensored-free-models.md`](guides/uncensored-free-models.md)** + отдельная вкладка **Без цензуры** (`auto/uncensored`: Venice 1.2, DeepSeek V4.1 Raw, GLM-5.4 Heretic, Dolphin Venice, Hermes 4 405B + Ollama) |
 | **🔌 MCP-сервер для агентов (Claude Code / Cursor)** | `claude mcp add iishko-abuz -- python3 mcp_server/iishko_mcp.py` — агент сам подберёт `$0` стек (`recommend_stack`, `build_starter_pack`, `find_abuz`, `live_validate_api`, `list_hf_spaces`) ([гайд](mcp_server/README.md)) |
@@ -838,7 +845,7 @@ def build_readme_ru(providers: list[dict[str, Any]], graveyard: list[dict[str, s
 | 🧠 **Бесплатный LLM API (OpenAI / Claude Code)** | [Отдел LLM ({len(by_dept['01-llm-inference'])})](departments/01-llm-inference/README.md) · [Гайд Claude Code](guides/claude-code-with-free-models.md) | Opper (1 215), SilvR (`$3.50/день`), OpenRouter `:free`, Groq, Google AI Studio, Z.AI |
 | 🎨 **Фри фото-ген, видео, голос, музыка и 3D** | [Гайд по фото/медиа](guides/free-photo-and-media-gen.md) · [Отдел медиа ({n_media})](departments/04-multimodal-media/README.md) | Qwen-Image, Raphael AI (FLUX), Veida AI, PixelAPI, WithoutBG, NoBG, Photopea, HeyGen |
 | 🔎 **Парсинг, SERP, OCR и прокси за `$0`** | [Гайд по парсингу](guides/parsing-and-scraping-stack.md) · [Отдел парсинга ({n_parsing})](departments/02-parsing-scraping-search/README.md) | Keenable (100K/мес), FreeSERP, url2md, Crawl4AI, ScrapingAnt, TextIn OCR, StructOCR |
-| 🧑‍💻 **AI-сотрудники типа Viktor (`$100` без карты)** | [Гайд по AI-сотрудникам](guides/autonomous-ai-coworkers.md) · [Отдел агентов ({n_agents})](departments/03-coding-agents-ide/README.md) | Viktor (`$100`), Dash (`$100`), Appy.AI (`$100`), Tray.ai (`$100`), Siteglade (3 ПК), Gemini CLI |
+| 🧑‍💻 **AI-сотрудники типа Viktor (`$100` без карты)** | [Гайд по AI-сотрудникам](guides/autonomous-ai-coworkers.md) · [Отдел агентов ({n_agents})](departments/03-coding-agents-ide/README.md) | Viktor (`$100`), Dash (`$100`), Appy.AI (`$100`), Tray.ai (`$100`), Siteglade (3 ПК) |
 | 🖥️ **Бесплатные песочницы, Linux VPS и GPU** | [Отдел Compute ({len(by_dept['05-compute-vps-sandboxes'])})](departments/05-compute-vps-sandboxes/README.md) | Vercel Sandbox, Docker Sandboxes (`$50`), WarpBuild (`$50`), Momentic (`$50/мес`), Oracle Free |
 | 🛠️ **Аналитика, формы, PDF, иконки, БД и MCP** | [Отдел Backend ({len(by_dept['07-backend-data-infra'])})](departments/07-backend-data-infra/README.md) | Cloudflare D1, Remote MCPs, Descope, PropelAuth, Clarity, Tally, BentoPDF, VERT.sh |
 | 🌍 **Keyless финансы, OSINT, наука и госданные** | [Отдел данных ({len(by_dept['08-public-data-osint-finance'])})](departments/08-public-data-osint-finance/README.md) | DBnomics (800M), GoPlus, RugCheck, Ransomware.live, CVE.org, Envio HyperSync, DefiLlama |
@@ -969,6 +976,27 @@ def build_llms_txt(providers: list[dict[str, Any]], verified_at: str, by_dept: d
     return "\n".join(lines)
 
 
+def build_site_catalog(providers: list[dict[str, Any]], verified_at: str) -> str:
+    """docs/catalog.min.json: what the cards, the search and the filters of the website need. Empty fields are left
+    out and long texts are cut; the full entry is loaded from data/by_department/ when somebody opens a card."""
+    short = {
+        "id": "id", "name": "n", "department": "d", "tier": "t", "url": "u", "signup": "s", "card_required": "c",
+        "openai_compatible": "o", "anthropic_compatible": "a", "abuz_score": "sc", "audit_status": "st", "api_probe_status": "pr", "latency_ms": "ms",
+    }
+    rows = []
+    for p in providers:
+        row = {k: p[f] for f, k in short.items() if p.get(f) and (f, p[f]) != ("audit_status", "verified")}
+        row["f"] = (p.get("free_offer_ru") or p.get("free_offer") or "")[:170]
+        if (p.get("limits") or "")[:60] != row["f"][:60]:
+            row["l"] = (p.get("limits") or "")[:90]
+        if (p.get("openai_compatible") or p.get("anthropic_compatible")) and p.get("api_base"):
+            row["b"] = p["api_base"]
+        if p.get("models_sample"):
+            row["m"] = " ".join(p["models_sample"][:6])[:160]
+        rows.append({k: v for k, v in row.items() if v})
+    return json.dumps({"verified_at": verified_at, "providers": rows}, ensure_ascii=False, separators=(",", ":")) + "\n"
+
+
 def main() -> None:
     catalog = json.loads((DATA_DIR / "catalog.json").read_text(encoding="utf-8"))
     grave_data = json.loads((DATA_DIR / "graveyard.json").read_text(encoding="utf-8"))
@@ -1096,6 +1124,7 @@ def main() -> None:
     # README.md, README.ru.md, llms.txt
     (ROOT / "README.md").write_text(build_readme_en(providers, graveyard, verified_at, by_dept), encoding="utf-8")
     (ROOT / "README.ru.md").write_text(build_readme_ru(providers, graveyard, verified_at, by_dept), encoding="utf-8")
+    (ROOT / "docs" / "catalog.min.json").write_text(build_site_catalog(providers, verified_at), encoding="utf-8")
     (ROOT / "llms.txt").write_text(build_llms_txt(providers, verified_at, by_dept), encoding="utf-8")
 
     # Flat CSV export

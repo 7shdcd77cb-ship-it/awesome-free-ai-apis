@@ -3,7 +3,7 @@
 
 Everything needed for $0 web data pipelines: AI search, SERP JSON, anti-bot scrapers, headless browsers, PDF/OCR, social feeds, proxies & WHOIS/DNS.
 
-**640 live-verified entries** · **632 no credit card** · **217 keyless** · Last verified `2027-01-02`
+**642 live-verified entries** · **634 no credit card** · **218 keyless** · Last verified `2027-01-02`
 
 [🏠 Home](../../README.md) · [🇷🇺 Русская версия](../../README.ru.md) · [🔑 Flagships](../../providers/README.md) · [🪦 Graveyard](../../changelog/graveyard.md)
 
@@ -14,10 +14,10 @@ Everything needed for $0 web data pipelines: AI search, SERP JSON, anti-bot scra
 | Section | Live Entries | No Card | Keyless | What's Inside |
 |---|---:|---:|---:|---|
 | **[AI Web Search, Grounding & SERP APIs](ai-search-and-serp.md)** | **118** | 117 | 33 | Live web search, Google/Bing SERP JSON, grounding APIs, and SEO/keyword data. |
-| **[Web Scrapers, Anti-Bot & Headless Browsers](scrapers-and-headless.md)** | **187** | 187 | 49 | HTML-to-Markdown extractors, JS-rendering scrapers, cloud browsers, screenshots & web-to-JSON. |
-| **[PDF, OCR, Tables & Document Parsing](pdf-ocr-and-documents.md)** | **96** | 93 | 28 | Turn complex PDFs, scanned invoices, charts, and office docs into clean RAG-ready JSON/Markdown. |
-| **[Social, News, Jobs, Transcripts & RSS APIs](social-news-and-feeds.md)** | **111** | 111 | 61 | Keyless & free APIs for X/Twitter, Reddit, Bluesky, HN, YouTube transcripts, news, remote jobs & archives. |
-| **[Free Proxies, Tunnels, IP, DNS & WHOIS](proxies-and-unblockers.md)** | **128** | 124 | 46 | Free proxy pools, local-to-public tunnels, IP geolocation, ASN, WHOIS/RDAP, and cert transparency. |
+| **[Web Scrapers, Anti-Bot & Headless Browsers](scrapers-and-headless.md)** | **189** | 189 | 50 | HTML-to-Markdown extractors, JS-rendering scrapers, cloud browsers, screenshots & web-to-JSON. |
+| **[PDF, OCR, Tables & Document Parsing](pdf-ocr-and-documents.md)** | **97** | 94 | 28 | Turn complex PDFs, scanned invoices, charts, and office docs into clean RAG-ready JSON/Markdown. |
+| **[Social, News, Jobs, Transcripts & RSS APIs](social-news-and-feeds.md)** | **110** | 110 | 60 | Keyless & free APIs for X/Twitter, Reddit, Bluesky, HN, YouTube transcripts, news, remote jobs & archives. |
+| **[Free Proxies, Tunnels, IP, DNS & WHOIS](proxies-and-unblockers.md)** | **128** | 124 | 47 | Free proxy pools, local-to-public tunnels, IP geolocation, ASN, WHOIS/RDAP, and cert transparency. |
 
 ## ⭐ Top Flagship Picks (48)
 

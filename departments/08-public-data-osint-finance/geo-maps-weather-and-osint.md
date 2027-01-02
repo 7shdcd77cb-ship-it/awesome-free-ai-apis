@@ -3,7 +3,7 @@
 
 OpenStreetMap geocoding, routing, weather, air quality, translation, and malware/OSINT threat feeds.
 
-**179 live-verified entries** · **178 no card** · **119 keyless** · Verified `2027-01-02`
+**180 live-verified entries** · **179 no card** · **120 keyless** · Verified `2027-01-02`
 
 [← 🌍 Public Data, Finance, Crypto, Maps, Science & OSINT](README.md) · [🏠 Home](../../README.md) · [🇷🇺 Русская версия](../../README.ru.md) · [🔑 Flagships](../../providers/README.md)
 
@@ -190,6 +190,7 @@ OpenStreetMap geocoding, routing, weather, air quality, translation, and malware
 | ⭐ **[Cloudflare Radar API](../../providers/cloudflare-radar-api.md)** ([site](https://developers.cloudflare.com/radar/)) | 🟢 Permanent | ✉️ Email | Free global Internet telemetry & threat-intel REST API covering Layer 3/7 DDoS attacks, BGP route leaks/hijacks, AS rankings, DNS traffic, email… | Free Cloudflare account + read-only Radar API token · no credit card · fair-use rate limits | Requires creating a free Cloudflare Custom Token with `Account > Radar > Read` permission; aggregat… |
 | **[Free Translate API (ftapi)](https://ftapi.pythonanywhere.com/)** | 🔓 Keyless | 🔓 No account | Keyless multilingual text translation and automatic language-detection REST API (`GET /translate?dl=es&text=...`, `/languages`) returning transl… | Free keyless public access subject to fair-use rate limiting | Community-hosted best-effort translation proxy on PythonAnywhere; no SLA for high-volume production… |
 | **[AFRINIC RDAP Registration Data API](https://afrinic.net/whois)** | 🔓 Keyless | 🔓 No account | Official keyless AFRINIC Regional Internet Registry RDAP API (`GET /rdap/ip/{ip}`, `/rdap/autnum/{asn}`, `/rdap/entity/{handle}`) returning auth… | Free keyless authoritative RIR endpoint subject to standard RDAP rate limits | Authoritative for AFRINIC-allocated IP ranges and ASNs; non-AFRINIC resources return HTTP 301/404 r… |
+| **[TimeAPI.io](https://timeapi.io/)** | 🔓 Keyless | 🔓 No account | Keyless IANA timezone current time, coordinate-to-timezone lookup, DST transition & date arithmetic REST API | No API key or signup; OpenAPI/Swagger documented; fair-use public API | Public best-effort service; cache timezone offsets locally for high-volume backend scheduling. |
 
 ---
 <sub>Maintained by <a href="https://t.me/AlStack">иишко (@AlStack)</a> · Found a broken link or changed limit? <a href="../../CONTRIBUTING.md">Open a PR or Issue</a>.</sub>

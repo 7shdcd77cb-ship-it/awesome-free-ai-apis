@@ -1981,24 +1981,61 @@ class TestNumbersAreMeasured(unittest.TestCase):
     def test_one_bad_night_does_not_delete_a_service(self) -> None:
         ta = self._script("scripts/truth_audit.py")
         entry = {"department": "02-parsing-scraping-search", "url": "https://x.test", "signup": "email", "tier": "permanent", "free_offer": "x", "card_required": False}
-        (self.dir / "catalog.json").write_text(json.dumps({"total": 9, "providers": [{**entry, "id": n, "name": n} for n in ("steady", "flaky", "gone")]}), encoding="utf-8")
+        (self.dir / "catalog.json").write_text(json.dumps({"total": 9, "providers": [{**entry, "id": n, "name": n} for n in ("steady", "flaky", "silent", "gone")]}), encoding="utf-8")
         dead: set[str] = set()
 
         async def audit_one(_client: Any, _sem: Any, item: dict[str, Any], probe_api: bool = True) -> dict[str, Any]:
             down = item["id"] in dead
-            res = {**{k: item[k] for k in ("id", "name", "department", "url", "signup")}, "status": "dead" if down else "verified", "http_code": 0 if down else 200, "latency_ms": 100, "api_probe_status": "", "reason": "TIMEOUT" if down else ""}
+            res = {**{k: item[k] for k in ("id", "name", "department", "url", "signup")}, "status": "dead" if down else "verified", "http_code": 0 if down else 200, "latency_ms": 100, "api_probe_status": "", "reason": ("HTTP_404" if item["id"] == "gone" else "TIMEOUT") if down else ""}
             res["abuz_score"], res["abuz_grade"] = ta.compute_abuz_score(item, res)
             return res
 
         args = argparse.Namespace(single=None, flagships_only=False, dept=None, keyless_only=False, limit=0, workers=2, timeout=5, no_api_probe=True, prune=True, stamp_scores=True, write_report=True)
         nights = []
         with patch.object(ta, "audit_one", audit_one), patch.object(ta, "ROOT", self.dir), patch.object(ta, "DATA_DIR", self.dir), contextlib.redirect_stdout(io.StringIO()):
-            for dead in ({"flaky", "gone"}, {"gone"}):
+            for dead in ({"flaky", "silent", "gone"}, *[{"silent", "gone"}] * 4):
                 asyncio.run(ta.run_audit(args))
                 catalog = json.loads((self.dir / "catalog.json").read_text(encoding="utf-8"))
                 self.assertEqual(catalog["total"], len(catalog["providers"]))
                 nights.append({p["id"]: p["audit_status"] for p in catalog["providers"]})
-        self.assertEqual(nights, [{"steady": "verified", "flaky": "unreachable", "gone": "unreachable"}, {"steady": "verified", "flaky": "verified"}])
+        self.assertEqual(nights[0], {"steady": "verified", "flaky": "unreachable", "silent": "unreachable", "gone": "unreachable"})
+        self.assertEqual(nights[1], {"steady": "verified", "flaky": "verified", "silent": "unreachable"})  # an error page: two nights
+        self.assertEqual(nights[3], nights[1])
+        self.assertEqual(nights[4], {"steady": "verified", "flaky": "verified"})  # silence: five nights
+
+    def test_a_site_that_refuses_the_robot_is_alive(self) -> None:
+        ta = self._script("scripts/truth_audit.py")
+        item = {"id": "x", "name": "X", "department": "04-multimodal-media", "url": "https://x.test", "signup": "email", "tier": "permanent", "free_offer": "x", "card_required": False}
+
+        async def audit(code: int) -> str:
+            async with httpx.AsyncClient(transport=httpx.MockTransport(lambda _req: httpx.Response(code, html="Forbidden"))) as client:
+                return (await ta.audit_one(client, asyncio.Semaphore(1), item, probe_api=False))["status"]
+
+        self.assertEqual([asyncio.run(audit(c)) for c in (403, 429, 451, 404, 200)], ["waf_403", "waf_403", "waf_403", "dead", "verified"])
+
+    def test_closed_services_are_in_no_combo(self) -> None:
+        grave_path = ROUTER_DIR.parent / "data" / "graveyard.json"
+        if not grave_path.exists():
+            self.skipTest("the graveyard is not in the standalone package")
+        grave = json.loads(grave_path.read_text(encoding="utf-8"))["entries"]
+        buried = {i for g in grave for i in g.get("ids", [])}
+        self.assertIn("github-models", buried)
+        for name, combo in self.eng.combos.items():
+            self.assertEqual({m["provider"] for m in combo["members"]} & buried, set(), name)
+
+    def test_whats_new_keeps_only_what_matters(self) -> None:
+        wn = self._script("scripts/whats_new.py")
+        p = {"name": "N", "url": "https://n.test/?a=1&b=2", "free_offer": "<b>10</b> calls", "limits": "10/day", "tier": "permanent", "signup": "email", "card_required": False}
+        old = [{**p, "id": "same", "abuz_score": 1}, {**p, "id": "card"}, {**p, "id": "gone"}, {**p, "id": "enum", "limits": "recurring_monthly"}]
+        new = [{**p, "id": "same", "abuz_score": 99}, {**p, "id": "card", "card_required": True}, {**p, "id": "new"}, {**p, "id": "enum", "limits": "Monthly"}]
+        d = wn.diff(old, new, [{"name": "G", "reason": "closed", "ids": ["gone"]}])
+        self.assertEqual({k: [x["id"] for x in v] for k, v in d.items()}, {"added": ["new"], "removed": ["gone"], "changed": ["card"]})
+        self.assertEqual(d["removed"][0]["text"], "closed")
+        days = wn.merge_day([], "2027-01-02", d)
+        days = wn.merge_day(days, "2027-01-02", {"added": [], "removed": [{"id": "new", "name": "N", "url": p["url"], "text": "over"}], "changed": []})
+        self.assertEqual(([x["id"] for x in days[0]["added"]], [x["id"] for x in days[0]["removed"]]), ([], ["gone", "new"]))
+        import xml.etree.ElementTree as ET
+        self.assertNotIn("<b>10", ET.fromstring(wn.render_feed(wn.merge_day([], "2027-01-02", d))).findtext("channel/item/description"))
 
     def test_catalog_tools_tell_agents_about_cards_and_catches(self) -> None:
         mcp = self._script("mcp_server/iishko_mcp.py")

@@ -418,7 +418,6 @@ class IishkoRouterEngine:
                     {"provider": "venice-ai", "model": "venice-uncensored-1.2"},
                     {"provider": "venice-ai", "model": "deepseek-v4.1-flash-uncensored"},
                     {"provider": "openrouter", "model": "cognitivecomputations/dolphin-mistral-24b-venice-edition:free"},
-                    {"provider": "chutes-ai", "model": "NousResearch/Hermes-4-405B"},
                     {"provider": "nous-research", "model": "Hermes-4-405B"},
                     {"provider": "mancer", "model": "mytholite"},
                     {"provider": "derouter", "model": "coder3101/gemma-4-31B-it-heretic-TEE"},
