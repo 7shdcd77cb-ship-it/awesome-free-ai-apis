@@ -1829,8 +1829,12 @@ class TestV4HardeningAndStability(unittest.TestCase):
         html = (Path(__file__).resolve().parent / "dashboard.html").read_text(encoding="utf-8")
         self.assertTrue('<details id="advDrawer"' in html, "Expected collapsed <details id=\"advDrawer\"> in sidebar")
         self.assertFalse('<details id="advDrawer" open' in html, "Advanced drawer must be collapsed by default")
-        for step in ("<b>1. Подключи программу</b>", "<b>2. Добавь свои ключи</b>", "<b>3. Отправь запрос</b>"):
+        for step in (">Подключи программу<", ">Добавь свои ключи<", ">Отправь запрос<"):
             self.assertTrue(step in html, f"Expected 3-step quickstart label {step}")
+        # Every tool page is in the list that the overview, the menu and the tools page are made from
+        listed = set(re.findall(r"^  \{id:'(\w+)',cat:", html, re.M))
+        self.assertEqual(listed, set(re.findall(r'id="lab-(\w+)" class="lab-pane"', html)) - {"hub"})
+        self.assertEqual(len(listed), 25)
         self.assertTrue("Experimental Heuristic" in html, "Forensic Probe must be labeled as Experimental Heuristic")
         self.assertFalse('value="cookie_first"' in html, "Removed cookie_first option must stay gone")
 
