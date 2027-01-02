@@ -2,7 +2,7 @@
 
 Free endpoints speaking the Anthropic Messages API (`/v1/messages`) natively.
 
-**117 live-verified entries** · Last verified: `2027-01-02`
+**118 live-verified entries** · Last verified: `2027-01-02`
 
 [🏠 Home](../README.md) · [🔑 All Flagships](README.md) · [🔓 Keyless](keyless.md) · [💳 No Card](no-card.md) · [🤖 Anthropic / Claude Code](anthropic-compatible.md) · [🟢 Permanent Free](permanent-free.md)
 
@@ -127,3 +127,4 @@ Free endpoints speaking the Anthropic Messages API (`/v1/messages`) natively.
 | **[IBM ContextForge MCP Gateway](https://github.com/IBM/mcp-context-forge)** | [`09-local-and-selfhosted-oss`](../departments/09-local-and-selfhosted-oss/README.md) | 🛠️ OSS | 🔓 No account | — | Enterprise-grade open-source AI/MCP Gateway, registry & proxy by IBM federating MCP, A2A, REST & gRPC APIs behind one governed, observ… |
 | **[Lemonade Local AI Server](https://github.com/lemonade-sdk/lemonade)** | [`09-local-and-selfhosted-oss`](../departments/09-local-and-selfhosted-oss/README.md) | 🛠️ OSS | 🔓 No account | — | Self-hosted multimodal local AI server & embeddable binary exposing OpenAI, Anthropic & Ollama APIs for chat, coding, speech & image g… |
 | ⭐ **[Langfuse (Self-Hosted OSS)](langfuse-oss.md)** ([site](https://github.com/langfuse/langfuse)) | [`09-local-and-selfhosted-oss`](../departments/09-local-and-selfhosted-oss/README.md) | 🛠️ OSS | 🔓 No account | — | Self-hostable open-source AI engineering platform combining OpenTelemetry LLM observability & agent tracing, prompt/skill management,… |
+| **[Jarbird](https://jarbird.com/)** | [`01-llm-inference`](../departments/01-llm-inference/README.md) | 🎁 Trial | 🔑 OAuth | `https://jarbird.com/anthropic` | $1 one-time starter credit (no card) for Claude and GPT models through one key, OpenAI Chat Completions, Responses and native Anthropi… |

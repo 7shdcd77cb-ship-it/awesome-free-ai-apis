@@ -1,14 +1,14 @@
 {
   "version": "2.0.0",
   "verified_at": "2027-01-02",
-  "total_model_providers": 1685,
-  "total_catalog_providers": 4477,
+  "total_model_providers": 1686,
+  "total_catalog_providers": 4479,
   "families": [
     {
       "id": "claude-opus",
       "label": "Claude Opus 5.6 / 4.x",
       "category": "llm",
-      "count": 67,
+      "count": 68,
       "top_providers": [
         "Opus Proxy (AbhiBots)",
         "FlyRouter",
@@ -22,7 +22,7 @@
       "id": "claude-sonnet",
       "label": "Claude Sonnet 5.6 / 4.x",
       "category": "llm",
-      "count": 62,
+      "count": 63,
       "top_providers": [
         "Vercel AI Gateway",
         "Opus Proxy (AbhiBots)",
@@ -36,7 +36,7 @@
       "id": "claude",
       "label": "Claude (Anthropic API)",
       "category": "llm",
-      "count": 341,
+      "count": 342,
       "top_providers": [
         "AIHubMix",
         "OpenRouter",
@@ -50,7 +50,7 @@
       "id": "gpt-6-astra",
       "label": "GPT-6.3 Astra / GPT-6",
       "category": "llm",
-      "count": 76,
+      "count": 77,
       "top_providers": [
         "FreeModel.in",
         "Meldport",
@@ -11655,6 +11655,57 @@
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": ""
+    },
+    {
+      "id": "jarbird",
+      "name": "Jarbird",
+      "department": "01-llm-inference",
+      "subcat": "trials-and-regional",
+      "tier": "trial",
+      "url": "https://jarbird.com/",
+      "api_base": "https://jarbird.com/api/v1",
+      "anthropic_base": "https://jarbird.com/anthropic",
+      "signup": "oauth",
+      "card_required": false,
+      "openai_compatible": true,
+      "anthropic_compatible": true,
+      "flagship": false,
+      "free_offer": "$1 one-time starter credit (no card) for Claude and GPT models through one key, OpenAI Chat Completions, Responses and native Anthropic Messages for Claude Code",
+      "free_offer_ru": "$1 стартового кредита один раз и без карты на модели Claude и GPT по одному ключу: OpenAI Chat Completions, Responses и нативный Anthropic Messages для Claude Code",
+      "limits": "$1 once per new Google account, claimed in the dashboard within 7 days of signup; claims are reviewed and the daily pool is capped",
+      "caveat": "Requests go to cheap independent relays that see your prompts and may log them; the header `X-Jarbird-ZDR: true` sends them only to OpenRouter with zero data retention, at list price. Starter usage is capped until a deposit of $1, and deposits are in USDC or USDT only.",
+      "models_sample": [
+        "anthropic/claude-opus-5.6",
+        "anthropic/claude-sonnet-5.6",
+        "anthropic/claude-haiku-5.5",
+        "openai/gpt-6.3-astra",
+        "openai/gpt-6.1-sol",
+        "openai/gpt-6-luna"
+      ],
+      "model_families": [
+        "claude-opus",
+        "claude-sonnet",
+        "claude",
+        "gpt-6-astra"
+      ],
+      "quota": {
+        "credits_usd": 1.0,
+        "credits_text": "$1",
+        "rpm": null,
+        "rpm_text": "",
+        "rpd": null,
+        "rpd_text": "",
+        "tpm_text": "",
+        "context": "",
+        "reset": "daily",
+        "summary": "$1"
+      },
+      "api_models_count": null,
+      "latency_ms": null,
+      "abuz_score": 71,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "api_200_json"
     },
     {
       "id": "opengpu-relay",

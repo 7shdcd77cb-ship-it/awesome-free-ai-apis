@@ -3,7 +3,7 @@
 
 One-time token/credit trials plus EU, APAC, and sovereign developer LLM clouds.
 
-**262 live-verified entries** · **257 no card** · **0 keyless** · Verified `2027-01-02`
+**263 live-verified entries** · **258 no card** · **0 keyless** · Verified `2027-01-02`
 
 [← 🧠 LLM Inference & Multi-Model Gateways](README.md) · [🏠 Home](../../README.md) · [🇷🇺 Русская версия](../../README.ru.md) · [🔑 Flagships](../../providers/README.md)
 
@@ -273,6 +273,7 @@ One-time token/credit trials plus EU, APAC, and sovereign developer LLM clouds.
 | **[Selectel AI / Token Factory](https://selectel.ru/services/ai-ml/)** | 🎁 Trial | ✉️ Email | Promotional test credits for new cloud/AI accounts and dedicated Token Factory catalog inference endpoints payable in RUB | DeepSeek-R1/V3, Qwen2.5/3, Llama-3.3, Mistral | Tier-1 Russian datacenter operator (6 DCs, H200/B300 GPUs) offering Token Factory ready-to-call inf… |
 | **[Språkbanken Text (Sparv v3 API)](https://ws.spraakbanken.gu.se/docs/sparv)** | 🎁 Trial | ✉️ Email | 100% free public academic REST API (no billing or credit card required) | University of Gothenburg Sparv v3.0 corpus & text annotation pipeline: tokenization, lemmatization,… | Operated by Department of Swedish, Multilingualism, Language Technology at University of Gothenburg. |
 | **[Stockmark (Stockmark-2 100B)](https://stockmark.co.jp/)** | 🎁 Trial | ✉️ Email | MIT-licensed open-weight Stockmark-2 100B (100% free commercial deployment) + GENIAC-backed Japanese models | From-scratch 100B-parameter Japanese business & technical-document LLM (`Stockmark-2`) plus industr… | Selected for Japan's NEDO GENIAC Phase 3; specialized in technical Japanese & manufacturing tacit k… |
+| **[Jarbird](https://jarbird.com/)** | 🎁 Trial | 🔑 OAuth | $1 one-time starter credit (no card) for Claude and GPT models through one key, OpenAI Chat Completions, Responses and native Anthropic Messages… | $1 once per new Google account, claimed in the dashboard within 7 days of signup; claims are review… | Requests go to cheap independent relays that see your prompts and may log them; the header `X-Jarbi… |
 
 ---
 <sub>Maintained by <a href="https://t.me/AlStack">иишко (@AlStack)</a> · Found a broken link or changed limit? <a href="../../CONTRIBUTING.md">Open a PR or Issue</a>.</sub>

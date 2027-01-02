@@ -19,6 +19,8 @@
 - **Router, strategies:** `quota-aware` and `last-good`.
 - **Router, access keys with limits:** requests per minute, requests and tokens per day, an end date.
 - **Router, dashboard:** drawn as a metro map. A combo is a line, a gateway is a station, and a request rides along the line as a train, so you see who refused and who answered. The first page also lists all 25 tools, usage for a day, a week or a month, and how many free requests are left today. It works on a phone, where it used to have no menu.
+- **Catalog, from your issues:** Jarbird (#4) and Altworthy MCP (#3).
+- **Dependabot** updates the GitHub Actions once a month (#2).
 - **Pictures:** new banners and preview, and 13 screenshots in both READMEs: the dashboard, the website and the phone. The first seven stand at the very top.
 - **Film:** 29 seconds about the router with sound, in Russian and English, made in code with Remotion, also as a vertical version for phones. Its source is in [`video/`](video/README.md).
 
@@ -93,7 +95,7 @@
 
 ## v2.0.0 (Catalog v3.3)
 
-- **Honest Deep Truth Validator v2 + `Abuz Score (0–100)` + [`TOP-FOR-ABUZ.md`](TOP-FOR-ABUZ.md):** Upgraded `scripts/truth_audit.py` to dual-probe landing `url` AND direct `api_base`, explicitly separating direct `200 OK JSON`, `403`/WAF, `401` key-gated endpoints, and local OSS repos; stamps deterministic `0–100` (`S/A/B/C/D`) scores on all `4,477` live services and builds `TOP-FOR-ABUZ.md` with zero `403`s.
+- **Honest Deep Truth Validator v2 + `Abuz Score (0–100)` + [`TOP-FOR-ABUZ.md`](TOP-FOR-ABUZ.md):** Upgraded `scripts/truth_audit.py` to dual-probe landing `url` AND direct `api_base`, explicitly separating direct `200 OK JSON`, `403`/WAF, `401` key-gated endpoints, and local OSS repos; stamps deterministic `0–100` (`S/A/B/C/D`) scores on all `4,479` live services and builds `TOP-FOR-ABUZ.md` with zero `403`s.
 - **`iishkoRouter` v2.0 ([`iishkorouter/`](iishkorouter/README.md)):** Full self-hosted free AI gateway with 204+ pre-wired providers, 7 combo strategies (`abuz-rank`, `fallback`, `smart-routing`, `cascade`, `fusion`, `swarm`, `round-robin`), Token Forge + 6h Reversible Context Compaction, tenant-isolated SQLite WAL cache, built-in `/mcp` JSON-RPC 2.0 server, 1-command CLI setup (`cli.py setup claude|opencode|codex|cursor|cline`), multi-client config export, Studio Dashboard SPA, and silent monochrome Remotion demo (`assets/iishkorouter-preview.gif` + `docs/iishkorouter-demo.mp4`).
 - **24/7 Telegram Helper Bot ([`@Iishkorouterbot`](https://t.me/Iishkorouterbot)):** Interactive Top for Abuz 2.0, model & quota search, real-time URL/API auditor (`/check`), 1-tap router config generator, guides & personal SQLite favorites.
 - **Wave 5 Deep Research Expansion:** Added 250+ freshly verified HTTP-200 free APIs across Frontier LLMs, true 200-OK keyless endpoints, photo/video/voice/3D gen, AI coworkers, parsing/OCR/SERP, microVM sandboxes/GPUs, grants, remote MCPs, OSINT & viral OSS repos.

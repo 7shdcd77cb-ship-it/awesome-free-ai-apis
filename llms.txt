@@ -1,5 +1,5 @@
 # Awesome Free AI & Dev APIs v2.0 (by иишко / @AlStack)
-> 4,477 live-verified free AI APIs, web scrapers, SERP, OCR, coding agents, sandboxes, free VPS/GPU, backend infra, public datasets, and OSS tools with deterministic Abuz Score (0-100) and self-hosted iishkoRouter v2.0 (verified 2027-01-02).
+> 4,479 live-verified free AI APIs, web scrapers, SERP, OCR, coding agents, sandboxes, free VPS/GPU, backend infra, public datasets, and OSS tools with deterministic Abuz Score (0-100) and self-hosted iishkoRouter v2.0 (verified 2027-01-02).
 
 ## Machine-Readable Data & Tools
 - Top for Abuz 2.0 leaderboard (S/A-tier): TOP-FOR-ABUZ.md
@@ -12,7 +12,7 @@
 - 24/7 Telegram helper bot: https://t.me/Iishkorouterbot
 
 ## 9 Departments
-- departments/01-llm-inference/README.md: 🧠 LLM Inference & Multi-Model Gateways (619 entries) — OpenAI & Anthropic-compatible inference APIs, keyless endpoints, `:free` routers, permanent free tiers, and embeddings.
+- departments/01-llm-inference/README.md: 🧠 LLM Inference & Multi-Model Gateways (620 entries) — OpenAI & Anthropic-compatible inference APIs, keyless endpoints, `:free` routers, permanent free tiers, and embeddings.
   - departments/01-llm-inference/keyless-and-permanent.md: Keyless & Permanent Free LLM APIs
   - departments/01-llm-inference/renewable-and-gateways.md: Renewable Credits & Multi-Model Gateways
   - departments/01-llm-inference/trials-and-regional.md: Trial Credits & Sovereign / Regional Clouds
@@ -38,7 +38,7 @@
 - departments/06-cloud-credits-and-grants/README.md: 🏛️ No-Card Credit Bundles, Startup & OSS Grants (155 entries) — High-value $25–$500 no-card starter credit bundles plus $1,000–$150,000 official startup, open-source, student & research grants.
   - departments/06-cloud-credits-and-grants/nocard-credit-bundles.md: No-Card Credit Bundles & Cloud Trials
   - departments/06-cloud-credits-and-grants/startup-oss-research-grants.md: Startup, OSS, Student & Research Grants
-- departments/07-backend-data-infra/README.md: 🛠️ Backend, Databases, Vector DBs, Auth, Mail & MCP (650 entries) — Serverless Postgres/SQLite/Redis, vector databases, AI agent memory, transactional email, auth, object storage, observability & remote MCP.
+- departments/07-backend-data-infra/README.md: 🛠️ Backend, Databases, Vector DBs, Auth, Mail & MCP (651 entries) — Serverless Postgres/SQLite/Redis, vector databases, AI agent memory, transactional email, auth, object storage, observability & remote MCP.
   - departments/07-backend-data-infra/databases-and-vectors.md: Serverless SQL/NoSQL, Vector DBs & AI Memory
   - departments/07-backend-data-infra/email-auth-and-messaging.md: Email, Inbound Mail, Auth, SMS & Realtime
   - departments/07-backend-data-infra/storage-cdn-and-edge.md: Object Storage, CDN, DNS, SSL & Media Pipelines

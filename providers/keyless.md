@@ -2,7 +2,7 @@
 
 Live endpoints and tools usable immediately with zero account registration.
 
-**1,557 live-verified entries** · Last verified: `2027-01-02`
+**1,558 live-verified entries** · Last verified: `2027-01-02`
 
 [🏠 Home](../README.md) · [🔑 All Flagships](README.md) · [🔓 Keyless](keyless.md) · [💳 No Card](no-card.md) · [🤖 Anthropic / Claude Code](anthropic-compatible.md) · [🟢 Permanent Free](permanent-free.md)
 
@@ -1567,3 +1567,4 @@ Live endpoints and tools usable immediately with zero account registration.
 | **[India API (api.dharun.dev)](https://api.dharun.dev/)** | [`07-backend-data-infra`](../departments/07-backend-data-infra/README.md) | 🔓 Keyless | 🔓 No account | `https://api.dharun.dev/v1` | Open-source AGPL-3.0 keyless utility API suite (40+ endpoints) and 129-tool Streamable HTTP MCP (`https://api.dharun.dev/mcp`): QR/bar… |
 | **[Vectorpea](https://www.vectorpea.com/)** | [`04-multimodal-media`](../departments/04-multimodal-media/README.md) | 🔓 Keyless | 🔓 No account | — | 100% free keyless in-browser vector graphics & SVG editor (Adobe Illustrator alternative by the Photopea creator) supporting AI, SVG,… |
 | **[Litterbox (1 GB Temporary File Upload API)](https://litterbox.catbox.moe/)** | [`07-backend-data-infra`](../departments/07-backend-data-infra/README.md) | 🔓 Keyless | 🔓 No account | — | Keyless zero-signup temporary file hosting & multipart `curl` POST API (`litterbox.catbox.moe/resources/internals/api.php`) supporting… |
+| **[Altworthy MCP](https://altworthy.com/agents)** | [`07-backend-data-infra`](../departments/07-backend-data-infra/README.md) | 🔓 Keyless | 🔓 No account | `https://altworthy.com/mcp` | Remote MCP server that finds alternatives to a program and compares 2 to 4 of them by owner, license and price, with a source and a ch… |

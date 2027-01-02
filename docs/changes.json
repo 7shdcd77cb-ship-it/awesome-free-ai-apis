@@ -38,6 +38,18 @@
      "name": "T-Bank Dev Portal (T-Tech AI Ecosystem)",
      "url": "https://developer.tbank.ru/",
      "text": "Free developer sandbox & open-weight T-Pro/T-Lite Russian LLMs (Apache-2.0 / open self-host)"
+    },
+    {
+     "id": "jarbird",
+     "name": "Jarbird",
+     "url": "https://jarbird.com/",
+     "text": "$1 стартового кредита один раз и без карты на модели Claude и GPT по одному ключу: OpenAI Chat Completions, Responses и нативный Anthropic Messages для Claude Code"
+    },
+    {
+     "id": "altworthy-mcp",
+     "name": "Altworthy MCP",
+     "url": "https://altworthy.com/agents",
+     "text": "Удалённый MCP-сервер: ищет замену программе и сравнивает от 2 до 4 вариантов по владельцу, лицензии и цене, у каждого факта есть источник и дата проверки"
     }
    ],
    "removed": [
