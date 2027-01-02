@@ -1,10 +1,10 @@
 <div align="center">
 
 <a href="https://7shdcd77cb-ship-it.github.io/awesome-free-ai-apis/">
-  <img alt="iishkoRouter v4.1 & Awesome Free AI APIs by иишко (@AlStack): 4,477 free APIs, 279 direct 200-OK keyless APIs, 6 live keyless LLM gateways. The preview shows demo traffic" src="assets/iishkorouter-preview.gif" width="100%">
+  <img alt="iishkoRouter v4.1 & Awesome Free AI APIs by иишко (@AlStack): 4,477 free APIs, 279 direct 200-OK keyless APIs, 6 live keyless LLM gateways. In the film a request rides a metro line past a gateway that refuses to one that answers" src="assets/film-en.gif" width="100%">
 </a>
 
-<sub>▶ <a href="https://7shdcd77cb-ship-it.github.io/awesome-free-ai-apis/"><b>Live Website &amp; HD Demo</b></a> &nbsp;·&nbsp; <a href="https://t.me/iishkoai"><b>✨ @iishkoai (All Free in TG)</b></a> &nbsp;·&nbsp; <a href="iishkorouter/README.md"><b>⚡ iishkoRouter v4.1</b></a> &nbsp;·&nbsp; <a href="TOP-FOR-ABUZ.md"><b>🏆 Top for Abuz 2.0</b></a> &nbsp;·&nbsp; <a href="https://t.me/Iishkorouterbot"><b>🤖 @Iishkorouterbot</b></a></sub>
+<sub>▶ <a href="https://7shdcd77cb-ship-it.github.io/awesome-free-ai-apis/"><b>Live Website</b></a> &nbsp;·&nbsp; <a href="https://7shdcd77cb-ship-it.github.io/awesome-free-ai-apis/iishkorouter-demo-en.mp4"><b>🎬 Film with sound (29 s)</b></a> &nbsp;·&nbsp; <a href="https://t.me/iishkoai"><b>✨ @iishkoai (All Free in TG)</b></a> &nbsp;·&nbsp; <a href="iishkorouter/README.md"><b>⚡ iishkoRouter v4.1</b></a> &nbsp;·&nbsp; <a href="TOP-FOR-ABUZ.md"><b>🏆 Top for Abuz 2.0</b></a> &nbsp;·&nbsp; <a href="https://t.me/Iishkorouterbot"><b>🤖 @Iishkorouterbot</b></a></sub>
 
 <br/><br/>
 
@@ -65,7 +65,7 @@ When a free tier hits its rate limit, **`iishkoRouter v4.1`** automatically rota
 <details>
 <summary><b>🖥️ Preview: iishkoRouter v4.1 dashboard (16 1-Click Auto-Configs · 7L Forensic Probe)</b></summary>
 
-<img alt="iishkoRouter dashboard: a metro map where combos are lines and gateways are stations" src="assets/iishkorouter-dashboard.png" width="100%">
+<img alt="iishkoRouter dashboard: a metro map where combos are lines and gateways are stations. The preview shows demo traffic" src="assets/iishkorouter-preview.gif" width="100%">
 <br/><br/>
 <img alt="iishkoRouter v4.1 — 16-IDE 1-Click Auto-Config Hub" src="docs/v35_configs.png" width="100%">
 <br/><br/>
