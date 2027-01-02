@@ -394,6 +394,40 @@ def build_provider_index(title: str, subtitle: str, items: list[dict[str, Any]],
     return "\n".join(lines)
 
 
+# [picture, English caption, Russian caption]. Two in a row, phones four in a row.
+GALLERY_WIDE = [
+    ("assets/iishkorouter-dashboard.png", "Router: who answers on each line", "Роутер: кто отвечает на каждой линии"),
+    ("assets/screens/dashboard-light.png", "The same page in the light theme", "Та же страница в светлой теме"),
+    ("docs/v36_hub.png", "All 25 tools", "Все 25 инструментов"),
+    ("assets/screens/combos.png", "Combos: which gateways stand behind a name", "Комбо: какие шлюзы стоят за именем"),
+    ("assets/screens/limits.png", "Limits and savings, demo data", "Лимиты и экономия, данные тестовые"),
+    ("assets/screens/catalog.png", "The catalog inside the router", "Каталог внутри роутера"),
+    ("assets/screens/site-dark.png", "The website", "Сайт каталога"),
+    ("assets/screens/site-light.png", "The website in the light theme", "Сайт в светлой теме"),
+]
+GALLERY_PHONE = [
+    ("assets/screens/phone-overview.png", "Router", "Роутер"),
+    ("assets/screens/phone-tools.png", "Tools", "Инструменты"),
+    ("assets/screens/phone-limits.png", "Limits, demo data", "Лимиты, данные тестовые"),
+    ("assets/screens/phone-site.png", "Website", "Сайт"),
+]
+
+
+def gallery(lang: str) -> str:
+    """The screenshots of both READMEs as tables, because GitHub drops styles."""
+    rows = []
+    for pictures, columns in ((GALLERY_WIDE, 2), (GALLERY_PHONE, 4)):
+        rows.append("<table>")
+        for i in range(0, len(pictures), columns):
+            cells = []
+            for path, en, ru in pictures[i : i + columns]:
+                caption = ru if lang == "ru" else en
+                cells.append(f'<td width="{100 // columns}%" align="center"><img alt="{caption}" src="{path}" width="100%"><br/><sub>{caption}</sub></td>')
+            rows.append("<tr>" + "".join(cells) + "</tr>")
+        rows.append("</table>\n")
+    return "\n".join(rows)
+
+
 UNRELEASED = """## Unreleased
 
 **What works differently**
@@ -412,7 +446,7 @@ UNRELEASED = """## Unreleased
 - **Router, the route in the request:** `:fast`, `:best` and `:online` after the name of a combo, and the OpenRouter fields `models` and `provider`. See [Choose the Route in the Request](iishkorouter/README.md#choose-the-route-in-the-request).
 - **Router, strategies:** `quota-aware` and `last-good`.
 - **Router, access keys with limits:** requests per minute, requests and tokens per day, an end date.
-- **Router, dashboard:** drawn as a metro map. A combo is a line, a gateway is a station, and a request rides along the line as a train, so you see who refused and who answered. The first page also lists all 25 tools, usage for a day, a week or a month, and how many free requests are left today. It works on a phone, where it used to have no menu.\n- **Pictures:** new banners, preview and screenshots.\n- **Film:** 29 seconds about the router with sound, in Russian and English, made in code with Remotion. Its source is in [`video/`](video/README.md).
+- **Router, dashboard:** drawn as a metro map. A combo is a line, a gateway is a station, and a request rides along the line as a train, so you see who refused and who answered. The first page also lists all 25 tools, usage for a day, a week or a month, and how many free requests are left today. It works on a phone, where it used to have no menu.\n- **Pictures:** new banners and preview, and a gallery of 12 screenshots in both READMEs: the dashboard, the website and the phone.\n- **Film:** 29 seconds about the router with sound, in Russian and English, made in code with Remotion, also as a vertical version for phones. Its source is in [`video/`](video/README.md).
 
 **Fixed**
 
@@ -574,8 +608,11 @@ When a free tier hits its rate limit, **`iishkoRouter v4.1`** automatically rota
 | **🌐 Flagship Web Explorer & Model Index** | **[7shdcd77cb-ship-it.github.io/awesome-free-ai-apis](https://7shdcd77cb-ship-it.github.io/awesome-free-ai-apis/)** — search {n_total:,} APIs and the model index with live RPM/RPD limits and Abuz Score |
 | **📦 Machine-Readable Data** | [`llms.txt`](llms.txt) &nbsp;·&nbsp; [`.mcp.json`](.mcp.json) &nbsp;·&nbsp; [`data/models_index.json`](data/models_index.json) &nbsp;·&nbsp; [`data/catalog.json`](data/catalog.json) &nbsp;·&nbsp; [`iishkorouter/presets.json`](iishkorouter/presets.json) |
 
+## 📸 Screenshots
+
+{gallery("en")}
 <details>
-<summary><b>🖥️ Preview: iishkoRouter v4.1 dashboard (16 1-Click Auto-Configs · 7L Forensic Probe)</b></summary>
+<summary><b>🖥️ More: the dashboard in motion, auto-configs for 16 apps, model authenticity check</b></summary>
 
 <img alt="iishkoRouter dashboard: a metro map where combos are lines and gateways are stations. The preview shows demo traffic" src="assets/iishkorouter-preview.gif" width="100%">
 <br/><br/>
@@ -832,8 +869,11 @@ def build_readme_ru(providers: list[dict[str, Any]], graveyard: list[dict[str, s
 | **🌐 Флагманский сайт, Инструменты и Поиск** | **[7shdcd77cb-ship-it.github.io/awesome-free-ai-apis/#tools](https://7shdcd77cb-ship-it.github.io/awesome-free-ai-apis/#tools)** — живые браузерные инструменты (конфиги IDE, cURL-парсер, Транслятор 4x, Firewall, Калькулятор экономии) + поиск по {n_total:,} API и 1 688 моделям |
 | **📦 Для ИИ-агентов** | [`llms.txt`](llms.txt) &nbsp;·&nbsp; [`.mcp.json`](.mcp.json) &nbsp;·&nbsp; [`data/models_index.json`](data/models_index.json) &nbsp;·&nbsp; [`data/catalog.json`](data/catalog.json) &nbsp;·&nbsp; [`iishkorouter/presets.json`](iishkorouter/presets.json) |
 
+## 📸 Скриншоты
+
+{gallery("ru")}
 <details>
-<summary><b>🖥️ Превью: дашборд iishkoRouter v4.1 (Автоконфиг 16 IDE · Forensic Чекер 7L)</b></summary>
+<summary><b>🖥️ Ещё: панель в движении, настройка 16 программ, проверка модели на подделку</b></summary>
 
 <img alt="Дашборд iishkoRouter: схема метро, где комбо это линии, а шлюзы это станции. Ответы шлюзов на записи тестовые" src="assets/iishkorouter-preview.gif" width="100%">
 <br/><br/>

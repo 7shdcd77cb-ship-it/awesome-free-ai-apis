@@ -62,8 +62,21 @@ When a free tier hits its rate limit, **`iishkoRouter v4.1`** automatically rota
 | **🌐 Flagship Web Explorer & Model Index** | **[7shdcd77cb-ship-it.github.io/awesome-free-ai-apis](https://7shdcd77cb-ship-it.github.io/awesome-free-ai-apis/)** — search 4,477 APIs and the model index with live RPM/RPD limits and Abuz Score |
 | **📦 Machine-Readable Data** | [`llms.txt`](llms.txt) &nbsp;·&nbsp; [`.mcp.json`](.mcp.json) &nbsp;·&nbsp; [`data/models_index.json`](data/models_index.json) &nbsp;·&nbsp; [`data/catalog.json`](data/catalog.json) &nbsp;·&nbsp; [`iishkorouter/presets.json`](iishkorouter/presets.json) |
 
+## 📸 Screenshots
+
+<table>
+<tr><td width="50%" align="center"><img alt="Router: who answers on each line" src="assets/iishkorouter-dashboard.png" width="100%"><br/><sub>Router: who answers on each line</sub></td><td width="50%" align="center"><img alt="The same page in the light theme" src="assets/screens/dashboard-light.png" width="100%"><br/><sub>The same page in the light theme</sub></td></tr>
+<tr><td width="50%" align="center"><img alt="All 25 tools" src="docs/v36_hub.png" width="100%"><br/><sub>All 25 tools</sub></td><td width="50%" align="center"><img alt="Combos: which gateways stand behind a name" src="assets/screens/combos.png" width="100%"><br/><sub>Combos: which gateways stand behind a name</sub></td></tr>
+<tr><td width="50%" align="center"><img alt="Limits and savings, demo data" src="assets/screens/limits.png" width="100%"><br/><sub>Limits and savings, demo data</sub></td><td width="50%" align="center"><img alt="The catalog inside the router" src="assets/screens/catalog.png" width="100%"><br/><sub>The catalog inside the router</sub></td></tr>
+<tr><td width="50%" align="center"><img alt="The website" src="assets/screens/site-dark.png" width="100%"><br/><sub>The website</sub></td><td width="50%" align="center"><img alt="The website in the light theme" src="assets/screens/site-light.png" width="100%"><br/><sub>The website in the light theme</sub></td></tr>
+</table>
+
+<table>
+<tr><td width="25%" align="center"><img alt="Router" src="assets/screens/phone-overview.png" width="100%"><br/><sub>Router</sub></td><td width="25%" align="center"><img alt="Tools" src="assets/screens/phone-tools.png" width="100%"><br/><sub>Tools</sub></td><td width="25%" align="center"><img alt="Limits, demo data" src="assets/screens/phone-limits.png" width="100%"><br/><sub>Limits, demo data</sub></td><td width="25%" align="center"><img alt="Website" src="assets/screens/phone-site.png" width="100%"><br/><sub>Website</sub></td></tr>
+</table>
+
 <details>
-<summary><b>🖥️ Preview: iishkoRouter v4.1 dashboard (16 1-Click Auto-Configs · 7L Forensic Probe)</b></summary>
+<summary><b>🖥️ More: the dashboard in motion, auto-configs for 16 apps, model authenticity check</b></summary>
 
 <img alt="iishkoRouter dashboard: a metro map where combos are lines and gateways are stations. The preview shows demo traffic" src="assets/iishkorouter-preview.gif" width="100%">
 <br/><br/>
