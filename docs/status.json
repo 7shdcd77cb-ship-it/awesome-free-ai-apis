@@ -1,0 +1,449 @@
+{
+  "schema_version": "1.0",
+  "updated_at": "2027-01-02 07:48 UTC",
+  "window_max_samples": 24,
+  "summary": {
+    "keyless_live_now": 6,
+    "keyless_total": 6,
+    "keyless_avg_uptime_24h_pct": 100.0,
+    "keyless_median_ttft_ms": 900,
+    "byok_reachable_now": 7,
+    "byok_total": 9
+  },
+  "keyless_gateways": [
+    {
+      "id": "kilo-ai-gateway",
+      "name": "Kilo AI Gateway",
+      "kind": "keyless_chat",
+      "api_base": "https://api.kilo.ai/api/gateway",
+      "requested_model": "kilo-auto/free",
+      "returned_model": "upstage/solar-mini-4-5-free",
+      "ok": true,
+      "status_label": "LIVE_200",
+      "http_status": 200,
+      "ttft_ms": 1113,
+      "total_ms": 1210,
+      "tokens_per_sec": 457.2,
+      "reply_preview": "1 2 3 4 5",
+      "error": "",
+      "samples_24h": 1,
+      "uptime_24h_pct": 100.0,
+      "median_ttft_ms": 1113,
+      "avg_tokens_per_sec": 457.2,
+      "reliability_score": 97,
+      "history": [
+        {
+          "ts": "2027-01-02 07:48 UTC",
+          "ok": true,
+          "http": 200,
+          "ttft_ms": 1113,
+          "tps": 457.2
+        }
+      ]
+    },
+    {
+      "id": "freeapiai",
+      "name": "FreeAPIAI",
+      "kind": "keyless_chat",
+      "api_base": "https://api.freeapiai.com/v1",
+      "requested_model": "free-ai",
+      "returned_model": "free-ai",
+      "ok": true,
+      "status_label": "LIVE_200",
+      "http_status": 200,
+      "ttft_ms": 516,
+      "total_ms": 583,
+      "tokens_per_sec": 30.0,
+      "reply_preview": "1 2 3 4 5",
+      "error": "",
+      "samples_24h": 1,
+      "uptime_24h_pct": 100.0,
+      "median_ttft_ms": 516,
+      "avg_tokens_per_sec": 30.0,
+      "reliability_score": 95,
+      "history": [
+        {
+          "ts": "2027-01-02 07:48 UTC",
+          "ok": true,
+          "http": 200,
+          "ttft_ms": 516,
+          "tps": 30.0
+        }
+      ]
+    },
+    {
+      "id": "apisfreellm",
+      "name": "APIsFreeLLM",
+      "kind": "keyless_chat",
+      "api_base": "https://api.apisfreellm.com/v1",
+      "requested_model": "free-ai",
+      "returned_model": "free-ai",
+      "ok": true,
+      "status_label": "LIVE_200",
+      "http_status": 200,
+      "ttft_ms": 892,
+      "total_ms": 979,
+      "tokens_per_sec": 23.0,
+      "reply_preview": "1 2 3 4 5",
+      "error": "",
+      "samples_24h": 1,
+      "uptime_24h_pct": 100.0,
+      "median_ttft_ms": 892,
+      "avg_tokens_per_sec": 23.0,
+      "reliability_score": 92,
+      "history": [
+        {
+          "ts": "2027-01-02 07:48 UTC",
+          "ok": true,
+          "http": 200,
+          "ttft_ms": 892,
+          "tps": 23.0
+        }
+      ]
+    },
+    {
+      "id": "free-ai-api",
+      "name": "Free.ai API",
+      "kind": "keyless_chat",
+      "api_base": "https://api.free.ai/v1",
+      "requested_model": "auto-coding",
+      "returned_model": "Qwen/Qwen3-30B-A3B-Instruct",
+      "ok": true,
+      "status_label": "LIVE_200",
+      "http_status": 200,
+      "ttft_ms": 908,
+      "total_ms": 988,
+      "tokens_per_sec": 25.1,
+      "reply_preview": "1 2 3 4 5",
+      "error": "",
+      "samples_24h": 1,
+      "uptime_24h_pct": 100.0,
+      "median_ttft_ms": 908,
+      "avg_tokens_per_sec": 25.1,
+      "reliability_score": 92,
+      "history": [
+        {
+          "ts": "2027-01-02 07:48 UTC",
+          "ok": true,
+          "http": 200,
+          "ttft_ms": 908,
+          "tps": 25.1
+        }
+      ]
+    },
+    {
+      "id": "vireonix",
+      "name": "Vireonix",
+      "kind": "keyless_chat",
+      "api_base": "https://vireonix.ai/v1",
+      "requested_model": "auto",
+      "returned_model": "auto",
+      "ok": true,
+      "status_label": "LIVE_200",
+      "http_status": 200,
+      "ttft_ms": 855,
+      "total_ms": 989,
+      "tokens_per_sec": 14.9,
+      "reply_preview": "1 2 3 4 5",
+      "error": "",
+      "samples_24h": 1,
+      "uptime_24h_pct": 100.0,
+      "median_ttft_ms": 855,
+      "avg_tokens_per_sec": 14.9,
+      "reliability_score": 91,
+      "history": [
+        {
+          "ts": "2027-01-02 07:48 UTC",
+          "ok": true,
+          "http": 200,
+          "ttft_ms": 855,
+          "tps": 14.9
+        }
+      ]
+    },
+    {
+      "id": "flm-stonechat",
+      "name": "FLM (flm.stonech.at)",
+      "kind": "keyless_chat",
+      "api_base": "https://flm.stonech.at/v1",
+      "requested_model": "auto",
+      "returned_model": "auto",
+      "ok": true,
+      "status_label": "LIVE_200",
+      "http_status": 200,
+      "ttft_ms": 1723,
+      "total_ms": 2050,
+      "tokens_per_sec": 30.6,
+      "reply_preview": "1 2 3 4 5",
+      "error": "",
+      "samples_24h": 1,
+      "uptime_24h_pct": 100.0,
+      "median_ttft_ms": 1723,
+      "avg_tokens_per_sec": 30.6,
+      "reliability_score": 90,
+      "history": [
+        {
+          "ts": "2027-01-02 07:48 UTC",
+          "ok": true,
+          "http": 200,
+          "ttft_ms": 1723,
+          "tps": 30.6
+        }
+      ]
+    }
+  ],
+  "byok_endpoints": [
+    {
+      "id": "openrouter",
+      "name": "OpenRouter",
+      "kind": "byok_endpoint",
+      "api_base": "https://openrouter.ai/api/v1",
+      "default_model": "openrouter/free",
+      "ok": true,
+      "status_label": "CATALOG_200",
+      "http_status": 200,
+      "ttft_ms": 100,
+      "total_ms": 100,
+      "models_count": 491,
+      "error": "",
+      "samples_24h": 1,
+      "uptime_24h_pct": 100.0,
+      "median_ttft_ms": 100,
+      "avg_tokens_per_sec": null,
+      "reliability_score": 95,
+      "history": [
+        {
+          "ts": "2027-01-02 07:48 UTC",
+          "ok": true,
+          "http": 200,
+          "ttft_ms": 100,
+          "tps": null
+        }
+      ]
+    },
+    {
+      "id": "nvidia-nim-build-nvidia-com",
+      "name": "NVIDIA NIM (build.nvidia.com)",
+      "kind": "byok_endpoint",
+      "api_base": "https://integrate.api.nvidia.com/v1",
+      "default_model": "z-ai/glm-5.3-flash",
+      "ok": true,
+      "status_label": "CATALOG_200",
+      "http_status": 200,
+      "ttft_ms": 150,
+      "total_ms": 150,
+      "models_count": 33,
+      "error": "",
+      "samples_24h": 1,
+      "uptime_24h_pct": 100.0,
+      "median_ttft_ms": 150,
+      "avg_tokens_per_sec": null,
+      "reliability_score": 95,
+      "history": [
+        {
+          "ts": "2027-01-02 07:48 UTC",
+          "ok": true,
+          "http": 200,
+          "ttft_ms": 150,
+          "tps": null
+        }
+      ]
+    },
+    {
+      "id": "silvr-ai",
+      "name": "SilvR AI",
+      "kind": "byok_endpoint",
+      "api_base": "https://api.silvrai.net/v1",
+      "default_model": "auto",
+      "ok": true,
+      "status_label": "CATALOG_200",
+      "http_status": 200,
+      "ttft_ms": 176,
+      "total_ms": 176,
+      "models_count": 709,
+      "error": "",
+      "samples_24h": 1,
+      "uptime_24h_pct": 100.0,
+      "median_ttft_ms": 176,
+      "avg_tokens_per_sec": null,
+      "reliability_score": 95,
+      "history": [
+        {
+          "ts": "2027-01-02 07:48 UTC",
+          "ok": true,
+          "http": 200,
+          "ttft_ms": 176,
+          "tps": null
+        }
+      ]
+    },
+    {
+      "id": "groq",
+      "name": "Groq",
+      "kind": "byok_endpoint",
+      "api_base": "https://api.groq.com/openai/v1",
+      "default_model": "openai/gpt-oss-120b",
+      "ok": true,
+      "status_label": "AUTH_ALIVE_401",
+      "http_status": 401,
+      "ttft_ms": 238,
+      "total_ms": 238,
+      "models_count": null,
+      "error": "",
+      "samples_24h": 1,
+      "uptime_24h_pct": 100.0,
+      "median_ttft_ms": 238,
+      "avg_tokens_per_sec": null,
+      "reliability_score": 95,
+      "history": [
+        {
+          "ts": "2027-01-02 07:48 UTC",
+          "ok": true,
+          "http": 401,
+          "ttft_ms": 238,
+          "tps": null
+        }
+      ]
+    },
+    {
+      "id": "cohere",
+      "name": "Cohere",
+      "kind": "byok_endpoint",
+      "api_base": "https://api.cohere.ai/compatibility/v1",
+      "default_model": "command-a-03-2025",
+      "ok": true,
+      "status_label": "AUTH_ALIVE_401",
+      "http_status": 401,
+      "ttft_ms": 262,
+      "total_ms": 262,
+      "models_count": null,
+      "error": "",
+      "samples_24h": 1,
+      "uptime_24h_pct": 100.0,
+      "median_ttft_ms": 262,
+      "avg_tokens_per_sec": null,
+      "reliability_score": 95,
+      "history": [
+        {
+          "ts": "2027-01-02 07:48 UTC",
+          "ok": true,
+          "http": 401,
+          "ttft_ms": 262,
+          "tps": null
+        }
+      ]
+    },
+    {
+      "id": "aihubmix",
+      "name": "AIHubMix",
+      "kind": "byok_endpoint",
+      "api_base": "https://aihubmix.com/v1",
+      "default_model": "glm-4.7-flash-free",
+      "ok": true,
+      "status_label": "CATALOG_200",
+      "http_status": 200,
+      "ttft_ms": 276,
+      "total_ms": 276,
+      "models_count": 622,
+      "error": "",
+      "samples_24h": 1,
+      "uptime_24h_pct": 100.0,
+      "median_ttft_ms": 276,
+      "avg_tokens_per_sec": null,
+      "reliability_score": 95,
+      "history": [
+        {
+          "ts": "2027-01-02 07:48 UTC",
+          "ok": true,
+          "http": 200,
+          "ttft_ms": 276,
+          "tps": null
+        }
+      ]
+    },
+    {
+      "id": "z-ai-glm-api",
+      "name": "Z.AI (GLM API)",
+      "kind": "byok_endpoint",
+      "api_base": "https://api.z.ai/api/paas/v4",
+      "default_model": "glm-4.7-flash",
+      "ok": true,
+      "status_label": "AUTH_ALIVE_401",
+      "http_status": 401,
+      "ttft_ms": 289,
+      "total_ms": 289,
+      "models_count": null,
+      "error": "",
+      "samples_24h": 1,
+      "uptime_24h_pct": 100.0,
+      "median_ttft_ms": 289,
+      "avg_tokens_per_sec": null,
+      "reliability_score": 95,
+      "history": [
+        {
+          "ts": "2027-01-02 07:48 UTC",
+          "ok": true,
+          "http": 401,
+          "ttft_ms": 289,
+          "tps": null
+        }
+      ]
+    },
+    {
+      "id": "cerebras-inference",
+      "name": "Cerebras Inference",
+      "kind": "byok_endpoint",
+      "api_base": "https://api.cerebras.ai/v1",
+      "default_model": "llama-3.3-70b",
+      "ok": false,
+      "status_label": "WAF_OR_FORBIDDEN_403",
+      "http_status": 403,
+      "ttft_ms": null,
+      "total_ms": 223,
+      "models_count": null,
+      "error": "HTTP 403",
+      "samples_24h": 1,
+      "uptime_24h_pct": 0.0,
+      "median_ttft_ms": null,
+      "avg_tokens_per_sec": null,
+      "reliability_score": 0,
+      "history": [
+        {
+          "ts": "2027-01-02 07:48 UTC",
+          "ok": false,
+          "http": 403,
+          "ttft_ms": null,
+          "tps": null
+        }
+      ]
+    },
+    {
+      "id": "google-ai-studio-gemini-api",
+      "name": "Google AI Studio (Gemini API)",
+      "kind": "byok_endpoint",
+      "api_base": "https://generativelanguage.googleapis.com/v1beta/openai",
+      "default_model": "gemini-3.8-flash",
+      "ok": false,
+      "status_label": "HTTP_404",
+      "http_status": 404,
+      "ttft_ms": null,
+      "total_ms": 108,
+      "models_count": null,
+      "error": "HTTP 404",
+      "samples_24h": 1,
+      "uptime_24h_pct": 0.0,
+      "median_ttft_ms": null,
+      "avg_tokens_per_sec": null,
+      "reliability_score": 0,
+      "history": [
+        {
+          "ts": "2027-01-02 07:48 UTC",
+          "ok": false,
+          "http": 404,
+          "ttft_ms": null,
+          "tps": null
+        }
+      ]
+    }
+  ]
+}

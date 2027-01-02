@@ -34,6 +34,7 @@
 **[🔓 Модели без цензуры](guides/uncensored-free-models.md)** &nbsp;·&nbsp;
 **[🔌 MCP-сервер](mcp_server/README.md)** &nbsp;·&nbsp;
 **[🧠 Сайт и поиск](https://7shdcd77cb-ship-it.github.io/awesome-free-ai-apis/)** &nbsp;·&nbsp;
+**[📡 Статус 24ч](STATUS.md)** &nbsp;·&nbsp;
 **[✅ Честный аудит](VERIFICATION.md)**
 
 <sub>⭐ Поставь звезду репозиторию, если база экономит тебе деньги на API и серверах · Собрано и проверяется каждый день командой <a href="https://t.me/AlStack"><b>иишко (@AlStack)</b></a></sub>
@@ -52,7 +53,7 @@
 | Как пользоваться | Команда / ссылка |
 |---|---|
 | **✨ Без ключей и настройки: бот [`@iishkoai`](https://t.me/iishkoai)** | **[t.me/iishkoai](https://t.me/iishkoai)** — уже собрал бесплатные пулы в одном месте и раздаёт **Claude Opus 5.6, GPT-6.3 Astra, Gemini 4 Carbon, DeepSeek V4.1 Pro, Grok 4.7**, фото и веб-поиск **бесплатно в Telegram** |
-| **⚡ Локальный шлюз (`iishkoRouter` v4.1)** | `docker compose -f iishkorouter/docker-compose.yml up -d` (или `iishkorouter start --open && iishkorouter setup --all`) — **5 стриминг-протоколов** (`OpenAI`, `Anthropic` с `cache_control` и Vision, `Codex /v1/responses`, `Gemini`, `MCP`), **автоконфиг 16 IDE/CLI в 1 клик с бэкапом `.iishko.bak`**, **3-шаговый старт + скрытое меню `Advanced`**, **6 живых `200 OK` keyless-шлюзов + ротация ваших BYOK-ключей**, CORS/anti-CSRF/SSRF защита и **32 офлайн CI-теста** ([гайд](iishkorouter/README.md)) |
+| **⚡ Локальный шлюз (`iishkoRouter` v4.1)** | `docker compose -f iishkorouter/docker-compose.yml up -d` (или `iishkorouter start --open && iishkorouter setup --all`) — **5 стриминг-протоколов** (`OpenAI`, `Anthropic` с `cache_control` и Vision, `Codex /v1/responses`, `Gemini`, `MCP`), **автоконфиг 16 IDE/CLI в 1 клик с бэкапом `.iishko.bak`**, **3-шаговый старт + скрытое меню `Advanced`**, **6 живых `200 OK` keyless-шлюзов + ротация ваших BYOK-ключей**, эмпирический рейтинг по 24ч аптайму/TTFT, CORS/anti-CSRF/SSRF защита и **33 офлайн CI-теста** ([гайд](iishkorouter/README.md)) |
 | **🏆 Топ для абуза 2.0 (S/A-тир без 403)** | **[`TOP-FOR-ABUZ.md`](TOP-FOR-ABUZ.md)** — плотный рейтинг лучших живых сервисов по оценке `Abuz Score (0–100)`, все `403`/WAF и `401` выкинуты из топа |
 | **🔓 Модели без цензуры (`$0` + локально)** | **[`guides/uncensored-free-models.md`](guides/uncensored-free-models.md)** + отдельная вкладка **Без цензуры** (`auto/uncensored`: Venice 1.2, DeepSeek V4.1 Raw, GLM-5.4 Heretic, Dolphin Venice, Hermes 4 405B + Ollama) |
 | **🔌 MCP-сервер для агентов (Claude Code / Cursor)** | `claude mcp add iishko-abuz -- python3 mcp_server/iishko_mcp.py` — агент сам подберёт `$0` стек (`recommend_stack`, `build_starter_pack`, `find_abuz`, `live_validate_api`, `list_hf_spaces`) ([гайд](mcp_server/README.md)) |

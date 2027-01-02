@@ -45,10 +45,10 @@ sudo systemctl daemon-reload && sudo systemctl enable --now iishkorouter
 ```bash
 pip install -r iishkorouter/requirements.txt
 python3 iishkorouter/server.py --host 127.0.0.1 --port 20128
-python3 -m unittest iishkorouter/test_router.py -v   # 32-test offline protocol, security & regression suite
+python3 -m unittest iishkorouter/test_router.py -v   # 33-test offline protocol, security & empirical reliability suite
 ```
 
-Open **`http://127.0.0.1:20128/`** — **`auto/fastest`**, **`auto/keyless`**, **`auto/smart`**, **`auto/coding`**, and **`auto/uncensored`** work immediately via the verified keyless pool, and scale cleanly as you drop in your free BYOK keys.
+Open **`http://127.0.0.1:20128/`** — **`auto/fastest`**, **`auto/keyless`**, **`auto/smart`**, **`auto/coding`**, and **`auto/uncensored`** work immediately via the verified keyless pool (ranked by empirical 24h uptime & TTFT from `status.json`), and scale cleanly as you drop in your free BYOK keys. See [`FORENSIC_CALIBRATION.md`](FORENSIC_CALIBRATION.md) for the honest empirical calibration & false-positive analysis of the experimental 7-Layer Forensic Probe.
 
 ## What's Inside `v4.1`
 

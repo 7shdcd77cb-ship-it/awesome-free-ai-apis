@@ -381,7 +381,8 @@ class TestEngineAndServerIntegration(unittest.TestCase):
 
         list_r = self.client.post("/mcp", json={"jsonrpc": "2.0", "id": 2, "method": "tools/list"}).json()
         names = {t["name"] for t in list_r["result"]["tools"]}
-        self.assertGreaterEqual(len(names), 16)
+        expected_min = 16 if (ROUTER_DIR.parent / "mcp_server" / "iishko_mcp.py").exists() else 9
+        self.assertGreaterEqual(len(names), expected_min)
         for req_tool in ("forensic_verify_model", "verify_keyless_pool", "discover_provider_models", "manage_combo", "run_arena_compare"):
             self.assertIn(req_tool, names)
 
@@ -862,7 +863,10 @@ class TestV4HardeningAndStability(unittest.TestCase):
         import importlib.util
 
         repo_root = Path(__file__).resolve().parent.parent
-        spec = importlib.util.spec_from_file_location("truth_audit", repo_root / "scripts" / "truth_audit.py")
+        ta_path = repo_root / "scripts" / "truth_audit.py"
+        if not ta_path.exists():
+            self.skipTest("Monorepo scripts/truth_audit.py not present in standalone package")
+        spec = importlib.util.spec_from_file_location("truth_audit", ta_path)
         assert spec and spec.loader
         ta = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(ta)
@@ -906,7 +910,44 @@ class TestV4HardeningAndStability(unittest.TestCase):
         self.assertFalse('<details id="advDrawer" open' in html, "Advanced drawer must be collapsed by default")
         for step in ("ШАГ 1", "ШАГ 2", "ШАГ 3"):
             self.assertTrue(step in html, f"Expected 3-step quickstart label {step}")
+        self.assertTrue("Experimental Heuristic" in html, "Forensic Probe must be labeled as Experimental Heuristic")
         self.assertFalse('value="cookie_first"' in html, "Removed cookie_first option must stay gone")
+
+    def test_v41_empirical_stability_ranking_and_live_status_scoring(self) -> None:
+        from collections import deque
+        import importlib.util
+        import time
+
+        # 1. Runtime health_windows & live_status_map override static abuz_score in effective_reliability()
+        self.eng.live_status_map["kilo-ai-gateway"] = {"id": "kilo-ai-gateway", "reliability_score": 96, "uptime_24h_pct": 100.0, "median_ttft_ms": 420}
+        self.eng.live_status_map["vireonix"] = {"id": "vireonix", "reliability_score": 38, "uptime_24h_pct": 50.0, "median_ttft_ms": 3800}
+        s_kilo, l_kilo = self.eng.effective_reliability("kilo-ai-gateway")
+        s_vir, l_vir = self.eng.effective_reliability("vireonix")
+        self.assertGreater(s_kilo, s_vir)
+        self.assertLess(l_kilo, l_vir)
+
+        # If runtime failures spike on kilo-ai-gateway, its empirical reliability must drop immediately
+        now = time.time()
+        self.eng.health_windows["kilo-ai-gateway"] = deque([(now, False, 502, 4000)] * 5, maxlen=30)
+        s_kilo_degraded, _ = self.eng.effective_reliability("kilo-ai-gateway")
+        self.assertLess(s_kilo_degraded, 40.0)
+
+        # 2. Verify live_status.py rolling history & empirical formula when present in monorepo
+        ls_path = Path(__file__).resolve().parent.parent / "scripts" / "live_status.py"
+        if ls_path.exists():
+            spec = importlib.util.spec_from_file_location("live_status", ls_path)
+            assert spec and spec.loader
+            ls = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(ls)
+            self.assertGreater(ls.compute_reliability_score(100.0, 450, 45.0, True), ls.compute_reliability_score(100.0, 450, 45.0, False))
+            self.assertLessEqual(ls.compute_reliability_score(95.0, 500, 40.0, False), 45)
+            merged = ls.merge_rolling_history(
+                None,
+                [{"id": "g1", "name": "G1", "kind": "keyless_chat", "ok": True, "http_status": 200, "ttft_ms": 400, "total_ms": 500, "tokens_per_sec": 35.0, "status_label": "LIVE_200", "error": ""}],
+                "2027-01-02 08:00 UTC",
+            )
+            self.assertEqual(merged["summary"]["keyless_live_now"], 1)
+            self.assertEqual(merged["keyless_gateways"][0]["uptime_24h_pct"], 100.0)
 
 
 if __name__ == "__main__":

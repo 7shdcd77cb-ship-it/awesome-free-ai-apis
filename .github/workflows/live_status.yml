@@ -1,0 +1,36 @@
+name: Hourly 24h Live Status & TTFT Monitor
+
+on:
+  schedule:
+    # Run every hour to maintain an honest rolling 24h uptime & TTFT telemetry feed
+    - cron: "17 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  live-status:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install httpx
+        run: pip install -q httpx
+      - name: Probe live keyless chat gateways & flagship BYOK endpoints
+        run: python3 scripts/live_status.py --timeout 18
+      - name: Commit updated docs/status.json and STATUS.md
+        run: |
+          git config user.name "iishkoRouter Live Monitor"
+          git config user.email "actions@users.noreply.github.com"
+          if ! git diff --quiet docs/status.json STATUS.md; then
+            git add docs/status.json STATUS.md
+            git commit -m "chore(status): hourly live uptime & TTFT snapshot ($(date -u +%Y-%m-%d_%H:%M_UTC)) [skip ci]"
+            git push origin HEAD:main
+          else
+            echo "No status changes to commit."
+          fi

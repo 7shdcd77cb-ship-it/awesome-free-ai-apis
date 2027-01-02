@@ -35,6 +35,7 @@
 **[🔓 Uncensored Hub](guides/uncensored-free-models.md)** &nbsp;·&nbsp;
 **[🔌 MCP Server](mcp_server/README.md)** &nbsp;·&nbsp;
 **[🧠 Live Website](https://7shdcd77cb-ship-it.github.io/awesome-free-ai-apis/)** &nbsp;·&nbsp;
+**[📡 24h Live Status](STATUS.md)** &nbsp;·&nbsp;
 **[✅ Honest Audit](VERIFICATION.md)**
 
 <sub>⭐ Star this repo if it cuts your API &amp; cloud bills to $0 · Curated &amp; truth-audited daily by <a href="https://t.me/AlStack"><b>иишко (@AlStack)</b></a></sub>
@@ -53,7 +54,7 @@ When a free tier hits its rate limit, **`iishkoRouter v4.1`** automatically rota
 | How you want to use it | Instant command / link |
 |---|---|
 | **✨ Zero Setup: Free Bot [`@iishkoai`](https://t.me/iishkoai)** | **[t.me/iishkoai](https://t.me/iishkoai)** — aggregates free API pools automatically inside Telegram: **Claude Opus 5.6, GPT-6.3 Astra, Gemini 4 Carbon, DeepSeek V4.1 Pro, Grok 4.7**, image generation & live web search for **$0** (no keys, no server) |
-| **⚡ Self-Hosted Gateway (`iishkoRouter` v4.1)** | `docker compose -f iishkorouter/docker-compose.yml up -d` (or `iishkorouter start --open && iishkorouter setup --all`) — **5 streaming protocols** (`OpenAI`, `Anthropic` with prompt caching & vision, `Codex /v1/responses`, `Gemini`, `MCP`), **16-IDE/CLI 1-Click Auto-Config with `.iishko.bak` backups & rollback**, **3-step Quickstart + collapsed `Advanced` drawer**, **6 live `200 OK` keyless gateways + BYOK multi-key rotation**, localhost-locked CORS/anti-CSRF/SSRF guards & **32 offline CI tests** ([docs](iishkorouter/README.md)) |
+| **⚡ Self-Hosted Gateway (`iishkoRouter` v4.1)** | `docker compose -f iishkorouter/docker-compose.yml up -d` (or `iishkorouter start --open && iishkorouter setup --all`) — **5 streaming protocols** (`OpenAI`, `Anthropic` with prompt caching & vision, `Codex /v1/responses`, `Gemini`, `MCP`), **16-IDE/CLI 1-Click Auto-Config with `.iishko.bak` backups & rollback**, **3-step Quickstart + collapsed `Advanced` drawer**, **6 live `200 OK` keyless gateways + BYOK multi-key rotation**, empirical 24h stability ranking, localhost-locked CORS/anti-CSRF/SSRF guards & **33 offline CI tests** ([docs](iishkorouter/README.md)) |
 | **🏆 Top for Abuz 2.0 (S/A-Tier, Zero 403)** | **[`TOP-FOR-ABUZ.md`](TOP-FOR-ABUZ.md)** — ranked leaderboard across all categories using live `Abuz Score (0–100)` with 403/WAF/401 sites strictly excluded |
 | **🔓 Uncensored & Abliterated Models (`$0`)** | **[`guides/uncensored-free-models.md`](guides/uncensored-free-models.md)** + dedicated **Uncensored tab** (`auto/uncensored`: Venice 1.2, DeepSeek V4.1 Raw, GLM-5.4 Heretic, Dolphin Venice, Hermes 4 405B + Ollama) |
 | **🔌 Connect Any AI Agent via MCP** | `claude mcp add iishko-abuz -- python3 mcp_server/iishko_mcp.py` — stdio + HTTP MCP exposing `recommend_stack`, `build_starter_pack`, `find_abuz`, `live_validate_api`, & `list_hf_spaces` ([docs](mcp_server/README.md)) |

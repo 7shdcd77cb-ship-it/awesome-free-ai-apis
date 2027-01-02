@@ -33,7 +33,14 @@ if str(ROUTER_DIR) not in sys.path:
 if str(MCP_DIR) not in sys.path:
     sys.path.insert(0, str(MCP_DIR))
 
-from iishko_mcp import CATALOG_MCP_TOOLS, dispatch_catalog_tool
+try:
+    from iishko_mcp import CATALOG_MCP_TOOLS, dispatch_catalog_tool
+except ImportError:
+    CATALOG_MCP_TOOLS: list[dict[str, Any]] = []
+
+    async def dispatch_catalog_tool(name: str, args: dict[str, Any]) -> Any:
+        return {"ok": False, "error": f"Catalog MCP tool '{name}' requires the optional awesome-free-ai-apis catalog"}
+
 from v34_tools import run_deep_authenticity_probe
 
 ROUTER_MCP_TOOLS: list[dict[str, Any]] = [

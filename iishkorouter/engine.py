@@ -99,6 +99,7 @@ class IishkoRouterEngine:
         self.key_pools: dict[str, list[KeySlot]] = {}
         self.breakers: dict[str, BreakerState] = {}
         self.health_windows: dict[str, deque[tuple[float, bool, int, int]]] = {}
+        self.live_status_map: dict[str, dict[str, Any]] = {}
         self.ratelimit_telemetry: dict[str, dict[str, Any]] = {}
         self.active_inflight: dict[str, int] = {}
         self.rr_cursor: dict[str, int] = {}
@@ -113,6 +114,20 @@ class IishkoRouterEngine:
         )
         self._init_db()
         self.reload()
+
+    def _load_live_status(self) -> None:
+        self.live_status_map = {}
+        for cand in (ROUTER_DIR / "status.json", ROUTER_DIR.parent / "docs" / "status.json"):
+            if cand.exists():
+                try:
+                    doc = json.loads(cand.read_text(encoding="utf-8"))
+                    for section in ("keyless_gateways", "byok_endpoints"):
+                        for row in doc.get(section) or []:
+                            if isinstance(row, dict) and row.get("id"):
+                                self.live_status_map[str(row["id"])] = row
+                    break
+                except Exception:
+                    pass
 
     def _init_db(self) -> None:
         with db_conn(self.db_path, init_wal=True) as conn:
@@ -174,6 +189,7 @@ class IishkoRouterEngine:
     def reload(self) -> None:
         self.providers.clear()
         self.key_pools.clear()
+        self._load_live_status()
         self.presets = json.loads(PRESETS_PATH.read_text(encoding="utf-8")) if PRESETS_PATH.exists() else {"providers": [], "combos": {}}
 
         for p in self.presets.get("providers", []):
@@ -814,6 +830,49 @@ class IishkoRouterEngine:
         except Exception:
             pass
 
+    def effective_reliability(self, pid: str) -> tuple[float, int]:
+        """Return (empirical_reliability_0_100, effective_ttft_ms) from real runtime + 24h probe data.
+
+        Falls back to static abuz_score only when neither in-process requests nor docs/status.json
+        telemetry exist for this provider. Open circuit breakers are strictly capped at 10.0.
+        """
+        p = self.providers.get(pid) or {}
+        br = self.breakers.get(pid) or BreakerState()
+        hw = list(self.health_windows.get(pid) or [])
+        st = self.live_status_map.get(pid) or {}
+
+        # Runtime sliding window metrics
+        rt_score: float | None = None
+        rt_lat: int | None = None
+        if hw:
+            ok_cnt = sum(1 for _, o, _, _ in hw if o)
+            ok_rate = 100.0 * ok_cnt / len(hw)
+            ok_lats = sorted(int(lat) for _, o, _, lat in hw if o and lat > 0)
+            rt_lat = ok_lats[len(ok_lats) // 2] if ok_lats else None
+            lat_bonus = max(0.0, min(20.0, 20.0 * (6000.0 - float(rt_lat or 3000)) / 5600.0)) if ok_cnt else 0.0
+            rt_score = ok_rate * 0.80 + lat_bonus
+
+        # Hourly 24h status.json empirical baseline
+        st_score = float(st["reliability_score"]) if st.get("reliability_score") is not None else None
+        st_ttft = int(st["median_ttft_ms"]) if st.get("median_ttft_ms") is not None else None
+
+        if rt_score is not None and st_score is not None:
+            # Weight runtime observations higher as sample count grows (up to 70% runtime / 30% 24h)
+            w_rt = min(0.70, 0.25 + 0.10 * len(hw))
+            score = rt_score * w_rt + st_score * (1.0 - w_rt)
+        elif rt_score is not None:
+            score = rt_score
+        elif st_score is not None:
+            score = st_score
+        else:
+            score = float(p.get("abuz_score") or 50.0)
+
+        if br.state == "OPEN" and br.open_until > time.time():
+            score = min(score, 10.0)
+
+        eff_lat = rt_lat or st_ttft or int(p.get("latency_ms") or 2000)
+        return round(max(0.0, min(100.0, score)), 1), int(eff_lat)
+
     def provider_view(self, pid: str) -> dict[str, Any]:
         p = self.providers[pid]
         br = self.breakers.get(pid) or BreakerState()
@@ -825,6 +884,8 @@ class IishkoRouterEngine:
         win_24h = sum(1 for t in hist if now - t < 86400)
         hw = list(self.health_windows.get(pid) or [])
         health_rate = round(100.0 * sum(1 for _, o, _, _ in hw if o) / len(hw), 1) if hw else 100.0
+        st = self.live_status_map.get(pid) or {}
+        rel_score, eff_ttft = self.effective_reliability(pid)
         return {
             **p,
             "auth_mode": p.get("auth_mode") or ("keyless" if p.get("keyless") else "api_key"),
@@ -836,6 +897,10 @@ class IishkoRouterEngine:
             "breaker_error": br.last_error,
             "breaker_cooldown_sec": max(0, int(br.open_until - now)) if br.state == "OPEN" else 0,
             "health_rate": health_rate,
+            "reliability_score": rel_score,
+            "uptime_24h_pct": st.get("uptime_24h_pct"),
+            "median_ttft_ms": st.get("median_ttft_ms") or eff_ttft,
+            "avg_tokens_per_sec": st.get("avg_tokens_per_sec"),
             "rpm_current": rpm_now,
             "req_5h": win_5h,
             "req_24h": win_24h,
@@ -992,19 +1057,19 @@ class IishkoRouterEngine:
             elif eff_strategy in ("abuz-rank", "weighted-abuz"):
                 members.sort(
                     key=lambda m: (
-                        -((self.providers.get(m["provider"]) or {}).get("abuz_score") or 50),
-                        (self.providers.get(m["provider"]) or {}).get("latency_ms") or 2000,
+                        -self.effective_reliability(m["provider"])[0],
+                        self.effective_reliability(m["provider"])[1],
                     )
                 )
-                decision = f"{eff_strategy} score x speed"
+                decision = f"{eff_strategy} empirical reliability x TTFT"
             elif eff_strategy == "least-latency":
                 members.sort(
                     key=lambda m: (
-                        (self.providers.get(m["provider"]) or {}).get("latency_ms") or 9999,
-                        -((self.providers.get(m["provider"]) or {}).get("abuz_score") or 50),
+                        self.effective_reliability(m["provider"])[1],
+                        -self.effective_reliability(m["provider"])[0],
                     )
                 )
-                decision = "least-latency fastest-first"
+                decision = "least-latency empirical TTFT fastest-first"
             elif eff_strategy == "round-robin" and members:
                 idx = self.rr_cursor.get(req_clean, 0) % len(members)
                 self.rr_cursor[req_clean] = idx + 1
@@ -1013,13 +1078,17 @@ class IishkoRouterEngine:
             elif eff_strategy == "sticky-session":
                 decision = "sticky-session kv-cache affinity"
             elif eff_strategy == "hedged-race":
-                members.sort(key=lambda m: (self.providers.get(m["provider"]) or {}).get("latency_ms") or 2000)
+                members.sort(key=lambda m: self.effective_reliability(m["provider"])[1])
                 decision = "hedged-race fastest-2 parallel"
 
             ready_members = [m for m in members if self.is_provider_ready(m["provider"])]
             seen_p = {m["provider"] for m in ready_members}
             if policy.get("auto_failover_keyless", True):
-                for fallback_m in self.combos.get("auto/keyless", {}).get("members", []):
+                kl_fallbacks = sorted(
+                    self.combos.get("auto/keyless", {}).get("members", []),
+                    key=lambda fm: (-self.effective_reliability(fm["provider"])[0], self.effective_reliability(fm["provider"])[1]),
+                )
+                for fallback_m in kl_fallbacks:
                     if fallback_m["provider"] not in seen_p and self.is_provider_ready(fallback_m["provider"]):
                         if not (policy.get("reject_spoofed_models", False) and fallback_m["provider"] in quarantine):
                             ready_members.append(fallback_m)

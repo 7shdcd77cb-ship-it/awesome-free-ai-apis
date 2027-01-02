@@ -709,6 +709,8 @@ async def run_deep_authenticity_probe(
 
     return {
         "ok": True,
+        "experimental": True,
+        "disclaimer": "Experimental heuristic: flags suspicious wrappers, stripped system prompts, fabricated usage counters, and explicit model rewrites; does not cryptographically prove upstream weights.",
         "provider_id": provider_id,
         "base_url": base,
         "protocol": protocol,
