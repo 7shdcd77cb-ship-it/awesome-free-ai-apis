@@ -166,6 +166,18 @@ class KeyVault:
 
 LOCAL_HOSTS = {"127.0.0.1", "localhost", "::1", "testclient"}
 LOCAL_ORIGIN_RE = re.compile(r"^https?://(?:127\.0\.0\.1|localhost|\[::1\])(?::\d{1,5})?$", re.I)
+CONTAINER_HOSTS = {"host.docker.internal", "gateway.docker.internal", "host.containers.internal"}  # this computer, as seen from Docker and Podman
+EXTRA_ORIGINS = [o.strip().rstrip("/") for o in os.environ.get("IISHKO_CORS_ORIGINS", "").split(",") if o.strip()]
+PROXY_HEADERS = ("cf-connecting-ip", "x-forwarded-for", "x-real-ip", "forwarded")
+LAN_NETWORKS = [ipaddress.ip_network(n) for n in ("10.0.0.0/8", "172.16.0.0/12", "192.168.0.0/16", "fc00::/7", "fe80::/10")]
+
+
+def _is_lan_ip(host: str) -> bool:
+    try:
+        ip = ipaddress.ip_address(host)
+    except ValueError:
+        return False
+    return any(ip in net for net in LAN_NETWORKS)
 
 
 class AdminAuth:
@@ -173,6 +185,8 @@ class AdminAuth:
         self.state_dir = Path(state_dir)
         self.token_file = self.state_dir / ".iishko_admin_token"
         self.token = self._load_or_create_token()
+        # Docker, or a home network where every device may use the router and see its keys
+        self.trust_lan = os.environ.get("IISHKO_TRUST_LAN", "").strip().lower() in ("1", "true", "yes")
 
     def _load_or_create_token(self) -> str:
         env_tok = os.environ.get("IISHKO_ADMIN_TOKEN", "").strip()
@@ -206,30 +220,41 @@ class AdminAuth:
         supplied = self._extract_token(request.headers, getattr(request, "cookies", {}), getattr(request, "query_params", {}))
         return bool(supplied) and hmac.compare_digest(supplied, self.token)
 
-    def is_trusted_local(self, request: Any) -> bool:
-        # Proxied requests (Cloudflare Tunnel, nginx, reverse proxy) are NEVER trusted as implicit local
-        if request.headers.get("cf-connecting-ip") or request.headers.get("x-forwarded-for") or request.headers.get("x-real-ip"):
+    def _may_ask(self, page: str, host: str, model_api: bool) -> bool:
+        """May a page with this address (Origin or Referer) act for the person at this computer?"""
+        u = urlparse(page)
+        if LOCAL_ORIGIN_RE.match(f"{u.scheme}://{u.netloc}"):
+            return True
+        if self.trust_lan and u.netloc.lower() == host and _is_lan_ip(u.hostname or ""):
+            return True
+        if not model_api:
             return False
-        client_host = (getattr(getattr(request, "client", None), "host", "") or "").strip().lower()
-        if client_host not in LOCAL_HOSTS:
+        # A website cannot send any other scheme: `app://...` or `vscode-webview://...` is a desktop app
+        return "*" in EXTRA_ORIGINS or page in EXTRA_ORIGINS or u.scheme not in ("", "http", "https")
+
+    def is_trusted_local(self, request: Any, *, model_api: bool = False) -> bool:
+        """Did this request come from this computer, and not through a tunnel or from somebody's web page?
+
+        With `model_api` (the /v1 routes) desktop apps and containers on this computer count too. The dashboard
+        and /api/* show keys and change settings, so they answer only to the pages of the router itself.
+        """
+        headers = request.headers
+        if any(headers.get(h) for h in PROXY_HEADERS):  # a tunnel or a reverse proxy
             return False
-        # Strict anti-CSRF: reject cross-site browser Origin / Referer even from 127.0.0.1
-        origin = (request.headers.get("origin") or "").strip()
-        if origin and not LOCAL_ORIGIN_RE.match(origin):
+        client = (getattr(getattr(request, "client", None), "host", "") or "").strip().lower().removeprefix("::ffff:")
+        if client not in LOCAL_HOSTS and not (self.trust_lan and _is_lan_ip(client)):
             return False
-        referer = (request.headers.get("referer") or "").strip()
-        if referer:
-            rp = urlparse(referer)
-            ref_origin = f"{rp.scheme}://{rp.netloc}" if rp.scheme and rp.netloc else ""
-            if ref_origin and not LOCAL_ORIGIN_RE.match(ref_origin):
-                return False
-        # Reject DNS rebinding via non-local Host header
-        host_hdr = (request.headers.get("host") or "").strip().lower()
-        if host_hdr:
-            h_only = host_hdr.split("]")[0].lstrip("[") if host_hdr.startswith("[") else host_hdr.split(":")[0]
-            if h_only not in LOCAL_HOSTS and h_only != "testserver":
-                return False
-        return True
+        host = (headers.get("host") or "").strip().lower()
+        origin = (headers.get("origin") or "").strip()
+        if origin and not self._may_ask(origin, host, model_api):
+            return False
+        referer = (headers.get("referer") or "").strip()
+        if referer and not model_api and not self._may_ask(referer, host, model_api):
+            return False
+        # A name that is not ours means DNS rebinding: a website whose domain now points to 127.0.0.1
+        name = host.split("]")[0].lstrip("[") if host.startswith("[") else host.split(":")[0]
+        ours = name in LOCAL_HOSTS or name in ("", "testserver") or (model_api and name in CONTAINER_HOSTS) or (self.trust_lan and _is_lan_ip(name))
+        return ours
 
     def authorize(self, request: Any, *, require_explicit_token: bool = False) -> tuple[bool, str]:
         if self.has_valid_token(request):

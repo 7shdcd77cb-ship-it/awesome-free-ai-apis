@@ -687,6 +687,8 @@ let curDept = 'all', curFam = 'all', apiPage = 1, modPage = 1;
 const PAGE_SIZE = 18;
 
 function esc(s){return String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]))}
+/* A value inside onclick="f(${jsArg(x)})": the browser turns &#39; back into a quote before it runs the code, so esc() alone is not enough */
+function jsArg(x){return esc(JSON.stringify(String(x??'')))}
 function siteLogoHtml(name,url){
   let host='', ghOwner='';
   try{
@@ -762,19 +764,19 @@ function renderWebIdeConfigs(){
     {n:'Claude Code (Anthropic)',c:`export ANTHROPIC_BASE_URL="${b}"\nexport ANTHROPIC_AUTH_TOKEN="iishko-local"\nexport ANTHROPIC_MODEL="${m}"\nclaude`},
     {n:'Cursor IDE',c:`OpenAI Base URL: ${v1}\nAPI Key: iishko-local\nModel: ${m}`},
     {n:'Cline / Roo Code',c:`{"apiProvider":"openai","openAiBaseUrl":"${v1}","openAiApiKey":"iishko-local","openAiModelId":"${m}"}`},
-    {n:'OpenCode CLI',c:`{"provider":{"iishkorouter":{"options":{"baseURL":"${v1}","apiKey":"iishko-local"},"models":{"${m}":{}}}}}`},
-    {n:'OpenAI Codex CLI',c:`export OPENAI_BASE_URL="${v1}"\nexport OPENAI_API_KEY="iishko-local"\ncodex --model "${m}"`},
+    {n:'OpenCode CLI',c:`{"provider":{"iishkorouter":{"npm":"@ai-sdk/openai-compatible","options":{"baseURL":"${v1}","apiKey":"iishko-local"},"models":{"${m}":{}}}}}`},
+    {n:'OpenAI Codex CLI (config.toml)',c:`model_provider = "iishkorouter"\nmodel = "${m}"\n\n[model_providers.iishkorouter]\nname = "iishkoRouter"\nbase_url = "${v1}"\nwire_api = "responses"`},
     {n:'Aider CLI',c:`export OPENAI_API_BASE="${v1}"\nexport OPENAI_API_KEY="iishko-local"\naider --model openai/${m}`},
-    {n:'Continue.dev',c:`models:\n  - name: iishkoRouter (${m})\n    provider: openai\n    apiBase: ${v1}\n    apiKey: iishko-local\n    model: ${m}`},
-    {n:'Zed Editor',c:`{"language_models":{"openai":{"api_url":"${v1}","available_models":[{"name":"${m}","max_tokens":128000}]}}}`},
-    {n:'Open WebUI (Docker)',c:`docker run -d -p 3000:8080 -e OPENAI_API_BASE_URL=${v1} -e OPENAI_API_KEY=iishko-local ghcr.io/open-webui/open-webui:main`},
+    {n:'Continue.dev',c:`name: Local Config\nversion: 1.0.0\nschema: v1\nmodels:\n  - name: iishkoRouter (${m})\n    provider: openai\n    apiBase: ${v1}\n    apiKey: iishko-local\n    model: ${m}`},
+    {n:'Zed Editor',c:`{"language_models":{"openai_compatible":{"iishkorouter":{"api_url":"${v1}","available_models":[{"name":"${m}","display_name":"iishkoRouter","max_tokens":128000}]}}}}`},
+    {n:'Open WebUI (Docker, Linux)',c:`docker run -d --network=host -e OPENAI_API_BASE_URL=${v1} -e OPENAI_API_KEY=iishko-local ghcr.io/open-webui/open-webui:main`},
     {n:'n8n AI Agent',c:`Base URL: ${v1}\nAPI Key: iishko-local\nModel: ${m}`},
     {n:'Python OpenAI SDK',c:`from openai import OpenAI\ncli = OpenAI(base_url="${v1}", api_key="iishko-local")\nprint(cli.chat.completions.create(model="${m}", messages=[{"role":"user","content":"Hi"}]).choices[0].message.content)`},
-    {n:'MCP (.mcp.json)',c:`{"mcpServers":{"iishkorouter":{"url":"${b}/mcp"}}}`}
+    {n:'MCP (.mcp.json)',c:`{"mcpServers":{"iishkorouter":{"type":"http","url":"${b}/mcp"}}}`}
   ];
   const g=document.getElementById('wtIdeGrid');
   if(!g)return;
-  g.innerHTML=_webIdeSnips.map((s,i)=>`<div class="fcard" style="padding:14px"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px"><div class="fcard-k" style="margin:0">${esc(s.n)}</div><button class="btn btn-sm btn-primary" onclick="copyText(_webIdeSnips[${i}].c,'${esc(s.n)} скопирован')">Copy</button></div><pre style="margin:0;padding:8px;border-radius:8px;background:var(--bg);border:1px solid var(--border);font-family:var(--mono);font-size:11px;white-space:pre-wrap;word-break:break-all;max-height:96px;overflow-y:auto">${esc(s.c)}</pre></div>`).join('');
+  g.innerHTML=_webIdeSnips.map((s,i)=>`<div class="fcard" style="padding:14px"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px"><div class="fcard-k" style="margin:0">${esc(s.n)}</div><button class="btn btn-sm btn-primary" onclick="copyText(_webIdeSnips[${i}].c,${jsArg(s.n+' скопирован')})">Copy</button></div><pre style="margin:0;padding:8px;border-radius:8px;background:var(--bg);border:1px solid var(--border);font-family:var(--mono);font-size:11px;white-space:pre-wrap;word-break:break-all;max-height:96px;overflow-y:auto">${esc(s.c)}</pre></div>`).join('');
 }
 
 function runWebCurlParse(){
@@ -856,7 +858,7 @@ function openExpTab(tab){
 }
 
 function renderDeptChips(){
-  document.getElementById('deptChips').innerHTML=DEPTS.map(([id,lbl])=>`<button class="chip ${curDept===id?'active':''}" onclick="curDept='${id}';apiPage=1;renderDeptChips();renderApis()">${esc(lbl)}</button>`).join('');
+  document.getElementById('deptChips').innerHTML=DEPTS.map(([id,lbl])=>`<button class="chip ${curDept===id?'active':''}" onclick="curDept=${jsArg(id)};apiPage=1;renderDeptChips();renderApis()">${esc(lbl)}</button>`).join('');
 }
 
 function renderApis(){
@@ -899,7 +901,7 @@ function renderApis(){
 
 function renderFamChips(){
   const chips=[{id:'all',label:'Все семейства',count:MODELS.length},...FAMILIES.slice(0,14)];
-  document.getElementById('famChips').innerHTML=chips.map(f=>`<button class="chip ${curFam===f.id?'active':''}" onclick="curFam='${esc(f.id)}';modPage=1;renderFamChips();renderModels()">${esc(f.label)} (${f.count})</button>`).join('');
+  document.getElementById('famChips').innerHTML=chips.map(f=>`<button class="chip ${curFam===f.id?'active':''}" onclick="curFam=${jsArg(f.id)};modPage=1;renderFamChips();renderModels()">${esc(f.label)} (${f.count})</button>`).join('');
 }
 
 function renderModels(){
@@ -962,7 +964,7 @@ function renderLiveStatus(st){
   const s=st.summary||{};
   const sub=document.getElementById('statusSubtitle');
   if(sub){
-    sub.innerHTML=`Обновлено <b>${esc(st.updated_at||'—')}</b> · Сейчас отвечают <b>${s.keyless_live_now||0}/${s.keyless_total||0}</b> keyless LLM-шлюзов · Медиана TTFT: <b>${s.keyless_median_ttft_ms!=null?s.keyless_median_ttft_ms+' мс':'—'}</b> · 24ч аптайм: <b>${s.keyless_avg_uptime_24h_pct??'—'}%</b>.`;
+    sub.innerHTML=`Обновлено <b>${esc(st.updated_at||'—')}</b> · Сейчас отвечают <b>${s.keyless_live_now||0}/${s.keyless_total||0}</b> keyless LLM-шлюзов · Медиана TTFT: <b>${s.keyless_median_ttft_ms!=null?s.keyless_median_ttft_ms+' мс':'—'}</b> · За 24 часа успешны <b>${s.keyless_avg_uptime_24h_pct??'—'}%</b> проверок.`;
   }
   const liveBox=document.getElementById('statLiveNow');
   if(liveBox&&s.keyless_total){
@@ -981,7 +983,7 @@ function renderLiveStatus(st){
       </div>
       <div style="font-family:var(--mono);font-size:11.5px;color:var(--text-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(g.returned_model||g.requested_model||'auto')}</div>
       <div style="display:flex;gap:12px;font-size:12px;color:var(--text-2);flex-wrap:wrap">
-        <span>24ч: <b>${g.uptime_24h_pct??0}%</b></span>
+        <span>24ч: <b>${g.uptime_24h_pct??0}%</b> из ${g.samples_24h} пров.</span>
         <span>TTFT: <b>${g.median_ttft_ms!=null?g.median_ttft_ms+' мс':'—'}</b></span>
         <span><b>${g.avg_tokens_per_sec?g.avg_tokens_per_sec+' tok/s':'—'}</b></span>
       </div>

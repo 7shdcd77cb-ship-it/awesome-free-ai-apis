@@ -18,13 +18,19 @@ if ! command -v python3 >/dev/null 2>&1; then
   exit 1
 fi
 
+# Besides the router: the catalog and the models for the dashboard and the MCP tools, the 24h status for the ranking
+SPARSE_PATHS=(iishkorouter/ mcp_server/ data/catalog.json data/models_index.json docs/status.json)
+
 if [ -d "$INSTALL_DIR/.git" ]; then
   echo "[*] Updating existing installation in $INSTALL_DIR ..."
-  git -C "$INSTALL_DIR" pull --ff-only --quiet || true
+  if [ "$(git -C "$INSTALL_DIR" config --bool core.sparseCheckout || true)" = "true" ]; then
+    git -C "$INSTALL_DIR" sparse-checkout set --no-cone "${SPARSE_PATHS[@]}" || true
+  fi
+  git -C "$INSTALL_DIR" pull --ff-only --quiet || echo "[!] Could not update, keeping the installed version. To see why: git -C $INSTALL_DIR pull"
 else
   echo "[*] Sparse-fetching iishkoRouter + catalog into $INSTALL_DIR ..."
   if git clone --depth 1 --filter=blob:none --sparse --quiet "$REPO_URL" "$INSTALL_DIR" 2>/dev/null; then
-    git -C "$INSTALL_DIR" sparse-checkout set --no-cone iishkorouter/ data/catalog.json 2>/dev/null || true
+    git -C "$INSTALL_DIR" sparse-checkout set --no-cone "${SPARSE_PATHS[@]}" 2>/dev/null || true
   else
     git clone --depth 1 --quiet "$REPO_URL" "$INSTALL_DIR"
   fi

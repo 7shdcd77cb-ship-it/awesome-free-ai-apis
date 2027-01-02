@@ -7,9 +7,11 @@ COPY iishkorouter/requirements.txt ./requirements.txt
 RUN pip install --no-cache-dir -r requirements.txt
 
 COPY iishkorouter/ ./iishkorouter/
-COPY data/catalog.json ./data/catalog.json
+COPY mcp_server/ ./mcp_server/
+COPY data/catalog.json data/models_index.json ./data/
+COPY docs/status.json ./docs/status.json
 RUN mkdir -p /app/iishkorouter/state
-ENV IISHKO_DB_PATH=/app/iishkorouter/state/iishko_state.db IISHKO_HOST=0.0.0.0 IISHKO_PORT=20128
+ENV IISHKO_DB_PATH=/app/iishkorouter/state/iishko_state.db IISHKO_HOST=0.0.0.0 IISHKO_PORT=20128 IISHKO_IN_CONTAINER=1
 
 EXPOSE 20128
 HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 \

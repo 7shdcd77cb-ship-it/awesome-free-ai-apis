@@ -5,10 +5,10 @@ Probes:
   1. All keyless LLM chat gateways from iishkorouter/presets.json with a REAL streaming
      POST /chat/completions request (measuring real HTTP status, TTFT ms, total latency ms,
      actual tokens/sec, and returned model). Zero fake numbers, zero substring scoring.
-  2. Flagship free-tier BYOK endpoints via GET /models (strictly distinguishing HTTP 200
-     public model catalogs from HTTP 401 auth-gated alive endpoints and errors).
+  2. Flagship free-tier BYOK endpoints without a key: GET /models, and where that says nothing,
+     POST /chat/completions. An answer that asks for a key means the API is alive.
 
-Maintains a rolling 24-snapshot (24h @ 1h cron) history in:
+Keeps the probes of the last 24 hours in:
   - docs/status.json          (consumed by the live website & iishkoRouter stability ranker)
   - STATUS.md                 (human-readable public status report in repository root)
 """
@@ -17,9 +17,11 @@ from __future__ import annotations
 import argparse
 import asyncio
 import json
+import re
 import statistics
+import sys
 import time
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
 
@@ -30,7 +32,8 @@ PRESETS_PATH = ROOT / "iishkorouter" / "presets.json"
 STATUS_JSON_PATH = ROOT / "docs" / "status.json"
 STATUS_MD_PATH = ROOT / "STATUS.md"
 
-MAX_HISTORY = 24
+WINDOW_HOURS = 24
+TS_FORMAT = "%Y-%m-%d %H:%M UTC"
 UA = "iishkoRouter-LiveStatus/4.1 (+https://github.com/7shdcd77cb-ship-it/awesome-free-ai-apis)"
 
 FLAGSHIP_BYOK_IDS: tuple[str, ...] = (
@@ -42,9 +45,9 @@ FLAGSHIP_BYOK_IDS: tuple[str, ...] = (
     "z-ai-glm-api",
     "aihubmix",
     "silvr-ai",
-    "venice-ai",
     "cohere",
 )
+ASKS_FOR_KEY = re.compile(r"api[\s_-]?key|authoriz|authenticat|credential|token", re.I)
 
 
 def compute_reliability_score(
@@ -236,11 +239,13 @@ async def probe_byok_endpoint(
     provider: dict[str, Any],
     timeout_s: float = 10.0,
 ) -> dict[str, Any]:
-    """Probe a flagship BYOK provider's /models endpoint, separating 200 catalogs from 401 auth-gated alive."""
+    """Ask a BYOK provider for its models without a key. Some (Gemini) have no public /models, so a chat request
+    without a key is the second try: an API that is alive answers that the key is missing.
+    """
     pid = provider["id"]
     name = provider.get("name") or pid
     base = (provider.get("api_base") or "").rstrip("/")
-    url = base if base.endswith("/models") else f"{base}/models"
+    headers = {"Accept": "application/json", "User-Agent": UA}
     t0 = time.perf_counter()
     http_status = 0
     models_count: int | None = None
@@ -249,9 +254,13 @@ async def probe_byok_endpoint(
     ok = False
 
     try:
-        resp = await client.get(url, headers={"Accept": "application/json", "User-Agent": UA}, timeout=timeout_s)
+        resp = await client.get(f"{base}/models", headers=headers, timeout=timeout_s)
+        if resp.status_code not in (200, 401):
+            t0 = time.perf_counter()
+            body = {"model": provider.get("default_model") or "auto", "messages": [{"role": "user", "content": "hi"}], "max_tokens": 1}
+            resp = await client.post(f"{base}/chat/completions", json=body, headers=headers, timeout=timeout_s)
         http_status = resp.status_code
-        if http_status == 200:
+        if http_status == 200 and resp.request.method == "GET":
             ok = True
             status_label = "CATALOG_200"
             try:
@@ -262,11 +271,9 @@ async def probe_byok_endpoint(
                     models_count = len(body)
             except Exception:
                 pass
-        elif http_status in (401, 403):
-            # Explicitly labeled auth-gated alive (never misrepresented as HTTP 200)
-            ok = http_status == 401
-            status_label = "AUTH_ALIVE_401" if http_status == 401 else "WAF_OR_FORBIDDEN_403"
-            err = "" if http_status == 401 else "HTTP 403"
+        elif http_status == 401 or (http_status in (400, 403) and "json" in resp.headers.get("content-type", "") and ASKS_FOR_KEY.search(resp.text[:2000])):
+            ok = True
+            status_label = f"AUTH_ALIVE_{http_status}"
         else:
             err = f"HTTP {http_status}"
             status_label = f"HTTP_{http_status}"
@@ -296,9 +303,11 @@ def merge_rolling_history(
     prev_doc: dict[str, Any] | None,
     current_rows: list[dict[str, Any]],
     checked_at: str,
-    max_history: int = MAX_HISTORY,
 ) -> dict[str, Any]:
-    """Merge current probe rows into a 24-snapshot rolling window and compute empirical 24h stats."""
+    """Add the current probes to the ones of the last 24 hours and compute the stats. GitHub often starts
+    scheduled jobs late or skips them, so the window is measured in hours, not in probes.
+    """
+    since = datetime.strptime(checked_at, TS_FORMAT) - timedelta(hours=WINDOW_HOURS)
     prev_by_id: dict[str, dict[str, Any]] = {}
     if isinstance(prev_doc, dict):
         for section in ("keyless_gateways", "byok_endpoints"):
@@ -319,7 +328,7 @@ def merge_rolling_history(
             "ttft_ms": row.get("ttft_ms"),
             "tps": row.get("tokens_per_sec"),
         }
-        hist = (old_hist + [sample])[-max_history:]
+        hist = [h for h in old_hist if datetime.strptime(h["ts"], TS_FORMAT) > since] + [sample]
         ok_samples = [h for h in hist if h.get("ok")]
         uptime_pct = round(100.0 * len(ok_samples) / max(1, len(hist)), 1)
         ttfts = [int(h["ttft_ms"]) for h in ok_samples if h.get("ttft_ms") is not None]
@@ -354,7 +363,7 @@ def merge_rolling_history(
     return {
         "schema_version": "1.0",
         "updated_at": checked_at,
-        "window_max_samples": max_history,
+        "window_hours": WINDOW_HOURS,
         "summary": {
             "keyless_live_now": live_keyless_now,
             "keyless_total": len(keyless_out),
@@ -384,7 +393,7 @@ def render_status_md(doc: dict[str, Any]) -> str:
         "",
         "Every check sends a real `POST /chat/completions` (`stream=true`) with zero API keys. Ranked strictly by empirical **Reliability Score (0–100)** (`70%` 24h uptime + `20%` TTFT + `10%` tok/s; currently-down gateways capped at `45`).",
         "",
-        "| Status | Gateway | Model | 24h Uptime | Median TTFT | Avg tok/s | Reliability | Last Result |",
+        "| Status | Gateway | Model | Probes OK, last 24h | Median TTFT | Avg tok/s | Reliability | Last Result |",
         "|:---:|---|---|---:|---:|---:|:---:|---|",
     ]
 
@@ -396,16 +405,16 @@ def render_status_md(doc: dict[str, Any]) -> str:
         hist_bar = "".join("🟩" if h.get("ok") else "🟥" for h in (g.get("history") or [])[-12:])
         lines.append(
             f"| {icon} | **`{g['name']}`** (`{g['id']}`) | `{g.get('returned_model') or g.get('requested_model')}` | "
-            f"**{g['uptime_24h_pct']}%** ({g['samples_24h']}h) {hist_bar} | {ttft} | {tps} | **{g['reliability_score']}** | {detail} |"
+            f"**{g['uptime_24h_pct']}%** of {g['samples_24h']} {hist_bar} | {ttft} | {tps} | **{g['reliability_score']}** | {detail} |"
         )
 
     lines.extend([
         "",
-        "## 2. Flagship Free-Tier BYOK APIs (`GET /models` Liveness)",
+        "## 2. Flagship Free-Tier BYOK APIs (Probed Without a Key)",
         "",
-        "These require your own free API key (no card). `CATALOG_200` means `/models` returns a public JSON catalog; `AUTH_ALIVE_401` means the API endpoint is up and explicitly asks for your free key (never misrepresented as HTTP 200).",
+        "These require your own free API key (no card). `CATALOG_200` means `/models` returns a public JSON catalog; `AUTH_ALIVE_…` means the API is up and asks for a key. Whether the free tier still works can only be seen with a key.",
         "",
-        "| Status | Provider | Endpoint Check | 24h Reachability | Latency | Live `/models` |",
+        "| Status | Provider | Endpoint Check | Probes OK, last 24h | Latency | Live `/models` |",
         "|:---:|---|---|---:|---:|---:|",
     ])
 
@@ -414,7 +423,7 @@ def render_status_md(doc: dict[str, Any]) -> str:
         lat = f"{b['median_ttft_ms']} ms" if b.get("median_ttft_ms") is not None else f"{b['total_ms']} ms"
         mc = f"`{b['models_count']}`" if b.get("models_count") is not None else "—"
         lines.append(
-            f"| {icon} | **`{b['name']}`** | `{b['status_label']}` | **{b['uptime_24h_pct']}%** ({b['samples_24h']}h) | {lat} | {mc} |"
+            f"| {icon} | **`{b['name']}`** | `{b['status_label']}` | **{b['uptime_24h_pct']}%** of {b['samples_24h']} | {lat} | {mc} |"
         )
 
     lines.extend([
@@ -435,6 +444,8 @@ async def run_live_status(timeout_s: float = 18.0) -> dict[str, Any]:
 
     keyless_targets = [p for p in providers if p.get("keyless") and p.get("api_base")]
     byok_targets = [by_id[pid] for pid in FLAGSHIP_BYOK_IDS if pid in by_id]
+    if gone := [pid for pid in FLAGSHIP_BYOK_IDS if pid not in by_id]:
+        print(f"[live_status] not in presets.json, skipped: {', '.join(gone)}", file=sys.stderr)
 
     async with httpx.AsyncClient(follow_redirects=True, verify=True) as client:
         kl_tasks = [probe_keyless_chat(client, p, timeout_s=timeout_s) for p in keyless_targets]
@@ -448,7 +459,7 @@ async def run_live_status(timeout_s: float = 18.0) -> dict[str, Any]:
         except Exception:
             prev_doc = None
 
-    checked_at = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
+    checked_at = datetime.now(timezone.utc).strftime(TS_FORMAT)
     doc = merge_rolling_history(prev_doc, list(results), checked_at)
     STATUS_JSON_PATH.parent.mkdir(parents=True, exist_ok=True)
     STATUS_JSON_PATH.write_text(json.dumps(doc, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

@@ -1,17 +1,18 @@
+# Runs the copy made by install.sh under your own account, without root:
+#   mkdir -p ~/.config/systemd/user
+#   cp ~/.iishkorouter/iishkorouter/iishkorouter.service ~/.config/systemd/user/
+#   systemctl --user enable --now iishkorouter
+#   loginctl enable-linger          # keep it running after you log out
 [Unit]
-Description=iishkoRouter v3.2 — Production Free AI Gateway (@AlStack)
-After=network-online.target
-Wants=network-online.target
+Description=iishkoRouter - Self-Hosted Free AI Gateway (@AlStack)
 
 [Service]
 Type=simple
-WorkingDirectory=/opt/awesome-free-ai-apis
-ExecStart=/usr/bin/python3 /opt/awesome-free-ai-apis/iishkorouter/server.py --host 127.0.0.1 --port 20128
+ExecStart=%h/.local/bin/iishkorouter start
 Restart=always
 RestartSec=3
-LimitNOFILE=65535
 Environment=PYTHONUNBUFFERED=1
 MemoryMax=1G
 
 [Install]
-WantedBy=multi-user.target
+WantedBy=default.target

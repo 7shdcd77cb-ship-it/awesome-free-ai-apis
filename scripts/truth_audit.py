@@ -38,6 +38,7 @@ import httpx
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR = ROOT / "data"
+PRESETS_PATH = ROOT / "iishkorouter" / "presets.json"
 UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
 
 PARKED_OR_DEAD_RE = re.compile(
@@ -72,7 +73,7 @@ NEWAPI_TRAP_RE = re.compile(
 )
 
 WAF_SERVERS = ("cloudflare", "akamai", "fastly", "vercel", "ddos-guard", "imperva", "datadome", "awselb", "cloudfront")
-USD_RE = re.compile(r"(?:\$|€)\s*(\d[\d,]*(?:\.\d+)?)\s*([KM])?", re.I)
+USD_RE = re.compile(r"(?:\$|€)\s*(\d[\d,]*(?:\.\d+)?)\s*([KM](?![a-z]))?", re.I)  # "$5k", but not "$13 monthly"
 
 
 def extract_title(html: str) -> str:
@@ -103,6 +104,15 @@ _NEGATED_UNLIMITED_RE = re.compile(
     re.I,
 )
 _POSITIVE_UNLIMITED_RE = re.compile(r"\bunlimited\b|безлимит|\balways\s+free\b", re.I)
+
+
+# What costs the reader time or money, unless the caveat says it is NOT needed
+_HURDLE_RE = re.compile(r"phone|waitlist|approval|expires in 7|card required|credit card", re.I)
+_NO_HURDLE_RE = re.compile(rf"\b(?:no|not|without|never|нет|не|без)\b[^.;,]{{0,40}}?(?:{_HURDLE_RE.pattern})(?:\s+required)?", re.I)
+
+
+def _has_hurdle(caveat: str) -> bool:
+    return bool(_HURDLE_RE.search(_NO_HURDLE_RE.sub(" ", caveat)))
 
 
 def _has_positive_unlimited(blob: str) -> bool:
@@ -198,8 +208,7 @@ def compute_abuz_score(item: dict[str, Any], audit: dict[str, Any]) -> tuple[int
     # 5. Editorial flagship verification & caveat penalty
     if item.get("flagship"):
         score += 5
-    caveat = (item.get("caveat") or "").lower()
-    if any(w in caveat for w in ("phone", "waitlist", "approval", "expires in 7", "card required", "credit card")):
+    if _has_hurdle(item.get("caveat") or ""):
         score -= 6
 
     score = max(1, min(100, int(score)))
@@ -214,6 +223,13 @@ def compute_abuz_score(item: dict[str, Any], audit: dict[str, Any]) -> tuple[int
     else:
         grade = "D"
     return score, grade
+
+
+async def chat_works_without_key(client: httpx.AsyncClient, item: dict[str, Any], api_base: str) -> bool:
+    """Some keyless gateways keep only their /models behind a key."""
+    model = (item.get("models") or item.get("models_sample") or ["auto"])[0]
+    r = await client.post(f"{api_base}/chat/completions", json={"model": model, "messages": [{"role": "user", "content": "hi"}], "max_tokens": 1}, timeout=15.0)
+    return r.status_code == 200 and '"choices"' in r.text
 
 
 async def audit_one(
@@ -358,7 +374,8 @@ async def audit_one(
                         elif mr.status_code == 403:
                             res["api_probe_status"] = "api_403_blocked"
                         elif mr.status_code == 401:
-                            res["api_probe_status"] = "api_401_needs_key"
+                            works = is_llm and is_keyless and await chat_works_without_key(client, item, api_base)
+                            res["api_probe_status"] = "api_200_json" if works else "api_401_needs_key"
                         elif mr.status_code == 405:
                             res["api_probe_status"] = "api_405_post_alive"
                         elif mr.status_code == 400:
@@ -438,21 +455,22 @@ def write_top_for_abuz_md(providers: list[dict[str, Any]], audited_at: str) -> N
             rows.append(f"| **{sc} ({gr})** | **[{p['name']}]({p['url']})** | {offer_col} | {acc} | {' · '.join(api_info) or 'HTTP 200'} |")
         return rows
 
+    shown = [p for p in providers if p.get("audit_status") not in ("waf_403", "unreachable") and p.get("api_probe_status") != "api_403_blocked"]
     by_dept = lambda d: sorted(
-        [p for p in providers if p.get("department") == d and p.get("api_probe_status") != "api_403_blocked" and p.get("audit_status") != "waf_403"],
+        [p for p in shown if p.get("department") == d],
         key=lambda x: (-(x.get("abuz_score") or 0), -(x.get("api_models_count") or 0), x.get("latency_ms") or 99999, x["name"].lower()),
     )
     true_keyless = sorted(
-        [p for p in providers if p.get("signup") == "no_account" and p.get("department") != "09-local-and-selfhosted-oss" and p.get("api_probe_status") in ("api_200_json", "api_200")],
+        [p for p in shown if p.get("signup") == "no_account" and p.get("department") != "09-local-and-selfhosted-oss" and p.get("api_probe_status") in ("api_200_json", "api_200")],
         key=lambda x: (-(x.get("abuz_score") or 0), 0 if x.get("api_probe_status") == "api_200_json" else 1, x.get("latency_ms") or 99999),
     )
 
     lines = [
         "# 🏆 Top for Abuz 2.0 — Live Scored Leaderboard (0–100)",
         "",
-        f"Auto-ranked by [`scripts/truth_audit.py`](scripts/truth_audit.py) on **`{audited_at}`** — **ZERO 403/WAF-blocked entries, ZERO dead links, ZERO fake keyless claims.**",
+        f"Auto-ranked by [`scripts/truth_audit.py`](scripts/truth_audit.py) on **`{audited_at}`**. Left out: {len(providers) - len(shown):,} services that answered the robot with 403 or not at all.",
         "",
-        f"> **Live Grades across {len(providers):,} audited services:** **{len(s_tier):,} Tier-S (88–100)** · **{len(a_tier):,} Tier-A (75–87)** · **{len(true_keyless):,} proven 200-OK Keyless direct APIs**.",
+        f"> **Live Grades across {len(providers):,} audited services:** **{len(s_tier):,} Tier-S (88–100)** · **{len(a_tier):,} Tier-A (75–87)** · **{len(true_keyless):,} keyless APIs whose base URL answers `200`** (an answer, not proof that every method works).",
         ">",
         "> Want all of these behind one local endpoint? Launch **`iishkoRouter`** (`python3 iishkorouter/server.py`) or use our Telegram helper bot **[@Iishkorouterbot](https://t.me/Iishkorouterbot)**.",
         "",
@@ -462,7 +480,7 @@ def write_top_for_abuz_md(providers: list[dict[str, Any]], audited_at: str) -> N
         "",
         *_tbl(by_dept("01-llm-inference"), 25),
         "",
-        "## 🔓 Top Proven 200-OK Keyless Direct APIs (Zero Signup, Zero 403)",
+        "## 🔓 Top Keyless APIs: Answer `200` Without a Key",
         "",
         *_tbl(true_keyless, 25),
         "",
@@ -513,6 +531,7 @@ def write_verification_md(results: list[dict[str, Any]], pruned: list[dict[str, 
     kl_api_403 = sum(1 for r in kl_hosted if r.get("api_probe_status") == "api_403_blocked" or r.get("status") == "waf_403")
     kl_api_401 = sum(1 for r in kl_hosted if r.get("api_probe_status") == "api_401_needs_key")
 
+    presets = json.loads(PRESETS_PATH.read_text(encoding="utf-8"))["providers"]
     lines = [
         "# ✅ Live Truth, Keyless Honesty & Abuz-Score Report (v2.1)",
         "",
@@ -537,8 +556,8 @@ def write_verification_md(results: list[dict[str, Any]], pruned: list[dict[str, 
         "| Keyless Category | Exact Live Count | Meaning |",
         "|---|---:|---|",
         f"| **Direct Hosted API -> `200 OK` (Zero Auth)** | **{kl_api_200:,}** *(incl. **{kl_api_200_json:,}** raw JSON)* | Responds `200 OK` immediately on `GET api_base` with zero headers/key |",
-        f"| **Live Zero-Key LLM Chat Gateways in `iishkoRouter`** | **6** (`auto/keyless`) | Ready immediately inside `iishkoRouter v4.1` for OpenAI/Anthropic chat without a key |",
-        f"| **Hosted REST Prefix (`400`/`404`/`405` on root, `200` docs)** | **{kl_api_alive_param:,}** | Valid REST base URL requiring an endpoint path, query param, or `POST` body |",
+        f"| **Live Zero-Key LLM Chat Gateways in `iishkoRouter`** | **{sum(bool(p.get('keyless')) for p in presets)}** (`auto/keyless`) | Used by `iishkoRouter` when you have no key yet. Hourly results: [STATUS.md](STATUS.md) |",
+        f"| **Hosted REST Prefix (`400`/`404`/`405` on root, `200` docs)** | **{kl_api_alive_param:,}** | The base URL alone answers an error. The API may still work with the right path, but that was not checked |",
         f"| **Hosted Free Web Tools (no `api_base`, `200 OK`)** | **{sum(1 for r in kl_hosted if not r.get('api_probe_status') and r.get('status') == 'verified'):,}** | Zero-signup browser/web tools returning clean `200 OK` |",
         f"| **Local / Self-Hosted OSS GitHub Repos** | **{len(kl_oss):,}** | Free open-source repos (`09-local-and-selfhosted-oss`), run locally with `$0` |",
         f"| **Flagged `403` / WAF Protected** | **{kl_api_403:,}** | Explicitly penalized in `Abuz Score` and excluded from `TOP-FOR-ABUZ.md` |",
@@ -647,7 +666,12 @@ async def run_audit(args: argparse.Namespace) -> int:
     res_map = {r["id"]: r for r in results}
     pruned: list[dict[str, Any]] = []
     if args.prune:
-        bad_ids = {r["id"] for r in results if r["status"] in ("dead", "sunset")}
+        # One failed night is often the site's bad day or the robot's: such an entry only disappears from the tops.
+        # It goes to the graveyard when the previous audit could not reach it either, or its own page says it is over.
+        last_path = DATA_DIR / "audit_report.json"
+        last = json.loads(last_path.read_text(encoding="utf-8"))["results"] if last_path.exists() else []
+        was_dead = {r["id"] for r in last if r["status"] == "dead"}
+        bad_ids = {r["id"] for r in results if r["status"] == "sunset" or (r["status"] == "dead" and r["id"] in was_dead)}
         if bad_ids:
             pruned = [r for r in results if r["id"] in bad_ids]
             catalog["providers"] = [p for p in providers if p["id"] not in bad_ids]
@@ -679,15 +703,17 @@ async def run_audit(args: argparse.Namespace) -> int:
                 p["signup"] = "email"
                 if p.get("tier") == "keyless":
                     p["tier"] = "permanent"
+                p["caveat"] = f"Listed as keyless, but the API answered 401 without a key on {audited_at[:10]}. {p.get('caveat') or ''}".strip()
                 fixed_401 += 1
             p["abuz_score"] = r["abuz_score"]
             p["abuz_grade"] = r["abuz_grade"]
-            p["audit_status"] = r["status"]
+            p["audit_status"] = "unreachable" if r["status"] == "dead" else r["status"]
             p["api_probe_status"] = r["api_probe_status"]
             p["latency_ms"] = r["latency_ms"]
             if r.get("api_models_count") is not None:
                 p["api_models_count"] = r["api_models_count"]
         catalog["verified_at"] = audited_at[:10]
+        catalog["total"] = len(catalog["providers"])
         (DATA_DIR / "catalog.json").write_text(json.dumps(catalog, ensure_ascii=False, indent=2), encoding="utf-8")
         print(f"[truth_audit v2] Stamped Abuz Scores onto {len(catalog['providers']):,} providers (reclassified {fixed_401} 401-gated LLM entries).", flush=True)
 
@@ -721,7 +747,7 @@ def main() -> None:
     ap.add_argument("--workers", type=int, default=65)
     ap.add_argument("--timeout", type=float, default=9.0)
     ap.add_argument("--no-api-probe", action="store_true")
-    ap.add_argument("--prune", action="store_true", help="Quarantine confirmed dead/sunset entries to graveyard.json")
+    ap.add_argument("--prune", action="store_true", help="Move entries that were unreachable in two audits in a row to graveyard.json")
     ap.add_argument("--stamp-scores", action="store_true", help="Stamp abuz_score, abuz_grade, api_probe_status & latency_ms into catalog.json")
     ap.add_argument("--write-report", action="store_true", help="Write data/audit_report.json, VERIFICATION.md & TOP-FOR-ABUZ.md")
     args = ap.parse_args()

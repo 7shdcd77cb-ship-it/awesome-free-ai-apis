@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Empirical Calibration & False-Positive Rate Audit for iishkoRouter 7-Layer Forensic Probe.
+"""Self-test and live run of the iishkoRouter 7-Layer Forensic Probe.
 
 Runs two reproducible suites:
   1. Live calibration against all currently reachable keyless gateways in presets.json
      (measuring real score, verdict, per-layer outcomes, 429 incidence, and latency).
-  2. Controlled offline calibration matrix (5 genuine proxy/model profiles vs 5 spoofed/broken
-     proxy profiles) to measure empirical False-Positive Rate (FPR) and True-Positive Rate (TPR).
+  2. Offline self-test: 5 simulated genuine and 5 simulated fake services. The simulations were written
+     together with the scoring, so they show that it works as designed, not how often it is wrong.
 
 Writes an honest engineering report to iishkorouter/FORENSIC_CALIBRATION.md.
 """
@@ -221,8 +221,7 @@ def render_md(live_rows: list[dict[str, Any]], sim_rows: list[dict[str, Any]], t
     spoofs = [r for r in sim_rows if r["expected_flag"]]
     fp = sum(1 for r in genuine if r["flagged"])
     tp = sum(1 for r in spoofs if r["flagged"])
-    fpr = round(100.0 * fp / max(1, len(genuine)), 1)
-    tpr = round(100.0 * tp / max(1, len(spoofs)), 1)
+    live_flagged = sum(1 for r in live_rows if r["ok"] and r["score"] < 68)
     live_429 = sum(1 for r in live_rows if r["hit_429"])
 
     lines = [
@@ -248,10 +247,12 @@ def render_md(live_rows: list[dict[str, Any]], sim_rows: list[dict[str, Any]], t
         "",
         "**Fundamental limitation (stated honestly):** No black-box 6-request HTTP probe can cryptographically prove whether a sophisticated proxy is serving Claude Opus vs Claude Sonnet if it passes through identical headers and succeeds on short prompts. Use this tool as a **reseller smoke detector** for broken proxies, stripped system prompts, fake usage billing, and obvious model swaps.",
         "",
-        "## 2. Controlled Calibration Matrix (FPR / TPR)",
+        "## 2. Self-Test on Ten Simulated Services (Not an Accuracy Figure)",
         "",
-        f"- **False-Positive Rate on Genuine Profiles (`n={len(genuine)}`):** **`{fpr}%`** (`{fp}/{len(genuine)}` falsely flagged below score `68`)",
-        f"- **True-Positive Rate on Spoofed/Broken Profiles (`n={len(spoofs)}`):** **`{tpr}%`** (`{tp}/{len(spoofs)}` correctly flagged below score `68`)",
+        f"- Simulated genuine services flagged below score `68`: **{fp} of {len(genuine)}**",
+        f"- Simulated fake services flagged below score `68`: **{tp} of {len(spoofs)}**",
+        "",
+        "The simulated answers were written together with the scoring rules, so this table only shows that the rules do what was intended. How often the probe is wrong on real services is unknown: that needs gateways whose real model is known from elsewhere.",
         "",
         "| Scenario | Ground Truth | Score | Verdict | Flagged? | Match |",
         "|---|---|---:|---|:---:|:---:|",
@@ -266,7 +267,7 @@ def render_md(live_rows: list[dict[str, Any]], sim_rows: list[dict[str, Any]], t
         "",
         "## 3. Live Empirical Run on Reachable Zero-Key Gateways",
         "",
-        f"Executed live against `{len(live_rows)}` zero-key gateways from `presets.json` (`429` rate-limit warnings seen on `{live_429}/{len(live_rows)}` gateways — note that free keyless gateways often use `auto` routing aliases and tight RPM limits).",
+        f"Executed live against `{len(live_rows)}` zero-key gateways from `presets.json` (`429` rate-limit warnings seen on `{live_429}/{len(live_rows)}` gateways — note that free keyless gateways often use `auto` routing aliases and tight RPM limits). The probe flagged **{live_flagged} of {len(live_rows)}** of this project's own gateways as suspect.",
         "",
         "| Gateway | Requested Model | Returned Model | Score | Verdict | Avg Latency | 429? | Layers Flagged |",
         "|---|---|---|---:|---|---:|:---:|---|",
@@ -300,7 +301,7 @@ async def main() -> int:
     spoofs = [r for r in sim_rows if r["expected_flag"]]
     fp = sum(1 for r in genuine if r["flagged"])
     tp = sum(1 for r in spoofs if r["flagged"])
-    print(f"[calibrate_forensic] Wrote {OUT_MD.relative_to(ROOT)} | Controlled FPR={fp}/{len(genuine)} | TPR={tp}/{len(spoofs)}")
+    print(f"[calibrate_forensic] Wrote {OUT_MD.relative_to(ROOT)} | self-test: genuine flagged {fp}/{len(genuine)}, fakes flagged {tp}/{len(spoofs)}")
     for r in live_rows:
         print(f"  LIVE {r['id']:18s} | score={r['score']:3d} | {r['verdict']:21s} | ret={r['returned']} | 429={r['hit_429']} | fails={r['fails']}")
     return 0

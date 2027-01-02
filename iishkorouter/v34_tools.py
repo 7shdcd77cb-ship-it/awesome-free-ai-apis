@@ -21,22 +21,31 @@ from typing import Any
 
 import httpx
 
+try:
+    from token_compactor import redact_keys
+    from version import USER_AGENT
+except ImportError:
+    from iishkorouter.token_compactor import redact_keys
+    from iishkorouter.version import USER_AGENT
+
 DEFAULT_GUARDRAILS: dict[str, Any] = {
     "enabled": True,
     "block_prompt_injection": False,
     "redact_pii": False,
     "redact_secrets": True,
-    "max_prompt_chars": 120000,
+    "max_prompt_chars": 0,  # 0 = no limit: one long agent session is easily over 500K characters
     "blocklist_words": [],
 }
 
 DEFAULT_ROUTING_RULES: list[dict[str, Any]] = [
     {
         "id": "rule-long-ctx",
-        "name": "Длинный контекст (> 16K символов) → auto/smart",
+        # 16K used to be the limit here. The system prompt of any coding agent is longer than that,
+        # so `auto/coding` from the 1-click setup was never used.
+        "name": "Длинный контекст (> 200K символов) → auto/smart",
         "enabled": True,
         "condition_type": "min_chars",
-        "pattern": "16000",
+        "pattern": "200000",
         "target_combo": "auto/smart",
     },
     {
@@ -91,10 +100,7 @@ PII_PATTERNS: list[tuple[str, re.Pattern[str], str]] = [
     ("phone", _PHONE_RE, "[REDACTED_PHONE]"),
 ]
 
-SECRET_PATTERNS: list[tuple[str, re.Pattern[str], str]] = [
-    ("jwt", re.compile(r"\beyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\b"), "[REDACTED_JWT]"),
-    ("api_key", re.compile(r"\b(sk-[A-Za-z0-9_-]{16,}|gsk_[A-Za-z0-9]{16,}|nvapi-[A-Za-z0-9_-]{16,}|AIza[0-9A-Za-z_-]{25,}|ghp_[A-Za-z0-9]{20,}|AKIA[0-9A-Z]{16})\b"), "[REDACTED_API_KEY]"),
-]
+_JWT_RE = re.compile(r"\beyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\b")
 
 
 def _luhn_valid(raw_digits: str) -> bool:
@@ -135,8 +141,9 @@ def _scrub_text(text: str, g: dict[str, Any], flags: list[dict[str, str]]) -> tu
     out = text
     redactions = 0
     if g.get("redact_secrets", True):
-        for sname, pat, repl in SECRET_PATTERNS:
-            out, n = pat.subn(repl, out)
+        out, n_jwt = _JWT_RE.subn("[REDACTED_JWT]", out)
+        out, n_key = redact_keys(out, "[REDACTED_API_KEY]")
+        for sname, n in (("jwt", n_jwt), ("api_key", n_key)):
             if n:
                 redactions += n
                 flags.append({"type": f"secret:{sname}", "severity": "medium", "detail": f"Redacted {n}x {sname}"})
@@ -153,20 +160,22 @@ def _scrub_text(text: str, g: dict[str, Any], flags: list[dict[str, str]]) -> tu
     return out, redactions
 
 
-def _extract_text(messages: list[dict[str, Any]]) -> str:
+def _content_text(content: Any) -> list[str]:
+    """Text of an OpenAI/Anthropic `content` value, including nested tool results."""
+    if isinstance(content, str):
+        return [content]
     parts: list[str] = []
-    for m in messages:
-        c = m.get("content")
-        if isinstance(c, str):
-            parts.append(c)
-        elif isinstance(c, list):
-            for it in c:
-                if isinstance(it, dict):
-                    if it.get("type") == "text":
-                        parts.append(str(it.get("text") or ""))
-                    elif it.get("type") == "tool_result" and isinstance(it.get("content"), str):
-                        parts.append(it["content"])
-    return "\n".join(parts)
+    for it in content if isinstance(content, list) else []:
+        if isinstance(it, dict):
+            if it.get("type") == "text":
+                parts.append(str(it.get("text") or ""))
+            elif it.get("type") == "tool_result":
+                parts += _content_text(it.get("content"))
+    return parts
+
+
+def _extract_text(messages: list[dict[str, Any]]) -> str:
+    return "\n".join(part for m in messages for part in _content_text(m.get("content")))
 
 
 def evaluate_guardrails(messages: list[dict[str, Any]], cfg: dict[str, Any] | None = None) -> dict[str, Any]:
@@ -177,7 +186,7 @@ def evaluate_guardrails(messages: list[dict[str, Any]], cfg: dict[str, Any] | No
 
     full_txt = _extract_text(messages)
     flags: list[dict[str, str]] = []
-    max_chars = int(g.get("max_prompt_chars") or 120000)
+    max_chars = int(g.get("max_prompt_chars") or 0)
     if max_chars > 0 and len(full_txt) > max_chars:
         flags.append({"type": "max_length", "severity": "high", "detail": f"Prompt length {len(full_txt)} > limit {max_chars}"})
         return {"blocked": True, "reason": f"Guardrails blocked: prompt exceeds {max_chars} chars", "flags": flags, "redactions": 0, "messages": messages}
@@ -210,30 +219,24 @@ def evaluate_guardrails(messages: list[dict[str, Any]], cfg: dict[str, Any] | No
         }
 
     redactions = 0
-    new_msgs: list[dict[str, Any]] = []
-    for msg in messages:
-        c = msg.get("content")
-        if isinstance(c, str):
-            out, n = _scrub_text(c, g, flags)
-            redactions += n
-            new_msgs.append({**msg, "content": out})
-        elif isinstance(c, list):
-            new_blocks: list[Any] = []
-            for blk in c:
-                if isinstance(blk, dict) and blk.get("type") == "text" and isinstance(blk.get("text"), str):
-                    out, n = _scrub_text(blk["text"], g, flags)
-                    redactions += n
-                    new_blocks.append({**blk, "text": out})
-                elif isinstance(blk, dict) and blk.get("type") == "tool_result" and isinstance(blk.get("content"), str):
-                    out, n = _scrub_text(blk["content"], g, flags)
-                    redactions += n
-                    new_blocks.append({**blk, "content": out})
-                else:
-                    new_blocks.append(blk)
-            new_msgs.append({**msg, "content": new_blocks})
-        else:
-            new_msgs.append(msg)
 
+    def _clean(content: Any) -> Any:
+        nonlocal redactions
+        if isinstance(content, str):
+            out, n = _scrub_text(content, g, flags)
+            redactions += n
+            return out
+        if isinstance(content, list):
+            out_blocks: list[Any] = []
+            for blk in content:
+                if isinstance(blk, dict) and blk.get("type") in ("text", "tool_result"):
+                    field = "text" if blk["type"] == "text" else "content"
+                    blk = {**blk, field: _clean(blk.get(field))}
+                out_blocks.append(blk)
+            return out_blocks
+        return content
+
+    new_msgs = [{**msg, "content": _clean(msg["content"])} if "content" in msg else msg for msg in messages]
     return {"blocked": False, "reason": "", "flags": flags, "redactions": redactions, "messages": new_msgs}
 
 
@@ -414,7 +417,7 @@ def _resolve_probe_endpoints(base_url: str, api_key: str, claimed_model: str) ->
         models_url = re.sub(r"/messages$", "/models", chat_url)
         headers = {
             "Content-Type": "application/json",
-            "User-Agent": "iishkoRouter-ForensicProbe/3.7",
+            "User-Agent": USER_AGENT,
             "anthropic-version": "2023-06-01",
         }
         if api_key:
@@ -430,7 +433,7 @@ def _resolve_probe_endpoints(base_url: str, api_key: str, claimed_model: str) ->
     else:
         chat_url = f"{base}/v1/chat/completions"
         models_url = f"{base}/v1/models"
-    headers = {"Content-Type": "application/json", "User-Agent": "iishkoRouter-ForensicProbe/3.7"}
+    headers = {"Content-Type": "application/json", "User-Agent": USER_AGENT}
     if api_key:
         headers["Authorization"] = f"Bearer {api_key}"
     return "openai", chat_url, models_url, headers
@@ -809,22 +812,36 @@ async def run_cross_model_fraud_check(
 
 def generate_ide_configs(base_url: str = "http://127.0.0.1:20128", api_key: str = "iishko-local", model: str = "auto/coding") -> list[dict[str, str]]:
     """Generate instant copy-paste configs for 12 coding agents, IDEs, automation & MCP clients."""
+    try:
+        from features import CLIToolManager
+    except ImportError:
+        from iishkorouter.features import CLIToolManager
+
     b = base_url.rstrip("/")
     v1 = f"{b}/v1"
+    tools = CLIToolManager(base_url=b)
+
+    def _file(tool_id: str) -> str:
+        """The same text the 1-click writer would put into that tool's config file."""
+        return tools.snippet_for(tool_id, combo=model, api_key=api_key)
+
+    catalog_mcp = {"command": "python3", "args": ["mcp_server/iishko_mcp.py"]}
+    mcp = json.loads(_file("project-mcp"))
+    mcp["mcpServers"]["iishko-abuz-catalog"] = catalog_mcp
     return [
         {
             "id": "claude-code",
             "name": "Claude Code (Anthropic Native)",
             "lang": "bash",
             "desc": "Нативный /v1/messages + RTK Token Saver + авто-фоллбек",
-            "code": f'export ANTHROPIC_BASE_URL="{b}"\nexport ANTHROPIC_AUTH_TOKEN="{api_key}"\nexport ANTHROPIC_MODEL="{model}"\nclaude',
+            "code": _file("claude-code"),
         },
         {
             "id": "cursor",
             "name": "Cursor IDE",
             "lang": "text",
             "desc": "Settings → Models → Override OpenAI Base URL",
-            "code": f"OpenAI Base URL: {v1}\nOpenAI API Key:  {api_key}\nCustom Models:   {model}, auto/smart, auto/uncensored, claude-opus-5-6",
+            "code": f"OpenAI Base URL: {v1}\nOpenAI API Key:  {api_key}\nCustom Models:   {model}, auto/smart, auto/uncensored",
         },
         {
             "id": "cline",
@@ -833,20 +850,8 @@ def generate_ide_configs(base_url: str = "http://127.0.0.1:20128", api_key: str 
             "desc": "API Provider: OpenAI Compatible",
             "code": json.dumps({"apiProvider": "openai", "openAiBaseUrl": v1, "openAiApiKey": api_key, "openAiModelId": model}, indent=2),
         },
-        {
-            "id": "opencode",
-            "name": "OpenCode CLI",
-            "lang": "json",
-            "desc": "~/.config/opencode/opencode.json",
-            "code": json.dumps({"provider": {"iishkorouter": {"npm": "@ai-sdk/openai-compatible", "options": {"baseURL": v1, "apiKey": api_key}, "models": {model: {"name": f"iishkoRouter ({model})"}}}}, "model": f"iishkorouter/{model}"}, indent=2),
-        },
-        {
-            "id": "codex",
-            "name": "OpenAI Codex CLI",
-            "lang": "bash",
-            "desc": "OpenAI /v1 & /v1/responses",
-            "code": f'export OPENAI_BASE_URL="{v1}"\nexport OPENAI_API_KEY="{api_key}"\ncodex --model "{model}"',
-        },
+        {"id": "opencode", "name": "OpenCode CLI", "lang": "json", "desc": "~/.config/opencode/opencode.json", "code": _file("opencode")},
+        {"id": "codex", "name": "OpenAI Codex CLI", "lang": "toml", "desc": "~/.codex/config.toml (Codex не читает OPENAI_BASE_URL)", "code": _file("codex")},
         {
             "id": "aider",
             "name": "Aider CLI",
@@ -854,26 +859,14 @@ def generate_ide_configs(base_url: str = "http://127.0.0.1:20128", api_key: str 
             "desc": "Подключение к локальному шлюзу за 1 команду",
             "code": f'export OPENAI_API_BASE="{v1}"\nexport OPENAI_API_KEY="{api_key}"\naider --model openai/{model}',
         },
-        {
-            "id": "continue",
-            "name": "Continue.dev",
-            "lang": "yaml",
-            "desc": "~/.continue/config.yaml",
-            "code": f"models:\n  - name: iishkoRouter ({model})\n    provider: openai\n    apiBase: {v1}\n    apiKey: {api_key}\n    model: {model}",
-        },
-        {
-            "id": "zed",
-            "name": "Zed Editor",
-            "lang": "json",
-            "desc": "~/.config/zed/settings.json",
-            "code": json.dumps({"language_models": {"openai": {"api_url": v1, "available_models": [{"name": model, "display_name": f"iishkoRouter {model}", "max_tokens": 128000}]}}}, indent=2),
-        },
+        {"id": "continue", "name": "Continue.dev", "lang": "yaml", "desc": "~/.continue/config.yaml", "code": _file("continue")},
+        {"id": "zed", "name": "Zed Editor", "lang": "json", "desc": "~/.config/zed/settings.json", "code": _file("zed")},
         {
             "id": "openwebui",
             "name": "Open WebUI (Docker)",
             "lang": "bash",
-            "desc": "Подключение всех 312 шлюзов к Open WebUI",
-            "code": f"docker run -d -p 3000:8080 \\\n  -e OPENAI_API_BASE_URL={v1} \\\n  -e OPENAI_API_KEY={api_key} \\\n  ghcr.io/open-webui/open-webui:main",
+            "desc": "Linux: общая сеть с хостом, UI на :8080. Mac/Windows: вместо 127.0.0.1 укажи host.docker.internal",
+            "code": f"docker run -d --network=host \\\n  -e OPENAI_API_BASE_URL={v1} \\\n  -e OPENAI_API_KEY={api_key} \\\n  ghcr.io/open-webui/open-webui:main",
         },
         {
             "id": "n8n",
@@ -887,14 +880,14 @@ def generate_ide_configs(base_url: str = "http://127.0.0.1:20128", api_key: str 
             "name": "Python OpenAI SDK",
             "lang": "python",
             "desc": "Drop-in замена OpenAI / Anthropic SDK",
-            "code": f'from openai import OpenAI\n\nclient = OpenAI(base_url="{v1}", api_key="{api_key}")\nresp = client.chat.completions.create(\n    model="{model}",\n    messages=[{{"role": "user", "content": "Hello from iishkoRouter v3.4!"}}],\n)\nprint(resp.choices[0].message.content)',
+            "code": f'from openai import OpenAI\n\nclient = OpenAI(base_url="{v1}", api_key="{api_key}")\nresp = client.chat.completions.create(\n    model="{model}",\n    messages=[{{"role": "user", "content": "Hello from iishkoRouter!"}}],\n)\nprint(resp.choices[0].message.content)',
         },
         {
             "id": "mcp",
             "name": "MCP Server (.mcp.json)",
             "lang": "json",
             "desc": "Подключить встроенный MCP-шлюз в Claude Code / Cursor",
-            "code": json.dumps({"mcpServers": {"iishkorouter": {"url": f"{b}/mcp"}, "iishko-abuz-catalog": {"command": "python3", "args": ["mcp_server/iishko_mcp.py"]}}}, indent=2),
+            "code": json.dumps(mcp, indent=2),
         },
     ]
 
@@ -1189,36 +1182,28 @@ def _percentile(sorted_vals: list[int], pct: float) -> int:
     return int(sorted_vals[idx])
 
 
-def compute_telemetry_summary(logs: list[dict[str, Any]], cache_stats: dict[str, Any] | None = None) -> dict[str, Any]:
-    lats = sorted(int(r.get("latency_ms") or 0) for r in logs if int(r.get("latency_ms") or 0) > 0)
-    total = len(logs)
+def compute_telemetry_summary(calls: list[dict[str, Any]]) -> dict[str, Any]:
+    """`calls` are rows of the `telemetry` table, where every attempt is written, the failed ones too."""
+    lats = sorted(int(r["latency_ms"] or 0) for r in calls if r["ok"] and r["latency_ms"])
+    total = len(calls)
+    errors = sum(1 for r in calls if not r["ok"])
     by_prov: dict[str, dict[str, Any]] = {}
-    errors = 0
     console: list[dict[str, Any]] = []
-
-    for r in logs:
-        prov = str(r.get("provider_id") or "unknown")
-        model = str(r.get("model") or "")
-        lat = int(r.get("latency_ms") or 0)
-        resp_txt = str(r.get("response_preview") or "")
-        is_err = resp_txt.lower().startswith("error:") or "http 429" in resp_txt.lower() or "http 5" in resp_txt.lower()
-        if is_err:
-            errors += 1
-        bucket = by_prov.setdefault(prov, {"provider": prov, "calls": 0, "errors": 0, "lats": []})
+    for r in calls:
+        prov, lat = str(r["provider_id"] or "unknown"), int(r["latency_ms"] or 0)
+        bucket = by_prov.setdefault(prov, {"calls": 0, "errors": 0, "lats": []})
         bucket["calls"] += 1
-        if is_err:
+        if not r["ok"]:
             bucket["errors"] += 1
-        if lat > 0:
+        elif lat:
             bucket["lats"].append(lat)
         console.append({
-            "id": r.get("id"),
-            "ts": r.get("ts"),
-            "level": "ERR" if is_err else "OK",
+            "ts": r["ts"],
+            "level": "OK" if r["ok"] else "ERR",
             "provider": prov,
-            "model": model,
+            "model": r["model"] or "",
             "latency_ms": lat,
-            "prompt": str(r.get("prompt_preview") or "")[:110],
-            "response": resp_txt[:110],
+            "note": (r["decision"] or "")[:160] if r["ok"] else f"HTTP {r['status_code']} {r['decision'] or ''}"[:160],
         })
 
     prov_rows = []
@@ -1238,11 +1223,10 @@ def compute_telemetry_summary(logs: list[dict[str, Any]], cache_stats: dict[str,
         "ok": True,
         "total_calls": total,
         "error_calls": errors,
-        "success_rate": round(100.0 * (total - errors) / max(1, total), 1) if total else 100.0,
+        "success_rate": round(100.0 * (total - errors) / total, 1) if total else None,
         "p50_ms": _percentile(lats, 50),
         "p95_ms": _percentile(lats, 95),
         "p99_ms": _percentile(lats, 99),
-        "cache": cache_stats or {},
         "providers": prov_rows[:12],
         "console": console[:40],
     }

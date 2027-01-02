@@ -23,10 +23,13 @@ from typing import Any
 
 import httpx
 
+from features import parse_quick_add_input
 try:
     from security import validate_external_url  # type: ignore
+    from version import USER_AGENT
 except ImportError:
     from iishkorouter.security import validate_external_url  # type: ignore
+    from iishkorouter.version import USER_AGENT
 
 
 # ---------------------------------------------------------------------------
@@ -114,45 +117,27 @@ def analyze_tokens_and_cost(text: str, expected_output_tokens: int = 800, calls_
 # 2. Bulk API Key & Quota Checker (Concurrent Multi-Provider Verifier)
 # ---------------------------------------------------------------------------
 
-KEY_PATTERNS: list[tuple[str, str, str, str]] = [
-    (r"^sk-or-v1-", "openrouter", "OpenRouter", "https://openrouter.ai/api/v1"),
-    (r"^gsk_", "groq", "Groq Cloud", "https://api.groq.com/openai/v1"),
-    (r"^nvapi-", "nvidia-nim", "NVIDIA NIM", "https://integrate.api.nvidia.com/v1"),
-    (r"^AIza[0-9A-Za-z_-]{20,}", "google-ai-studio", "Google AI Studio", "https://generativelanguage.googleapis.com/v1beta/openai"),
-    (r"^sk-ant-", "anthropic", "Anthropic", "https://api.anthropic.com/v1"),
-    (r"^xai-", "xai", "xAI Grok", "https://api.x.ai/v1"),
-    (r"^csk-", "cerebras", "Cerebras", "https://api.cerebras.ai/v1"),
-    (r"^tgp_v1_", "together", "Together AI", "https://api.together.xyz/v1"),
-    (r"^fw_", "fireworks", "Fireworks AI", "https://api.fireworks.ai/inference/v1"),
-    (r"^sk-proj-|^sk-[A-Za-z0-9]{20,}", "openai", "OpenAI / Compatible", "https://api.openai.com/v1"),
-]
-
-
-def _parse_key_line(line: str) -> dict[str, str] | None:
-    s = line.strip()
-    if not s or s.startswith("#"):
-        return None
-    if "|" in s:
-        parts = [p.strip() for p in s.split("|")]
-        if len(parts) >= 2 and parts[0].startswith("http"):
-            base = parts[0].rstrip("/")
-            host = re.sub(r"^https?://", "", base).split("/")[0]
-            return {"provider_id": re.sub(r"[^a-z0-9]+", "-", host.lower()).strip("-"), "provider": host, "base_url": base, "key": parts[1]}
-    # Strip VAR=value prefix
-    if "=" in s and not s.startswith("http"):
-        s = s.split("=", 1)[1].strip().strip("'\"")
-    for pat, pid, pname, burl in KEY_PATTERNS:
-        if re.match(pat, s):
-            return {"provider_id": pid, "provider": pname, "base_url": burl, "key": s}
-    return {"provider_id": "custom", "provider": "Unknown Key", "base_url": "", "key": s}
+def _parse_key_lines(raw_text: str, providers: dict[str, dict[str, Any]]) -> list[dict[str, str]]:
+    """The quick-add parser, so a key is recognised here exactly when it can be added there."""
+    rows = []
+    for item in parse_quick_add_input(raw_text, providers):
+        if item["kind"] == "key":
+            p = providers[item["provider_id"]]
+            rows.append({"provider_id": item["provider_id"], "provider": p.get("name", item["provider_id"]), "base_url": p.get("api_base") or "", "key": item["key"]})
+        elif item["kind"] == "custom":
+            rows.append({"provider_id": item["provider_id"], "provider": item["name"], "base_url": item["api_base"].rstrip("/"), "key": item["key"]})
+        else:
+            rows.append({"provider_id": "unknown", "provider": "Не распознан", "base_url": "", "key": "", "error": item["error"]})
+    return rows
 
 
 async def _check_one_key(client: httpx.AsyncClient, item: dict[str, str]) -> dict[str, Any]:
     key = item["key"]
     masked = (key[:7] + "…" + key[-4:]) if len(key) > 14 else (key[:4] + "…")
     base = item["base_url"]
-    if not base:
-        return {**item, "key_masked": masked, "alive": False, "status": 0, "models_count": 0, "quota": "Unknown prefix — use URL | key format", "latency_ms": 0}
+    if not base or "{" in base:
+        quota = item.get("error") or "У провайдера не задан адрес API"
+        return {"provider_id": item["provider_id"], "provider": item["provider"], "base_url": base, "key_masked": masked if key else "", "alive": False, "status": 0, "models_count": 0, "quota": quota, "latency_ms": 0}
 
     ok_url, reason = validate_external_url(base, allow_local=False)
     if not ok_url:
@@ -170,7 +155,7 @@ async def _check_one_key(client: httpx.AsyncClient, item: dict[str, str]) -> dic
 
     t0 = time.perf_counter()
     try:
-        headers: dict[str, str] = {"User-Agent": "iishkoRouter-KeyCheck/4.1"}
+        headers: dict[str, str] = {"User-Agent": USER_AGENT}
         if item["provider_id"] == "anthropic":
             headers["x-api-key"] = key
             headers["anthropic-version"] = "2023-06-01"
@@ -237,8 +222,8 @@ async def _check_one_key(client: httpx.AsyncClient, item: dict[str, str]) -> dic
         }
 
 
-async def run_bulk_key_check(raw_text: str) -> dict[str, Any]:
-    parsed = [x for ln in raw_text.splitlines() if (x := _parse_key_line(ln)) is not None][:30]
+async def run_bulk_key_check(raw_text: str, providers: dict[str, dict[str, Any]] | None = None) -> dict[str, Any]:
+    parsed = _parse_key_lines(raw_text, providers or {})[:30]
     if not parsed:
         return {"ok": False, "error": "Paste at least one API key or `https://base/v1 | key` line", "results": []}
     async with httpx.AsyncClient(timeout=10.0, follow_redirects=False) as client:

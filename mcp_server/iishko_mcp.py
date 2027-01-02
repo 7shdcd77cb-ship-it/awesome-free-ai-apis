@@ -18,7 +18,6 @@ from __future__ import annotations
 import argparse
 import json
 import re
-import ssl
 import sys
 import time
 import urllib.error
@@ -70,11 +69,12 @@ def _compact_provider(p: dict[str, Any]) -> dict[str, Any]:
         "department": p.get("department", ""),
         "subcat": p.get("subcat", ""),
         "abuz_score": int(p.get("abuz_score") or 0),
-        "abuz_grade": p.get("abuz_grade", "B"),
-        "audit_status": p.get("audit_status", "verified_200"),
+        "abuz_grade": p.get("abuz_grade") or "",
+        "audit_status": p.get("audit_status") or "not_checked",
         "keyless": p.get("signup") == "no_account",
-        "no_card": bool(p.get("no_card", True)),
+        "no_card": not p.get("card_required"),
         "free_offer": p.get("free_offer", ""),
+        "caveat": p.get("caveat", ""),
         "quota_summary": p.get("quota_summary", ""),
         "url": p.get("url", ""),
         "api_base": p.get("api_base", ""),
@@ -105,7 +105,7 @@ def tool_find_abuz(args: dict[str, Any]) -> dict[str, Any]:
             continue
         if keyless_only and p.get("signup") != "no_account":
             continue
-        if no_card_only and not p.get("no_card", True):
+        if no_card_only and p.get("card_required"):
             continue
         if dept and dept not in (p.get("department", "").lower() + " " + p.get("subcat", "").lower()):
             continue
@@ -252,7 +252,7 @@ def tool_recommend_stack(args: dict[str, Any]) -> dict[str, Any]:
                 continue
             if keyless_only and p.get("signup") != "no_account":
                 continue
-            if no_card_only and not p.get("no_card", True):
+            if no_card_only and p.get("card_required"):
                 continue
 
             score = int(p.get("abuz_score") or 0)
@@ -309,10 +309,6 @@ def tool_live_validate_api(args: dict[str, Any]) -> dict[str, Any]:
     if not raw_url.startswith(("http://", "https://")):
         raw_url = "https://" + raw_url
 
-    ctx = ssl.create_default_context()
-    ctx.check_hostname = False
-    ctx.verify_mode = ssl.CERT_NONE
-
     def _probe(u: str, timeout: float = 9.0) -> tuple[int, str, str, int]:
         req = urllib.request.Request(
             u,
@@ -323,7 +319,7 @@ def tool_live_validate_api(args: dict[str, Any]) -> dict[str, Any]:
         )
         t0 = time.perf_counter()
         try:
-            with urllib.request.urlopen(req, timeout=timeout, context=ctx) as r:
+            with urllib.request.urlopen(req, timeout=timeout) as r:
                 body = r.read(65536).decode("utf-8", errors="ignore")
                 return r.status, body, r.headers.get("content-type", ""), int((time.perf_counter() - t0) * 1000)
         except urllib.error.HTTPError as e:
@@ -408,6 +404,7 @@ def tool_live_validate_api(args: dict[str, Any]) -> dict[str, Any]:
         "url": raw_url,
         "http_status": st,
         "audit_status": status,
+        "error": "" if st else body,
         "latency_ms": lat,
         "content_type": ctype,
         "waf_403": waf_403,

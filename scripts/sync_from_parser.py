@@ -39,7 +39,7 @@ def clean_provider_name(raw_name: str, url: str, host: str) -> str:
     if host == "github.com":
         m = re.search(r"github\.com/([A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+)", url, re.I)
         if m:
-            repo = m.group(1).split("/", 1)[1].rstrip(".git")
+            repo = m.group(1).split("/", 1)[1].removesuffix(".git")
             return repo[:50]
     s = re.sub(r"[\U00010000-\U0010ffff]+", "", (raw_name or "")).strip()
     # If raw title looks like a TG post sentence or pricing line, derive clean brand from host
@@ -72,19 +72,23 @@ def apex_of(h: str) -> str:
 
 def classify(item: dict[str, Any]) -> tuple[str, str]:
     blob = f"{item.get('title','')} {item.get('name','')} {item.get('free_offer','')} {item.get('summary','')} {item.get('url','')}".lower()
-    if "github.com/" in blob and any(k in blob for k in ("open-source", "oss", "self-host", "proxy", "router", "scraper", "mcp")):
+
+    def about(words: str) -> bool:  # whole words: "ide" must not match "video", nor "cli" match "client"
+        return bool(re.search(rf"\b(?:{words})s?\b", blob))
+
+    if "github.com/" in blob and about(r"open-source|oss|self-host(?:ed)?|proxy|router|scraper|mcp"):
         return "09-local-and-selfhosted-oss", "oss-gateways-and-tools"
-    if any(k in blob for k in ("scrape", "crawl", "serp", "search", "ocr", "pdf", "parser", "proxy", "whois")):
+    if about(r"scrap(?:e|er|ing)|crawl(?:er|ing)?|serp|web search|ocr|pdf|parser|proxy|proxies|whois"):
         return "02-parsing-scraping-search", "scrapers-and-headless"
-    if any(k in blob for k in ("sandbox", "microvm", "vm", "vps", "gpu", "container", "hosting")):
+    if about(r"sandbox(?:es)?|microvm|vm|vps|gpu|container|hosting"):
         return "05-compute-vps-sandboxes", "agent-sandboxes-microvms"
-    if any(k in blob for k in ("ide", "cli", "coding", "coworker", "agent", "code review", "copilot")):
+    if about(r"ide|cli|coding|coworker|agent|code review|copilot"):
         return "03-coding-agents-ide", "app-builders-and-review"
-    if any(k in blob for k in ("tts", "stt", "voice", "audio", "image", "flux", "video", "avatar", "3d")):
+    if about(r"tts|stt|text to speech|voice|audio|image|flux|video|avatar|3d"):
         return "04-multimodal-media", "image-and-vision"
-    if any(k in blob for k in ("grant", "startup", "student", "fellowship", "$1,000", "$10,000", "$20,000")):
+    if about(r"grant|startup|student|fellowship") or any(k in blob for k in ("$1,000", "$10,000", "$20,000")):
         return "06-cloud-credits-and-grants", "startup-oss-research-grants"
-    if any(k in blob for k in ("database", "postgres", "redis", "vector", "email", "auth", "mcp", "observability")):
+    if about(r"database|postgres|redis|vector (?:db|database|store|search)|email|auth|mcp|observability"):
         return "07-backend-data-infra", "monitoring-mcp-and-utils"
     return "01-llm-inference", "renewable-and-gateways"
 
@@ -92,7 +96,7 @@ def classify(item: dict[str, Any]) -> tuple[str, str]:
 async def probe_candidates(cands: list[dict[str, Any]]) -> list[dict[str, Any]]:
     sem = asyncio.Semaphore(20)
     headers = {"User-Agent": truth_audit.UA, "Accept": "text/html,application/xhtml+xml,application/json;q=0.9,*/*;q=0.8"}
-    async with httpx.AsyncClient(timeout=10.0, headers=headers, verify=False) as client:
+    async with httpx.AsyncClient(timeout=10.0, headers=headers, verify=True) as client:
         res = await asyncio.gather(*(truth_audit.audit_one(client, sem, c, probe_api=True) for c in cands))
     out = []
     for c, r in zip(cands, res):
@@ -130,7 +134,7 @@ def main() -> int:
         if host_of(p["url"]) == "github.com":
             m = re.search(r"github\.com/([A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+)", p["url"], re.I)
             if m:
-                seen_gh.add(m.group(1).lower().rstrip(".git"))
+                seen_gh.add(m.group(1).lower().removesuffix(".git"))
     used_ids = {p["id"] for p in providers}
 
     today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
@@ -148,7 +152,7 @@ def main() -> int:
             m = re.search(r"github\.com/([A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+)", url, re.I)
             if not m:
                 continue
-            rslug = m.group(1).lower().rstrip(".git")
+            rslug = m.group(1).lower().removesuffix(".git")
             if rslug in seen_gh:
                 continue
             seen_gh.add(rslug)

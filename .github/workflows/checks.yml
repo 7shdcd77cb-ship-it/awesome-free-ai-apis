@@ -12,6 +12,9 @@ on:
 permissions:
   contents: write
 
+env:
+  PRIVATE_PATTERNS: ${{ secrets.PRIVATE_PATTERNS }}
+
 jobs:
   validate:
     runs-on: ubuntu-latest
@@ -61,6 +64,7 @@ jobs:
           if ! git diff --quiet; then
             git add -A
             git commit -m "chore(auto-audit): daily truth audit v2, Abuz Scores & Top 2.0 ($(date -u +%Y-%m-%d))"
+            git pull --rebase origin main
             git push origin HEAD:main
           else
             echo "Catalog 100% healthy — no changes to commit."

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Instant zero-dependency CLI search across 3,992+ APIs + Deep Model & Quota Search + Gateway Config Exporter.
+"""Instant zero-dependency CLI search across the whole catalog + Deep Model & Quota Search + Gateway Config Exporter.
 
 Examples:
     python3 scripts/find.py flux

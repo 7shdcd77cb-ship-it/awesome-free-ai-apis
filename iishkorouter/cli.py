@@ -20,6 +20,7 @@ from __future__ import annotations
 
 import argparse
 import asyncio
+import difflib
 import json
 import sys
 import time
@@ -48,16 +49,28 @@ def _load_presets() -> dict[str, Any]:
 
 
 def _load_user_cfg() -> dict[str, Any]:
-    if PROVIDERS_PATH.exists():
-        try:
-            return json.loads(PROVIDERS_PATH.read_text(encoding="utf-8"))
-        except Exception:
-            pass
-    return {"providers": {}, "combos": {}}
+    if not PROVIDERS_PATH.exists():
+        return {"providers": {}, "combos": {}}
+    try:
+        cfg = json.loads(PROVIDERS_PATH.read_text(encoding="utf-8"))
+    except ValueError as exc:
+        # Starting over would overwrite the file and lose every key in it
+        raise SystemExit(f"Error: {PROVIDERS_PATH} is not valid JSON ({exc}). Fix it first, nothing was changed.") from exc
+    if not isinstance(cfg, dict):
+        raise SystemExit(f"Error: {PROVIDERS_PATH} must hold a JSON object. Nothing was changed.")
+    return cfg
 
 
 def _save_user_cfg(cfg: dict[str, Any]) -> None:
-    PROVIDERS_PATH.write_text(json.dumps(cfg, ensure_ascii=False, indent=2), encoding="utf-8")
+    from config_patch import write_atomic
+
+    write_atomic(PROVIDERS_PATH, (json.dumps(cfg, ensure_ascii=False, indent=2) + "\n").encode("utf-8"))  # keys inside: a new file is 0600
+
+
+def _builtin_providers() -> dict[str, dict[str, Any]]:
+    from features import DIRECT_VENDORS, UNCENSORED_HOSTED
+
+    return {p["id"]: p for p in (*DIRECT_VENDORS, *UNCENSORED_HOSTED, *_load_presets().get("providers", []))}
 
 
 def cmd_start(args: argparse.Namespace) -> int:
@@ -92,17 +105,15 @@ def cmd_start(args: argparse.Namespace) -> int:
         except Exception:
             pass
 
-    import uvicorn
-    from server import app
+    from server import serve
 
-    uvicorn.run(app, host=host, port=port, log_level="info")
+    serve(host, port)
     return 0
 
 
 def cmd_keys(args: argparse.Namespace) -> int:
     cfg = _load_user_cfg()
     provs_cfg = cfg.setdefault("providers", {})
-    presets_by_id = {p["id"]: p for p in _load_presets().get("providers", [])}
 
     if args.action == "list":
         configured = [(pid, p) for pid, p in provs_cfg.items() if p.get("api_keys")]
@@ -120,39 +131,39 @@ def cmd_keys(args: argparse.Namespace) -> int:
         print("Error: specify provider id (e.g. silvr-ai, grexlabs, aihubmix, openrouter, groq)")
         return 1
 
+    from features import resolve_provider_id
+
     pid = args.provider.strip().lower()
+    builtin = _builtin_providers()
+    known = resolve_provider_id(pid, builtin)
     if args.action == "add":
         if not args.key:
             print("Error: specify API key: iishkorouter keys add <provider> <api_key>")
             return 1
-        meta = presets_by_id.get(pid, {})
-        entry = provs_cfg.setdefault(
-            pid,
-            {
-                "name": meta.get("name", pid),
-                "api_base": meta.get("api_base", ""),
-                "anthropic_base": meta.get("anthropic_base", ""),
-                "api_keys": [],
-                "enabled": True,
-            },
-        )
+        if not known and not (provs_cfg.get(pid) or {}).get("api_base"):
+            near = difflib.get_close_matches(pid, builtin, n=3, cutoff=0.5)
+            print(f"Error: no provider '{pid}'." + (f" Did you mean: {', '.join(near)}?" if near else ""))
+            print(f"For your own gateway add it in the dashboard, or put \"{pid}\": {{\"api_base\": \"https://.../v1\"}} under \"providers\" in {PROVIDERS_PATH}")
+            return 1
+        pid = known or pid
+        entry = provs_cfg.setdefault(pid, {"name": builtin.get(pid, {}).get("name", pid), "api_keys": [], "enabled": True})
         keys = entry.setdefault("api_keys", [])
         if args.key not in keys:
             keys.append(args.key)
         entry["enabled"] = True
         _save_user_cfg(cfg)
         print(f"Added key to '{pid}' ({len(keys)} key(s) in round-robin pool) -> {PROVIDERS_PATH}")
-        if pid not in presets_by_id:
-            print(f"Note: '{pid}' is a custom provider id — set api_base in {PROVIDERS_PATH} if not a built-in preset.")
+        print("Restart the router to pick it up.")
         return 0
 
     if args.action == "remove":
+        pid = pid if pid in provs_cfg else known
         if pid in provs_cfg:
             provs_cfg.pop(pid, None)
             _save_user_cfg(cfg)
             print(f"Removed key pool for '{pid}' from {PROVIDERS_PATH}")
         else:
-            print(f"No custom keys stored for '{pid}'.")
+            print(f"No custom keys stored for '{args.provider}'.")
         return 0
 
     return 0
@@ -206,7 +217,7 @@ def cmd_test(args: argparse.Namespace) -> int:
             data = json.loads(r.read().decode("utf-8"))
         meta = data.get("_iishko") or {}
         content = ((data.get("choices") or [{}])[0].get("message") or {}).get("content", "")
-        print(f"OK ({dt} ms) | Cache: {cache} | Provider: {meta.get('provider', '?')} | Model: {data.get('model', args.model)} | Cost: $0.00")
+        print(f"OK ({dt} ms) | Cache: {cache} | Provider: {meta.get('provider', '?')} | Model: {data.get('model', args.model)}")
         print(f"Reply: {content.strip()}")
         return 0
     except Exception as exc:
@@ -225,6 +236,12 @@ TOOL_ALIASES = {
 }
 
 
+KEYLESS_NOTE = (
+    "Without your own keys the auto/* combos are answered by keyless gateways (Kilo, Vireonix, FLM Stonechat):\n"
+    "they choose the model themselves, and your code goes to them. Add a key: iishkorouter keys add <provider> <key>"
+)
+
+
 def cmd_setup(args: argparse.Namespace) -> int:
     from features import CLIToolManager
 
@@ -237,20 +254,22 @@ def cmd_setup(args: argparse.Namespace) -> int:
         for t in tools:
             flag = "CONFIGURED" if t["configured"] else ("DETECTED" if t["installed"] else "available")
             print(f"  - {t['id']:16s} [{flag:10s}] {t['name']} -> {t['path']}")
-        print("\nRun `iishkorouter setup --all` to configure all detected tools with .iishko.bak backups.")
+        print("\nRun `iishkorouter setup --all` to configure all detected tools (undo: `iishkorouter restore --all`).")
+        print("`shell-rc` is never part of --all: it redirects every OpenAI/Anthropic SDK started from your shell.")
         return 0
 
     if args.all:
         mode = "all" if args.force_all else "detected"
         res = mgr.apply_all(combo=model, mode=mode)
-        print(f"[OK] Auto-configured {res['applied_count']} target(s) (mode={mode}, combo={model}, backups=.iishko.bak):")
+        print(f"[OK] Auto-configured {res['applied_count']} target(s) (mode={mode}, combo={model}, undo: `iishkorouter restore --all`):")
         for item in res["applied"]:
-            print(f"  + {item.get('name') or item.get('tool_id')}: {item.get('path')}")
-        if res.get("errors"):
-            print("Errors:")
-            for err in res["errors"]:
-                print(f"  ! {err}")
-        return 0
+            print(f"  + {item['name']}: {item['path']}")
+            if item.get("note"):
+                print(f"      {item['note']}")
+        for err in res["errors"]:
+            print(f"  ! {err['error']}")
+        print(KEYLESS_NOTE)
+        return 1 if res["errors"] else 0
 
     if not args.tool:
         print("Specify a tool id (e.g. `claude-code`, `cursor-mcp`, `opencode`, `codex`) or pass `--all` / `--list`.")
@@ -260,13 +279,22 @@ def cmd_setup(args: argparse.Namespace) -> int:
     if args.write:
         res = mgr.apply(tid, combo=model)
         if res.get("ok"):
-            print(f"[OK] Configured {res.get('name', tid)} -> {res.get('path')} (backup: .iishko.bak)")
+            print(f"[OK] Configured {res['name']} -> {res['path']} (undo: `iishkorouter restore {tid}`)")
+            if res.get("note"):
+                print(res["note"])
+            print(KEYLESS_NOTE)
             return 0
-        print(f"[ERR] {res.get('error', 'Failed to apply')}")
+        print(f"[ERR] {res['error']}")
+        if res.get("snippet"):
+            print(f"\n{res['snippet']}")
         return 1
 
-    snip = mgr.snippet_for(tid, combo=model)
-    print(f"# Preview for {tid} (pass --write to apply safely with .iishko.bak backup):\n")
+    try:
+        snip = mgr.snippet_for(tid, combo=model)
+    except KeyError:
+        print(f"[ERR] Unknown tool '{tid}'. Run `iishkorouter setup --list`.")
+        return 1
+    print(f"# Preview for {tid} (pass --write to merge it into your config, undo with `iishkorouter restore {tid}`):\n")
     print(snip)
     return 0
 
@@ -277,15 +305,24 @@ def cmd_restore(args: argparse.Namespace) -> int:
     mgr = CLIToolManager(port=args.port)
     if args.all:
         res = mgr.restore_all()
-        print(f"[OK] Restored {res['restored_count']} config(s) from .iishko.bak backups.")
-        return 0
+        print(f"[OK] Removed iishkoRouter from {res['restored_count']} config(s). Your own later edits were kept.")
+        for err in res["errors"]:
+            print(f"  ! {err['error']}")
+        return 1 if res["errors"] else 0
     if not args.tool:
         print("Specify a tool id or pass `--all`.")
         return 1
     tid = TOOL_ALIASES.get(args.tool.lower(), args.tool.lower())
     res = mgr.restore(tid)
-    print(f"[{'OK' if res.get('ok') else 'ERR'}] {res}")
-    return 0 if res.get("ok") else 1
+    if not res["ok"]:
+        print(f"[ERR] {res['error']}")
+        return 1
+    print(f"[OK] {tid}: " + (f"restored {res['restored']}" if res.get("restored") else f"removed {res['removed']} (it did not exist before)"))
+    if res.get("kept"):
+        print(f"  Changed by you since, left as is: {', '.join(res['kept'])}")
+    if res.get("edited_copy"):
+        print(f"  Your edited version was saved to {res['edited_copy']}")
+    return 0
 
 
 def cmd_verify(args: argparse.Namespace) -> int:
@@ -514,11 +551,18 @@ def cmd_sync(args: argparse.Namespace) -> int:
     base = f"http://127.0.0.1:{args.port}"
     target = Path(args.file)
     if args.action == "export":
-        qs = "?include_secrets=true" if args.secrets else ""
+        req = urllib.request.Request(f"{base}/api/sync/export")
+        if args.secrets:  # the router gives keys only to somebody who can read its token file
+            from engine import DB_PATH
+            from security import AdminAuth
+
+            req = urllib.request.Request(f"{base}/api/sync/export?include_secrets=true", headers={"X-Iishko-Admin-Token": AdminAuth(DB_PATH.parent).token})
         try:
-            with urllib.request.urlopen(f"{base}/api/sync/export{qs}", timeout=10) as r:
-                raw = r.read().decode("utf-8")
-            target.write_text(raw, encoding="utf-8")
+            with urllib.request.urlopen(req, timeout=10) as r:
+                raw = r.read()
+            from config_patch import write_atomic
+
+            write_atomic(target, raw)  # a new file is 0600: there may be keys inside
             print(f"[OK] Exported sync bundle -> {target} (include_secrets={bool(args.secrets)})")
             return 0
         except Exception as exc:

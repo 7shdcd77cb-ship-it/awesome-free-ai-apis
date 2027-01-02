@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Deterministic unit & integration test suite for iishkoRouter v3.8.
+"""Deterministic unit & integration test suite for iishkoRouter.
 
 Runs 100% offline with isolated temp SQLite DB and temp HOME directory so
 neither user configs nor external APIs are touched.
@@ -9,24 +9,34 @@ Run:
 """
 from __future__ import annotations
 
+import argparse
 import asyncio
+import contextlib
+import importlib.util
+import io
+import itertools
 import json
+import re
 import sys
 import tempfile
+import time
 import unittest
 from pathlib import Path
 from typing import Any, AsyncIterator
-from unittest.mock import patch
+from unittest.mock import AsyncMock, patch
 
 ROUTER_DIR = Path(__file__).resolve().parent
 if str(ROUTER_DIR) not in sys.path:
     sys.path.insert(0, str(ROUTER_DIR))
 
-from features import CLIToolManager
-from token_compactor import compact_text, scrub_secrets
+import config_patch
+from features import VENDOR_IDS, CLIToolManager
+from security import db_conn
+from token_compactor import ContextRecallStore, compact_anthropic_payload, compact_text, scrub_secrets
 from translator import (
     anthropic_to_openai_request,
     chat_to_responses_response,
+    gemini_to_openai_request,
     openai_sse_to_anthropic_sse,
     openai_sse_to_gemini_sse,
     openai_sse_to_responses_sse,
@@ -35,9 +45,12 @@ from translator import (
 )
 from v34_tools import evaluate_guardrails, translate_protocol_payload
 from v36_tools import compute_cosine_ranking, extract_and_validate_json
+from version import VERSION
 
 try:
+    import httpx
     from fastapi.testclient import TestClient
+    import engine as router_engine
     import server as router_server
     from engine import IishkoRouterEngine, VERIFIED_KEYLESS_PRIORITY
 
@@ -181,9 +194,10 @@ class TestSecurityAndTools(unittest.TestCase):
         self.assertTrue(res_inj["blocked"])
 
     def test_token_compactor_and_rag_and_json_repair(self) -> None:
-        noisy = "\n".join(f"line {i}: repeated build log output for testing compaction" for i in range(120))
-        comp = compact_text(noisy)
-        self.assertLess(len(comp), len(noisy))
+        noisy = "\n".join(f"2026-10-01 12:00:{i % 60:02d} INFO step {i}: repeated build log output" for i in range(120))
+        comp, saved = compact_text(noisy, max_chars=2400)
+        self.assertLess(len(comp), len(noisy) // 4)
+        self.assertGreater(saved, 0)
         self.assertNotIn("ghp_abcdef123456789012345678901234567890", scrub_secrets("token=ghp_abcdef123456789012345678901234567890"))
 
         rank = compute_cosine_ranking("circuit breaker failover", ["circuit breaker failover gateway", "banana smoothie recipe"])
@@ -196,6 +210,69 @@ class TestSecurityAndTools(unittest.TestCase):
 
         xlat = translate_protocol_payload({"model": "gpt-6.3-astra", "messages": [{"role": "user", "content": "Hi"}]}, "openai", "anthropic")
         self.assertTrue(xlat["endpoint"].endswith("/v1/messages"))
+
+
+class TestTokenSaver(unittest.TestCase):
+    """Shortening noise is fine, silently dropping lines of a file the model is editing is not."""
+
+    SOURCE = "\n".join(f"{n:5d}\tdef handler_{n}(x):  # unique line {n}" for n in range(1, 151))
+
+    @staticmethod
+    def _claude_turns(*results: str) -> dict[str, Any]:
+        msgs: list[dict[str, Any]] = [{"role": "user", "content": "fix it"}]
+        for i, text in enumerate(results):
+            msgs.append({"role": "assistant", "content": [{"type": "tool_use", "id": f"t{i}", "name": "Read", "input": {}}]})
+            msgs.append({"role": "user", "content": [{"type": "tool_result", "tool_use_id": f"t{i}", "content": text}]})
+        return {"messages": msgs}
+
+    def setUp(self) -> None:
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.store = ContextRecallStore(Path(tmp.name) / "recall.db")
+
+    def test_source_code_and_tables_are_passed_through(self) -> None:
+        table = "RATES = [\n" + "\n".join(f"    ({1000 + n}, {2000 + n}, {3000 + n})," for n in range(900)) + "\n]"
+        payload = self._claude_turns(self.SOURCE, table, self.SOURCE, self.SOURCE)
+        body, saved = compact_anthropic_payload(payload, recall_store=self.store)
+        self.assertEqual(body, payload)
+        self.assertEqual(saved, 0)
+
+    def test_old_files_in_a_long_conversation_are_cut_with_a_way_back(self) -> None:
+        payload = self._claude_turns(self.SOURCE, *["x = 1\n" * 3000] * 7)
+        body, saved = compact_anthropic_payload(payload, recall_store=self.store)
+        old = body["messages"][2]["content"][0]["content"]
+        self.assertGreater(saved, 1000)
+        self.assertLess(len(old), 1600)
+        self.assertRegex(old, r"\[\.\.\. \d+ lines, [\d,]+ characters dropped here")
+        ref = re.search(r"iishko-ref:(ref_\w+)", old).group(1)
+        self.assertEqual(self.store.recall(ref, 1, 999)["excerpt"], self.SOURCE)
+        self.assertEqual(body["messages"][-1], payload["messages"][-1])
+        self.assertEqual(compact_anthropic_payload(payload, recall_store=self.store)[0], body, "same input, same output")
+
+    def test_logs_keep_errors_and_say_what_is_missing(self) -> None:
+        lines = [f"12:{n // 60:02d}:{n % 60:02d} INFO {'abcdefgh'[n % 8]} worker finished the job" for n in range(900)]
+        lines[450] = "12:07:30 ERROR disk quota exceeded"
+        out, saved = compact_text("\n".join(lines), max_chars=3000, recall_store=self.store)
+        self.assertGreater(saved, 5000)
+        self.assertIn("ERROR disk quota exceeded", out)
+        self.assertIn(lines[0], out)
+        self.assertIn(lines[-1], out)
+        self.assertIn("dropped here", out)
+        self.assertIn("iishko-ref:", out)
+
+    def test_diff_loses_only_unchanged_context(self) -> None:
+        hunk = ["@@ -1,60 +1,60 @@", "+first change", *[f" context {n}" for n in range(400)], "-last change"]
+        diff = "\n".join(["commit 1234567", "", "    A commit message", "    of three", "    lines", "diff --git a/x.py b/x.py", *hunk])
+        out, _ = compact_text(diff, max_chars=2000)
+        for kept in ("    of three", "    lines", "+first change", "-last change", "[... 398 unchanged lines ...]"):
+            self.assertIn(kept, out)
+
+    def test_scrubber_masks_keys_but_not_names(self) -> None:
+        for name in ("src/task-management-frontend-app/index.ts", "risk-assessment-dashboard-v2", "sk-learn-pipeline-utils-v2", "sk-SK-ViktoriaNeural", "bearer authentication-middleware-config"):
+            self.assertEqual(scrub_secrets(name), name)
+        for key in ("sk-proj-Ab12Cd34Ef56Gh78Ij90", "sk-or-v1-0123456789abcdef0123456789abcdef", "ghp_abcdefghijklmnopqrst0123456789ABCD", "AIza" + "Sy0123456789abcdefghijklmnopqrstu"):
+            self.assertEqual(scrub_secrets(f"KEY={key}"), "KEY=[REDACTED_SECRET]")
+        self.assertEqual(scrub_secrets("Authorization: Bearer abcDEF0123456789abcdef"), "Authorization: Bearer [REDACTED_SECRET]")
 
 
 class TestCLIToolManagerIsolated(unittest.TestCase):
@@ -230,6 +307,173 @@ class TestCLIToolManagerIsolated(unittest.TestCase):
                     self.assertTrue(r["ok"], f"Failed applying {tid}: {r}")
 
 
+class TestConfigApplyAndRestore(unittest.TestCase):
+    """1-click setup edits files that belong to other programs, so undo has to be exact."""
+
+    USER_FILES = {
+        "claude-code": '{\n    "env": {"ANTHROPIC_MODEL": "opus", "FOO": "1"}\n}',
+        "claude-mcp": '{"projects": {"/home/u/.iishkorouter": {"history": ["curl 127.0.0.1:20128"]}}}',
+        "cursor-mcp": '{"mcpServers": {"a": {"url": "https://a"}}}',
+        "gemini-cli": '{\n  "theme": "Dracula"\n}\n',
+        "opencode": '{\n  "model": "anthropic/opus",\n  "provider": {"x": {}}\n}\n',
+        "zed": '{"language_models": {"openai": {"api_url": "https://corp/v1"}}}\n',
+        "cline": '{"note": "mine"}\n',
+        "codex": '# mine\nmodel = "gpt"\nnotify = [\n  "x",\n]\n\n[profiles.fast]\nmodel = "mini"\n',
+        "openhands": '[core]\nworkspace = "/w"\n\n[llm]\nmodel = "opus"  # main\ntemperature = 0.1\n\n[sandbox]\ntimeout = 5\n',
+        "aider": "# mine\nmodel: sonnet\nread:\n  - CONVENTIONS.md\n",
+        "goose": "GOOSE_PROVIDER: anthropic\nextensions:\n  developer:\n    enabled: true\n",
+        "continue": "name: Mine\nversion: 1.0.0\nschema: v1\nmodels:\n- name: Local\n  provider: ollama\nrules:\n  - be nice\n",
+        "universal-env": "export MINE=1\n",
+        "shell-rc": 'export PATH="$HOME/bin:$PATH"\nalias ll="ls -l"',
+    }
+
+    def setUp(self) -> None:
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.home = Path(tmp.name)
+        for p in (patch.object(Path, "home", return_value=self.home), patch.dict("os.environ", {"SHELL": "/bin/zsh"})):
+            p.start()
+            self.addCleanup(p.stop)
+        self.mgr = CLIToolManager(port=20128)
+
+    def _file(self, tool_id: str, text: str | None = None) -> Path:
+        path = Path(next(t["path"] for t in self.mgr._tool_defs() if t["id"] == tool_id))
+        path.parent.mkdir(parents=True, exist_ok=True)
+        if text is not None:
+            path.write_text(text, encoding="utf-8")
+        return path
+
+    def test_restore_gives_back_the_same_bytes_and_is_safe_to_repeat(self) -> None:
+        for tid, text in self.USER_FILES.items():
+            with self.subTest(tool=tid):
+                f = self._file(tid, text)
+                self.assertFalse(self.mgr._is_configured(tid, f))
+                for combo in ("auto/coding", "auto/smart"):  # the second apply must not pile up
+                    self.assertTrue(self.mgr.apply(tid, combo=combo)["ok"])
+                self.assertTrue(self.mgr._is_configured(tid, f))
+                self.assertNotEqual(f.read_text(encoding="utf-8"), text)
+                self.assertTrue(self.mgr.restore(tid)["ok"])
+                self.assertEqual(f.read_text(encoding="utf-8"), text)
+                self.assertFalse(self.mgr.restore(tid)["ok"])
+                self.assertEqual(f.read_text(encoding="utf-8"), text)
+
+    def test_file_we_created_is_removed_on_restore(self) -> None:
+        for tid in self.USER_FILES:
+            with self.subTest(tool=tid):
+                f = self._file(tid)
+                self.assertTrue(self.mgr.apply(tid)["ok"])
+                self.assertTrue(self.mgr.restore(tid)["ok"])
+                self.assertFalse(f.exists())
+
+    def test_edits_made_after_apply_survive_restore(self) -> None:
+        for tid, text in self.USER_FILES.items():
+            with self.subTest(tool=tid):
+                f = self._file(tid, text)
+                self.mgr.apply(tid)
+                if f.suffix == ".json":
+                    data = json.loads(f.read_text(encoding="utf-8"))
+                    data["later"] = 1
+                    f.write_text(json.dumps(data), encoding="utf-8")
+                    self.mgr.apply(tid, combo="auto/smart")
+                    self.mgr.restore(tid)
+                    self.assertEqual(json.loads(f.read_text(encoding="utf-8")), {**json.loads(text), "later": 1})
+                else:
+                    f.write_text(f.read_text(encoding="utf-8") + "\n# later\n", encoding="utf-8")
+                    self.mgr.apply(tid, combo="auto/smart")
+                    self.mgr.restore(tid)
+                    self.assertEqual(f.read_text(encoding="utf-8"), text.rstrip("\n") + "\n\n# later\n")
+
+    def test_restore_without_the_backup_file_keeps_the_config(self) -> None:
+        for tid in ("claude-code", "codex", "aider"):
+            with self.subTest(tool=tid):
+                text = self.USER_FILES[tid]
+                f = self._file(tid, text)
+                self.mgr.apply(tid)
+                config_patch.backup_path(f).unlink()
+                self.assertTrue(self.mgr.restore(tid)["ok"])
+                got = f.read_text(encoding="utf-8")
+                if f.suffix == ".json":  # same data, the original spacing was only in the backup
+                    got, text = json.loads(got), json.loads(text)
+                self.assertEqual(got, text)
+
+    def test_value_changed_by_the_user_after_apply_is_kept(self) -> None:
+        f = self._file("claude-code", '{"env": {"ANTHROPIC_BASE_URL": "https://corp"}}')
+        self.mgr.apply("claude-code")
+        data = json.loads(f.read_text(encoding="utf-8"))
+        data["env"]["ANTHROPIC_BASE_URL"] = "https://new-corp"
+        f.write_text(json.dumps(data), encoding="utf-8")
+        self.assertEqual(self.mgr.restore("claude-code")["kept"], ["env.ANTHROPIC_BASE_URL"])
+        self.assertEqual(json.loads(f.read_text(encoding="utf-8")), {"env": {"ANTHROPIC_BASE_URL": "https://new-corp"}})
+
+    def test_files_we_cannot_parse_are_not_touched(self) -> None:
+        cases = {"zed": '// Zed settings\n{"theme": "One Dark"}\n', "codex": "model = \n[oops"}
+        for tid, text in cases.items():
+            with self.subTest(tool=tid):
+                f = self._file(tid, text)
+                res = self.mgr.apply(tid)
+                self.assertFalse(res["ok"])
+                self.assertIn("iishkorouter", res["snippet"])
+                self.assertEqual([p.name for p in f.parent.iterdir()], [f.name])
+                self.assertEqual(f.read_text(encoding="utf-8"), text)
+
+    def test_symlinked_dotfile_stays_a_symlink(self) -> None:
+        real = self.home / "dotfiles"
+        real.write_text("export A=1\n", encoding="utf-8")
+        link = self._file("shell-rc")
+        link.symlink_to(real)
+        self.mgr.apply("shell-rc")
+        self.assertIn(config_patch.BEGIN, real.read_text(encoding="utf-8"))
+        self.mgr.restore("shell-rc")
+        self.assertTrue(link.is_symlink())
+        self.assertEqual(real.read_text(encoding="utf-8"), "export A=1\n")
+
+    def test_tool_that_drops_comments_when_saving(self) -> None:
+        f = self._file("goose", "GOOSE_PROVIDER: anthropic\nextensions:\n  dev:\n    enabled: true\n")
+        self.mgr.apply("goose")
+        saved_by_goose = "\n".join(ln for ln in f.read_text(encoding="utf-8").splitlines() if not ln.startswith("#"))
+        f.write_text(saved_by_goose + "\nGOOSE_MODE: auto\n", encoding="utf-8")
+        self.mgr.restore("goose")
+        self.assertEqual(
+            sorted(f.read_text(encoding="utf-8").split("\n")),
+            sorted(["", "GOOSE_PROVIDER: anthropic", "extensions:", "  dev:", "    enabled: true", "GOOSE_MODE: auto"]),
+        )
+
+    def test_restore_after_upgrade_from_4_1(self) -> None:
+        """4.1 overwrote these files with a template and left no record besides `.iishko.bak`."""
+        v1 = "http://127.0.0.1:20128/v1"
+        written_by_4_1 = {
+            "codex": f'model_provider = "iishkorouter"\nmodel = "auto/coding"\n\n[model_providers.iishkorouter]\nname = "iishkoRouter"\nbase_url = "{v1}"\nenv_key = "OPENAI_API_KEY"\n',
+            "aider": f"openai-api-base: {v1}\nopenai-api-key: iishko-local\nmodel: openai/auto/coding\n",
+            "goose": f"GOOSE_PROVIDER: openai\nOPENAI_HOST: {v1}\nGOOSE_MODEL: auto/coding\n",
+            "openhands": f'[llm]\nbase_url = "{v1}"\napi_key = "iishko-local"\nmodel = "openai/auto/coding"\n',
+        }
+        for tid, text in written_by_4_1.items():
+            for reapply in (False, True):
+                with self.subTest(tool=tid, reapply=reapply):
+                    f = self._file(tid, text)
+                    config_patch.backup_path(f).write_text(self.USER_FILES[tid], encoding="utf-8")
+                    if reapply:
+                        self.assertTrue(self.mgr.apply(tid)["ok"])
+                    self.assertTrue(self.mgr.restore(tid)["ok"])
+                    self.assertEqual(f.read_text(encoding="utf-8"), self.USER_FILES[tid])
+
+    def test_shell_rc_is_changed_only_on_request(self) -> None:
+        with patch("shutil.which", return_value="/usr/bin/tool"):
+            applied = [a["tool"] for a in self.mgr.apply_all("detected")["applied"]]
+        self.assertIn("codex", applied)
+        self.assertNotIn("shell-rc", applied)
+
+    def test_mcp_entries_match_what_each_client_reads(self) -> None:
+        url = "http://127.0.0.1:20128/mcp"
+        for tid, entry in {
+            "claude-mcp": {"type": "http", "url": url},
+            "project-mcp": {"type": "http", "url": url},
+            "gemini-cli": {"httpUrl": url},
+        }.items():
+            with self.subTest(tool=tid):
+                self.assertEqual(json.loads(self.mgr.snippet_for(tid))["mcpServers"]["iishkorouter"], entry)
+
+
 @unittest.skipUnless(HAS_FASTAPI, "FastAPI / httpx not installed")
 class TestEngineAndServerIntegration(unittest.TestCase):
     def setUp(self) -> None:
@@ -250,9 +494,7 @@ class TestEngineAndServerIntegration(unittest.TestCase):
         self.assertEqual(r.status_code, 200)
         body = r.json()
         self.assertTrue(body["ok"])
-        from version import VERSION
         self.assertEqual(body["version"], VERSION)
-        self.assertTrue(body.get("security_hardened"))
         self.assertGreater(body["providers_total"], 200)
         self.assertIn("auto/fastest", body["combos"])
 
@@ -299,7 +541,7 @@ class TestEngineAndServerIntegration(unittest.TestCase):
         self.assertNotIn("my/unit-stack", self.eng.combos)
 
     def test_streaming_responses_and_gemini_endpoints_mocked(self) -> None:
-        async def _fake_chat(payload: dict[str, Any], tenant_id: str = "local"):
+        async def _fake_chat(payload: dict[str, Any], tenant_id: str = "local", **_: Any):
             if payload.get("stream"):
                 chunks = [
                     {"choices": [{"delta": {"content": "Hello "}}]},
@@ -377,11 +619,11 @@ class TestEngineAndServerIntegration(unittest.TestCase):
 
     def test_mcp_server_lists_16_tools_and_manages_combo(self) -> None:
         init_r = self.client.post("/mcp", json={"jsonrpc": "2.0", "id": 1, "method": "initialize"}).json()
-        self.assertEqual(init_r["result"]["serverInfo"]["version"], "3.9.0")
+        self.assertEqual(init_r["result"]["serverInfo"]["version"], VERSION)
 
         list_r = self.client.post("/mcp", json={"jsonrpc": "2.0", "id": 2, "method": "tools/list"}).json()
         names = {t["name"] for t in list_r["result"]["tools"]}
-        expected_min = 16 if (ROUTER_DIR.parent / "mcp_server" / "iishko_mcp.py").exists() else 9
+        expected_min = 17 if (ROUTER_DIR.parent / "mcp_server" / "iishko_mcp.py").exists() else 9
         self.assertGreaterEqual(len(names), expected_min)
         for req_tool in ("forensic_verify_model", "verify_keyless_pool", "discover_provider_models", "manage_combo", "run_arena_compare"):
             self.assertIn(req_tool, names)
@@ -437,6 +679,596 @@ class TestEngineAndServerIntegration(unittest.TestCase):
 
         for fn_name in ("cmd_chat", "cmd_bench", "cmd_watch", "cmd_sync", "cmd_setup", "cmd_restore", "cmd_verify"):
             self.assertTrue(callable(getattr(router_cli, fn_name, None)), f"Missing CLI handler {fn_name}")
+
+
+@unittest.skipUnless(HAS_FASTAPI, "FastAPI / httpx not installed")
+class TestAllProtocolsShareOnePipeline(unittest.TestCase):
+    """`/v1/messages` used to skip settings, limits, guardrails, strategies and logs."""
+
+    def setUp(self) -> None:
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.eng = IishkoRouterEngine(db_path=Path(tmp.name) / "pipeline.db")
+        self.addCleanup(lambda: asyncio.run(self.eng.close()))
+        p = patch.object(router_server, "engine", self.eng)
+        p.start()
+        self.addCleanup(p.stop)
+        self.client = TestClient(router_server.app)
+        self.sent: list[tuple[str, dict[str, Any]]] = []
+
+    def _upstream(self, **answer: Any):
+        async def _call(pid: str, mid: str, payload: dict[str, Any]):
+            self.sent.append((pid, payload))
+            text = answer.get("content", f"answer {len(self.sent)}")
+            return 200, {"model": mid, "choices": [{"message": {"role": "assistant", "content": text, **answer}, "finish_reason": "stop"}]}, "", 5
+
+        return patch.object(self.eng, "_call_openai_upstream", side_effect=_call)
+
+    def _ask(self, text: str = "hi", model: str = "auto/keyless", **extra: Any):
+        return self.client.post("/v1/messages", json={"model": model, "max_tokens": 50, "messages": [{"role": "user", "content": text}], **extra})
+
+    def test_answer_names_the_model_that_really_answered(self) -> None:
+        with self._upstream():
+            self.assertEqual(self._ask(model="claude-opus-5-6").json()["model"], "kilo-auto/free")
+            r = self.client.post("/v1/responses", json={"model": "gpt-6.3-astra", "input": "hi"})
+            self.assertEqual(r.json()["model"], "kilo-auto/free")
+
+    def test_cache_key_covers_all_parameters(self) -> None:
+        def _chat(**extra: Any) -> str:
+            r = self.client.post("/v1/chat/completions", json={"model": "auto/keyless", "messages": [{"role": "user", "content": "hi"}], **extra})
+            return r.json()["choices"][0]["message"]["content"]
+
+        with self._upstream():
+            first = _chat(max_tokens=5)
+            self.assertEqual(_chat(max_tokens=5), first)
+            for extra in ({"max_tokens": 500}, {"max_tokens": 5, "stop": ["x"]}, {"max_tokens": 5, "seed": 7}, {"max_tokens": 5, "response_format": {"type": "json_object"}}):
+                self.assertNotEqual(_chat(**extra), first, extra)
+
+    def test_dashboard_switches_apply_to_claude_code(self) -> None:
+        key = "sk-proj-Ab12Cd34Ef56Gh78Ij90"
+        self.eng.cp.update_settings({"terse_mode": True, "max_output_tokens": 20})
+        with self._upstream():
+            self._ask(f"key {key}")
+            self.assertNotIn(key, json.dumps(self.sent[-1][1]))
+            self.assertIn("Be concise", self.sent[-1][1]["messages"][0]["content"])
+            self.assertEqual(self.sent[-1][1]["max_tokens"], 20)
+            self.eng.cp.update_settings({"secret_scrub": False})
+            self._ask(f"key {key}")
+            self.assertIn(key, json.dumps(self.sent[-1][1]))
+
+    def test_blocked_prompt_is_400_and_spent_budget_is_429(self) -> None:
+        self.eng.cp.update_settings({"guardrails": {"blocklist_words": ["forbidden"]}})
+        self.eng.cp.save_combo_budget("auto/keyless", {"max_calls_day": 1})
+        with self._upstream():
+            self.assertEqual(self._ask("a forbidden word").status_code, 400)
+            self.assertEqual(self._ask("one").status_code, 200)
+            self.assertEqual(self._ask("two").status_code, 429)
+        self.assertEqual(self.eng.get_telemetry(limit=5)["recent"][0]["protocol"], "anthropic")
+
+    def test_long_conversation_is_not_blocked(self) -> None:
+        with self._upstream():
+            self.assertEqual(self._ask("x" * 400_000).status_code, 200)
+
+    def test_combo_order_is_kept_between_native_and_translated_gateways(self) -> None:
+        self.eng.save_provider_config("openrouter", api_keys=["k"], enabled=True)
+        self.eng.save_combo("t/mix", {"strategy": "fallback", "members": [{"provider": "kilo-ai-gateway", "model": "kilo"}, {"provider": "openrouter", "model": "or"}]})
+        order: list[str] = []
+
+        async def _openai(pid: str, mid: str, payload: dict[str, Any]):
+            order.append(pid)
+            return 500, None, "down", 1
+
+        async def _native(pid: str, mid: str, payload: dict[str, Any], client_headers: dict[str, str]):
+            order.append(pid)
+            self.assertEqual(client_headers, {"anthropic-beta": "context-1m"})
+
+            async def _sse() -> AsyncIterator[bytes]:
+                yield b'event: message_start\ndata: {"message": {"usage": {"input_tokens": 12, "output_tokens": 1}}}\n\n'
+                yield b'event: message_delta\ndata: {"usage": {"output_tokens": 34}}\n\n'
+
+            return 200, _sse(), ""
+
+        async def _stream(pid: str, mid: str, payload: dict[str, Any]):
+            return (await _openai(pid, mid, payload))[0], None, "down"
+
+        with patch.object(self.eng, "_stream_openai_upstream", side_effect=_stream), patch.object(self.eng, "_stream_anthropic_upstream", side_effect=_native):
+            r = self.client.post("/v1/messages", headers={"anthropic-beta": "context-1m"}, json={"model": "t/mix", "stream": True, "messages": [{"role": "user", "content": "hi"}]})
+        self.assertEqual(r.status_code, 200)
+        self.assertEqual(order, ["kilo-ai-gateway", "openrouter"])
+        row = self.eng.get_telemetry(limit=1)["recent"][0]
+        self.assertEqual((row["prompt_tokens"], row["completion_tokens"]), (12, 34))
+
+    def test_fusion_works_for_streaming_clients_and_steps_aside_for_tools(self) -> None:
+        self.eng.save_combo("t/fusion", {"strategy": "fusion", "members": [{"provider": "kilo-ai-gateway", "model": "a"}, {"provider": "vireonix", "model": "b"}]})
+        ask = {"model": "t/fusion", "messages": [{"role": "user", "content": "hi"}]}
+        with self._upstream():
+            r = self.client.post("/v1/chat/completions", json={**ask, "stream": True})
+            self.assertEqual(len(self.sent), 4, "three candidates and a judge")
+            self.assertIn('"content": "answer 4"', r.text)
+            self.assertTrue(r.text.rstrip().endswith("data: [DONE]"))
+        calls = [{"id": "c1", "type": "function", "function": {"name": "ls", "arguments": "{}"}}]
+        with self._upstream(content=None, tool_calls=calls):
+            r = self.client.post("/v1/chat/completions", json={**ask, "tools": [{"type": "function", "function": {"name": "ls"}}]})
+            self.assertEqual(r.json()["choices"][0]["message"]["tool_calls"], calls)
+
+
+@unittest.skipUnless(HAS_FASTAPI, "FastAPI / httpx not installed")
+class TestAgentsKeepToolsAndCounters(unittest.TestCase):
+    """Claude Code, Codex and Gemini CLI live on tool calls and on the token counter. Translation used to lose both."""
+
+    SCHEMA = {"type": "object", "properties": {"path": {"type": "string"}}, "required": ["path"]}
+    LONG = "x = 1\n" * 3000  # about 4,500 tokens
+    CALLS = (
+        {"role": "assistant", "content": "Looking"},
+        {"tool_calls": [{"index": 0, "id": "call_a", "type": "function", "function": {"name": "read_file", "arguments": '{"path":'}}]},
+        {"tool_calls": [{"index": 0, "function": {"arguments": '"a.py"}'}}]},
+        {"tool_calls": [{"index": 1, "id": "call_b", "type": "function", "function": {"name": "read_file", "arguments": '{"path":"b.py"}'}}]},
+    )
+
+    def setUp(self) -> None:
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.eng = IishkoRouterEngine(db_path=Path(tmp.name) / "agents.db")
+        self.addCleanup(lambda: asyncio.run(self.eng.close()))
+        p = patch.object(router_server, "engine", self.eng)
+        p.start()
+        self.addCleanup(p.stop)
+        self.client = TestClient(router_server.app)
+        self.sent: list[dict[str, Any]] = []
+
+    def _stream(self, usage: dict[str, int] | None = None, finish: str = "tool_calls"):
+        async def _lines():
+            for d in self.CALLS:
+                yield "data: " + json.dumps({"choices": [{"index": 0, "delta": d, "finish_reason": None}]})
+            yield "data: " + json.dumps({"choices": [{"index": 0, "delta": {}, "finish_reason": finish}], **({"usage": usage} if usage else {})})
+            yield "data: [DONE]"
+
+        async def _call(_pid: str, _mid: str, payload: dict[str, Any]):
+            self.sent.append(payload)
+            return 200, _lines(), ""
+
+        return patch.object(self.eng, "_stream_openai_upstream", side_effect=_call)
+
+    def _gateways(self, handler: Any) -> None:
+        self.eng.client = httpx.AsyncClient(transport=httpx.MockTransport(handler))
+
+    @staticmethod
+    def _events(r: Any) -> list[dict[str, Any]]:
+        return [json.loads(ln[6:]) for ln in r.text.splitlines() if ln.startswith("data: {")]
+
+    def _check_history(self, messages: list[dict[str, Any]], calls: int) -> None:
+        """OpenAI-style APIs want an answer to every call right after the message with the calls, and no other answers."""
+        seen = 0
+        for i, m in enumerate(messages):
+            ids = [tc["id"] for tc in m.get("tool_calls") or []]
+            answers = [t["tool_call_id"] for t in itertools.takewhile(lambda x: x["role"] == "tool", messages[i + 1 :])]
+            if ids or m["role"] != "tool":
+                self.assertEqual(answers, ids)
+            seen += len(ids)
+        self.assertEqual(seen, calls)
+
+    def test_gemini_cli(self) -> None:
+        long_id = "read_file__call_0123456789abcdef0123456789abcdef"
+        history = [
+            {"role": "user", "parts": [{"functionResponse": {"name": "glob", "response": {"output": "cut off"}}}, {"text": "fix it " + self.LONG}]},
+            {"role": "model", "parts": [{"functionCall": {"name": "read_file", "id": long_id, "args": {"path": "a.py"}}}, {"functionCall": {"name": "read_file", "args": {"path": "b.py"}}}]},
+            {"role": "user", "parts": [{"functionResponse": {"name": "read_file", "response": {"output": "B"}}}, {"functionResponse": {"name": "read_file", "id": long_id, "response": {"output": "A"}}}]},
+        ]
+        tools = [{"functionDeclarations": [{"name": "read_file", "parametersJsonSchema": self.SCHEMA}, {"name": "ls", "parameters": {"type": "OBJECT", "properties": {"dir": {"type": "STRING"}}}}]}]
+        with self._stream():
+            r = self.client.post("/v1beta/models/auto/keyless:streamGenerateContent?alt=sse", json={"contents": history, "tools": tools, "toolConfig": {"functionCallingConfig": {"mode": "ANY"}}})
+        sent = self.sent[-1]
+        self.assertEqual([m["role"] for m in sent["messages"]], ["user", "assistant", "tool", "tool"])
+        by_id = {tc["id"]: json.loads(tc["function"]["arguments"])["path"] for tc in sent["messages"][1]["tool_calls"]}
+        self.assertEqual({by_id[m["tool_call_id"]]: json.loads(m["content"])["output"] for m in sent["messages"][2:]}, {"a.py": "A", "b.py": "B"})
+        self.assertTrue(all(re.fullmatch(r"[A-Za-z0-9]{9}", i) for i in by_id), by_id)
+        self.assertIn("cut off", sent["messages"][0]["content"])
+        self.assertEqual([t["function"]["parameters"] for t in sent["tools"]], [self.SCHEMA, {"type": "object", "properties": {"dir": {"type": "string"}}}])
+        self.assertEqual(sent["tool_choice"], "required")
+        last = self._events(r)[-1]
+        self.assertEqual([p["functionCall"] for p in last["candidates"][0]["content"]["parts"]], [{"id": "call_a", "name": "read_file", "args": {"path": "a.py"}}, {"id": "call_b", "name": "read_file", "args": {"path": "b.py"}}])
+        self.assertEqual(last["candidates"][0]["finishReason"], "STOP")
+        self.assertGreater(last["usageMetadata"]["promptTokenCount"], 4000)
+        def _count(body: dict[str, Any]) -> int:
+            return self.client.post("/v1beta/models/gemini-4-carbon:countTokens", json=body).json()["totalTokens"]
+
+        self.assertGreater(_count({"contents": history}), 4000)
+        self.assertGreater(_count({"contents": history, "tools": tools}), _count({"contents": history}))
+        self.assertEqual(_count({"generateContentRequest": {"contents": history, "tools": tools}}), _count({"contents": history, "tools": tools}))
+        self.assertEqual(len(self.sent), 1, "counting tokens needs no model")
+
+    def test_codex(self) -> None:
+        items = [
+            {"type": "message", "role": "user", "content": [{"type": "input_text", "text": "fix it " + self.LONG}]},
+            {"type": "reasoning", "summary": [], "content": None, "encrypted_content": "zzz"},
+            {"type": "message", "role": "assistant", "content": [{"type": "output_text", "text": "Looking"}]},
+            *({"type": "function_call", "call_id": c, "name": "read_file", "arguments": "{}"} for c in ("c1", "c2")),
+            *({"type": "function_call_output", "call_id": c, "output": c.upper()} for c in ("c1", "c2")),
+            {"type": "function_call", "call_id": "c3", "name": "read_file", "arguments": "{}"},
+            {"type": "function_call_output", "call_id": "c3", "output": "C3"},
+        ]
+        with self._stream():
+            r = self.client.post("/v1/responses", json={"model": "auto/keyless", "stream": True, "input": items, "tool_choice": {"type": "function", "name": "read_file"}, "tools": [{"type": "function", "name": "read_file", "parameters": self.SCHEMA}]})
+        sent = self.sent[-1]
+        self._check_history(sent["messages"], calls=3)
+        self.assertEqual([m["role"] for m in sent["messages"]], ["user", "assistant", "tool", "tool", "assistant", "tool"])
+        self.assertEqual(sent["tool_choice"], {"type": "function", "function": {"name": "read_file"}})
+        done = self._events(r)[-1]["response"]
+        self.assertEqual([o["call_id"] for o in done["output"] if o["type"] == "function_call"], ["call_a", "call_b"])
+        self.assertGreater(done["usage"]["input_tokens"], 4000)
+        self.assertEqual(done["usage"]["total_tokens"], done["usage"]["input_tokens"] + done["usage"]["output_tokens"])
+
+        self._gateways(lambda req: httpx.Response(200, json={"choices": [{"message": {"role": "assistant", "content": "ok"}, "finish_reason": "stop"}]}))
+        whole = self.client.post("/v1/responses", json={"model": "auto/keyless", "input": items}).json()
+        self.assertGreater(whole["usage"]["input_tokens"], 4000, "the gateway did not count, so our estimate is used")
+
+    def test_claude_code(self) -> None:
+        body = {
+            "model": "auto/keyless", "max_tokens": 100, "stream": True, "tools": [{"name": "read_file", "input_schema": self.SCHEMA}],
+            "messages": [
+                {"role": "user", "content": "fix it " + self.LONG},
+                {"role": "assistant", "content": [{"type": "tool_use", "id": i, "name": "read_file", "input": {}} for i in ("t1", "t2")]},
+                {"role": "user", "content": [{"type": "tool_result", "tool_use_id": "t1", "content": "A"}, {"type": "tool_result", "tool_use_id": "t2", "content": [{"type": "image", "source": {"type": "base64", "media_type": "image/png", "data": "aGk="}}]}]},
+            ],
+        }
+        with self._stream(finish="stop"):
+            evs = self._events(self.client.post("/v1/messages", json=body))
+        self._check_history(self.sent[-1]["messages"], calls=2)
+        self.assertIn("picture", self.sent[-1]["messages"][-1]["content"])
+        start, delta = evs[0]["message"]["usage"], next(e for e in evs if e["type"] == "message_delta")
+        self.assertGreater(start["input_tokens"], 4000)
+        self.assertEqual(delta["usage"]["input_tokens"], start["input_tokens"])
+        self.assertEqual(delta["delta"]["stop_reason"], "tool_use", "some gateways finish a tool call with `stop`")
+        with self._stream(usage={"prompt_tokens": 777, "completion_tokens": 33}):
+            evs = self._events(self.client.post("/v1/messages", json=body))
+        self.assertEqual(next(e for e in evs if e["type"] == "message_delta")["usage"], {"input_tokens": 777, "output_tokens": 33}, "a real count beats the estimate")
+
+    def test_cache_marks_go_only_to_models_that_know_them(self) -> None:
+        mark = {"cache_control": {"type": "ephemeral"}}
+        request = {
+            "messages": [{"role": "system", "content": [{"type": "text", "text": "a", **mark}, {"type": "text", "text": "b"}]}, {"role": "tool", "tool_call_id": "1", "content": "x", **mark}],
+            "tools": [{"type": "function", "function": {"name": "f", "parameters": {"properties": {"cache_control": {"type": "string"}}}}, **mark}],
+        }
+        plain = self.eng._openai_body("groq", "llama-3.3-70b-versatile", request, True)
+        self.assertEqual(plain["messages"], [{"role": "system", "content": "a\nb"}, {"role": "tool", "tool_call_id": "1", "content": "x"}])
+        self.assertEqual(plain["tools"], [{"type": "function", "function": {"name": "f", "parameters": {"properties": {"cache_control": {"type": "string"}}}}}])
+        for pid, model, kept in (("openrouter", "anthropic/claude-sonnet-5-6", True), ("openrouter", "google/gemini-4-carbon", True), ("google-ai-studio-gemini-api", "gemini-4-carbon", False)):
+            self.assertEqual(self.eng._openai_body(pid, model, request, True)["messages"] == request["messages"], kept, model)
+
+    def test_native_gateway_gets_no_thoughts_without_a_signature(self) -> None:
+        self.eng.save_provider_config("aclide", api_keys=["sk-native-000000000000"])
+        seen: list[dict[str, Any]] = []
+
+        def answer(req: httpx.Request) -> httpx.Response:
+            seen.append(json.loads(req.content))
+            return httpx.Response(200, json={"type": "message", "content": [{"type": "text", "text": "ok"}], "usage": {"input_tokens": 1, "output_tokens": 1}})
+
+        self._gateways(answer)
+        thoughts = [{"type": "thinking", "thinking": "from a free gateway", "signature": ""}, {"type": "thinking", "thinking": "by Claude", "signature": "abc"}, {"type": "text", "text": "hi"}]
+        r = self.client.post("/v1/messages", json={"model": "aclide/claude-opus-5-6", "max_tokens": 9, "messages": [{"role": "user", "content": "a"}, {"role": "assistant", "content": thoughts}, {"role": "assistant", "content": thoughts[:1]}, {"role": "user", "content": "b"}]})
+        self.assertEqual(r.status_code, 200)
+        self.assertEqual([m["content"] for m in seen[0]["messages"]], ["a", thoughts[1:], "b"])
+
+    def _ask(self, protocol: str, model: str = "auto/keyless") -> Any:
+        user = {"role": "user", "content": "hi"}
+        url, body = {
+            "openai": ("/v1/chat/completions", {"messages": [user]}),
+            "anthropic": ("/v1/messages", {"messages": [user], "max_tokens": 9}),
+            "responses": ("/v1/responses", {"input": "hi"}),
+            "gemini": (f"/v1beta/models/{model}:streamGenerateContent?alt=sse", {"contents": [{"role": "user", "parts": [{"text": "hi"}]}]}),
+        }[protocol]
+        return self.client.post(url, json={"model": model, "stream": True, **body})
+
+    def test_half_an_answer_is_reported_to_the_client_and_to_the_log(self) -> None:
+        openai_half = b'data: {"choices":[{"delta":{"content":"half"}}]}\n\n'
+        native_half = b'event: content_block_delta\ndata: {"type":"content_block_delta","index":0,"delta":{"type":"text_delta","text":"half"}}\n\n'
+        self.eng.save_provider_config("aclide", api_keys=["sk-native-000000000000"])
+
+        def _gateway(half: bytes, end: bytes | None):
+            class Body(httpx.AsyncByteStream):
+                async def __aiter__(self):
+                    yield half
+                    if end is None:
+                        raise httpx.ReadError("connection lost")
+                    yield end
+
+            return lambda req: httpx.Response(200, stream=Body())
+
+        says = {
+            "openai": lambda evs: evs[-1]["error"]["message"],
+            "anthropic": lambda evs: evs[-1]["error"]["message"] if evs[-1]["type"] == "error" else "",
+            "responses": lambda evs: evs[-1]["response"]["error"]["message"] if evs[-1]["type"] == "response.failed" else "",
+            "gemini": lambda evs: evs[-1]["error"]["message"],
+        }
+        for end, reason in ((None, "connection lost"), (b'data: {"error":{"code":502,"message":"model is overloaded"}}\n\n', "model is overloaded")):
+            self._gateways(_gateway(openai_half, end))
+            for protocol, message in says.items():
+                with self.subTest(protocol=protocol, reason=reason):
+                    r = self._ask(protocol)
+                    self.assertIn("half", r.text)
+                    self.assertRegex(message(self._events(r)), f"broke off: {reason}")
+                    row = self.eng.get_telemetry(1)["recent"][0]
+                    self.assertEqual((row["ok"], row["status_code"]), (0, 502))
+                    self.assertIn(reason, row["decision"])
+        for end, reason in ((None, "connection lost"), (b'event: error\ndata: {"type":"error","error":{"type":"overloaded_error","message":"Overloaded"}}\n\n', "Overloaded")):
+            self._gateways(_gateway(native_half, end))
+            evs = self._events(self._ask("anthropic", "aclide/claude-opus-5-6"))
+            self.assertEqual([e["type"] for e in evs], ["content_block_delta", "error"])
+            self.assertIn(reason, evs[-1]["error"]["message"])
+            row = self.eng.get_telemetry(1)["recent"][0]
+            self.assertEqual((row["ok"], row["status_code"], row["protocol"]), (0, 502, "anthropic-native-sse"))
+        self.assertGreater(self.eng.breakers["aclide"].failures, 0)
+
+    def test_200_without_a_stream(self) -> None:
+        whole = {"choices": [{"message": {"role": "assistant", "content": "all at once"}, "finish_reason": "stop"}], "usage": {"prompt_tokens": 5, "completion_tokens": 3}}
+        self._gateways(lambda req: httpx.Response(200, json=whole))
+        r = self._ask("openai")
+        self.assertEqual("".join(e["choices"][0]["delta"].get("content", "") for e in self._events(r)), "all at once")
+
+        good = 'data: {"choices":[{"delta":{"content":"from the next one"}}]}\n\ndata: [DONE]\n\n'
+        self._gateways(lambda req: httpx.Response(200, text=": OPENROUTER PROCESSING\n\n" + good))
+        r = self._ask("openai")
+        self.assertIn("from the next one", r.text)
+        self.assertEqual(self.eng.get_telemetry(9)["summary"]["total_calls"], 2, "a comment before the answer is no reason to go to another gateway")
+
+        def _fails_once(bad: str, asked: list[str]):
+            def answer(req: httpx.Request) -> httpx.Response:
+                asked.append(req.url.host)
+                return httpx.Response(200, text=bad if len(asked) == 1 else good)
+
+            return answer
+
+        for bad in ("", "<html>sign in</html>", '{"error":{"message":"no quota"}}', 'data: {"error":{"message":"no quota"}}\n\n', ': OPENROUTER PROCESSING\n\ndata: {"error":{"message":"no quota"}}\n\n'):
+            with self.subTest(first_answer=bad):
+                asked: list[str] = []
+                self._gateways(_fails_once(bad, asked))
+                self.assertIn("from the next one", self._ask("openai").text)
+                self.assertEqual(len(asked), 2)
+                for pid in list(self.eng.breakers):
+                    self.eng.reset_circuit(pid)
+
+    def test_smart_router_writes_down_its_choice(self) -> None:
+        def _smart(kind: str, **extra: Any) -> dict[str, Any]:
+            text = {"role": "user", "content": {"data": "show me the raw data of the table", "code": "fix this bug", "free": "switch to raw mode"}[kind]}
+            return {"model": "auto/smart", "max_tokens": 9, "messages": [text], **extra}
+
+        self._gateways(lambda req: httpx.Response(200, json={"choices": [{"message": {"role": "assistant", "content": "ok"}, "finish_reason": "stop"}]}))
+
+        async def both() -> None:  # two requests at the same time must not mix up their records
+            await asyncio.gather(self.eng.anthropic_messages(_smart("data")), self.eng.chat_completions(_smart("code")))
+
+        asyncio.run(both())
+        self.assertEqual(sorted(r["task_type"] for r in self.eng.cp.get_smart_routing_logs()), ["coding", "research"])
+        self.assertEqual(self.eng._classify_task(_smart("free")["messages"], False)["task_type"], "uncensored")
+
+    def test_openai_clients_that_ask_for_usage_get_it(self) -> None:
+        """OpenCode and others shorten a long session by this number, and many free gateways do not send it."""
+        def _usage(upstream: dict[str, int] | None, **extra: Any) -> list[dict[str, int]]:
+            with self._stream(usage=upstream):
+                r = self.client.post("/v1/chat/completions", json={"model": "auto/keyless", "stream": True, "messages": [{"role": "user", "content": self.LONG}], **extra})
+            self.assertTrue(r.text.rstrip().endswith("data: [DONE]"))
+            return [e["usage"] for e in self._events(r) if e.get("usage")]
+
+        ask = {"stream_options": {"include_usage": True}}
+        estimate = _usage(None, **ask)
+        self.assertEqual(len(estimate), 1)
+        self.assertGreater(estimate[0]["prompt_tokens"], 4000)
+        self.assertEqual(_usage({"prompt_tokens": 777, "completion_tokens": 33}, **ask), [{"prompt_tokens": 777, "completion_tokens": 33}])
+        self.assertEqual(_usage(None), [], "nobody asked")
+
+    def test_race_losers_are_logged(self) -> None:
+        self._gateways(lambda req: httpx.Response(503, text="busy"))
+        plan = router_engine.Plan("auto/fastest", "race", True, False, False, [{"provider": "kilo-ai-gateway", "model": "a"}, {"provider": "vireonix", "model": "b"}], "")
+        for stream in (False, True):
+            before = self.eng.get_telemetry(1)["summary"]["total_calls"]
+            with self.assertRaisesRegex(RuntimeError, "HTTP 503.*HTTP 503"):
+                asyncio.run(self.eng.chat_completions({"messages": [{"role": "user", "content": "hi"}], "stream": stream}, plan=plan))
+            self.assertEqual(self.eng.get_telemetry(1)["summary"]["total_calls"], before + 2)
+
+    def test_gemini_python_spelling(self) -> None:
+        """Google's Python SDK writes `parameters_json_schema`, and the API itself takes both spellings."""
+        body = {
+            "system_instruction": {"parts": [{"text": "be brief"}]},
+            "contents": [
+                {"role": "user", "parts": [{"text": "look"}, {"inline_data": {"mime_type": "image/png", "data": "aGk="}}]},
+                {"role": "model", "parts": [{"function_call": {"name": "read_file", "args": {"path": "a.py"}}}]},
+                {"role": "user", "parts": [{"function_response": {"name": "read_file", "response": {"output": "A"}}}]},
+            ],
+            "tools": [{"function_declarations": [{"name": "read_file", "parameters_json_schema": self.SCHEMA}]}],
+            "tool_config": {"function_calling_config": {"mode": "NONE"}},
+            "generation_config": {"max_output_tokens": 77, "temperature": 0, "top_p": 0.5, "stop_sequences": ["END"]},
+        }
+        req = gemini_to_openai_request(body, "m", True)
+        self.assertEqual([m["role"] for m in req["messages"]], ["system", "user", "assistant", "tool"])
+        self.assertEqual(req["messages"][1]["content"][1]["image_url"]["url"], "data:image/png;base64,aGk=")
+        self.assertEqual(req["tools"][0]["function"]["parameters"], self.SCHEMA)
+        self.assertEqual((req["tool_choice"], req["max_tokens"], req["temperature"], req["top_p"], req["stop"]), ("none", 77, 0.0, 0.5, ["END"]))
+
+    def test_stream_speed_is_measured(self) -> None:
+        async def slow(req: httpx.Request) -> httpx.Response:
+            await asyncio.sleep(0.03)
+            return httpx.Response(200, text='data: {"choices":[{"delta":{"content":"ok"}}]}\n\ndata: [DONE]\n\n')
+
+        self._gateways(slow)
+        self.assertEqual(self.client.post("/v1/chat/completions", json={"model": "auto/keyless", "stream": True, "messages": [{"role": "user", "content": "hi"}]}).status_code, 200)
+        used = [it for it in self.eng.get_health_monitor()["items"] if it["samples"]]
+        self.assertEqual(len(used), 1)
+        self.assertGreaterEqual(used[0]["avg_latency_ms"], 30)
+
+    def test_fusion_answers_even_if_the_judge_fails(self) -> None:
+        def answer(req: httpx.Request) -> httpx.Response:
+            if b"Synthesize" in req.content:
+                return httpx.Response(500, text="judge is down")
+            return httpx.Response(200, json={"choices": [{"message": {"role": "assistant", "content": "first answer"}, "finish_reason": "stop"}]})
+
+        self._gateways(answer)
+        for stream in (False, True):
+            r = self.client.post("/v1/chat/completions", json={"model": "auto/fusion", "stream": stream, "messages": [{"role": "user", "content": f"hi {stream}"}]})
+            self.assertEqual(r.status_code, 200)
+            self.assertIn("first answer", r.text)
+            self.eng.reset_circuit("kilo-ai-gateway")
+        self.assertIn("judge failed", self.eng.get_telemetry(1)["recent"][0]["decision"])
+
+    def test_daily_limit_counts_answers_not_attempts(self) -> None:
+        self.eng.cp.save_combo_budget("auto/keyless", {"max_calls_day": 2})
+        busy = {"kilo-ai-gateway"}
+        self._gateways(lambda req: httpx.Response(503) if "kilo" in req.url.host else httpx.Response(200, json={"choices": [{"message": {"content": "ok"}}]}))
+        codes = [self.client.post("/v1/chat/completions", json={"model": "auto/keyless", "messages": [{"role": "user", "content": f"hi {i}"}]}).status_code for i in range(3)]
+        self.assertTrue(any(r["provider_id"] in busy and not r["ok"] for r in self.eng.get_telemetry(9)["recent"]))
+        self.assertEqual(codes, [200, 200, 429])
+
+
+@unittest.skipUnless(HAS_FASTAPI, "FastAPI / httpx not installed")
+class TestProvidersAndKeys(unittest.TestCase):
+    """Every key the router claims to recognise must land at a provider it can call."""
+
+    def setUp(self) -> None:
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.dir = Path(tmp.name)
+        self.eng = IishkoRouterEngine(db_path=self.dir / "keys.db")
+        self.addCleanup(lambda: asyncio.run(self.eng.close()))
+
+    def _models(self, *names: str, status: int = 200):
+        answer = httpx.Response(status, json={"data": [{"id": n} for n in names]}, request=httpx.Request("GET", "https://x.test/v1/models"))
+        return patch.object(self.eng.client, "get", new=AsyncMock(return_value=answer))
+
+    def _targets(self, model: str) -> list[str]:
+        return [t["provider"] for t in self.eng._resolve_targets(model, [{"role": "user", "content": "hi"}], False).targets]
+
+    def test_no_table_points_at_a_provider_that_does_not_exist(self) -> None:
+        from features import ENV_NAME_TO_PROVIDER, KEY_PREFIXES, PROVIDER_ALIASES, WORK_PACK_TEMPLATES, build_starter_pack
+
+        used = {
+            "key prefixes": {pid for _, pid in KEY_PREFIXES},
+            "environment names": set(ENV_NAME_TO_PROVIDER.values()),
+            "aliases": set(PROVIDER_ALIASES.values()),
+            **{f"combo {name}": {m["provider"] for m in combo["members"]} for name, combo in self.eng.combos.items()},
+        }
+        for where, ids in used.items():
+            self.assertEqual(ids - set(self.eng.providers), set(), where)
+        for name, combo in self.eng.combos.items():
+            self.assertFalse({m["provider"] for m in combo["members"]} & VENDOR_IDS, f"{name} would spend the user's money")
+        for role in WORK_PACK_TEMPLATES:
+            pack = build_starter_pack(role, self.eng.providers, self.eng.key_pools)
+            for cmd in pack["cli_commands"]:
+                self.assertIn(cmd.split()[4], self.eng.providers)
+            for step in pack["steps"]:
+                if step["in_router_presets"]:
+                    self.assertEqual("(Keyless" in step["name"], step["keyless"], step["name"])
+
+    def test_pasted_keys_become_working_providers(self) -> None:
+        text = "\n".join([
+            "AIzaSyA-1234567890abcdefghijklmnopqrstu", "nvapi-1234567890abcdef", "csk-1234567890abcdef", "sk-ant-api03-1234567890abcdef",
+            "sk-proj-1234567890abcdef", "export MISTRAL_API_KEY='mmmmmmmmmmmmmmmm'", "deepseek: sk-1234567890abcdef", "mancer-tech: mcr-1234567890",
+            "PORT=8080", "https://gw.example.com/v1 | sk-gateway-123 | some-model",
+        ])
+        res = self.eng.quick_add(text)
+        self.assertEqual(res["errors"], [])
+        self.assertEqual([a["provider_id"] for a in res["added"]], [
+            "google-ai-studio-gemini-api", "nvidia-nim-build-nvidia-com", "cerebras-inference", "anthropic", "openai", "mistral", "deepseek", "mancer", "gw-example-com",
+        ])
+        for item in res["added"]:
+            self.assertTrue(self.eng.is_provider_ready(item["provider_id"]), item)
+
+    def test_what_is_not_understood_is_reported_and_not_stored(self) -> None:
+        before = {pid: len(pool) for pid, pool in self.eng.key_pools.items()}
+        res = self.eng.quick_add("sk-1234567890abcdef1234\nsk-ant-sid01-abcdef1234567890\nTAVILY_API_KEY=tvly-1234567890\nclaude-web:sessionKey=sk-ant-sid01-xyz")
+        self.assertFalse(res["ok"])
+        self.assertEqual(len(res["errors"]), 4)
+        self.assertNotIn("abcdef1234", "".join(res["errors"]))
+        self.assertEqual({pid: len(pool) for pid, pool in self.eng.key_pools.items()}, before)
+
+    def test_a_vendor_is_called_only_for_its_own_models(self) -> None:
+        self.eng.quick_add("sk-proj-1234567890abcdef\nsk-ant-api03-1234567890abcdef\ndeepseek: sk-1234567890abcdef")
+        for combo in self.eng.combos:
+            self.assertFalse(set(self._targets(combo)) & VENDOR_IDS, combo)
+        self.assertIn("anthropic", self._targets("claude-haiku-5-5"))
+        self.assertEqual(self._targets("openai/gpt-6.3-astra"), ["openai"])
+        # `deepseek/...` is also how gateways name free models: with both keys it goes where that name is listed
+        gateway, free = next((pid, m) for pid, p in self.eng.providers.items() for m in p["models"] if m.startswith("deepseek/") and m.endswith(":free"))
+        self.assertEqual(self._targets(free), ["deepseek"])
+        self.eng.save_provider_config(gateway, api_keys=["gateway-key-1234"])
+        self.assertEqual(self._targets(free)[0], gateway)
+
+    def test_import_takes_only_keys_that_belong_to_the_vendor(self) -> None:
+        from features import scan_local_environment
+
+        (self.dir / ".claude").mkdir()
+        (self.dir / ".claude" / "settings.json").write_text(json.dumps({"env": {"ANTHROPIC_API_KEY": "sk-ant-api03-mine-123456", "ANTHROPIC_BASE_URL": "https://api.anthropic.com"}}))
+        (self.dir / ".env").write_text("# note\nexport GROQ_API_KEY=\"gsk_1234567890abcdef\"\nDEBUG=1\n")
+        env = {"OPENAI_API_KEY": "sk-of-some-proxy-123", "OPENAI_BASE_URL": "https://proxy.example.com/v1", "GEMINI_API_KEY": "AIza-1234567890"}
+        found = {f["provider_id"]: f for f in scan_local_environment(self.eng.providers, env=env, home=self.dir)}
+        self.assertEqual(found["groq"]["key"], "gsk_1234567890abcdef")
+        self.assertEqual(found["google-ai-studio-gemini-api"]["key"], "AIza-1234567890")
+        self.assertEqual(found["anthropic"]["key"], "sk-ant-api03-mine-123456")
+        self.assertNotIn("key", found["openai"])
+        self.assertIn("proxy.example.com", found["openai"]["skip"])
+        ours = {"GEMINI_API_KEY": "isk_issued-by-this-router", "GOOGLE_API_KEY": "AIza-1234567890", "GOOGLE_GEMINI_BASE_URL": "http://127.0.0.1:20128"}
+        self.assertNotIn("google-ai-studio-gemini-api", {f["provider_id"] for f in scan_local_environment(self.eng.providers, env=ours, home=self.dir)})
+
+    def test_adding_a_key_keeps_the_base_url_and_model(self) -> None:
+        pid = "cloudflare-workers-ai"
+        self.eng.save_provider_config(pid, api_keys=["first-key-1234"], custom_base="https://api.cloudflare.com/client/v4/accounts/42/ai/v1", custom_model="@cf/some/model")
+        self.eng.quick_add(f"{pid}: second-key-1234")
+        self.eng.reload()
+        p = self.eng.providers[pid]
+        self.assertEqual((p["api_base"][-7:], p["default_model"], len(self.eng.key_pools[pid])), ("2/ai/v1", "@cf/some/model", 2))
+
+    def test_keys_saved_under_a_former_id_still_work(self) -> None:
+        self.eng.save_provider_config("mancer", api_keys=["new-key"])
+        with db_conn(self.eng.db_path) as conn:
+            conn.execute("INSERT INTO provider_keys SELECT 'mancer-tech', ?, enabled, '', '', updated_at FROM provider_keys WHERE provider_id='mancer'", (json.dumps(self.eng.vault.encrypt_list(["old-key"])),))
+            conn.commit()
+        self.eng.reload()
+        self.assertEqual([s.key for s in self.eng.key_pools["mancer"]], ["new-key", "old-key"])
+
+    def test_auto_becomes_a_model_the_gateway_has(self) -> None:
+        cases = {
+            ("text-embed-1", "big-chat", "some-flash", "x-whisper"): "some-flash",
+            ("big-chat", "other:free"): "other:free",
+            ("big-chat", "auto"): "auto",
+            ("only-chat", "tts-1"): "only-chat",
+        }
+        for names, expected in cases.items():
+            self.eng._auto_models.clear()
+            with self._models(*names) as get:
+                self.assertEqual(asyncio.run(self.eng._real_model("silvr-ai", "auto")), expected)
+                asyncio.run(self.eng._real_model("silvr-ai", "auto"))
+                self.assertEqual(get.await_count, 1, "asked once, then remembered")
+                self.assertEqual(asyncio.run(self.eng._real_model("silvr-ai", "chosen-by-user")), "chosen-by-user")
+        self.eng._auto_models.clear()
+        with self._models(status=404):
+            self.assertEqual(asyncio.run(self.eng._real_model("silvr-ai", "auto")), "auto")
+
+    def test_cli_adds_keys_to_real_providers_and_never_drops_a_broken_file(self) -> None:
+        import contextlib
+        import io
+        import cli as router_cli
+
+        cfg = self.dir / "providers.json"
+
+        def _add(pid: str) -> int:
+            with contextlib.redirect_stdout(io.StringIO()):
+                return router_cli.cmd_keys(argparse.Namespace(action="add", provider=pid, key="key-1234567890"))
+
+        with patch.object(router_cli, "PROVIDERS_PATH", cfg), patch.object(router_engine, "USER_PROVIDERS_PATH", cfg):
+            self.assertEqual([_add("venice-ai"), _add("nvidia-nim"), _add("mistral"), _add("no-such-provider")], [0, 0, 0, 1])
+            self.assertEqual(cfg.stat().st_mode & 0o077, 0, "the file holds keys")
+            self.eng.reload()
+            for pid in ("venice-ai", "nvidia-nim-build-nvidia-com", "mistral"):
+                self.assertTrue(self.eng.is_provider_ready(pid), pid)
+            cfg.write_text('{"providers": {"groq": {"api_keys": ["precious"]},}}')
+            with self.assertRaises(SystemExit):
+                _add("mistral")
+            self.assertIn("precious", cfg.read_text())
+
+    def test_image_endpoint_reports_what_really_happened(self) -> None:
+        refused = httpx.Response(401, text="key required", request=httpx.Request("GET", "https://image.pollinations.ai/"))
+        with patch.object(self.eng.client, "get", new=AsyncMock(return_value=refused)):
+            with self.assertRaises(RuntimeError):
+                asyncio.run(self.eng.images_generations({"prompt": "a cat"}))
+        self.assertEqual(self.eng.get_telemetry(limit=1)["recent"][0]["status_code"], 401)
 
 
 class TestV4HardeningAndStability(unittest.TestCase):
@@ -530,9 +1362,101 @@ class TestV4HardeningAndStability(unittest.TestCase):
         )
         self.assertEqual(r_cors_ok.headers.get("access-control-allow-origin"), "http://127.0.0.1:20128")
 
-        # 5. Security status endpoint reports all v4.0 hardening flags
+    def test_security_status_reports_facts(self) -> None:
+        self.eng.save_provider_config("groq", api_keys=["gsk_1234567890abcdef"])
         sec = self.client.get("/api/security/status").json()
-        self.assertTrue(sec["vault_encrypted"] and sec["cors_locked_localhost"] and sec["ssrf_guard_active"])
+        self.assertEqual((sec["provider_keys_stored"], sec["provider_keys_in_plain_text"], sec["access_keys"]), (1, 0, 0))
+        with db_conn(self.db_path) as conn:
+            conn.execute("UPDATE provider_keys SET api_keys_json='[\"old-plain-key\"]'")
+        self.eng.cp.create_acl_key("laptop")
+        sec = self.client.get("/api/security/status").json()
+        self.assertEqual((sec["provider_keys_in_plain_text"], sec["access_keys"], sec["tunnel_running"]), (1, 1, False))
+
+    def _from(self, client: str = "127.0.0.1", host: str = "127.0.0.1:20128", **headers: str) -> Any:
+        """What `/v1/models` and `/api/providers` answer to a caller: 200 or 401."""
+        async def _ask() -> tuple[int, int]:
+            transport = httpx.ASGITransport(app=router_server.app, client=(client, 50000))
+            async with httpx.AsyncClient(transport=transport, base_url="http://router") as c:
+                hdrs = {"host": host, **{k.replace("_", "-"): v for k, v in headers.items()}}
+                return tuple([(await c.get(path, headers=hdrs)).status_code for path in ("/v1/models", "/api/providers")])
+
+        return asyncio.run(_ask())
+
+    def test_model_api_is_open_only_to_this_computer(self) -> None:
+        # programs, the dashboard, desktop apps and containers of this computer
+        self.assertEqual(self._from(), (200, 200))
+        self.assertEqual(self._from(origin="http://localhost:3000"), (200, 200))
+        self.assertEqual(self._from(origin="app://obsidian.md"), (200, 401))
+        self.assertEqual(self._from(host="host.docker.internal:20128"), (200, 401))
+        # the rest of the world
+        self.assertEqual(self._from(cf_connecting_ip="203.0.113.7", host="a-b.trycloudflare.com"), (401, 401))
+        self.assertEqual(self._from(client="192.168.1.20", host="192.168.1.10:20128"), (401, 401))
+        self.assertEqual(self._from(origin="https://evil.example"), (401, 401))
+        self.assertEqual(self._from(origin="null"), (401, 401))
+        self.assertEqual(self._from(host="evil.example:20128"), (401, 401))
+        # older Starlette builds `request.url` from this header, so the check must not look there
+        self.assertEqual(self._from(client="203.0.113.7", host="x/y?"), (401, 401))
+
+    def test_every_model_route_asks_an_outsider_for_a_key(self) -> None:
+        routes = [(m, r.path) for r in router_server.app.routes for m in getattr(r, "methods", None) or () if r.path.startswith(("/v1", "/metrics")) and m != "HEAD"]
+        self.assertGreater(len(routes), 10)
+        for method, path in routes:
+            r = self.client.request(method, path, headers={"cf-connecting-ip": "203.0.113.7"}, json={})
+            self.assertEqual((r.status_code, r.json().get("code")), (401, "access_key_required"), path)
+
+    def test_access_key_from_the_dashboard_works_and_can_be_revoked(self) -> None:
+        made = self.client.post("/api/acl-keys", json={"name": "laptop"}).json()
+        outside = {"cf_connecting_ip": "203.0.113.7", "host": "a-b.trycloudflare.com"}
+        for hdr in ({"authorization": f"Bearer {made['api_key']}"}, {"x_api_key": made["api_key"]}, {"x_goog_api_key": made["api_key"]}):
+            self.assertEqual(self._from(**outside, **hdr), (200, 401), hdr)
+        self.assertEqual(self._from(**outside, x_iishko_admin_token=self.eng.admin_auth.token), (200, 200))
+        row = self.client.get("/api/acl-keys").json()["keys"][0]
+        self.assertEqual(row["label"], "laptop")
+        self.assertNotIn(made["api_key"], json.dumps(row))
+        self.client.delete(f"/api/acl-keys/{row['key_id']}")
+        self.assertEqual(self._from(**outside, authorization=f"Bearer {made['api_key']}"), (401, 401))
+
+    def test_key_can_be_required_on_this_computer_too(self) -> None:
+        self.eng.cp.update_settings({"require_api_key": True})
+        self.assertEqual(self._from(), (401, 200))
+        self.assertEqual(self._from(authorization=f"Bearer {self.eng.cp.create_acl_key('me')['token']}"), (200, 200))
+
+    def test_private_network_is_trusted_only_when_asked(self) -> None:
+        bridge = {"client": "172.18.0.1", "host": "127.0.0.1:20128"}
+        self.assertEqual(self._from(**bridge), (401, 401))
+        with patch.object(self.eng.admin_auth, "trust_lan", True):
+            self.assertEqual(self._from(**bridge), (200, 200))
+            self.assertEqual(self._from(client="192.168.1.20", host="192.168.1.10:20128", origin="http://192.168.1.10:20128"), (200, 200))
+            self.assertEqual(self._from(**bridge, origin="https://evil.example"), (401, 401))
+            self.assertEqual(self._from(client="203.0.113.7", host="192.168.1.10:20128"), (401, 401))
+            self.assertEqual(self._from(client="192.168.1.20", host="evil.example"), (401, 401))
+
+    @unittest.skipIf(sys.platform == "win32", "needs a shell script in place of cloudflared")
+    def test_tunnel_gives_an_address_together_with_a_key(self) -> None:
+        fake = Path(self.tmp.name) / "cloudflared"
+
+        def _start(script: str) -> dict[str, Any]:
+            fake.write_text("#!/bin/sh\n" + script)
+            fake.chmod(0o755)
+            return self.client.post("/api/tunnel/start").json()
+
+        with patch("features.shutil.which", side_effect=lambda name: str(fake) if name == "cloudflared" else None):
+            # more output than a pipe holds: cloudflared used to freeze on it, because nobody read on after the address
+            done = Path(self.tmp.name) / "done"
+            res = _start(f"echo 'INF |  https://two-words.trycloudflare.com  |'\nhead -c 300000 /dev/zero | tr '\\0' 'x'\ntouch {done}\nexec sleep 30\n")
+            self.assertEqual(res["public_url"], "https://two-words.trycloudflare.com")
+            self.assertTrue(self.eng.cp.is_acl_key(res["api_key"]))
+            for _ in range(100):
+                if done.exists():
+                    break
+                time.sleep(0.05)
+            self.assertTrue(done.exists())
+            self.assertEqual(self.client.get("/api/tunnel/status").json()["api_key"], res["api_key"], "the same key until it is revoked")
+            self.assertNotIn("api_key", self.client.post("/api/tunnel/stop").json())
+            # the address of Cloudflare's own API in an error is not a tunnel
+            res = _start("echo 'failed to request quick Tunnel: Post \"https://api.trycloudflare.com/tunnel\": no such host'\nexit 1\n")
+            self.assertFalse(res["ok"])
+            self.assertIn("no such host", res["error"])
 
     def test_ssrf_guard_blocks_metadata_loopback_and_private_ips(self) -> None:
         for bad_url in (
@@ -602,7 +1526,7 @@ class TestV4HardeningAndStability(unittest.TestCase):
         # Gemini /v1beta inlineData
         captured: list[dict[str, Any]] = []
 
-        async def _fake_chat(payload: dict[str, Any], tenant_id: str = "default"):
+        async def _fake_chat(payload: dict[str, Any], tenant_id: str = "default", **_: Any):
             captured.append(payload)
             return {"choices": [{"message": {"role": "assistant", "content": "Image parsed"}, "finish_reason": "stop"}], "usage": {"prompt_tokens": 5, "completion_tokens": 3}}
 
@@ -710,7 +1634,7 @@ class TestV4HardeningAndStability(unittest.TestCase):
         self.assertEqual(pool_keys, [existing, k1, k2])
 
     def test_v41_eval_matrix_regex_delimiters_and_flags(self) -> None:
-        async def _fake_chat(payload: dict[str, Any], tenant_id: str = "default"):
+        async def _fake_chat(payload: dict[str, Any], tenant_id: str = "default", **_: Any):
             prompt = str((payload.get("messages") or [{}])[-1].get("content") or "")
             if "19" in prompt:
                 ans = "323"
@@ -845,13 +1769,12 @@ class TestV4HardeningAndStability(unittest.TestCase):
         self.assertIn("heuristic", tok["estimator"])
 
     def test_v41_no_potemkin_stubs_and_unified_version(self) -> None:
-        from features import WEB_COOKIE_PROVIDERS
-        from version import VERSION
 
         self.assertEqual(VERSION, "4.1.0")
-        self.assertEqual(WEB_COOKIE_PROVIDERS, [])
         self.assertFalse((Path(__file__).resolve().parent.parent / "iishkorouter-blood").exists())
+        # Browser sessions never worked as an API: no provider for them and no field asking for one
         self.assertEqual(sum(1 for p in self.eng.providers.values() if p.get("auth_mode") == "cookie"), 0)
+        self.assertNotIn("sessionKey", self.client.get("/").text)
 
         self.assertEqual(self.client.get("/health").json()["version"], VERSION)
         self.assertEqual(self.client.get("/api/security/status").json()["version"], VERSION)
@@ -860,8 +1783,6 @@ class TestV4HardeningAndStability(unittest.TestCase):
         self.assertEqual(presets["version"], VERSION)
 
     def test_v41_truth_audit_honest_2xx_and_negation_aware_unlimited(self) -> None:
-        import importlib.util
-
         repo_root = Path(__file__).resolve().parent.parent
         ta_path = repo_root / "scripts" / "truth_audit.py"
         if not ta_path.exists():
@@ -948,6 +1869,159 @@ class TestV4HardeningAndStability(unittest.TestCase):
             )
             self.assertEqual(merged["summary"]["keyless_live_now"], 1)
             self.assertEqual(merged["keyless_gateways"][0]["uptime_24h_pct"], 100.0)
+
+
+@unittest.skipUnless(HAS_FASTAPI, "FastAPI / httpx not installed")
+class TestNumbersAreMeasured(unittest.TestCase):
+    """What the dashboard, the status page and the catalog show must come from data, also when the data is bad news."""
+
+    def setUp(self) -> None:
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.dir = Path(tmp.name)
+        self.eng = IishkoRouterEngine(db_path=self.dir / "numbers.db")
+        self.addCleanup(lambda: asyncio.run(self.eng.close()))
+        p = patch.object(router_server, "engine", self.eng)
+        p.start()
+        self.addCleanup(p.stop)
+        self.client = TestClient(router_server.app, raise_server_exceptions=False)
+
+    def _script(self, name: str) -> Any:
+        path = ROUTER_DIR.parent / name
+        if not path.exists():
+            self.skipTest(f"{name} is not in the standalone package")
+        spec = importlib.util.spec_from_file_location(path.stem, path)
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        return module
+
+    def _all_gateways_answer(self, status: int, body: dict[str, Any]):
+        answer = httpx.Response(status, json=body, request=httpx.Request("POST", "https://x.test"))
+        return patch.object(self.eng.client, "post", new=AsyncMock(return_value=answer))
+
+    def test_failures_are_visible_in_the_console_and_in_the_summary(self) -> None:
+        empty = self.client.get("/api/tools/telemetry").json()
+        self.assertEqual((empty["total_calls"], empty["success_rate"]), (0, None))
+        with self._all_gateways_answer(500, {"error": "down"}):
+            r = self.client.post("/v1/chat/completions", json={"model": "auto/keyless", "messages": [{"role": "user", "content": "hi"}]})
+        self.assertGreaterEqual(r.status_code, 500)
+        tel = self.client.get("/api/tools/telemetry").json()
+        self.assertGreater(tel["error_calls"], 0)
+        self.assertEqual((tel["error_calls"], tel["success_rate"]), (tel["total_calls"], 0.0))
+        self.assertEqual({row["level"] for row in tel["console"]}, {"ERR"})
+        self.assertIn("HTTP 500", tel["console"][0]["note"])
+        failed = [it for it in self.client.get("/api/quotas").json()["items"] if it["samples"]]
+        self.assertTrue(failed)
+        self.assertEqual({it["success_rate"] for it in failed}, {0.0})
+
+    def test_dashboard_has_no_numbers_of_its_own(self) -> None:
+        html = (ROUTER_DIR / "dashboard.html").read_text(encoding="utf-8")
+        for invented in ("DEMO_RECENT", "99.2%", "48.6K", "14.2K", "148ms", "||148", "~$1.84", "success_rate||100", "success_rate??100", "workers_count", "manager_model", "*0.32"):
+            self.assertNotIn(invented, html)
+        for card in ("stReady", "stRate", "stIn", "stCache", "stLat", "stSaved", "telOkRate", "pdKeyless"):
+            self.assertRegex(html, rf'id="{card}">—<', card)
+
+    def test_names_from_gateways_are_not_pasted_into_code(self) -> None:
+        for page in (ROUTER_DIR / "dashboard.html", ROUTER_DIR.parent / "docs" / "index.html"):
+            if page.exists():
+                html = page.read_text(encoding="utf-8")
+                self.assertEqual(re.findall(r"""on\w+="[^"]*'\$\{esc\([^"]*""", html), [], page.name)
+
+    def test_routing_policy_from_the_dashboard_is_used(self) -> None:
+        pid = "openrouter"
+        self.eng.save_provider_config(pid, api_keys=["sk-or-v1-first0000000000", "sk-or-v1-second000000000"])
+        picks = lambda mode: (self.eng.cp.update_settings({"routing_policy": {"key_rotation_mode": mode}}), [self.eng._pick_key(pid).key[9:14] for _ in range(4)])[1]
+        self.assertEqual(picks("round-robin"), ["first", "secon", "first", "secon"])
+        self.assertEqual(picks("sticky-until-429"), ["first"] * 4)
+        self.eng.cp.update_settings({"routing_policy": {"circuit_fail_threshold": 1, "circuit_cooldown_sec": 300, "request_timeout_sec": 33}})
+        self.eng._record_failure("vireonix", None, 502, "down")
+        self.assertEqual(self.eng.breakers["vireonix"].state, "OPEN")
+        self.assertGreater(self.eng.breakers["vireonix"].open_until, time.time() + 290)
+        with self._all_gateways_answer(200, {"choices": [{"message": {"content": "ok"}}]}) as post:
+            asyncio.run(self.eng._call_openai_upstream("kilo-ai-gateway", "m", {"messages": []}))
+        self.assertEqual(post.await_args.kwargs["timeout"].read, 33.0)
+
+    def test_old_status_file_does_not_rank_gateways(self) -> None:
+        for updated_at, used in ((time.time() - 3600, True), (time.time() - 9 * 86400, False)):
+            stamp = time.strftime("%Y-%m-%d %H:%M UTC", time.gmtime(updated_at))
+            (self.dir / "status.json").write_text(json.dumps({"updated_at": stamp, "keyless_gateways": [{"id": "vireonix", "reliability_score": 7}]}), encoding="utf-8")
+            with patch.object(router_engine, "ROUTER_DIR", self.dir):
+                self.eng._load_live_status()
+            self.assertEqual("vireonix" in self.eng.live_status_map, used)
+
+    def test_status_page_counts_hours_and_knows_a_living_api(self) -> None:
+        ls = self._script("scripts/live_status.py")
+        presets = {p["id"] for p in json.loads((ROUTER_DIR / "presets.json").read_text(encoding="utf-8"))["providers"]}
+        self.assertEqual(set(ls.FLAGSHIP_BYOK_IDS) - presets, set())
+
+        def answer(req: httpx.Request) -> httpx.Response:
+            if req.url.host == "gemini.test":
+                return httpx.Response(404) if req.method == "GET" else httpx.Response(400, json=[{"error": {"message": "Missing or invalid Authorization header."}}])
+            return httpx.Response(403, html="<title>Attention Required! | Cloudflare</title>")
+
+        async def probe() -> list[bool]:
+            async with httpx.AsyncClient(transport=httpx.MockTransport(answer)) as client:
+                return [(await ls.probe_byok_endpoint(client, {"id": h, "api_base": f"https://{h}.test/v1"}))["ok"] for h in ("gemini", "walled")]
+
+        self.assertEqual(asyncio.run(probe()), [True, False])
+        row = {"id": "g1", "name": "G1", "kind": "keyless_chat", "http_status": 200, "ttft_ms": 400, "total_ms": 500, "tokens_per_sec": 35.0, "status_label": "LIVE_200", "error": ""}
+        doc = None
+        for ts, ok in (("2027-01-01 01:00 UTC", False), ("2027-01-02 07:00 UTC", True), ("2027-01-02 08:00 UTC", True)):
+            doc = ls.merge_rolling_history(doc, [{**row, "ok": ok}], ts)
+        self.assertEqual((doc["keyless_gateways"][0]["samples_24h"], doc["keyless_gateways"][0]["uptime_24h_pct"]), (2, 100.0))
+        self.assertIn("**100.0%** of 2", ls.render_status_md(doc))
+
+    def test_audit_reads_money_and_hurdles_correctly(self) -> None:
+        ta = self._script("scripts/truth_audit.py")
+        for text, usd in (("$13 monthly", 13), ("$5k credits", 5000), ("$1.5M", 1_500_000), ("€200 / mo", 200)):
+            self.assertEqual(ta._extract_max_usd(text), usd)
+        for caveat, hurdle in (("No credit card, email only.", False), ("Works without a phone", False), ("Credit card required.", True), ("Без карты, approval takes a week", True)):
+            self.assertEqual(ta._has_hurdle(caveat), hurdle, caveat)
+
+    def test_one_bad_night_does_not_delete_a_service(self) -> None:
+        ta = self._script("scripts/truth_audit.py")
+        entry = {"department": "02-parsing-scraping-search", "url": "https://x.test", "signup": "email", "tier": "permanent", "free_offer": "x", "card_required": False}
+        (self.dir / "catalog.json").write_text(json.dumps({"total": 9, "providers": [{**entry, "id": n, "name": n} for n in ("steady", "flaky", "gone")]}), encoding="utf-8")
+        dead: set[str] = set()
+
+        async def audit_one(_client: Any, _sem: Any, item: dict[str, Any], probe_api: bool = True) -> dict[str, Any]:
+            down = item["id"] in dead
+            res = {**{k: item[k] for k in ("id", "name", "department", "url", "signup")}, "status": "dead" if down else "verified", "http_code": 0 if down else 200, "latency_ms": 100, "api_probe_status": "", "reason": "TIMEOUT" if down else ""}
+            res["abuz_score"], res["abuz_grade"] = ta.compute_abuz_score(item, res)
+            return res
+
+        args = argparse.Namespace(single=None, flagships_only=False, dept=None, keyless_only=False, limit=0, workers=2, timeout=5, no_api_probe=True, prune=True, stamp_scores=True, write_report=True)
+        nights = []
+        with patch.object(ta, "audit_one", audit_one), patch.object(ta, "ROOT", self.dir), patch.object(ta, "DATA_DIR", self.dir), contextlib.redirect_stdout(io.StringIO()):
+            for dead in ({"flaky", "gone"}, {"gone"}):
+                asyncio.run(ta.run_audit(args))
+                catalog = json.loads((self.dir / "catalog.json").read_text(encoding="utf-8"))
+                self.assertEqual(catalog["total"], len(catalog["providers"]))
+                nights.append({p["id"]: p["audit_status"] for p in catalog["providers"]})
+        self.assertEqual(nights, [{"steady": "verified", "flaky": "unreachable", "gone": "unreachable"}, {"steady": "verified", "flaky": "verified"}])
+
+    def test_catalog_tools_tell_agents_about_cards_and_catches(self) -> None:
+        mcp = self._script("mcp_server/iishko_mcp.py")
+        needs_card = {p["id"] for p in json.loads((ROUTER_DIR.parent / "data" / "catalog.json").read_text(encoding="utf-8"))["providers"] if p["card_required"]}
+        self.assertTrue(needs_card)
+        for query in ("aws credits", "google cloud", "hosting", "database"):
+            items = mcp.tool_find_abuz({"query": query, "no_card_only": True, "limit": 30})["items"]
+            self.assertTrue(items)
+            self.assertEqual({it["id"] for it in items} & needs_card, set(), query)
+            self.assertTrue(all("caveat" in it for it in items))
+            for it in mcp.tool_find_abuz({"query": query, "no_card_only": False, "limit": 30})["items"]:
+                self.assertEqual(it["no_card"], it["id"] not in needs_card)
+
+    def test_import_sorts_by_whole_words(self) -> None:
+        classify = self._script("scripts/sync_from_parser.py").classify
+        for title, department in (
+            ("Free AI video generator", "04-multimodal-media"),
+            ("Text to speech with 50 voices, provided free", "04-multimodal-media"),
+            ("Client for weather data", "01-llm-inference"),
+            ("CLI coding agents", "03-coding-agents-ide"),
+            ("GPU sandboxes", "05-compute-vps-sandboxes"),
+        ):
+            self.assertEqual(classify({"title": title})[0], department, title)
 
 
 if __name__ == "__main__":

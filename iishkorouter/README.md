@@ -1,7 +1,7 @@
 <div align="center">
 
 <a href="https://7shdcd77cb-ship-it.github.io/awesome-free-ai-apis/demo.html">
-  <img alt="iishkoRouter v4.1 — Hardened Self-Hosted Free AI Gateway · 5 Streaming Protocols · 16 MCP Tools · 16 1-Click Auto-Configs · Studio UI" src="../assets/iishkorouter-preview.gif" width="100%">
+  <img alt="iishkoRouter v4.1 — Hardened Self-Hosted Free AI Gateway · 5 Streaming Protocols · 17 MCP Tools · 16 1-Click Auto-Configs · Studio UI" src="../assets/iishkorouter-preview.gif" width="100%">
 </a>
 
 <sub>▶ <a href="https://7shdcd77cb-ship-it.github.io/awesome-free-ai-apis/demo.html"><b>Watch HD MP4 (1920×1080, silent)</b></a> &nbsp;·&nbsp; <a href="https://t.me/Iishkorouterbot"><b>🤖 @Iishkorouterbot</b></a> &nbsp;·&nbsp; <a href="https://t.me/iishkoai"><b>✨ @iishkoai (Free in TG)</b></a> &nbsp;·&nbsp; <a href="https://t.me/AlStack"><b>@AlStack</b></a></sub>
@@ -10,11 +10,17 @@
 
 # ⚡ iishkoRouter v4.1 — Hardened Self-Hosted Free AI Gateway (`@AlStack`)
 
-Self-hosted local AI gateway (`http://127.0.0.1:20128`) featuring **8 routing strategies** (including **`auto/fastest` Hedged TTFT Race** — fires top-2 healthy gateways in parallel and returns the first `200 OK` response/stream while canceling the slower sibling), **5 streaming protocols** (`OpenAI /v1/chat/completions`, `Anthropic /v1/messages` with native `thinking_delta`, `cache_control` prompt caching & vision, `Codex CLI /v1/responses` SSE + tool calling, `Gemini /v1beta/:streamGenerateContent` SSE + `functionDeclarations`, and **16-tool MCP Server `/mcp`**), **zero-leak SQLite WAL persistence**, **localhost-locked CORS + anti-CSRF admin auth + SSRF guards**, **pre-emptive `Retry-After` / `x-ratelimit-*` cooldowns**, **16-Tool 1-Click IDE/CLI Auto-Config** (`.iishko.bak` backups + rollback), **Local GPU & CLI Auto-Import** (`Ollama`, `LM Studio`, `vLLM`, `llama.cpp`, `gh auth token`), and a **30-test offline CI suite**.
+Self-hosted local AI gateway (`http://127.0.0.1:20128`) featuring **8 routing strategies** (including **`auto/fastest` Hedged TTFT Race** — fires top-2 healthy gateways in parallel and returns the first `200 OK` response/stream while canceling the slower sibling), **5 streaming protocols** (`OpenAI /v1/chat/completions`, `Anthropic /v1/messages` with native `thinking_delta`, `cache_control` prompt caching & vision, `Codex CLI /v1/responses` SSE + tool calling, `Gemini /v1beta/:streamGenerateContent` SSE + `functionDeclarations`, and **17-tool MCP Server `/mcp`**), **zero-leak SQLite WAL persistence**, **localhost-locked CORS + anti-CSRF admin auth + SSRF guards**, **pre-emptive `Retry-After` / `x-ratelimit-*` cooldowns**, **16-Tool 1-Click IDE/CLI Auto-Config** (`.iishko.bak` backups + rollback), **import of local models and of keys you already have** (`Ollama`, `LM Studio`, `vLLM`, `llama.cpp`, `.env`), and an **offline test suite**.
 
-> **Honest provider split:** Out of the pre-wired API-compatible providers in `presets.json`, **6 gateways work immediately with zero keys (`auto/keyless`)** (`Kilo AI`, `Vireonix`, `FLM Stonechat`, `TensorNet`, `Pollinations`, `deRouter TEE`). All other entries (`OpenRouter`, `Groq`, `NVIDIA NIM`, `Google AI Studio`, `Cerebras`, `Mistral`, etc.) are ready-to-wire presets where you bring your own free API keys (BYOK) for multi-key rotation and automatic failover. Non-OpenAI browser web-cookie stubs were removed in `v4.1`.
+> **Who answers you.** Without any key, **6 gateways** do (`auto/keyless`): `Kilo AI Gateway`, `Vireonix`, `FLM`, `Free.ai API`, `APIsFreeLLM`, `FreeAPIAI`. They pick the model themselves, and they see your prompts, code included. Every other combo falls back to them too: `auto/coding` reaches Opus or GPT only after you add a key for a provider that has them. All other presets (`OpenRouter`, `Groq`, `NVIDIA NIM`, `Google AI Studio`, `Cerebras`, …) wait for your own free keys.
+>
+> **Vendors that may charge you** (OpenAI, Anthropic, Mistral, DeepSeek, xAI, Perplexity, Together, Fireworks, SambaNova) are never called by the `auto/*` combos. Their keys are used only when you ask for the vendor's own model, such as `gpt-…`, `claude-…` or `openai/<model>`.
 
-Point **Claude Code, Cursor, Codex CLI, OpenCode, Cline, Windsurf, Zed, Continue, Aider, Gemini CLI, Goose, OpenHands, or any MCP/OpenAI/Gemini agent** to **`http://127.0.0.1:20128`** in **1 click**.
+Point **Claude Code, Codex CLI, OpenCode, Cline, Zed, Continue, Aider, Goose, OpenHands, or any OpenAI/Anthropic/Gemini agent** to **`http://127.0.0.1:20128`** in **1 click**. **Cursor, Windsurf and Gemini CLI** get the MCP tools the same way, and their model is switched by hand. For Gemini CLI, choose `/auth` → "Use Gemini API key" once and start it like this:
+
+```bash
+GOOGLE_GEMINI_BASE_URL=http://127.0.0.1:20128 GEMINI_API_KEY=iishko-local gemini -m auto/coding
+```
 
 ## Quick Start & Power CLI (1 Command)
 
@@ -34,30 +40,49 @@ iishkorouter sync export backup.json # Export combos, aliases, settings & budget
 ```bash
 docker compose -f iishkorouter/docker-compose.yml up -d
 ```
+The port is open only to your own computer. From inside the container the router cannot edit the settings of your IDE, so 1-click setup shows the text to paste instead.
 
-### Option C — Linux `systemd` 24/7 Service
+### Option C — Linux `systemd` 24/7 Service (your account, no root)
+Install with option A first, then:
 ```bash
-sudo cp iishkorouter/iishkorouter.service /etc/systemd/system/
-sudo systemctl daemon-reload && sudo systemctl enable --now iishkorouter
+mkdir -p ~/.config/systemd/user
+cp ~/.iishkorouter/iishkorouter/iishkorouter.service ~/.config/systemd/user/
+systemctl --user enable --now iishkorouter
+loginctl enable-linger   # keep it running after you log out
 ```
 
 ### Option D — Python Local / Windows
 ```bash
 pip install -r iishkorouter/requirements.txt
 python3 iishkorouter/server.py --host 127.0.0.1 --port 20128
-python3 -m unittest iishkorouter/test_router.py -v   # 33-test offline protocol, security & empirical reliability suite
+python3 -m unittest iishkorouter/test_router.py -v   # offline tests
 ```
 
-Open **`http://127.0.0.1:20128/`** — **`auto/fastest`**, **`auto/keyless`**, **`auto/smart`**, **`auto/coding`**, and **`auto/uncensored`** work immediately via the verified keyless pool (ranked by empirical 24h uptime & TTFT from `status.json`), and scale cleanly as you drop in your free BYOK keys. See [`FORENSIC_CALIBRATION.md`](FORENSIC_CALIBRATION.md) for the honest empirical calibration & false-positive analysis of the experimental 7-Layer Forensic Probe.
+Open **`http://127.0.0.1:20128/`** — **`auto/fastest`**, **`auto/keyless`**, **`auto/smart`**, **`auto/coding`**, and **`auto/uncensored`** work immediately via the verified keyless pool (ranked by your own requests and, for the first 3 days after an update, by the public probes in `status.json`), and get better as you add your own free keys. What the experimental 7-Layer Forensic Probe can and cannot tell is described in [`FORENSIC_CALIBRATION.md`](FORENSIC_CALIBRATION.md).
+
+## Who May Use Your Router
+
+Programs on your own computer need no key: any API key they send is fine. Everybody else needs an **access key**, because requests through the router spend your keys and your limits.
+
+| Who asks | What they need |
+|---|---|
+| Programs and desktop apps on this computer | Nothing. To ask them for a key as well, turn on «Ключ доступа и для этого компьютера» in the settings |
+| Anyone through Cloudflare Tunnel or Tailscale | An access key. The dashboard shows it next to the tunnel address |
+| Other computers in your network | An access key. `IISHKO_TRUST_LAN=1` lets the whole private network in without one, and opens the dashboard with your keys to it too |
+| A website open in your browser | An access key, or its address in `IISHKO_CORS_ORIGINS`, for example `https://chat.example.com` |
+
+Create and revoke access keys in the dashboard: **«Настройки и ACL» → «Ключи доступа»** (Settings → Access keys). Use one as `Authorization: Bearer isk_…` or wherever the program expects its API key.
+
+The dashboard itself opens without a password only on this computer. From anywhere else it asks for the admin token. That is the text in the file `.iishko_admin_token` next to `iishko_state.db`, or your own value in `IISHKO_ADMIN_TOKEN`.
 
 ## What's Inside `v4.1`
 
 | Module | Capabilities |
 |---|---|
 | **Hedged TTFT Race (`auto/fastest`) & Pre-Emptive Failover** | Strategy #8 (`race`) fires top-2 healthy gateways simultaneously and returns the fastest `200 OK` response/stream while canceling the slower sibling. Parses upstream `Retry-After` and `x-ratelimit-remaining-*` headers to proactively switch keys/providers before hitting `429`. |
-| **5 Streaming Protocols + Prompt Caching & Vision** | OpenAI `/v1/chat/completions`, Anthropic `/v1/messages` (native `thinking_delta`, `tool_use`, `cache_control` preservation & image blocks), Codex `/v1/responses` SSE + `function_call`, Gemini `/v1beta/:streamGenerateContent` SSE + `functionDeclarations`, and **16-tool `/mcp` Server**. |
-| **Security & Reliability Hardening** | Localhost-locked CORS, SameSite-Strict admin token + anti-CSRF middleware on control-plane routes, SSRF URL validation (blocks loopback/private/metadata IPs & redirects), deterministic `closing()` SQLite connections (zero FD leaks), and at-rest key encryption (`security.py` — protects against accidental DB dumps/copies; set `IISHKO_VAULT_KEY` env var to keep the key off disk). |
-| **16-Tool Auto-Config, Local GPU Auto-Import & Power CLI** | Auto-configures 16 IDEs/CLIs with `.iishko.bak` rollback; auto-imports `Ollama`, `LM Studio`, `vLLM`, `llama.cpp`, `gh auth token`, `.env`, `~/.claude`, `~/.codex`, `opencode`; terminal `chat`, `bench`, `watch`, `sync`, `verify`, `setup`. |
+| **5 Streaming Protocols + Prompt Caching & Vision** | OpenAI `/v1/chat/completions`, Anthropic `/v1/messages` (native `thinking_delta`, `tool_use`, `cache_control` preservation & image blocks), Codex `/v1/responses` SSE + `function_call`, Gemini `/v1beta/:streamGenerateContent` SSE + `functionDeclarations`, and **17-tool `/mcp` Server** (9 tools if you copy the `iishkorouter/` folder alone, without `mcp_server/` and `data/`). |
+| **Security & Reliability Hardening** | Access keys for everybody who is not on this computer, localhost-locked CORS, SameSite-Strict admin token + anti-CSRF middleware on control-plane routes, SSRF URL validation (blocks loopback/private/metadata IPs & redirects), deterministic `closing()` SQLite connections (zero FD leaks), and at-rest key encryption (`security.py` — protects against accidental DB dumps/copies; set `IISHKO_VAULT_KEY` env var to keep the key off disk). |
+| **16-Tool Auto-Config, Local GPU Auto-Import & Power CLI** | Configures 16 IDEs/CLIs and restores their files exactly as they were; finds `Ollama`, `LM Studio`, `vLLM`, `llama.cpp` and the keys in your environment, `.env`, `~/.claude`, `~/.codex` and `opencode`. A key is taken only if it belongs to the provider itself and not to another proxy, and the GitHub token of `gh` is never taken, because it opens your repositories; terminal `chat`, `bench`, `watch`, `sync`, `verify`, `setup`. |
 | **Studio Tools & 7-Layer Forensic Probe** | OpenAI + Anthropic 7-Layer Forensic Probe (wire echo, wrapper bloat, usage-delta sanity, native `tool_calls`, dynamic randomized Python closure trace, strict `CANARY_7749` system-role test, speed/headers + Fraud A vs B), SSRF-guarded 30x Bulk Key Checker (append-safe auto-import, masked output), `/regex/` Eval Matrix, Heuristic Token & Cost Estimator (char/script ratios), Recursive JSON Schema Validator & Auto-Repair, Lexical TF-IDF Debugger (`$0`, non-neural), Secret Firewall + optional Luhn-verified PII redaction (supports both string & multimodal list messages). |
 
 ---

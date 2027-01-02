@@ -39,11 +39,13 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import HTMLResponse, JSONResponse, Response, StreamingResponse
 import uvicorn
 
-from engine import IishkoRouterEngine
+from engine import GuardrailBlocked, IishkoRouterEngine
+from features import DEFAULT_ROUTING_POLICY
 from mcp_server import handle_mcp_rpc
-from token_compactor import compact_text, estimate_tokens, scrub_secrets
+from token_compactor import compact_text, estimate_payload_tokens, estimate_tokens, scrub_secrets
 from translator import (
     chat_to_responses_response,
+    gemini_to_openai_request,
     openai_sse_to_responses_sse,
     responses_to_chat_request,
 )
@@ -66,11 +68,11 @@ from v36_tools import (
     run_bulk_key_check,
 )
 try:
-    from security import db_conn, validate_external_url
-    from version import VERSION
+    from security import EXTRA_ORIGINS, db_conn, validate_external_url
+    from version import USER_AGENT, VERSION
 except ImportError:
-    from iishkorouter.security import db_conn, validate_external_url
-    from iishkorouter.version import VERSION
+    from iishkorouter.security import EXTRA_ORIGINS, db_conn, validate_external_url
+    from iishkorouter.version import USER_AGENT, VERSION
 
 DASHBOARD_PATH = ROUTER_DIR / "dashboard.html"
 engine: IishkoRouterEngine | None = None
@@ -79,7 +81,7 @@ engine: IishkoRouterEngine | None = None
 @asynccontextmanager
 async def lifespan(_app: FastAPI):
     global engine
-    engine = IishkoRouterEngine()
+    engine = IishkoRouterEngine(port=_app.state.port)
     try:
         yield
     finally:
@@ -88,11 +90,11 @@ async def lifespan(_app: FastAPI):
 
 
 app = FastAPI(title="iishkoRouter", version=VERSION, lifespan=lifespan)
+app.state.port = 20128  # `serve` sets the real one: 1-click configs and the tunnel point to it
 
-_EXTRA_CORS = [o.strip() for o in os.environ.get("IISHKO_CORS_ORIGINS", "").split(",") if o.strip()]
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=_EXTRA_CORS,
+    allow_origins=EXTRA_ORIGINS,
     allow_origin_regex=r"^https?://(?:127\.0\.0\.1|localhost|\[::1\])(?::\d{1,5})?$",
     allow_credentials=True,
     allow_methods=["*"],
@@ -104,19 +106,32 @@ app.add_middleware(
 def _eng() -> IishkoRouterEngine:
     global engine
     if engine is None:
-        engine = IishkoRouterEngine()
+        engine = IishkoRouterEngine(port=app.state.port)
     return engine
 
 
+KEY_NEEDED = (
+    "iishkoRouter: this request needs an access key. Programs on this computer are let in without one while `require_api_key` is off, "
+    "requests through a tunnel, from another device or from a website are not. "
+    "Create a key in the dashboard («Настройки и ACL», «Ключи доступа») and send it as `Authorization: Bearer isk_...`."
+)
+
+
 @app.middleware("http")
-async def security_control_plane_guard(request: Request, call_next):
-    path = request.url.path
-    if request.method != "OPTIONS" and (path.startswith("/api/") or path == "/mcp"):
+async def access_guard(request: Request, call_next):
+    """The dashboard API needs the admin token, the model API an access key. On this computer neither is asked for."""
+    path = request.scope["path"]  # not `request.url.path`: older Starlette builds that from the Host header, which the caller writes
+    if request.method != "OPTIONS":
         e = _eng()
-        need_tok = (path == "/api/sync/export" and str(request.query_params.get("include_secrets", "")).lower() in ("1", "true", "yes"))
-        ok, reason = e.admin_auth.authorize(request, require_explicit_token=need_tok)
-        if not ok:
-            return JSONResponse({"detail": reason, "code": "admin_auth_required"}, status_code=401)
+        if path.startswith("/api/") or path == "/mcp":
+            need_tok = (path == "/api/sync/export" and str(request.query_params.get("include_secrets", "")).lower() in ("1", "true", "yes"))
+            ok, reason = e.admin_auth.authorize(request, require_explicit_token=need_tok)
+            if not ok:
+                return JSONResponse({"detail": reason, "code": "admin_auth_required"}, status_code=401)
+        elif path.startswith(("/v1/", "/v1beta/")) or path == "/metrics":
+            at_home = e.admin_auth.is_trusted_local(request, model_api=True) and not e.cp.get_settings().get("require_api_key")
+            if not (at_home or e.cp.is_acl_key(_raw_auth_token(request)) or e.admin_auth.has_valid_token(request)):
+                return JSONResponse({"detail": KEY_NEEDED, "code": "access_key_required"}, status_code=401)
     resp = await call_next(request)
     resp.headers.setdefault("X-Content-Type-Options", "nosniff")
     resp.headers.setdefault("X-Frame-Options", "SAMEORIGIN")
@@ -124,9 +139,14 @@ async def security_control_plane_guard(request: Request, call_next):
     return resp
 
 
+def _raw_auth_token(request: Request) -> str:
+    """OpenAI clients, Anthropic clients and Gemini clients each have their own place for the key."""
+    h = request.headers
+    return h.get("authorization") or h.get("x-api-key") or h.get("x-goog-api-key") or request.query_params.get("key") or ""
+
+
 def _tenant_from_request(request: Request) -> str:
-    auth = request.headers.get("authorization") or request.headers.get("x-api-key") or "local"
-    return hashlib.sha256(auth.encode("utf-8")).hexdigest()[:16]
+    return hashlib.sha256((_raw_auth_token(request) or "local").encode("utf-8")).hexdigest()[:16]
 
 
 _CATALOG_CACHE: dict[str, Any] = {"mtime": 0.0, "providers": []}
@@ -152,7 +172,7 @@ async def dashboard(request: Request) -> HTMLResponse:
     e = _eng()
     html_body = DASHBOARD_PATH.read_text(encoding="utf-8") if DASHBOARD_PATH.exists() else f"<h1>iishkoRouter v{VERSION}</h1><p>Gateway live on /v1 and /mcp</p>"
     resp = HTMLResponse(html_body)
-    if e.admin_auth.is_trusted_local(request):
+    if e.admin_auth.is_trusted_local(request):  # elsewhere the dashboard asks for the token
         resp.set_cookie(
             key="iishko_admin",
             value=e.admin_auth.token,
@@ -165,16 +185,20 @@ async def dashboard(request: Request) -> HTMLResponse:
 
 @app.get("/api/security/status")
 async def api_security_status() -> dict[str, Any]:
+    """What is really true right now. Something that is always `true` tells nobody anything."""
     e = _eng()
+    with db_conn(e.db_path) as conn:
+        stored = [k for (raw,) in conn.execute("SELECT api_keys_json FROM provider_keys") for k in json.loads(raw or "[]")]
     return {
         "ok": True,
         "version": VERSION,
-        "vault_encrypted": True,
-        "cors_locked_localhost": True,
-        "admin_auth_enforced": True,
-        "ssrf_guard_active": True,
-        "sqlite_closing_pool": True,
-        "ratelimit_preempt_active": True,
+        "provider_keys_stored": len(stored),
+        "provider_keys_in_plain_text": sum(1 for k in stored if not k.startswith(e.vault.PREFIX)),
+        "access_keys": sum(1 for k in e.cp.list_acl_keys() if k["enabled"]),
+        "key_required_on_this_computer": bool(e.cp.get_settings().get("require_api_key")),
+        "private_network_trusted": e.admin_auth.trust_lan,
+        "extra_origins": EXTRA_ORIGINS,
+        "tunnel_running": e.tunnels.status()["running"],
         "ratelimit_telemetry": e.ratelimit_telemetry,
         "admin_token_file": str(e.admin_auth.token_file),
     }
@@ -187,7 +211,6 @@ async def health() -> dict[str, Any]:
         "ok": True,
         "service": "iishkoRouter",
         "version": VERSION,
-        "security_hardened": True,
         "runtime": "python-fastapi",
         "uptime_sec": int(time.time() - getattr(e, "started_at", time.time())),
         "providers_total": len(e.providers),
@@ -281,14 +304,15 @@ async def list_models() -> dict[str, Any]:
     return {"object": "list", "data": data}
 
 
-def _raw_auth_token(request: Request) -> str:
-    return request.headers.get("authorization") or request.headers.get("x-api-key") or ""
-
-
 def _check_acl(e: IishkoRouterEngine, request: Request, model_req: str) -> None:
     ok, reason = e.cp.verify_acl(_raw_auth_token(request), model_req)
     if not ok:
         raise HTTPException(status_code=403, detail=reason)
+
+
+def _refused(exc: PermissionError) -> HTTPException:
+    """A rate or budget limit is worth retrying later (429), a blocked prompt is not (400)."""
+    return HTTPException(status_code=400 if isinstance(exc, GuardrailBlocked) else 429, detail=str(exc))
 
 
 @app.post("/v1/chat/completions")
@@ -299,7 +323,7 @@ async def chat_completions(request: Request):
     try:
         res = await e.chat_completions(payload, tenant_id=_tenant_from_request(request))
     except PermissionError as exc:
-        raise HTTPException(status_code=429, detail=str(exc)) from exc
+        raise _refused(exc) from exc
     except Exception as exc:
         raise HTTPException(status_code=502, detail=str(exc)) from exc
     if isinstance(res, tuple):
@@ -397,10 +421,13 @@ async def gemini_v1beta(model_action: str, request: Request):
     is_stream = ("streamGenerateContent" in model_action) or (request.query_params.get("alt") == "sse")
     _check_acl(e, request, model)
     payload = await request.json()
+    if model_action.endswith(":countTokens"):
+        req = gemini_to_openai_request(payload.get("generateContentRequest") or payload, model, False)
+        return {"totalTokens": estimate_payload_tokens(req["messages"], req.get("tools"))}
     try:
         res = await e.gemini_generate_content(model, payload, stream=is_stream, tenant_id=_tenant_from_request(request))
     except PermissionError as exc:
-        raise HTTPException(status_code=429, detail=str(exc)) from exc
+        raise _refused(exc) from exc
     except Exception as exc:
         raise HTTPException(status_code=502, detail=str(exc)) from exc
     if isinstance(res, tuple):
@@ -415,7 +442,11 @@ async def anthropic_messages(request: Request):
     payload = await request.json()
     _check_acl(e, request, str(payload.get("model") or "auto/coding"))
     try:
-        res = await e.anthropic_messages(payload)
+        # Claude Code needs all of them to arrive: https://code.claude.com/docs/en/llm-gateway-protocol
+        passed_on = {k: v for k, v in request.headers.items() if k.startswith("anthropic-")}
+        res = await e.anthropic_messages(payload, tenant_id=_tenant_from_request(request), client_headers=passed_on)
+    except PermissionError as exc:
+        raise _refused(exc) from exc
     except Exception as exc:
         raise HTTPException(status_code=502, detail=str(exc)) from exc
     if isinstance(res, tuple):
@@ -427,7 +458,7 @@ async def anthropic_messages(request: Request):
 @app.post("/v1/messages/count_tokens")
 async def anthropic_count_tokens(request: Request) -> dict[str, int]:
     payload = await request.json()
-    return {"input_tokens": estimate_tokens(json.dumps(payload.get("messages", []), ensure_ascii=False) + str(payload.get("system", "")))}
+    return {"input_tokens": estimate_payload_tokens(payload.get("system"), payload.get("messages"), payload.get("tools"))}
 
 
 @app.post("/v1/responses")
@@ -440,27 +471,30 @@ async def openai_responses(request: Request):
     want_stream = bool(payload.get("stream", False))
     chat_req["stream"] = want_stream
     try:
-        res = await e.chat_completions(chat_req, tenant_id=_tenant_from_request(request))
+        res = await e.chat_completions(chat_req, tenant_id=_tenant_from_request(request), protocol="responses")
     except PermissionError as exc:
-        raise HTTPException(status_code=429, detail=str(exc)) from exc
+        raise _refused(exc) from exc
     except Exception as exc:
         raise HTTPException(status_code=502, detail=str(exc)) from exc
     if want_stream and isinstance(res, tuple):
         stream_iter, hdrs = res
         return StreamingResponse(
-            openai_sse_to_responses_sse(stream_iter, req_model),
+            openai_sse_to_responses_sse(stream_iter, hdrs.get("X-Iishko-Model") or req_model, int(hdrs.get("X-Iishko-Prompt-Tokens") or 0)),
             media_type="text/event-stream",
             headers={**hdrs, "X-Iishko-Protocol": "openai-responses-sse"},
         )
     if not isinstance(res, dict):
         raise HTTPException(status_code=500, detail="Unexpected stream response")
-    return JSONResponse(chat_to_responses_response(res, req_model))
+    estimate = estimate_payload_tokens(chat_req["messages"], chat_req.get("tools"))
+    return JSONResponse(chat_to_responses_response(res, (res.get("_iishko") or {}).get("model") or req_model, estimate))
 
 
 @app.post("/mcp")
-async def mcp_endpoint(request: Request) -> JSONResponse:
+async def mcp_endpoint(request: Request) -> Response:
     e = _eng()
     body = await request.json()
+    if isinstance(body, dict) and "id" not in body:  # a notification, e.g. notifications/initialized
+        return Response(status_code=202)
     return JSONResponse(await handle_mcp_rpc(e, body))
 
 
@@ -554,7 +588,8 @@ async def api_add_custom_provider(request: Request) -> dict[str, Any]:
 @app.post("/api/providers/{provider_id}")
 async def api_save_provider(provider_id: str, request: Request) -> dict[str, Any]:
     body = await request.json()
-    cbase = str(body.get("custom_base", "")).strip()
+    cbase = None if body.get("custom_base") is None else str(body["custom_base"]).strip()
+    cmodel = body.get("custom_model", body.get("default_model"))
     if cbase:
         ok_u, err_u = validate_external_url(cbase, allow_local=bool(body.get("allow_local")))
         if not ok_u:
@@ -582,7 +617,7 @@ async def api_save_provider(provider_id: str, request: Request) -> dict[str, Any
             api_keys=parsed_keys,
             enabled=bool(body.get("enabled", True)),
             custom_base=cbase,
-            custom_model=str(body.get("custom_model") or body.get("default_model") or ""),
+            custom_model=None if cmodel is None else str(cmodel),
         )
     except KeyError as exc:
         raise HTTPException(status_code=404, detail=str(exc)) from exc
@@ -681,7 +716,7 @@ async def api_create_acl_key(request: Request) -> dict[str, Any]:
         allowed = [x.strip() for x in allowed.replace("\n", ",").split(",") if x.strip()]
     label = str(body.get("label") or body.get("name") or "Client Key")
     created = _eng().cp.create_acl_key(label, allowed)
-    return {"ok": True, "key": created, "api_key": created.get("raw_key") or created.get("api_key", "")}
+    return {"ok": True, "key": created, "api_key": created["token"]}
 
 
 @app.delete("/api/acl-keys/{key_id}")
@@ -758,22 +793,22 @@ async def api_cli_status(combo: str = "auto/coding", api_key: str = "iishko-loca
 @app.post("/api/cli/apply")
 async def api_cli_apply(request: Request) -> dict[str, Any]:
     body = await request.json()
-    return _eng().cli_tools.apply(
-        str(body.get("tool") or body.get("tool_id") or ""),
-        combo=str(body.get("combo") or body.get("model") or "auto/coding"),
-        api_key=str(body.get("api_key") or "iishko-local"),
-    )
+    combo = str(body.get("combo") or body.get("model") or "auto/coding")
+    res = _eng().cli_tools.apply(str(body.get("tool") or body.get("tool_id") or ""), combo=combo, api_key=str(body.get("api_key") or "iishko-local"))
+    return {**res, "warning": _eng().keyless_warning(combo) if res.get("ok") else ""}
 
 
 @app.post("/api/cli/apply-all")
 async def api_cli_apply_all(request: Request) -> dict[str, Any]:
     body = await request.json()
-    return _eng().cli_tools.apply_all(
+    combo = str(body.get("combo") or body.get("model") or "auto/coding")
+    res = _eng().cli_tools.apply_all(
         mode=str(body.get("mode") or "detected"),
-        combo=str(body.get("combo") or body.get("model") or "auto/coding"),
+        combo=combo,
         api_key=str(body.get("api_key") or "iishko-local"),
         tools=body.get("tools") if isinstance(body.get("tools"), list) else None,
     )
+    return {**res, "warning": _eng().keyless_warning(combo) if res.get("applied_count") else ""}
 
 
 @app.post("/api/cli/restore")
@@ -787,15 +822,22 @@ async def api_cli_restore_all() -> dict[str, Any]:
     return _eng().cli_tools.restore_all()
 
 
+def _with_tunnel_key(e: IishkoRouterEngine, status: dict[str, Any]) -> dict[str, Any]:
+    """The address is public, so whoever uses it needs this key."""
+    return {**status, "api_key": e.cp.tunnel_key()} if status["running"] else status
+
+
 @app.get("/api/tunnel/status")
 async def api_tunnel_status() -> dict[str, Any]:
-    return _eng().tunnels.status()
+    e = _eng()
+    return _with_tunnel_key(e, await asyncio.to_thread(e.tunnels.status))
 
 
 @app.post("/api/tunnel/start")
 async def api_tunnel_start() -> dict[str, Any]:
     e = _eng()
-    return e.tunnels.start_cloudflare(port=e.port)
+    res = await asyncio.to_thread(e.tunnels.start_cloudflare, e.port)
+    return _with_tunnel_key(e, res) if res["ok"] else res
 
 
 @app.post("/api/tunnel/stop")
@@ -868,11 +910,12 @@ async def api_quotas() -> dict[str, Any]:
             "name": p.get("name", pid),
             "url": p.get("url", ""),
             "auth_mode": it.get("auth_mode", "api_key"),
-            "abuz_score": p.get("abuz_score", 80),
-            "quota": p.get("quota") or p.get("quota_summary") or "Free tier",
-            "status": it.get("status", "healthy"),
-            "success_rate": it.get("success_rate", 100.0),
-            "avg_latency_ms": it.get("avg_latency_ms", 0),
+            "abuz_score": p.get("abuz_score"),
+            "quota": p.get("quota") or p.get("quota_summary") or "",
+            "status": it["status"],
+            "samples": it["samples"],
+            "success_rate": it["success_rate"],
+            "avg_latency_ms": it["avg_latency_ms"],
             "cooldown_sec": cooldown,
             "keys_count": len(e.key_pools.get(pid) or []),
         })
@@ -1036,7 +1079,7 @@ async def api_add_webhook(request: Request) -> dict[str, Any]:
     e = _eng()
     hooks = list(e.cp.get_settings().get("webhooks") or [])
     wid = f"wh-{int(time.time())}"
-    hooks.append({"id": wid, "url": url, "events": body.get("events") or ["circuit_open", "quota_80", "swarm_done"], "enabled": True})
+    hooks.append({"id": wid, "url": url, "events": ["circuit_open"], "enabled": True})
     e.cp.update_settings({"webhooks": hooks})
     return {"ok": True, "webhooks": hooks}
 
@@ -1062,7 +1105,7 @@ async def api_export(target: str, combo: str = "auto/coding") -> dict[str, Any]:
                 "baseUrl": p.get("api_base") or p.get("anthropic_base"),
                 "apiKey": "" if p["keyless"] else f"${{{p['env_key']}}}",
                 "models": p.get("models") or [p.get("default_model", "auto")],
-                "notes": f"Abuz {p.get('abuz_score', 0)}/100 · {p.get('quota_summary', '')}",
+                "notes": " · ".join(x for x in (f"Abuz {p['abuz_score']}/100" if p.get("abuz_score") is not None else "", p.get("quota_summary") or "") if x),
             }
             for p in ready
         ]
@@ -1138,7 +1181,7 @@ async def api_tools_probe_url(request: Request) -> dict[str, Any]:
     ok_u, err_u = validate_external_url(base, allow_local=bool(body.get("allow_local")))
     if not ok_u:
         raise HTTPException(status_code=400, detail=err_u)
-    headers: dict[str, str] = {"User-Agent": "iishkoRouter/3.2"}
+    headers: dict[str, str] = {"User-Agent": USER_AGENT}
     if api_key:
         headers["Authorization"] = f"Bearer {api_key}"
         headers["x-api-key"] = api_key
@@ -1148,7 +1191,7 @@ async def api_tools_probe_url(request: Request) -> dict[str, Any]:
     protocol = "openai"
     note = ""
     try:
-        async with httpx.AsyncClient(timeout=8.0, follow_redirects=True) as client:
+        async with httpx.AsyncClient(timeout=8.0) as client:  # no redirects: they could lead past the address check above
             r = await client.get(f"{base}/models", headers=headers)
             status_code = r.status_code
             if r.status_code == 200:
@@ -1178,31 +1221,11 @@ async def api_tools_probe_url(request: Request) -> dict[str, Any]:
 @app.post("/api/providers/{provider_id}/discover")
 async def api_discover_provider_models(provider_id: str) -> dict[str, Any]:
     e = _eng()
-    p = e.providers.get(provider_id)
-    if not p:
+    if provider_id not in e.providers:
         raise HTTPException(status_code=404, detail=f"Provider {provider_id} not found")
-    base = (p.get("api_base") or p.get("anthropic_base") or "").strip().rstrip("/")
-    if not base:
-        raise HTTPException(status_code=400, detail="Provider has no API base URL")
-    headers: dict[str, str] = {"User-Agent": "iishkoRouter/3.2"}
-    pool = e.key_pools.get(provider_id) or []
-    if pool:
-        headers["Authorization"] = f"Bearer {pool[0].key}"
-    t0 = time.perf_counter()
-    try:
-        r = await e.client.get(f"{base}/models", headers=headers, timeout=8.0)
-        lat = int((time.perf_counter() - t0) * 1000)
-        if r.status_code == 200:
-            j = r.json()
-            arr = j.get("data") if isinstance(j, dict) else (j if isinstance(j, list) else [])
-            models = [str(m.get("id") if isinstance(m, dict) else m) for m in arr if m][:60]
-            if models:
-                p["models"] = models
-                p["api_models_count"] = len(models)
-            return {"ok": True, "provider_id": provider_id, "latency_ms": lat, "models_count": len(models), "models": models}
-        return {"ok": False, "provider_id": provider_id, "status_code": r.status_code, "latency_ms": lat, "error": r.text[:160]}
-    except Exception as exc:
-        return {"ok": False, "provider_id": provider_id, "latency_ms": int((time.perf_counter() - t0) * 1000), "error": str(exc)[:160]}
+    found = await e.discover_models(provider_id)
+    found.pop("all_models", None)
+    return found
 
 
 @app.post("/api/health-sweep")
@@ -1261,19 +1284,6 @@ async def api_prod_status() -> dict[str, Any]:
 
 
 # --- Model Authenticity / Spoof Checker (7-Layer Forensic Probe) & Rotation/Failover Policy ---
-
-DEFAULT_ROUTING_POLICY: dict[str, Any] = {
-    "rotation_mode": "combo-default",
-    "key_rotation_mode": "round-robin",
-    "max_fallback_hops": 6,
-    "request_timeout_sec": 60,
-    "circuit_fail_threshold": 3,
-    "circuit_cooldown_sec": 60,
-    "retry_on_statuses": [429, 500, 502, 503, 504, 402, 403],
-    "auto_failover_keyless": True,
-    "reject_spoofed_models": False,
-}
-
 
 @app.get("/api/routing-policy")
 async def api_get_routing_policy() -> dict[str, Any]:
@@ -1340,7 +1350,7 @@ async def api_simulate_failover(request: Request) -> dict[str, Any]:
     sample_prompt = str(body.get("prompt") or "Refactor this Python async function and fix race condition")
     has_tools = bool(body.get("has_tools", False))
     e = _eng()
-    cname, strategy, tok_saver, terse, cache, members, decision = e._resolve_targets(
+    cname, strategy, tok_saver, terse, cache, members, decision, _ = e._resolve_targets(
         combo, [{"role": "user", "content": sample_prompt}], has_tools
     )
     chain = []
@@ -1493,7 +1503,8 @@ async def api_set_guardrails(request: Request) -> dict[str, Any]:
         if k in body:
             cur[k] = bool(body[k])
     if "max_prompt_chars" in body:
-        cur["max_prompt_chars"] = max(500, min(int(body["max_prompt_chars"]), 500000))
+        limit = int(body["max_prompt_chars"] or 0)
+        cur["max_prompt_chars"] = max(500, limit) if limit > 0 else 0  # 0 = no limit
     if "blocklist_words" in body:
         raw_w = body["blocklist_words"]
         if isinstance(raw_w, str):
@@ -1776,10 +1787,7 @@ async def api_set_prompt_policy(request: Request) -> dict[str, Any]:
 
 @app.get("/api/tools/telemetry")
 async def api_tools_telemetry(limit: int = 80) -> dict[str, Any]:
-    e = _eng()
-    logs = e.cp.get_request_logs(limit=limit)
-    cstats = e.cache_stats() if hasattr(e, "cache_stats") else {}
-    return compute_telemetry_summary(logs, cache_stats=cstats)
+    return compute_telemetry_summary(_eng().get_telemetry(limit=max(1, min(limit, 500)))["recent"])
 
 
 # --- v3.6 Pro Studio: 8 Additional Power Tools (Total 25 Built-In Tools) ---
@@ -1805,32 +1813,18 @@ async def api_tools_bulk_key_check(request: Request) -> dict[str, Any]:
     body = await request.json()
     raw = str(body.get("keys_text") or "").strip()
     auto_import = bool(body.get("auto_import", False))
-    res = await run_bulk_key_check(raw)
+    e = _eng()
+    res = await run_bulk_key_check(raw, e.providers)
     imported = 0
     if auto_import and res.get("ok"):
-        e = _eng()
-        by_pid: dict[str, list[dict[str, Any]]] = {}
         for row in res.get("results") or []:
-            if row.get("alive") and row.get("key_raw"):
-                by_pid.setdefault(row["provider_id"], []).append(row)
-        for pid, rows in by_pid.items():
-            new_keys = [r["key_raw"] for r in rows if r.get("key_raw")]
-            if pid in e.providers:
-                existing = [s.key for s in (e.key_pools.get(pid) or [])]
-                merged = list(dict.fromkeys([*existing, *new_keys]))
-                e.save_provider_config(pid, api_keys=merged, enabled=True)
-                imported += len(merged) - len(existing) if len(merged) > len(existing) else len(new_keys)
+            if not (row.get("alive") and row.get("key_raw")):
+                continue
+            if row["provider_id"] in e.providers:
+                imported += e._add_key(row["provider_id"], row["key_raw"])
             else:
-                first = rows[0]
-                e.add_custom_provider({
-                    "id": pid,
-                    "name": first["provider"],
-                    "url": first["base_url"],
-                    "api_base": first["base_url"],
-                    "api_keys": list(dict.fromkeys(new_keys)),
-                    "models": ["auto"],
-                })
-                imported += len(dict.fromkeys(new_keys))
+                e.add_custom_provider({"id": row["provider_id"], "name": row["provider"], "api_base": row["base_url"], "api_keys": [row["key_raw"]], "models": ["auto"]})
+                imported += 1
     # Never echo raw secret keys back in HTTP JSON responses
     for row in res.get("results") or []:
         row.pop("key_raw", None)
@@ -2051,20 +2045,28 @@ async def api_tools_prompt_diff(request: Request) -> dict[str, Any]:
     return {"ok": True, "target": target, "a": ra, "b": rb, **diff}
 
 
+def serve(host: str, port: int) -> None:
+    app.state.port = port
+    if host not in ("127.0.0.1", "localhost", "::1"):
+        print(f"  Port {port} is visible to other devices ({host}). They need an access key from the dashboard.\n")
+    uvicorn.run(app, host=host, port=port, log_level="info")
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=f"iishkoRouter v{VERSION} — Hardened Self-Hosted Free AI Gateway by @AlStack")
     ap.add_argument("--host", default=os.environ.get("IISHKO_HOST", "127.0.0.1"), help="Bind host (default loopback 127.0.0.1)")
     ap.add_argument("--port", type=int, default=int(os.environ.get("IISHKO_PORT", "20128")), help="Bind port (default 20128)")
     args = ap.parse_args()
-    print(f"\n  iishkoRouter v{VERSION} — 1-Click Studio (@AlStack) live on http://{args.host}:{args.port}")
-    print(f"  Dashboard:   http://{args.host}:{args.port}/")
-    print(f"  OpenAI /v1:  http://{args.host}:{args.port}/v1/chat/completions")
-    print(f"  Codex SSE:   http://{args.host}:{args.port}/v1/responses")
-    print(f"  Claude Code: ANTHROPIC_BASE_URL=http://{args.host}:{args.port} ANTHROPIC_AUTH_TOKEN=iishko-local claude")
-    print(f"  Gemini SSE:  http://{args.host}:{args.port}/v1beta/models/auto/smart:streamGenerateContent?alt=sse")
-    print(f"  MCP Server:  http://{args.host}:{args.port}/mcp")
-    print(f"  Metrics:     http://{args.host}:{args.port}/metrics\n")
-    uvicorn.run(app, host=args.host, port=args.port, log_level="info")
+    here = f"http://127.0.0.1:{args.port}" if args.host in ("0.0.0.0", "::", "localhost") else f"http://{args.host}:{args.port}"
+    print(f"\n  iishkoRouter v{VERSION} — 1-Click Studio (@AlStack) live on {here}")
+    print(f"  Dashboard:   {here}/")
+    print(f"  OpenAI /v1:  {here}/v1/chat/completions")
+    print(f"  Codex SSE:   {here}/v1/responses")
+    print(f"  Claude Code: ANTHROPIC_BASE_URL={here} ANTHROPIC_AUTH_TOKEN=iishko-local claude")
+    print(f"  Gemini SSE:  {here}/v1beta/models/auto/smart:streamGenerateContent?alt=sse")
+    print(f"  MCP Server:  {here}/mcp")
+    print(f"  Metrics:     {here}/metrics\n")
+    serve(args.host, args.port)
 
 
 if __name__ == "__main__":

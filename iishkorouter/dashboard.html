@@ -568,7 +568,7 @@ table.tbl td.mono{font-family:var(--font);font-size:12.5px;font-weight:500;font-
           <button class="nav-item" data-view="overview" onclick="switchView('overview')">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
             <span data-i18n="nav_overview">Обзор и Ключи</span>
-            <span class="nav-badge" id="navKeyBadge">3</span>
+            <span class="nav-badge" id="navKeyBadge">0</span>
           </button>
           <button class="nav-item" data-view="pack" onclick="switchView('pack')">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
@@ -763,23 +763,22 @@ table.tbl td.mono{font-family:var(--font);font-size:12.5px;font-weight:500;font-
 
         <!-- 6-card KPI row -->
         <div class="kpi-strip">
-          <div class="kpi-card"><div class="kpi-k">Активно шлюзов</div><div class="kpi-v" id="stReady">6</div><div class="kpi-sub">keyless + ваши BYOK</div></div>
-          <div class="kpi-card"><div class="kpi-k">Успешность</div><div class="kpi-v c-ok" id="stRate">99.2%</div><div class="kpi-sub">авто-фоллбек 429</div></div>
-          <div class="kpi-card"><div class="kpi-k">Входные токены</div><div class="kpi-v c-blue" id="stIn">48.6K</div><div class="kpi-sub">RTK-сжатие активно</div></div>
-          <div class="kpi-card"><div class="kpi-k">Из кэша</div><div class="kpi-v c-blue" id="stCache">14.2K</div><div class="kpi-sub">$0 за повторы</div></div>
-          <div class="kpi-card"><div class="kpi-k">Ср. TTFT</div><div class="kpi-v c-ok" id="stLat">148ms</div><div class="kpi-sub">флагманский пул</div></div>
-          <div class="kpi-card"><div class="kpi-k">Экономия API</div><div class="kpi-v c-warn" id="stSaved">~$1.84</div><div class="kpi-sub">оценка по тарифам</div></div>
+          <div class="kpi-card"><div class="kpi-k">Активно шлюзов</div><div class="kpi-v" id="stReady">—</div><div class="kpi-sub">keyless + ваши BYOK</div></div>
+          <div class="kpi-card"><div class="kpi-k">Успешность</div><div class="kpi-v" id="stRate">—</div><div class="kpi-sub">попыток без ошибки</div></div>
+          <div class="kpi-card"><div class="kpi-k">Входные токены</div><div class="kpi-v c-blue" id="stIn">—</div><div class="kpi-sub">отправлено шлюзам</div></div>
+          <div class="kpi-card"><div class="kpi-k">Сэкономлено токенов</div><div class="kpi-v c-blue" id="stCache">—</div><div class="kpi-sub">сжатие и кэш</div></div>
+          <div class="kpi-card"><div class="kpi-k">Средний ответ</div><div class="kpi-v" id="stLat">—</div><div class="kpi-sub">по успешным</div></div>
+          <div class="kpi-card"><div class="kpi-k">Экономия API</div><div class="kpi-v c-warn" id="stSaved">—</div><div class="kpi-sub">как если бы по $3 / $15 за 1M</div></div>
         </div>
 
         <!-- Usage Area Chart -->
         <div class="panel">
           <div class="panel-head">
             <div>
-              <div class="panel-title">Токены во времени</div>
-              <div class="panel-sub">Распределение по флагманским семействам 2027 (Opus 5.6 · GPT-6.3 Astra · Gemini 4 · DeepSeek V4.1)</div>
+              <div class="panel-title">Последние запросы</div>
+              <div class="panel-sub">До 16 последних, слева старые</div>
             </div>
             <div style="display:flex;align-items:center;gap:8px">
-              <span class="pill-mini" id="chartModeTag">Готов к трафику</span>
               <div class="seg">
                 <button class="active" id="segTok" onclick="setChartMode('tokens')">Токены</button>
                 <button id="segUsd" onclick="setChartMode('cost')">Экономия $</button>
@@ -788,8 +787,8 @@ table.tbl td.mono{font-family:var(--font);font-size:12.5px;font-weight:500;font-
           </div>
           <div class="chart-wrap" id="usageChart"></div>
           <div class="chart-foot">
-            <span>Opus 5.6 · GPT-6.3 Astra · DeepSeek V4.1 Pro · Gemini 4 Carbon</span>
-            <span id="chartPeak">Пик: 2.1K</span>
+            <span></span>
+            <span id="chartPeak"></span>
           </div>
         </div>
 
@@ -822,22 +821,22 @@ table.tbl td.mono{font-family:var(--font);font-size:12.5px;font-weight:500;font-
           <div class="panel" style="margin:0">
             <div class="panel-head" style="margin-bottom:10px">
               <div>
-                <div class="panel-title">Флагманские пулы 2027</div>
+                <div class="panel-title">Готовые пулы</div>
                 <div class="panel-sub">Укажите имя пула вместо модели в Claude Code, Cursor или Codex</div>
               </div>
-              <button class="btn btn-sm" onclick="switchView('routing')">Все 9 комбо</button>
+              <button class="btn btn-sm" onclick="switchView('routing')">Все комбо</button>
             </div>
             <div class="ep-stack">
               <div class="ep-item">
-                <div style="min-width:0"><div class="ep-k"><span class="mono td-accent">auto/smart</span></div><div style="font-size:12px;color:var(--text-2)">Claude Opus 5.6 · GPT-6.3 Astra · Gemini 4 Carbon</div></div>
+                <div style="min-width:0"><div class="ep-k"><span class="mono td-accent">auto/smart</span></div><div style="font-size:12px;color:var(--text-2)" data-pool="auto/smart"></div></div>
                 <button class="btn btn-sm" onclick="copyText('auto/smart','auto/smart скопировано')">Copy</button>
               </div>
               <div class="ep-item">
-                <div style="min-width:0"><div class="ep-k"><span class="mono td-accent">auto/coding</span></div><div style="font-size:12px;color:var(--text-2)">Opus 5.6 → Sonnet 5.6 → DeepSeek V4.1 Pro → GLM-5.4</div></div>
+                <div style="min-width:0"><div class="ep-k"><span class="mono td-accent">auto/coding</span></div><div style="font-size:12px;color:var(--text-2)" data-pool="auto/coding"></div></div>
                 <button class="btn btn-sm" onclick="copyText('auto/coding','auto/coding скопировано')">Copy</button>
               </div>
               <div class="ep-item">
-                <div style="min-width:0"><div class="ep-k"><span class="mono td-accent">auto/uncensored</span></div><div style="font-size:12px;color:var(--text-2)">Venice 1.2 · DeepSeek V4.1 Raw · Hermes 4 405B</div></div>
+                <div style="min-width:0"><div class="ep-k"><span class="mono td-accent">auto/uncensored</span></div><div style="font-size:12px;color:var(--text-2)" data-pool="auto/uncensored"></div></div>
                 <button class="btn btn-sm" onclick="copyText('auto/uncensored','auto/uncensored скопировано')">Copy</button>
               </div>
             </div>
@@ -885,7 +884,7 @@ table.tbl td.mono{font-family:var(--font);font-size:12.5px;font-weight:500;font-
           <div class="panel-head">
             <div>
               <div class="panel-title">Модели без цензуры — auto/uncensored</div>
-              <div class="panel-sub">Прямой пул без системных отказов и логирования: Venice Uncensored 1.2, DeepSeek V4.1 Raw, GLM-5.4 Heretic, Hermes 4 405B</div>
+              <div class="panel-sub">Venice Uncensored 1.2, DeepSeek V4.1 Raw, GLM-5.4 Heretic, Hermes 4 405B. Без ключа от одного из них пул отвечает обычными моделями</div>
             </div>
             <button class="btn btn-sm" onclick="copyText('auto/uncensored','auto/uncensored скопировано')">Copy auto/uncensored</button>
           </div>
@@ -917,19 +916,19 @@ table.tbl td.mono{font-family:var(--font);font-size:12.5px;font-weight:500;font-
         <div id="rt-smart" class="rt-pane" style="display:none">
           <div class="panel">
             <div class="panel-head">
-              <div><div class="panel-title">Task-Aware Smart Routing</div><div class="panel-sub">Классификация задачи (код / tools / reasoning / uncensored) и авто-исключение Web-Cookie при tools</div></div>
+              <div><div class="panel-title">Task-Aware Smart Routing</div><div class="panel-sub">Классификация задачи (код / tools / reasoning / uncensored)</div></div>
               <button class="btn btn-sm" onclick="refreshSmart()">Обновить</button>
             </div>
-            <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Время</th><th>Задача</th><th>Tools</th><th>Комбо</th><th>Провайдер</th><th>Модель</th><th>Искл. web</th></tr></thead><tbody id="smartTbody"></tbody></table></div>
+            <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Время</th><th>Задача</th><th>Tools</th><th>Комбо</th><th>Провайдер</th><th>Модель</th><th>Без tools пропущено</th></tr></thead><tbody id="smartTbody"></tbody></table></div>
           </div>
         </div>
         <div id="rt-swarm" class="rt-pane" style="display:none">
           <div class="panel">
             <div class="panel-head">
-              <div><div class="panel-title">5-стадийный иерархический Swarm</div><div class="panel-sub">Gatekeeper → Manager (Opus 5.6) → Workers (GPT-6.3 Astra, DeepSeek V4.1 Pro, Gemini 4 Carbon) → Audit → Synthesis</div></div>
+              <div><div class="panel-title">5-стадийный иерархический Swarm</div><div class="panel-sub">Gatekeeper → Manager → Workers → Audit → Synthesis. Роли достаются готовым шлюзам по порядку комбо</div></div>
               <button class="btn btn-sm" onclick="copyText('auto/swarm','auto/swarm скопировано')">Copy auto/swarm</button>
             </div>
-            <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Run ID</th><th>Сложность</th><th>Workers</th><th>Менеджер</th><th>Статус</th><th>Время</th></tr></thead><tbody id="swarmTbody"></tbody></table></div>
+            <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Run ID</th><th>Сложность</th><th>Workers</th><th>Итог собрал</th><th>Статус</th><th>Время</th></tr></thead><tbody id="swarmTbody"></tbody></table></div>
           </div>
         </div>
         <div id="rt-health" class="rt-pane" style="display:none">
@@ -1011,8 +1010,8 @@ table.tbl td.mono{font-family:var(--font);font-size:12.5px;font-weight:500;font-
                   <select class="select" id="pgModelSel" style="flex:1;border-radius:var(--r-md)" onchange="document.getElementById('pgModel').value=this.value">
                     <option value="auto/fastest" selected>auto/fastest (Hedged TTFT Race · $0)</option>
                     <option value="auto/keyless">auto/keyless ($0 Verified Keyless Pool)</option>
-                    <option value="auto/smart">auto/smart (Opus 5.6 · GPT-6.3 Astra · Gemini 4)</option>
-                    <option value="auto/coding">auto/coding (Opus 5.6 → Sonnet 5.6 → DeepSeek V4.1)</option>
+                    <option value="auto/smart">auto/smart (выбирает по задаче)</option>
+                    <option value="auto/coding">auto/coding (для кода)</option>
                     <option value="auto/abuz">auto/abuz (Top Free Credits Rotation)</option>
                     <option value="auto/cascade">auto/cascade (Draft → Frontier Escalation)</option>
                     <option value="auto/fusion">auto/fusion (Multi-Model Consensus)</option>
@@ -1134,7 +1133,7 @@ table.tbl td.mono{font-family:var(--font);font-size:12.5px;font-weight:500;font-
           <div class="tile-grid-2">
             <div class="panel" style="margin:0">
               <div class="panel-title">Outbound Webhooks</div>
-              <div class="panel-sub" style="margin-bottom:12px">Уведомления в Discord / Slack / Telegram при circuit_open, quota_80 и завершении Swarm</div>
+              <div class="panel-sub" style="margin-bottom:12px">POST в Discord или Slack, когда шлюз уходит на паузу после ошибок (circuit_open)</div>
               <div style="display:flex;gap:8px;margin-bottom:12px">
                 <input class="input" id="whUrl" placeholder="https://hooks.slack.com/services/…">
                 <button class="btn btn-primary btn-rect" onclick="addWebhook()">Добавить</button>
@@ -1206,7 +1205,7 @@ ERROR 2027-01-01 upstream 429 rate limit -> failover to kilo-ai-gateway (200 OK)
           <div class="kpi-strip" style="grid-template-columns:repeat(4,minmax(0,1fr))">
             <div class="kpi-card"><div class="kpi-k">Версия / Uptime</div><div class="kpi-v c-ok" id="pdVer">v4.1</div><div class="kpi-sub" id="pdUp">0s · HTTP pool 120</div></div>
             <div class="kpi-card"><div class="kpi-k">Память RSS</div><div class="kpi-v c-blue" id="pdMem">—</div><div class="kpi-sub" id="pdWal">SQLite WAL</div></div>
-            <div class="kpi-card"><div class="kpi-k">Живых Keyless $0</div><div class="kpi-v c-ok" id="pdKeyless">8</div><div class="kpi-sub">100% проверены 200 OK</div></div>
+            <div class="kpi-card"><div class="kpi-k">Живых Keyless $0</div><div class="kpi-v c-ok" id="pdKeyless">—</div><div class="kpi-sub">без ключа, не в паузе</div></div>
             <div class="kpi-card"><div class="kpi-k">Каталог API</div><div class="kpi-v" id="pdCat">4 491</div><div class="kpi-sub" id="pdStack">Docker · systemd</div></div>
           </div>
           <div class="tile-grid-2">
@@ -1222,7 +1221,7 @@ ERROR 2027-01-01 upstream 429 rate limit -> failover to kilo-ai-gateway (200 OK)
               <div class="panel-sub" style="margin-bottom:10px">Готовые команды 24/7 деплоя из репозитория</div>
               <div class="ep-stack">
                 <div class="ep-item"><div style="min-width:0"><div class="ep-k">Docker Compose (с catalog.json + HEALTHCHECK)</div><div class="ep-v" style="font-size:11.5px">docker compose -f iishkorouter/docker-compose.yml up -d</div></div><button class="btn btn-sm" onclick="copyText('docker compose -f iishkorouter/docker-compose.yml up -d','Docker-команда скопирована')">Copy</button></div>
-                <div class="ep-item"><div style="min-width:0"><div class="ep-k">Linux systemd 24/7 Service</div><div class="ep-v" style="font-size:11.5px">sudo cp iishkorouter/iishkorouter.service /etc/systemd/system/</div></div><button class="btn btn-sm" onclick="copyText('sudo cp iishkorouter/iishkorouter.service /etc/systemd/system/ && sudo systemctl enable --now iishkorouter','systemd-команда скопирована')">Copy</button></div>
+                <div class="ep-item"><div style="min-width:0"><div class="ep-k">Linux systemd 24/7 Service</div><div class="ep-v" style="font-size:11.5px">systemctl --user enable --now iishkorouter</div></div><button class="btn btn-sm" onclick="copyText('mkdir -p ~/.config/systemd/user && cp ~/.iishkorouter/iishkorouter/iishkorouter.service ~/.config/systemd/user/ && systemctl --user enable --now iishkorouter && loginctl enable-linger','systemd-команда скопирована')">Copy</button></div>
               </div>
             </div>
           </div>
@@ -1339,9 +1338,9 @@ ERROR 2027-01-01 upstream 429 rate limit -> failover to kilo-ai-gateway (200 OK)
                 <div class="field" style="margin:0"><label>Макс. хопов фоллбека (1–12)</label><input class="input mono" id="polHops" type="number" min="1" max="12" value="6"></div>
               </div>
               <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:10px">
-                <div class="field" style="margin:0"><label>Таймаут (сек)</label><input class="input mono" id="polTimeout" type="number" min="10" max="180" value="60"></div>
+                <div class="field" style="margin:0"><label>Таймаут (сек)</label><input class="input mono" id="polTimeout" type="number" min="10" max="180" value="90"></div>
                 <div class="field" style="margin:0"><label>Ошибок до Open</label><input class="input mono" id="polFailThr" type="number" min="1" max="10" value="3"></div>
-                <div class="field" style="margin:0"><label>Cooldown (сек)</label><input class="input mono" id="polCool" type="number" min="15" max="600" value="60"></div>
+                <div class="field" style="margin:0"><label>Cooldown (сек)</label><input class="input mono" id="polCool" type="number" min="15" max="600" value="45"></div>
               </div>
               <div class="list-row" style="padding:7px 0">
                 <div class="lr-main"><div class="lr-title">Auto-Failover на 8 живых Keyless $0</div><div class="lr-sub">При 429/5xx добивать запрос через проверенный бесплатный пул</div></div>
@@ -1446,7 +1445,7 @@ ERROR 2027-01-01 upstream 429 rate limit -> failover to kilo-ai-gateway (200 OK)
               <div class="list-row"><div class="lr-main"><div class="lr-title">Скрывать PII (Email, карты Luhn, телефоны)</div><div class="lr-sub">Опционально: заменяет email, валидные по Луну карты и телефоны (+код) без порчи timestamp/ID</div></div><div class="sw" id="grPii" onclick="this.classList.toggle('on')"></div></div>
               <div class="list-row"><div class="lr-main"><div class="lr-title">Скрывать API-ключи и JWT токены</div><div class="lr-sub">Ловит sk-..., gsk_..., nvapi-..., AIza..., ghp_..., AKIA..., eyJ...</div></div><div class="sw on" id="grSec" onclick="this.classList.toggle('on')"></div></div>
               <div style="display:grid;grid-template-columns:160px 1fr;gap:8px;margin-top:10px">
-                <div class="field" style="margin:0"><label>Max Prompt Chars</label><input class="input mono" id="grMaxC" type="number" value="120000"></div>
+                <div class="field" style="margin:0"><label>Max Prompt Chars (0 = без лимита)</label><input class="input mono" id="grMaxC" type="number" min="0" value="0"></div>
                 <div class="field" style="margin:0"><label>Стоп-слова (через запятую)</label><input class="input" id="grBlock" placeholder="secret-project, internal-token"></div>
               </div>
             </div>
@@ -1684,7 +1683,7 @@ ERROR 2027-01-01 upstream 429 rate limit -> failover to kilo-ai-gateway (200 OK)
         <!-- LAB 17: LIVE TELEMETRY & p50/p95/p99 ERROR CONSOLE -->
         <div id="lab-telemetry" class="lab-pane" style="display:none">
           <div class="kpi-strip" style="grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:14px">
-            <div class="kpi-card"><div class="kpi-k">Успешных вызовов</div><div class="kpi-v c-ok" id="telOkRate">100%</div></div>
+            <div class="kpi-card"><div class="kpi-k">Успешных вызовов</div><div class="kpi-v c-ok" id="telOkRate">—</div></div>
             <div class="kpi-card"><div class="kpi-k">Задержка p50</div><div class="kpi-v mono" id="telP50">0ms</div></div>
             <div class="kpi-card"><div class="kpi-k">Задержка p95</div><div class="kpi-v c-blue mono" id="telP95">0ms</div></div>
             <div class="kpi-card"><div class="kpi-k">Задержка p99</div><div class="kpi-v mono" id="telP99">0ms</div></div>
@@ -1988,7 +1987,7 @@ https://flm.stonech.at/v1 | keyless</textarea>
         <div class="tile-grid-2" style="margin-top:14px">
           <div class="panel" style="margin:0">
             <div class="panel-head" style="margin-bottom:10px">
-              <div><div class="panel-title">ACL-ключи доступа</div><div class="panel-sub">Выдавайте ключи с лимитом RPM и разрешёнными моделями</div></div>
+              <div><div class="panel-title">Ключи доступа</div><div class="panel-sub">Для туннеля, других устройств и сайтов</div></div>
               <button class="btn btn-sm" onclick="createAclKey()">+ Выпустить ключ</button>
             </div>
             <div id="aclList"></div>
@@ -2006,7 +2005,7 @@ https://flm.stonech.at/v1 | keyless</textarea>
             </div>
             <div class="list-row">
               <div class="lr-main"><div class="lr-title">MCP-сервер шлюза</div><div class="lr-sub">http://127.0.0.1:20128/mcp</div></div>
-              <div class="lr-act"><button class="btn btn-sm" onclick="copyText('http://127.0.0.1:20128/mcp','MCP URL скопирован')">Copy MCP</button></div>
+              <div class="lr-act"><button class="btn btn-sm" onclick="copyText(location.origin+'/mcp','MCP URL скопирован')">Copy MCP</button></div>
             </div>
           </div>
         </div>
@@ -2015,32 +2014,31 @@ https://flm.stonech.at/v1 | keyless</textarea>
   </div>
 </div>
 
-<!-- MODAL: 5-MODE CONNECT HUB -->
+<!-- MODAL: CONNECT HUB -->
 <div class="modal-bg" id="quickAddModal" onclick="if(event.target===this)closeModal('quickAddModal')">
   <div class="modal modal-wide">
     <div class="modal-head">
-      <div class="modal-title">Подключение провайдеров — 5 способов</div>
+      <div class="modal-title">Подключение провайдеров</div>
       <button class="ico-btn" style="width:30px;height:30px" onclick="closeModal('quickAddModal')">✕</button>
     </div>
     <div class="hub-tabs">
       <button class="hub-tab active" data-hub="smart" onclick="switchHubTab('smart')">Умная вставка</button>
       <button class="hub-tab" data-hub="curl" onclick="switchHubTab('curl')">Из cURL</button>
       <button class="hub-tab" data-hub="custom" onclick="switchHubTab('custom')">NewAPI / URL</button>
-      <button class="hub-tab" data-hub="cookie" onclick="switchHubTab('cookie')">Web-Cookie (24)</button>
       <button class="hub-tab" data-hub="local" onclick="switchHubTab('local')">Локально и ПК</button>
     </div>
 
     <!-- TAB 1: SMART PASTE -->
     <div class="modal-body hub-pane" id="hub-smart">
       <div class="field">
-        <label>Вставьте API-ключ, .env блок, provider:cookie или URL | key | model</label>
+        <label>Ключи, строки из .env, «провайдер: ключ» или «URL | ключ | модель», по одному на строку</label>
         <textarea class="textarea" id="qaInput" style="min-height:118px" placeholder="sk-or-v1-...
 nvapi-...
 gsk_...
-AIza...
-claude-web:sessionKey=sk-ant-sid01-...
+MISTRAL_API_KEY=...
+deepseek: sk-...
 https://api.example.com/v1 | sk-123 | claude-opus-5-6"></textarea>
-        <div class="hint">Провайдер определится сам по префиксу ключа (OpenRouter, NVIDIA NIM, Groq, Google AI Studio, Anthropic, xAI, Cerebras, OpenAI, Web-Cookie).</div>
+        <div class="hint">По префиксу узнаём Groq, OpenRouter, NVIDIA, Google AI Studio, Cerebras, Hugging Face, GitHub, Anthropic, OpenAI, Fireworks, xAI, Perplexity и Together. Просто «sk-…» бывает у десятков сервисов, поэтому к такому ключу допиши провайдера или URL.</div>
       </div>
       <div id="qaStatus" style="font-size:12px;color:var(--text-2)"></div>
     </div>
@@ -2072,27 +2070,7 @@ https://api.example.com/v1 | sk-123 | claude-opus-5-6"></textarea>
       <div id="hubCusStatus" style="font-size:12px;color:var(--text-2)"></div>
     </div>
 
-    <!-- TAB 4: WEB-COOKIE (24 PLATFORMS) -->
-    <div class="modal-body hub-pane" id="hub-cookie" style="display:none">
-      <div class="field">
-        <label>Платформа без API-ключа (24 браузерные сессии)</label>
-        <select class="select" id="hubCookieProv" style="width:100%;border-radius:var(--r-md)"></select>
-      </div>
-      <div class="ep-item" style="margin-bottom:10px;padding:9px 11px">
-        <div style="min-width:0">
-          <div class="ep-k">Быстрый сниппет для DevTools Console (F12 → Console)</div>
-          <div class="mono" style="font-size:11.5px;color:var(--text)">copy(document.cookie)</div>
-        </div>
-        <button class="btn btn-sm" onclick="copyText('copy(document.cookie)','Сниппет copy(document.cookie) скопирован')">Copy</button>
-      </div>
-      <div class="field">
-        <label>Строка Cookie (sessionKey / __Secure-next-auth / token)</label>
-        <textarea class="textarea mono" id="hubCookieVal" style="min-height:76px;font-size:11.5px" placeholder="sessionKey=sk-ant-sid01-..."></textarea>
-      </div>
-      <div id="hubCookieStatus" style="font-size:12px;color:var(--text-2)"></div>
-    </div>
-
-    <!-- TAB 5: LOCAL ENGINES & PC AUTO-IMPORT -->
+    <!-- TAB 4: LOCAL ENGINES & PC AUTO-IMPORT -->
     <div class="modal-body hub-pane" id="hub-local" style="display:none">
       <div class="local-grid">
         <div class="local-card">
@@ -2113,11 +2091,11 @@ https://api.example.com/v1 | sk-123 | claude-opus-5-6"></textarea>
         </div>
       </div>
       <div class="list-row">
-        <div class="lr-main"><div class="lr-title">Авто-импорт с ПК (.env / CLI / Ollama)</div><div class="lr-sub">Сканирует переменные среды, ~/.env, конфиги Claude/Codex и локальные порты</div></div>
+        <div class="lr-main"><div class="lr-title">Авто-импорт с ПК (.env / CLI / Ollama)</div><div class="lr-sub">Смотрит переменные среды, .env, конфиги Claude Code, Codex и OpenCode, локальные порты. Токен GitHub CLI не берёт</div></div>
         <button class="btn btn-sm" onclick="autoImportPC()">Импорт с ПК</button>
       </div>
       <div class="list-row" style="border-bottom:0">
-        <div class="lr-main"><div class="lr-title">Активировать 8 живых Keyless $0</div><div class="lr-sub">kilo-ai-gateway, derouter TEE, free-ai-api, apisfreellm, vireonix и др.</div></div>
+        <div class="lr-main"><div class="lr-title">Включить все Keyless-шлюзы</div><div class="lr-sub">kilo-ai-gateway, vireonix, flm-stonechat, free-ai-api, apisfreellm, freeapiai</div></div>
         <button class="btn btn-sm" onclick="enableKeyless()">Вкл. Keyless</button>
       </div>
       <div id="hubLocalStatus" style="font-size:12px;color:var(--text-2);margin-top:6px"></div>
@@ -2147,7 +2125,7 @@ https://api.example.com/v1 | sk-123 | claude-opus-5-6"></textarea>
       </div>
       <div class="field">
         <label id="pmKeyLabel">API-ключ (можно несколько с новой строки для авто-ротации; пусто = сохранить текущие)</label>
-        <textarea class="textarea" id="pmKey" style="min-height:66px" placeholder="Вставьте ключ или Cookie (оставьте пустым, чтобы не трогать сохранённые ключи)…"></textarea>
+        <textarea class="textarea" id="pmKey" style="min-height:66px" placeholder="Вставьте ключ (оставьте пустым, чтобы не трогать сохранённые)…"></textarea>
       </div>
       <div class="field">
         <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:5px">
@@ -2350,7 +2328,7 @@ const I18N = {
     nav_pack:'Пак', nav_uncensored:'Без цензуры', nav_tools_sec:'Инструменты', nav_lab:'Инструменты',
     nav_settings:'CLI, Token Saver и ACL', sys_label:'Система', bot_free:'всё бесплатно', btn_search:'Поиск', btn_add:'+ Добавить',
     cat_all:'Все шлюзы', cat_ready:'Активные', cat_flagship:'Флагманские API', cat_keyless:'Без ключа', cat_uncensored:'Без цензуры',
-    sort_score:'По рейтингу ↓', sort_ready:'Сначала активные', sort_az:'Имя A → Z', sort_za:'Имя Z → A', sort_cookie:'Сначала Web-Cookie', sort_keyless:'Сначала Keyless $0',
+    sort_score:'По рейтингу ↓', sort_ready:'Сначала активные', sort_az:'Имя A → Z', sort_za:'Имя Z → A', sort_keyless:'Сначала Keyless $0',
     csort_score:'По Abuz Score ↓', csort_nocard:'Сначала без карты', csort_anthropic:'Сначала Anthropic API', csort_stars:'GitHub ★ ↓',
     flt_nocard:'Без карты', btn_import_pc:'Импорт с ПК', btn_enable_keyless:'Вкл. Keyless', btn_reset:'Сбросить',
     lab_play:'Playground', lab_play_sub:'Быстрый тест любого комбо или модели 2027 + экспорт в cURL / Python',
@@ -2360,7 +2338,7 @@ const I18N = {
     btn_to_router:'+ В роутер', btn_site:'Сайт ↗',
     v_providers:['Провайдеры и эндпоинты','6 живых keyless-шлюзов без ключа + BYOK-пресеты под ваши бесплатные ключи'],
     v_catalog:['Каталог 4 491 API','Вся живая база бесплатных LLM, парсинга, фото, прокси, голоса и VPS с сортировкой'],
-    v_overview:['Эндпоинт и аналитика','Локальный шлюз 127.0.0.1:20128, динамика токенов, экономия и трассировка запросов'],
+    v_overview:['Эндпоинт и аналитика',`Локальный шлюз ${location.host}, динамика токенов, экономия и трассировка запросов`],
     v_pack:['Пак для работы','Сборка бесплатного стека под Claude Opus 5.6, GPT-6.3 Astra, Gemini 4 и DeepSeek V4.1'],
     v_uncensored:['Модели без цензуры','Прямой пул auto/uncensored: Venice 1.2, DeepSeek V4.1 Raw, GLM-5.4 Heretic, Hermes 4 405B'],
     v_routing:['Комбо, Smart Routing и Swarm','9 каскадов с бюджетами, 5-стадийный Swarm, мониторинг здоровья и A/B-тест'],
@@ -2372,7 +2350,7 @@ const I18N = {
     nav_pack:'Pack', nav_uncensored:'Uncensored', nav_tools_sec:'Tools', nav_lab:'Tools',
     nav_settings:'CLI, Token Saver & ACL', sys_label:'System', bot_free:'all free in TG', btn_search:'Search', btn_add:'+ Add',
     cat_all:'All Gateways', cat_ready:'Active', cat_flagship:'Flagship APIs', cat_keyless:'Keyless', cat_uncensored:'Uncensored',
-    sort_score:'Score ↓', sort_ready:'Active First', sort_az:'Name A → Z', sort_za:'Name Z → A', sort_cookie:'Web-Cookie First', sort_keyless:'Keyless $0 First',
+    sort_score:'Score ↓', sort_ready:'Active First', sort_az:'Name A → Z', sort_za:'Name Z → A', sort_keyless:'Keyless $0 First',
     csort_score:'Abuz Score ↓', csort_nocard:'No Card First', csort_anthropic:'Anthropic API First', csort_stars:'GitHub ★ ↓',
     flt_nocard:'No Card', btn_import_pc:'Import PC', btn_enable_keyless:'Enable Keyless', btn_reset:'Reset',
     lab_play:'Playground', lab_play_sub:'Instant test for any 2027 flagship combo + 1-click cURL / Python export',
@@ -2382,7 +2360,7 @@ const I18N = {
     btn_to_router:'+ To Router', btn_site:'Open ↗',
     v_providers:['providers & endpoints','6 live keyless gateways + ready-to-wire BYOK presets for your free API keys'],
     v_catalog:['full 4,491 api catalog','Every live free LLM, scraping, photo, proxy, voice & VPS service with multi-sort'],
-    v_overview:['endpoint & analytics','Local gateway 127.0.0.1:20128, token flow, cost savings & request traces'],
+    v_overview:['endpoint & analytics',`Local gateway ${location.host}, token flow, cost savings & request traces`],
     v_pack:['work starter pack','Build a zero-cost stack for Claude Opus 5.6, GPT-6.3 Astra, Gemini 4 & DeepSeek V4.1'],
     v_uncensored:['uncensored models','Direct auto/uncensored pool: Venice 1.2, DeepSeek V4.1 Raw, GLM-5.4 Heretic, Hermes 4 405B'],
     v_routing:['combos, smart routing & swarm','9 budgeted cascades, 5-stage Swarm, sliding-window health & A/B arena'],
@@ -2407,7 +2385,7 @@ const I18N = {
     nav_pack:'工作启动包', nav_uncensored:'无审查模型', nav_tools_sec:'高级工具', nav_lab:'实验室 Lab',
     nav_settings:'CLI、省 Token 与 ACL', sys_label:'系统状态', bot_free:'Telegram 免费用', btn_search:'搜索', btn_add:'+ 添加',
     cat_all:'全部网关', cat_ready:'已激活', cat_flagship:'旗舰 API', cat_keyless:'免密钥', cat_uncensored:'无审查',
-    sort_score:'评分 ↓', sort_ready:'已激活优先', sort_az:'名称 A → Z', sort_za:'名称 Z → A', sort_cookie:'Web-Cookie 优先', sort_keyless:'Keyless $0 优先',
+    sort_score:'评分 ↓', sort_ready:'已激活优先', sort_az:'名称 A → Z', sort_za:'名称 Z → A', sort_keyless:'Keyless $0 优先',
     csort_score:'Abuz 评分 ↓', csort_nocard:'免绑卡优先', csort_anthropic:'Anthropic 优先', csort_stars:'GitHub ★ ↓',
     flt_nocard:'免绑卡', btn_import_pc:'本机导入', btn_enable_keyless:'启用 Keyless', btn_reset:'重置',
     lab_play:'演练场', lab_bench:'测速竞技场', lab_quotas:'配额与缓存', lab_prompts:'提示词库', lab_hooks:'Webhook 与指标',
@@ -2522,21 +2500,22 @@ function applyLang(){
   if(S.view==='catalog') renderCatalog();
 }
 
-const DEMO_RECENT = [
-  {ts:'2м назад', provider:'aclide', model:'claude-opus-5-6', proto:'Anthropic', ttft:184, lat:640, tokens:2840, cached:1120, saved:0.084, ok:true},
-  {ts:'5м назад', provider:'github-models', model:'gpt-6.3-astra', proto:'OpenAI', ttft:142, lat:510, tokens:1960, cached:640, saved:0.049, ok:true},
-  {ts:'9м назад', provider:'google-ai-studio-gemini-api', model:'gemini-4-carbon', proto:'Gemini v1beta', ttft:118, lat:420, tokens:4120, cached:2400, saved:0.062, ok:true},
-  {ts:'14м назад', provider:'grexlabs', model:'deepseek-v4.1-pro', proto:'OpenAI', ttft:165, lat:590, tokens:3280, cached:980, saved:0.031, ok:true},
-  {ts:'21м назад', provider:'openrouter', model:'moonshotai/kimi-k3.1-pro:free', proto:'OpenAI', ttft:196, lat:710, tokens:2150, cached:510, saved:0.024, ok:true},
-  {ts:'28м назад', provider:'venice-ai', model:'venice-uncensored-1.2', proto:'Uncensored', ttft:154, lat:530, tokens:1740, cached:320, saved:0.019, ok:true},
-  {ts:'36м назад', provider:'silvr-ai', model:'claude-sonnet-5-6', proto:'Anthropic', ttft:132, lat:460, tokens:2610, cached:1050, saved:0.041, ok:true}
-];
-
 function esc(s){return String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]))}
-function toast(msg){const el=document.getElementById('toast');el.textContent=msg;el.classList.add('show');clearTimeout(window._tt);window._tt=setTimeout(()=>el.classList.remove('show'),2400)}
+/* A value inside onclick="f(${jsArg(x)})". esc() alone is not enough there: the browser turns &#39; back into a quote before it runs the code */
+function jsArg(x){return esc(JSON.stringify(String(x??'')))}
+function toast(msg){const el=document.getElementById('toast');el.textContent=msg;el.classList.add('show');clearTimeout(window._tt);window._tt=setTimeout(()=>el.classList.remove('show'),Math.max(2400,String(msg).length*55))}
 function copyText(txt,msg){if(navigator.clipboard)navigator.clipboard.writeText(txt).then(()=>toast(msg||'Скопировано')).catch(()=>fallbackCopy(txt,msg));else fallbackCopy(txt,msg)}
 function fallbackCopy(txt,msg){const ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');toast(msg||'Скопировано')}catch(_){}ta.remove()}
-async function api(url,opts){const r=await fetch(url,opts);const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.detail||j.error||('HTTP '+r.status));return j}
+async function api(url,opts){const r=await fetch(url,opts);const j=await r.json().catch(()=>({}));if(j.code==='admin_auth_required')askAdminToken();if(!r.ok)throw new Error(j.detail||j.error||('HTTP '+r.status));return j}
+let _tokenAsked=false;
+function askAdminToken(){
+  if(_tokenAsked)return;
+  _tokenAsked=true;
+  const v=prompt('Страница открыта не с того компьютера, где работает роутер. Вставь токен администратора. Он в файле .iishko_admin_token, рядом с базой роутера:');
+  if(!v)return;
+  document.cookie=`iishko_admin=${v.trim()};path=/;SameSite=Strict`;
+  location.reload();
+}
 
 function toggleTheme(){
   const html=document.documentElement;
@@ -2585,7 +2564,7 @@ function renderLabToolBar(tab){
   const peers=TOOLS_REGISTRY.filter(x=>x.cat===cat);
   const strip=document.getElementById('labPeerStrip');
   if(strip){
-    strip.innerHTML=peers.map(p=>`<button class="lab-peer${p.id===tab?' active':''}" onclick="switchLab('${p.id}')">${esc(p.short||p.name)}</button>`).join('');
+    strip.innerHTML=peers.map(p=>`<button class="lab-peer${p.id===tab?' active':''}" onclick="switchLab(${jsArg(p.id)})">${esc(p.short||p.name)}</button>`).join('');
   }
   const sel=document.getElementById('labQuickJump');
   if(sel){
@@ -2638,13 +2617,12 @@ function switchHubTab(tab){
   const pb=document.getElementById('hubPrimaryBtn');
   if(pb){
     pb.style.display=_hubTab==='local'?'none':'inline-flex';
-    pb.textContent=_hubTab==='curl'?'Импорт из cURL':_hubTab==='custom'?'Добавить шлюз':_hubTab==='cookie'?'Сохранить Cookie':'Подключить';
+    pb.textContent=_hubTab==='curl'?'Импорт из cURL':_hubTab==='custom'?'Добавить шлюз':'Подключить';
   }
-  if(_hubTab==='cookie')populateCookieSelect();
 }
 function openQuickAdd(prefill,tab){
   document.getElementById('qaInput').value=prefill||'';
-  ['qaStatus','hubCurlStatus','hubCusStatus','hubCookieStatus','hubLocalStatus'].forEach(id=>{const el=document.getElementById(id);if(el)el.textContent=''});
+  ['qaStatus','hubCurlStatus','hubCusStatus','hubLocalStatus'].forEach(id=>{const el=document.getElementById(id);if(el)el.textContent=''});
   switchHubTab(tab||'smart');
   openModal('quickAddModal');
   if((tab||'smart')==='smart')setTimeout(()=>document.getElementById('qaInput').focus(),50);
@@ -2654,7 +2632,7 @@ function openCmd(){openModal('cmdModal');const i=document.getElementById('cmdInp
 function renderCmd(){
   const q=(document.getElementById('cmdInput').value||'').trim().toLowerCase();
   const acts=[
-    {t:'+ Подключить провайдера (5 способов: Key / cURL / NewAPI / Cookie / Local)',k:'connect',fn:()=>{closeModal('cmdModal');openQuickAdd()}},
+    {t:'+ Подключить провайдера (ключ / cURL / свой URL / локально)',k:'connect',fn:()=>{closeModal('cmdModal');openQuickAdd()}},
     {t:'Автоконфиг 16 IDE / CLI в 1 клик (с .iishko.bak и откатом)',k:'configs',fn:()=>{closeModal('cmdModal');openTool('configs')}},
     {t:'Forensic Чекер оригинальности 7L (OpenAI + Anthropic + Fraud A vs B)',k:'authprobe',fn:()=>{closeModal('cmdModal');openTool('authprobe')}},
     {t:'Ротация, условные правила и симулятор фоллбеков',k:'rotation',fn:()=>{closeModal('cmdModal');openTool('rotation')}},
@@ -2668,7 +2646,7 @@ function renderCmd(){
   let html='';
   const fa=acts.filter(a=>!q||a.t.toLowerCase().includes(q)||a.k.includes(q));
   fa.forEach((a,i)=>{html+=`<div class="cmd-item" data-ca="${i}"><span>${esc(a.t)}</span><span class="kbd">${esc(a.k)}</span></div>`});
-  mp.forEach(p=>{html+=`<div class="cmd-item" onclick="closeModal('cmdModal');openProvModal('${esc(p.id)}')"><div style="display:flex;align-items:center;gap:9px">${providerLogoHtml(p)}<span>${esc(p.name)}</span></div><span class="pill-mini">${p.ready?'Активен':'Подключить'}</span></div>`});
+  mp.forEach(p=>{html+=`<div class="cmd-item" onclick="closeModal('cmdModal');openProvModal(${jsArg(p.id)})"><div style="display:flex;align-items:center;gap:9px">${providerLogoHtml(p)}<span>${esc(p.name)}</span></div><span class="pill-mini">${p.ready?'Активен':'Подключить'}</span></div>`});
   const list=document.getElementById('cmdList');
   list.innerHTML=html||'<div style="padding:14px;text-align:center;color:var(--text-3)">Ничего не найдено</div>';
   list.querySelectorAll('[data-ca]').forEach(el=>{el.onclick=fa[+el.dataset.ca].fn});
@@ -2693,10 +2671,9 @@ function renderProviders(){
       if(!hay.includes(q))return false;
     }
     if(cat==='ready')return p.ready;
-    if(cat==='cookie')return p.auth_mode==='cookie';
     if(cat==='keyless')return p.keyless;
     if(cat==='uncensored')return !!p.uncensored||(p.name+' '+p.id+' '+(p.default_model||'')).toLowerCase().match(/venice|uncens|dolphin|hermes|chutes|horde|pollin|heretic/);
-    if(cat==='flagship')return (p.abuz_score||0)>=80&&p.auth_mode!=='cookie';
+    if(cat==='flagship')return (p.abuz_score||0)>=80;
     return true;
   });
 
@@ -2718,7 +2695,6 @@ function renderProviders(){
     if(ak===1)return vRank(a.id)-vRank(b.id);
     return ((b.abuz_score||0)-(a.abuz_score||0))||(a.name||'').localeCompare(b.name||'');
   });
-  const cookies=[];
   const apiList=list.filter(p=>!hasKey(p)&&!p.keyless);
 
   const lblFree = S.lang==='ru'?'Готов · $0':S.lang==='zh'?'就绪 · $0':'Ready · $0';
@@ -2729,18 +2705,18 @@ function renderProviders(){
       ?(pr.ok?`<span class="badge-ok">200 · ${pr.latency_ms}ms</span>`:`<span class="pill-mini" style="color:var(--err);border-color:rgba(239,68,68,.35)">HTTP ${pr.status||'ERR'}</span>`)
       :(hasKey(p)?`<span class="badge-ok">${p.key_count} ${S.lang==='ru'?'кл.':'key'}</span>`:`<span class="badge-ok">${lblFree}</span>`);
     return `
-    <div class="ptile connected" onclick="openProvModal('${esc(p.id)}')">
+    <div class="ptile connected" onclick="openProvModal(${jsArg(p.id)})">
       ${providerLogoHtml(p)}
       <div class="ptile-body">
         <div class="ptile-name">${esc(p.name)}</div>
         <div class="ptile-sub">${badge}<span class="pill-mini">${esc((p.default_model||'auto').split('/').pop().slice(0,18))}</span></div>
       </div>
-      <div class="sw ${p.enabled!==false?'on':''}" onclick="event.stopPropagation();toggleProv('${esc(p.id)}',${p.enabled===false?'true':'false'})"></div>
+      <div class="sw ${p.enabled!==false?'on':''}" onclick="event.stopPropagation();toggleProv(${jsArg(p.id)},${p.enabled===false?'true':'false'})"></div>
     </div>`;
   };
 
   const cleanTile=p=>`
-    <div class="ptile" onclick="openProvModal('${esc(p.id)}')">
+    <div class="ptile" onclick="openProvModal(${jsArg(p.id)})">
       ${providerLogoHtml(p)}
       <div class="ptile-body">
         <div class="ptile-name">${esc(p.name)}</div>
@@ -2763,11 +2739,6 @@ function renderProviders(){
           <button class="btn btn-sm" onclick="openQuickAdd()">+ Подключить ключ</button>
         </div>
       </div><div class="tile-grid-3">${active.slice(0,q?30:6).map(activeTile).join('')}</div>`;
-    }
-    if(cookies.length){
-      out+=`<div class="sec-head">
-        <div class="sec-title">Флагманские Web-Cookie сессии (без API-ключа) <span class="sec-meta">${cookies.length} платформ</span></div>
-      </div><div class="tile-grid">${cookies.slice(0,q?40:16).map(cleanTile).join('')}</div>`;
     }
     if(apiList.length){
       out+=`<div class="sec-head">
@@ -2795,15 +2766,12 @@ function openProvModal(pid){
   S.activeProv=p;
   const kc=Number(p.key_count||0);
   document.getElementById('pmTitle').innerHTML=`${providerLogoHtml(p)}<span>${esc(p.name)}</span>`;
-  document.getElementById('pmMeta').textContent=`${p.auth_mode==='cookie'?'Web-Cookie':p.keyless?'Keyless $0':'API Key'} · Abuz Score ${p.abuz_score||82}`;
+  document.getElementById('pmMeta').textContent=`${p.keyless?'Keyless $0':p.vendor?'Свой ключ, тариф вендора':'API Key'}${p.abuz_score==null?'':` · Abuz Score ${p.abuz_score}`}`;
   const kb=document.getElementById('pmKeysBadge');
   const cb=document.getElementById('pmClearBtn');
   if(kc>0){kb.style.display='inline-flex';kb.textContent=`В пуле: ${kc} кл.`;cb.style.display='inline-flex'}
   else{kb.style.display='none';cb.style.display='none'}
   document.getElementById('pmUrl').href=p.url||'#';
-  document.getElementById('pmKeyLabel').textContent=p.auth_mode==='cookie'
-    ?'Строка Cookie из браузера (DevTools → Network → Cookie)'
-    :'API-ключ (можно несколько с новой строки; пусто = сохранить текущие)';
   document.getElementById('pmKey').value='';
   document.getElementById('pmModel').value=p.default_model||'';
   document.getElementById('pmBase').value=p.api_base||p.anthropic_base||'';
@@ -2816,7 +2784,7 @@ function renderProvModelChips(models){
   const box=document.getElementById('pmModelsChips');
   if(!box)return;
   const list=(models||[]).slice(0,24);
-  box.innerHTML=list.map(m=>`<button type="button" class="pill-mini" style="cursor:pointer;background:var(--surface-2)" onclick="document.getElementById('pmModel').value='${esc(m)}'">${esc(m)}</button>`).join('');
+  box.innerHTML=list.map(m=>`<button type="button" class="pill-mini" style="cursor:pointer;background:var(--surface-2)" onclick="document.getElementById('pmModel').value=${jsArg(m)}">${esc(m)}</button>`).join('');
 }
 
 async function discoverCurrentProvModels(){
@@ -2891,30 +2859,46 @@ async function toggleProv(pid,enable){
   catch(e){toast('Ошибка: '+e.message)}
 }
 async function submitQuickAdd(){
-  const txt=document.getElementById('qaInput').value.trim();if(!txt){toast('Вставьте ключ или Cookie');return}
+  const txt=document.getElementById('qaInput').value.trim();if(!txt){toast('Вставьте ключ');return}
   try{
     const r=await api('/api/providers/quick-add',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:txt})});
-    const added=(r.added||[]).length;
-    document.getElementById('qaStatus').textContent=added?`Подключено: ${r.added.map(x=>x.provider_id||x.name).join(', ')}`:(r.message||'Готово');
-    toast(added?`Добавлено: ${added}`:'Готово');
+    const errs=r.errors||[];
+    const report=[r.added.length?`Подключено: ${namesWithVendorNote(r.added)}`:'Ничего не добавлено',...errs].join('. ');
+    document.getElementById('qaStatus').textContent=report;
+    toast(report);
     await refreshAll();
-    if(added)setTimeout(()=>closeModal('quickAddModal'),600);
+    if(r.added.length&&!errs.length)setTimeout(()=>closeModal('quickAddModal'),600);
   }catch(e){document.getElementById('qaStatus').textContent='Ошибка: '+e.message}
 }
-async function autoImportPC(){try{const r=await api('/api/providers/auto-import',{method:'POST'});const n=(r.imported||[]).length;const loc=(r.local_engines||[]).map(x=>x.id).join(', ');toast(n?`Импортировано с ПК: ${n}${loc?' ('+loc+')':''}`:'Новых ключей (.env / CLI / Ollama / LM Studio) не найдено');await refreshAll()}catch(e){toast('Ошибка: '+e.message)}}
+/* Keys of OpenAI, Anthropic and other vendors may cost money: say when the router will use them */
+function namesWithVendorNote(items){
+  const paid=items.filter(x=>x.vendor).map(x=>x.name);
+  return items.map(x=>x.name).join(', ')+(paid.length?`. ${paid.join(', ')} могут брать деньги, поэтому в auto/* их нет: зову только по имени их модели`:'');
+}
+async function autoImportPC(){
+  try{
+    const r=await api('/api/providers/auto-import',{method:'POST'});
+    const skipped=(r.skipped||[]).map(x=>`${x.name}: ${x.reason}`);
+    toast([r.imported.length?`Импортировано с ПК: ${namesWithVendorNote(r.imported)}`:'Новых ключей не найдено',...skipped].join('. '));
+    await refreshAll();
+  }catch(e){toast('Ошибка: '+e.message)}
+}
 async function enableKeyless(){try{const r=await api('/api/providers/enable-keyless',{method:'POST'});toast(`Keyless-пул активирован (${r.enabled_count||0})`);await refreshAll()}catch(e){toast('Ошибка: '+e.message)}}
 
 /* ANALYTICS CHART & TABLE */
 function setChartMode(m){S.chartMode=m;document.getElementById('segTok').classList.toggle('active',m==='tokens');document.getElementById('segUsd').classList.toggle('active',m==='cost');renderUsageChart()}
+function clock(ts){return ts?new Date(ts*1000).toTimeString().slice(0,8):'—'}
+/* What the tokens would cost at $3 per 1M input and $15 per 1M output, the same estimate as in the summary */
+function savedUsd(r){return ((r.prompt_tokens+r.saved_tokens)*3+r.completion_tokens*15)/1e6}
 function renderUsageChart(){
   const el=document.getElementById('usageChart');if(!el)return;
-  const recent=(S.telemetry&&S.telemetry.recent&&S.telemetry.recent.length)?S.telemetry.recent:null;
-  document.getElementById('chartModeTag').textContent=recent?'Live-телеметрия':'Превью · готов к трафику';
-  const vals=S.chartMode==='tokens'
-    ?(recent?recent.slice(0,16).reverse().map(r=>Math.max(120,(r.prompt_tokens||0)+(r.completion_tokens||0))):[1680,140,120,120,1180,180,360,120,1640,140,1240,160,920,1980,260,1420,980,180])
-    :(recent?recent.slice(0,16).reverse().map(r=>Math.max(0.005,((r.prompt_tokens||0)+(r.completion_tokens||0))*0.000018)):[0.08,0.01,0.01,0.01,0.06,0.01,0.02,0.01,0.09,0.01,0.07,0.01,0.05,0.11,0.02,0.08,0.05,0.01]);
+  const recent=(S.telemetry?.recent||[]).slice(0,16).reverse();
+  const peak=document.getElementById('chartPeak');
+  if(!recent.length){el.innerHTML='<div style="display:grid;place-items:center;height:100%;color:var(--text-3);font-size:12.5px">Запросов ещё не было</div>';peak.textContent='';return}
+  const tokens=S.chartMode==='tokens';
+  const vals=recent.map(r=>tokens?r.prompt_tokens+r.completion_tokens:savedUsd(r));
   const W=880,H=195,pL=12,pR=12,pT=14,pB=24;
-  const maxV=Math.max(...vals,1);
+  const maxV=Math.max(...vals)||1;
   const step=(W-pL-pR)/Math.max(vals.length-1,1);
   const pts=vals.map((v,i)=>[pL+i*step,pT+(H-pT-pB)*(1-v/maxV)]);
   const lineD=pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ');
@@ -2927,33 +2911,33 @@ function renderUsageChart(){
     ${gridY}
     <path d="${areaD}" fill="url(#gArea)"/>
     <path d="${lineD}" fill="none" stroke="${stroke}" stroke-width="1.8" stroke-linejoin="round"/>
-    <text x="${pL}" y="${H-6}" fill="currentColor" fill-opacity="0.45" font-size="10.5" font-family="JetBrains Mono,monospace">00:00</text>
-    <text x="${W*0.33}" y="${H-6}" fill="currentColor" fill-opacity="0.45" font-size="10.5" font-family="JetBrains Mono,monospace">08:00</text>
-    <text x="${W*0.66}" y="${H-6}" fill="currentColor" fill-opacity="0.45" font-size="10.5" font-family="JetBrains Mono,monospace">16:00</text>
-    <text x="${W-42}" y="${H-6}" fill="currentColor" fill-opacity="0.45" font-size="10.5" font-family="JetBrains Mono,monospace">23:59</text>
+    <text x="${pL}" y="${H-6}" fill="currentColor" fill-opacity="0.45" font-size="10.5" font-family="JetBrains Mono,monospace">${clock(recent[0].ts)}</text>
+    <text x="${W-pR}" y="${H-6}" text-anchor="end" fill="currentColor" fill-opacity="0.45" font-size="10.5" font-family="JetBrains Mono,monospace">${clock(recent[recent.length-1].ts)}</text>
   </svg>`;
-  document.getElementById('chartPeak').textContent=S.chartMode==='tokens'?`Пик: ${(maxV/1000).toFixed(1)}K токенов`:`Пик: $${maxV.toFixed(3)} / ч`;
+  const top=Math.max(...vals);
+  peak.textContent=tokens?`Самый большой: ${top.toLocaleString()} токенов`:`Самый дорогой: ~$${top.toFixed(4)}`;
 }
 
 function renderRecentTable(){
   const q=(document.getElementById('reqFilter').value||'').trim().toLowerCase();
-  const real=(S.telemetry&&S.telemetry.recent&&S.telemetry.recent.length)?S.telemetry.recent:null;
-  const rows=real?real.map(r=>({
-    ts:(r.created_at||'').slice(11,19)||'сейчас',provider:r.provider_id||'—',model:r.model||'auto',
-    proto:r.cache_hit?'Cache':'OpenAI',ttft:Math.max(40,Math.round((r.latency_ms||220)*0.32)),
-    lat:r.latency_ms||0,tokens:(r.prompt_tokens||0)+(r.completion_tokens||0),
-    cached:r.saved_tokens||0,saved:(((r.prompt_tokens||0)+(r.completion_tokens||0))*0.000015),
-    ok:r.status_code>=200&&r.status_code<400
-  })):DEMO_RECENT;
+  const all=S.telemetry?.recent||[];
+  document.getElementById('reqCountSub').textContent=all.length?`Последних попыток: ${all.length}`:`Запросов ещё не было. Отправь первый на ${location.origin}/v1`;
+  const rows=all.map(r=>{
+    const sse=(r.protocol||'').endsWith('-sse');  // for a stream the router measures the time to the first token
+    return {
+      ts:clock(r.ts),provider:r.provider_id||'—',model:r.model||'auto',proto:r.cache_hit?'cache':(r.protocol||'—'),
+      time:sse?`${r.latency_ms}ms / —`:`— / ${r.latency_ms}ms`,
+      tokens:r.prompt_tokens+r.completion_tokens,cached:r.saved_tokens,saved:savedUsd(r),ok:!!r.ok
+    };
+  });
   const flt=rows.filter(r=>!q||r.provider.toLowerCase().includes(q)||r.model.toLowerCase().includes(q));
-  document.getElementById('reqCountSub').textContent=real?`Записано запросов: ${real.length}`:`Примеры трассировки флагманов 2027 · отправьте первый запрос на ${location.origin}/v1`;
   document.getElementById('recentTbody').innerHTML=flt.map(r=>`
     <tr>
       <td class="mono"><span class="sdot ${r.ok?'ok':'err'}" style="margin-right:7px"></span>${esc(r.ts)}</td>
       <td class="td-strong">${esc(r.provider)}</td>
       <td class="mono td-strong">${esc(r.model)}</td>
       <td><span class="pill-mini">${esc(r.proto)}</span></td>
-      <td class="mono">${r.ttft}ms / ${r.lat}ms</td>
+      <td class="mono">${r.time}</td>
       <td class="mono">${r.tokens.toLocaleString()}</td>
       <td class="mono">${r.cached.toLocaleString()}</td>
       <td class="td-accent">$${r.saved.toFixed(4)}</td>
@@ -2965,7 +2949,7 @@ async function loadPack(role){S.packRole=role||'vibecoder';try{S.packData=await 
 function renderPack(){
   const d=S.packData;if(!d)return;
   const lbl={vibecoder:'Кодинг 2027',agent_builder:'Агенты и MCP',uncensored:'Без цензуры',media_studio:'Медиа / Фото',zero_signup:'Без реги'};
-  document.getElementById('packRoleSeg').innerHTML=(d.available_roles||[]).map(r=>`<button class="${r.id===S.packRole?'active':''}" onclick="loadPack('${esc(r.id)}')">${esc(lbl[r.id]||r.id)}</button>`).join('');
+  document.getElementById('packRoleSeg').innerHTML=(d.available_roles||[]).map(r=>`<button class="${r.id===S.packRole?'active':''}" onclick="loadPack(${jsArg(r.id)})">${esc(lbl[r.id]||r.id)}</button>`).join('');
   document.getElementById('navPackProg').textContent=`${d.progress?.ready||0}/${d.progress?.total||0}`;
   const steps=(d.steps||[]).map(st=>`
     <div class="step-row">
@@ -2976,7 +2960,7 @@ function renderPack(){
       </div>
       <div class="lr-act">
         <a class="btn btn-sm" href="${esc(st.signup_url||'#')}" target="_blank" rel="noopener">Регистрация ↗</a>
-        <button class="btn btn-sm" onclick="openProvModal('${esc(st.provider_id)}')">${st.ready?'Изменить':'Вставить ключ'}</button>
+        ${st.in_router_presets?`<button class="btn btn-sm" onclick="openProvModal(${jsArg(st.provider_id)})">${st.keyless?'Без ключа':st.configured?'Изменить':'Вставить ключ'}</button>`:'<span class="pill-mini">отдельный сервис</span>'}
       </div>
     </div>`).join('');
   document.getElementById('packContent').innerHTML=`
@@ -2996,10 +2980,10 @@ async function loadUncensored(){
     S.uncensored=await api('/api/uncensored');const u=S.uncensored;
     document.getElementById('ucHostCount').textContent=(u.hosted||[]).length+' провайдеров';
     document.getElementById('ucHostedGrid').innerHTML=(u.hosted||[]).map(h=>`
-      <div class="ptile ${h.keyless?'connected':''}" onclick="openProvModal('${esc(h.id)}')" style="align-items:flex-start;flex-direction:column;gap:9px">
+      <div class="ptile ${h.keyless?'connected':''}" onclick="openProvModal(${jsArg(h.id)})" style="align-items:flex-start;flex-direction:column;gap:9px">
         <div style="display:flex;align-items:center;gap:11px;width:100%">
           ${providerLogoHtml(h)}
-          <div style="min-width:0;flex:1"><div class="ptile-name">${esc(h.name.split('—')[0].trim())}</div><div class="ptile-sub">${esc(h.tier||'FREE')} · Score ${h.abuz_score||90}</div></div>
+          <div style="min-width:0;flex:1"><div class="ptile-name">${esc(h.name.split('—')[0].trim())}</div><div class="ptile-sub">${esc(h.tier||'FREE')} · Score ${h.abuz_score??'—'}</div></div>
         </div>
         <div style="font-size:12px;color:var(--text-2);line-height:1.45">${esc(h.quota||'')}</div>
         <div style="display:flex;flex-wrap:wrap;gap:5px">${(h.models||[]).slice(0,3).map(m=>`<span class="pill-mini">${esc(m)}</span>`).join('')}</div>
@@ -3008,15 +2992,21 @@ async function loadUncensored(){
       <div class="panel" style="margin:0;padding:14px 16px">
         <div style="display:flex;align-items:center;justify-content:space-between;gap:8px"><div class="lr-title">${providerLogoHtml({id:'ollama',name:'Ollama'})}<span>${esc(r.name)}</span></div><span class="pill-mini">${esc(r.vram||'')}</span></div>
         <div class="lr-sub" style="margin:7px 0 10px">${esc(r.best_for||'')}</div>
-        <div class="ep-item" style="padding:8px 11px"><div class="mono" style="overflow:hidden;text-overflow:ellipsis">${esc(r.cmd)}</div><button class="btn btn-sm" onclick="copyText('${esc(r.cmd)}','Команда Ollama скопирована')">Copy</button></div>
+        <div class="ep-item" style="padding:8px 11px"><div class="mono" style="overflow:hidden;text-overflow:ellipsis">${esc(r.cmd)}</div><button class="btn btn-sm" onclick="copyText(${jsArg(r.cmd)},'Команда Ollama скопирована')">Copy</button></div>
       </div>`).join('');
   }catch(e){toast(e.message)}
 }
 
+/* Who can answer right now: without keys that is not Opus, whatever the combo lists first */
+function readyNow(name){
+  const names=[...new Set((S.combos[name]?.members||[]).map(m=>S.providers.find(p=>p.id===m.provider)).filter(p=>p?.ready).map(p=>p.name))];
+  return names.length?`Готовы сейчас: ${names.slice(0,3).join(', ')}${names.length>3?` и ещё ${names.length-3}`:''}`:'Пока никто: нужен ключ одного из провайдеров пула';
+}
 function renderCombos(){
   const ent=Object.entries(S.combos||{});document.getElementById('navComboCount').textContent=ent.length;
+  document.querySelectorAll('[data-pool]').forEach(el=>{el.textContent=readyNow(el.dataset.pool)});
   const sub=document.getElementById('combosMetaSub');
-  if(sub)sub.textContent=`${ent.length} пулов · 7 стратегий ротации`;
+  if(sub)sub.textContent=`${ent.length} пулов`;
   document.getElementById('combosGrid').innerHTML=ent.map(([name,c])=>{
     const b=S.budgets[name]||{};
     return `<div class="panel" style="margin:0">
@@ -3025,9 +3015,9 @@ function renderCombos(){
       <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:10px;border-top:1px solid var(--border);flex-wrap:wrap">
         <span class="mono" style="font-size:11px;color:var(--text-3)">Лимит/день: ${b.max_calls_day||'∞'} вызовов · $${b.max_cost_usd_day||'∞'}</span>
         <div style="display:flex;gap:6px">
-          <button class="btn btn-sm" onclick="openComboModal('${esc(name)}')">Изменить</button>
-          <button class="btn btn-sm" onclick="setBudget('${esc(name)}')">Бюджет</button>
-          <button class="btn btn-sm" onclick="copyText('${esc(name)}','${esc(name)} скопировано')">Copy</button>
+          <button class="btn btn-sm" onclick="openComboModal(${jsArg(name)})">Изменить</button>
+          <button class="btn btn-sm" onclick="setBudget(${jsArg(name)})">Бюджет</button>
+          <button class="btn btn-sm" onclick="copyText(${jsArg(name)},${jsArg(name+' скопировано')})">Copy</button>
         </div>
       </div>
     </div>`;
@@ -3125,11 +3115,11 @@ async function deleteCurrentCombo(){
   }catch(e){toast('Ошибка: '+e.message)}
 }
 async function setBudget(combo){const v=prompt(`Дневной лимит вызовов для ${combo} (0 = без лимита):`,String((S.budgets[combo]||{}).max_calls_day||0));if(v===null)return;await api('/api/budgets/'+encodeURIComponent(combo),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({max_calls_day:parseInt(v,10)||0})});toast('Лимит сохранён');S.budgets=(await api('/api/budgets')).budgets||{};renderCombos()}
-async function refreshSmart(){try{S.smartLogs=(await api('/api/smart-routing')).logs||[];document.getElementById('smartTbody').innerHTML=S.smartLogs.length?S.smartLogs.map(x=>`<tr><td class="mono">${esc((x.created_at||'').slice(11,19))}</td><td><span class="pill-mini">${esc(x.task_type)}</span></td><td class="mono">${x.has_tools?'yes':'no'}</td><td class="mono">${esc(x.combo)}</td><td class="td-strong">${esc(x.selected_provider)}</td><td class="mono td-strong">${esc(x.selected_model)}</td><td class="mono">${x.excluded_cookies||0}</td></tr>`).join(''):'<tr><td colspan="7" style="text-align:center;color:var(--text-3);padding:18px">Smart Routing активируется при запросе к auto/smart</td></tr>'}catch(_){}}
-async function refreshSwarm(){try{S.swarmRuns=(await api('/api/swarm/runs')).runs||[];document.getElementById('swarmTbody').innerHTML=S.swarmRuns.length?S.swarmRuns.map(x=>`<tr><td class="mono">${esc((x.run_id||'').slice(0,10))}</td><td><span class="pill-mini">${esc(x.complexity||'medium')}</span></td><td class="mono">${x.workers_count||2}</td><td class="mono td-strong">${esc(x.manager_model||'claude-opus-5-6')}</td><td><span class="pill-mini">${esc(x.status||'done')}</span></td><td class="mono">${x.duration_ms||0}ms</td></tr>`).join(''):'<tr><td colspan="6" style="text-align:center;color:var(--text-3);padding:18px">Отправьте сложный запрос на model="auto/swarm" для запуска 5-стадийного роя</td></tr>'}catch(_){}}
-async function refreshHealth(){try{const h=await api('/api/health-monitor');S.health=h;document.getElementById('hmSummary').textContent=`Здоровых: ${h.healthy||0} · Деградация: ${h.degraded||0} · Circuit Open: ${h.open||0}`;document.getElementById('hmTbody').innerHTML=(h.items||[]).slice(0,30).map(it=>`<tr><td class="td-strong">${esc(it.name)}</td><td><span class="pill-mini">${esc(it.auth_mode)}</span></td><td class="mono">${esc(it.breaker)}</td><td><span class="sdot ${it.status==='healthy'?'ok':it.status==='degraded'?'warn':'err'}" style="margin-right:6px"></span>${esc(it.status)}</td><td class="mono">${(it.success_rate||100).toFixed(0)}%</td><td class="mono">${it.avg_latency_ms||0}ms</td><td>${it.breaker!=='CLOSED'?`<button class="btn btn-sm" onclick="resetCircuit('${esc(it.provider_id)}')">Сброс</button>`:''}</td></tr>`).join('')}catch(_){}}
+async function refreshSmart(){try{S.smartLogs=(await api('/api/smart-routing')).logs||[];document.getElementById('smartTbody').innerHTML=S.smartLogs.length?S.smartLogs.map(x=>`<tr><td class="mono">${clock(x.ts)}</td><td><span class="pill-mini">${esc(x.task_type)}</span></td><td class="mono">${x.task_type==='tool_calling'?'yes':'no'}</td><td class="mono">${esc(x.combo)}</td><td class="td-strong">${esc(x.provider_id)}</td><td class="mono td-strong">${esc(x.model)}</td><td class="mono">${x.excluded_lanes.length}</td></tr>`).join(''):'<tr><td colspan="7" style="text-align:center;color:var(--text-3);padding:18px">Smart Routing активируется при запросе к auto/smart</td></tr>'}catch(_){}}
+async function refreshSwarm(){try{S.swarmRuns=(await api('/api/swarm/runs')).runs||[];document.getElementById('swarmTbody').innerHTML=S.swarmRuns.length?S.swarmRuns.map(x=>`<tr><td class="mono">${esc((x.run_id||'').slice(0,10))}</td><td><span class="pill-mini">${esc(x.complexity)}</span></td><td class="mono">${x.worker_count}</td><td class="mono td-strong">${esc(x.final_provider)}</td><td><span class="pill-mini">${x.ok?'ok':'ошибка'}</span></td><td class="mono">${x.latency_ms}ms</td></tr>`).join(''):'<tr><td colspan="6" style="text-align:center;color:var(--text-3);padding:18px">Отправьте сложный запрос на model="auto/swarm" для запуска 5-стадийного роя</td></tr>'}catch(_){}}
+async function refreshHealth(){try{const h=await api('/api/health-monitor');S.health=h;document.getElementById('hmSummary').textContent=`Здоровых: ${h.healthy||0} · Деградация: ${h.degraded||0} · Circuit Open: ${h.open||0}`;document.getElementById('hmTbody').innerHTML=(h.items||[]).slice(0,30).map(it=>`<tr><td class="td-strong">${esc(it.name)}</td><td><span class="pill-mini">${esc(it.auth_mode)}</span></td><td class="mono">${esc(it.breaker)}</td><td><span class="sdot ${it.status==='healthy'?'ok':it.status==='degraded'?'warn':'err'}" style="margin-right:6px"></span>${esc(it.status)}</td><td class="mono">${it.samples?it.success_rate.toFixed(0)+'%':'—'}</td><td class="mono">${it.samples?it.avg_latency_ms+'ms':'—'}</td><td>${it.breaker!=='CLOSED'?`<button class="btn btn-sm" onclick="resetCircuit(${jsArg(it.provider_id)})">Сброс</button>`:''}</td></tr>`).join('')}catch(_){}}
 async function resetCircuit(pid){await api('/api/circuit/'+encodeURIComponent(pid)+'/reset',{method:'POST'});toast('Circuit сброшен');refreshHealth()}
-async function loadAliases(){try{S.aliases=(await api('/api/aliases')).aliases||{};const e=Object.entries(S.aliases);document.getElementById('aliasesList').innerHTML=e.length?e.map(([k,v])=>`<div class="list-row"><div class="mono"><span class="td-strong">${esc(k)}</span> → <span class="td-accent">${esc(v)}</span></div><button class="btn btn-sm btn-danger" onclick="delAlias('${esc(k)}')">Удалить</button></div>`).join(''):'<div style="color:var(--text-3);font-size:12px">Алиасов пока нет</div>'}catch(_){}}
+async function loadAliases(){try{S.aliases=(await api('/api/aliases')).aliases||{};const e=Object.entries(S.aliases);document.getElementById('aliasesList').innerHTML=e.length?e.map(([k,v])=>`<div class="list-row"><div class="mono"><span class="td-strong">${esc(k)}</span> → <span class="td-accent">${esc(v)}</span></div><button class="btn btn-sm btn-danger" onclick="delAlias(${jsArg(k)})">Удалить</button></div>`).join(''):'<div style="color:var(--text-3);font-size:12px">Алиасов пока нет</div>'}catch(_){}}
 async function addAlias(){const a=document.getElementById('alFrom').value.trim(),t=document.getElementById('alTo').value.trim();if(!a||!t)return;await api('/api/aliases',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({alias:a,target:t})});document.getElementById('alFrom').value='';document.getElementById('alTo').value='';toast('Алиас создан');loadAliases()}
 async function delAlias(k){await api('/api/aliases/'+encodeURIComponent(k),{method:'DELETE'});toast('Удалено');loadAliases()}
 async function runAB(){const b=document.getElementById('abResult');b.textContent='Сравниваем…';try{const r=await api('/api/ab-compare',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model_a:document.getElementById('abA').value,model_b:document.getElementById('abB').value,prompt:document.getElementById('abPrompt').value})});b.innerHTML=`<div class="codebox">${esc(JSON.stringify(r,null,2).slice(0,900))}</div>`}catch(e){b.textContent='Ошибка: '+e.message}}
@@ -3153,8 +3143,8 @@ async function loadCli(){
           </div>
         </div>
         <div class="lr-act">
-          <button class="btn btn-sm ${t.configured?'':'btn-primary'}" onclick="applyCli('${esc(t.id)}')">${t.configured?'Обновить':'Подключить'}</button>
-          ${(t.has_backup||t.configured)?`<button class="btn btn-sm" onclick="restoreCli('${esc(t.id)}')">Откатить</button>`:''}
+          <button class="btn btn-sm ${t.configured?'':'btn-primary'}" onclick="applyCli(${jsArg(t.id)})">${t.configured?'Обновить':'Подключить'}</button>
+          ${(t.has_backup||t.configured)?`<button class="btn btn-sm" onclick="restoreCli(${jsArg(t.id)})">Откатить</button>`:''}
         </div>
       </div>`).join('');
   }catch(_){}
@@ -3164,7 +3154,7 @@ async function applyCli(id){
   try{
     const r=await api('/api/cli/apply',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({tool_id:id,combo:model})});
     if(!r.ok)throw new Error(r.error||'Ошибка записи');
-    toast(`${r.name||id}: подключено (${r.path})`);
+    toast(`${r.name||id}: подключено (${r.path})${r.note?'. '+r.note:''}${r.warning?'. '+r.warning:''}`);
     loadCli();loadConfigSnippets();
   }catch(e){toast(e.message)}
 }
@@ -3174,38 +3164,70 @@ async function applyAllCli(mode){
   if(btn)btn.disabled=true;
   try{
     const r=await api('/api/cli/apply-all',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({mode:mode||'detected',combo:model})});
-    toast(`Автонастройка готова: подключено ${r.applied_count||0} конфигов (бэкапы .iishko.bak сохранены)`);
+    const errs=r.errors||[];
+    toast(`Автонастройка: подключено ${r.applied_count||0}`+(errs.length?`, не тронуто ${errs.length}: ${errs.map(x=>x.error).join(' · ')}`:', откат в 1 клик')+(r.warning?'. '+r.warning:''));
     loadCli();loadConfigSnippets();
   }catch(e){toast(e.message)}
   finally{if(btn)btn.disabled=false}
 }
 async function restoreCli(id){
   try{
-    await api('/api/cli/restore',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({tool_id:id})});
-    toast('Оригинальный конфиг восстановлен');
+    const r=await api('/api/cli/restore',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({tool_id:id})});
+    if(!r.ok)throw new Error(r.error||'Не удалось откатить');
+    toast('Записи iishkoRouter убраны'+(r.edited_copy?`, твоя правка сохранена в ${r.edited_copy}`:', твои правки остались'));
     loadCli();loadConfigSnippets();
   }catch(e){toast(e.message)}
 }
 async function restoreAllCli(){
   try{
     const r=await api('/api/cli/restore-all',{method:'POST'});
-    toast(`Откатили ${r.restored_count||0} конфигов из .iishko.bak`);
+    const errs=r.errors||[];
+    toast(`Откатили ${r.restored_count||0} конфигов`+(errs.length?`, не вышло ${errs.length}: ${errs.map(x=>x.error).join(' · ')}`:''));
     loadCli();loadConfigSnippets();
   }catch(e){toast(e.message)}
 }
 async function loadSettings(){
   try{
     S.settings=(await api('/api/settings')).settings||{};
-    const meta=[['token_saver','Token Saver (RTK-сжатие)','Убирает шум из логов и контекста до −60% токенов'],['terse_mode','Краткий режим (Caveman)','Убирает воду в ответах без потери кода'],['yagni_mode','Режим YAGNI / Ponytail','Блокирует лишний рефакторинг агента'],['json_unwrap','Авто-распаковка JSON','Убирает ```json обёртки при response_format'],['smart_exclude_cookies_on_tools','Исключать Web-Cookie при tools','Стабильные tool-вызовы в IDE'],['secret_scrub','Очистка секретов (Secret Scrub)','Маскирует токены до отправки в облако'],['cache_enabled','Локальный кэш ответов','Мгновенный повтор запросов за $0']];
-    document.getElementById('settingsList').innerHTML=meta.map(([k,t,d])=>`<div class="list-row"><div class="lr-main"><div class="lr-title">${t}</div><div class="lr-sub">${d}</div></div><div class="sw ${S.settings[k]?'on':''}" onclick="toggleSetting('${k}',${!S.settings[k]})"></div></div>`).join('');
+    const meta=[['token_saver','Token Saver (RTK-сжатие)','Сжимает старые логи и вывод команд, свежее не трогает'],['terse_mode','Краткий режим (Caveman)','Убирает воду в ответах без потери кода'],['yagni_mode','Режим YAGNI / Ponytail','Блокирует лишний рефакторинг агента'],['json_unwrap','Авто-распаковка JSON','Убирает ```json обёртки при response_format'],['secret_scrub','Очистка секретов (Secret Scrub)','Маскирует токены до отправки в облако'],['cache_enabled','Локальный кэш ответов','Мгновенный повтор запросов за $0'],['require_api_key','Ключ доступа и для этого компьютера','Без ключа откажет и твоим IDE: сначала выпусти ключ и впиши его в их настройки']];
+    document.getElementById('settingsList').innerHTML=meta.map(([k,t,d])=>`<div class="list-row"><div class="lr-main"><div class="lr-title">${t}</div><div class="lr-sub">${d}</div></div><div class="sw ${S.settings[k]?'on':''}" onclick="toggleSetting(${jsArg(k)},${!S.settings[k]})"></div></div>`).join('');
   }catch(_){}
 }
 async function toggleSetting(k,v){await api('/api/settings',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({[k]:v})});toast('Сохранено');loadSettings()}
-async function loadAcl(){try{S.acl=await api('/api/acl-keys');const ks=S.acl.keys||[];document.getElementById('navKeyBadge').textContent=ks.length||3;document.getElementById('aclList').innerHTML=ks.length?ks.map(k=>`<div class="list-row"><div class="lr-main"><div class="lr-title mono">${esc(k.name||k.key_prefix||'key')}</div><div class="lr-sub">${esc(k.key_preview||k.id)} · RPM: ${k.rpm_limit||'∞'}</div></div><button class="btn btn-sm btn-danger" onclick="delAcl('${esc(k.id)}')">Отозвать</button></div>`).join(''):'<div style="color:var(--text-3);font-size:12px">Локальный доступ открыт без ключа. Выпустите ACL-ключ для расшаривания шлюза.</div>'}catch(_){}}
-async function createAclKey(){const n=prompt('Название ключа:','work-key');if(!n)return;const r=await api('/api/acl-keys',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:n})});if(r.api_key)copyText(r.api_key,'ACL-ключ скопирован');loadAcl()}
+async function loadAcl(){
+  try{
+    S.acl=await api('/api/acl-keys');
+    const ks=S.acl.keys||[];
+    document.getElementById('navKeyBadge').textContent=ks.length;
+    document.getElementById('aclList').innerHTML=ks.length?ks.map(k=>`<div class="list-row"><div class="lr-main"><div class="lr-title mono">${esc(k.label)}</div><div class="lr-sub">${esc(k.token_masked)} · вызовов: ${k.calls_count||0}</div></div><button class="btn btn-sm btn-danger" onclick="delAcl(${jsArg(k.key_id)})">Отозвать</button></div>`).join(''):'<div style="color:var(--text-3);font-size:12px">С этого компьютера ключ не нужен. Для туннеля, другого устройства или сайта выпусти его здесь.</div>';
+  }catch(_){}
+}
+async function createAclKey(){
+  const n=prompt('Название ключа:','work-key');if(!n)return;
+  try{
+    const r=await api('/api/acl-keys',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:n})});
+    loadAcl();
+    prompt('Ключ доступа. Скопируй сейчас, потом он будет виден только частично:',r.api_key);
+  }catch(e){toast('Ошибка: '+e.message)}
+}
 async function delAcl(id){await api('/api/acl-keys/'+encodeURIComponent(id),{method:'DELETE'});toast('Отозвано');loadAcl()}
-async function loadTunnel(){try{const t=await api('/api/tunnel/status');S.tunnel=t;const s=t.running?`${t.public_url}`:`Не подключён`;document.getElementById('tunnelInfo').textContent=t.running?`Активен: ${t.public_url}`:`Локальный режим · cloudflared: ${t.cloudflared_installed?'готов':'не установлен'}`;document.getElementById('epTunnel').textContent=s}catch(_){}}
-async function startTunnel(k){try{const r=await api('/api/tunnel/start',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({kind:k})});toast(r.public_url||'Туннель запущен');loadTunnel()}catch(e){toast(e.message)}}
+async function loadTunnel(){
+  try{
+    const t=await api('/api/tunnel/status');
+    S.tunnel=t;
+    document.getElementById('tunnelInfo').textContent=t.running?`Активен: ${t.public_url} · ключ: ${t.api_key}`:`Локальный режим · cloudflared: ${t.cloudflared_installed?'готов':'не установлен'}`;
+    document.getElementById('epTunnel').textContent=t.running?t.public_url:'Не подключён';
+  }catch(_){}
+}
+async function startTunnel(k){
+  toast('Запускаю туннель…');
+  try{
+    const r=await api('/api/tunnel/start',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({kind:k})});
+    if(!r.ok)throw new Error(r.error||'Туннель не запустился');
+    toast(`${r.public_url}. Без ключа он не отвечает, ключ: Настройки → Туннель доступа`);
+    loadTunnel();loadAcl();
+  }catch(e){toast(e.message)}
+}
 async function stopTunnel(){await api('/api/tunnel/stop',{method:'POST'});toast('Туннель остановлен');loadTunnel()}
 async function exportSync(){copyText(JSON.stringify(await api('/api/sync/export'),null,2),'JSON конфига скопирован')}
 async function openSyncImport(){const raw=prompt('Вставьте JSON конфига:');if(!raw)return;try{await api('/api/sync/import',{method:'POST',headers:{'Content-Type':'application/json'},body:raw});toast('Импортировано');refreshAll()}catch(e){toast('Ошибка JSON: '+e.message)}}
@@ -3264,7 +3286,7 @@ function renderCatalog(){
   if(deptsEl){
     deptsEl.innerHTML=DEPT_META.map(([id,lbl])=>{
       const cnt=id==='all'?(c.total_catalog||4491):(dc[id]||0);
-      return `<button class="chip ${c.dept===id?'active':''}" onclick="setCatalogDept('${id}')"><span>${esc(lbl)}</span><span class="chip-n">${cnt.toLocaleString('ru-RU')}</span></button>`;
+      return `<button class="chip ${c.dept===id?'active':''}" onclick="setCatalogDept(${jsArg(id)})"><span>${esc(lbl)}</span><span class="chip-n">${cnt.toLocaleString('ru-RU')}</span></button>`;
     }).join('');
   }
   const sumEl=document.getElementById('catSummary');
@@ -3537,8 +3559,8 @@ async function loadQuotasAndCache(){
         <td><div style="display:flex;align-items:center;gap:9px">${providerLogoHtml({id:it.provider_id,name:it.name,url:it.url})}<span class="td-strong">${esc(it.name)}</span></div></td>
         <td><span class="pill-mini">${esc(it.auth_mode)}</span></td>
         <td class="mono">${it.keys_count||0}</td>
-        <td style="max-width:260px;overflow:hidden;text-overflow:ellipsis">${esc(it.quota||'Free tier')}</td>
-        <td class="mono">${Math.round(it.success_rate||100)}% · ${it.avg_latency_ms||0}ms</td>
+        <td style="max-width:260px;overflow:hidden;text-overflow:ellipsis">${esc(it.quota||'—')}</td>
+        <td class="mono">${it.samples?`${Math.round(it.success_rate)}% · ${it.avg_latency_ms}ms`:'—'}</td>
         <td class="mono">${it.cooldown_sec>0?`<span style="color:var(--err)">${it.cooldown_sec}s</span>`:`<span style="color:var(--ok)">ready</span>`}</td>
       </tr>`).join(''):'<tr><td colspan="6" style="text-align:center;color:var(--text-3);padding:18px">Нет активных квот</td></tr>';
   }catch(_){}
@@ -3562,7 +3584,7 @@ async function loadPrompts(){
             <button class="btn btn-sm btn-primary" onclick="usePromptInPlayground(${i})">→ Playground</button>
             <button class="btn btn-sm" onclick="copyText(S.prompts[${i}].text,'Промпт скопирован')">Copy</button>
           </div>
-          <button class="btn btn-sm btn-danger" onclick="deletePrompt('${esc(p.id)}')">✕</button>
+          <button class="btn btn-sm btn-danger" onclick="deletePrompt(${jsArg(p.id)})">✕</button>
         </div>
       </div>`).join('');
   }catch(_){}
@@ -3592,7 +3614,7 @@ async function loadWebhooksAndMetrics(){
     document.getElementById('webhooksList').innerHTML=S.webhooks.length?S.webhooks.map(w=>`
       <div class="list-row">
         <div class="lr-main"><div class="lr-title mono" style="word-break:break-all">${esc(w.url)}</div><div class="lr-sub">${esc((w.events||[]).join(' · '))}</div></div>
-        <button class="btn btn-sm btn-danger" onclick="delWebhook('${esc(w.id)}')">Удалить</button>
+        <button class="btn btn-sm btn-danger" onclick="delWebhook(${jsArg(w.id)})">Удалить</button>
       </div>`).join(''):'<div style="color:var(--text-3);font-size:12px">Вебхуки не настроены. Добавьте Discord, Slack или Telegram webhook URL.</div>';
   }catch(_){}
   try{
@@ -3674,7 +3696,7 @@ async function loadProdStatus(){
     document.getElementById('pdUp').textContent=`uptime ${d.uptime_sec}s · HTTP pool ${d.pool_limits?.max_connections||120}`;
     document.getElementById('pdMem').textContent=(d.memory_rss_mb||0)+' MB';
     document.getElementById('pdWal').textContent=`SQLite WAL · ${d.sqlite_wal_kb||0} KB`;
-    document.getElementById('pdKeyless').textContent=String(d.keyless_live_count||8);
+    document.getElementById('pdKeyless').textContent=String(d.keyless_live_count);
     document.getElementById('pdCat').textContent=Number(d.catalog_total||4491).toLocaleString('ru-RU');
     document.getElementById('pdStack').textContent=[d.docker_ready?'Docker':'',d.systemd_ready?'systemd':''].filter(Boolean).join(' · ');
   }catch(_){}
@@ -3699,19 +3721,11 @@ async function runHealthSweep(){
   finally{btn.disabled=false}
 }
 
-/* 6. V3.3 CONNECT HUB (5 MODES), AUTHENTICITY PROBE & ROTATION ENGINE */
-function populateCookieSelect(){
-  const sel=document.getElementById('hubCookieProv');
-  if(!sel)return;
-  const list=(S.providers||[]).filter(p=>p.auth_mode==='cookie');
-  if(!list.length){sel.innerHTML='<option value="claude-web">Claude Web</option>';return}
-  sel.innerHTML=list.map(p=>`<option value="${esc(p.id)}">${esc(p.name)} (${esc(p.default_model||'web')})</option>`).join('');
-}
+/* 6. CONNECT HUB, AUTHENTICITY PROBE & ROTATION ENGINE */
 async function submitActiveHubTab(){
   if(_hubTab==='smart')return submitQuickAdd();
   if(_hubTab==='curl')return submitHubCurl();
   if(_hubTab==='custom')return submitHubCustom();
-  if(_hubTab==='cookie')return submitHubCookie();
 }
 async function submitHubCurl(){
   const raw=(document.getElementById('hubCurlInput').value||'').trim();
@@ -3770,19 +3784,6 @@ async function submitHubCustom(){
     })});
     st.textContent=`Шлюз ${name} подключён!`;
     toast(name+' добавлен в роутер!');
-    await refreshAll();
-    setTimeout(()=>closeModal('quickAddModal'),600);
-  }catch(e){st.textContent='Ошибка: '+e.message}
-}
-async function submitHubCookie(){
-  const pid=document.getElementById('hubCookieProv').value;
-  const val=(document.getElementById('hubCookieVal').value||'').trim();
-  const st=document.getElementById('hubCookieStatus');
-  if(!pid||!val){toast('Выберите платформу и вставьте Cookie');return}
-  try{
-    await api('/api/providers/'+encodeURIComponent(pid),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({enabled:true,api_key:val})});
-    st.textContent=`Cookie для ${pid} сохранена!`;
-    toast('Web-Cookie подключена');
     await refreshAll();
     setTimeout(()=>closeModal('quickAddModal'),600);
   }catch(e){st.textContent='Ошибка: '+e.message}
@@ -3922,7 +3923,7 @@ function renderRotModes(){
   const g=document.getElementById('rotModeGrid');
   if(!g)return;
   g.innerHTML=ROTATION_MODES.map(([id,title,desc])=>`
-    <button type="button" class="rot-card ${_selectedRotMode===id?'active':''}" onclick="selectRotMode('${id}')">
+    <button type="button" class="rot-card ${_selectedRotMode===id?'active':''}" onclick="selectRotMode(${jsArg(id)})">
       <div class="rot-title"><span>${esc(title)}</span>${_selectedRotMode===id?'<span class="pill-mini" style="color:var(--accent)">active</span>':''}</div>
       <div class="rot-desc">${esc(desc)}</div>
     </button>`).join('');
@@ -3938,9 +3939,9 @@ async function loadRoutingPolicy(){
     const setVal=(id,v)=>{const el=document.getElementById(id);if(el&&v!==undefined)el.value=String(v)};
     setVal('polKeyRot',pol.key_rotation_mode||'round-robin');
     setVal('polHops',pol.max_fallback_hops??6);
-    setVal('polTimeout',pol.request_timeout_sec??60);
-    setVal('polFailThr',pol.circuit_fail_threshold??3);
-    setVal('polCool',pol.circuit_cooldown_sec??60);
+    setVal('polTimeout',pol.request_timeout_sec);
+    setVal('polFailThr',pol.circuit_fail_threshold);
+    setVal('polCool',pol.circuit_cooldown_sec);
     document.getElementById('polSwKeyless')?.classList.toggle('on',pol.auto_failover_keyless!==false);
     document.getElementById('polSwSpoof')?.classList.toggle('on',!!pol.reject_spoofed_models);
 
@@ -3958,7 +3959,7 @@ async function loadRoutingPolicy(){
           <td class="mono" style="max-width:140px;overflow:hidden;text-overflow:ellipsis">${esc(h.returned||'—')}</td>
           <td class="mono td-strong">${sc}/100</td>
           <td><span class="sig-pill ${cls}">${esc(h.verdict)}</span></td>
-          <td><button class="btn btn-sm ${qd?'':'btn-danger'}" onclick="toggleQuarantine('${esc(h.provider_id)}',${!qd})">${qd?'Снять':'Карантин'}</button></td>
+          <td><button class="btn btn-sm ${qd?'':'btn-danger'}" onclick="toggleQuarantine(${jsArg(h.provider_id)},${!qd})">${qd?'Снять':'Карантин'}</button></td>
         </tr>`;
       }).join(''):'<tr><td colspan="5" style="text-align:center;color:var(--text-3);padding:14px">Запустите проверку оригинала выше</td></tr>';
     }
@@ -3969,9 +3970,9 @@ async function saveRoutingPolicy(){
     rotation_mode:_selectedRotMode,
     key_rotation_mode:document.getElementById('polKeyRot').value,
     max_fallback_hops:parseInt(document.getElementById('polHops').value||'6',10),
-    request_timeout_sec:parseInt(document.getElementById('polTimeout').value||'60',10),
+    request_timeout_sec:parseInt(document.getElementById('polTimeout').value||'90',10),
     circuit_fail_threshold:parseInt(document.getElementById('polFailThr').value||'3',10),
-    circuit_cooldown_sec:parseInt(document.getElementById('polCool').value||'60',10),
+    circuit_cooldown_sec:parseInt(document.getElementById('polCool').value||'45',10),
     auto_failover_keyless:document.getElementById('polSwKeyless').classList.contains('on'),
     reject_spoofed_models:document.getElementById('polSwSpoof').classList.contains('on')
   };
@@ -3993,7 +3994,7 @@ async function runFailoverSim(){
         <td class="mono td-strong">#${x.hop}</td>
         <td><div style="display:flex;align-items:center;gap:8px">${providerLogoHtml({id:x.provider_id,name:x.name,url:x.url})}<span class="td-strong">${esc(x.name)}</span></div></td>
         <td class="mono" style="max-width:170px;overflow:hidden;text-overflow:ellipsis">${esc(x.model)}</td>
-        <td><span class="sdot ${x.breaker==='CLOSED'?'ok':'err'}" style="margin-right:5px"></span><span class="mono">${esc(x.breaker)} · ${x.abuz_score||80}</span></td>
+        <td><span class="sdot ${x.breaker==='CLOSED'?'ok':'err'}" style="margin-right:5px"></span><span class="mono">${esc(x.breaker)} · ${x.abuz_score??'—'}</span></td>
       </tr>`).join(''):'<tr><td colspan="4" style="text-align:center;color:var(--text-3);padding:18px">Нет доступных шлюзов в этой цепочке</td></tr>';
     }
   }catch(e){if(tb)tb.innerHTML=`<tr><td colspan="4" style="color:var(--err);text-align:center;padding:16px">${esc(e.message)}</td></tr>`}
@@ -4124,7 +4125,7 @@ async function loadGuardrails(){
     document.getElementById('grInj')?.classList.toggle('on',!!g.block_prompt_injection);
     document.getElementById('grPii')?.classList.toggle('on',Boolean(g.redact_pii));
     document.getElementById('grSec')?.classList.toggle('on',g.redact_secrets!==false);
-    document.getElementById('grMaxC').value=String(g.max_prompt_chars||120000);
+    document.getElementById('grMaxC').value=String(g.max_prompt_chars||0);
     document.getElementById('grBlock').value=(g.blocklist_words||[]).join(', ');
   }catch(_){}
 }
@@ -4134,7 +4135,7 @@ async function saveGuardrails(){
     block_prompt_injection:document.getElementById('grInj').classList.contains('on'),
     redact_pii:document.getElementById('grPii').classList.contains('on'),
     redact_secrets:document.getElementById('grSec').classList.contains('on'),
-    max_prompt_chars:parseInt(document.getElementById('grMaxC').value||'120000',10),
+    max_prompt_chars:parseInt(document.getElementById('grMaxC').value||'0',10)||0,
     blocklist_words:document.getElementById('grBlock').value||''
   };
   try{await api('/api/guardrails',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});toast('Политика Guardrails сохранена!')}
@@ -4250,10 +4251,10 @@ function renderCfgGrid(){
         </details>
         <div class="cat-foot" style="padding-top:8px">
           <div style="display:flex;gap:5px;align-items:center">
-            <button class="btn btn-sm ${t.configured?'':'btn-primary'}" onclick="applyCli('${esc(t.id)}')">${t.configured?'Обновить':'Подключить'}</button>
-            ${(t.configured||t.has_backup)?`<button class="btn btn-sm" onclick="restoreCli('${esc(t.id)}')">Откатить</button>`:''}
+            <button class="btn btn-sm ${t.configured?'':'btn-primary'}" onclick="applyCli(${jsArg(t.id)})">${t.configured?'Обновить':'Подключить'}</button>
+            ${(t.configured||t.has_backup)?`<button class="btn btn-sm" onclick="restoreCli(${jsArg(t.id)})">Откатить</button>`:''}
           </div>
-          <button class="btn btn-sm" onclick="copyText(_cfgTools.find(x=>x.id==='${esc(t.id)}')?.snippet||'','Конфиг ${esc(t.name)} скопирован')">Copy</button>
+          <button class="btn btn-sm" onclick="copyText(_cfgTools.find(x=>x.id===${jsArg(t.id)})?.snippet||'',${jsArg('Конфиг '+t.name+' скопирован')})">Copy</button>
         </div>
       </div>`;
   }).join('')||'<div style="color:var(--text-3);padding:20px;grid-column:1/-1">В этой категории инструментов не найдено — выберите «Все (16)»</div>';
@@ -4265,7 +4266,7 @@ async function loadConfigSnippets(){
     _cfgTools=d.tools||[];
     window._cliOneLiners=d.one_liners||{};
     const st=document.getElementById('cfgStatusLine');
-    if(st)st.textContent=`Найдено на ПК: ${d.detected_count||0} · Подключено: ${d.configured_count||0} из ${d.total_count||16} · Бэкап .iishko.bak создаётся автоматически`;
+    if(st)st.textContent=`Найдено на ПК: ${d.detected_count||0} · Подключено: ${d.configured_count||0} из ${d.total_count||16} · Чужие настройки в конфигах не затираются, откат в 1 клик`;
     const btn=document.getElementById('cfgApplyAllBtn');
     if(btn)btn.textContent=`Настроить найденное (${d.detected_count||0}) в 1 клик`;
     renderCfgGrid();
@@ -4331,13 +4332,13 @@ function renderTelConsole(){
   el.innerHTML=rows.map(r=>{
     const ts=r.ts?new Date(r.ts*1000).toTimeString().slice(0,8):'--:--:--';
     const col=r.level==='ERR'?'var(--err)':'var(--ok)';
-    return `<div style="display:flex;gap:8px;align-items:baseline;padding:5px 8px;border-radius:6px;background:var(--surface-2);border:1px solid var(--border)"><span style="color:var(--text-3)">${ts}</span><span style="font-weight:700;color:${col}">${r.level}</span><span style="color:var(--text)">${esc(r.provider)}</span><span style="color:var(--accent)">${r.latency_ms}ms</span><span style="color:var(--text-3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(r.prompt||r.model)}</span></div>`;
+    return `<div style="display:flex;gap:8px;align-items:baseline;padding:5px 8px;border-radius:6px;background:var(--surface-2);border:1px solid var(--border)"><span style="color:var(--text-3)">${ts}</span><span style="font-weight:700;color:${col}">${r.level}</span><span style="color:var(--text)">${esc(r.provider)}</span><span style="color:var(--accent)">${r.latency_ms}ms</span><span style="color:var(--text-3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(r.model)} · ${esc(r.note)}</span></div>`;
   }).join('');
 }
 async function loadTelemetryConsole(){
   try{
     const d=await api('/api/tools/telemetry?limit=80');
-    document.getElementById('telOkRate').textContent=(d.success_rate??100)+'%';
+    document.getElementById('telOkRate').textContent=d.success_rate==null?'—':d.success_rate+'%';
     document.getElementById('telP50').textContent=(d.p50_ms||0)+'ms';
     document.getElementById('telP95').textContent=(d.p95_ms||0)+'ms';
     document.getElementById('telP99').textContent=(d.p99_ms||0)+'ms';
@@ -4390,7 +4391,7 @@ function renderToolsHub(){
   const el=document.getElementById('toolsHubGrid');
   if(!el)return;
   el.innerHTML=rows.map(t=>`
-    <div class="cat-card" style="cursor:pointer" onclick="openTool('${t.id}')">
+    <div class="cat-card" style="cursor:pointer" onclick="openTool(${jsArg(t.id)})">
       <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
         <div class="td-strong">${esc(t.name)}</div>
         <span class="pill-mini" style="color:var(--accent)">${esc(t.tag)}</span>
@@ -4547,17 +4548,20 @@ async function runPromptDiff(){
 }
 
 /* BOOTSTRAP & LIVE SSE TELEMETRY STREAM */
+function renderKpis(sm){
+  const any=sm.total_calls>0;
+  const put=(id,v)=>{document.getElementById(id).textContent=any?v:'—'};
+  put('stRate',(100*sm.ok_calls/sm.total_calls).toFixed(1)+'%');
+  put('stIn',Number(sm.prompt_tokens).toLocaleString());
+  put('stCache',Number(sm.saved_tokens).toLocaleString());
+  put('stLat',sm.ok_calls?Math.round(sm.avg_latency_ms)+'ms':'—');
+  put('stSaved','~$'+Number(sm.saved_usd_est).toFixed(2));
+}
 async function refreshTelemetryOnly(){
   try{
     const tel=await api('/api/telemetry');
     S.telemetry=tel;
-    const sm=tel.summary||{};
-    if(sm.total_calls>0){
-      document.getElementById('stSaved').textContent='~$'+Number(sm.saved_usd_est||0).toFixed(2);
-      document.getElementById('stIn').textContent=Number(sm.prompt_tokens||0).toLocaleString();
-      document.getElementById('stCache').textContent=Number(sm.saved_tokens||0).toLocaleString();
-      document.getElementById('stLat').textContent=Math.round(sm.avg_latency_ms||148)+'ms';
-    }
+    renderKpis(tel.summary||{});
     renderUsageChart();renderRecentTable();
   }catch(_){}
 }
@@ -4565,24 +4569,18 @@ async function refreshTelemetryOnly(){
 async function refreshAll(){
   try{
     const [hl,pr,co,tel,bud]=await Promise.all([api('/health'),api('/api/providers'),api('/api/combos'),api('/api/telemetry'),api('/api/budgets')]);
-    S.catalogTotal=hl.catalog_total||4494;
+    S.catalogTotal=hl.catalog_total||4491;
     S.providers=pr.providers||[];S.combos=co.combos||{};S.telemetry=tel;S.budgets=bud.budgets||{};
     const ready=S.providers.filter(p=>p.ready).length;
     document.getElementById('navProvCount').textContent=S.providers.length;
     document.getElementById('sysReadyTxt').textContent=`${ready} / ${S.providers.length} активно`;
     document.getElementById('stReady').textContent=String(ready);
-    const sm=tel.summary||{};
-    if(sm.total_calls>0){
-      document.getElementById('stSaved').textContent='~$'+Number(sm.saved_usd_est||0).toFixed(2);
-      document.getElementById('stIn').textContent=Number(sm.prompt_tokens||0).toLocaleString();
-      document.getElementById('stCache').textContent=Number(sm.saved_tokens||0).toLocaleString();
-      document.getElementById('stLat').textContent=Math.round(sm.avg_latency_ms||148)+'ms';
-    }
+    renderKpis(tel.summary||{});
     document.getElementById('epUrl').textContent=location.origin+'/v1';
     document.getElementById('epMcp').textContent=location.origin+'/mcp';
     document.getElementById('sysState').textContent='gateway · live';
     document.getElementById('sysDot').style.background='var(--ok)';
-    renderProviders();renderUsageChart();renderRecentTable();renderCombos();populateAuthProvSelect();populateCookieSelect();
+    renderProviders();renderUsageChart();renderRecentTable();renderCombos();populateAuthProvSelect();
   }catch(e){
     document.getElementById('sysState').textContent='gateway · offline';
     document.getElementById('sysDot').style.background='var(--err)';
@@ -4612,6 +4610,11 @@ function initLiveSSE(){
       const st=document.getElementById('sysState');if(st)st.textContent='gateway · reconnecting';
     };
   }catch(_){}
+}
+/* The markup names the default address, but the page may be served on another port */
+if(location.host!=='127.0.0.1:20128'){
+  const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+  while(w.nextNode()){const n=w.currentNode;if(n.parentElement.tagName!=='SCRIPT'&&n.data.includes('127.0.0.1:20128'))n.data=n.data.replaceAll('127.0.0.1:20128',location.host)}
 }
 applyLang();
 refreshAll();

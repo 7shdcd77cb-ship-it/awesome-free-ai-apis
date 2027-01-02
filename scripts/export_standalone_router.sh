@@ -4,15 +4,22 @@
 set -euo pipefail
 
 SRC_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-OUT_DIR="${1:-/home/antigravity/iishkorouter-standalone}"
+if [[ $# -ne 1 ]]; then
+  echo "usage: $0 <new folder>" >&2
+  exit 1
+fi
+OUT_DIR="$1"
+if [[ -e "${OUT_DIR}" && ! ( -d "${OUT_DIR}" && -z "$(ls -A "${OUT_DIR}")" ) ]]; then
+  echo "[export] ${OUT_DIR} already exists and is not an empty folder. Nothing was changed, choose another one." >&2
+  exit 1
+fi
 
 echo "[export] Packaging standalone iishkoRouter into: ${OUT_DIR}"
-rm -rf "${OUT_DIR}"
 mkdir -p "${OUT_DIR}/iishkorouter" "${OUT_DIR}/.github/workflows" "${OUT_DIR}/assets"
 
 # Copy clean Python package (exclude local state DB, caches, keys)
 for f in \
-  __init__.py __main__.py cli.py dashboard.html engine.py features.py \
+  __init__.py __main__.py cli.py config_patch.py dashboard.html engine.py features.py \
   mcp_server.py presets.json requirements.txt security.py server.py \
   test_router.py token_compactor.py translator.py v34_tools.py v36_tools.py \
   version.py FORENSIC_CALIBRATION.md; do
@@ -39,47 +46,11 @@ fi
 # Standalone pyproject.toml (package lives in ./iishkorouter/)
 sed 's|iishkorouter = "\."|iishkorouter = "iishkorouter"|' "${SRC_ROOT}/iishkorouter/pyproject.toml" > "${OUT_DIR}/pyproject.toml"
 
-# Standalone Dockerfile & docker-compose.yml (no monorepo data/catalog.json dependency)
-cat > "${OUT_DIR}/Dockerfile" <<'EOF'
-FROM python:3.12-slim
-
-WORKDIR /app
-ENV PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1
-
-COPY requirements.txt ./requirements.txt
-RUN pip install --no-cache-dir -r requirements.txt
-
-COPY iishkorouter/ ./iishkorouter/
-RUN mkdir -p /app/iishkorouter/state
-ENV IISHKO_DB_PATH=/app/iishkorouter/state/iishko_state.db IISHKO_HOST=0.0.0.0 IISHKO_PORT=20128
-
-EXPOSE 20128
-HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 \
-  CMD python3 -c "import urllib.request; urllib.request.urlopen('http://127.0.0.1:20128/health', timeout=3)" || exit 1
-
-CMD ["python3", "iishkorouter/server.py", "--host", "0.0.0.0", "--port", "20128"]
-EOF
-
-cat > "${OUT_DIR}/docker-compose.yml" <<'EOF'
-services:
-  iishkorouter:
-    build:
-      context: .
-      dockerfile: Dockerfile
-    container_name: iishkorouter
-    restart: unless-stopped
-    ports:
-      - "127.0.0.1:20128:20128"
-    volumes:
-      - iishko_state:/app/iishkorouter/state
-    environment:
-      - IISHKO_HOST=0.0.0.0
-      - IISHKO_PORT=20128
-      - IISHKO_DB_PATH=/app/iishkorouter/state/iishko_state.db
-
-volumes:
-  iishko_state:
-EOF
+# The same Dockerfile & docker-compose.yml, only without the monorepo paths and the catalog
+sed -e 's|^COPY iishkorouter/requirements.txt|COPY requirements.txt|' -e '/^COPY mcp_server/d' -e '/^COPY data/d' -e '/^COPY docs/d' \
+  "${SRC_ROOT}/iishkorouter/Dockerfile" > "${OUT_DIR}/Dockerfile"
+sed -e 's|context: \.\.|context: .|' -e 's|dockerfile: iishkorouter/Dockerfile|dockerfile: Dockerfile|' \
+  "${SRC_ROOT}/iishkorouter/docker-compose.yml" > "${OUT_DIR}/docker-compose.yml"
 
 cat > "${OUT_DIR}/.gitignore" <<'EOF'
 __pycache__/
@@ -88,7 +59,8 @@ __pycache__/
 *.db-wal
 *.db-shm
 .iishko_vault.key
-.iishko_admin.token
+.iishko_admin_token
+providers.json
 .env
 .venv/
 dist/

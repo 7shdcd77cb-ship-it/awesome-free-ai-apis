@@ -2,7 +2,7 @@
 > 4,491 live-verified free AI APIs, web scrapers, SERP, OCR, coding agents, sandboxes, free VPS/GPU, backend infra, public datasets, and OSS tools with deterministic Abuz Score (0-100) and self-hosted iishkoRouter v2.0 (verified 2027-01-01).
 
 ## Machine-Readable Data & Tools
-- Top for Abuz 2.0 leaderboard (S/A-tier, zero 403): TOP-FOR-ABUZ.md
+- Top for Abuz 2.0 leaderboard (S/A-tier): TOP-FOR-ABUZ.md
 - Self-hosted AI gateway & built-in MCP server: iishkorouter/README.md & iishkorouter/presets.json
 - Full JSON catalog (with abuz_score & api_probe_status): data/catalog.json
 - Model & Quota index: data/models_index.json

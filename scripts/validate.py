@@ -7,6 +7,7 @@ Usage:
 from __future__ import annotations
 
 import json
+import os
 import re
 import sys
 from pathlib import Path
@@ -15,26 +16,16 @@ from urllib.parse import parse_qsl, urlparse
 ROOT = Path(__file__).resolve().parent.parent
 
 FORBIDDEN_URL_PARAMS = {"aff", "ref", "referral", "utm_source", "utm_medium", "utm_campaign", "via", "invite"}
-FORBIDDEN_TEXT_PATTERNS = [
+LEAK_PATTERNS = [
     r"t\.me/c/\d+",
-    r"gothbreach",
-    r"gothfeed",
-    r"goth[ _-]?intel",
-    r"ritonchain",
-    r"hft\.md",
-    r"quants\.md",
     r"\bkeen_[a-z0-9_]{10,}",
-    r"213\.193\.245\.29",
-    r"31\.77\.251\.132",
     r"TELEGRAM_BOT_TOKEN\s*=",
-    r"mailcatch",
-    r"iishko\.dpdns\.org",
-    r"bozdrop",
-    r"no_agi_group",
-    r"extremerouter",
-    r"9routerx",
-    r"9135659621:",
+    r"\b\d{8,10}:AA[A-Za-z0-9_-]{33}\b",  # a Telegram bot token
 ]
+# Private names and addresses must not be listed here, because this file is public. Put them, one regex per line,
+# into the PRIVATE_PATTERNS secret of the repository or into this git-ignored file.
+PRIVATE_PATTERNS_FILE = ROOT / "scripts" / "private_patterns.txt"
+RAW_ENUM = re.compile(r"^[a-z]+(?:_[a-z]+)+$")
 ALLOWED_DEPARTMENTS = {
     "01-llm-inference",
     "02-parsing-scraping-search",
@@ -50,6 +41,11 @@ ALLOWED_DEPARTMENTS = {
 
 def main() -> None:
     errors: list[str] = []
+    private = os.environ.get("PRIVATE_PATTERNS") or (PRIVATE_PATTERNS_FILE.read_text(encoding="utf-8") if PRIVATE_PATTERNS_FILE.exists() else "")
+    patterns = {pat: f"pattern {pat!r}" for pat in LEAK_PATTERNS}
+    for n, line in enumerate(private.splitlines(), 1):
+        if line.strip():
+            patterns[line.strip()] = f"private pattern #{n}"  # the text itself must not get into the CI log
 
     catalog_path = ROOT / "data/catalog.json"
     if not catalog_path.exists():
@@ -60,6 +56,8 @@ def main() -> None:
     providers = catalog.get("providers", [])
     if not providers:
         errors.append("catalog.json has 0 providers")
+    if catalog.get("total") != len(providers):
+        errors.append(f"catalog.json says total={catalog.get('total')}, but lists {len(providers)} providers")
 
     seen_ids: set[str] = set()
     for idx, p in enumerate(providers):
@@ -81,14 +79,16 @@ def main() -> None:
                 errors.append(f"Affiliate/tracking query param {bad_p} in {pid}: {url}")
         if not p.get("free_offer"):
             errors.append(f"Missing free_offer for {pid}")
+        if RAW_ENUM.match(p.get("limits") or ""):
+            errors.append(f"Internal code instead of text in limits of {pid}: {p['limits']}")
 
     md_files = list(ROOT.rglob("*.md"))
     link_re = re.compile(r"\[[^\]]*\]\(([^)]+)\)")
     for md in md_files:
         text = md.read_text(encoding="utf-8")
-        for pat in FORBIDDEN_TEXT_PATTERNS:
+        for pat, label in patterns.items():
             if re.search(pat, text, re.I):
-                errors.append(f"Forbidden pattern {pat!r} found in {md.relative_to(ROOT)}")
+                errors.append(f"Forbidden {label} found in {md.relative_to(ROOT)}")
         stripped = re.sub(r"```.*?```", "", text, flags=re.S)
         for m in link_re.finditer(stripped):
             target = m.group(1).strip().split()[0]
@@ -113,9 +113,9 @@ def main() -> None:
         if not fpath.exists() or fpath.name == "validate.py":
             continue
         txt = fpath.read_text(encoding="utf-8", errors="ignore")
-        for pat in FORBIDDEN_TEXT_PATTERNS:
+        for pat, label in patterns.items():
             if re.search(pat, txt, re.I):
-                errors.append(f"Forbidden pattern {pat!r} found in {fpath.relative_to(ROOT)}")
+                errors.append(f"Forbidden {label} found in {fpath.relative_to(ROOT)}")
 
     if errors:
         print(f"VALIDATION FAILED ({len(errors)} errors):")
@@ -123,7 +123,9 @@ def main() -> None:
             print("  -", e)
         sys.exit(1)
 
-    print(f"VALIDATION PASSED: {len(providers):,} providers, {len(md_files)} markdown files, 0 broken links, 0 third-party/affiliate/hygiene leaks.")
+    print(f"VALIDATION PASSED: {len(providers):,} providers, {len(md_files)} markdown files, 0 broken links, 0 affiliate links, 0 leaks by {len(patterns)} patterns.")
+    if not private:
+        print("NOTE: PRIVATE_PATTERNS is not set, so private names were not looked for.")
 
 
 if __name__ == "__main__":

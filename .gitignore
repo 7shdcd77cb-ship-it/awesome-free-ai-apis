@@ -17,4 +17,5 @@ iishkorouter/iishko_state.db-*
 iishkorouter/providers.json
 **/.iishko_vault.key
 **/.iishko_admin_token
+scripts/private_patterns.txt
 

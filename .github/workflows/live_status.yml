@@ -9,6 +9,8 @@ on:
 permissions:
   contents: write
 
+concurrency: live-status
+
 jobs:
   live-status:
     runs-on: ubuntu-latest
@@ -30,6 +32,7 @@ jobs:
           if ! git diff --quiet docs/status.json STATUS.md; then
             git add docs/status.json STATUS.md
             git commit -m "chore(status): hourly live uptime & TTFT snapshot ($(date -u +%Y-%m-%d_%H:%M_UTC)) [skip ci]"
+            git pull --rebase origin main
             git push origin HEAD:main
           else
             echo "No status changes to commit."

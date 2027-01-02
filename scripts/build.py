@@ -394,6 +394,39 @@ def build_provider_index(title: str, subtitle: str, items: list[dict[str, Any]],
     return "\n".join(lines)
 
 
+UNRELEASED = """## Unreleased
+
+**What works differently**
+
+- **`/v1` asks strangers for a key.** Requests through a tunnel, from another device or from a website need an access key. Programs on the same computer still need nothing. See [Who May Use Your Router](iishkorouter/README.md#who-may-use-your-router).
+- **The `systemd` unit belongs to your account, not to root.** Remove the old one with `sudo systemctl disable --now iishkorouter`, then follow option C in the README.
+- **Keys of OpenAI, Anthropic, Mistral, DeepSeek, xAI and other paid vendors** can be added. They are used only for the vendor's own models, never by `auto/*`.
+- **The Web-Cookie tab is gone:** it had no providers behind it. The token of the `gh` CLI is no longer imported.
+- **A service leaves the catalog only after two failed audits in a row.** After the first one it only drops out of the tops.
+
+**Fixed**
+
+- 1-click setup and its rollback keep what was in your IDE configs, comments included.
+- The token saver no longer cuts fresh files and tables, and it can be switched off for Claude Code.
+- Claude Code, Codex and Gemini requests go through the same settings, limits, cache and logs as OpenAI ones.
+- Gemini CLI can use tools through the router, and Codex can make several calls in one turn.
+- Claude Code, Codex and Gemini CLI see how full the context is, so they shorten a long session in time. They used to get 0 tokens. OpenCode gets an estimate if the gateway does not count.
+- An answer that breaks off in the middle is an error for the client, the logs and the circuit breaker. It used to look finished.
+- A gateway that opens a stream with `200 OK` and then sends a web page or an error no longer stops the chain: the next one is asked.
+- The word "raw" in a prompt no longer sends it to the uncensored pool.
+- Model names from a gateway can no longer run code in the dashboard.
+- The dashboard, the log console and the status page show measured numbers, failures included.
+- All catalog tools of the MCP server are installed by `install.sh` and Docker, and "no card" leaves out services that need a card.
+
+"""
+
+
+def top_order(p: dict[str, Any]) -> tuple[bool, int, str]:
+    """Best score first; services that answer the robot with 403 go last."""
+    blocked = p.get("audit_status") in ("waf_403", "unreachable") or p.get("api_probe_status") == "api_403_blocked"
+    return blocked, -(p.get("abuz_score") or 0), p["name"].lower()
+
+
 def build_readme_en(providers: list[dict[str, Any]], graveyard: list[dict[str, str]], verified_at: str, by_dept: dict[str, list[dict[str, Any]]]) -> str:
     n_total = len(providers)
     n_nocard = sum(not p.get("card_required", False) for p in providers)
@@ -409,7 +442,7 @@ def build_readme_en(providers: list[dict[str, Any]], graveyard: list[dict[str, s
     n_flag = sum(bool(p.get("flagship")) for p in providers)
     n_grave = len(graveyard)
 
-    flag_llms = [p for p in providers if p.get("flagship") and p["department"] == "01-llm-inference"]
+    flag_llms = sorted((p for p in providers if p.get("flagship") and p["department"] == "01-llm-inference"), key=top_order)
     perm_keyless = [p for p in flag_llms if p["tier"] in ("keyless", "permanent")]
     renew_trial = [p for p in flag_llms if p["tier"] in ("renewable", "trial")]
     anth_flag = [p for p in providers if p.get("flagship") and p.get("anthropic_compatible") and p.get("anthropic_base")]
@@ -520,7 +553,7 @@ When a free tier hits its rate limit, **`iishkoRouter v4.1`** automatically rota
 |---|---|
 | **✨ Zero Setup: Free Bot [`@iishkoai`](https://t.me/iishkoai)** | **[t.me/iishkoai](https://t.me/iishkoai)** — aggregates free API pools automatically inside Telegram: **Claude Opus 5.6, GPT-6.3 Astra, Gemini 4 Carbon, DeepSeek V4.1 Pro, Grok 4.7**, image generation & live web search for **$0** (no keys, no server) |
 | **⚡ Self-Hosted Gateway (`iishkoRouter` v4.1)** | `docker compose -f iishkorouter/docker-compose.yml up -d` (or `iishkorouter start --open && iishkorouter setup --all`) — **5 streaming protocols** (`OpenAI`, `Anthropic` with prompt caching & vision, `Codex /v1/responses`, `Gemini`, `MCP`), **16-IDE/CLI 1-Click Auto-Config with `.iishko.bak` backups & rollback**, **3-step Quickstart + collapsed `Advanced` drawer**, **6 live `200 OK` keyless gateways + BYOK multi-key rotation**, empirical 24h stability ranking, localhost-locked CORS/anti-CSRF/SSRF guards & **33 offline CI tests** ([docs](iishkorouter/README.md)) |
-| **🏆 Top for Abuz 2.0 (S/A-Tier, Zero 403)** | **[`TOP-FOR-ABUZ.md`](TOP-FOR-ABUZ.md)** — ranked leaderboard across all categories using live `Abuz Score (0–100)` with 403/WAF/401 sites strictly excluded |
+| **🏆 Top for Abuz 2.0 (S/A-Tier)** | **[`TOP-FOR-ABUZ.md`](TOP-FOR-ABUZ.md)** — ranked leaderboard across all categories by `Abuz Score (0–100)`; sites that answer the robot with `403` are left out |
 | **🔓 Uncensored & Abliterated Models (`$0`)** | **[`guides/uncensored-free-models.md`](guides/uncensored-free-models.md)** + dedicated **Uncensored tab** (`auto/uncensored`: Venice 1.2, DeepSeek V4.1 Raw, GLM-5.4 Heretic, Dolphin Venice, Hermes 4 405B + Ollama) |
 | **🔌 Connect Any AI Agent via MCP** | `claude mcp add iishko-abuz -- python3 mcp_server/iishko_mcp.py` — stdio + HTTP MCP exposing `recommend_stack`, `build_starter_pack`, `find_abuz`, `live_validate_api`, & `list_hf_spaces` ([docs](mcp_server/README.md)) |
 | **🤖 24/7 Repo Helper Bot (`@Iishkorouterbot`)** | **[t.me/Iishkorouterbot](https://t.me/Iishkorouterbot)** — `/tools` hub, `/verify` 7-layer forensic probe (OpenAI + Anthropic), `/fraud` A vs B check, `/pack` 2027 flagship packs, `/arena` live `$0` battle, `/keyless` live ping monitor, `/config` 16 IDE auto-configs, `/curl` parser, `/match`, `/alerts` |
@@ -612,7 +645,7 @@ Full setup including `iishkoRouter`, LiteLLM bridge, OSS grants & offline mode: 
 
 ## ✅ Daily Automated Deep Truth Validator v2 (Honest `403`/`401` Scoring)
 
-Zero dead links, zero parked domains, zero affiliate tails, zero hidden `403`s in the Top:
+Once a day a robot opens every link. It sees whether a site and its API answer, not whether the free tier still works:
 - **Dual-Layer Deep Prober (`scripts/truth_audit.py`):** Tests **both** landing `url` AND direct `api_base` (detecting real `200 OK JSON` vs `403` Cloudflare WAF vs `401` fake-keyless traps vs parked domains vs sunset notices vs QQ/Linux.do-locked relays).
 - **Deterministic `Abuz Score (0–100)` (`S/A/B/C/D`):** Stamped into `data/catalog.json` & `data/models_index.json` daily at `04:00 UTC` via GitHub Actions ([`.github/workflows/checks.yml`](.github/workflows/checks.yml)). Automatically builds **[`TOP-FOR-ABUZ.md`](TOP-FOR-ABUZ.md)** (strictly zero `403`s), quarantines dead links to **[`changelog/graveyard.md`](changelog/graveyard.md)** (`{n_grave}` tracked), and writes the full honest breakdown to **[`VERIFICATION.md`](VERIFICATION.md)**.
 - **Check Any Single URL Anytime:** `python3 scripts/truth_audit.py --single https://example.com` or send any URL to **`@Iishkorouterbot`**.
@@ -623,8 +656,8 @@ Zero dead links, zero parked domains, zero affiliate tails, zero hidden `403`s i
 
 | Guide / Tool | What You Get |
 |---|---|
-| [🏆 Top for Abuz 2.0](TOP-FOR-ABUZ.md) | S/A-tier highest-scoring live APIs across every category (zero 403) |
-| [⚡ iishkoRouter v2.0](iishkorouter/README.md) | Self-hosted `$0` AI gateway: 1-line installer, 7 combos, Token Forge, MCP server & Obsidian UI |
+| [🏆 Top for Abuz 2.0](TOP-FOR-ABUZ.md) | S/A-tier highest-scoring APIs across every category |
+| [⚡ iishkoRouter v4.1](iishkorouter/README.md) | Self-hosted `$0` AI gateway: 1-line installer, ready combos, token saver, MCP server & dashboard |
 | [🌐 Forums, Live HF Spaces & Free TG Bots](guides/forums-tg-bots-and-hf-spaces.md) | 35 `RUNNING` zero-auth HuggingFace Spaces (`gradio_client`), 22 live AI TG bots & NodeSeek/HN gems |
 | [🚀 Quickstart](guides/quickstart.md) | First free API call in 2 minutes (curl, Python, Node.js) |
 | [🎨 Free Photo, Video, Audio & 3D Gen](guides/free-photo-and-media-gen.md) | Zero-card FLUX/Qwen-Image gen, 4K upscalers, bg-remove, SVG, video, voice & 3D |
@@ -676,7 +709,7 @@ def build_readme_ru(providers: list[dict[str, Any]], graveyard: list[dict[str, s
     n_flag = sum(bool(p.get("flagship")) for p in providers)
     n_grave = len(graveyard)
 
-    flag_llms = [p for p in providers if p.get("flagship") and p["department"] == "01-llm-inference"]
+    flag_llms = sorted((p for p in providers if p.get("flagship") and p["department"] == "01-llm-inference"), key=top_order)
     perm_keyless = [p for p in flag_llms if p["tier"] in ("keyless", "permanent")]
     renew_trial = [p for p in flag_llms if p["tier"] in ("renewable", "trial")]
 
@@ -909,7 +942,7 @@ def build_llms_txt(providers: list[dict[str, Any]], verified_at: str, by_dept: d
         f"> {len(providers):,} live-verified free AI APIs, web scrapers, SERP, OCR, coding agents, sandboxes, free VPS/GPU, backend infra, public datasets, and OSS tools with deterministic Abuz Score (0-100) and self-hosted iishkoRouter v2.0 (verified {verified_at}).",
         "",
         "## Machine-Readable Data & Tools",
-        "- Top for Abuz 2.0 leaderboard (S/A-tier, zero 403): TOP-FOR-ABUZ.md",
+        "- Top for Abuz 2.0 leaderboard (S/A-tier): TOP-FOR-ABUZ.md",
         "- Self-hosted AI gateway & built-in MCP server: iishkorouter/README.md & iishkorouter/presets.json",
         "- Full JSON catalog (with abuz_score & api_probe_status): data/catalog.json",
         "- Model & Quota index: data/models_index.json",
@@ -1010,7 +1043,7 @@ def main() -> None:
     CL_DIR.mkdir(parents=True, exist_ok=True)
     (CL_DIR / "graveyard.md").write_text(build_graveyard_md(graveyard, verified_at), encoding="utf-8")
     (ROOT / "CHANGELOG.md").write_text(
-        f"# Changelog\n\n## v4.1.0 — Code-Review Hardening, Honest Tooling & Removal of Potemkin Stubs — {verified_at}\n\n"
+        f"# Changelog\n\n{UNRELEASED}## v4.1.0 — Code-Review Hardening, Honest Tooling & Removal of Potemkin Stubs — 2027-01-02\n\n"
         f"- **Fixed Bulk Key Checker Crash, SSRF Bypass & Raw Key Echo (`iishkorouter/server.py`, `v36_tools.py`):** Replaced the non-existent `e.set_provider_keys` call with append-safe multi-key merge via `save_provider_config`, stripped `key_raw` from HTTP JSON responses, enforced `validate_external_url` on `URL | key` lines, and disabled redirects (`follow_redirects=False`).\n"
         f"- **Fixed Eval Matrix `/regex/` Matching (`iishkorouter/server.py`):** Added proper `/pattern/flags` delimiter stripping and `re.error` handling so regex expectations like `/^323$/` and `/hello/i` actually work.\n"
         f"- **Fixed Guardrails PII False Positives & Multimodal List Bypass (`iishkorouter/v34_tools.py`):** Changed `redact_pii` default to `False` (keeping `redact_secrets=True`), added Luhn checksum verification + timestamp exclusion for card redaction, tightened phone regex so IPv4/versions are untouched, and added full scrubbing for `list`-format content blocks (`text` + `tool_result`) used by Claude Code & Cursor.\n"
@@ -1019,43 +1052,43 @@ def main() -> None:
         f"- **Removed Potemkin Stubs & Unified `VERSION = \"4.1.0\"` (`version.py`, `features.py`, `dashboard.html`):** Removed the 24 non-OpenAI `WEB_COOKIE_PROVIDERS` entries, deleted the `iishkorouter-blood/` echo stub, removed `engine.py` internals from UI copy, unified all version strings through `iishkorouter/version.py`, and slimmed `.git` history from 187 MB down to ~8 MB.\n"
         f"- **Honest Audit, Aligned Metrics & 3-Step Dashboard UX (`scripts/truth_audit.py`, `scripts/build.py`, `dashboard.html`, `docs/index.html`):** Reclassified HTTP `401`/`405`/`406` from `verified` to `api_gated` (never counted as Clean HTTP 2xx), added negation-aware `_has_positive_unlimited` (`\"безлимита нет\"` / `\"no unlimited\"` get `+0`), synced README/site/audit counts (`6` live keyless LLM chat gateways, `281` direct 200-OK keyless APIs, `4,491` catalog entries), simplified the landing screen to a 3-step Quickstart (`Connect IDE` → `Pick Model` → `Test Connection`) with all 25 power tools tucked inside a collapsed `Advanced` drawer.\n"
         f"- **Public 24h Live Uptime/TTFT Monitor, Empirical Ranking, Forensic Calibration & Standalone Export (`scripts/live_status.py`, `STATUS.md`, `docs/status.json`, `scripts/calibrate_forensic.py`, `iishkorouter/FORENSIC_CALIBRATION.md`, `scripts/export_standalone_router.sh`):** Added hourly GitHub Actions live streaming probes (`live_status.yml`) measuring real 24h uptime, TTFT, and `tok/s`; wired `IishkoRouterEngine.effective_reliability()` so routing ranks by real runtime + 24h stability rather than static copy; labeled Forensic Probe honestly as an `Experimental Heuristic` with a reproducible FPR/TPR calibration report; decoupled `mcp_server.py` from monorepo imports and added a 1-command ~1.4 MB standalone repository exporter (`33` offline CI tests).\n\n"
-        f"## v4.0.0 — Production Security Hardening, Zero-Leak SQLite, Encrypted Key Store, Vision & Prompt Caching — {verified_at}\n\n"
+        f"## v4.0.0 — Production Security Hardening, Zero-Leak SQLite, Encrypted Key Store, Vision & Prompt Caching\n\n"
         f"- **Zero-Leak SQLite & Pre-emptive Rate-Limit Cooldown (`iishkorouter/security.py`, `engine.py`, `features.py`, `token_compactor.py`):** Replaced all 32 raw `with sqlite3.connect()` contexts with guaranteed-closing `db_conn()` (`busy_timeout=15s`, WAL, `chmod 0600`) eliminating `[Errno 24] Too many open files` leaks under load; added `x-ratelimit-remaining-*` / `retry-after` header tracking to cool down keys before hitting `429`.\n"
         f"- **Control-Plane Security Hardening (`iishkorouter/server.py`, `security.py`):** Locked CORS to explicit `localhost`/`127.0.0.1` origins, added AdminAuth + anti-CSRF middleware across all `/api/*` and `/mcp` routes (auto HttpOnly SameSite=Strict cookie on localhost Dashboard, mandatory `X-Iishko-Admin-Token` over Cloudflare Tunnel / Docker / secret exports), encrypted stored API keys at rest via stdlib HMAC-SHA256 `KeyVault`, and enforced strict SSRF blocking (`169.254.169.254`, RFC1918, loopback) across webhooks, probes, and `/v1/web/fetch`.\n"
         f"- **Anthropic Prompt Caching, Cross-Protocol Vision & Turn-Age Compaction (`translator.py`, `engine.py`, `token_compactor.py`):** Preserved `cache_control` breakpoints and `tool_choice` across Anthropic→OpenAI translation, added full multimodal image translation across Anthropic (`base64`/`url`), Codex Responses (`input_image`), and Gemini (`inlineData`/`fileData`), and upgraded Token Forge with turn-age-aware historical `tool_result` compaction.\n"
         f"- **Clean Presets, Fast Sparse Installer & Deduplicated Repo (`build_models_index.py`, `sync_from_parser.py`, `install.sh`):** Demoted broken/non-chat keyless presets to strictly live-verified `200 OK` chat gateways, removed phantom combo members (`pollinations`, `venice-ai`), populated empty `models` arrays, hardened auto-sync against blog/TG noise, removed duplicate legacy `router/`, upgraded `install.sh` to fast `git sparse-checkout`, and expanded offline CI tests to **24 tests**.\n\n"
-        f"## v3.9.0 — Hedged TTFT Race, Live SSE Playground, 16-Tool MCP, Auto-Webhooks & Power CLI — {verified_at}\n\n"
+        f"## v3.9.0 — Hedged TTFT Race, Live SSE Playground, 16-Tool MCP, Auto-Webhooks & Power CLI\n\n"
         f"- **Hedged TTFT Race Strategy #8 (`auto/fastest`) & Real SSE Telemetry (`iishkorouter/engine.py`):** Fires top-2 ready gateways concurrently and returns the first `200 OK` response or SSE stream while canceling the slower sibling; tracks true streaming **TTFT (`X-Iishko-TTFT-Ms`)** and streamed token counts across telemetry and request logs.\n"
         f"- **Live SSE Streaming Playground (`iishkorouter/dashboard.html`):** Token-by-token `ReadableStream` output with live TTFT/tok-s speedometer, collapsible Reasoning/Thinking trace drawer, multi-turn chat history, Stop (`AbortController`), and `race` strategy support in Combo Builder.\n"
         f"- **16-Tool Built-In MCP Server (`iishkorouter/mcp_server.py`):** Added 5 live agent control tools (`forensic_verify_model`, `verify_keyless_pool`, `discover_provider_models`, `manage_combo`, `run_arena_compare`) alongside all 7 catalog discovery tools.\n"
         f"- **Power Terminal CLI & Auto-Webhooks (`iishkorouter/cli.py`, `engine.py`):** Added `iishkorouter chat` (streaming terminal REPL), `iishkorouter bench`, `iishkorouter watch` (live SSE log tail), `iishkorouter sync export|import`, automatic circuit-open Discord/Slack/HTTP webhooks, and expanded CI suite to **16 offline tests**.\n\n"
-        f"## v3.8.0 — Full 5-Protocol Streaming, Visual Combo Builder, Live SSE & CI Test Suite — {verified_at}\n\n"
+        f"## v3.8.0 — Full 5-Protocol Streaming, Visual Combo Builder, Live SSE & CI Test Suite\n\n"
         f"- **Full 5-Protocol Streaming (`iishkorouter/translator.py`, `engine.py`, `server.py`):** Added true Codex CLI `/v1/responses` SSE streaming + `function_call` / `function_call_output` round-trips, Gemini `/v1beta/models/...:streamGenerateContent` SSE + `functionDeclarations`, and native Anthropic `/v1/messages` `thinking_delta` streaming for reasoning models.\n"
         f"- **Visual Combo Builder & Live Studio UX (`iishkorouter/dashboard.html`):** Added create/edit/reorder/delete Combo Builder modal (`POST/DELETE /api/combos`), live `/api/events` SSE telemetry updates, 1-click Live Keyless verifier ranking verified `200 OK` gateways first (`Kilo AI`, `Vireonix`, `FLM Stonechat`, `TensorNet`, `Pollinations`, `deRouter TEE`), Provider Modal `/models` discovery + `Forensic 7L ↗` shortcut + safe key preservation.\n"
         f"- **Local GPU & CLI Auto-Import + Fixed Docker Persistence + CI Tests:** Extended PC Auto-Import to detect `Ollama`, `LM Studio`, `vLLM`, `llama.cpp`, `gh auth token`, `~/.claude`, `~/.codex`, and `opencode`; fixed `docker-compose.yml` SQLite volume persistence (`IISHKO_DB_PATH`); added deterministic 11-test offline CI suite (`iishkorouter/test_router.py`).\n\n"
-        f"## v3.7.0 — 1-Click Studio, 7L Forensic Engine & Green CI — {verified_at}\n\n"
+        f"## v3.7.0 — 1-Click Studio, 7L Forensic Engine & Green CI\n\n"
         f"- **Glyph-Dark / Light Studio Dashboard (`iishkorouter/dashboard.html`):** Full architectural visual redesign (`Manrope` + `IBM Plex Mono`, `#0e0f11` canvas, translucent `#14161b` glass panels, `#3b82f6` cobalt active rail, live animated ASCII routing topology canvas `#routingCanvas`, single-row contextual tool bar).\n"
         f"- **16-Tool 1-Click Auto-Config Engine (`CLIToolManager` + `iishkorouter setup --all`):** Auto-detects installed IDEs/CLIs (`Claude Code`, `Cursor MCP`, `Codex`, `OpenCode`, `Cline`, `Windsurf MCP`, `Zed`, `Continue`, `Aider`, `Gemini CLI`, `Claude MCP`, `Goose`, `OpenHands`, `Universal .env`, `Shell RC`, `.mcp.json`), safely merges config files with `.iishko.bak` backups + 1-click rollback + live smoke test.\n"
         f"- **7-Layer Forensic Authenticity Engine (`iishkorouter/v34_tools.py` & `@Iishkorouterbot` v3.7):** Supports OpenAI + Anthropic native `/v1/messages`, `/models` & `system_fingerprint`, hidden wrapper-bloat baseline (`OK`), calibrated multi-script BPE tokenizer delta, native `tool_calls` check, Python late-binding closure trace (`67 vs 61`), System Canary + vendor leak, and Cross-Model Fraud A vs B.\n"
         f"- **2027 Flagship Starter Packs & Verified Green CI:** Updated Starter Packs across Dashboard + `@Iishkorouterbot` to verified 2027 flagships + live `200 OK` keyless pool (`Kilo AI`, `Vireonix`, `FLM Stonechat`, `TensorNet`, `Pollinations`, `deRouter TEE`), fixed `build_models_index.py` preset sync so GitHub Actions CI passes 100% green, and upgraded local RAG Cosine Debugger to hybrid RU/EN stemming + char 3-grams.\n\n"
-        f"## v3.6.0 Pro Studio (25 Built-In Dashboard Tools) — {verified_at}\n\n"
+        f"## v3.6.0 Pro Studio (25 Built-In Dashboard Tools)\n\n"
         f"- **`iishkoRouter` v3.6 Pro Studio (`Все инструменты [25]` Hub + 8 New Backend/UI Tools in `iishkorouter/v36_tools.py`):** Added a searchable 25-Tool Control Center Hub with 4 category filters at the top of the left sidebar plus 8 brand-new real tools: **Eval Matrix QA Suite** (`POST /api/tools/eval-matrix`), **Tokenizer + Context + 10-Model `$0` Cost Calc** (`POST /api/tools/token-calc`), **30x Concurrent Bulk API Key & Quota Checker** (`POST /api/tools/bulk-key-check`), **JSON Schema Validator & Auto-Repair** (`POST /api/tools/json-schema`), **Embeddings & RAG Cosine Similarity Debugger (`$0`)** (`POST /api/tools/embeddings-lab`), **Native Tool-Calling Lab** (`POST /api/tools/tool-lab`), **RPM & HTTP 429 Stress Tester** (`POST /api/tools/load-test`), and **Prompt A/B Diff Lab** (`POST /api/tools/prompt-diff`).\n\n"
-        f"## v3.5.0 Ultimate — {verified_at}\n\n"
+        f"## v3.5.0 Ultimate\n\n"
         f"- **17 Tools Promoted in Sidebar + Interactive Web Tools Hub (`docs/index.html#tools`):** Added 4-Format Protocol Translator Playground (`OpenAI ↔ Anthropic ↔ Gemini ↔ Responses`), Global System Prompt & Thinking Budget Injector, and Live Telemetry Console (`p50/p95/p99` SLA) plus 5 interactive browser tools and `@Iishkorouterbot` v3.5 `/tools` hub.\n\n"
-        f"## v3.4.0 Ultimate (Catalog v3.4) — {verified_at}\n\n"
+        f"## v3.4.0 Ultimate (Catalog v3.4)\n\n"
         f"- **`iishkoRouter` v3.4 Ultimate (14 Power Lab Tools):** 6-Layer Forensic Model Authenticity Probe (`Model ID`, `Identity`, `Tokenizer Fingerprint`, `Reasoning/Math 55`, `System/Injection Canary`, `Telemetry`), Batch Verify (4), Cross-Model Reseller Fraud Detector (`Model A vs B`), Live Conditional Routing Rules (`regex`, `min_chars`, `has_tools`, `client_header`), Live Guardrails & PII/Prompt-Injection Firewall, Multi-Model `$0` Parallel Arena, Live Request Inspector & 1-Click Replay, and 12-IDE/CLI/SDK Config Hub + MCP Inspector.\n"
         f"- **`@Iishkorouterbot` v3.4:** Added `/verify` (6-layer authenticity probe), `/fraud` (A vs B fraud detector), `/arena` (live `$0` battle), `/keyless` (8-gateway ping monitor), `/config` (12 IDE snippets), and `/curl` (cURL → router config parser).\n\n"
-        f"## v2.0.0 (Catalog v3.3) — {verified_at}\n\n"
+        f"## v2.0.0 (Catalog v3.3)\n\n"
         f"- **Honest Deep Truth Validator v2 + `Abuz Score (0–100)` + [`TOP-FOR-ABUZ.md`](TOP-FOR-ABUZ.md):** Upgraded `scripts/truth_audit.py` to dual-probe landing `url` AND direct `api_base`, explicitly separating direct `200 OK JSON`, `403`/WAF, `401` key-gated endpoints, and local OSS repos; stamps deterministic `0–100` (`S/A/B/C/D`) scores on all `{len(providers):,}` live services and builds `TOP-FOR-ABUZ.md` with zero `403`s.\n"
         f"- **`iishkoRouter` v2.0 ([`iishkorouter/`](iishkorouter/README.md)):** Full self-hosted free AI gateway with 204+ pre-wired providers, 7 combo strategies (`abuz-rank`, `fallback`, `smart-routing`, `cascade`, `fusion`, `swarm`, `round-robin`), Token Forge + 6h Reversible Context Compaction, tenant-isolated SQLite WAL cache, built-in `/mcp` JSON-RPC 2.0 server, 1-command CLI setup (`cli.py setup claude|opencode|codex|cursor|cline`), multi-client config export, Studio Dashboard SPA, and silent monochrome Remotion demo (`assets/iishkorouter-preview.gif` + `docs/iishkorouter-demo.mp4`).\n"
         f"- **24/7 Telegram Helper Bot ([`@Iishkorouterbot`](https://t.me/Iishkorouterbot)):** Interactive Top for Abuz 2.0, model & quota search, real-time URL/API auditor (`/check`), 1-tap router config generator, guides & personal SQLite favorites.\n"
         f"- **Wave 5 Deep Research Expansion:** Added 250+ freshly verified HTTP-200 free APIs across Frontier LLMs, true 200-OK keyless endpoints, photo/video/voice/3D gen, AI coworkers, parsing/OCR/SERP, microVM sandboxes/GPUs, grants, remote MCPs, OSINT & viral OSS repos.\n\n"
-        f"## v3.1.0 — {verified_at}\n\n"
+        f"## v3.1.0\n\n"
         f"- **Free Photo, Image, Video, Audio, Music & 3D Expansion (`{len(by_dept['04-multimodal-media']):,}` live entries):** Added 170+ verified zero-card image/FLUX generators, 4K upscalers, background removers, vector/SVG tools, video/voice/music/3D studios & [`guides/free-photo-and-media-gen.md`](guides/free-photo-and-media-gen.md).\n"
         f"- **Daily Automatic Anti-BS Truth Auditor (`.github/workflows/checks.yml`):** Automated daily `04:00 UTC` GitHub Actions job runs `scripts/truth_audit.py --all --prune --stamp-scores --write-report`.\n\n"
-        f"## v3.0.0 — {verified_at}\n\n"
+        f"## v3.0.0\n\n"
         f"- **Anti-BS Live Truth Validator (`scripts/truth_audit.py` + [`VERIFICATION.md`](VERIFICATION.md))** & Viktor-Style Autonomous AI Coworkers Expansion.\n\n"
-        f"## v1.0.0 — {verified_at}\n\n"
+        f"## v1.0.0\n\n"
         f"- Initial public release with 1,409 live-verified providers curated by **[иишко (@AlStack)](https://t.me/AlStack)**.\n",
         encoding="utf-8",
     )

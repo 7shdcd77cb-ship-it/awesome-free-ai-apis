@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Build structured Models & Quotas Index (data/models_index.json) and AlStack Router presets (router/presets.json).
+"""Build the Models & Quotas Index (data/models_index.json) and the router presets (iishkorouter/presets.json).
 
 Reads data/catalog.json and data/audit_report.json, normalizes model families, parses exact
 request limits / RPM / RPD / TPM / free credit amounts / context windows / reset cadences,
 and writes:
   - data/models_index.json (consumed by docs/index.html Model & Quota Explorer + scripts/find.py)
-  - router/presets.json    (consumed by router/alstack_router.py — 230+ pre-wired free AI providers)
+  - iishkorouter/presets.json (providers and built-in combos of iishkoRouter)
 
 Usage:
     python3 scripts/build_models_index.py
@@ -21,7 +21,7 @@ ROOT = Path(__file__).resolve().parent.parent
 CATALOG_PATH = ROOT / "data/catalog.json"
 AUDIT_PATH = ROOT / "data/audit_report.json"
 OUT_INDEX = ROOT / "data/models_index.json"
-OUT_PRESETS = ROOT / "router/presets.json"
+OUT_PRESETS = ROOT / "iishkorouter/presets.json"
 
 # Canonical model families: (id, display_label, category, regex)
 MODEL_FAMILIES: list[tuple[str, str, str, str]] = [
@@ -413,16 +413,17 @@ def main() -> None:
         encoding="utf-8",
     )
 
-    # Starter virtual combos for iishkoRouter v4.0 (2027 flagships + strictly verified 200-OK keyless pool)
+    # Built-in combos. The engine takes them from here as they are and adds only `auto/uncensored`, whose
+    # providers are not in the catalog. Roles are the ones `_classify_task` asks for: tools, reasoning, keyless.
     default_combos = {
         "auto/smart": {
             "strategy": "smart-routing",
-            "description": "Флагманский Smart Router 2027: Opus 5.6 / Sonnet 5.6 / GPT-6.3 Astra / Gemini 4 Carbon / DeepSeek V4.1 Pro с авто-фильтрацией tools и живым keyless-добоем.",
+            "description": "Выбирает по задаче: код и инструменты, рассуждения или простой вопрос. Сначала провайдеры с твоими ключами, потом шлюзы без ключа.",
             "token_saver": True,
             "terse": False,
             "members": [
-                {"provider": "aclide", "model": "claude-opus-5-6", "role": "coding"},
-                {"provider": "silvr-ai", "model": "claude-sonnet-5-6", "role": "coding"},
+                {"provider": "aclide", "model": "claude-opus-5-6", "role": "tools"},
+                {"provider": "silvr-ai", "model": "claude-sonnet-5-6", "role": "tools"},
                 {"provider": "github-models", "model": "gpt-6.3-astra", "role": "tools"},
                 {"provider": "google-ai-studio-gemini-api", "model": "gemini-4-carbon", "role": "reasoning"},
                 {"provider": "grexlabs", "model": "deepseek-v4.1-pro", "role": "reasoning"},
@@ -435,7 +436,7 @@ def main() -> None:
         },
         "auto/abuz": {
             "strategy": "abuz-rank",
-            "description": "Топ для абуза 2027: живой рейтинг по Abuz Score (0–100) + задержка + остаток квоты 5ч/24ч, автоматический обход 403/429.",
+            "description": "Первым зовёт того, кто у тебя отвечает надёжнее и быстрее. Пока своих запросов нет, смотрит на пробы и Abuz Score.",
             "token_saver": True,
             "terse": False,
             "members": [
@@ -453,7 +454,7 @@ def main() -> None:
         },
         "auto/coding": {
             "strategy": "fallback",
-            "description": "Кодинг-каскад для Claude Code, Cursor, Cline, Codex и OpenCode: Opus 5.6 → Sonnet 5.6 → GPT-6.3 Astra → DeepSeek V4.1 Pro → Kilo/Vireonix $0.",
+            "description": "Для Claude Code, Cursor, Cline, Codex и OpenCode. С твоими ключами: Opus 5.6 → Sonnet 5.6 → GPT-6.3 Astra → DeepSeek V4.1 Pro и дальше по списку. Без ключей отвечают Kilo, Vireonix и FLM, модель они выбирают сами.",
             "token_saver": True,
             "terse": False,
             "members": [
@@ -471,7 +472,7 @@ def main() -> None:
         },
         "auto/keyless": {
             "strategy": "fallback",
-            "description": "Живой Keyless $0 пул v4.1 — только проверенные 200 OK JSON чат-шлюзы без регистрации и ключей.",
+            "description": "Шлюзы без регистрации и ключей. Промпты уходят этим сервисам, модель они выбирают сами.",
             "token_saver": True,
             "terse": False,
             "members": [
@@ -485,7 +486,7 @@ def main() -> None:
         },
         "auto/free": {
             "strategy": "smart-routing",
-            "description": "Умный бесплатный роутер 2027: tools и код → нативные API-тиры, быстрые запросы → живые keyless-шлюзы.",
+            "description": "Код и инструменты отдаёт провайдерам с твоими ключами, простые вопросы шлюзам без ключа.",
             "token_saver": True,
             "terse": False,
             "members": [
@@ -498,16 +499,17 @@ def main() -> None:
                 {"provider": "flm-stonechat", "model": "auto", "role": "keyless"},
             ],
         },
-        "auto/uncensored": {
-            "strategy": "fallback",
-            "description": "Флагманы без цензуры 2027: Dolphin Venice → Hermes 4 405B → Gemma 4 31B Heretic TEE → Vireonix ($0).",
+        "auto/fastest": {
+            "strategy": "race",
+            "description": "Шлёт запрос сразу двум первым живым шлюзам и отдаёт тот ответ, который пришёл раньше. Второй запрос отменяется.",
             "token_saver": True,
             "terse": False,
             "members": [
-                {"provider": "openrouter", "model": "cognitivecomputations/dolphin-mistral-24b-venice-edition:free"},
-                {"provider": "chutes-ai", "model": "NousResearch/Hermes-4-405B"},
-                {"provider": "derouter", "model": "coder3101/gemma-4-31B-it-heretic-TEE"},
+                {"provider": "kilo-ai-gateway", "model": "kilo-auto/free"},
                 {"provider": "vireonix", "model": "auto"},
+                {"provider": "flm-stonechat", "model": "auto"},
+                {"provider": "free-ai-api", "model": "auto-coding"},
+                {"provider": "groq", "model": "llama-3.3-70b-versatile"},
             ],
         },
         "auto/cascade": {
@@ -547,9 +549,10 @@ def main() -> None:
         },
     }
 
-    # Guarantee zero phantom provider IDs in every combo
-    for _cname, ccfg in default_combos.items():
-        ccfg["members"] = [m for m in (ccfg.get("members") or []) if m.get("provider") in valid_pids]
+    for cname, ccfg in default_combos.items():
+        gone = [m["provider"] for m in ccfg["members"] if m["provider"] not in valid_pids]
+        if gone:  # dropping them in silence is how a combo ends up empty
+            raise SystemExit(f"[build_models_index.py] {cname}: no such provider in the presets: {', '.join(gone)}")
 
     presets_payload = json.dumps(
         {
@@ -562,9 +565,7 @@ def main() -> None:
         ensure_ascii=False,
         indent=2,
     )
-    out_p = ROOT / "iishkorouter/presets.json"
-    out_p.parent.mkdir(parents=True, exist_ok=True)
-    out_p.write_text(presets_payload, encoding="utf-8")
+    OUT_PRESETS.write_text(presets_payload, encoding="utf-8")
 
     print(
         f"[build_models_index.py] Wrote {len(entries):,} model/media entries across {len(families_out)} families -> {OUT_INDEX.relative_to(ROOT)} "

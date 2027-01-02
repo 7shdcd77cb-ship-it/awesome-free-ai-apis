@@ -6,7 +6,7 @@
 
 - **Official URL:** [https://dust.tt/home/pricing](https://dust.tt/home/pricing)
 - **Free offer (EN):** Free plan: 500 credits (lifetime, not monthly)
-- **Limits & Quotas:** Регион: Global
+- **Limits & Quotas:** See official dashboard
 - **Credit card required:** No
 - **OpenAI-compatible API:** —
 - **Native Anthropic API:** —

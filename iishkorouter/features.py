@@ -1,14 +1,14 @@
-"""iishkoRouter v3.0 — Control Plane Extensions:
+"""iishkoRouter control plane extensions:
   - Work Starter Pack Generator (5-minute signup & key-setup packs by role)
   - Dedicated Uncensored / Abliterated / Raw Open-Weights Hub
-  - Web-Cookie / Browser-Session Provider Catalog (with capability gating)
-  - 1-Click Quick-Add (auto-detect key prefix, .env bulk import, URL|key, cookies)
+  - 1-Click Quick-Add (auto-detect key prefix, .env bulk import, URL|key)
   - 1-Click Local Auto-Import & 1-Click CLI Tool Config Writer (+ backup restore)
   - Cloudflare Quick Tunnel / Tailscale Manager & Cross-Device Sync
   - Smart Routing Telemetry, Hierarchical Swarm Run Store & Combo Budgets (SQLite WAL)
 """
 from __future__ import annotations
 
+import contextlib
 import json
 import os
 import re
@@ -16,14 +16,18 @@ import secrets
 import shutil
 import sqlite3
 import subprocess
+import threading
 import time
 from pathlib import Path
 from typing import Any
+from urllib.parse import urlsplit
 
 from token_compactor import scrub_secrets
 try:
+    import config_patch as cfgp
     from security import db_conn
 except ImportError:
+    from iishkorouter import config_patch as cfgp
     from iishkorouter.security import db_conn
 
 DEFAULT_SETTINGS: dict[str, Any] = {
@@ -33,12 +37,10 @@ DEFAULT_SETTINGS: dict[str, Any] = {
     "secret_scrub": True,
     "cache_enabled": True,
     "json_unwrap": True,
-    "smart_exclude_cookies_on_tools": True,
     "enable_request_logs": True,
     "require_api_key": False,
     "max_output_tokens": 0,
     "max_concurrency_per_key": 6,
-    "headroom_url": "",
     "routing_policy": {},
     "spoof_quarantine": [],
     "authenticity_history": [],
@@ -49,36 +51,78 @@ DEFAULT_SETTINGS: dict[str, Any] = {
     "prompt_policy": {},
 }
 
-# Browser web-chat endpoints (claude.ai, chatgpt.com, gemini.google.com, etc.) do not implement
-# OpenAI /v1/chat/completions; removed in v4.1 so the router only lists real API-compatible gateways.
-WEB_COOKIE_PROVIDERS: list[dict[str, Any]] = []
+DEFAULT_ROUTING_POLICY: dict[str, Any] = {
+    "rotation_mode": "combo-default",
+    "key_rotation_mode": "round-robin",
+    "max_fallback_hops": 6,
+    "request_timeout_sec": 90,
+    "circuit_fail_threshold": 3,
+    "circuit_cooldown_sec": 45,
+    "auto_failover_keyless": True,
+    "reject_spoofed_models": False,
+}
 
-KEY_PREFIX_HINTS: list[tuple[str, str, str]] = [
-    ("gsk_", "groq", "Groq Cloud"),
-    ("sk-or-v1-", "openrouter", "OpenRouter"),
-    ("sk-or-", "openrouter", "OpenRouter"),
-    ("nvapi-", "nvidia-nim", "NVIDIA NIM"),
-    ("AIza", "google-ai-studio", "Google AI Studio"),
-    ("csk-", "cerebras", "Cerebras Inference"),
-    ("hf_", "huggingface", "HuggingFace Router"),
-    ("sk-ant-", "anthropic", "Anthropic"),
-    ("fw_", "fireworks", "Fireworks AI"),
-    ("xai-", "xai", "xAI Grok"),
-    ("pplx-", "perplexity", "Perplexity"),
-    ("sk-proj-", "openai", "OpenAI"),
-    ("r8_", "replicate", "Replicate"),
+# Vendors people already hold keys for. They may charge, so the free `auto/*` combos never call them: only a
+# request for the vendor's own model or for `vendor/model` does. A model name that starts with one of
+# `own_models` goes to the vendor unchanged.
+DIRECT_VENDORS: list[dict[str, Any]] = [
+    {"id": "openai", "name": "OpenAI", "url": "https://platform.openai.com/", "api_base": "https://api.openai.com/v1", "own_models": ("gpt-", "chatgpt-", "codex-", "o1", "o3", "o4", "text-embedding-", "whisper-1", "tts-1")},
+    {"id": "anthropic", "name": "Anthropic", "url": "https://platform.claude.com/", "api_base": "https://api.anthropic.com/v1", "anthropic_base": "https://api.anthropic.com", "own_models": ("claude-",)},
+    {"id": "mistral", "name": "Mistral AI", "url": "https://console.mistral.ai/", "api_base": "https://api.mistral.ai/v1", "own_models": ("mistral-", "ministral-", "codestral-", "devstral-", "magistral-", "pixtral-")},
+    {"id": "deepseek", "name": "DeepSeek", "url": "https://platform.deepseek.com/", "api_base": "https://api.deepseek.com/v1", "own_models": ("deepseek-",)},
+    {"id": "xai", "name": "xAI Grok", "url": "https://console.x.ai/", "api_base": "https://api.x.ai/v1", "own_models": ("grok-",)},
+    {"id": "perplexity", "name": "Perplexity", "url": "https://docs.perplexity.ai/", "api_base": "https://api.perplexity.ai", "own_models": ("sonar",)},
+    {"id": "together", "name": "Together AI", "url": "https://api.together.ai/", "api_base": "https://api.together.xyz/v1", "own_models": ()},
+    {"id": "fireworks", "name": "Fireworks AI", "url": "https://fireworks.ai/", "api_base": "https://api.fireworks.ai/inference/v1", "own_models": ()},
+    {"id": "sambanova", "name": "SambaNova Cloud", "url": "https://cloud.sambanova.ai/", "api_base": "https://api.sambanova.ai/v1", "own_models": ()},
 ]
+VENDOR_IDS = frozenset(v["id"] for v in DIRECT_VENDORS)
+
+# Keys for the router's own helpers, not for chat: no `api_base`, so chat routing never picks them.
+SERVICE_PROVIDERS: list[dict[str, Any]] = [
+    {"id": "keenable", "name": "Keenable (поиск для /v1/search)", "url": "https://keenable.ai/", "api_base": "", "search_base": "https://api.keenable.ai/v1", "quota_summary": "100 000 поисков в месяц"},
+]
+
+# Short and former names -> id in presets.json
+PROVIDER_ALIASES: dict[str, str] = {
+    "nvidia": "nvidia-nim-build-nvidia-com",
+    "nvidia-nim": "nvidia-nim-build-nvidia-com",
+    "gemini": "google-ai-studio-gemini-api",
+    "google-ai-studio": "google-ai-studio-gemini-api",
+    "cerebras": "cerebras-inference",
+    "mancer-tech": "mancer",
+    "mistral-la-plateforme": "mistral",
+}
+
+# The one table of key looks: quick add and the bulk key checker both use it. A bare `sk-...` is not here on
+# purpose: OpenAI's old keys, DeepSeek and most NewAPI gateways share it, and a guess sends the key to a stranger.
+KEY_PREFIXES: tuple[tuple[str, str], ...] = (
+    ("gsk_", "groq"),
+    ("sk-or-", "openrouter"),
+    ("nvapi-", "nvidia-nim-build-nvidia-com"),
+    ("AIza", "google-ai-studio-gemini-api"),
+    ("csk-", "cerebras-inference"),
+    ("hf_", "huggingface"),
+    ("github_pat_", "github-models"),
+    ("ghp_", "github-models"),
+    ("sk-ant-api", "anthropic"),
+    ("sk-proj-", "openai"),
+    ("fw_", "fireworks"),
+    ("xai-", "xai"),
+    ("pplx-", "perplexity"),
+    ("tgp_v1_", "together"),
+)
 
 ENV_NAME_TO_PROVIDER: dict[str, str] = {
     "GROQ_API_KEY": "groq",
     "OPENROUTER_API_KEY": "openrouter",
-    "NVIDIA_API_KEY": "nvidia-nim",
-    "NVIDIA_NIM_API_KEY": "nvidia-nim",
-    "GEMINI_API_KEY": "google-ai-studio",
-    "GOOGLE_API_KEY": "google-ai-studio",
-    "GOOGLE_AI_STUDIO_API_KEY": "google-ai-studio",
-    "CEREBRAS_API_KEY": "cerebras",
-    "MISTRAL_API_KEY": "mistral-la-plateforme",
+    "NVIDIA_API_KEY": "nvidia-nim-build-nvidia-com",
+    "NVIDIA_NIM_API_KEY": "nvidia-nim-build-nvidia-com",
+    "GEMINI_API_KEY": "google-ai-studio-gemini-api",
+    "GOOGLE_API_KEY": "google-ai-studio-gemini-api",
+    "GOOGLE_AI_STUDIO_API_KEY": "google-ai-studio-gemini-api",
+    "CEREBRAS_API_KEY": "cerebras-inference",
+    "MISTRAL_API_KEY": "mistral",
     "DEEPSEEK_API_KEY": "deepseek",
     "HF_TOKEN": "huggingface",
     "HUGGINGFACE_API_KEY": "huggingface",
@@ -94,13 +138,49 @@ ENV_NAME_TO_PROVIDER: dict[str, str] = {
     "COHERE_API_KEY": "cohere",
     "PERPLEXITY_API_KEY": "perplexity",
     "CLOUDFLARE_API_TOKEN": "cloudflare-workers-ai",
-    "KEENABLE_API_KEY": "keenable",
-    "TAVILY_API_KEY": "tavily",
-    "MANCER_API_KEY": "mancer-tech",
+    "MANCER_API_KEY": "mancer",
     "FEATHERLESS_API_KEY": "featherless-ai",
     "ARLIAI_API_KEY": "arliai",
     "ELECTRONHUB_API_KEY": "electronhub",
+    "KEENABLE_API_KEY": "keenable",
 }
+
+# A key next to one of these belongs to whatever the variable points at, not to the vendor.
+_BASE_URL_VARS: dict[str, tuple[str, ...]] = {
+    "OPENAI_API_KEY": ("OPENAI_BASE_URL", "OPENAI_API_BASE"),
+    "ANTHROPIC_API_KEY": ("ANTHROPIC_BASE_URL",),
+    "GEMINI_API_KEY": ("GOOGLE_GEMINI_BASE_URL",),
+    "GOOGLE_API_KEY": ("GOOGLE_GEMINI_BASE_URL",),
+}
+
+
+def resolve_provider_id(name: str, providers_map: dict[str, Any]) -> str:
+    """Provider id for what a person typed: an id as is, a short or former name through the alias table, else ""."""
+    n = (name or "").strip().lower()
+    return n if n in providers_map else next((t for t in (PROVIDER_ALIASES.get(n, ""),) if t in providers_map), "")
+
+
+def vendor_entry(v: dict[str, Any]) -> dict[str, Any]:
+    """A `DIRECT_VENDORS` or `SERVICE_PROVIDERS` row in the shape the engine keeps providers in."""
+    return {
+        "anthropic_base": "",
+        "own_models": (),
+        "quota_summary": "Твой ключ, тариф вендора",
+        **v,
+        "openai_compatible": bool(v.get("api_base")),
+        "anthropic_compatible": bool(v.get("anthropic_base")),
+        "keyless": False,
+        "vendor": v["id"] in VENDOR_IDS,
+        "auth_mode": "api_key",
+        "flagship": False,
+        "abuz_score": None,
+        "abuz_grade": None,
+        "default_model": "auto",
+        "models": ["auto"],
+        "model_families": [],
+        "env_key": v["id"].upper() + "_API_KEY",
+        "enabled": True,
+    }
 
 
 UNCENSORED_HOSTED: list[dict[str, Any]] = [
@@ -193,7 +273,7 @@ UNCENSORED_HOSTED: list[dict[str, Any]] = [
         "notes": "Сообщество добровольных GPU-нод.",
     },
     {
-        "id": "mancer-tech",
+        "id": "mancer",
         "name": "Mancer Tech — 4M стартовых кредитов",
         "tier": "FREE CREDITS · БЕЗ КАРТЫ",
         "keyless": False,
@@ -314,11 +394,11 @@ WORK_PACK_TEMPLATES: dict[str, dict[str, Any]] = {
         "estimated_value": "100% без лишних отказов · Облако + TEE + Ollama · $0",
         "steps": [
             {"provider": "venice-ai", "name": "Venice.ai (Zero-Logging)", "url": "https://venice.ai", "quota": "Venice Uncensored 1.2, DeepSeek V4.1 Raw, GLM-5.4 Heretic без логирования", "role": "Главный приватный API"},
-            {"provider": "derouter", "name": "deRouter TEE (Keyless)", "url": "https://api.derouter.app", "quota": "Gemma 4 31B Heretic в приватном TEE-анклаве · БЕЗ регистрации", "role": "Мгновенный keyless без цензуры"},
+            {"provider": "derouter", "name": "deRouter TEE", "url": "https://api.derouter.app", "quota": "Gemma 4 31B Heretic в приватном TEE-анклаве", "role": "Модель без цензуры в TEE"},
             {"provider": "chutes-ai", "name": "Chutes.ai", "url": "https://chutes.ai", "quota": "Децентрализованный DeepSeek V4.1 Pro & Hermes 4 без провайдерских фильтров", "role": "Открытые флагманские веса"},
             {"provider": "featherless-ai", "name": "Featherless.ai (3 000+ мод.)", "url": "https://featherless.ai", "quota": "Тысячи abliterated чекпоинтов HF по прямому OpenAI API", "role": "Любой abliterated чекпоинт"},
-            {"provider": "pollinations", "name": "Pollinations.ai (Keyless)", "url": "https://text.pollinations.ai", "quota": "Без регистрации · мгновенный резервный raw-маршрут", "role": "Резерв без ключа"},
-            {"provider": "mancer-tech", "name": "Mancer Tech", "url": "https://mancer.tech", "quota": "4 000 000 стартовых кредитов без карты", "role": "Длинный креатив"},
+            {"provider": "pollinations", "name": "Pollinations.ai", "url": "https://pollinations.ai", "quota": "Бесплатный тир по ключу", "role": "Резервный raw-маршрут"},
+            {"provider": "mancer", "name": "Mancer Tech", "url": "https://mancer.tech", "quota": "4 000 000 стартовых кредитов без карты", "role": "Длинный креатив"},
         ],
     },
     "media_studio": {
@@ -332,7 +412,7 @@ WORK_PACK_TEMPLATES: dict[str, dict[str, Any]] = {
             {"provider": "huggingface", "name": "HuggingFace ZeroGPU Spaces", "url": "https://huggingface.co/spaces", "quota": "Без ключа · FLUX.2, Lightricks LTX-2.5 4K видео, Wan 2.2, Hunyuan3D", "role": "Видео, фото и 3D"},
             {"provider": "deepgram", "name": "Deepgram ($200 кредитов)", "url": "https://deepgram.com", "quota": "$200 бесплатно без карты на STT Nova-3 и TTS", "role": "Топовый голос и распознавание"},
             {"provider": "gladia-ai", "name": "Gladia (€50) / OfflineTTS", "url": "https://www.gladia.io", "quota": "€50 кредитов STT + 106 бесплатных голосов TTS", "role": "Длинные записи и озвучка"},
-            {"provider": "pollinations", "name": "Pollinations Image & Audio (Keyless)", "url": "https://pollinations.ai", "quota": "100% без ключа · FLUX фото + аудио в 1 GET-запрос", "role": "Мгновенный API без ключа"},
+            {"provider": "pollinations", "name": "Pollinations Image & Audio", "url": "https://pollinations.ai", "quota": "FLUX фото + аудио в 1 GET-запрос, бесплатный тир по ключу", "role": "Картинки и звук одним API"},
         ],
     },
     "zero_signup": {
@@ -345,8 +425,9 @@ WORK_PACK_TEMPLATES: dict[str, dict[str, Any]] = {
             {"provider": "kilo-ai-gateway", "name": "Kilo AI Gateway (Keyless)", "url": "https://api.kilo.ai/api/gateway", "quota": "484 модели · 200 OK JSON · нативный tool_calls БЕЗ ключа", "role": "Основной keyless-шлюз"},
             {"provider": "vireonix", "name": "Vireonix (Keyless)", "url": "https://vireonix.ai", "quota": "20M input / 200K output в час · 1M ctx · БЕЗ ключа", "role": "Длинный контекст без ключа"},
             {"provider": "flm-stonechat", "name": "FLM Stonechat (Keyless)", "url": "https://flm.stonech.at", "quota": "60 RPM · 20 000 req/день · 200 OK JSON БЕЗ регистрации", "role": "Высокий RPM без ключа"},
-            {"provider": "tensornet-app", "name": "TensorNet (Keyless)", "url": "https://api.tensornet.app", "quota": "200 OK OpenAI API · быстрый бесплатный резерв", "role": "Быстрый резерв"},
-            {"provider": "pollinations", "name": "Pollinations.ai (Keyless)", "url": "https://text.pollinations.ai", "quota": "Текст + FLUX фото · 200 OK БЕЗ регистрации", "role": "Универсальный keyless"},
+            {"provider": "free-ai-api", "name": "Free.ai API (Keyless)", "url": "https://free.ai/", "quota": "32K ctx · fair-use по IP", "role": "Резерв для кода"},
+            {"provider": "apisfreellm", "name": "APIsFreeLLM (Keyless)", "url": "https://apisfreellm.com/", "quota": "10K запросов или 10M токенов/день на IP · 32K ctx", "role": "Резерв"},
+            {"provider": "freeapiai", "name": "FreeAPIAI (Keyless)", "url": "https://freeapiai.com/", "quota": "10K запросов или 10M токенов/день на IP · 32K ctx", "role": "Резерв"},
             {"provider": "jina-reader", "name": "Jina Reader (Keyless)", "url": "https://r.jina.ai", "quota": "https://r.jina.ai/<URL> → чистый Markdown", "role": "Парсинг без ключа"},
         ],
     },
@@ -359,18 +440,13 @@ def build_starter_pack(role: str, providers_map: dict[str, dict[str, Any]], key_
     enriched_steps: list[dict[str, Any]] = []
     cli_cmds: list[str] = []
     env_lines: list[str] = [f"# iishkoRouter Work Starter Pack: {tpl['title']}", f"IISHKO_ROUTER_URL=http://127.0.0.1:{port}", f"IISHKO_DEFAULT_MODEL={tpl['combo']}", ""]
-    configured_cnt = 0
-
     for idx, step in enumerate(tpl["steps"], 1):
         pid = step["provider"]
-        pmeta = providers_map.get(pid) or {}
-        is_keyless = bool(pmeta.get("keyless")) or "keyless" in step["name"].lower() or "zero" in step["quota"].lower()
-        has_keys = bool(key_pools.get(pid))
-        ready = is_keyless or has_keys
-        if ready:
-            configured_cnt += 1
-        env_var = pmeta.get("env_key") or (pid.upper().replace("-", "_") + "_API_KEY")
-        if not is_keyless:
+        pmeta = providers_map.get(pid) or {}  # empty: a separate service the router never calls
+        is_keyless = bool(pmeta.get("keyless"))
+        ready = is_keyless or bool(key_pools.get(pid))
+        env_var = pmeta.get("env_key", "")
+        if pmeta and not is_keyless:
             cli_cmds.append(f"python3 iishkorouter/cli.py keys add {pid} YOUR_{env_var}")
             env_lines.append(f"{env_var}=PASTE_KEY_FROM_{pid.upper()}")
         enriched_steps.append(
@@ -387,7 +463,7 @@ def build_starter_pack(role: str, providers_map: dict[str, dict[str, Any]], key_
                 "in_router_presets": pid in providers_map,
                 "api_base": pmeta.get("api_base", ""),
                 "env_key": env_var,
-                "cli_add_cmd": "(keyless — works automatically!)" if is_keyless else f"python3 iishkorouter/cli.py keys add {pid} <YOUR_KEY>",
+                "cli_add_cmd": "(keyless — works automatically!)" if is_keyless else f"python3 iishkorouter/cli.py keys add {pid} <YOUR_KEY>" if pmeta else "отдельный сервис: роутер к нему не ходит, пользуйся им напрямую",
             }
         )
 
@@ -398,7 +474,7 @@ def build_starter_pack(role: str, providers_map: dict[str, dict[str, Any]], key_
         "subtitle": tpl["subtitle"],
         "recommended_combo": tpl["combo"],
         "estimated_value": tpl["estimated_value"],
-        "progress": {"ready": configured_cnt, "total": len(enriched_steps)},
+        "progress": {"ready": sum(s["configured"] for s in enriched_steps), "total": sum(s["in_router_presets"] for s in enriched_steps)},
         "steps": enriched_steps,
         "cli_commands": cli_cmds,
         "env_template": "\n".join(env_lines),
@@ -565,33 +641,40 @@ class ControlPlaneStore:
             conn.commit()
         return cur.rowcount > 0
 
-    def verify_acl(self, raw_token: str, model_req: str) -> tuple[bool, str]:
-        settings = self.get_settings()
+    def _find_acl_key(self, raw_token: str) -> tuple[str, list[str], bool] | None:
+        """(key id, allowed models, enabled) of an issued key."""
         tok = (raw_token or "").strip()
         if tok.lower().startswith("bearer "):
             tok = tok[7:].strip()
-
+        if not tok:
+            return None
         with db_conn(self.db_path) as conn:
-            row = conn.execute(
-                "SELECT key_id, allowed_models_json, enabled FROM client_acl_keys WHERE token=?",
-                (tok,),
-            ).fetchone() if tok else None
+            row = conn.execute("SELECT key_id, allowed_models_json, enabled FROM client_acl_keys WHERE token=?", (tok,)).fetchone()
+        return (row[0], json.loads(row[1]), bool(row[2])) if row else None
 
-            if not row:
-                if settings.get("require_api_key"):
-                    return False, "Missing or invalid iishkoRouter API key (REQUIRE_API_KEY is enabled)"
-                return True, ""
+    def is_acl_key(self, raw_token: str) -> bool:
+        found = self._find_acl_key(raw_token)
+        return bool(found and found[2])
 
-            if not row[2]:
-                return False, "API key is disabled"
-            allowed = json.loads(row[1])
-            if "*" not in allowed and model_req not in allowed and not any(
-                a.endswith("*") and model_req.startswith(a[:-1]) for a in allowed
-            ):
-                return False, f"Model '{model_req}' is not allowed for this API key (allowed: {', '.join(allowed)})"
-            conn.execute("UPDATE client_acl_keys SET calls_count=calls_count+1, last_used_at=? WHERE key_id=?", (time.time(), row[0]))
-            conn.commit()
+    def verify_acl(self, raw_token: str, model_req: str) -> tuple[bool, str]:
+        """Model list and call counter of an issued key. Who needs a key at all is decided by `access_guard` in server.py."""
+        found = self._find_acl_key(raw_token)
+        if not found:
+            return True, ""
+        key_id, allowed, enabled = found
+        if not enabled:
+            return False, "API key is disabled"
+        if "*" not in allowed and model_req not in allowed and not any(a.endswith("*") and model_req.startswith(a[:-1]) for a in allowed):
+            return False, f"Model '{model_req}' is not allowed for this API key (allowed: {', '.join(allowed)})"
+        with db_conn(self.db_path) as conn:
+            conn.execute("UPDATE client_acl_keys SET calls_count=calls_count+1, last_used_at=? WHERE key_id=?", (time.time(), key_id))
         return True, ""
+
+    def tunnel_key(self) -> str:
+        """The key for requests that come through the tunnel. It stays the same between starts."""
+        with db_conn(self.db_path) as conn:
+            row = conn.execute("SELECT token FROM client_acl_keys WHERE label='tunnel' AND enabled=1 ORDER BY created_at LIMIT 1").fetchone()
+        return row[0] if row else self.create_acl_key("tunnel")["token"]
 
     # --- Custom Providers ---
     def save_custom_provider(self, cfg: dict[str, Any]) -> dict[str, Any]:
@@ -807,181 +890,132 @@ class ControlPlaneStore:
 # 1-Click Quick-Add Auto-Detector & Local Environment Scanner
 # ==============================================================================
 
+def _custom_endpoint(url: str, key: str, model: str = "", name: str = "") -> dict[str, Any]:
+    host = re.sub(r"^https?://", "", url).split("/")[0].split(":")[0]
+    pid = re.sub(r"[^a-z0-9-]+", "-", (name or host).lower()).strip("-") or f"custom-{secrets.token_hex(2)}"
+    return {"kind": "custom", "provider_id": pid, "name": name or host, "api_base": url, "key": key, "default_model": model or "auto", "source": "url"}
+
+
 def parse_quick_add_input(raw_text: str, providers_map: dict[str, dict[str, Any]]) -> list[dict[str, Any]]:
-    """Parse 1-click pasted text into provider credentials / custom endpoints.
-    Supports:
-      - Bare API keys with automatic prefix detection (gsk_, sk-or-v1-, nvapi-, AIza, csk-, hf_, sk-ant-, fw_, xai-, ...)
-      - .env / export KEY=VALUE blocks (multi-line)
-      - Custom endpoint lines: https://api.example.com/v1 | sk-123 [| model]
-      - Explicit provider:secret lines (e.g. qwen-web:session=..., openrouter:sk-or-...)
+    """Turn pasted text into keys and endpoints, one per line:
+
+      - a bare key with a vendor's prefix (`KEY_PREFIXES`)
+      - `NAME=value` or `export NAME=value` for known variables
+      - `https://api.example.com/v1 | key [| model]`, `name | https://... | key [| model]` or a bare URL
+      - `provider: key`
+
+    A line that fits none of these comes back as `{"kind": "unknown", "error": ...}`, never silently dropped.
     """
+    by_env = {str(m.get("env_key")).upper(): pid for pid, m in providers_map.items() if m.get("env_key")}
     results: list[dict[str, Any]] = []
+
+    def _key(pid: str, key: str, source: str) -> None:
+        results.append({"kind": "key", "provider_id": pid, "key": key, "source": source})
+
     for raw_line in (raw_text or "").splitlines():
-        line = raw_line.strip()
+        line = raw_line.strip().removeprefix("export ").strip()
         if not line or line.startswith("#"):
             continue
-        if line.startswith("export "):
-            line = line[7:].strip()
 
-        # 1. Pipe-delimited custom endpoint: [name |] https://... | key [| model]
         if "|" in line and "http" in line:
-            parts = [p.strip() for p in line.split("|") if p.strip()]
-            if len(parts) >= 2:
-                if parts[0].startswith("http"):
-                    url, key = parts[0], parts[1]
-                    model = parts[2] if len(parts) >= 3 else "gpt-4o-mini"
-                    host = re.sub(r"^https?://", "", url).split("/")[0].split(":")[0]
-                    pid = re.sub(r"[^a-z0-9-]+", "-", host.lower()).strip("-") or f"custom-{secrets.token_hex(2)}"
-                    name = host
-                else:
-                    name, url = parts[0], parts[1]
-                    key = parts[2] if len(parts) >= 3 else ""
-                    model = parts[3] if len(parts) >= 4 else "gpt-4o-mini"
-                    pid = re.sub(r"[^a-z0-9-]+", "-", name.lower()).strip("-") or f"custom-{secrets.token_hex(2)}"
-                results.append({"kind": "custom", "provider_id": pid, "name": name, "api_base": url, "key": key, "default_model": model, "source": "quick-url"})
+            parts = [x.strip() for x in line.split("|")]
+            name = "" if parts[0].startswith("http") else parts.pop(0)
+            if parts and parts[0].startswith("http"):
+                url, key, model = (parts + ["", ""])[:3]
+                results.append(_custom_endpoint(url, key, model, name))
                 continue
-
-        # 2. ENV_VAR=VALUE line
-        if "=" in line and not line.startswith("http") and " " not in line.split("=", 1)[0]:
-            k, v = line.split("=", 1)
-            k_up = k.strip().upper()
-            val = v.strip().strip('"').strip("'")
-            if not val or val.startswith("PASTE_") or val.startswith("YOUR_"):
-                continue
-            pid = ENV_NAME_TO_PROVIDER.get(k_up)
-            if not pid:
-                for p_id, p_meta in providers_map.items():
-                    if (p_meta.get("env_key") or "").upper() == k_up:
-                        pid = p_id
-                        break
-            if pid:
-                results.append({"kind": "key", "provider_id": pid, "key": val, "source": f"env:{k_up}"})
-                continue
-
-        # 3. Explicit provider_id:secret (supports cookies with '=' inside value)
-        if ":" in line and not line.startswith("http"):
-            maybe_pid, maybe_val = line.split(":", 1)
-            mp = maybe_pid.strip().lower()
-            mv = maybe_val.strip()
-            if mp in providers_map and mv:
-                results.append({"kind": "key", "provider_id": mp, "key": mv, "source": "explicit"})
-                continue
-
-        # 4. Bare URL (keyless custom OpenAI endpoint)
-        if line.startswith("http://") or line.startswith("https://"):
-            host = re.sub(r"^https?://", "", line).split("/")[0].split(":")[0]
-            pid = re.sub(r"[^a-z0-9-]+", "-", host.lower()).strip("-") or f"custom-{secrets.token_hex(2)}"
-            results.append({"kind": "custom", "provider_id": pid, "name": host, "api_base": line, "key": "", "default_model": "auto", "source": "url-keyless"})
+        if line.startswith(("http://", "https://")):
+            results.append(_custom_endpoint(line, ""))
             continue
 
-        # 5. Bare API key — auto-detect by known prefix
-        matched_pid = ""
-        for prefix, pid, _label in KEY_PREFIX_HINTS:
-            if line.startswith(prefix):
-                matched_pid = pid
-                break
-        if matched_pid:
-            results.append({"kind": "key", "provider_id": matched_pid, "key": line, "source": "auto-prefix"})
-        elif len(line) >= 16:
-            results.append({"kind": "unknown", "raw": line[:12] + "...", "error": "Не удалось определить провайдера по префиксу. Укажите формат provider:KEY или https://api/v1 | KEY"})
+        env = re.match(r"([A-Za-z_][A-Za-z0-9_]*)\s*=(?!=)\s*(.*)$", line)
+        if env and (env[1].isupper() or env[1].upper() in ENV_NAME_TO_PROVIDER):
+            var, val = env[1].upper(), env[2].strip().strip("\"'")
+            if not val or val.startswith(("PASTE_", "YOUR_")):
+                continue
+            pid = ENV_NAME_TO_PROVIDER.get(var) or by_env.get(var, "")
+            if pid in providers_map:
+                _key(pid, val, f"env:{var}")
+                continue
+            if re.search(r"KEY|TOKEN", var):  # a .env also holds ports, flags and database URLs: not worth a complaint
+                results.append({"kind": "unknown", "error": f"{var}: не знаю такого провайдера. Если это OpenAI-совместимый API, добавь строкой «https://адрес/v1 | ключ»"})
+            continue
+
+        head, colon, tail = line.partition(":")
+        if colon and tail.strip():
+            pid = resolve_provider_id(head, providers_map)
+            if pid:
+                _key(pid, tail.strip(), "explicit")
+            else:
+                results.append({"kind": "unknown", "error": f"Провайдера «{head.strip()[:20]}» в роутере нет"})
+            continue
+
+        pid = next((target for prefix, target in KEY_PREFIXES if line.startswith(prefix)), "")
+        if pid in providers_map:
+            _key(pid, line, "auto-prefix")
+        elif line.startswith("sk-ant-"):
+            results.append({"kind": "unknown", "error": f"«{line[:10]}…» это сессия или токен подписки Claude, а не API-ключ. Такой роутер не использует и не сохраняет"})
+        else:
+            hint = "так начинаются ключи OpenAI, DeepSeek и большинства шлюзов" if line.startswith("sk-") else "префикс незнаком"
+            results.append({"kind": "unknown", "error": f"«{line[:6]}…»: {hint}. Напиши «провайдер: ключ» или «https://адрес/v1 | ключ»"})
     return results
 
 
-def scan_local_environment(providers_map: dict[str, dict[str, Any]]) -> list[dict[str, Any]]:
-    """Scan OS environment, .env files & standard CLI configs for API keys (stays 100% local)."""
+def _same_host(url: str, provider: dict[str, Any]) -> bool:
+    host = urlsplit(url).hostname
+    return bool(host) and host in {urlsplit(provider.get(k) or "").hostname for k in ("api_base", "anthropic_base")}
+
+
+def scan_local_environment(providers_map: dict[str, dict[str, Any]], env: dict[str, str] | None = None, home: Path | None = None) -> list[dict[str, Any]]:
+    """Look for API keys in the environment, .env files and CLI configs. Nothing leaves this machine.
+
+    Each item is `{"provider_id", "key", "source"}`, or `{"provider_id", "source", "skip": why}` for a key that
+    is there but must not be taken.
+    """
+    home = home or Path.home()
     found: list[dict[str, Any]] = []
     seen: set[tuple[str, str]] = set()
-    skip_tokens = {"iishko-local", "sk-iishko", "local", "dummy", "none", "test", "null"}
+    by_env = {**{str(m["env_key"]).upper(): pid for pid, m in providers_map.items() if m.get("env_key")}, **ENV_NAME_TO_PROVIDER}
 
-    def _add(pid: str, key: str, source: str) -> None:
-        val = (key or "").strip().strip('"').strip("'")
-        if not val or len(val) < 10 or val.lower() in skip_tokens or val.startswith(("PASTE_", "YOUR_", "sk-YOUR", "iishko-")):
-            return
-        if (pid, val) in seen:
+    def _add(pid: str, key: str, source: str, base_url: str = "") -> None:
+        val = (key or "").strip().strip("\"'")
+        if pid not in providers_map or len(val) < 10 or val.startswith(("PASTE_", "YOUR_", "sk-YOUR", "iishko-", "sk-iishko", "isk_")) or (pid, val) in seen:
             return
         seen.add((pid, val))
-        found.append({"provider_id": pid, "key": val, "source": source})
+        if urlsplit(base_url).hostname in ("127.0.0.1", "localhost", "::1"):
+            return  # this router, or another local one
+        if base_url and not _same_host(base_url, providers_map[pid]):
+            found.append({"provider_id": pid, "source": source, "skip": f"ключ от {urlsplit(base_url).hostname or base_url}, а не от {providers_map[pid].get('name', pid)}"})
+        else:
+            found.append({"provider_id": pid, "key": val, "source": source})
 
-    # 1. Process env
-    for env_k, pid in ENV_NAME_TO_PROVIDER.items():
-        if os.getenv(env_k):
-            _add(pid, os.getenv(env_k, ""), f"env:{env_k}")
-    for pid, meta in providers_map.items():
-        ek = meta.get("env_key") or ""
-        if ek and os.getenv(ek):
-            _add(pid, os.getenv(ek, ""), f"env:{ek}")
+    def _add_env(env: dict[str, str], source: str) -> None:
+        for var, val in env.items():
+            pid = by_env.get(var.upper(), "")
+            if pid:
+                _add(pid, val, source.format(var), next((env[v] for v in _BASE_URL_VARS.get(var.upper(), ()) if env.get(v)), ""))
 
-    # 2. ~/.env, ./.env and ~/.gemini/.env
-    for candidate in (Path.home() / ".env", Path.cwd() / ".env", Path.home() / ".gemini" / ".env"):
-        if not candidate.is_file():
-            continue
-        try:
-            for raw in candidate.read_text(encoding="utf-8", errors="ignore").splitlines():
-                ln = raw.strip()
-                if not ln or ln.startswith("#") or "=" not in ln:
-                    continue
-                if ln.startswith("export "):
-                    ln = ln[7:].strip()
-                k, v = ln.split("=", 1)
-                k_up = k.strip().upper()
-                pid = ENV_NAME_TO_PROVIDER.get(k_up)
-                if pid:
-                    _add(pid, v, f"file:{candidate.name}")
-        except Exception:
-            pass
+    _add_env(dict(os.environ) if env is None else env, "env:{}")
+    for candidate in dict.fromkeys((home / ".env", Path.cwd() / ".env", home / ".gemini" / ".env")):
+        with contextlib.suppress(OSError):
+            pairs = (ln.strip().removeprefix("export ").split("=", 1) for ln in candidate.read_text(encoding="utf-8", errors="ignore").splitlines() if "=" in ln and not ln.lstrip().startswith("#"))
+            _add_env({k.strip(): v.strip().strip("\"'") for k, v in pairs}, f"file:{candidate.name}")
 
-    # 3. ~/.claude/settings.json (only if not already pointing at localhost iishkoRouter)
-    claude_cfg = Path.home() / ".claude" / "settings.json"
-    if claude_cfg.is_file():
-        try:
-            cdata = json.loads(claude_cfg.read_text(encoding="utf-8"))
-            cenv = cdata.get("env") or {}
-            cbase = str(cenv.get("ANTHROPIC_BASE_URL") or "")
-            if "127.0.0.1" not in cbase and "localhost" not in cbase:
-                for ek in ("ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN"):
-                    if cenv.get(ek) and "anthropic" in providers_map:
-                        _add("anthropic", str(cenv[ek]), "cli:~/.claude/settings.json")
-        except Exception:
-            pass
+    def _json(path: Path) -> dict[str, Any]:
+        with contextlib.suppress(OSError, ValueError):
+            data = json.loads(path.read_text(encoding="utf-8"))
+            return data if isinstance(data, dict) else {}
+        return {}
 
-    # 4. ~/.codex/auth.json
-    codex_auth = Path.home() / ".codex" / "auth.json"
-    if codex_auth.is_file():
-        try:
-            adata = json.loads(codex_auth.read_text(encoding="utf-8"))
-            if adata.get("OPENAI_API_KEY") and "openai" in providers_map:
-                _add("openai", str(adata["OPENAI_API_KEY"]), "cli:~/.codex/auth.json")
-        except Exception:
-            pass
+    claude_env = _json(home / ".claude" / "settings.json").get("env") or {}
+    _add("anthropic", str(claude_env.get("ANTHROPIC_API_KEY") or ""), "cli:~/.claude/settings.json", str(claude_env.get("ANTHROPIC_BASE_URL") or ""))
+    _add("openai", str(_json(home / ".codex" / "auth.json").get("OPENAI_API_KEY") or ""), "cli:~/.codex/auth.json")
+    for pname, pval in (_json(home / ".config" / "opencode" / "opencode.json").get("provider") or {}).items():
+        opts = (pval.get("options") if isinstance(pval, dict) else None) or {}
+        _add(resolve_provider_id(pname, providers_map), str(opts.get("apiKey") or ""), "cli:opencode.json", str(opts.get("baseURL") or ""))
 
-    # 5. ~/.config/opencode/opencode.json
-    oc_cfg = Path.home() / ".config" / "opencode" / "opencode.json"
-    if oc_cfg.is_file():
-        try:
-            odata = json.loads(oc_cfg.read_text(encoding="utf-8"))
-            for pname, pval in (odata.get("provider") or {}).items():
-                if not isinstance(pval, dict):
-                    continue
-                opts = pval.get("options") or {}
-                burl = str(opts.get("baseURL") or "")
-                akey = str(opts.get("apiKey") or "")
-                if akey and "127.0.0.1" not in burl and "localhost" not in burl:
-                    pid = pname.lower().strip()
-                    if pid in providers_map:
-                        _add(pid, akey, "cli:opencode.json")
-        except Exception:
-            pass
-
-    # 6. GitHub CLI `gh auth token` -> GitHub Models (free GPT/DeepSeek/Llama tier)
-    if "github-models" in providers_map and shutil.which("gh"):
-        try:
-            proc = subprocess.run(["gh", "auth", "token"], capture_output=True, text=True, timeout=2.0)
-            tok = (proc.stdout or "").strip()
-            if proc.returncode == 0 and tok.startswith(("ghp_", "gho_", "github_pat_")):
-                _add("github-models", tok, "cli:gh-auth")
-        except Exception:
-            pass
-
+    if "github-models" in providers_map and shutil.which("gh") and not any(f["provider_id"] == "github-models" for f in found):
+        found.append({"provider_id": "github-models", "source": "cli:gh", "skip": "токен gh CLI открывает и твои репозитории, поэтому сам я его не беру. Создай отдельный с одним правом models:read и вставь его"})
     return found
 
 
@@ -992,14 +1026,15 @@ def scan_local_environment(providers_map: dict[str, dict[str, Any]]) -> list[dic
 class CLIToolManager:
     """Safely detects, writes, merges & restores 16 local IDE/CLI/Agent/Shell configs in 1 click."""
 
-    def __init__(self, port: int = 20128) -> None:
+    def __init__(self, port: int = 20128, base_url: str = "") -> None:
         self.port = port
+        self.base_url = base_url.rstrip("/")
 
     def _base_v1(self) -> str:
-        return f"http://127.0.0.1:{self.port}/v1"
+        return f"{self._base_root()}/v1"
 
     def _base_root(self) -> str:
-        return f"http://127.0.0.1:{self.port}"
+        return self.base_url or f"http://127.0.0.1:{self.port}"
 
     def _shell_rc_path(self) -> Path:
         home = Path.home()
@@ -1094,7 +1129,7 @@ class CLIToolManager:
                 "binary": "zed",
                 "writable": True,
                 "recommended": False,
-                "desc": "Аккуратно дописывает language_models.openai в settings.json",
+                "desc": "Добавляет отдельного провайдера iishkorouter в language_models.openai_compatible",
             },
             {
                 "id": "continue",
@@ -1187,10 +1222,10 @@ class CLIToolManager:
                 "protocol": "Global ENV",
                 "path": str(rc_path),
                 "detect_dirs": [],
-                "binary": "bash",
+                "binary": "",  # opt-in only: it redirects every OpenAI/Anthropic SDK started from the shell
                 "writable": True,
-                "recommended": True,
-                "desc": "Безопасный блок export OPENAI/ANTHROPIC_BASE_URL с откатом в 1 клик",
+                "recommended": False,
+                "desc": "Блок export в rc-файле: через шлюз пойдут ВСЕ программы на OpenAI/Anthropic SDK",
             },
             {
                 "id": "project-mcp",
@@ -1206,54 +1241,176 @@ class CLIToolManager:
             },
         ]
 
-    def snippet_for(self, tool_id: str, combo: str = "auto/coding", api_key: str = "iishko-local") -> str:
-        v1 = self._base_v1()
-        root = self._base_root()
+    def _mcp_entry(self, tool_id: str) -> dict[str, str]:
+        url = f"{self._base_root()}/mcp"
+        if tool_id == "gemini-cli":  # in Gemini CLI `url` means SSE, `httpUrl` means Streamable HTTP
+            return {"httpUrl": url}
+        if tool_id in ("claude-mcp", "project-mcp"):  # Claude Code skips an entry with `url` but no `type`
+            return {"type": "http", "url": url}
+        return {"url": url}
+
+    def _plan(self, tool_id: str, combo: str, api_key: str) -> tuple[cfgp.Editor, cfgp.Finder]:
+        """What to write into a tool's config, and how to recognise it there without a record (router <= 4.1)."""
         k = api_key or "iishko-local"
         m = combo or "auto/coding"
+        v1, root = self._base_v1(), self._base_root()
+        v1_re, any_val = re.escape(v1), r'[^"\n]*'
+
         if tool_id == "claude-code":
-            return f'export ANTHROPIC_BASE_URL="{root}"\nexport ANTHROPIC_AUTH_TOKEN="{k}"\nexport ANTHROPIC_MODEL="{m}"\nclaude'
-        if tool_id in ("claude-mcp", "cursor-mcp", "windsurf-mcp", "project-mcp", "gemini-cli"):
-            return json.dumps({"mcpServers": {"iishkorouter": {"url": f"{root}/mcp"}}}, indent=2)
-        if tool_id == "codex":
-            return f'model_provider = "iishkorouter"\nmodel = "{m}"\n\n[model_providers.iishkorouter]\nname = "iishkoRouter"\nbase_url = "{v1}"\nenv_key = "OPENAI_API_KEY"'
+            env = {
+                "ANTHROPIC_BASE_URL": root,
+                "ANTHROPIC_AUTH_TOKEN": k,
+                "ANTHROPIC_MODEL": m,
+                "ANTHROPIC_DEFAULT_HAIKU_MODEL": "auto/keyless",
+            }
+            return cfgp.json_edit({("env", name): val for name, val in env.items()}), cfgp.json_finder({
+                ("env", "ANTHROPIC_BASE_URL"): lambda v: v == root,
+                ("env", "ANTHROPIC_AUTH_TOKEN"): lambda v: str(v).startswith(("iishko-", "isk_")),
+                ("env", "ANTHROPIC_MODEL"): lambda v: "/" in str(v),
+                ("env", "ANTHROPIC_SMALL_FAST_MODEL"): lambda v: v == "auto/keyless",
+            })
+        if tool_id in ("claude-mcp", "cursor-mcp", "windsurf-mcp", "gemini-cli", "project-mcp"):
+            path = ("mcpServers", "iishkorouter")
+            return cfgp.json_edit({path: self._mcp_entry(tool_id)}), cfgp.json_finder({path: lambda _v: True})
         if tool_id == "opencode":
-            return json.dumps({"provider": {"iishkorouter": {"npm": "@ai-sdk/openai-compatible", "options": {"baseURL": v1, "apiKey": k}, "models": {m: {"name": f"iishkoRouter ({m})"}}}}}, indent=2)
-        if tool_id == "aider":
-            return f"openai-api-base: {v1}\nopenai-api-key: {k}\nmodel: openai/{m}"
-        if tool_id == "continue":
-            return f"models:\n  - name: iishkoRouter ({m})\n    provider: openai\n    apiBase: {v1}\n    apiKey: {k}\n    model: {m}"
+            path = ("provider", "iishkorouter")
+            entry = {
+                "npm": "@ai-sdk/openai-compatible",
+                "name": "iishkoRouter",
+                "options": {"baseURL": v1, "apiKey": k},
+                "models": {
+                    m: {"name": f"iishkoRouter ({m})"},
+                    "auto/smart": {"name": "iishkoRouter Smart"},
+                    "auto/keyless": {"name": "iishkoRouter Keyless $0"},
+                    "auto/uncensored": {"name": "iishkoRouter Uncensored"},
+                },
+            }
+            return cfgp.json_edit({path: entry, ("model",): f"iishkorouter/{m}"}), cfgp.json_finder({
+                path: lambda _v: True,
+                ("model",): lambda v: str(v).startswith("iishkorouter/"),
+            })
         if tool_id == "zed":
-            return json.dumps({"language_models": {"openai": {"api_url": v1, "available_models": [{"name": m, "display_name": f"iishkoRouter {m}", "max_tokens": 128000}]}}}, indent=2)
+            entry = {
+                "api_url": v1,
+                "available_models": [
+                    {"name": m, "display_name": f"iishkoRouter ({m})", "max_tokens": 128000},
+                    {"name": "auto/smart", "display_name": "iishkoRouter Smart", "max_tokens": 200000},
+                ],
+            }
+            # Old versions took over the user's own `openai` provider.
+            return cfgp.json_edit({("language_models", "openai_compatible", "iishkorouter"): entry}), cfgp.json_finder({
+                ("language_models", "openai"): lambda v: isinstance(v, dict) and v.get("api_url") == v1,
+            })
         if tool_id == "cline":
-            return json.dumps({"apiProvider": "openai", "openAiBaseUrl": v1, "openAiApiKey": k, "openAiModelId": m}, indent=2)
-        if tool_id == "goose":
-            return f"GOOSE_PROVIDER: openai\nOPENAI_HOST: {v1}\nGOOSE_MODEL: {m}\n"
-        if tool_id == "openhands":
-            return f'[llm]\nbase_url = "{v1}"\napi_key = "{k}"\nmodel = "openai/{m}"\n'
-        if tool_id in ("universal-env", "shell-rc"):
-            return (
-                f'export OPENAI_BASE_URL="{v1}"\n'
-                f'export OPENAI_API_BASE="{v1}"\n'
-                f'export OPENAI_API_KEY="{k}"\n'
-                f'export ANTHROPIC_BASE_URL="{root}"\n'
-                f'export ANTHROPIC_AUTH_TOKEN="{k}"\n'
-                f'export ANTHROPIC_MODEL="{m}"'
+            vals = {
+                "apiProvider": "openai",
+                "openAiBaseUrl": v1,
+                "openAiApiKey": k,
+                "openAiModelId": m,
+                "customModels": [m, "auto/smart", "auto/keyless", "auto/uncensored"],
+            }
+            return cfgp.json_edit({(name,): val for name, val in vals.items()}), cfgp.json_finder({
+                ("openAiBaseUrl",): lambda v: v == v1,
+                **{(name,): lambda _v: True for name in vals if name != "openAiBaseUrl"},
+            }, overwrote=True)
+        if tool_id == "codex":
+            body = f'name = "iishkoRouter"\nbase_url = "{v1}"\nwire_api = "responses"'
+            if k != "iishko-local":
+                body += f'\nexperimental_bearer_token = "{k}"'
+            return cfgp.toml_edit({"model_provider": '"iishkorouter"', "model": f'"{m}"'}, "model_providers.iishkorouter", body), cfgp.text_finder(
+                rf'^model_provider = "iishkorouter"\nmodel = "{any_val}"\n\n\[model_providers\.iishkorouter\]\nname = "iishkoRouter"\n'
+                rf'base_url = "{v1_re}"\nenv_key = "OPENAI_API_KEY"\n?'
             )
-        return f"Base URL: {v1}\nAPI Key: {k}\nModel: {m}"
+        if tool_id == "openhands":
+            return cfgp.toml_edit({}, "llm", f'base_url = "{v1}"\napi_key = "{k}"\nmodel = "openai/{m}"'), cfgp.text_finder(
+                rf'^\[llm\]\nbase_url = "{v1_re}"\napi_key = "{any_val}"\nmodel = "openai/{any_val}"\n?'
+            )
+        if tool_id == "aider":
+            return cfgp.yaml_edit({"openai-api-base": v1, "openai-api-key": k, "model": f"openai/{m}"}), cfgp.text_finder(
+                rf"^openai-api-base: {v1_re}\nopenai-api-key: .*\nmodel: openai/.*\n?"
+            )
+        if tool_id == "goose":
+            # OPENAI_HOST is the bare host: Goose appends OPENAI_BASE_PATH itself.
+            vals = {"GOOSE_PROVIDER": "openai", "GOOSE_MODEL": m, "OPENAI_HOST": root, "OPENAI_BASE_PATH": "v1/chat/completions"}
+            return cfgp.yaml_edit(vals), cfgp.text_finder(rf"^GOOSE_PROVIDER: openai\nOPENAI_HOST: {v1_re}\nGOOSE_MODEL: .*\n?")
+        if tool_id == "continue":
+            item = f"  - name: iishkoRouter ({m})\n    provider: openai\n    apiBase: {v1}\n    apiKey: {k}\n    model: {m}"
+            header = "name: Local Config\nversion: 1.0.0\nschema: v1"  # required by Continue
+            return cfgp.yaml_list_item_edit("models", item, header), self._find_in_continue
+        if tool_id in ("universal-env", "shell-rc"):
+            lines = [
+                f'export OPENAI_BASE_URL="{v1}"',
+                f'export OPENAI_API_BASE="{v1}"',
+                f'export OPENAI_API_KEY="{k}"',
+                f'export ANTHROPIC_BASE_URL="{root}"',
+                f'export ANTHROPIC_AUTH_TOKEN="{k}"',
+                f'export ANTHROPIC_MODEL="{m}"',
+            ]
+            if tool_id == "universal-env":
+                lines += [
+                    f'export GOOGLE_GEMINI_BASE_URL="{root}"',  # Gemini CLI and Google's SDK
+                    f'export GEMINI_API_BASE="{root}"',  # LiteLLM
+                    f'export GEMINI_API_KEY="{k}"',
+                    f'export IISHKO_MODEL="{m}"',
+                ]
+            return cfgp.block_edit("\n".join(lines)), cfgp.text_finder(
+                r"^# iishkoRouter universal environment .*\n(?:export [A-Z_]+=.*\n?)+"
+            )
+        raise KeyError(tool_id)
+
+    @staticmethod
+    def _find_in_continue(text: str, backup: str) -> dict[str, str] | None:
+        found = cfgp.text_finder(
+            r"^  - name: iishkoRouter \(.*\)\n    provider: openai\n    apiBase: .*\n    apiKey: .*\n    model: .*\n?", overwrote=False
+        )(text, backup)
+        if found and cfgp.BEGIN not in text and "models:" not in backup:  # 4.1 added the key itself
+            found["text"] = re.sub(r"^models:\n\Z", "", found["text"], flags=re.M)
+        return found
+
+    NOTES = {
+        "gemini-cli": "Подключены инструменты MCP, отвечает по-прежнему Google. Чтобы и ответы шли через роутер: в Gemini CLI выбери /auth, «Use Gemini API key», "
+        "и запускай его так: GOOGLE_GEMINI_BASE_URL={root} GEMINI_API_KEY=iishko-local gemini -m auto/coding",
+        "goose": "Goose берёт ключ только из окружения: export OPENAI_API_KEY=iishko-local",
+        "zed": "Zed спросит ключ для iishkorouter: подойдёт любой, например iishko-local",
+        "openhands": "Новый OpenHands CLI читает ~/.openhands/agent_settings.json: если правка не подхватилась, задай модель там",
+    }
+
+    def snippet_for(self, tool_id: str, combo: str = "auto/coding", api_key: str = "iishko-local") -> str:
+        """The same text `apply` would put into an empty file, for pasting by hand."""
+        if tool_id == "claude-code":
+            return (
+                f'export ANTHROPIC_BASE_URL="{self._base_root()}"\n'
+                f'export ANTHROPIC_AUTH_TOKEN="{api_key or "iishko-local"}"\n'
+                f'export ANTHROPIC_MODEL="{combo or "auto/coding"}"\nclaude'
+            )
+        text, _ = self._plan(tool_id, combo, api_key)[0]("")
+        return "\n".join(ln for ln in text.splitlines() if ln not in (cfgp.BEGIN, cfgp.END))
+
+    def _is_configured(self, tool_id: str, path: Path) -> bool:
+        try:
+            text = path.read_text(encoding="utf-8", errors="ignore")
+        except OSError:
+            return False
+        ours = f"127.0.0.1:{self.port}"
+        if path.suffix == ".json":
+            try:
+                data = cfgp.parse_json_object(text)
+            except cfgp.ConfigConflict:
+                return ours in text  # JSON with comments: the snippet may have been pasted by hand
+            # Look at our keys, not at the whole text: ~/.claude.json also holds paths and prompt history.
+            keys = {
+                "claude-code": [("env", "ANTHROPIC_BASE_URL")],
+                "opencode": [("provider", "iishkorouter")],
+                "zed": [("language_models", "openai_compatible", "iishkorouter"), ("language_models", "openai")],
+                "cline": [("openAiBaseUrl",)],
+            }.get(tool_id, [("mcpServers", "iishkorouter")])
+            return any(ours in json.dumps(cfgp.get_path(data, k)) for k in keys)
+        return cfgp.BEGIN in text or ours in text
 
     def status(self, combo: str = "auto/coding", api_key: str = "iishko-local") -> list[dict[str, Any]]:
         out: list[dict[str, Any]] = []
         for t in self._tool_defs():
-            p = Path(t["path"]) if t["path"] else None
-            bak = Path(t["path"] + ".iishko.bak") if t["path"] else None
-            configured = False
-            if p and p.is_file():
-                try:
-                    txt = p.read_text(encoding="utf-8", errors="ignore")
-                    configured = f":{self.port}" in txt or "iishkorouter" in txt.lower()
-                except Exception:
-                    pass
+            p = Path(t["path"])
             bin_ok = bool(t.get("binary") and shutil.which(t["binary"]))
             dir_ok = any(Path(d).exists() for d in (t.get("detect_dirs") or []))
             out.append(
@@ -1267,181 +1424,43 @@ class CLIToolManager:
                     "recommended": t["recommended"],
                     "desc": t["desc"],
                     "installed": bool(bin_ok or dir_ok),
-                    "configured": configured,
-                    "has_backup": bool(bak and bak.is_file()),
+                    "configured": p.is_file() and self._is_configured(t["id"], p),
+                    "has_backup": cfgp.backup_path(p).is_file() or cfgp.state_path(p).is_file(),
                     "snippet": self.snippet_for(t["id"], combo=combo, api_key=api_key),
                 }
             )
         return out
 
-    def _merge_json_file(self, target: Path, mutator: Any) -> None:
-        cur: dict[str, Any] = {}
-        if target.is_file():
-            try:
-                cur = json.loads(target.read_text(encoding="utf-8"))
-                if not isinstance(cur, dict):
-                    cur = {}
-            except Exception:
-                cur = {}
-        mutator(cur)
-        target.write_text(json.dumps(cur, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-
     def apply(self, tool_id: str, combo: str = "auto/coding", api_key: str = "iishko-local") -> dict[str, Any]:
-        defs = {t["id"]: t for t in self._tool_defs()}
-        if tool_id not in defs or not defs[tool_id]["writable"]:
+        tool = next((t for t in self._tool_defs() if t["id"] == tool_id and t["writable"]), None)
+        if tool is None:
             return {"ok": False, "error": f"Неизвестный инструмент '{tool_id}'"}
-        target = Path(defs[tool_id]["path"])
-        target.parent.mkdir(parents=True, exist_ok=True)
-        bak = Path(str(target) + ".iishko.bak")
-        if target.is_file() and not bak.is_file():
-            shutil.copy2(target, bak)
+        target = Path(tool["path"])
+        if os.environ.get("IISHKO_IN_CONTAINER"):  # the file would appear inside the container, and nobody would read it there
+            return {"ok": False, "tool": tool_id, "error": f"{tool['name']}: роутер работает в контейнере и до твоих конфигов не дотянется, скопируй настройки вручную", "snippet": self.snippet_for(tool_id, combo=combo, api_key=api_key)}
+        try:
+            done = cfgp.apply_edit(target, *self._plan(tool_id, combo, api_key))
+        except (cfgp.ConfigConflict, OSError) as exc:
+            return {
+                "ok": False,
+                "tool": tool_id,
+                "path": str(target),
+                "error": f"{tool['name']}: {exc}. Файл не тронут, вставь настройки вручную: {target}",
+                "snippet": self.snippet_for(tool_id, combo=combo, api_key=api_key),
+            }
+        if tool_id == "cursor-mcp":
+            self._cursor_env(target).write_text(
+                f"OPENAI_BASE_URL={self._base_v1()}\nOPENAI_API_KEY={api_key or 'iishko-local'}\nIISHKO_MODEL={combo or 'auto/coding'}\n",
+                encoding="utf-8",
+            )
+        res = {"ok": True, "tool": tool_id, "name": tool["name"], "path": str(target), "backup": "", **done}
+        if tool_id in self.NOTES:
+            res["note"] = self.NOTES[tool_id].replace("{root}", self._base_root())
+        return res
 
-        k = api_key or "iishko-local"
-        m = combo or "auto/coding"
-        v1 = self._base_v1()
-        root = self._base_root()
-
-        if tool_id == "claude-code":
-            def _mut(cur: dict[str, Any]) -> None:
-                env = dict(cur.get("env") or {})
-                env["ANTHROPIC_BASE_URL"] = root
-                env["ANTHROPIC_AUTH_TOKEN"] = k
-                env["ANTHROPIC_MODEL"] = m
-                env["ANTHROPIC_SMALL_FAST_MODEL"] = "auto/keyless"
-                cur["env"] = env
-            self._merge_json_file(target, _mut)
-        elif tool_id in ("claude-mcp", "cursor-mcp", "windsurf-mcp", "gemini-cli", "project-mcp"):
-            def _mut_mcp(cur: dict[str, Any]) -> None:
-                mcps = dict(cur.get("mcpServers") or {})
-                mcps["iishkorouter"] = {"url": f"{root}/mcp"}
-                cur["mcpServers"] = mcps
-            self._merge_json_file(target, _mut_mcp)
-            if tool_id == "cursor-mcp":
-                (target.parent / "iishkorouter.env").write_text(
-                    f"OPENAI_BASE_URL={v1}\nOPENAI_API_KEY={k}\nIISHKO_MODEL={m}\n",
-                    encoding="utf-8",
-                )
-        elif tool_id == "opencode":
-            def _mut_oc(cur: dict[str, Any]) -> None:
-                provs = dict(cur.get("provider") or {})
-                provs["iishkorouter"] = {
-                    "npm": "@ai-sdk/openai-compatible",
-                    "name": "iishkoRouter",
-                    "options": {"baseURL": v1, "apiKey": k},
-                    "models": {
-                        m: {"name": f"iishkoRouter ({m})"},
-                        "auto/smart": {"name": "iishkoRouter Smart"},
-                        "auto/keyless": {"name": "iishkoRouter Keyless $0"},
-                        "auto/uncensored": {"name": "iishkoRouter Uncensored"},
-                    },
-                }
-                cur["provider"] = provs
-                cur["model"] = f"iishkorouter/{m}"
-            self._merge_json_file(target, _mut_oc)
-        elif tool_id == "zed":
-            def _mut_zed(cur: dict[str, Any]) -> None:
-                lm = dict(cur.get("language_models") or {})
-                lm["openai"] = {
-                    "api_url": v1,
-                    "available_models": [
-                        {"name": m, "display_name": f"iishkoRouter ({m})", "max_tokens": 128000},
-                        {"name": "auto/smart", "display_name": "iishkoRouter Smart", "max_tokens": 200000},
-                    ],
-                }
-                cur["language_models"] = lm
-            self._merge_json_file(target, _mut_zed)
-        elif tool_id == "cline":
-            target.write_text(
-                json.dumps(
-                    {
-                        "apiProvider": "openai",
-                        "openAiBaseUrl": v1,
-                        "openAiApiKey": k,
-                        "openAiModelId": m,
-                        "customModels": [m, "auto/smart", "auto/keyless", "auto/uncensored"],
-                    },
-                    indent=2,
-                    ensure_ascii=False,
-                ) + "\n",
-                encoding="utf-8",
-            )
-        elif tool_id == "codex":
-            target.write_text(
-                f'model_provider = "iishkorouter"\n'
-                f'model = "{m}"\n\n'
-                f'[model_providers.iishkorouter]\n'
-                f'name = "iishkoRouter"\n'
-                f'base_url = "{v1}"\n'
-                f'env_key = "OPENAI_API_KEY"\n',
-                encoding="utf-8",
-            )
-        elif tool_id == "aider":
-            target.write_text(
-                f"openai-api-base: {v1}\n"
-                f"openai-api-key: {k}\n"
-                f"model: openai/{m}\n",
-                encoding="utf-8",
-            )
-        elif tool_id == "continue":
-            existing = target.read_text(encoding="utf-8", errors="ignore") if target.is_file() else ""
-            entry = (
-                f"  - name: iishkoRouter ({m})\n"
-                f"    provider: openai\n"
-                f"    apiBase: {v1}\n"
-                f"    apiKey: {k}\n"
-                f"    model: {m}\n"
-            )
-            if "iishkoRouter" not in existing:
-                if "models:" in existing:
-                    target.write_text(existing.rstrip() + "\n" + entry, encoding="utf-8")
-                else:
-                    target.write_text((existing.rstrip() + "\n\n" if existing.strip() else "") + "models:\n" + entry, encoding="utf-8")
-            else:
-                target.write_text("models:\n" + entry, encoding="utf-8")
-        elif tool_id == "goose":
-            target.write_text(
-                f"GOOSE_PROVIDER: openai\n"
-                f"OPENAI_HOST: {v1}\n"
-                f"GOOSE_MODEL: {m}\n",
-                encoding="utf-8",
-            )
-        elif tool_id == "openhands":
-            target.write_text(
-                f'[llm]\n'
-                f'base_url = "{v1}"\n'
-                f'api_key = "{k}"\n'
-                f'model = "openai/{m}"\n',
-                encoding="utf-8",
-            )
-        elif tool_id == "universal-env":
-            target.write_text(
-                f"# iishkoRouter universal environment (source ~/.iishkorouter.env)\n"
-                f'export OPENAI_BASE_URL="{v1}"\n'
-                f'export OPENAI_API_BASE="{v1}"\n'
-                f'export OPENAI_API_KEY="{k}"\n'
-                f'export ANTHROPIC_BASE_URL="{root}"\n'
-                f'export ANTHROPIC_AUTH_TOKEN="{k}"\n'
-                f'export ANTHROPIC_MODEL="{m}"\n'
-                f'export GEMINI_API_BASE="{root}"\n'
-                f'export IISHKO_MODEL="{m}"\n',
-                encoding="utf-8",
-            )
-        elif tool_id == "shell-rc":
-            existing = target.read_text(encoding="utf-8", errors="ignore") if target.is_file() else ""
-            cleaned = re.sub(r"\n?# >>> iishkoRouter >>>[\s\S]*?# <<< iishkoRouter <<<\n?", "\n", existing)
-            block = (
-                "\n# >>> iishkoRouter >>>\n"
-                f'export OPENAI_BASE_URL="{v1}"\n'
-                f'export OPENAI_API_BASE="{v1}"\n'
-                f'export OPENAI_API_KEY="{k}"\n'
-                f'export ANTHROPIC_BASE_URL="{root}"\n'
-                f'export ANTHROPIC_AUTH_TOKEN="{k}"\n'
-                f'export ANTHROPIC_MODEL="{m}"\n'
-                "# <<< iishkoRouter <<<\n"
-            )
-            target.write_text(cleaned.rstrip() + "\n" + block, encoding="utf-8")
-
-        return {"ok": True, "tool": tool_id, "name": defs[tool_id]["name"], "path": str(target), "backup": str(bak) if bak.is_file() else ""}
+    @staticmethod
+    def _cursor_env(target: Path) -> Path:
+        return target.parent / "iishkorouter.env"
 
     def apply_all(self, mode: str = "detected", combo: str = "auto/coding", api_key: str = "iishko-local", tools: list[str] | None = None) -> dict[str, Any]:
         st = self.status(combo=combo, api_key=api_key)
@@ -1461,36 +1480,37 @@ class CLIToolManager:
             if res.get("ok"):
                 applied.append(res)
             else:
-                errors.append({"tool": t["id"], "error": res.get("error", "failed")})
+                errors.append({"tool": t["id"], "error": res.get("error", "failed"), "snippet": res.get("snippet", "")})
         return {"ok": True, "mode": mode, "applied_count": len(applied), "applied": applied, "errors": errors}
 
     def restore(self, tool_id: str) -> dict[str, Any]:
-        defs = {t["id"]: t for t in self._tool_defs()}
-        if tool_id not in defs or not defs[tool_id]["path"]:
+        tool = next((t for t in self._tool_defs() if t["id"] == tool_id), None)
+        if tool is None:
             return {"ok": False, "error": "Unknown tool"}
-        target = Path(defs[tool_id]["path"])
-        bak = Path(str(target) + ".iishko.bak")
-        if tool_id == "shell-rc" and target.is_file() and not bak.is_file():
-            existing = target.read_text(encoding="utf-8", errors="ignore")
-            cleaned = re.sub(r"\n?# >>> iishkoRouter >>>[\s\S]*?# <<< iishkoRouter <<<\n?", "\n", existing)
-            target.write_text(cleaned.rstrip() + "\n", encoding="utf-8")
-            return {"ok": True, "restored": str(target)}
-        if bak.is_file():
-            shutil.move(str(bak), str(target))
-            return {"ok": True, "restored": str(target)}
-        if target.is_file():
-            target.unlink()
-            return {"ok": True, "removed": str(target)}
-        return {"ok": False, "error": "Бэкап не найден"}
+        target = Path(tool["path"])
+        try:
+            res = cfgp.undo_edit(target, self._plan(tool_id, "", "")[1])
+        except (cfgp.ConfigConflict, OSError) as exc:
+            return {"ok": False, "tool": tool_id, "error": f"{tool['name']}: {exc}. Файл не тронут: {target}"}
+        if not res["ok"]:
+            return {"ok": False, "tool": tool_id, "error": f"{tool['name']}: {res['error']}"}
+        if tool_id == "cursor-mcp":
+            env = self._cursor_env(target)
+            if env.is_file() and re.fullmatch(r"OPENAI_BASE_URL=.*\nOPENAI_API_KEY=.*\nIISHKO_MODEL=.*\n", env.read_text(encoding="utf-8", errors="ignore")):
+                env.unlink()
+        return {"tool": tool_id, **res}
 
     def restore_all(self) -> dict[str, Any]:
         restored: list[str] = []
+        errors: list[dict[str, str]] = []
         for t in self.status():
-            if t.get("configured") or t.get("has_backup"):
+            if t["configured"] or t["has_backup"]:
                 r = self.restore(t["id"])
-                if r.get("ok"):
+                if r["ok"]:
                     restored.append(t["id"])
-        return {"ok": True, "restored_count": len(restored), "restored": restored}
+                else:
+                    errors.append({"tool": t["id"], "error": r["error"]})
+        return {"ok": True, "restored_count": len(restored), "restored": restored, "errors": errors}
 
 
 # ==============================================================================
@@ -1531,7 +1551,8 @@ class TunnelManager:
             "last_error": self._last_err,
         }
 
-    def start_cloudflare(self, port: int = 20128) -> dict[str, Any]:
+    def start_cloudflare(self, port: int = 20128, wait_s: float = 20.0) -> dict[str, Any]:
+        """Blocks until cloudflared prints the address, so call it from a thread."""
         cf_bin = shutil.which("cloudflared")
         if not cf_bin:
             self._last_err = "cloudflared не установлен (установите: https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/downloads/)"
@@ -1545,22 +1566,34 @@ class TunnelManager:
                 stderr=subprocess.STDOUT,
                 text=True,
             )
-            self._kind = "cloudflare"
-            self._started_at = time.time()
-            self._url = ""
-            deadline = time.time() + 8.0
-            while time.time() < deadline and self._proc.stdout:
-                line = self._proc.stdout.readline()
-                if not line:
-                    break
-                m = re.search(r"https://[a-z0-9-]+\.trycloudflare\.com", line)
-                if m:
-                    self._url = m.group(0)
-                    break
-            return {"ok": True, **self.status()}
-        except Exception as exc:
+        except OSError as exc:
             self._last_err = str(exc)
             return {"ok": False, "error": self._last_err}
+        self._kind = "cloudflare"
+        self._started_at = time.time()
+        known = threading.Event()
+        threading.Thread(target=self._read_log, args=(self._proc, known), daemon=True).start()
+        known.wait(wait_s)
+        if self._url:
+            return {"ok": True, **self.status()}
+        error = self._last_err or f"cloudflared не дал адрес за {wait_s:.0f} секунд"
+        self.stop()
+        self._last_err = error
+        return {"ok": False, "error": error}
+
+    def _read_log(self, proc: subprocess.Popen[str], known: threading.Event) -> None:
+        """Reads until cloudflared exits: with nobody emptying the pipe it would stop working once the pipe is full."""
+        with proc.stdout as log_lines:
+            for line in log_lines:
+                if proc is not self._proc:
+                    continue
+                m = re.search(r"https://(?!api\.)[a-z0-9-]+\.trycloudflare\.com", line)
+                if m and not self._url:
+                    self._url = m.group(0)
+                    known.set()
+                elif " ERR " in line or "failed" in line:
+                    self._last_err = line.strip()[-300:]
+        known.set()
 
     def stop(self) -> dict[str, Any]:
         if self._proc and self._proc.poll() is None:
@@ -1575,5 +1608,6 @@ class TunnelManager:
         self._proc = None
         self._url = ""
         self._kind = ""
+        self._last_err = ""
         return {"ok": True, **self.status()}
 

@@ -1,8 +1,8 @@
-"""iishkoRouter v3.9 — Built-In Full MCP Server (JSON-RPC 2.0 over Streamable HTTP POST /mcp).
+"""iishkoRouter: built-in MCP server (JSON-RPC 2.0 over Streamable HTTP POST /mcp).
 
-Combines all 7 full-catalog stack-discovery & live-validation tools from `mcp_server/iishko_mcp.py`
-(`recommend_stack`, `find_abuz`, `get_top_abuz`, `live_validate_api`, `generate_router_config`,
-`list_hf_spaces`, `get_provider_details`) with 9 live iishkoRouter control-plane tools:
+Combines the 8 catalog tools from `mcp_server/iishko_mcp.py` (`recommend_stack`, `find_abuz`, `get_top_abuz`,
+`live_validate_api`, `generate_router_config`, `list_hf_spaces`, `get_provider_details`, `build_starter_pack`),
+if that folder is there, with 9 tools for the running router:
   1. `router_health` — live telemetry, ready providers, circuit breakers, cache stats
   2. `list_combos` — all 10 routing combos (incl. `auto/fastest` hedged race) & aliases
   3. `test_provider` — live inference ping & latency check on any provider ID
@@ -12,18 +12,14 @@ Combines all 7 full-catalog stack-discovery & live-validation tools from `mcp_se
   7. `discover_provider_models` — live `/v1/models` catalog discovery on any provider
   8. `manage_combo` — create, update, or delete custom routing combos (8 strategies incl. `race`)
   9. `run_arena_compare` — parallel side-by-side latency & answer comparison across 2–3 models
--> 16 total agent tools!
 """
 from __future__ import annotations
 
 import asyncio
 import json
 import sys
-import time
 from pathlib import Path
 from typing import Any
-
-import httpx
 
 ROUTER_DIR = Path(__file__).resolve().parent
 ROOT_DIR = ROUTER_DIR.parent
@@ -41,7 +37,9 @@ except ImportError:
     async def dispatch_catalog_tool(name: str, args: dict[str, Any]) -> Any:
         return {"ok": False, "error": f"Catalog MCP tool '{name}' requires the optional awesome-free-ai-apis catalog"}
 
+from features import resolve_provider_id
 from v34_tools import run_deep_authenticity_probe
+from version import VERSION
 
 ROUTER_MCP_TOOLS: list[dict[str, Any]] = [
     {
@@ -147,33 +145,6 @@ ROUTER_MCP_TOOLS: list[dict[str, Any]] = [
 MCP_TOOLS: list[dict[str, Any]] = CATALOG_MCP_TOOLS + ROUTER_MCP_TOOLS
 
 
-async def _discover_models_for_provider(engine: Any, pid: str) -> dict[str, Any]:
-    p = engine.providers.get(pid)
-    if not p:
-        return {"ok": False, "error": f"Unknown provider: {pid}"}
-    base = (p.get("api_base") or "").rstrip("/")
-    if not base:
-        return {"ok": False, "error": "Provider has no OpenAI api_base"}
-    url = f"{base[:-17]}/models" if base.endswith("/chat/completions") else f"{base}/models"
-    slot = engine._pick_key(pid)
-    headers = {"User-Agent": "iishkoRouter/3.9"}
-    if slot and slot.key:
-        headers["Authorization"] = f"Bearer {slot.key}"
-    t0 = time.perf_counter()
-    try:
-        async with httpx.AsyncClient(timeout=10.0, follow_redirects=True) as client:
-            r = await client.get(url, headers=headers)
-        lat = int((time.perf_counter() - t0) * 1000)
-        if r.status_code != 200:
-            return {"ok": False, "provider": pid, "status": r.status_code, "latency_ms": lat, "models": []}
-        raw = r.json()
-        arr = raw.get("data") if isinstance(raw, dict) else (raw if isinstance(raw, list) else [])
-        models = [str(m.get("id") or m.get("name") or "") for m in arr if isinstance(m, dict) and (m.get("id") or m.get("name"))]
-        return {"ok": True, "provider": pid, "count": len(models), "latency_ms": lat, "models": models[:60]}
-    except Exception as exc:
-        return {"ok": False, "provider": pid, "error": str(exc)[:180], "models": []}
-
-
 async def handle_mcp_rpc(engine: Any, body: dict[str, Any]) -> dict[str, Any]:
     rpc_id = body.get("id")
     method = body.get("method", "")
@@ -188,7 +159,7 @@ async def handle_mcp_rpc(engine: Any, body: dict[str, Any]) -> dict[str, Any]:
             "id": rpc_id,
             "result": {
                 "protocolVersion": "2024-11-05",
-                "serverInfo": {"name": "iishkoRouter", "version": "3.9.0"},
+                "serverInfo": {"name": "iishkoRouter", "version": VERSION},
                 "capabilities": {"tools": {}},
             },
         }
@@ -235,7 +206,9 @@ async def handle_mcp_rpc(engine: Any, body: dict[str, Any]) -> dict[str, Any]:
             res.sort(key=lambda x: (0 if x.get("ok") else 1, x.get("latency_ms", 99999)))
             out = {"checked": len(res), "alive": sum(1 for x in res if x.get("ok")), "results": res}
         elif tname == "discover_provider_models":
-            out = await _discover_models_for_provider(engine, str(args.get("provider_id") or ""))
+            pid = resolve_provider_id(str(args.get("provider_id") or ""), engine.providers)
+            out = await engine.discover_models(pid) if pid else {"ok": False, "error": f"Unknown provider: {args.get('provider_id')}"}
+            out.pop("all_models", None)
         elif tname == "manage_combo":
             act = str(args.get("action") or "save").lower()
             cname = str(args.get("name") or "").strip()
