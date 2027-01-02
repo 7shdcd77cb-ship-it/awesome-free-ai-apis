@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "iishkorouter"
+version = "4.1.0"
+description = "Hardened self-hosted $0 AI gateway v4.1: 5 streaming protocols (prompt caching & vision), verified keyless pool + BYOK key rotation, local encrypted key store, anti-CSRF/SSRF guard, pre-emptive rate-limit cooldown, 16-tool MCP & Studio UI by @AlStack"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+dependencies = [
+  "fastapi>=0.115.0",
+  "uvicorn>=0.32.0",
+  "httpx>=0.27.0",
+  "python-multipart>=0.0.9",
+]
+
+[project.scripts]
+iishkorouter = "iishkorouter.cli:main"
+
+[tool.setuptools]
+packages = ["iishkorouter"]
+
+[tool.setuptools.package-dir]
+iishkorouter = "."
+
+[tool.setuptools.package-data]
+iishkorouter = ["*.json", "*.html"]

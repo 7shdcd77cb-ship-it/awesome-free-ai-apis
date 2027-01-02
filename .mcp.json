@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "iishko-abuz": {
+      "command": "python3",
+      "args": ["mcp_server/iishko_mcp.py"],
+      "description": "4,450+ live-audited $0 AI, photo, parsing, sandbox & cloud APIs — task stack recommender, live URL validator & router config builder (@AlStack)"
+    }
+  }
+}

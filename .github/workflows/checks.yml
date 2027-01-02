@@ -1,0 +1,67 @@
+name: Validate & Daily Auto-Audit
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    # Daily automatic full anti-BS live truth audit + auto-prune + rebuild + commit
+    - cron: "0 4 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run catalog & markdown hygiene validator
+        run: python3 scripts/validate.py
+      - name: Verify build output is up to date
+        run: |
+          python3 scripts/build.py
+          python3 scripts/build_models_index.py
+          git diff --exit-code README.md README.ru.md llms.txt departments/ providers/ changelog/ data/models_index.json iishkorouter/presets.json
+      - name: Syntax-check Python scripts, iishkoRouter and examples
+        run: python3 -m py_compile scripts/*.py iishkorouter/*.py examples/python/*.py
+      - name: Run iishkoRouter automated protocol & engine tests
+        run: |
+          pip install -q -r iishkorouter/requirements.txt
+          python3 -m unittest iishkorouter/test_router.py -v
+
+  auto-truth-audit:
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install audit & banner dependencies
+        run: pip install httpx pillow
+      - name: Run full anti-BS live truth audit v2 with Abuz Score stamping & auto-prune
+        run: python3 scripts/truth_audit.py --all --workers 60 --timeout 10 --prune --stamp-scores --write-report
+      - name: Rebuild markdown, models index, iishkoRouter presets, banners & validate
+        run: |
+          python3 scripts/build.py
+          python3 scripts/build_models_index.py
+          python3 scripts/banner.py
+          python3 scripts/validate.py
+      - name: Auto-commit & push self-healed catalog, TOP-FOR-ABUZ.md & VERIFICATION.md
+        run: |
+          git config user.name "AlStack Truth Auditor"
+          git config user.email "actions@users.noreply.github.com"
+          if ! git diff --quiet; then
+            git add -A
+            git commit -m "chore(auto-audit): daily truth audit v2, Abuz Scores & Top 2.0 ($(date -u +%Y-%m-%d))"
+            git push origin HEAD:main
+          else
+            echo "Catalog 100% healthy — no changes to commit."
+          fi
