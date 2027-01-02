@@ -3,10 +3,10 @@ export type Lang = 'ru' | 'en';
 export const WORDS = {
   ru: {
     refusal: '429, лимит',
-    ask: 'Запрос к бесплатной модели',
+    ask: 'Запрос к бесплатной модели',
     alone: ['Бесплатный лимит кончился', 'Запрос остался без ответа'],
     map: ['Один адрес, много шлюзов', 'http://127.0.0.1:20128/v1'],
-    ride: ['Запрос едет по линии', ''],
+    ride: ['Запрос едет по линии', ''],
     refused: ['Шлюз отказал', 'Поезд едет дальше сам'],
     answered: ['Следующий ответил', 'Программа получила ответ'],
     tools: ['25 инструментов внутри', ''],
@@ -20,7 +20,7 @@ export const WORDS = {
       ['Подключение программ', 'Порядок шлюзов', 'Повтор запроса', 'Лимиты и кэш', 'Уведомления о сбоях', 'Состояние сервера'],
     ],
     numbers: ['бесплатных сервисов', 'не просят карту', 'без регистрации', 'для парсинга и поиска'],
-    end: ['Бесплатно, с открытым кодом, на твоём компьютере', 'github.com/7shdcd77cb-ship-it/awesome-free-ai-apis', 't.me/AIStack'],
+    end: ['Бесплатно, с открытым кодом, на твоём компьютере', 'github.com/7shdcd77cb-ship-it/', 'awesome-free-ai-apis', 't.me/AIStack'],
     locale: 'ru-RU',
   },
   en: {
@@ -42,7 +42,7 @@ export const WORDS = {
       ['Connect your apps', 'Gateway order', 'Replay a request', 'Limits and cache', 'Failure alerts', 'Server health'],
     ],
     numbers: ['free services', 'need no card', 'need no account', 'for scraping and search'],
-    end: ['Free, open source, on your own computer', 'github.com/7shdcd77cb-ship-it/awesome-free-ai-apis', 't.me/AIStack'],
+    end: ['Free, open source, on your own computer', 'github.com/7shdcd77cb-ship-it/', 'awesome-free-ai-apis', 't.me/AIStack'],
     locale: 'en-US',
   },
 } as const;

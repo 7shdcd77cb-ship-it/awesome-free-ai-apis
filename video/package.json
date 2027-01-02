@@ -3,10 +3,11 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "studio": "remotion studio src/index.tsx",
+    "studio": "npm run sound && remotion studio src/index.tsx",
     "check": "tsc --noEmit",
     "sound": "node sound.ts",
-    "render": "npm run sound && remotion render src/index.tsx film-ru ../docs/iishkorouter-demo.mp4 && remotion render src/index.tsx film-en ../docs/iishkorouter-demo-en.mp4"
+    "render": "npm run sound && remotion render src/index.tsx film-ru ../docs/iishkorouter-demo.mp4 && remotion render src/index.tsx film-en ../docs/iishkorouter-demo-en.mp4",
+    "render:tall": "npm run sound && remotion render src/index.tsx film-tall-ru out/film-tall-ru.mp4 && remotion render src/index.tsx film-tall-en out/film-tall-en.mp4"
   },
   "dependencies": {
     "@remotion/cli": "4.0.553",

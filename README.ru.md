@@ -61,8 +61,21 @@
 | **🌐 Флагманский сайт, Инструменты и Поиск** | **[7shdcd77cb-ship-it.github.io/awesome-free-ai-apis/#tools](https://7shdcd77cb-ship-it.github.io/awesome-free-ai-apis/#tools)** — живые браузерные инструменты (конфиги IDE, cURL-парсер, Транслятор 4x, Firewall, Калькулятор экономии) + поиск по 4,477 API и 1 688 моделям |
 | **📦 Для ИИ-агентов** | [`llms.txt`](llms.txt) &nbsp;·&nbsp; [`.mcp.json`](.mcp.json) &nbsp;·&nbsp; [`data/models_index.json`](data/models_index.json) &nbsp;·&nbsp; [`data/catalog.json`](data/catalog.json) &nbsp;·&nbsp; [`iishkorouter/presets.json`](iishkorouter/presets.json) |
 
+## 📸 Скриншоты
+
+<table>
+<tr><td width="50%" align="center"><img alt="Роутер: кто отвечает на каждой линии" src="assets/iishkorouter-dashboard.png" width="100%"><br/><sub>Роутер: кто отвечает на каждой линии</sub></td><td width="50%" align="center"><img alt="Та же страница в светлой теме" src="assets/screens/dashboard-light.png" width="100%"><br/><sub>Та же страница в светлой теме</sub></td></tr>
+<tr><td width="50%" align="center"><img alt="Все 25 инструментов" src="docs/v36_hub.png" width="100%"><br/><sub>Все 25 инструментов</sub></td><td width="50%" align="center"><img alt="Комбо: какие шлюзы стоят за именем" src="assets/screens/combos.png" width="100%"><br/><sub>Комбо: какие шлюзы стоят за именем</sub></td></tr>
+<tr><td width="50%" align="center"><img alt="Лимиты и экономия, данные тестовые" src="assets/screens/limits.png" width="100%"><br/><sub>Лимиты и экономия, данные тестовые</sub></td><td width="50%" align="center"><img alt="Каталог внутри роутера" src="assets/screens/catalog.png" width="100%"><br/><sub>Каталог внутри роутера</sub></td></tr>
+<tr><td width="50%" align="center"><img alt="Сайт каталога" src="assets/screens/site-dark.png" width="100%"><br/><sub>Сайт каталога</sub></td><td width="50%" align="center"><img alt="Сайт в светлой теме" src="assets/screens/site-light.png" width="100%"><br/><sub>Сайт в светлой теме</sub></td></tr>
+</table>
+
+<table>
+<tr><td width="25%" align="center"><img alt="Роутер" src="assets/screens/phone-overview.png" width="100%"><br/><sub>Роутер</sub></td><td width="25%" align="center"><img alt="Инструменты" src="assets/screens/phone-tools.png" width="100%"><br/><sub>Инструменты</sub></td><td width="25%" align="center"><img alt="Лимиты, данные тестовые" src="assets/screens/phone-limits.png" width="100%"><br/><sub>Лимиты, данные тестовые</sub></td><td width="25%" align="center"><img alt="Сайт" src="assets/screens/phone-site.png" width="100%"><br/><sub>Сайт</sub></td></tr>
+</table>
+
 <details>
-<summary><b>🖥️ Превью: дашборд iishkoRouter v4.1 (Автоконфиг 16 IDE · Forensic Чекер 7L)</b></summary>
+<summary><b>🖥️ Ещё: панель в движении, настройка 16 программ, проверка модели на подделку</b></summary>
 
 <img alt="Дашборд iishkoRouter: схема метро, где комбо это линии, а шлюзы это станции. Ответы шлюзов на записи тестовые" src="assets/iishkorouter-preview.gif" width="100%">
 <br/><br/>
