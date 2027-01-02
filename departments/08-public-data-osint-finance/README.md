@@ -3,7 +3,7 @@
 
 Permanent keyless & free-key APIs for DeFi, stocks, FX, weather, maps, threat intel, academic papers, government data & API directories.
 
-**640 live-verified entries** · **639 no credit card** · **442 keyless** · Last verified `2027-01-02`
+**642 live-verified entries** · **641 no credit card** · **444 keyless** · Last verified `2027-01-02`
 
 [🏠 Home](../../README.md) · [🇷🇺 Русская версия](../../README.ru.md) · [🔑 Flagships](../../providers/README.md) · [🪦 Graveyard](../../changelog/graveyard.md)
 
@@ -14,8 +14,8 @@ Permanent keyless & free-key APIs for DeFi, stocks, FX, weather, maps, threat in
 | Section | Live Entries | No Card | Keyless | What's Inside |
 |---|---:|---:|---:|---|
 | **[Crypto, DeFi, Blockchain RPC, Stocks & FX](finance-crypto-and-markets.md)** | **143** | 143 | 100 | Real-time market data, DeFi TVL, DEX pairs, free RPC nodes, stocks, SEC EDGAR, and ECB FX. |
-| **[Maps, Geocoding, Weather, NLP & Threat Intel](geo-maps-weather-and-osint.md)** | **179** | 178 | 119 | OpenStreetMap geocoding, routing, weather, air quality, translation, and malware/OSINT threat feeds. |
-| **[Science, Space, Biomedical, Gov & Packages](academic-science-and-gov.md)** | **221** | 221 | 151 | arXiv, PubMed, OpenAlex, NASA, Copernicus satellite, legal/gov portals, PyPI/npm/OSV metadata. |
+| **[Maps, Geocoding, Weather, NLP & Threat Intel](geo-maps-weather-and-osint.md)** | **180** | 179 | 120 | OpenStreetMap geocoding, routing, weather, air quality, translation, and malware/OSINT threat feeds. |
+| **[Science, Space, Biomedical, Gov & Packages](academic-science-and-gov.md)** | **222** | 222 | 152 | arXiv, PubMed, OpenAlex, NASA, Copernicus satellite, legal/gov portals, PyPI/npm/OSV metadata. |
 | **[Public API Directories, Culture & Benchmarks](directories-and-trackers.md)** | **97** | 97 | 72 | Curated public-API trackers, live LLM leaderboards, books, movies, anime, games, and museum APIs. |
 
 ## ⭐ Top Flagship Picks (19)

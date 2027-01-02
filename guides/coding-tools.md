@@ -52,7 +52,6 @@ export OPENAI_API_KEY="your-free-key"
 
 ## Zero-Config Free Coding Agents (No API Key Setup)
 
-- **[Google Gemini CLI](../providers/google-gemini-cli-code-assist.md)** — `npm i -g @google/gemini-cli`, 1,000 req/day free via Google login.
 - **[Windsurf](../providers/windsurf.md)** — unlimited free Tab autocomplete + free monthly Cascade credits.
 - **[GitHub Copilot Free](../providers/github-copilot-free.md)** — built directly into VS Code & JetBrains.
 - **[CodeRabbit](../providers/coderabbit-oss-free-tier.md)** — forever-free PR reviews on public open-source repos.

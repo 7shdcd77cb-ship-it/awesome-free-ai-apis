@@ -1,0 +1,187 @@
+{
+ "days": [
+  {
+   "date": "2027-01-02",
+   "added": [
+    {
+     "id": "unsplash-api",
+     "name": "Unsplash API",
+     "url": "https://unsplash.com/developers",
+     "text": "Бесплатный API для поиска и скачивания миллионов свободных фотографий"
+    },
+    {
+     "id": "forward-email",
+     "name": "Forward Email",
+     "url": "https://forwardemail.net/en",
+     "text": "100% open-source, приватная пересылка почты со своих доменов без хранения писем на диске"
+    },
+    {
+     "id": "acecloud-gpu-cloud-trial",
+     "name": "AceCloud GPU & Cloud Trial",
+     "url": "https://www.acecloud.ai/",
+     "text": "₹20 000 (~$200) бесплатных кредитов на облако и GPU на 30 дней, без привязки карты"
+    },
+    {
+     "id": "freedns-my",
+     "name": "FreeDNS.my",
+     "url": "https://freedns.my/",
+     "text": "Free second-level developer domains with custom DNS records"
+    },
+    {
+     "id": "timeapi-io",
+     "name": "TimeAPI.io",
+     "url": "https://timeapi.io/",
+     "text": "Keyless IANA timezone current time, coordinate-to-timezone lookup, DST transition & date arithmetic REST API"
+    },
+    {
+     "id": "t-bank-dev-portal-t-tech-ai-ecosystem",
+     "name": "T-Bank Dev Portal (T-Tech AI Ecosystem)",
+     "url": "https://developer.tbank.ru/",
+     "text": "Free developer sandbox & open-weight T-Pro/T-Lite Russian LLMs (Apache-2.0 / open self-host)"
+    }
+   ],
+   "removed": [
+    {
+     "id": "github-models",
+     "name": "GitHub Models",
+     "url": "https://github.com/",
+     "text": "Retired by GitHub: playground, model catalog, inference API and BYOK are closed for everyone. https://github.blog/changelog/2026-07-30-github-models-is-now-retired/"
+    },
+    {
+     "id": "google-gemini-cli-code-assist",
+     "name": "Google Gemini CLI & Code Assist",
+     "url": "https://geminicli.com/docs/resources/quota-and-pricing/",
+     "text": "Google stopped serving free, AI Pro and Ultra accounts. The CLI itself still works with an API key. https://developers.googleblog.com/en/an-important-update-transitioning-gemini-cli-to-antigravity-cli/"
+    },
+    {
+     "id": "inception-labs-mercury",
+     "name": "Inception Labs (Mercury)",
+     "url": "https://www.inceptionlabs.ai/",
+     "text": "The Mercury API and the Inception dashboard were switched off."
+    },
+    {
+     "id": "daytona",
+     "name": "Daytona",
+     "url": "https://www.daytona.io/",
+     "text": "Дубль: сервис остался в каталоге под другой записью"
+    },
+    {
+     "id": "headscale",
+     "name": "Headscale",
+     "url": "https://headscale.net/",
+     "text": "Дубль: сервис остался в каталоге под другой записью"
+    },
+    {
+     "id": "nvidia-inception-program-partner-cloud-credits",
+     "name": "NVIDIA Inception Program (Partner Cloud Credits)",
+     "url": "https://www.nvidia.com/en-us/startups/",
+     "text": "Дубль: сервис остался в каталоге под другой записью"
+    },
+    {
+     "id": "cronitor",
+     "name": "Cronitor",
+     "url": "https://cronitor.io/pricing",
+     "text": "Дубль: сервис остался в каталоге под другой записью"
+    },
+    {
+     "id": "hacker-news-algolia-search-api",
+     "name": "Hacker News Algolia Search API",
+     "url": "https://hn.algolia.com/api",
+     "text": "Дубль: сервис остался в каталоге под другой записью"
+    },
+    {
+     "id": "noaa-tides-currents-co-ops-api",
+     "name": "NOAA Tides & Currents CO-OPS API",
+     "url": "https://tidesandcurrents.noaa.gov/",
+     "text": "Дубль: сервис остался в каталоге под другой записью"
+    },
+    {
+     "id": "pubchem-pug-rest-chemical-database-api",
+     "name": "PubChem PUG REST Chemical Database API",
+     "url": "https://pubchem.ncbi.nlm.nih.gov/docs/pug-rest",
+     "text": "Дубль: сервис остался в каталоге под другой записью"
+    },
+    {
+     "id": "cheapllm",
+     "name": "CheapLLM",
+     "url": "https://cheapllm.shop/",
+     "text": "Free daily tier removed or dead upstream."
+    },
+    {
+     "id": "hanzo-ai",
+     "name": "Hanzo AI",
+     "url": "https://hanzo.ai/",
+     "text": "The API is pay-as-you-go; the free plan covers only the chat apps. https://hanzo.ai/pricing"
+    },
+    {
+     "id": "runcrate-free-inference",
+     "name": "Runcrate (free inference)",
+     "url": "https://www.runcrate.ai/inference/free",
+     "text": "Inference is paid from a prepaid balance only. https://www.runcrate.ai/pricing"
+    },
+    {
+     "id": "github-models-api",
+     "name": "GitHub Models API",
+     "url": "https://docs.github.com/en/github-models",
+     "text": "Retired by GitHub: playground, model catalog, inference API and BYOK are closed for everyone. https://github.blog/changelog/2026-07-30-github-models-is-now-retired/"
+    },
+    {
+     "id": "qwen-code-cli",
+     "name": "Qwen Code CLI",
+     "url": "https://github.com/QwenLM/qwen-code",
+     "text": "The free Qwen OAuth tier is closed; the open-source CLI needs your own API key. https://github.com/QwenLM/qwen-code/issues/3203"
+    },
+    {
+     "id": "hyperbolic-2",
+     "name": "Hyperbolic",
+     "url": "https://www.hyperbolic.ai/",
+     "text": "Дубль: сервис остался в каталоге под другой записью"
+    },
+    {
+     "id": "beyond-presence-2",
+     "name": "Beyond Presence",
+     "url": "https://beyondpresence.ai",
+     "text": "Дубль: сервис остался в каталоге под другой записью"
+    },
+    {
+     "id": "munito-ai-2",
+     "name": "Munito AI",
+     "url": "https://munito.ai",
+     "text": "Дубль: сервис остался в каталоге под другой записью"
+    },
+    {
+     "id": "chutes-ai",
+     "name": "Chutes AI",
+     "url": "https://chutes.ai",
+     "text": "Free unlimited inference tier gated behind paid/staked balance."
+    },
+    {
+     "id": "arliai",
+     "name": "ArliAI",
+     "url": "https://www.arliai.com",
+     "text": "Free inference tier shut down."
+    }
+   ],
+   "changed": [
+    {
+     "id": "groq",
+     "name": "Groq",
+     "url": "https://console.groq.com/",
+     "text": "Сверхбыстрый LPU-инференс навсегда без карты: GPT-OSS 120B / 20B, Qwen 3.8 27B, Whisper STT",
+     "fields": [
+      {
+       "field": "free_offer",
+       "from": "Ultra-fast LPU permanent free tier (no card): GPT-OSS 120B, Qwen, Llama 3.3 70B, Whisper STT",
+       "to": "Ultra-fast LPU permanent free tier (no card): GPT-OSS 120B / 20B, Qwen 3.8 27B, Whisper STT"
+      },
+      {
+       "field": "limits",
+       "from": "30 RPM, 6K–12K TPM, 1,000–14,400 RPD depending on model",
+       "to": "10 RPM, 100 req/day, 8K TPM, 200K tokens/day per chat model"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

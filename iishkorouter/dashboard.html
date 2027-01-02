@@ -544,7 +544,7 @@ table.tbl td.mono{font-family:var(--font);font-size:12.5px;font-weight:500;font-
       <button class="nav-item" data-view="catalog" onclick="switchView('catalog')">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
         <span data-i18n="nav_catalog">Каталог API</span>
-        <span class="nav-badge" id="navCatCount">4 491</span>
+        <span class="nav-badge" id="navCatCount">4 400+</span>
       </button>
       <button class="nav-item" data-view="uncensored" onclick="switchView('uncensored')">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 9.5-2"/></svg>
@@ -723,7 +723,7 @@ table.tbl td.mono{font-family:var(--font);font-size:12.5px;font-weight:500;font-
         <div class="toolbar">
           <div class="search-box">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-            <input class="input" id="catSearch" placeholder="Поиск по всем 4 491 API (LLM, парсинг, фото, прокси, голос, VPS)…" oninput="debouncedCatalog()">
+            <input class="input" id="catSearch" placeholder="Поиск по всем 4 400+ API (LLM, парсинг, фото, прокси, голос, VPS)…" oninput="debouncedCatalog()">
           </div>
           <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
             <select class="select" id="catSort" onchange="loadCatalog(1)">
@@ -742,7 +742,7 @@ table.tbl td.mono{font-family:var(--font);font-size:12.5px;font-weight:500;font-
         </div>
         <div class="dept-chips" id="catDepts"></div>
         <div class="sec-head" style="margin-top:4px">
-          <div class="sec-title"><span id="catSummary">Загрузка каталога 4 491 API…</span></div>
+          <div class="sec-title"><span id="catSummary">Загрузка каталога 4 400+ API…</span></div>
           <button class="btn btn-sm" onclick="resetCatalogFilters()" data-i18n="btn_reset">Сбросить</button>
         </div>
         <div class="tile-grid-3" id="catGrid"></div>
@@ -1206,7 +1206,7 @@ ERROR 2027-01-01 upstream 429 rate limit -> failover to kilo-ai-gateway (200 OK)
             <div class="kpi-card"><div class="kpi-k">Версия / Uptime</div><div class="kpi-v c-ok" id="pdVer">v4.1</div><div class="kpi-sub" id="pdUp">0s · HTTP pool 120</div></div>
             <div class="kpi-card"><div class="kpi-k">Память RSS</div><div class="kpi-v c-blue" id="pdMem">—</div><div class="kpi-sub" id="pdWal">SQLite WAL</div></div>
             <div class="kpi-card"><div class="kpi-k">Живых Keyless $0</div><div class="kpi-v c-ok" id="pdKeyless">—</div><div class="kpi-sub">без ключа, не в паузе</div></div>
-            <div class="kpi-card"><div class="kpi-k">Каталог API</div><div class="kpi-v" id="pdCat">4 491</div><div class="kpi-sub" id="pdStack">Docker · systemd</div></div>
+            <div class="kpi-card"><div class="kpi-k">Каталог API</div><div class="kpi-v" id="pdCat">4 400+</div><div class="kpi-sub" id="pdStack">Docker · systemd</div></div>
           </div>
           <div class="tile-grid-2">
             <div class="panel" style="margin:0">
@@ -2337,7 +2337,7 @@ const I18N = {
     lbl_model:'Модель или комбо', btn_send:'Отправить', lbl_response:'Ответ шлюза', btn_run_bench:'Запустить замер',
     btn_to_router:'+ В роутер', btn_site:'Сайт ↗',
     v_providers:['Провайдеры и эндпоинты','6 живых keyless-шлюзов без ключа + BYOK-пресеты под ваши бесплатные ключи'],
-    v_catalog:['Каталог 4 491 API','Вся живая база бесплатных LLM, парсинга, фото, прокси, голоса и VPS с сортировкой'],
+    v_catalog:['Каталог 4 400+ API','Вся живая база бесплатных LLM, парсинга, фото, прокси, голоса и VPS с сортировкой'],
     v_overview:['Эндпоинт и аналитика',`Локальный шлюз ${location.host}, динамика токенов, экономия и трассировка запросов`],
     v_pack:['Пак для работы','Сборка бесплатного стека под Claude Opus 5.6, GPT-6.3 Astra, Gemini 4 и DeepSeek V4.1'],
     v_uncensored:['Модели без цензуры','Прямой пул auto/uncensored: Venice 1.2, DeepSeek V4.1 Raw, GLM-5.4 Heretic, Hermes 4 405B'],
@@ -2377,7 +2377,7 @@ const I18N = {
     lab_play:'Playground', lab_bench:'Бенчмарк', lab_quotas:'Квоти і Кеш', lab_prompts:'Бібліотека промптів', lab_hooks:'Вебхуки і Metrics',
     btn_send:'Надіслати', btn_run_bench:'Запустити тест', btn_to_router:'+ У роутер', btn_site:'Сайт ↗',
     v_providers:['провайдери та ендпоінти','6 живих keyless-шлюзів + BYOK-пресети під ваші безкоштовні ключі'],
-    v_catalog:['каталог 4 491 api','Уся жива база безкоштовних LLM, парсингу, фото, проксі, голосу та VPS із сортуванням'],
+    v_catalog:['каталог 4 400+ api','Уся жива база безкоштовних LLM, парсингу, фото, проксі, голосу та VPS із сортуванням'],
     v_lab:['лабораторія та інструменти','Playground, Latency Arena, трекер квот і кешу, промпти, вебхуки та Prometheus']
   },
   zh: {
@@ -2419,7 +2419,7 @@ const I18N = {
     v_lab:['werkzeug-labor','Playground, Latency Arena, Quotas, Cache, Prompts, Webhooks & Prometheus']
   },
   fr: {
-    nav_overview:'Endpoint & Analytique', nav_providers:'Fournisseurs', nav_catalog:'Catalogue 4 491 API', nav_routing:'Combos & Swarm',
+    nav_overview:'Endpoint & Analytique', nav_providers:'Fournisseurs', nav_catalog:'Catalogue 4 400+ API', nav_routing:'Combos & Swarm',
     nav_pack:'Pack Démarrage', nav_uncensored:'Sans Censure', nav_tools_sec:'Outils', nav_lab:'Laboratoire',
     nav_settings:'CLI, Token Saver & ACL', sys_label:'Système', bot_free:'tout gratuit', btn_search:'Rechercher', btn_add:'+ Ajouter',
     sort_score:'Score ↓', sort_ready:'Actifs d’abord', sort_az:'Nom A → Z', sort_za:'Nom Z → A',
@@ -2427,7 +2427,7 @@ const I18N = {
     lab_play:'Playground', lab_bench:'Benchmark', lab_quotas:'Quotas & Cache', lab_prompts:'Prompts', lab_hooks:'Webhooks & Metrics',
     btn_send:'Envoyer', btn_run_bench:'Lancer le test', btn_to_router:'+ Routeur', btn_site:'Ouvrir ↗',
     v_providers:['fournisseurs & endpoints','6 passerelles keyless actives + présets BYOK pour vos clés API gratuites'],
-    v_catalog:['catalogue 4 491 api','Tous les services LLM, scraping, photo, audio et VPS avec tri avancé'],
+    v_catalog:['catalogue 4 400+ api','Tous les services LLM, scraping, photo, audio et VPS avec tri avancé'],
     v_lab:['laboratoire d’outils','Playground, Latency Arena, quotas, cache, prompts, webhooks et Prometheus']
   },
   ja: {
@@ -2490,7 +2490,7 @@ function applyLang(){
   const ps=document.getElementById('provSearch');
   if(ps) ps.placeholder = S.lang==='ru'?'Поиск провайдеров и моделей (Opus 5.6, Astra, DeepSeek, Venice)…':S.lang==='zh'?'搜索服务商与模型 (Opus 5.6, Astra, DeepSeek, Venice)…':'Search providers & models (Opus 5.6, Astra, DeepSeek, Venice)…';
   const cs=document.getElementById('catSearch');
-  if(cs) cs.placeholder = S.lang==='ru'?'Поиск по всем 4 491 API (LLM, парсинг, фото, прокси, голос, VPS)…':S.lang==='zh'?'搜索全部 4,491 个 API (LLM、爬虫、图像、代理、语音、VPS)…':'Search all 4,491 APIs (LLM, scraping, image, proxy, voice, VPS)…';
+  if(cs) cs.placeholder = S.lang==='ru'?'Поиск по всем 4 400+ API (LLM, парсинг, фото, прокси, голос, VPS)…':S.lang==='zh'?'搜索全部 4,491 个 API (LLM、爬虫、图像、代理、语音、VPS)…':'Search all 4,491 APIs (LLM, scraping, image, proxy, voice, VPS)…';
   const vm = t('v_'+S.view);
   if(Array.isArray(vm)){
     document.getElementById('topTitle').textContent = vm[0];
@@ -2639,7 +2639,7 @@ function renderCmd(){
     {t:'Арена моделей — параллельный баттл $0',k:'arena',fn:()=>{closeModal('cmdModal');openTool('arena')}},
     {t:'Guardrails & PII / Prompt-Injection Firewall',k:'firewall',fn:()=>{closeModal('cmdModal');openTool('guardrails')}},
     {t:'Live Request Inspector & 1-Click Replay',k:'inspector',fn:()=>{closeModal('cmdModal');openTool('inspector')}},
-    {t:'Каталог всех 4 491 API + сортировка',k:'catalog',fn:()=>{closeModal('cmdModal');switchView('catalog')}},
+    {t:'Каталог всех 4 400+ API + сортировка',k:'catalog',fn:()=>{closeModal('cmdModal');switchView('catalog')}},
     {t:'Открыть бесплатного бота @iishkoai',k:'telegram',fn:()=>{closeModal('cmdModal');window.open('https://t.me/iishkoai','_blank')}}
   ];
   const mp=S.providers.filter(p=>!q||(p.name||'').toLowerCase().includes(q)||(p.id||'').toLowerCase().includes(q)||(p.default_model||'').toLowerCase().includes(q)).slice(0,8);

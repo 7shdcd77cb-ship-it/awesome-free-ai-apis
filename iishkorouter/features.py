@@ -103,8 +103,6 @@ KEY_PREFIXES: tuple[tuple[str, str], ...] = (
     ("AIza", "google-ai-studio-gemini-api"),
     ("csk-", "cerebras-inference"),
     ("hf_", "huggingface"),
-    ("github_pat_", "github-models"),
-    ("ghp_", "github-models"),
     ("sk-ant-api", "anthropic"),
     ("sk-proj-", "openai"),
     ("fw_", "fireworks"),
@@ -239,10 +237,10 @@ UNCENSORED_HOSTED: list[dict[str, Any]] = [
     {
         "id": "chutes-ai",
         "name": "Chutes.ai — Decentralized Frontier Raw Weights",
-        "tier": "FREE TIER · БЕЗ КАРТЫ",
+        "tier": "ПЛАТНО · ПРЕДОПЛАТА",
         "keyless": False,
-        "abuz_score": 88,
-        "quota": "Децентрализованный GPU-кластер · DeepSeek V4.1 Pro, Kimi K3.1 Pro, Hermes 4, Dolphin",
+        "abuz_score": 40,
+        "quota": "Бесплатный тариф закрыт в декабре 2026 · Децентрализованный GPU-кластер · DeepSeek V4.1 Pro, Kimi K3.1 Pro, Hermes 4, Dolphin",
         "url": "https://chutes.ai",
         "api_base": "https://llm.chutes.ai/v1",
         "models": ["deepseek-ai/DeepSeek-V4.1-Pro", "NousResearch/Hermes-4-405B", "moonshotai/Kimi-K3.1-Pro"],
@@ -299,10 +297,10 @@ UNCENSORED_HOSTED: list[dict[str, Any]] = [
     {
         "id": "arliai",
         "name": "ArliAI — Uncensored Open-Weights API",
-        "tier": "FREE TIER",
+        "tier": "ПЛАТНО · ОТ $15/МЕС",
         "keyless": False,
-        "abuz_score": 80,
-        "quota": "Бесплатный тариф под нецензурированные Mistral Large & DeepSeek abliterated",
+        "abuz_score": 40,
+        "quota": "Бесплатный тариф закрыт 28.11.2026 · нецензурированные Mistral Large & DeepSeek abliterated",
         "url": "https://www.arliai.com",
         "api_base": "https://api.arliai.com/v1",
         "models": ["Mistral-Large-4-Abliterated", "DeepSeek-V4.1-Abliterated"],
@@ -395,7 +393,6 @@ WORK_PACK_TEMPLATES: dict[str, dict[str, Any]] = {
         "steps": [
             {"provider": "venice-ai", "name": "Venice.ai (Zero-Logging)", "url": "https://venice.ai", "quota": "Venice Uncensored 1.2, DeepSeek V4.1 Raw, GLM-5.4 Heretic без логирования", "role": "Главный приватный API"},
             {"provider": "derouter", "name": "deRouter TEE", "url": "https://api.derouter.app", "quota": "Gemma 4 31B Heretic в приватном TEE-анклаве", "role": "Модель без цензуры в TEE"},
-            {"provider": "chutes-ai", "name": "Chutes.ai", "url": "https://chutes.ai", "quota": "Децентрализованный DeepSeek V4.1 Pro & Hermes 4 без провайдерских фильтров", "role": "Открытые флагманские веса"},
             {"provider": "featherless-ai", "name": "Featherless.ai (3 000+ мод.)", "url": "https://featherless.ai", "quota": "Тысячи abliterated чекпоинтов HF по прямому OpenAI API", "role": "Любой abliterated чекпоинт"},
             {"provider": "pollinations", "name": "Pollinations.ai", "url": "https://pollinations.ai", "quota": "Бесплатный тир по ключу", "role": "Резервный raw-маршрут"},
             {"provider": "mancer", "name": "Mancer Tech", "url": "https://mancer.tech", "quota": "4 000 000 стартовых кредитов без карты", "role": "Длинный креатив"},
@@ -1014,8 +1011,6 @@ def scan_local_environment(providers_map: dict[str, dict[str, Any]], env: dict[s
         opts = (pval.get("options") if isinstance(pval, dict) else None) or {}
         _add(resolve_provider_id(pname, providers_map), str(opts.get("apiKey") or ""), "cli:opencode.json", str(opts.get("baseURL") or ""))
 
-    if "github-models" in providers_map and shutil.which("gh") and not any(f["provider_id"] == "github-models" for f in found):
-        found.append({"provider_id": "github-models", "source": "cli:gh", "skip": "токен gh CLI открывает и твои репозитории, поэтому сам я его не беру. Создай отдельный с одним правом models:read и вставь его"})
     return found
 
 

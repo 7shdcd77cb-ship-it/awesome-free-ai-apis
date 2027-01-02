@@ -3,7 +3,7 @@
 
 Autonomous cloud-computer AI coworkers ($50–$100 free credits), terminal coding agents, AI IDEs, app builders & PR review bots.
 
-**266 live-verified entries** · **254 no credit card** · **60 keyless** · Last verified `2027-01-02`
+**262 live-verified entries** · **251 no credit card** · **60 keyless** · Last verified `2027-01-02`
 
 [🏠 Home](../../README.md) · [🇷🇺 Русская версия](../../README.ru.md) · [🔑 Flagships](../../providers/README.md) · [🪦 Graveyard](../../changelog/graveyard.md)
 
@@ -13,17 +13,16 @@ Autonomous cloud-computer AI coworkers ($50–$100 free credits), terminal codin
 
 | Section | Live Entries | No Card | Keyless | What's Inside |
 |---|---:|---:|---:|---|
-| **[Terminal & CLI Coding Agents](cli-and-terminal.md)** | **62** | 57 | 19 | Autonomous coding agents running straight in your terminal with free daily/monthly quotas. |
+| **[Terminal & CLI Coding Agents](cli-and-terminal.md)** | **60** | 56 | 19 | Autonomous coding agents running straight in your terminal with free daily/monthly quotas. |
 | **[AI IDEs, Editors & Autocomplete Extensions](ides-and-editors.md)** | **31** | 30 | 10 | AI-native editors and VS Code / JetBrains extensions with permanent free tiers. |
-| **[AI Coworkers, App Builders & PR Review](app-builders-and-review.md)** | **173** | 167 | 31 | Autonomous AI coworkers with cloud computers (Viktor, Lindy, Manus, Dust, Tasklet), full-stack app generators & PR review bots. |
+| **[AI Coworkers, App Builders & PR Review](app-builders-and-review.md)** | **171** | 165 | 31 | Autonomous AI coworkers with cloud computers (Viktor, Lindy, Manus, Dust, Tasklet), full-stack app generators & PR review bots. |
 
-## ⭐ Top Flagship Picks (35)
+## ⭐ Top Flagship Picks (34)
 
 | Provider | Sign-up | What's Free | Limits |
 |---|---|---|---|
 | **[CodeRabbit (OSS & Free Tier)](../../providers/coderabbit-oss-free-tier.md)** | 🔑 OAuth | Forever-free AI code reviews for open-source repos + free CLI/IDE reviews + 14-day Pro trial (no card) | Unlimited public OSS PR reviews; Pro value ~$24–$50/mo per seat |
 | **[Dexto AI](../../providers/dexto-ai.md)** | ✉️ Email | YC-backed 2026 AI agent operating system (Desktop App, CLI & Telegram) with a $0/month Free plan featuring weekly-refilling Grok acces… | Free $0/mo (no card): weekly-refilling Grok usage, 5 computers at a time, 3 automate… |
-| **[Google Gemini CLI & Code Assist](../../providers/google-gemini-cli-code-assist.md)** | 🔑 OAuth | Permanent free terminal coding agent (no card): 60 req/min and 1,000 req/day via personal Google login | 60 RPM / 1,000 RPD with 1M token context window |
 | **[Orca](../../providers/orca-agent-ide.md)** | 🔓 No account | YC-backed MIT open-source Agent IDE and autonomous bot fleet (228k+ downloads) for running Claude Code, Codex, and other coding agents… | 100% free MIT desktop app (macOS/Windows/Linux) + iOS/Android mobile companion, unli… |
 | **[Vercel Labs Agent Browser](../../providers/vercel-agent-browser.md)** | 🔓 No account | Apache-2.0 open-source Rust CLI browser automation layer by Vercel Labs (44k+ GitHub stars) giving AI coding agents semantic accessibi… | 100% free and unlimited locally under Apache-2.0 (npm install -g agent-browser), Rus… |
 | **[OriginCoder](../../providers/origincoder.md)** | ✉️ Email | Multi-protocol AI coding gateway built for Claude Code, Codex & Antigravity (OpenAI, native Anthropic `/v1/messages`, Gemini) offering… | $0/token on `deepseek-v4.1-flash`; dynamic fair-use rate limits published on live pr… |
@@ -41,5 +40,6 @@ Autonomous cloud-computer AI coworkers ($50–$100 free credits), terminal codin
 | **[Grok for Builders](../../providers/grok-for-builders.md)** | 📝 Apply | Free Grok developer & OSS builder perks for qualifying open-source and indie builders | Application-based builder tier |
 | **[Hatchet](../../providers/hatchet.md)** | 🔑 OAuth | Open-source durable execution & background-task orchestration engine for parallel AI agent workflows (Python, TypeScript, Go) | 1,000,000 task runs and 1,000,000 events/month free on Hatchet Cloud (plus unlimited… |
 | **[LibreChat](../../providers/librechat.md)** | 🔓 No account | MIT-licensed open-source multi-model AI workspace with native autonomous Agents, delegated Subagents, reusable skills, MCP tools, and… | Unlimited self-hosted users, agents, subagents, artifacts, and model endpoints (Open… |
+| **[Macroscope](../../providers/macroscope.md)** | 🔑 OAuth | High-precision GitHub AI PR code reviewer and bug detector supporting custom review agents, open-weight models, and auto-approvals | $100 in non-expiring free usage credits per new workspace (~200 small PR reviews at… |
 
 📦 Machine-readable export for this department: [`data/by_department/03-coding-agents-ide.json`](../../data/by_department/03-coding-agents-ide.json)

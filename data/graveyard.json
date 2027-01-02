@@ -1,6 +1,6 @@
 {
   "updated_at": "2027-01-02",
-  "total": 75,
+  "total": 37,
   "entries": [
     {
       "name": "Hetzner Inference API",
@@ -24,7 +24,7 @@
       "name": "Atlassian Rovo Dev CLI (20M tok/day)",
       "ended": "2026-04",
       "reason": "Free 20M tokens/day beta ended; standalone CLI reaching EOL.",
-      "replacement": "Google Gemini CLI (1,000 req/day) or Kilo AI Gateway"
+      "replacement": "Kilo AI Gateway"
     },
     {
       "name": "Ollama Cloud Free Tier",
@@ -36,7 +36,10 @@
       "name": "Chutes Free Tier",
       "ended": "2026-12",
       "reason": "Free unlimited inference tier gated behind paid/staked balance.",
-      "replacement": "WowRouter `:free`, UnoRouter `:free`, or AetherAPI"
+      "replacement": "WowRouter `:free`, UnoRouter `:free`, or AetherAPI",
+      "ids": [
+        "chutes-ai"
+      ]
     },
     {
       "name": "Eden AI Free Credits",
@@ -48,7 +51,10 @@
       "name": "Arli AI",
       "ended": "2026-11-28",
       "reason": "Free inference tier shut down.",
-      "replacement": "Groq or NVIDIA NIM"
+      "replacement": "Groq or NVIDIA NIM",
+      "ids": [
+        "arliai"
+      ]
     },
     {
       "name": "Inferaft",
@@ -84,7 +90,10 @@
       "name": "CheapLLM",
       "ended": "2026-12",
       "reason": "Free daily tier removed or dead upstream.",
-      "replacement": "Free AI Pool (100M DeepSeek/mo)"
+      "replacement": "Free AI Pool (100M DeepSeek/mo)",
+      "ids": [
+        "cheapllm"
+      ]
     },
     {
       "name": "EvoLink ($0.15 crumb)",
@@ -129,24 +138,6 @@
       "replacement": "Activepieces (1K credits/mo), n8n, Windmill, or Hatchet (1M runs/mo)"
     },
     {
-      "name": "Supermaven / Tabnine Free / Amazon Q Developer",
-      "ended": "2026-05",
-      "reason": "Acquired, sunset, or moved to paid-only plans.",
-      "replacement": "Windsurf Free, Refact.ai Free, GitHub Copilot Free, or Gemini CLI"
-    },
-    {
-      "name": "Roo Code (RooCodeInc) / Chatterbox / TensorZero",
-      "ended": "2026-08",
-      "reason": "Repositories archived or shut down in 2026.",
-      "replacement": "Cline, OpenCode, Kokoro-FastAPI, LiteLLM / OmniRoute / Bifrost"
-    },
-    {
-      "name": "Koyeb Free Tier / Shuttle.dev / ClawCloud Run",
-      "ended": "2026-05",
-      "reason": "Free tiers discontinued or platforms shut down in 2026 (Koyeb post-acquisition, Shuttle Jan 2026, ClawCloud May 2026).",
-      "replacement": "Oracle Cloud Always Free, Railway ($5/mo), Render, Fly.io, or Hoody"
-    },
-    {
       "name": "Public Piston API (emkc.org) / Cua Linux Cloud / Scrapybara",
       "ended": "2026-10",
       "reason": "Public Piston went whitelist-only; Cua Linux Cloud ended; Scrapybara pivoted away from remote desktops.",
@@ -159,22 +150,10 @@
       "replacement": "Deepgram ($200), Gladia (€50 / 10h/mo), Noiz AI, LiveAvatar by HeyGen, or Photoroom/Clipdrop"
     },
     {
-      "name": "SendGrid Free Plan / Chroma Cloud / HCP Vault Secrets / Highlight.io",
-      "ended": "2026-12",
-      "reason": "Free tiers retired, acquired, or wound down during 2026.",
-      "replacement": "Resend (3K/mo), Brevo (300/day), Mailtrap (4K/mo), Qdrant Cloud, Infisical, or LaunchDarkly/Axiom"
-    },
-    {
-      "name": "Arctic Shift Reddit Archive / PatentsView / AISStream",
-      "ended": "2026-12",
-      "reason": "PatentsView shut down Mar 2026; AISStream closed Dec 31, 2026; Arctic Shift observed HTTP 301 loop.",
-      "replacement": "USPTO Open Data Portal (5M/wk), Open Waters AIS, Monid (200/day Reddit), or Treg Social API"
-    },
-    {
       "name": "Supermaven / Tabnine Free / Amazon Q Developer / Continue",
       "ended": "2026-05",
       "reason": "Acquired, sunset, or moved to paid-only plans (Continue acquired by Cursor).",
-      "replacement": "Windsurf Free, Refact.ai Free, GitHub Copilot Free, or Gemini CLI"
+      "replacement": "Windsurf Free, Refact.ai Free or GitHub Copilot Free"
     },
     {
       "name": "Roo Code (RooCodeInc) / Chatterbox / TensorZero / TabbyML / AutoGen",
@@ -219,238 +198,59 @@
       "replacement": "LockLLM (unlimited safe checks), Portweights Gyde Guard (10K/day), AI TrustGuard (100K/mo), or Health Canada CNF"
     },
     {
-      "name": "AceCloud GPU & Cloud Trial",
-      "ended": "2027-01-01",
-      "reason": "Auto-pruned by truth_audit v2 (06-cloud-credits-and-grants): ERR:ConnectError",
-      "replacement": "See TOP-FOR-ABUZ.md & live departments/"
+      "name": "GitHub Models",
+      "ended": "2026-07-30",
+      "reason": "Retired by GitHub: playground, model catalog, inference API and BYOK are closed for everyone. https://github.blog/changelog/2026-07-30-github-models-is-now-retired/",
+      "replacement": "OpenRouter `:free`, Google AI Studio or Groq",
+      "ids": [
+        "github-models",
+        "github-models-api"
+      ]
     },
     {
-      "name": "Forward Email",
-      "ended": "2027-01-01",
-      "reason": "Auto-pruned by truth_audit v2 (07-backend-data-infra): TIMEOUT",
-      "replacement": "See TOP-FOR-ABUZ.md & live departments/"
+      "name": "Gemini CLI & Code Assist: free Google login",
+      "ended": "2026-06-18",
+      "reason": "Google stopped serving free, AI Pro and Ultra accounts. The CLI itself still works with an API key. https://developers.googleblog.com/en/an-important-update-transitioning-gemini-cli-to-antigravity-cli/",
+      "replacement": "Google Antigravity (weekly quota), or Gemini CLI with a free Google AI Studio key",
+      "ids": [
+        "google-gemini-cli-code-assist"
+      ]
     },
     {
-      "name": "FreeDNS.my",
-      "ended": "2027-01-01",
-      "reason": "Auto-pruned by truth_audit v2 (07-backend-data-infra): HTTP_523",
-      "replacement": "See TOP-FOR-ABUZ.md & live departments/"
+      "name": "Qwen Code: free OAuth tier (2,000 req/day)",
+      "ended": "2026-04",
+      "reason": "The free Qwen OAuth tier is closed; the open-source CLI needs your own API key. https://github.com/QwenLM/qwen-code/issues/3203",
+      "replacement": "OpenCode or Cline with a free OpenRouter key",
+      "ids": [
+        "qwen-code-cli"
+      ]
     },
     {
-      "name": "TimeAPI.io",
-      "ended": "2027-01-01",
-      "reason": "Auto-pruned by truth_audit v2 (08-public-data-osint-finance): HTTP_502",
-      "replacement": "See TOP-FOR-ABUZ.md & live departments/"
+      "name": "Inception Labs (Mercury API)",
+      "ended": "2026-12-28",
+      "reason": "The Mercury API and the Inception dashboard were switched off.",
+      "replacement": "Groq (GPT-OSS) or Cerebras",
+      "ids": [
+        "inception-labs-mercury"
+      ]
     },
     {
-      "name": "T-Bank Dev Portal (T-Tech AI Ecosystem)",
-      "ended": "2027-01-01",
-      "reason": "Auto-pruned by truth_audit v2 (05-compute-vps-sandboxes): TIMEOUT",
-      "replacement": "See TOP-FOR-ABUZ.md & live departments/"
+      "name": "Hanzo AI: free API tier",
+      "ended": "2026-12-22",
+      "reason": "The API is pay-as-you-go; the free plan covers only the chat apps. https://hanzo.ai/pricing",
+      "replacement": "OpenRouter `:free` or Groq",
+      "ids": [
+        "hanzo-ai"
+      ]
     },
     {
-      "name": "Unsplash API",
-      "ended": "2027-01-01",
-      "reason": "Auto-pruned by truth_audit v2 (04-multimodal-media): HTTP_403_BLOCKED",
-      "replacement": "See TOP-FOR-ABUZ.md & live departments/"
-    },
-    {
-      "name": "AssayLayer AI Detector & Provenance API",
-      "ended": "2027-01-02",
-      "reason": "Auto-pruned by truth_audit v2 (01-llm-inference): ERR:ConnectError",
-      "replacement": "See TOP-FOR-ABUZ.md & live departments/"
-    },
-    {
-      "name": "Atelier AI",
-      "ended": "2027-01-02",
-      "reason": "Auto-pruned by truth_audit v2 (04-multimodal-media): HTTP_403_BLOCKED",
-      "replacement": "See TOP-FOR-ABUZ.md & live departments/"
-    },
-    {
-      "name": "Cleveland Museum of Art Open Access API",
-      "ended": "2027-01-02",
-      "reason": "Auto-pruned by truth_audit v2 (08-public-data-osint-finance): TIMEOUT",
-      "replacement": "See TOP-FOR-ABUZ.md & live departments/"
-    },
-    {
-      "name": "Extracta.ai Document Extraction API",
-      "ended": "2027-01-02",
-      "reason": "Auto-pruned by truth_audit v2 (02-parsing-scraping-search): HTTP_403_BLOCKED",
-      "replacement": "See TOP-FOR-ABUZ.md & live departments/"
-    },
-    {
-      "name": "Friendly Captcha",
-      "ended": "2027-01-02",
-      "reason": "Auto-pruned by truth_audit v2 (07-backend-data-infra): ERR:RemoteProtocolError",
-      "replacement": "See TOP-FOR-ABUZ.md & live departments/"
-    },
-    {
-      "name": "Hubris Free Models Gateway",
-      "ended": "2027-01-02",
-      "reason": "Auto-pruned by truth_audit v2 (01-llm-inference): TIMEOUT",
-      "replacement": "See TOP-FOR-ABUZ.md & live departments/"
-    },
-    {
-      "name": "ip-api.com",
-      "ended": "2027-01-02",
-      "reason": "Auto-pruned by truth_audit v2 (02-parsing-scraping-search): TIMEOUT",
-      "replacement": "See TOP-FOR-ABUZ.md & live departments/"
-    },
-    {
-      "name": "Jdenticon",
-      "ended": "2027-01-02",
-      "reason": "Auto-pruned by truth_audit v2 (04-multimodal-media): HTTP_403_BLOCKED",
-      "replacement": "See TOP-FOR-ABUZ.md & live departments/"
-    },
-    {
-      "name": "nafnaf.ai",
-      "ended": "2027-01-02",
-      "reason": "Auto-pruned by truth_audit v2 (05-compute-vps-sandboxes): ERR:ConnectError",
-      "replacement": "See TOP-FOR-ABUZ.md & live departments/"
-    },
-    {
-      "name": "NSF ACCESS (ACCESS-CI)",
-      "ended": "2027-01-02",
-      "reason": "Auto-pruned by truth_audit v2 (05-compute-vps-sandboxes): HTTP_403_BLOCKED",
-      "replacement": "See TOP-FOR-ABUZ.md & live departments/"
-    },
-    {
-      "name": "Open Tree of Life API v3",
-      "ended": "2027-01-02",
-      "reason": "Auto-pruned by truth_audit v2 (08-public-data-osint-finance): TIMEOUT",
-      "replacement": "See TOP-FOR-ABUZ.md & live departments/"
-    },
-    {
-      "name": "OpenMoji Open-Source Emoji Catalog API",
-      "ended": "2027-01-02",
-      "reason": "Auto-pruned by truth_audit v2 (02-parsing-scraping-search): HTTP_403_BLOCKED",
-      "replacement": "See TOP-FOR-ABUZ.md & live departments/"
-    },
-    {
-      "name": "OQMD (Open Quantum Materials Database) REST API",
-      "ended": "2027-01-02",
-      "reason": "Auto-pruned by truth_audit v2 (08-public-data-osint-finance): TIMEOUT",
-      "replacement": "See TOP-FOR-ABUZ.md & live departments/"
-    },
-    {
-      "name": "Prototype Fund Germany",
-      "ended": "2027-01-02",
-      "reason": "Auto-pruned by truth_audit v2 (06-cloud-credits-and-grants): HTTP_403_BLOCKED",
-      "replacement": "See TOP-FOR-ABUZ.md & live departments/"
-    },
-    {
-      "name": "SearchIQ",
-      "ended": "2027-01-02",
-      "reason": "Auto-pruned by truth_audit v2 (07-backend-data-infra): HTTP_403_BLOCKED",
-      "replacement": "See TOP-FOR-ABUZ.md & live departments/"
-    },
-    {
-      "name": "Speechma",
-      "ended": "2027-01-02",
-      "reason": "Auto-pruned by truth_audit v2 (04-multimodal-media): HTTP_429_BLOCKED",
-      "replacement": "See TOP-FOR-ABUZ.md & live departments/"
-    },
-    {
-      "name": "Airtop",
-      "ended": "2027-01-02",
-      "reason": "Auto-pruned by truth_audit v2 (02-parsing-scraping-search): HTTP_404",
-      "replacement": "See TOP-FOR-ABUZ.md & live departments/"
-    },
-    {
-      "name": "Catbox.moe File Host API",
-      "ended": "2027-01-02",
-      "reason": "Auto-pruned by truth_audit v2 (05-compute-vps-sandboxes): TIMEOUT",
-      "replacement": "See TOP-FOR-ABUZ.md & live departments/"
-    },
-    {
-      "name": "ChadGPT / Chad API",
-      "ended": "2027-01-02",
-      "reason": "Auto-pruned by truth_audit v2 (01-llm-inference): TIMEOUT",
-      "replacement": "See TOP-FOR-ABUZ.md & live departments/"
-    },
-    {
-      "name": "GenAPI",
-      "ended": "2027-01-02",
-      "reason": "Auto-pruned by truth_audit v2 (04-multimodal-media): TIMEOUT",
-      "replacement": "See TOP-FOR-ABUZ.md & live departments/"
-    },
-    {
-      "name": "GoGPT",
-      "ended": "2027-01-02",
-      "reason": "Auto-pruned by truth_audit v2 (01-llm-inference): TIMEOUT",
-      "replacement": "See TOP-FOR-ABUZ.md & live departments/"
-    },
-    {
-      "name": "Immers.Cloud",
-      "ended": "2027-01-02",
-      "reason": "Auto-pruned by truth_audit v2 (05-compute-vps-sandboxes): TIMEOUT",
-      "replacement": "See TOP-FOR-ABUZ.md & live departments/"
-    },
-    {
-      "name": "Kakao Developers (Kanana / Vision / Local)",
-      "ended": "2027-01-02",
-      "reason": "Auto-pruned by truth_audit v2 (01-llm-inference): TIMEOUT",
-      "replacement": "See TOP-FOR-ABUZ.md & live departments/"
-    },
-    {
-      "name": "paste.rs",
-      "ended": "2027-01-02",
-      "reason": "Auto-pruned by truth_audit v2 (05-compute-vps-sandboxes): TIMEOUT",
-      "replacement": "See TOP-FOR-ABUZ.md & live departments/"
-    },
-    {
-      "name": "PGS AI (Phoenix Grove)",
-      "ended": "2027-01-02",
-      "reason": "Auto-pruned by truth_audit v2 (01-llm-inference): HTTP_451",
-      "replacement": "See TOP-FOR-ABUZ.md & live departments/"
-    },
-    {
-      "name": "Polza AI",
-      "ended": "2027-01-02",
-      "reason": "Auto-pruned by truth_audit v2 (01-llm-inference): TIMEOUT",
-      "replacement": "See TOP-FOR-ABUZ.md & live departments/"
-    },
-    {
-      "name": "Selectel AI / Token Factory",
-      "ended": "2027-01-02",
-      "reason": "Auto-pruned by truth_audit v2 (01-llm-inference): TIMEOUT",
-      "replacement": "See TOP-FOR-ABUZ.md & live departments/"
-    },
-    {
-      "name": "Språkbanken Text (Sparv v3 API)",
-      "ended": "2027-01-02",
-      "reason": "Auto-pruned by truth_audit v2 (01-llm-inference): ERR:ConnectError",
-      "replacement": "See TOP-FOR-ABUZ.md & live departments/"
-    },
-    {
-      "name": "Stockmark (Stockmark-2 100B)",
-      "ended": "2027-01-02",
-      "reason": "Auto-pruned by truth_audit v2 (01-llm-inference): TIMEOUT",
-      "replacement": "See TOP-FOR-ABUZ.md & live departments/"
-    },
-    {
-      "name": "VK Cloud AI Space & Cloud Voice",
-      "ended": "2027-01-02",
-      "reason": "Auto-pruned by truth_audit v2 (04-multimodal-media): TIMEOUT",
-      "replacement": "See TOP-FOR-ABUZ.md & live departments/"
-    },
-    {
-      "name": "India API (api.dharun.dev)",
-      "ended": "2027-01-02",
-      "reason": "Auto-pruned by truth_audit v2 (07-backend-data-infra): HTTP_502",
-      "replacement": "See TOP-FOR-ABUZ.md & live departments/"
-    },
-    {
-      "name": "Vectorpea",
-      "ended": "2027-01-02",
-      "reason": "Auto-pruned by truth_audit v2 (04-multimodal-media): HTTP_521",
-      "replacement": "See TOP-FOR-ABUZ.md & live departments/"
-    },
-    {
-      "name": "Litterbox (1 GB Temporary File Upload API)",
-      "ended": "2027-01-02",
-      "reason": "Auto-pruned by truth_audit v2 (07-backend-data-infra): TIMEOUT",
-      "replacement": "See TOP-FOR-ABUZ.md & live departments/"
+      "name": "Runcrate: free inference",
+      "ended": "2026-12",
+      "reason": "Inference is paid from a prepaid balance only. https://www.runcrate.ai/pricing",
+      "replacement": "OpenRouter `:free` or Groq",
+      "ids": [
+        "runcrate-free-inference"
+      ]
     }
   ]
 }

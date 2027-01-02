@@ -29,7 +29,7 @@ jobs:
         run: |
           python3 scripts/build.py
           python3 scripts/build_models_index.py
-          git diff --exit-code README.md README.ru.md llms.txt departments/ providers/ changelog/ data/models_index.json iishkorouter/presets.json
+          git diff --exit-code README.md README.ru.md llms.txt departments/ providers/ changelog/ data/models_index.json iishkorouter/presets.json docs/catalog.min.json
       - name: Syntax-check Python scripts, iishkoRouter and examples
         run: python3 -m py_compile scripts/*.py iishkorouter/*.py examples/python/*.py
       - name: Run iishkoRouter automated protocol & engine tests
@@ -56,7 +56,11 @@ jobs:
           python3 scripts/build.py
           python3 scripts/build_models_index.py
           python3 scripts/banner.py
+          python3 scripts/whats_new.py
           python3 scripts/validate.py
+      - name: Refresh the 24h live status too, because GitHub often skips the hourly job
+        continue-on-error: true
+        run: python3 scripts/live_status.py --timeout 18
       - name: Auto-commit & push self-healed catalog, TOP-FOR-ABUZ.md & VERIFICATION.md
         run: |
           git config user.name "AlStack Truth Auditor"

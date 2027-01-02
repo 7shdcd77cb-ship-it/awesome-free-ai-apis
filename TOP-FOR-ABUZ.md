@@ -1,8 +1,8 @@
 # 🏆 Top for Abuz 2.0 — Live Scored Leaderboard (0–100)
 
-Auto-ranked by [`scripts/truth_audit.py`](scripts/truth_audit.py) on **`2027-01-02 11:06 UTC`** — **ZERO 403/WAF-blocked entries, ZERO dead links, ZERO fake keyless claims.**
+Auto-ranked by [`scripts/truth_audit.py`](scripts/truth_audit.py) on **`2027-01-02 11:06 UTC`**. Left out: 115 services that answered the robot with 403 or not at all.
 
-> **Live Grades across 4,458 audited services:** **36 Tier-S (88–100)** · **883 Tier-A (75–87)** · **276 proven 200-OK Keyless direct APIs**.
+> **Live Grades across 4,477 audited services:** **35 Tier-S (88–100)** · **874 Tier-A (75–87)** · **274 keyless APIs whose base URL answers `200`** (an answer, not proof that every method works).
 >
 > Want all of these behind one local endpoint? Launch **`iishkoRouter`** (`python3 iishkorouter/server.py`) or use our Telegram helper bot **[@Iishkorouterbot](https://t.me/Iishkorouterbot)**.
 
@@ -38,7 +38,7 @@ Auto-ranked by [`scripts/truth_audit.py`](scripts/truth_audit.py) on **`2027-01-
 | **89 (S)** | **[Opus Proxy (AbhiBots)](https://opus.abhibots.com/)** | Renewable free tier with 5-hour rolling limits (tested at ~300K tokens/day) across 24 Claude 5.6/5.5 and GPT models, no  · _5-hour rolling free quota (~300K tokens/day); 1M context window; native Ope_ | No card · Claude Code | 24 live models · 1998ms |
 | **89 (S)** | **[FLOPMesh](https://flopmesh.com/broker)** | Anonymous zero-signup OpenAI-compatible inference across calibrated GPUs on the decentralized FLOP testnet · _Mint up to 3 free keys/24h per IP via POST /v1/free/keys; 30 RPM and 4 conc_ | Keyless $0 | 4 live models · 775ms |
 
-## 🔓 Top Proven 200-OK Keyless Direct APIs (Zero Signup, Zero 403)
+## 🔓 Top Keyless APIs: Answer `200` Without a Key
 
 | Score | Provider | Free Offer & Limits | Access | API / Speed |
 |:---:|---|---|---|---|
@@ -154,7 +154,7 @@ Auto-ranked by [`scripts/truth_audit.py`](scripts/truth_audit.py) on **`2027-01-
 | **80 (A)** | **[LiveCodes](https://livecodes.io/)** | MIT open-source client-side code playground running 90+ languages & frameworks (React, Vue, Svelte, TypeScript, Python,  · _Unlimited private projects, zero server execution limits, embeddable JS/TS _ | Keyless $0 | 415ms |
 | **80 (A)** | **[Label Studio](https://labelstud.io/)** | Apache-2.0 open-source data labeling, agent trace review, RLHF, and LLM evaluation platform with full REST API & Python  · _Unlimited local/self-hosted projects, users, and API calls under Apache-2.0_ | Keyless $0 | 431ms |
 | **80 (A)** | **[DevPod](https://devpod.sh/)** | 100% free & open-source client-only Codespaces alternative spinning up reproducible devcontainer.json workspaces on loca · _Unlimited workspaces, client-only binary (no central server required), supp_ | Keyless $0 | 432ms |
-| **79 (A)** | **[Tilion](https://tilion.com/)** | Free $0/month, NO card needed: $5 free sign-up credit (credit NEVER expires), 3 concurrent browsers, UNLIMITED actions & · _one_time_credits_no_expiry_ | No card | 493ms |
+| **79 (A)** | **[Tilion](https://tilion.com/)** | Free $0/month, NO card needed: $5 free sign-up credit (credit NEVER expires), 3 concurrent browsers, UNLIMITED actions & · _One-time credits, no expiry_ | No card | 493ms |
 | **78 (A)** | **[Docker Sandboxes](https://docs.docker.com/sandboxes/)** | Official Docker sbx hypervisor-isolated microVM sandboxes with dedicated Docker daemons for coding agents: unlimited fre · _Unlimited free local microVMs via sbx CLI; cloud sbx flex starts with $50 c_ | No card | 822ms |
 | **78 (A)** | **[GitHub Actions](https://github.com/features/actions)** | Managed CI/CD VM compute on fresh Linux, Windows, and macOS runners with cron triggers and OIDC: unlimited free minutes  · _Unlimited standard Linux/Windows/macOS minutes on public repos; $12/mo incl_ | No card | 844ms |
 

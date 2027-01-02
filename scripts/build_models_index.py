@@ -425,7 +425,6 @@ def main() -> None:
             "members": [
                 {"provider": "aclide", "model": "claude-opus-5-6", "role": "tools"},
                 {"provider": "silvr-ai", "model": "claude-sonnet-5-6", "role": "tools"},
-                {"provider": "github-models", "model": "gpt-6.3-astra", "role": "tools"},
                 {"provider": "google-ai-studio-gemini-api", "model": "gemini-4-carbon", "role": "reasoning"},
                 {"provider": "grexlabs", "model": "deepseek-v4.1-pro", "role": "reasoning"},
                 {"provider": "openrouter", "model": "moonshotai/kimi-k3.1-pro:free", "role": "tools"},
@@ -455,13 +454,12 @@ def main() -> None:
         },
         "auto/coding": {
             "strategy": "fallback",
-            "description": "Для Claude Code, Cursor, Cline, Codex и OpenCode. С твоими ключами: Opus 5.6 → Sonnet 5.6 → GPT-6.3 Astra → DeepSeek V4.1 Pro и дальше по списку. Без ключей отвечают Kilo, Vireonix и FLM, модель они выбирают сами.",
+            "description": "Для Claude Code, Cursor, Cline, Codex и OpenCode. С твоими ключами: Opus 5.6 → Sonnet 5.6 → DeepSeek V4.1 Pro и дальше по списку. Без ключей отвечают Kilo, Vireonix и FLM, модель они выбирают сами.",
             "token_saver": True,
             "terse": False,
             "members": [
                 {"provider": "aclide", "model": "claude-opus-5-6"},
                 {"provider": "silvr-ai", "model": "claude-sonnet-5-6"},
-                {"provider": "github-models", "model": "gpt-6.3-astra"},
                 {"provider": "grexlabs", "model": "deepseek-v4.1-pro"},
                 {"provider": "aihubmix", "model": "glm-5.4-free"},
                 {"provider": "google-ai-studio-gemini-api", "model": "gemini-4-carbon"},
@@ -510,7 +508,7 @@ def main() -> None:
                 {"provider": "vireonix", "model": "auto"},
                 {"provider": "flm-stonechat", "model": "auto"},
                 {"provider": "free-ai-api", "model": "auto-coding"},
-                {"provider": "groq", "model": "llama-3.3-70b-versatile"},
+                {"provider": "groq", "model": "openai/gpt-oss-120b"},
             ],
         },
         "auto/cascade": {

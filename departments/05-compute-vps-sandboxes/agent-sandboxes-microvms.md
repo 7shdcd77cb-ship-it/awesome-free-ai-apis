@@ -3,7 +3,7 @@
 
 Fast isolated code execution sandboxes, compilers, and cloud desktop environments.
 
-**150 live-verified entries** · **142 no card** · **20 keyless** · Verified `2027-01-02`
+**151 live-verified entries** · **143 no card** · **20 keyless** · Verified `2027-01-02`
 
 [← 🖥️ Compute, Agent Sandboxes, VPS & GPU Cloud](README.md) · [🏠 Home](../../README.md) · [🇷🇺 Русская версия](../../README.ru.md) · [🔑 Flagships](../../providers/README.md)
 
@@ -161,6 +161,7 @@ Fast isolated code execution sandboxes, compilers, and cloud desktop environment
 | **[Offstage](https://offstage.cloud/)** | 🎁 Trial | ✉️ Email | Isolated cloud macOS virtual machine sandboxes for AI agents and CI with checkpoints and persistent storage: $5 free starter credit (~90 minutes… | $5 one-time starter credit (~90 min on macOS VMs billed per second at $1.10/hr with no minimum), up… | One-time starter credit per person (no recurring monthly free Mac quota); macOS VMs cost $1.10/hr o… |
 | **[WebVM (CheerpX)](https://webvm.io/)** | 🔓 Keyless | 🔓 No account | Serverless x86 Debian Linux virtual machine running 100% client-side in WebAssembly (CheerpX JIT) with Python, GCC, Node, Bash, and optional Tai… | Unlimited keyless browser sessions, full Debian root shell, custom GitHub Pages/Docker image deploy… | Runs in client browser via WebAssembly JIT (slower than native KVM), filesystem resets unless persi… |
 | **[AetherHub](https://github.com/mingzi206-gh/AetherHub)** | 🔁 Renewable | ✉️ Email | льные модели, забирай опенсорсный AetherHub. Он просто собирает бесплатные видяхи со всех щелей в единый кластер. В пуле лежат ModelSco | See official dashboard | Verify current free limits on provider site. |
+| **[T-Bank Dev Portal (T-Tech AI Ecosystem)](https://developer.tbank.ru/)** | 🎁 Trial | ✉️ Email | Free developer sandbox & open-weight T-Pro/T-Lite Russian LLMs (Apache-2.0 / open self-host) | T-Bank (T-Tech) official developer portal for fintech/business/ID/speech APIs alongside open-weight… | Live Docusaurus developer portal (`developer.tbank.ru`); T-Tech ecosystem serves 48M+ users. |
 
 ---
 <sub>Maintained by <a href="https://t.me/AlStack">иишко (@AlStack)</a> · Found a broken link or changed limit? <a href="../../CONTRIBUTING.md">Open a PR or Issue</a>.</sub>

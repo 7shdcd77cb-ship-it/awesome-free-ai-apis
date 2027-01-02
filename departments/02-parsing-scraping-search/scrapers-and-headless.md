@@ -3,7 +3,7 @@
 
 HTML-to-Markdown extractors, JS-rendering scrapers, cloud browsers, screenshots & web-to-JSON.
 
-**187 live-verified entries** · **187 no card** · **49 keyless** · Verified `2027-01-02`
+**189 live-verified entries** · **189 no card** · **50 keyless** · Verified `2027-01-02`
 
 [← 🔎 Parsing, Web Scraping, SERP, OCR & Proxies](README.md) · [🏠 Home](../../README.md) · [🇷🇺 Русская версия](../../README.ru.md) · [🔑 Flagships](../../providers/README.md)
 
@@ -198,6 +198,8 @@ HTML-to-Markdown extractors, JS-rendering scrapers, cloud browsers, screenshots 
 | **[SelectorLock](https://selectorlock.com/)** | 🟢 Permanent | ✉️ Email | Self-healing BYOP (Bring Your Own Proxy) web scraping API discovered on r/webscraping: runs deterministic CSS selectors on the happy path and in… | Free $0/mo tier: 100 extract requests/hour + 10 LLM DOM repairs/hour, no credit card | Bring-Your-Own-Proxy architecture for protected sites; Free tier is intended for testing and person… |
 | **[Nimbleway](https://www.nimbleway.com)** | 🎁 Trial | ✉️ Email | Free trial credits for AI web search, browserless scraping & SERP API | Free trial credits for AI web search, browserless scraping & SERP API | — |
 | **[VoidLLM - Self-Hosted LLM Proxy & Gateway with Budgets and Failover](https://voidllm.ai/)** | 🔁 Renewable | ✉️ Email | API key management, usage #### Proxy Point your apps at the proxy. Any OpenAI-compatible SDK works - just change the base URL and start routing.… | See official dashboard | Verify current free limits on provider site. |
+| **[OpenMoji Open-Source Emoji Catalog API](https://openmoji.org/)** | 🔓 Keyless | 🔓 No account | Keyless CC BY-SA 4.0 JSON catalog (openmoji.json) of 4,000+ open-source emojis with Unicode hex codes, annotations, groups, tags, and SVG/PNG do… | Unlimited static JSON/SVG/PNG access; no key required | Requires CC BY-SA 4.0 attribution to OpenMoji when redistributing artwork. |
+| **[Airtop](https://www.airtop.ai/pricing)** | 🔁 Renewable | ✉️ Email | Free $0/mo: 1,000 credits per month plus a 10,000 one-time credit bonus | Регион: Global | Start for free on the Airtop pricing page. |
 
 ---
 <sub>Maintained by <a href="https://t.me/AlStack">иишко (@AlStack)</a> · Found a broken link or changed limit? <a href="../../CONTRIBUTING.md">Open a PR or Issue</a>.</sub>

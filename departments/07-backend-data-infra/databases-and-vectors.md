@@ -3,7 +3,7 @@
 
 Forever-free Postgres, SQLite edge, Redis, Qdrant/Pinecone/Milvus, and agent memory layers.
 
-**89 live-verified entries** · **89 no card** · **8 keyless** · Verified `2027-01-02`
+**90 live-verified entries** · **90 no card** · **8 keyless** · Verified `2027-01-02`
 
 [← 🛠️ Backend, Databases, Vector DBs, Auth, Mail & MCP](README.md) · [🏠 Home](../../README.md) · [🇷🇺 Русская версия](../../README.ru.md) · [🔑 Flagships](../../providers/README.md)
 
@@ -100,6 +100,7 @@ Forever-free Postgres, SQLite edge, Redis, Qdrant/Pinecone/Milvus, and agent mem
 | ⭐ **[MongoDB Atlas Free Tier (M0)](../../providers/mongodb-atlas-free-tier-m0.md)** ([site](https://www.mongodb.com/pricing)) | 🟢 Permanent | 🔑 OAuth | Forever-free M0 managed MongoDB cloud cluster ($0, no credit card) with 512 MB storage, built-in Atlas Vector Search, Full-Text Search & Aggrega… | 512 MB storage · shared RAM/vCPU · up to 500 concurrent connections · 1 free M0 cluster per project | Shared compute without automated cloud backups; M0 clusters auto-pause after prolonged inactivity (… |
 | **[Redis Cloud Free Tier](https://redis.io/try-free/)** | 🟢 Permanent | 🔑 OAuth | Always-free $0 managed Redis Essentials database (no credit card) with 30 MB memory plus built-in native Vector Search (KNN/range over JSON & ha… | 30 MB RAM · 100 ops/sec · 30 concurrent connections · 5 GB/mo bandwidth · 1 free database | Single-node database with no replication/failover and 100 ops/sec cap; intended for prototypes, cac… |
 | **[Epsilla](https://www.epsilla.com/pricing)** | 🔁 Renewable | ✉️ Email | Managed AI RAG & vector database Free Tier ($0/month, no credit card) with 10 MB vector storage, 1 Knowledge Base, 1 AI Application & 50 hosted… | 10 MB vector storage · 1 project · 1 knowledge base · 1 AI app · 50 messages/mo | Data is cleared after 30 days of inactivity on the Free Tier; 10 MB vector cap and 50 messages/mo l… |
+| **[SearchIQ](https://searchiq.com/pricing/)** | 🟢 Permanent | ✉️ Email | Tier 1 Free Forever hosted full-text, autocomplete & product search engine covering up to 10,000 indexed documents and unlimited search queries | Up to 10,000 indexed documents, unlimited search queries, 1 domain, product search, instant autocom… | Free Tier 1 includes SearchIQ branding, 1 domain cap, self-service support, and no SLA. |
 
 ---
 <sub>Maintained by <a href="https://t.me/AlStack">иишко (@AlStack)</a> · Found a broken link or changed limit? <a href="../../CONTRIBUTING.md">Open a PR or Issue</a>.</sub>

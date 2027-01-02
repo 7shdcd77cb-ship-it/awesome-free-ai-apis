@@ -3,8 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>iishkoRouter v4.1 Hardened Studio &amp; Awesome Free AI APIs — 4 491 бесплатный API</title>
-<meta name="description" content="Локальный AI-шлюз iishkoRouter v4.1 Hardened Studio: 5 стриминг-протоколов, 6 живых keyless-шлюзов, ротация BYOK-ключей, Forensic 7L, Чекер ключей 30x, Eval QA, JSON Schema, TF-IDF RAG, Guardrails, 16 IDE и база 4 491 API.">
+<title>iishkoRouter v4.1 Hardened Studio &amp; Awesome Free AI APIs — каталог бесплатных AI API</title>
+<meta name="description" content="Локальный AI-шлюз iishkoRouter v4.1 Hardened Studio: 5 стриминг-протоколов, 6 живых keyless-шлюзов, ротация BYOK-ключей, Forensic 7L, Чекер ключей 30x, Eval QA, JSON Schema, TF-IDF RAG, Guardrails, 16 IDE и база 4 400+ API.">
+<link rel="alternate" type="application/rss+xml" title="Что нового в каталоге" href="feed.xml">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2314171f'/%3E%3Cpath d='M9 9h4v14H9zM16 9h5.5c2.2 0 3.5 1.3 3.5 3.3 0 1.6-.9 2.7-2.4 3.1L25.5 23h-4.1l-2.5-6.6H19V23h-3V9zm3 2.8v2.4h2c.8 0 1.2-.4 1.2-1.2s-.4-1.2-1.2-1.2h-2z' fill='%23ffffff'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -85,6 +86,7 @@ button,input,select{font-family:inherit;font-size:inherit;color:inherit}
 .nav-links a:hover{color:var(--text)}
 .nav-acts{display:flex;align-items:center;gap:8px}
 @media(max-width:920px){.nav-links{display:none}}
+@media(max-width:480px){.wrap{padding:0 14px}.nav-outer{padding:10px 10px 0}.nav-acts .btn:not(.btn-primary){display:none}.explorer{padding:18px 14px}.sheet-in dl{grid-template-columns:84px minmax(0,1fr)}}
 
 /* Buttons */
 .btn{
@@ -104,7 +106,7 @@ button,input,select{font-family:inherit;font-size:inherit;color:inherit}
 
 /* Editorial 2-Col Hero */
 .hero{padding:64px 0 42px;display:grid;grid-template-columns:minmax(0,1.22fr) minmax(0,.88fr);gap:44px;align-items:start}
-@media(max-width:960px){.hero{grid-template-columns:1fr;padding:40px 0 28px;gap:28px}}
+@media(max-width:960px){.hero{grid-template-columns:minmax(0,1fr);padding:40px 0 28px;gap:28px}}
 .hero h1{
   font-size:clamp(34px,4.5vw,52px);
   font-weight:800;line-height:1.06;letter-spacing:-.035em;
@@ -146,7 +148,7 @@ section[id],.explorer[id]{scroll-margin-top:88px}
   display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.95fr);gap:24px;align-items:center;
   margin-bottom:36px;
 }
-@media(max-width:880px){.bot-banner{grid-template-columns:1fr}}
+@media(max-width:880px){.bot-banner{grid-template-columns:minmax(0,1fr)}}
 .eyebrow{display:inline-flex;align-items:center;gap:7px;font-family:var(--mono);font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--accent);margin-bottom:8px}
 .bot-banner h2{font-size:21px;font-weight:700;letter-spacing:-.025em;line-height:1.25}
 .bot-banner p{margin-top:8px;color:var(--text-2);font-size:13.5px;line-height:1.55}
@@ -187,7 +189,7 @@ section[id],.explorer[id]{scroll-margin-top:88px}
 
 /* Feature grid */
 .feat-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:16px 0 56px}
-@media(max-width:900px){.feat-grid{grid-template-columns:1fr}}
+@media(max-width:900px){.feat-grid{grid-template-columns:minmax(0,1fr)}}
 .fcard{background:var(--surface);border:1px solid var(--border);border-radius:13px;padding:18px 20px;box-shadow:var(--shadow-sm)}
 .fcard-k{font-family:var(--mono);font-size:11px;color:var(--accent);margin-bottom:7px;font-weight:600}
 .fcard h3{font-size:15px;font-weight:700;letter-spacing:-.015em;margin-bottom:6px}
@@ -210,7 +212,7 @@ section[id],.explorer[id]{scroll-margin-top:88px}
 
 .cat-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}
 @media(max-width:980px){.cat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:640px){.cat-grid{grid-template-columns:1fr}}
+@media(max-width:640px){.cat-grid{grid-template-columns:minmax(0,1fr)}}
 .ccard{background:var(--bg);border:1px solid var(--border);border-radius:11px;padding:13px 15px;display:flex;flex-direction:column;gap:7px;transition:border-color .12s}
 .ccard:hover{border-color:var(--border-strong)}
 .ccard-top{display:flex;align-items:center;justify-content:space-between;gap:9px}
@@ -226,6 +228,22 @@ section[id],.explorer[id]{scroll-margin-top:88px}
 .ccard-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:8px;border-top:1px solid var(--border);font-size:11.5px;color:var(--text-3)}
 .ccard-foot a{color:var(--accent);font-weight:600;white-space:nowrap;flex-shrink:0}
 
+.warn{color:#b45309}[data-theme="dark"] .warn{color:#fbbf24}
+.star{border:0;background:transparent;cursor:pointer;font-size:17px;line-height:1;color:var(--text-3);min-width:32px;height:32px;flex:none}
+.star.on{color:#d97706}
+.ccard-name.as-btn{background:none;border:0;padding:0;text-align:left;cursor:pointer}
+.ccard-name.as-btn:hover{text-decoration:underline}
+dialog.sheet{border:1px solid var(--border-strong);border-radius:16px;background:var(--surface);color:var(--text);padding:0;width:min(620px,calc(100vw - 24px));max-height:88vh;margin:auto}
+dialog.sheet::backdrop{background:rgba(0,0,0,.5)}
+.sheet-in{padding:20px 22px;display:flex;flex-direction:column;gap:12px;font-size:13.5px}
+.sheet-in h3{font-size:18px;line-height:1.3}
+.sheet-in dl{display:grid;grid-template-columns:110px minmax(0,1fr);gap:7px 12px}
+.sheet-in dt{color:var(--text-3)}.sheet-in dd{overflow-wrap:anywhere}
+.sheet-in pre,.stack-out{font-family:var(--mono);font-size:11.5px;background:var(--bg);border:1px solid var(--border);border-radius:9px;padding:10px;white-space:pre-wrap;overflow-wrap:anywhere;max-height:260px;overflow-y:auto}
+.news-day{margin-bottom:22px}.news-day h3{font-size:15px;margin-bottom:8px}
+.news-row{padding:9px 0;border-top:1px solid var(--border);font-size:13px;overflow-wrap:anywhere}
+.news-row small{display:block;color:var(--text-2);margin-top:2px;font-size:12.5px}
+.flt{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--text-2);cursor:pointer;min-height:32px}
 .pager{display:flex;align-items:center;justify-content:space-between;margin-top:16px;padding-top:14px;border-top:1px solid var(--border);font-size:12.5px;color:var(--text-2)}
 
 /* Footer */
@@ -251,7 +269,7 @@ footer{border-top:1px solid var(--border);padding:28px 0 42px;color:var(--text-3
       <a href="#iishkoai">Бот @iishkoai</a>
       <a href="#showcase">Дашборд v4.1</a>
       <a href="#tools">Инструменты</a>
-      <a href="#catalog" onclick="openExpTab('apis')">Каталог 4 491</a>
+      <a href="#catalog" onclick="openExpTab('apis')">Каталог</a>
       <a href="#catalog" onclick="openExpTab('models')">Модели 2027</a>
     </nav>
     <div class="nav-acts">
@@ -270,7 +288,7 @@ footer{border-top:1px solid var(--border);padding:28px 0 42px;color:var(--text-3
     <div>
       <h1>Подключи Claude Code / Cursor за минуту — авто-фоллбек по бесплатным API</h1>
       <p class="hero-sub">
-        Когда бесплатный лимит у провайдера заканчивается, локальный <b>iishkoRouter v4.1</b> сам переключает IDE на следующий живой ключ или провайдера (<code>127.0.0.1:20128</code>). Внутри: <b>6 живых keyless LLM-шлюзов</b> сразу из коробки, <b>280 BYOK-пресетов</b> и ежедневно проверяемая база <b>4 491 API</b>.
+        Когда бесплатный лимит у провайдера заканчивается, локальный <b>iishkoRouter v4.1</b> сам переключает IDE на следующий живой ключ или провайдера (<code>127.0.0.1:20128</code>). Внутри: <b>6 живых keyless LLM-шлюзов</b> сразу из коробки, <b>270+ BYOK-пресетов</b> и ежедневно проверяемая база <b>4 400+ API</b>.
       </p>
       <div class="hero-ctas">
         <a class="btn btn-primary" href="https://t.me/iishkoai" target="_blank" rel="noopener">Открыть @iishkoai бесплатно ↗</a>
@@ -296,19 +314,19 @@ footer{border-top:1px solid var(--border);padding:28px 0 42px;color:var(--text-3
       <div class="stats-grid">
         <div class="st-box">
           <div class="st-label">записей в базе (9 отделов)</div>
-          <div class="st-num" id="statTotal">4 491</div>
+          <div class="st-num" id="statTotal">—</div>
         </div>
         <div class="st-box">
           <div class="st-label">бесплатно без привязки карты</div>
-          <div class="st-num" id="statNoCard">4 414</div>
+          <div class="st-num" id="statNoCard">—</div>
         </div>
         <div class="st-box" style="border-bottom:0">
           <div class="st-label">прямых 200-OK keyless HTTP API</div>
-          <div class="st-num" id="statKeyless">281</div>
+          <div class="st-num" id="statKeyless">—</div>
         </div>
         <div class="st-box" style="border-bottom:0">
-          <div class="st-label">live keyless LLM + BYOK пресетов</div>
-          <div class="st-num" id="statLiveNow">6 + 280</div>
+          <div class="st-label">keyless LLM-шлюзов отвечают сейчас</div>
+          <div class="st-num" id="statLiveNow">—</div>
         </div>
       </div>
       <div class="stats-foot">
@@ -327,7 +345,7 @@ footer{border-top:1px solid var(--border);padding:28px 0 42px;color:var(--text-3
       <a class="btn btn-sm" href="https://github.com/7shdcd77cb-ship-it/awesome-free-ai-apis/blob/main/STATUS.md" target="_blank" rel="noopener">STATUS.md · status.json ↗</a>
     </div>
     <div id="liveStatusGrid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:10px">
-      <div class="card" style="padding:14px;color:var(--text-3);font-size:13px">Загружаю свежую 24h телеметрию из <code>status.json</code>…</div>
+      <div class="ccard" style="color:var(--text-3);font-size:13px">Загружаю свежую 24h телеметрию из <code>status.json</code>…</div>
     </div>
   </section>
 
@@ -583,18 +601,31 @@ footer{border-top:1px solid var(--border);padding:28px 0 42px;color:var(--text-3
     </div>
 
     <div class="exp-tabs" id="expTabs">
-      <button class="exp-tab active" data-tab="apis" onclick="openExpTab('apis')">Каталог API (<span id="cntApis">4 491</span>)</button>
-      <button class="exp-tab" data-tab="models" onclick="openExpTab('models')">Модели и лимиты (<span id="cntModels">1 688</span>)</button>
-      <button class="exp-tab" data-tab="uncensored" onclick="openExpTab('uncensored')">Без цензуры (2027)</button>
+      <button class="exp-tab active" data-tab="apis" onclick="openExpTab('apis')">Каталог <span id="cntApis"></span></button>
+      <button class="exp-tab" data-tab="stack" onclick="openExpTab('stack')">Мой стек <span id="cntStack"></span></button>
+      <button class="exp-tab" data-tab="news" onclick="openExpTab('news')">Что нового</button>
+      <button class="exp-tab" data-tab="models" onclick="openExpTab('models')">Модели и лимиты</button>
+      <button class="exp-tab" data-tab="uncensored" onclick="openExpTab('uncensored')">Без цензуры</button>
       <button class="exp-tab" data-tab="pack" onclick="openExpTab('pack')">Пак для работы</button>
     </div>
 
     <!-- TAB 1: APIS -->
     <div id="tab-apis" class="exp-pane">
       <div class="exp-bar">
-        <input class="inp" id="apiSearch" placeholder="Поиск по 4 491 сервису: Opus 5.6, Astra, парсинг, OCR, прокси, фото, GPU, VPS…" oninput="apiPage=1;renderApis()">
-        <label style="display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--text-2);cursor:pointer"><input type="checkbox" id="fltNoCard" onchange="apiPage=1;renderApis()"> Без карты</label>
-        <label style="display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--text-2);cursor:pointer"><input type="checkbox" id="fltKeyless" onchange="apiPage=1;renderApis()"> Без ключа</label>
+        <input class="inp" id="apiSearch" type="search" aria-label="Поиск по каталогу" placeholder="Поиск: whisper, парсинг, OCR, прокси, GPU, VPS…" oninput="onFilter()">
+        <select class="btn" id="apiSort" aria-label="Сортировка" onchange="onFilter()">
+          <option value="score">Сначала лучшие</option>
+          <option value="fast">Сначала быстрые</option>
+          <option value="name">По алфавиту</option>
+        </select>
+        <button class="btn" onclick="shareSearch()">Поделиться</button>
+      </div>
+      <div class="exp-bar" style="gap:6px 16px">
+        <label class="flt"><input type="checkbox" id="fltNoCard" onchange="onFilter()"> Без карты</label>
+        <label class="flt"><input type="checkbox" id="fltKeyless" onchange="onFilter()"> Без регистрации</label>
+        <label class="flt"><input type="checkbox" id="fltOpenai" onchange="onFilter()"> OpenAI API</label>
+        <label class="flt"><input type="checkbox" id="fltClaude" onchange="onFilter()"> Anthropic API</label>
+        <label class="flt"><input type="checkbox" id="fltAlive" onchange="onFilter()"> Ответил на последней проверке</label>
       </div>
       <div class="chips" id="deptChips"></div>
       <div class="cat-grid" id="apiGrid"></div>
@@ -605,6 +636,19 @@ footer{border-top:1px solid var(--border);padding:28px 0 42px;color:var(--text-3
           <button class="btn btn-sm" onclick="apiPage++;renderApis()">Вперёд →</button>
         </div>
       </div>
+    </div>
+
+    <!-- MY STACK -->
+    <div id="tab-stack" class="exp-pane" style="display:none">
+      <div id="stackHead" style="margin-bottom:12px"></div>
+      <div class="cat-grid" id="stackGrid"></div>
+      <div id="stackExport" style="margin-top:16px"></div>
+    </div>
+
+    <!-- WHAT'S NEW -->
+    <div id="tab-news" class="exp-pane" style="display:none">
+      <p class="sec-p" style="margin-bottom:14px">Что появилось, закрылось и поменяло условия. Обновляется после ночной проверки. <a href="feed.xml" style="text-decoration:underline">Подписаться по RSS</a></p>
+      <div id="newsList">Загружаю…</div>
     </div>
 
     <!-- TAB 2: MODELS -->
@@ -637,7 +681,7 @@ footer{border-top:1px solid var(--border);padding:28px 0 42px;color:var(--text-3
 
 <footer>
   <div class="wrap foot-in">
-    <div>Поддерживается <b>иишко (@AlStack)</b> · 4 491 живой API · iishkoRouter v4.1 Hardened Studio · MIT License</div>
+    <div>Поддерживается <b>иишко (@AlStack)</b> · iishkoRouter v4.1 Hardened Studio · MIT License</div>
     <div class="foot-links">
       <a href="https://t.me/iishkoai" target="_blank" rel="noopener">Бот @iishkoai</a>
       <a href="https://t.me/Iishkorouterbot" target="_blank" rel="noopener">Бот @Iishkorouterbot</a>
@@ -647,7 +691,8 @@ footer{border-top:1px solid var(--border);padding:28px 0 42px;color:var(--text-3
   </div>
 </footer>
 
-<div class="toast" id="toast"></div>
+<dialog class="sheet" id="sheet" onclick="if(event.target===this)this.close()" onclose="openId='';syncUrl()"></dialog>
+<div class="toast" id="toast" role="status"></div>
 
 <script>
 const RAW_BASE = 'https://raw.githubusercontent.com/7shdcd77cb-ship-it/awesome-free-ai-apis/main/data/';
@@ -667,8 +712,6 @@ const DEPTS = [
 const UNCENSORED_ITEMS = [
   {name:'Venice.ai', url:'https://venice.ai', tier:'FREE WEB + API · Score 93', offer:'Zero prompt logging · Venice Uncensored 1.2 (128K), DeepSeek V4.1 Uncensored (1M), GLM-5.4 Heretic', models:['venice-uncensored-1.2','deepseek-v4.1-flash-uncensored','glm-5.4-heretic']},
   {name:'OpenRouter (:free)', url:'https://openrouter.ai', tier:'NO CARD · Score 92', offer:'Бесплатный пул :free — Dolphin Mistral 24B Venice Edition, Nous Hermes 4 405B и DeepSeek V4.1', models:['dolphin-mistral-24b-venice:free','hermes-4-405b:free']},
-  {name:'Pollinations.ai', url:'https://pollinations.ai', tier:'KEYLESS $0 · Score 89', offer:'Без регистрации и API-ключа — мгновенный OpenAI-совместимый маршрут с моделью evil и FLUX', models:['evil','deepseek-v4.1','flux']},
-  {name:'Chutes.ai', url:'https://chutes.ai', tier:'DECENTRALIZED GPU · Score 88', offer:'Свободный кластер открытых весов: DeepSeek V4.1 Pro, Kimi K3.1 Pro, Hermes 4 405B без жёсткой цензуры', models:['DeepSeek-V4.1-Pro','Hermes-4-405B','Kimi-K3.1-Pro']},
   {name:'Nous Research Portal', url:'https://portal.nousresearch.com', tier:'FREE DEV ACCESS · Score 86', offer:'Прямой доступ к управляемым флагманам Hermes 4 (405B / 70B) с нативным tool-calling', models:['Hermes-4-405B','Hermes-4-70B']},
   {name:'Локально через Ollama (0 лимитов)', url:'https://ollama.com', tier:'LOCAL 100% PRIVATE', offer:'ollama run huihui_ai/deepseek-v4.1-abliterated:14b · или dolphin-mistral:24b · или glm-5.4-heretic', models:['deepseek-v4.1-abliterated','glm-5.4-heretic']}
 ];
@@ -678,11 +721,11 @@ const PACK_ITEMS = [
   {name:'2. NVIDIA NIM', url:'https://build.nvidia.com', tier:'40 RPM · БЕЗ КАРТЫ', offer:'Главный бесплатный фундамент под DeepSeek V4.1 Pro, Kimi K3.1 Pro, GLM-5.4 и Mistral Large 4.', models:['deepseek-v4.1-pro','kimi-k3.1-pro','glm-5.4']},
   {name:'3. Google AI Studio', url:'https://aistudio.google.com', tier:'КОНТЕКСТ 1M–2M', offer:'Бесплатные квоты Gemini 4 Carbon и Gemini 4 Neon для больших репозиториев и мультимодальных задач.', models:['gemini-4-carbon','gemini-4-neon']},
   {name:'4. OpenRouter (:free)', url:'https://openrouter.ai', tier:'УНИВЕРСАЛЬНЫЙ ФОЛЛБЕК', offer:'Один ключ на десятки бесплатных флагманов :free — роутер держит его запасным слоем.', models:['deepseek-v4.1-pro:free','kimi-k3.1-pro:free']},
-  {name:'5. Groq Cloud', url:'https://console.groq.com', tier:'14 400 REQ/ДЕНЬ', offer:'Сверхбыстрый автокомплит (800+ tok/s) + бесплатная расшифровка аудио Whisper-v4.', models:['deepseek-v4.1-flash','whisper-large-v4']},
-  {name:'6. Локальный Keyless пул (6 шлюзов)', url:'https://github.com/7shdcd77cb-ship-it/awesome-free-ai-apis/tree/main/iishkorouter', tier:'БЕЗ API-КЛЮЧА', offer:'Kilo AI, Vireonix, FLM Stonechat, TensorNet, Pollinations и deRouter TEE — работают в auto/keyless сразу после запуска без регистрации.', models:['kilo-auto/free','auto','deepseek-v4.1-pro']}
+  {name:'5. Groq Cloud', url:'https://console.groq.com', tier:'100 ЗАПРОСОВ/ДЕНЬ', offer:'Очень быстрые ответы GPT-OSS и бесплатная расшифровка аудио Whisper. Лимиты урезали в декабре 2026: 10 запросов в минуту.', models:['openai/gpt-oss-120b','whisper-large-v3-turbo']},
+  {name:'6. Локальный Keyless пул (6 шлюзов)', url:'https://github.com/7shdcd77cb-ship-it/awesome-free-ai-apis/tree/main/iishkorouter', tier:'БЕЗ API-КЛЮЧА', offer:'Kilo AI, Vireonix, FLM Stonechat, Free.ai, APIsFreeLLM и FreeAPIAI работают в auto/keyless сразу после запуска без регистрации.', models:['kilo-auto/free','auto','free-ai']}
 ];
 
-let CATALOG = [], MODELS = [], FAMILIES = [];
+let CATALOG = [], BY_ID = new Map(), MODELS = [], FAMILIES = [];
 let curDept = 'all', curFam = 'all', apiPage = 1, modPage = 1;
 const PAGE_SIZE = 18;
 
@@ -710,7 +753,10 @@ function siteLogoHtml(name,url){
   return `<span class="logo-sm"><img src="${fav}" data-fb="${ddg}" alt="" loading="lazy" onerror="if(!this.dataset.t){this.dataset.t='1';this.src=this.dataset.fb}else{this.style.display='none';this.nextElementSibling.style.display='inline'}"><span style="display:none">${mon}</span></span>`;
 }
 function toast(m){const el=document.getElementById('toast');el.textContent=m;el.classList.add('show');clearTimeout(window._t);window._t=setTimeout(()=>el.classList.remove('show'),2300)}
-function copyText(t,m){if(navigator.clipboard)navigator.clipboard.writeText(t).then(()=>toast(m||'Скопировано')).catch(()=>{});else toast(m||'Скопировано')}
+async function copyText(t,m){
+  try{await navigator.clipboard.writeText(t);toast(m||'Скопировано')}
+  catch(_){toast('Браузер не дал скопировать, выделите текст вручную')}
+}
 
 function toggleTheme(){
   const html=document.documentElement;
@@ -853,50 +899,216 @@ function runWebCalc(){
 }
 
 function openExpTab(tab){
-  document.querySelectorAll('.exp-tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));
+  if(!document.getElementById('tab-'+tab))tab='apis';
+  curTab=tab;
+  document.querySelectorAll('#expTabs .exp-tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));
   document.querySelectorAll('.exp-pane').forEach(p=>p.style.display=p.id==='tab-'+tab?'block':'none');
+  if(tab==='models')loadModels();
+  if(tab==='news')loadNews();
+  if(tab==='stack')renderStack();
+  syncUrl();
+}
+
+/* ---------- the state of the catalog lives in the address, so a search or a card can be sent to somebody ---------- */
+const FLAGS={fltNoCard:'nocard',fltKeyless:'keyless',fltOpenai:'openai',fltClaude:'claude',fltAlive:'alive'};
+const $=id=>document.getElementById(id);
+let curTab='apis', openId='', booted=false;
+function stateUrl(){
+  const q=new URLSearchParams();
+  const text=$('apiSearch').value.trim();
+  if(curTab!=='apis')q.set('tab',curTab);
+  if(text)q.set('q',text);
+  if(curDept!=='all')q.set('dept',curDept);
+  for(const [el,key] of Object.entries(FLAGS))if($(el).checked)q.set(key,'1');
+  if($('apiSort').value!=='score')q.set('sort',$('apiSort').value);
+  if(openId)q.set('id',openId);
+  if(sharedStack.length)q.set('stack',sharedStack.join(','));
+  const tail=q.toString();
+  return location.pathname+(tail?'?'+tail:'')+location.hash;
+}
+function syncUrl(){if(booted)history.replaceState(null,'',stateUrl())}
+function readUrl(){
+  const q=new URLSearchParams(location.search);
+  $('apiSearch').value=q.get('q')||'';
+  if(DEPTS.some(d=>d[0]===q.get('dept')))curDept=q.get('dept');
+  for(const [el,key] of Object.entries(FLAGS))$(el).checked=q.get(key)==='1';
+  if([...$('apiSort').options].some(o=>o.value===q.get('sort')))$('apiSort').value=q.get('sort');
+  sharedStack=(q.get('stack')||'').split(',').filter(Boolean);
+  return {tab:sharedStack.length?'stack':q.get('tab')||'apis',id:q.get('id')||''};
+}
+function onFilter(){apiPage=1;renderApis()}
+async function share(url,title){
+  if(navigator.share){try{await navigator.share({url,title});return}catch(e){if(e.name==='AbortError')return}}
+  copyText(url,'Ссылка скопирована');
+}
+function shareSearch(){share(location.origin+stateUrl().split('#')[0]+'#catalog','Бесплатные AI API')}
+
+/* ---------- my stack ---------- */
+let sharedStack=[], STACK=[];
+try{const v=JSON.parse(localStorage.getItem('iishko_stack')||'[]');if(Array.isArray(v))STACK=v.filter(x=>typeof x==='string')}catch(_){}
+function saveStack(){
+  try{localStorage.setItem('iishko_stack',JSON.stringify(STACK))}catch(_){toast('Браузер не сохраняет данные: стек исчезнет после закрытия страницы')}
+  $('cntStack').textContent=STACK.length||'';
+}
+function toggleStack(id){
+  STACK=STACK.includes(id)?STACK.filter(x=>x!==id):[...STACK,id];
+  saveStack();renderApis();
+  if(curTab==='stack')renderStack();
+  if(openId===id)document.querySelectorAll('#sheet .js-star').forEach(b=>b.textContent=STACK.includes(id)?'★ В стеке':'☆ В мой стек');
+}
+function adoptShared(){
+  STACK=[...new Set([...STACK,...sharedStack.filter(id=>BY_ID.has(id))])];
+  sharedStack=[];saveStack();renderStack();renderApis();syncUrl();toast('Добавлено в ваш стек');
+}
+const envName=id=>id.toUpperCase().replace(/[^A-Z0-9]+/g,'_')+'_API_KEY';
+function stackEnv(items){
+  return items.map(p=>{
+    const key=p.s==='no_account'?'# ключ не нужен':`${/^[0-9]/.test(envName(p.id))?'_':''}${envName(p.id)}=`;
+    return `# ${p.n}: ${p.u}${p.b?`\n# base URL: ${p.b}`:''}\n${key}`;
+  }).join('\n\n')+'\n';
+}
+function renderStack(){
+  const ids=sharedStack.length?sharedStack:STACK;
+  const items=ids.map(id=>BY_ID.get(id)).filter(Boolean);
+  const lost=ids.length-items.length;
+  const note=lost&&CATALOG.length?`<p class="warn" style="margin-top:6px">Больше нет в каталоге: ${lost}. Причины смотрите в «Что нового».</p>`:'';
+  $('stackHead').innerHTML=sharedStack.length
+    ?`<div class="exp-bar"><b>Вам прислали стек: ${items.length}</b><button class="btn btn-primary btn-sm" onclick="adoptShared()">Сохранить себе</button></div>${note}`
+    :items.length
+      ?`<div class="exp-bar"><b>В стеке: ${items.length}</b><button class="btn btn-sm" onclick="shareStack()">Поделиться стеком</button></div>${note}`
+      :`<p class="sec-p">Пусто. Нажмите ☆ на карточке в каталоге, и сервис попадёт сюда. Список хранится только в этом браузере.</p>${note}`;
+  $('stackGrid').innerHTML=items.map(cardHtml).join('');
+  $('stackExport').innerHTML=items.length?`<div class="exp-bar"><b>Заготовка .env</b><button class="btn btn-sm" onclick="copyText($('stackOut').textContent,'.env скопирован')">Скопировать</button></div><pre class="stack-out" id="stackOut">${esc(stackEnv(items))}</pre>`:'';
+}
+function shareStack(){share(location.origin+location.pathname+'?stack='+STACK.map(encodeURIComponent).join(',')+'#catalog','Мой стек бесплатных AI API')}
+
+/* ---------- details of one service ---------- */
+const DEPT_CACHE={};
+async function fullEntry(p){
+  DEPT_CACHE[p.d]??=fetch(`${RAW_BASE}by_department/${p.d}.json`).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).catch(e=>{delete DEPT_CACHE[p.d];throw e});
+  return (await DEPT_CACHE[p.d]).providers.find(x=>x.id===p.id);
+}
+const SIGNUP={no_account:'без регистрации',email:'почта',oauth:'через Google, GitHub и т. п.',phone:'нужен телефон',card:'нужна карта',application:'по заявке',telegram:'через Telegram'};
+function checkText(p){
+  if(p.st==='unreachable')return 'не ответил на последней проверке';
+  if(p.st==='waf_403')return 'сайт жив, но робота не пускает';
+  const api={api_200_json:'API отвечает без ключа',api_200:'API отвечает без ключа',api_401_needs_key:'API отвечает и просит ключ',api_403_blocked:'сайт открывается, API робота не пускает',api_timeout:'сайт открывается, API не ответил'}[p.pr];
+  return api||'сайт открывается, сам API не проверялся';
+}
+function curlFor(p,e){
+  const base=(e?.api_base||p.b||'').replace(/\/+$/,'');
+  if(!/^https?:/.test(base)||!p.o)return '';
+  const model=(e?.models_sample||[]).find(m=>/^[\w.:\/@-]+$/.test(m))||'ИМЯ_МОДЕЛИ';
+  const auth=p.s==='no_account'?'':` \\\n  -H "Authorization: Bearer $API_KEY"`;
+  return `curl ${base}/chat/completions${auth} \\\n  -H "Content-Type: application/json" \\\n  -d '{"model":"${model}","messages":[{"role":"user","content":"Привет"}]}'`;
+}
+function sheetHtml(p,e,failed){
+  const row=(k,v)=>v?`<dt>${k}</dt><dd>${v}</dd>`:'';
+  const curl=e||failed?curlFor(p,e):'';
+  return `<div class="sheet-in">
+    <div style="display:flex;justify-content:space-between;gap:12px;align-items:flex-start"><h3>${esc(p.n)}</h3><button class="ico-btn" style="flex:none" aria-label="Закрыть" onclick="$('sheet').close()">✕</button></div>
+    <p>${esc(e?(e.free_offer_ru||e.free_offer):p.f||'')}</p>
+    <dl>
+      ${row('Лимиты',esc(e?e.limits:p.l))}
+      ${row('Подвох',esc(e?.caveat))}
+      ${row('Вход',esc(SIGNUP[p.s]||p.s)+(p.c?', <b class="warn">просит карту</b>':', без карты'))}
+      ${row('Проверка',esc(checkText(p)))}
+      ${row('Оценка',p.sc?`${p.sc} из 100`:'')}
+      ${row('Base URL',(e?.api_base||p.b)?`<code>${esc(e?.api_base||p.b)}</code>`:'')}
+      ${row('Anthropic',e?.anthropic_base?`<code>${esc(e.anthropic_base)}</code>`:'')}
+      ${row('Модели',esc((e?.models_sample||[]).slice(0,8).join(', ')))}
+    </dl>
+    ${e||failed?'':'<p style="color:var(--text-3)">Загружаю подробности…</p>'}
+    ${failed?'<p class="warn">Подробности не загрузились, показано краткое описание.</p>':''}
+    ${curl?`<pre id="sheetCurl">${esc(curl)}</pre>`:''}
+    <div class="exp-bar" style="margin:0">
+      <a class="btn btn-primary" href="${esc(p.u)}" target="_blank" rel="noopener">Открыть сайт ↗</a>
+      <button class="btn js-star" onclick="toggleStack(${jsArg(p.id)})">${STACK.includes(p.id)?'★ В стеке':'☆ В мой стек'}</button>
+      ${curl?`<button class="btn" onclick="copyText($('sheetCurl').textContent,'curl скопирован')">Скопировать curl</button>`:''}
+      <button class="btn" onclick="share(location.origin+location.pathname+'?id='+encodeURIComponent(${jsArg(p.id)})+'#catalog',${jsArg(p.n)})">Поделиться</button>
+    </div>
+  </div>`;
+}
+async function openCard(id){
+  const p=BY_ID.get(id);
+  if(!p){toast('Этого сервиса больше нет в каталоге');return}
+  openId=id;syncUrl();
+  const d=$('sheet');
+  d.innerHTML=sheetHtml(p);
+  if(!d.open)d.showModal();
+  let e=null;
+  try{e=await fullEntry(p)}catch(_){}
+  if(openId===id)d.innerHTML=sheetHtml(p,e,!e);
+}
+
+/* ---------- what's new ---------- */
+let NEWS=null;
+const FIELD={free_offer:'Бесплатно',limits:'Лимиты',tier:'Тип',signup:'Вход',card_required:'Карта'};
+async function loadNews(){
+  if(NEWS)return;
+  try{const r=await fetch('changes.json');if(!r.ok)throw 0;NEWS=(await r.json()).days}
+  catch(_){$('newsList').textContent='Не удалось загрузить список изменений. Откройте вкладку ещё раз.';return}
+  const val=(f,v)=>f==='card_required'?(v?'нужна':'не нужна'):f==='signup'?(SIGNUP[v]||v):v||'не указано';
+  const row=(x,t)=>`<div class="news-row"><b>${BY_ID.has(x.id)?`<button class="ccard-name as-btn" onclick="openCard(${jsArg(x.id)})">${esc(x.name)}</button>`:esc(x.name)}</b><small>${t}</small></div>`;
+  const part=(title,list,text)=>list.length?`<details ${list.length<13?'open':''}><summary style="cursor:pointer;padding:8px 0"><b>${title}: ${list.length}</b></summary>${list.map(x=>row(x,text(x))).join('')}</details>`:'';
+  $('newsList').innerHTML=NEWS.map(d=>`<div class="news-day"><h3>${esc(new Date(d.date+'T12:00').toLocaleDateString('ru-RU',{day:'numeric',month:'long',year:'numeric'}))}</h3>
+    ${part('Добавлены',d.added,x=>esc(x.text))}
+    ${part('Изменились условия',d.changed,x=>x.fields.map(f=>`${FIELD[f.field]||esc(f.field)}: <s>${esc(val(f.field,f.from))}</s> теперь ${esc(val(f.field,f.to))}`).join('<br>'))}
+    ${part('Убраны',d.removed,x=>esc(x.text))}</div>`).join('')||'Пока изменений нет.';
 }
 
 function renderDeptChips(){
   document.getElementById('deptChips').innerHTML=DEPTS.map(([id,lbl])=>`<button class="chip ${curDept===id?'active':''}" onclick="curDept=${jsArg(id)};apiPage=1;renderDeptChips();renderApis()">${esc(lbl)}</button>`).join('');
 }
 
-function renderApis(){
-  const q=(document.getElementById('apiSearch').value||'').trim().toLowerCase();
-  const nc=document.getElementById('fltNoCard').checked;
-  const kl=document.getElementById('fltKeyless').checked;
-  const rows=CATALOG.filter(p=>{
-    if(curDept!=='all'&&p.department!==curDept)return false;
-    if(nc&&p.card_required)return false;
-    if(kl&&p.signup!=='no_account'&&p.tier!=='keyless')return false;
-    if(q){
-      const hay=`${p.name} ${p.free_offer||''} ${p.limits||''} ${p.subcat||''} ${p.url||''}`.toLowerCase();
-      if(!hay.includes(q))return false;
-    }
-    return true;
-  });
-  const totalPages=Math.max(1,Math.ceil(rows.length/PAGE_SIZE));
-  if(apiPage>totalPages)apiPage=totalPages;
-  const slice=rows.slice((apiPage-1)*PAGE_SIZE,apiPage*PAGE_SIZE);
-  document.getElementById('apiPagerInfo').textContent=`Найдено: ${rows.length.toLocaleString('ru-RU')} · стр. ${apiPage} из ${totalPages}`;
-  document.getElementById('apiGrid').innerHTML=slice.map(p=>`
-    <div class="ccard">
+function cardHtml(p){
+  const on=STACK.includes(p.id);
+  return `<div class="ccard">
       <div class="ccard-top">
-        <div class="ccard-brand">${siteLogoHtml(p.name,p.url)}<a class="ccard-name" href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.name)}</a></div>
-        ${p.abuz_score?`<span class="tag tag-accent">${p.abuz_score}</span>`:''}
+        <div class="ccard-brand">${siteLogoHtml(p.n,p.u)}<button class="ccard-name as-btn" onclick="openCard(${jsArg(p.id)})">${esc(p.n)}</button></div>
+        <span style="display:flex;align-items:center;gap:2px">${p.sc?`<span class="tag tag-accent" title="Abuz Score из 100">${p.sc}</span>`:''}<button class="star ${on?'on':''}" aria-pressed="${on}" aria-label="${on?'Убрать из стека':'Добавить в стек'}: ${esc(p.n)}" onclick="toggleStack(${jsArg(p.id)})">${on?'★':'☆'}</button></span>
       </div>
-      <div class="ccard-desc">${esc(p.free_offer||'')}</div>
+      <div class="ccard-desc">${esc(p.f||'')}</div>
       <div class="ccard-tags">
-        <span class="tag">${esc(p.tier||'free')}</span>
-        ${!p.card_required?'<span class="tag">без карты</span>':''}
-        ${(p.signup==='no_account'||p.tier==='keyless')?'<span class="tag">keyless</span>':''}
-        ${p.anthropic_compatible?'<span class="tag">Anthropic API</span>':''}
+        <span class="tag">${p.c?'нужна карта':'без карты'}</span>
+        ${p.s==='no_account'?'<span class="tag">без регистрации</span>':''}
+        ${p.o?'<span class="tag">OpenAI API</span>':''}
+        ${p.a?'<span class="tag">Anthropic API</span>':''}
+        ${p.st==='unreachable'?'<span class="tag warn">не ответил</span>':''}
       </div>
       <div class="ccard-foot">
-        <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(p.limits||'Живой бесплатный тариф')}</span>
-        <a href="${esc(p.url)}" target="_blank" rel="noopener">Открыть ↗</a>
+        <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(p.l||'')}</span>
+        <a href="#" onclick="openCard(${jsArg(p.id)});return false">Подробнее</a>
       </div>
-    </div>`).join('')||'<div style="color:var(--text-3);padding:20px">Ничего не найдено — попробуйте другой запрос.</div>';
+    </div>`;
+}
+
+const SORT={
+  score:(a,b)=>(b.sc||0)-(a.sc||0)||a.n.localeCompare(b.n),
+  fast:(a,b)=>(a.st?1:0)-(b.st?1:0)||(a.ms||1e9)-(b.ms||1e9),
+  name:(a,b)=>a.n.localeCompare(b.n,'ru'),
+};
+function renderApis(){
+  syncUrl();
+  if(!CATALOG.length)return;
+  const words=$('apiSearch').value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  const on=Object.fromEntries(Object.keys(FLAGS).map(k=>[k,$(k).checked]));
+  const rows=CATALOG.filter(p=>
+    (curDept==='all'||p.d===curDept)&&
+    !(on.fltNoCard&&p.c)&&
+    !(on.fltKeyless&&p.s!=='no_account')&&
+    !(on.fltOpenai&&!p.o)&&
+    !(on.fltClaude&&!p.a)&&
+    !(on.fltAlive&&p.st)&&
+    words.every(w=>p.hay.includes(w)));
+  /* a word in the name beats a word in the description */
+  const inName=p=>words.length&&words.every(w=>p.low.includes(w))?0:1;
+  const by=SORT[$('apiSort').value];
+  rows.sort((a,b)=>inName(a)-inName(b)||by(a,b));
+  const totalPages=Math.max(1,Math.ceil(rows.length/PAGE_SIZE));
+  if(apiPage>totalPages)apiPage=totalPages;
+  $('apiPagerInfo').textContent=`Найдено: ${rows.length.toLocaleString('ru-RU')} · стр. ${apiPage} из ${totalPages}`;
+  $('apiGrid').innerHTML=rows.slice((apiPage-1)*PAGE_SIZE,apiPage*PAGE_SIZE).map(cardHtml).join('')||'<div style="color:var(--text-3);padding:20px">Ничего не найдено. Уберите часть фильтров или слов.</div>';
 }
 
 function renderFamChips(){
@@ -951,35 +1163,35 @@ function renderStaticGrids(){
   document.getElementById('packGrid').innerHTML=PACK_ITEMS.map(card).join('');
 }
 
-async function fetchJsonFallback(localPath, rawName){
-  for(const u of [localPath, RAW_BASE+rawName]){
-    try{const r=await fetch(u);if(r.ok)return await r.json()}catch(_){}
-  }
-  return null;
+async function fetchJson(u){
+  try{const r=await fetch(u);return r.ok?await r.json():null}catch(_){return null}
 }
 
 function renderLiveStatus(st){
   const grid=document.getElementById('liveStatusGrid');
   if(!grid||!st||!st.keyless_gateways)return;
   const s=st.summary||{};
+  /* GitHub starts scheduled jobs late or not at all, so green dots may be from yesterday */
+  const hours=Math.round((Date.now()-Date.parse((st.updated_at||'').replace(' UTC','Z').replace(' ','T')))/36e5);
+  const old=!(hours<=6);
   const sub=document.getElementById('statusSubtitle');
   if(sub){
-    sub.innerHTML=`Обновлено <b>${esc(st.updated_at||'—')}</b> · Сейчас отвечают <b>${s.keyless_live_now||0}/${s.keyless_total||0}</b> keyless LLM-шлюзов · Медиана TTFT: <b>${s.keyless_median_ttft_ms!=null?s.keyless_median_ttft_ms+' мс':'—'}</b> · За 24 часа успешны <b>${s.keyless_avg_uptime_24h_pct??'—'}%</b> проверок.`;
+    sub.innerHTML=`${old?`<b class="warn">Данные устарели: последняя проверка была ${hours} ч назад.</b>`:`Проверено <b>${esc(st.updated_at||'—')}</b>`} · ${old?'Тогда отвечали':'Сейчас отвечают'} <b>${s.keyless_live_now||0}/${s.keyless_total||0}</b> keyless LLM-шлюзов · Медиана TTFT: <b>${s.keyless_median_ttft_ms!=null?s.keyless_median_ttft_ms+' мс':'—'}</b> · За 24 часа успешны <b>${s.keyless_avg_uptime_24h_pct??'—'}%</b> проверок.`;
   }
   const liveBox=document.getElementById('statLiveNow');
   if(liveBox&&s.keyless_total){
-    liveBox.textContent=`${s.keyless_live_now}/${s.keyless_total} + 280`;
+    liveBox.textContent=`${s.keyless_live_now} из ${s.keyless_total}`;
   }
   grid.innerHTML=st.keyless_gateways.map(g=>{
     const dot=g.ok?'#22c55e':'#ef4444';
     const bars=(g.history||[]).slice(-12).map(h=>`<span title="${esc(h.ts||'')}: ${h.ok?'OK':'ERR'}" style="display:inline-block;width:7px;height:14px;border-radius:2px;background:${h.ok?'#22c55e':'#ef4444'};opacity:.9"></span>`).join('');
-    return `<div class="card" style="padding:14px;display:flex;flex-direction:column;gap:8px">
+    return `<div class="ccard" style="${old?'opacity:.65':''}">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
         <div style="display:flex;align-items:center;gap:8px;min-width:0">
           <span style="width:9px;height:9px;border-radius:50%;background:${dot};flex:none"></span>
           <b style="font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(g.name)}</b>
         </div>
-        <span style="font-family:var(--mono);font-size:11.5px;font-weight:700;padding:2px 7px;border-radius:6px;background:var(--bg-2);border:1px solid var(--border)">Score ${g.reliability_score??0}</span>
+        <span style="font-family:var(--mono);font-size:11.5px;font-weight:700;padding:2px 7px;border-radius:6px;background:var(--surface);border:1px solid var(--border)">Score ${g.reliability_score??0}</span>
       </div>
       <div style="font-family:var(--mono);font-size:11.5px;color:var(--text-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(g.returned_model||g.requested_model||'auto')}</div>
       <div style="display:flex;gap:12px;font-size:12px;color:var(--text-2);flex-wrap:wrap">
@@ -995,40 +1207,39 @@ function renderLiveStatus(st){
   }).join('');
 }
 
+async function loadModels(){
+  if(MODELS.length)return;
+  $('modPagerInfo').textContent='Загружаю…';
+  const mod=await fetchJson(RAW_BASE+'models_index.json');
+  if(!mod?.entries){$('modPagerInfo').textContent='Не загрузилось. Откройте вкладку ещё раз.';return}
+  MODELS=mod.entries;
+  FAMILIES=mod.families||[];
+  renderFamChips();
+  renderModels();
+}
+
 async function boot(){
+  const want=readUrl();
   renderDeptChips();
   renderStaticGrids();
   renderWebIdeConfigs();
   runWebCalc();
-  const [cat, mod, st] = await Promise.all([
-    fetchJsonFallback('../data/catalog.json','catalog.json'),
-    fetchJsonFallback('../data/models_index.json','models_index.json'),
-    (async()=>{
-      for(const u of ['status.json','https://raw.githubusercontent.com/7shdcd77cb-ship-it/awesome-free-ai-apis/main/docs/status.json']){
-        try{const r=await fetch(u);if(r.ok)return await r.json()}catch(_){}
-      }
-      return null;
-    })()
-  ]);
-  if(st) renderLiveStatus(st);
-  if(cat&&cat.providers){
-    CATALOG=cat.providers;
-    const nc=CATALOG.filter(p=>!p.card_required).length;
-    const kl=CATALOG.filter(p=>p.signup==='no_account'&&p.department!=='09-local-and-selfhosted-oss'&&(p.api_probe_status==='api_200_json'||p.api_probe_status==='api_200')).length;
-    document.getElementById('statTotal').textContent=CATALOG.length.toLocaleString('ru-RU');
-    document.getElementById('statNoCard').textContent=nc.toLocaleString('ru-RU');
-    document.getElementById('statKeyless').textContent=kl.toLocaleString('ru-RU');
-    document.getElementById('cntApis').textContent=CATALOG.length.toLocaleString('ru-RU');
-    document.getElementById('expSubtitle').textContent=`Актуальный срез от ${cat.verified_at||'2027-01-01'} · ${CATALOG.length.toLocaleString('ru-RU')} живых API без реф-ссылок и мусора.`;
-    renderApis();
-  }
-  if(mod&&mod.entries){
-    MODELS=mod.entries;
-    FAMILIES=mod.families||[];
-    document.getElementById('cntModels').textContent=MODELS.length.toLocaleString('ru-RU');
-    renderFamChips();
-    renderModels();
-  }
+  saveStack();
+  fetchJson('status.json').then(st=>st&&renderLiveStatus(st));
+  const cat=await fetchJson('catalog.min.json')||await fetchJson(RAW_BASE.replace('/data/','/docs/')+'catalog.min.json');
+  if(!cat?.providers){$('expSubtitle').textContent='Каталог не загрузился. Проверьте интернет и обновите страницу.';return}
+  CATALOG=cat.providers;
+  for(const p of CATALOG){p.low=p.n.toLowerCase();p.hay=`${p.n} ${p.f||''} ${p.l||''} ${p.m||''} ${p.u} ${p.d}`.toLowerCase()}
+  BY_ID=new Map(CATALOG.map(p=>[p.id,p]));
+  const num=n=>n.toLocaleString('ru-RU');
+  $('statTotal').textContent=$('cntApis').textContent=num(CATALOG.length);
+  $('statNoCard').textContent=num(CATALOG.filter(p=>!p.c).length);
+  $('statKeyless').textContent=num(CATALOG.filter(p=>p.s==='no_account'&&p.d!=='09-local-and-selfhosted-oss'&&(p.pr==='api_200_json'||p.pr==='api_200')).length);
+  $('expSubtitle').textContent=`Проверка от ${cat.verified_at}: ${num(CATALOG.filter(p=>!p.st).length)} из ${num(CATALOG.length)} сайтов ответили роботу.`;
+  booted=true;
+  renderApis();
+  if(want.tab!=='apis')openExpTab(want.tab);
+  if(want.id)openCard(want.id);
 }
 boot();
 </script>

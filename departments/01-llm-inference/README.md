@@ -3,7 +3,7 @@
 
 OpenAI & Anthropic-compatible inference APIs, keyless endpoints, `:free` routers, permanent free tiers, and embeddings.
 
-**617 live-verified entries** · **603 no credit card** · **38 keyless** · Last verified `2027-01-02`
+**619 live-verified entries** · **605 no credit card** · **38 keyless** · Last verified `2027-01-02`
 
 [🏠 Home](../../README.md) · [🇷🇺 Русская версия](../../README.ru.md) · [🔑 Flagships](../../providers/README.md) · [🪦 Graveyard](../../changelog/graveyard.md)
 
@@ -13,12 +13,12 @@ OpenAI & Anthropic-compatible inference APIs, keyless endpoints, `:free` routers
 
 | Section | Live Entries | No Card | Keyless | What's Inside |
 |---|---:|---:|---:|---|
-| **[Keyless & Permanent Free LLM APIs](keyless-and-permanent.md)** | **122** | 122 | 33 | Zero-account endpoints and ongoing free LLM tiers whose quotas reset automatically. |
-| **[Renewable Credits & Multi-Model Gateways](renewable-and-gateways.md)** | **201** | 192 | 0 | Daily/weekly/monthly renewing allowances and multi-model gateways behind one key. |
-| **[Trial Credits & Sovereign / Regional Clouds](trials-and-regional.md)** | **258** | 253 | 0 | One-time token/credit trials plus EU, APAC, and sovereign developer LLM clouds. |
-| **[Embeddings, Rerankers & Moderation](embeddings-and-rerank.md)** | **36** | 36 | 5 | Free vector embedding models, RAG rerankers, classification, and guardrail APIs. |
+| **[Keyless & Permanent Free LLM APIs](keyless-and-permanent.md)** | **121** | 121 | 33 | Zero-account endpoints and ongoing free LLM tiers whose quotas reset automatically. |
+| **[Renewable Credits & Multi-Model Gateways](renewable-and-gateways.md)** | **199** | 190 | 0 | Daily/weekly/monthly renewing allowances and multi-model gateways behind one key. |
+| **[Trial Credits & Sovereign / Regional Clouds](trials-and-regional.md)** | **262** | 257 | 0 | One-time token/credit trials plus EU, APAC, and sovereign developer LLM clouds. |
+| **[Embeddings, Rerankers & Moderation](embeddings-and-rerank.md)** | **37** | 37 | 5 | Free vector embedding models, RAG rerankers, classification, and guardrail APIs. |
 
-## ⭐ Top Flagship Picks (95)
+## ⭐ Top Flagship Picks (92)
 
 | Provider | Sign-up | What's Free | Limits |
 |---|---|---|---|
@@ -28,10 +28,9 @@ OpenAI & Anthropic-compatible inference APIs, keyless endpoints, `:free` routers
 | **[Free.ai API](../../providers/free-ai-api.md)** | 🔓 No account | Zero-signup, keyless OpenAI-compatible `/v1/chat/completions` endpoint with 12 free open-model aliases (32K context) | 32K context, instant keyless POST (~350ms latency); fair-use IP rate limits |
 | **[FreeInference](../../providers/freeinference.md)** | ✉️ Email | Permanent free OpenAI + native Anthropic endpoint for open models (no card) | No published hard daily cap; fair-use concurrency |
 | **[FreeLLMs](../../providers/freellms.md)** | 🔓 No account | Keyless community OpenAI-compatible chat endpoint + 14 keyless MCP SSE tools | Shared community rate limits per IP |
-| **[GitHub Models](../../providers/github-models.md)** | 🔑 OAuth | Free OpenAI-compatible inference using any GitHub PAT (no credit card): GPT, DeepSeek, Llama, Grok, Mistral | 50–150 req/day depending on model tier (Low/High); Copilot tier raises caps |
 | **[Google AI Studio (Gemini API)](../../providers/google-ai-studio-gemini-api.md)** | 🔑 OAuth | Permanent free Gemini API tier (no credit card): Gemini Flash & Flash-Lite models + 1M context + multimodal vision/audio | Per-model RPM/RPD shown live in AI Studio console (typically 5–15 RPM, 100–1,000 RPD) |
 | **[GrexLabs](../../providers/grexlabs.md)** | ✉️ Email | 30 free-marked `:free` routes out of 304 models + $5 bonus on email verification, no card | Free `sk-gl-` key unlocked on signup; `auto:free` smart router included |
-| **[Groq](../../providers/groq.md)** | 🔑 OAuth | Ultra-fast LPU permanent free tier (no card): GPT-OSS 120B, Qwen, Llama 3.3 70B, Whisper STT | 30 RPM, 6K–12K TPM, 1,000–14,400 RPD depending on model |
+| **[Groq](../../providers/groq.md)** | 🔑 OAuth | Ultra-fast LPU permanent free tier (no card): GPT-OSS 120B / 20B, Qwen 3.8 27B, Whisper STT | 10 RPM, 100 req/day, 8K TPM, 200K tokens/day per chat model |
 | **[Kilo AI Gateway](../../providers/kilo-ai-gateway.md)** | 🔓 No account | 11+ free open models with anonymous IP access (no account required) or free Kilo account | Up to 200 req/hour per IP on free models |
 | **[LockLLM](../../providers/lockllm.md)** | ✉️ Email | Unlimited safe prompt scanning is ALWAYS FREE (only $0.0001 per detected threat) plus free starter credits, BYOK proxy, PII stripping… | Unlimited free scans on clean/safe prompts; free starter credits cover initial threa… |
 | **[ModelScope API-Inference (Alibaba)](../../providers/modelscope-api-inference-alibaba.md)** | 📱 Phone | 20+ permanent free open-weight frontier models (Qwen, DeepSeek, GLM) hosted by Alibaba | Daily free call quota (2,000 calls/day across models); dynamic concurrency |
@@ -42,5 +41,6 @@ OpenAI & Anthropic-compatible inference APIs, keyless endpoints, `:free` routers
 | **[Routeway](../../providers/routeway.md)** | ✉️ Email | Permanent `:free` model routing tier (no card) | 5 RPM, 200 req/day on `:free` models |
 | **[SiliconFlow](../../providers/siliconflow.md)** | ✉️ Email | Permanent $0 open-weight models + starter credit on signup | Fixed per-model free RPM/TPM visible in console |
 | **[System Duo (vLLM Semantic Router)](../../providers/system-duo-vllm-semantic-router.md)** | 🔓 No account | Free one-click API key (no account, no card) for vLLM Semantic Router auto-routing (vllm-sr/auto) and Mobius-1 Flash on AMD Instinct | 20 RPM, 60K TPM, 756K RPD (research/developer use) |
+| **[TensorNet App](../../providers/tensornet-app.md)** | 🔓 No account | Keyless free Qwen3 14B OpenAI-compatible inference API with no signup, no key, and no card | 6 RPM, 2 concurrent requests, 200 requests/day per user (3,000/day shared global poo… |
 
 📦 Machine-readable export for this department: [`data/by_department/01-llm-inference.json`](../../data/by_department/01-llm-inference.json)

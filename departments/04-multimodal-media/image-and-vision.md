@@ -3,7 +3,7 @@
 
 FLUX/SDXL APIs, background removal, upscaling, object detection, avatars, and free stock media.
 
-**258 live-verified entries** · **255 no card** · **118 keyless** · Verified `2027-01-02`
+**262 live-verified entries** · **259 no card** · **120 keyless** · Verified `2027-01-02`
 
 [← 🎨 Multimodal Media (Audio, Image, Video & 3D)](README.md) · [🏠 Home](../../README.md) · [🇷🇺 Русская версия](../../README.ru.md) · [🔑 Flagships](../../providers/README.md)
 
@@ -269,6 +269,10 @@ FLUX/SDXL APIs, background removal, upscaling, object detection, avatars, and fr
 | **[Stable Diffusion XL Bot (@StableDiffusion_robot)](https://t.me/StableDiffusion_robot)** | 🔁 Renewable | ✈️ Telegram | Free daily Stable Diffusion XL 1.0 text-to-image generation directly inside Telegram with zero external signup. | 11 free SDXL 1.0 image generations/day per Telegram account | Telegram chat interface only; SDXL 1.0 baseline (no FLUX/Midjourney v7 on free quota). |
 | **[Dreamforge AI Bot (@dreamforgeofficial_bot)](https://t.me/dreamforgeofficial_bot)** | 🔁 Renewable | ✈️ Telegram | Free daily FLUX & Z Image Turbo AI image generator directly inside Telegram. | 2 free credits/day renewing automatically (stated in bot bio) | Modest 2 credits/day free quota; Telegram bot interface only. |
 | **[PixRouter](https://pixrouter.com)** | 🔁 Renewable | ✉️ Email | Free image & multimodal generation API router credits on signup | Free image & multimodal generation API router credits on signup | — |
+| **[Unsplash API](https://unsplash.com/developers)** | 🟢 Permanent | ✉️ Email | Free developer API to search and download millions of free-to-use photos | Up to 1,000 requests/hour on the Free tier | Registration as a developer is required. Unsplash+ images need the Enterprise tier. |
+| **[Atelier AI](https://atelieraistudios.com/)** | 🟢 Permanent | ✉️ Email | Free tier (no card, no watermark) AI e-commerce product photography generator for listing-ready studio & lifestyle shots | Watermark-free product scene generations with background cleanup and e-commerce catalog formatting… | Large catalog sync (Shopify/WooCommerce) and bulk batch generation require paid plans. |
+| **[Jdenticon](https://jdenticon.com/)** | 🛠️ OSS | 🔓 No account | Open-source zlib-licensed deterministic SVG/PNG geometric identicon generator library (JS, Node, .NET, PHP) & web studio | Unlimited local identicon rendering from any string/hash with customizable hue, lightness, padding,… | Library/SDK-based (no central hosted image proxy API). |
+| **[Vectorpea](https://www.vectorpea.com/)** | 🔓 Keyless | 🔓 No account | 100% free keyless in-browser vector graphics & SVG editor (Adobe Illustrator alternative by the Photopea creator) supporting AI, SVG, EPS, PDF &… | Unlimited client-side vector editing, path manipulation, bitmap-to-vector workflows & SVG/PDF/PNG e… | Ad-supported browser application with no headless cloud REST API; complex multi-artboard Illustrato… |
 
 ---
 <sub>Maintained by <a href="https://t.me/AlStack">иишко (@AlStack)</a> · Found a broken link or changed limit? <a href="../../CONTRIBUTING.md">Open a PR or Issue</a>.</sub>

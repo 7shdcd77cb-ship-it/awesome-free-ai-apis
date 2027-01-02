@@ -5,17 +5,17 @@
 ## Overview
 
 - **Official URL:** [https://console.groq.com/](https://console.groq.com/)
-- **Free offer (EN):** Ultra-fast LPU permanent free tier (no card): GPT-OSS 120B, Qwen, Llama 3.3 70B, Whisper STT
-- **Бесплатно (RU):** Сверхбыстрый LPU-инференс навсегда без карты: GPT-OSS 120B, Qwen, Llama 3.3 70B, Whisper STT
-- **Limits & Quotas:** 30 RPM, 6K–12K TPM, 1,000–14,400 RPD depending on model
+- **Free offer (EN):** Ultra-fast LPU permanent free tier (no card): GPT-OSS 120B / 20B, Qwen 3.8 27B, Whisper STT
+- **Бесплатно (RU):** Сверхбыстрый LPU-инференс навсегда без карты: GPT-OSS 120B / 20B, Qwen 3.8 27B, Whisper STT
+- **Limits & Quotas:** 10 RPM, 100 req/day, 8K TPM, 200K tokens/day per chat model
 - **Credit card required:** No
 - **OpenAI-compatible API:** ✅ Yes
 - **Native Anthropic API:** —
 - **API Base URL:** `https://api.groq.com/openai/v1`
-- **Verified sample models:** `openai/gpt-oss-120b`, `llama-3.3-70b-versatile`, `whisper-large-v3-turbo`
+- **Verified sample models:** `openai/gpt-oss-120b`, `openai/gpt-oss-20b`, `whisper-large-v3-turbo`
 
 > [!NOTE]
-> **Honest caveat:** Strict TPM caps on free tier; ideal for low-latency chat & fast tool calls.
+> **Honest caveat:** Limits were cut in December 2026 (30 RPM and 1,000+ req/day before). Llama 3.3 70B and 3.1 8B were shut down on 2026-08-16.
 
 ## Quickstart (OpenAI-Compatible)
 

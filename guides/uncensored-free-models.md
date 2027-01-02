@@ -11,13 +11,11 @@ Every hosted endpoint below passed live **HTTP 200** verification (zero `403`/WA
 | **[OpenRouter — Venice Dolphin :free](https://openrouter.ai/cognitivecomputations/dolphin-mistral-24b-venice-edition:free)** | 50 req/day free (no card) · ZDR option | `dolphin-mistral-24b-venice-edition:free`, `hermes-3-llama-3.1-405b:free` | `https://openrouter.ai/api/v1` |
 | **[Pollinations.ai](https://text.pollinations.ai)** | **100% Keyless · Zero Signup** | `evil`, `mistral`, `deepseek`, `qwen-coder` | `https://text.pollinations.ai/openai` |
 | **[Venice.ai](https://venice.ai)** | Free web + API · Zero prompt logging | `venice-uncensored`, `deepseek-v4-1-flash-uncensored`, `glm-heretic` | `https://api.venice.ai/api/v1` |
-| **[Chutes.ai](https://chutes.ai)** | Decentralized Bittensor free dev tier | `DeepSeek-V3`, `DeepSeek-R1`, `Hermes-3-70B` | `https://llm.chutes.ai/v1` |
 | **[Nous Research Portal](https://portal.nousresearch.com)** | Free developer access · High steerability | `Hermes-3-Llama-3.1-70B`, `Hermes-3-405B`, `DeepHermes-3` | `https://inference-api.nousresearch.com/v1` |
 | **[AI Horde (Kobold Horde)](https://aihorde.net)** | **100% Keyless** (anon key `0000000000`) | `dolphin-2.9`, `L3-8B-Stheno`, `Midnight-Miqu` | `https://aihorde.net/api/v2` |
 | **[Mancer Tech](https://mancer.tech)** | 4,000,000 free starter credits | `mytholite`, `weaver`, `dolphin-2.9` | `https://neuro.mancer.tech/oai/v1` |
 | **[HuggingFace Router](https://huggingface.co/models?other=abliterated)** | Monthly free serverless credits (no card) | Community `abliterated`, `Dolphin`, `Hermes` | `https://router.huggingface.co/v1` |
 | **[Featherless.ai](https://featherless.ai)** | 3,000+ HuggingFace abliterated/RP weights | `Qwen2.5-72B-abliterated`, `L3.3-70B-Euryale` | `https://api.featherless.ai/v1` |
-| **[ArliAI](https://www.arliai.com)** | Free tier · Unfiltered open weights | `Mistral-Nemo-12B`, `Llama-3.3-70B-Abliterated` | `https://api.arliai.com/v1` |
 | **[ElectronHub](https://www.electronhub.ai)** | Free daily credits | `dolphin-mistral-24b`, `hermes-3-405b` | `https://api.electronhub.ai/v1` |
 | **[Abliteration.ai](https://abliteration.ai)** | Specialized abliterated frontier API | `abliterated-large-flash`, `abliterated-large-v2` | `https://api.abliteration.ai/v1` |
 

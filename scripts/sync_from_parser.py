@@ -136,6 +136,7 @@ def main() -> int:
             if m:
                 seen_gh.add(m.group(1).lower().removesuffix(".git"))
     used_ids = {p["id"] for p in providers}
+    buried = {re.sub(r"\W", "", g["name"].lower()) for g in json.loads((DATA_DIR / "graveyard.json").read_text(encoding="utf-8"))["entries"]}
 
     today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
     candidates: list[dict[str, Any]] = []
@@ -164,6 +165,9 @@ def main() -> int:
         name = clean_provider_name(str(h.get("name") or h.get("title") or host), url, host)
         offer = str(h.get("free_offer") or h.get("summary") or h.get("details") or f"Free AI / developer tier on {host}").strip()[:220]
         if FORBIDDEN_RE.search(f"{name} {offer} {url}"):
+            continue
+        if re.sub(r"\W", "", name.lower()) in buried:
+            print(f"  [sync] SKIP, it is in the graveyard: {name}")
             continue
         dept, subcat = classify(h)
         base_id = re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")[:60] or "provider"

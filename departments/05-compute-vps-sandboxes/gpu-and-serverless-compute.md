@@ -3,7 +3,7 @@
 
 Recurring GPU credits, T4/P100/H200 notebook runtimes, and serverless GPU inference hosts.
 
-**41 live-verified entries** · **37 no card** · **2 keyless** · Verified `2027-01-02`
+**44 live-verified entries** · **40 no card** · **2 keyless** · Verified `2027-01-02`
 
 [← 🖥️ Compute, Agent Sandboxes, VPS & GPU Cloud](README.md) · [🏠 Home](../../README.md) · [🇷🇺 Русская версия](../../README.ru.md) · [🔑 Flagships](../../providers/README.md)
 
@@ -52,6 +52,9 @@ Recurring GPU credits, T4/P100/H200 notebook runtimes, and serverless GPU infere
 | **[JANCTION Render](https://render.janction.jp/pricing)** | 🔁 Renewable | 🔓 No account | Serverless GPU Blender (Cycles/EEVEE) rendering API & MCP server on NVIDIA RTX PRO 6000 Blackwell GPUs in Tokyo: keyless 100 JPY welcome credit… | 1,000 free GPU-seconds (100 JPY, 14 days, no card) + 4,000 GPU-seconds bonus on card save + permane… | Specialized for Blender GPU rendering rather than arbitrary Python/CUDA training; inputs and output… |
 | **[HOST360 Public Cloud & GPU](https://www.host360.ai/public-cloud)** | 🎁 Trial | ✉️ Email | Hourly public cloud & enterprise GPU infrastructure (H100, H200, B200, VMs, Kubernetes, S3 object storage) with ₹5,000 (~$60) free credits and n… | ₹5,000 (~$60 USD) free starter cloud credits, no credit card required | One-time ₹5,000 trial credits billed hourly against active VMs/GPUs; primary data centres in India,… |
 | **[Flex AI](https://flex.ai)** | 🎁 Trial | ✉️ Email | Free AI compute / GPU inference starter tier | Free AI compute / GPU inference starter tier | — |
+| **[NSF ACCESS (ACCESS-CI)](https://access-ci.org/)** | 🏛️ Grant | 📝 Apply | Free US NSF-funded national supercomputing & GPU cluster grants (NVIDIA H100, A100, V100 & high-memory HPC nodes across Delta, Jetstream2, Bridg… | Explore tier: up to 400,000 compute credits (fast lightweight review); Discover/Accelerate/Maximize… | Eligibility restricted to researchers, educators, and students at US-affiliated academic or non-pro… |
+| **[nafnaf.ai](https://nafnaf.ai/)** | 🟢 Permanent | ✉️ Email | Free Models — GPU rentals and Qwen3.8 Flash-Next inference at half OpenRouter's Qwen3.8 Flash token rates. De | See official pricing/dashboard | GPU rentals and Qwen3.8 Flash-Next inference at half OpenRouter's Qwen3.8 Flash token rates. DeepSe… |
+| **[Immers.Cloud](https://en.immers.cloud/)** | 🎁 Trial | ✉️ Email | No minimum commitment; CPU nodes from $0.007/hr and pay-per-minute GPU pause/resume (pay only storage when stopped) | Per-second/hourly cloud GPU servers (RTX 4090, L40S, A100, H100, Tesla V100/T4) with ready-to-run A… | Supports snapshotting stopped GPU VMs so ComfyUI/vLLM environments resume without redownloading 50G… |
 
 ---
 <sub>Maintained by <a href="https://t.me/AlStack">иишко (@AlStack)</a> · Found a broken link or changed limit? <a href="../../CONTRIBUTING.md">Open a PR or Issue</a>.</sub>
