@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import json
 import re
+import sys
 from pathlib import Path
 from typing import Any
 
@@ -551,8 +552,11 @@ def main() -> None:
 
     for cname, ccfg in default_combos.items():
         gone = [m["provider"] for m in ccfg["members"] if m["provider"] not in valid_pids]
-        if gone:  # dropping them in silence is how a combo ends up empty
-            raise SystemExit(f"[build_models_index.py] {cname}: no such provider in the presets: {', '.join(gone)}")
+        if gone:  # the nightly audit removes dead services, and it must not stop here because of one of them
+            print(f"[build_models_index.py] {cname}: left out, no such provider in the presets: {', '.join(gone)}", file=sys.stderr)
+            ccfg["members"] = [m for m in ccfg["members"] if m["provider"] not in gone]
+        if not ccfg["members"]:
+            raise SystemExit(f"[build_models_index.py] {cname}: nobody is left in this combo, pick other providers")
 
     presets_payload = json.dumps(
         {
