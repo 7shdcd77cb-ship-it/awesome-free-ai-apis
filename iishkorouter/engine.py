@@ -46,7 +46,22 @@ from features import (
     scan_local_environment,
     vendor_entry,
 )
-from token_compactor import ContextRecallStore, compact_anthropic_payload, compact_openai_messages, estimate_payload_tokens, estimate_tokens
+from routing_extras import (
+    CLIENT_KEY,
+    REQUEST_OPTS,
+    ModelMemory,
+    add_to_last_user,
+    apply_preferences,
+    daily_limit,
+    is_context_error,
+    is_model_missing,
+    last_question,
+    search_note,
+    split_variants,
+    used_last_day,
+    window_in_row,
+)
+from token_compactor import ContextRecallStore, compact_anthropic_payload, compact_openai_messages, estimate_payload_tokens, estimate_tokens, scrub_secrets
 from translator import (
     anthropic_error_event,
     anthropic_to_openai_request,
@@ -68,6 +83,8 @@ except ImportError:
     from iishkorouter.version import USER_AGENT
 
 log = logging.getLogger("iishkorouter")
+
+STRATEGIES = ("fallback", "round-robin", "smart-routing", "abuz-rank", "cascade", "fusion", "swarm", "race", "quota-aware", "last-good")
 
 ROUTER_DIR = Path(__file__).resolve().parent
 PRESETS_PATH = ROUTER_DIR / "presets.json"
@@ -124,6 +141,7 @@ class Plan(NamedTuple):
     targets: list[dict[str, Any]]
     decision: str
     smart: dict[str, Any] | None = None  # what the smart router saw in the task, for its log
+    online: bool = False  # `:online`: put web search results into the prompt
 
 
 class GuardrailBlocked(PermissionError):
@@ -178,6 +196,8 @@ class IishkoRouterEngine:
         self.sse_subscribers: list[asyncio.Queue[dict[str, Any]]] = []
         self._webhook_cooldowns: dict[str, float] = {}
         self._picks = 0
+        self.models = ModelMemory()
+        self.last_good: dict[str, tuple[str, str]] = {}  # combo -> who answered last
         self._auto_models: dict[str, tuple[str, float]] = {}  # provider -> (what `auto` means there, valid until)
         self.started_at = time.time()
         self.client = httpx.AsyncClient(
@@ -261,6 +281,7 @@ class IishkoRouterEngine:
                     decision TEXT
                 )"""
             )
+            conn.execute("CREATE INDEX IF NOT EXISTS telemetry_ts ON telemetry (ts)")
             conn.commit()
 
     def reload(self) -> None:
@@ -567,7 +588,7 @@ class IishkoRouterEngine:
         if not name:
             raise ValueError("Combo name required")
         strategy = config.get("strategy", "fallback")
-        if strategy not in ("fallback", "round-robin", "smart-routing", "abuz-rank", "cascade", "fusion", "swarm", "race"):
+        if strategy not in STRATEGIES:
             raise ValueError(f"Unsupported strategy: {strategy}")
         clean = {
             "strategy": strategy,
@@ -602,6 +623,7 @@ class IishkoRouterEngine:
 
     def reset_circuit(self, provider_id: str) -> None:
         self.breakers[provider_id] = BreakerState()
+        self.models.unlock(provider_id)
         for slot in self.key_pools.get(provider_id, []):
             slot.cooldown_until = 0.0
             slot.failures = 0
@@ -707,6 +729,17 @@ class IishkoRouterEngine:
             except Exception:
                 pass
 
+    def _blame_request(self, pid: str, model: str, status: int, err: str, request: dict[str, Any]) -> bool:
+        """A prompt that does not fit or a model that is gone: remember it, and do not punish the whole provider."""
+        if is_context_error(status, err):
+            self.models.refused_size(pid, model, estimate_payload_tokens(request.get("system"), request.get("messages"), request.get("tools")), err)
+            return True
+        if is_model_missing(status, err):
+            self.models.lock(pid, model, err)
+            self._emit_event({"type": "model_locked", "ts": time.time(), "provider_id": pid, "model": model, "error": err[:140]})
+            return True
+        return False
+
     def _record_failure(self, pid: str, slot: KeySlot | None, status: int, err: str, latency_ms: int = 0) -> None:
         now = time.time()
         if slot:
@@ -767,6 +800,7 @@ class IishkoRouterEngine:
                     "cooldown_sec": max(0, int(br.open_until - now)) if br.state == "OPEN" else 0,
                     "last_error": br.last_error,
                     "ready": self.is_provider_ready(pid),
+                    "locked_models": self.models.locked(pid),
                 }
             )
         items.sort(key=lambda x: (0 if x["status"] == "open" else (1 if x["status"] == "degraded" else 2), -x["samples"], x["name"].lower()))
@@ -795,6 +829,11 @@ class IishkoRouterEngine:
         decision: str = "",
     ) -> None:
         ts = time.time()
+        if ok and not cache_hit:
+            self.last_good[combo] = (provider_id, model)
+            self.models.unlock(provider_id, model)
+        if CLIENT_KEY.get():
+            self.cp.add_key_tokens(CLIENT_KEY.get(), prompt_tokens + completion_tokens)
         ev = {
             "ts": ts,
             "combo": combo,
@@ -843,7 +882,7 @@ class IishkoRouterEngine:
         if hw:
             ok_cnt = sum(1 for _, o, _, _ in hw if o)
             ok_rate = 100.0 * ok_cnt / len(hw)
-            ok_lats = sorted(int(lat) for _, o, _, lat in hw if o and lat > 0)
+            ok_lats = sorted(int(lat) for _, o, lat, _ in hw if o and lat > 0)
             rt_lat = ok_lats[len(ok_lats) // 2] if ok_lats else None
             lat_bonus = max(0.0, min(20.0, 20.0 * (6000.0 - float(rt_lat or 3000)) / 5600.0)) if ok_cnt else 0.0
             rt_score = ok_rate * 0.80 + lat_bonus
@@ -900,6 +939,7 @@ class IishkoRouterEngine:
             "rpm_current": rpm_now,
             "req_5h": win_5h,
             "req_24h": win_24h,
+            "locked_models": self.models.locked(pid),
         }
 
     def list_providers(self, q: str = "", only_configured: bool = False, only_keyless: bool = False) -> list[dict[str, Any]]:
@@ -999,12 +1039,54 @@ class IishkoRouterEngine:
             return {"task_type": "reasoning", "desired_role": "reasoning", "reason": "Complex reasoning / architecture -> flagship reasoning pool"}
         return {"task_type": "research", "desired_role": "research", "reason": "Research / general query -> fast free API pool"}
 
-    def _resolve_targets(self, model_req: str, messages: list[dict[str, Any]], has_tools: bool) -> Plan:
+    def quota_left(self) -> dict[str, float]:
+        """Share of the free daily requests that is left, 0 to 1, for providers that state a limit."""
+        with db_conn(self.db_path) as conn:
+            used = used_last_day(conn)
+        left = {}
+        for pid, p in self.providers.items():
+            if limit := daily_limit(p):
+                left[pid] = max(0.0, 1.0 - used.get(pid, 0) / (limit * max(1, len(self.key_pools.get(pid) or []))))
+        return left
+
+    def plan_request(self, payload: dict[str, Any], messages: list[dict[str, Any]], has_tools: bool, default_model: str) -> tuple[Plan, dict[str, Any]]:
+        """Who answers, with the OpenRouter fields `models` (a fallback list) and `provider` taken into account.
+        Returns the plan and the payload without the fields that were used up."""
+        prefs = payload.get("provider") if isinstance(payload.get("provider"), dict) else {}
+        more = payload.get("models") if isinstance(payload.get("models"), list) else []
+        names = list(dict.fromkeys(str(n) for n in (payload.get("model"), *more) if n)) or [default_model]
+        first = self._resolve_targets(names[0], messages, has_tools, prefs)
+        if first.strategy == "direct" and first.targets[0]["provider"] == "openrouter":
+            return first, payload  # OpenRouter knows both fields itself
+        drop = {"models"} | ({"provider"} if self._is_ours(names[0]) else set())
+        targets = list(first.targets)
+        for name in names[1:]:
+            have = {(t["provider"], t["model"]) for t in targets}
+            targets += [t for t in self._resolve_targets(name, messages, has_tools, prefs).targets if (t["provider"], t["model"]) not in have]
+        if prefs:
+            first = first._replace(use_cache=False)  # the stored answer may come from a provider that is not wanted now
+        if len(names) > 1:
+            first = first._replace(targets=targets[:12], decision=f"{first.decision} + models[{len(names) - 1}]")
+        return first, {k: v for k, v in payload.items() if k not in drop}
+
+    def _is_ours(self, name: str) -> bool:
+        """A combo or an alias, with or without `:fast`, `:online` and the like."""
+        base = split_variants(name.strip())[0]
+        return base in self.combos or base.lower() in self.aliases
+
+    def _resolve_targets(
+        self, model_req: str, messages: list[dict[str, Any]], has_tools: bool, prefs: dict[str, Any] | None = None, variants: frozenset[str] = frozenset()
+    ) -> Plan:
         req_clean = model_req.strip()
+        # 0. `auto/coding:fast`. A model whose real name ends like this is left alone.
+        if req_clean not in self.combos and req_clean.lower() not in self.aliases and self._is_ours(req_clean):
+            base, found = split_variants(req_clean)
+            plan = self._resolve_targets(base, messages, has_tools, prefs, variants | found)
+            return plan._replace(online=plan.online or "online" in found)
         # 1. Persistent user-configured model alias
         aliased = self.aliases.get(req_clean.lower())
         if aliased and aliased.lower() != req_clean.lower():
-            return self._resolve_targets(aliased, messages, has_tools)
+            return self._resolve_targets(aliased, messages, has_tools, prefs, variants)
 
         # 1b. Conditional Routing Rules (prompt length / regex / tools / client header)
         rule_note = ""
@@ -1064,6 +1146,14 @@ class IishkoRouterEngine:
                 decision = f"round-robin offset={idx}"
             elif eff_strategy == "sticky-session":
                 decision = "sticky-session kv-cache affinity"
+            elif eff_strategy == "quota-aware":
+                left = self.quota_left()  # nobody knows the limit of the others: they go between the full and the empty ones
+                members.sort(key=lambda m: -left.get(m["provider"], 0.5))
+                decision = "quota-aware most free requests left first"
+            elif eff_strategy == "last-good":
+                lucky = self.last_good.get(req_clean)
+                members.sort(key=lambda m: (m["provider"], m["model"]) != lucky)
+                decision = f"last-good {lucky[0]}" if lucky else "last-good nobody answered yet"
             elif eff_strategy == "hedged-race":
                 eff_strategy = "race"  # the name `chat_completions` knows
                 members.sort(key=lambda m: self.effective_reliability(m["provider"])[1])
@@ -1081,6 +1171,15 @@ class IishkoRouterEngine:
                         if not (policy["reject_spoofed_models"] and fallback_m["provider"] in quarantine):
                             ready_members.append(fallback_m)
                             seen_p.add(fallback_m["provider"])
+            if "fast" in variants or (prefs or {}).get("sort") in ("latency", "throughput"):
+                ready_members.sort(key=lambda m: self.effective_reliability(m["provider"])[1])
+                decision += " :fast"
+            elif "best" in variants:
+                ready_members.sort(key=lambda m: -self.effective_reliability(m["provider"])[0])
+                decision += " :best"
+            ready_members = self.models.not_locked(ready_members)
+            if prefs:
+                ready_members = apply_preferences(ready_members, prefs, lambda n: resolve_provider_id(n, self.providers))
             max_hops = max(1, min(int(policy["max_fallback_hops"]), 12))
             ready_members = ready_members[:max_hops]
             return Plan(req_clean, eff_strategy, bool(c.get("token_saver", True)), bool(c.get("terse", False)), bool(c.get("cache", True)), ready_members, decision, smart)
@@ -1172,6 +1271,9 @@ class IishkoRouterEngine:
             return out | {"latency_ms": int((time.perf_counter() - t0) * 1000), "error": str(exc)[:160] or type(exc).__name__}
         rows = data.get("data") if isinstance(data, dict) else data
         models = [str(m.get("id") or m.get("name") or "") if isinstance(m, dict) else str(m) for m in rows] if isinstance(rows, list) else []
+        for row, name in zip(rows if isinstance(rows, list) else [], models):
+            if isinstance(row, dict) and name:
+                self.models.learn_window(pid, name, window_in_row(row))
         models = [m for m in models if m]
         if not models:
             return out | {"error": r.text[:160]}
@@ -1199,7 +1301,7 @@ class IishkoRouterEngine:
         return body
 
     async def _call_openai_upstream(self, pid: str, model: str, oai_payload: dict[str, Any]) -> tuple[int, dict[str, Any] | None, str, int]:
-        model = await self._real_model(pid, model)
+        asked, model = model, await self._real_model(pid, model)
         p = self.providers[pid]
         base = (p.get("api_base") or "").rstrip("/")
         if not base:
@@ -1234,6 +1336,8 @@ class IishkoRouterEngine:
                     self._record_success(pid, slot, latency_ms=lat)
                     return 200, data, "", lat
                 err = r.text[:240]
+                if self._blame_request(pid, asked, r.status_code, err, oai_payload):
+                    return r.status_code, None, err, lat
                 self._record_failure(pid, slot, r.status_code, err, latency_ms=lat)
                 last_st, last_err, last_lat = r.status_code, err, lat
                 # Rotate to next key in pool on auth/rate-limit errors
@@ -1248,7 +1352,7 @@ class IishkoRouterEngine:
         return last_st, None, last_err, last_lat
 
     async def _stream_openai_upstream(self, pid: str, model: str, oai_payload: dict[str, Any]) -> tuple[int, AsyncIterator[str] | None, str]:
-        model = await self._real_model(pid, model)
+        asked, model = model, await self._real_model(pid, model)
         p = self.providers[pid]
         base = (p.get("api_base") or "").rstrip("/")
         if not base:
@@ -1276,6 +1380,8 @@ class IishkoRouterEngine:
                 if resp.status_code != 200:
                     err_txt = (await resp.aread()).decode("utf-8", errors="ignore")[:240]
                     await resp.aclose()
+                    if self._blame_request(pid, asked, resp.status_code, err_txt, oai_payload):
+                        return resp.status_code, None, err_txt
                     self._record_failure(pid, slot, resp.status_code, err_txt)
                     last_st, last_err = resp.status_code, err_txt
                     if resp.status_code in (401, 403, 429) and pool_len > 1:
@@ -1361,6 +1467,8 @@ class IishkoRouterEngine:
                 if resp.status_code != 200:
                     err_txt = (await resp.aread()).decode("utf-8", errors="ignore")[:240]
                     await resp.aclose()
+                    if self._blame_request(pid, model, resp.status_code, err_txt, anth_payload):
+                        return resp.status_code, None, err_txt
                     self._record_failure(pid, slot, resp.status_code, err_txt)
                     last_st, last_err = resp.status_code, err_txt
                     if resp.status_code in (401, 403, 429) and pool_len > 1:
@@ -1642,8 +1750,10 @@ class IishkoRouterEngine:
         stream = bool(payload.get("stream", False))
         raw_messages = list(payload.get("messages") or [])
         has_tools = bool(payload.get("tools"))
-        plan = plan or self._resolve_targets(req_model, raw_messages, has_tools)
-        combo, strategy, token_saver, terse, use_cache, targets, decision, smart_meta = plan
+        if plan is None:
+            plan, payload = self.plan_request(payload, raw_messages, has_tools, req_model)
+        combo, strategy, token_saver, terse, use_cache, targets, decision, smart_meta, online = plan
+        opts = REQUEST_OPTS.get()
         if not targets:
             raise RuntimeError("No ready providers available. Add a free API key in iishkoRouter dashboard or reset circuit breakers.")
         if has_tools and strategy in ("fusion", "swarm"):
@@ -1662,11 +1772,15 @@ class IishkoRouterEngine:
             }
 
         safe_messages, settings, budget_cfg = self._admit(combo, tenant_id, raw_messages)
+        if online:
+            safe_messages, found = await self._with_web_search(safe_messages)
+            decision += f" :online {found}"
         safe_messages, payload, _pp_actions = apply_prompt_policy(safe_messages, payload, settings.get("prompt_policy") or {})
-        eff_token_saver = bool(token_saver and settings.get("token_saver", True))
-        eff_terse = bool(terse or settings.get("terse_mode", False))
-        eff_yagni = bool(settings.get("yagni_mode", False))
-        eff_cache = bool(use_cache and settings.get("cache_enabled", True))
+        untouched = opts.get("token_saver") == "off"
+        eff_token_saver = bool(token_saver and settings.get("token_saver", True)) and not untouched
+        eff_terse = bool(terse or settings.get("terse_mode", False)) and not untouched
+        eff_yagni = bool(settings.get("yagni_mode", False)) and not untouched
+        eff_cache = bool(use_cache and settings.get("cache_enabled", True)) and opts.get("cache") != "off"
         wants_json = isinstance(payload.get("response_format"), dict) and payload["response_format"].get("type") in ("json_object", "json_schema")
 
         compacted_msgs, saved_tokens = compact_openai_messages(
@@ -1684,7 +1798,7 @@ class IishkoRouterEngine:
         ckey = None
         if eff_cache and not stream and not has_tools:
             ckey = self._make_cache_key(tenant_id, combo, oai_req)
-            cached = self._cache_get(ckey)
+            cached = None if opts.get("cache") == "refresh" else self._cache_get(ckey)
             if cached:
                 self._log_telemetry(
                     combo=combo, strategy=strategy, provider_id=cached["_iishko"]["provider"], model=cached["_iishko"]["model"],
@@ -1693,6 +1807,7 @@ class IishkoRouterEngine:
                 return cached
 
         est_prompt_tok = estimate_payload_tokens(compacted_msgs, oai_req.get("tools"))
+        targets = self.models.that_fit(targets, est_prompt_tok)
         last_user_preview = next((str(m.get("content", "")) for m in reversed(raw_messages) if m.get("role") == "user"), "")
 
         def _make_tracked_stream(
@@ -1936,7 +2051,7 @@ class IishkoRouterEngine:
         """
         req_model = str(payload.get("model") or "auto/coding")
         oai_req = anthropic_to_openai_request(payload, req_model)
-        route = self._resolve_targets(req_model, oai_req["messages"], bool(payload.get("tools")))
+        route, payload = self.plan_request({**payload, "model": req_model}, oai_req["messages"], bool(payload.get("tools")), req_model)
         if not route.targets:
             raise RuntimeError("No ready providers available for Anthropic Messages API.")
 
@@ -1963,6 +2078,17 @@ class IishkoRouterEngine:
             return openai_to_anthropic_response(answer, answer["_iishko"]["model"], estimate_payload_tokens(oai_req["messages"], oai_req.get("tools")))
         raise RuntimeError("All providers failed for /v1/messages: " + " | ".join(errors[:5]))
 
+    async def _with_web_search(self, messages: list[dict[str, Any]]) -> tuple[list[dict[str, Any]], str]:
+        """`:online`. Returns the messages and a word for the log. A search that fails does not stop the answer."""
+        question = scrub_secrets(last_question(messages))[:300]
+        if not question:
+            return messages, "nothing to search for"
+        try:
+            note = search_note((await self.web_search(question))["results"])
+        except (httpx.HTTPError, ValueError) as exc:
+            return messages, f"search failed: {type(exc).__name__}"
+        return (add_to_last_user(messages, note), "found") if note else (messages, "found nothing")
+
     async def _anthropic_native(
         self,
         payload: dict[str, Any],
@@ -1972,18 +2098,23 @@ class IishkoRouterEngine:
         client_headers: dict[str, str] | None = None,
     ) -> dict[str, Any] | tuple[AsyncIterator[bytes], dict[str, str]] | None:
         """Try the Anthropic-compatible targets one by one. None means all of them failed."""
-        combo, strategy, token_saver, terse, _cache, targets, decision, _smart = plan
+        combo, strategy, token_saver, terse, _cache, targets, decision, _smart, online = plan
         messages, settings, budget = self._admit(combo, tenant_id, list(payload.get("messages") or []))
+        if online:
+            messages, found = await self._with_web_search(messages)
+            decision += f" :online {found}"
+        untouched = REQUEST_OPTS.get().get("token_saver") == "off"
         policy_msgs, _, _ = apply_prompt_policy([], {}, settings.get("prompt_policy") or {})
         body, saved_tokens = compact_anthropic_payload(
             {**payload, "messages": without_unsigned_thinking(messages)},
-            enable_tool_compact=bool(token_saver and settings.get("token_saver", True)),
-            terse=bool(terse or settings.get("terse_mode", False)),
-            yagni=bool(settings.get("yagni_mode", False)),
+            enable_tool_compact=bool(token_saver and settings.get("token_saver", True)) and not untouched,
+            terse=bool(terse or settings.get("terse_mode", False)) and not untouched,
+            yagni=bool(settings.get("yagni_mode", False)) and not untouched,
             extra_system=policy_msgs[0]["content"] if policy_msgs else "",
             recall_store=self.recall_store,
         )
         self._cap_output(body, settings, budget)
+        targets = self.models.that_fit(targets, estimate_payload_tokens(body.get("system"), body.get("messages"), body.get("tools")))
 
         def _log(pid: str, mid: str, protocol: str, status: int, lat: int, usage: dict[str, Any], note: str) -> None:
             self._log_telemetry(
@@ -2040,7 +2171,8 @@ class IishkoRouterEngine:
                             self._record_success(pid, slot, lat)
                             _log(pid, mid, "anthropic-native", 200, lat, data.get("usage") or {}, note)
                             return data
-                        self._record_failure(pid, slot, r.status_code, r.text[:160])
+                        if not self._blame_request(pid, target["model"], r.status_code, r.text[:240], body):
+                            self._record_failure(pid, slot, r.status_code, r.text[:160])
                         errors.append(f"{pid}/{mid}: HTTP {r.status_code}")
                         _log(pid, mid, "anthropic-native", r.status_code, lat, {}, f"failover: {r.text[:120]}")
                         if r.status_code not in (401, 403, 429) or pool_len <= 1:

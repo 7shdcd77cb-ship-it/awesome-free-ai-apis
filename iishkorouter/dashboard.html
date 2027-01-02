@@ -7,70 +7,37 @@
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230e0f11'/%3E%3Crect x='2' y='2' width='28' height='28' rx='6' fill='none' stroke='%233b82f6' stroke-width='1.5'/%3E%3Cpath d='M10 10h4v12h-4zM17 10h5c2 0 3 1.2 3 3s-1 3-3 3h-1.5l3.5 6h-4l-3-5.5V22h-3V10zm3 2.5v2h1.5c.7 0 1-.4 1-1s-.3-1-1-1H20z' fill='%23eceef2'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#f6f6f3;
-  --rail:rgba(250,250,248,.86);
-  --surface:#fbfbf9;
-  --surface-2:#eef0f3;
-  --surface-hover:#e4e7ec;
-  --border:rgba(22,24,29,.10);
-  --border-strong:rgba(22,24,29,.18);
-  --text:#16181d;
-  --text-2:#4b525d;
-  --text-3:#646b76;
-  --accent:#2f5bd3;
-  --accent-ink:#ffffff;
-  --accent-hover:#2447ad;
-  --accent-soft:rgba(47,91,211,.10);
-  --accent-border:rgba(47,91,211,.30);
-  --ok:#256743;
-  --ok-soft:rgba(37,103,67,.12);
-  --ok-border:rgba(37,103,67,.28);
-  --warn:#84560c;
-  --warn-soft:rgba(132,86,12,.12);
-  --err:#b3362b;
-  --err-soft:rgba(179,54,43,.11);
-  --gridline:rgba(22,24,29,.045);
-  --shadow-sm:0 1px 2px rgba(22,24,29,.06);
-  --shadow-md:0 1px 0 rgba(255,255,255,.6) inset,0 4px 16px -4px rgba(22,24,29,.10);
-  --logo-bg:#eef0f3;
+  --bg:#f2f4f7;--rail:#fafbfc;--surface:#ffffff;--surface-2:#eef1f5;--surface-hover:#e6eaf0;
+  --border:rgba(20,30,48,.10);--border-strong:rgba(20,30,48,.20);
+  --text:#131a26;--text-2:#48536a;--text-3:#616c80;
+  --accent:#2f5bd3;--accent-ink:#ffffff;--accent-hover:#2447ad;--accent-soft:rgba(47,91,211,.09);--accent-border:rgba(47,91,211,.30);
+  --ok:#1f6e47;--ok-soft:rgba(31,110,71,.11);--ok-border:rgba(31,110,71,.28);
+  --warn:#84560c;--warn-soft:rgba(132,86,12,.12);
+  --err:#b3362b;--err-soft:rgba(179,54,43,.10);
+  --shadow-sm:0 1px 2px rgba(20,30,48,.05);--shadow-md:0 6px 20px -8px rgba(20,30,48,.20);
+  --logo-bg:#eef1f5;
   --r-sm:8px;--r-md:12px;--r-lg:16px;--r-pill:999px;
-  --font:'Manrope',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  --font:'Onest',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
   --mono:'IBM Plex Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
   --ease:cubic-bezier(.22,1,.36,1);
 }
 [data-theme="dark"]{
-  --bg:#0e0f11;
-  --rail:rgba(16,17,20,.92);
-  --surface:#14161b;
-  --surface-2:#1b1e25;
-  --surface-hover:#222630;
-  --border:rgba(236,238,242,.095);
-  --border-strong:rgba(236,238,242,.17);
-  --text:#eceef2;
-  --text-2:#9ca3b0;
-  --text-3:#737b89;
-  --accent:#3b82f6;
-  --accent-ink:#ffffff;
-  --accent-hover:#5a98fa;
-  --accent-soft:rgba(59,130,246,.13);
-  --accent-border:rgba(59,130,246,.36);
-  --ok:#5fc58a;
-  --ok-soft:rgba(95,197,138,.12);
-  --ok-border:rgba(95,197,138,.30);
-  --warn:#e0a447;
-  --warn-soft:rgba(224,164,71,.13);
-  --err:#ff7a6b;
-  --err-soft:rgba(255,122,107,.13);
-  --gridline:rgba(236,238,242,.034);
-  --shadow-sm:0 1px 0 rgba(255,255,255,.04) inset,0 2px 6px rgba(0,0,0,.38);
-  --shadow-md:0 1px 0 rgba(255,255,255,.05) inset,0 6px 20px -4px rgba(0,0,0,.55),0 0 18px -6px rgba(59,130,246,.22);
-  --logo-bg:#1c1f27;
+  --bg:#10141b;--rail:#131822;--surface:#181e29;--surface-2:#202836;--surface-hover:#283143;
+  --border:rgba(206,220,245,.09);--border-strong:rgba(206,220,245,.19);
+  --text:#edf1f8;--text-2:#aab4c6;--text-3:#8590a5;
+  --accent:#6c97ff;--accent-ink:#0c1326;--accent-hover:#8fb0ff;--accent-soft:rgba(108,151,255,.13);--accent-border:rgba(108,151,255,.36);
+  --ok:#64d49a;--ok-soft:rgba(100,212,154,.12);--ok-border:rgba(100,212,154,.28);
+  --warn:#edb45a;--warn-soft:rgba(237,180,90,.13);
+  --err:#ff8677;--err-soft:rgba(255,134,119,.13);
+  --shadow-sm:none;--shadow-md:0 8px 24px -10px rgba(0,0,0,.55);
+  --logo-bg:#222a38;
 }
 
 *{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
 html,body{
   height:100%;
   background-color:var(--bg);
@@ -87,7 +54,7 @@ a{color:inherit;text-decoration:none}
 
 .rail{
   display:flex;flex-direction:column;height:100vh;overflow:hidden;
-  background:var(--rail);backdrop-filter:blur(20px);
+  background:var(--rail);
   border-right:1px solid var(--border);z-index:20;
 }
 .rail-head{
@@ -96,11 +63,8 @@ a{color:inherit;text-decoration:none}
 }
 .brand-mark{
   width:34px;height:34px;border-radius:10px;
-  background:linear-gradient(145deg,#1d2433,#11141c);
-  border:1px solid var(--accent-border);
-  color:#eceef2;display:grid;place-items:center;flex-shrink:0;
+  background:var(--accent);border:0;color:var(--accent-ink);display:grid;place-items:center;flex-shrink:0;
   font-weight:800;font-size:13px;letter-spacing:-.04em;
-  box-shadow:0 0 16px -4px rgba(59,130,246,.45);
 }
 .brand-name{font-size:15px;font-weight:700;letter-spacing:-.02em;color:var(--text);line-height:1.15}
 .brand-ver{font-family:var(--mono);font-size:10.5px;color:var(--text-3);margin-top:1px}
@@ -125,7 +89,6 @@ a{color:inherit;text-decoration:none}
 .nav-item.active::before{
   content:"";position:absolute;left:-1px;top:7px;bottom:7px;width:3px;
   border-radius:0 4px 4px 0;background:var(--accent);
-  box-shadow:0 0 10px var(--accent);
 }
 .nav-item svg{width:14.5px;height:14.5px;flex-shrink:0;opacity:.75}
 .nav-item.active svg{opacity:1;color:var(--accent)}
@@ -140,33 +103,14 @@ a{color:inherit;text-decoration:none}
   padding:10px 12px 12px;border-top:1px solid var(--border);
   display:flex;flex-direction:column;gap:8px;flex-shrink:0;
 }
-.sys-pill{
-  display:inline-flex;align-items:center;gap:7px;align-self:flex-start;
-  padding:4px 10px;border-radius:999px;
-  background:var(--surface);border:1px solid var(--border);
-  font-family:var(--mono);font-size:11px;color:var(--text-2);font-weight:500;
-}
-.dot-ok{width:6.5px;height:6.5px;border-radius:50%;background:var(--ok);flex-shrink:0;box-shadow:0 0 7px var(--ok)}
-.sys-box{
-  display:flex;align-items:center;justify-content:space-between;gap:10px;
-  padding:9px 11px;border-radius:11px;
-  background:var(--surface);border:1px solid var(--border);
-}
-.sys-k{font-size:9.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--text-3)}
-.sys-v{font-size:12px;font-weight:700;color:var(--text);margin-top:1px}
-.sys-ring{
-  width:18px;height:18px;border-radius:50%;
-  border:2.5px solid var(--accent);display:grid;place-items:center;flex-shrink:0;
-  box-shadow:0 0 12px rgba(59,130,246,.55);
-}
-.sys-ring::after{content:"";width:5px;height:5px;border-radius:50%;background:var(--accent)}
+.dot-ok{width:6.5px;height:6.5px;border-radius:50%;background:var(--ok);flex-shrink:0}
 .rail-links{display:flex;align-items:center;gap:6px;font-size:10.5px;color:var(--text-3);padding:0 2px;flex-wrap:wrap}
 .rail-links a:hover{color:var(--accent)}
 
 .lab-bar{
   display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
   padding:10px 14px;margin-bottom:16px;border-radius:var(--r-md);
-  background:color-mix(in srgb,var(--surface) 88%,transparent);backdrop-filter:blur(10px);
+  background:var(--surface);
   border:1px solid var(--border);box-shadow:var(--shadow-sm);
 }
 .lab-bar-left{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0}
@@ -179,26 +123,12 @@ a{color:inherit;text-decoration:none}
 .lab-peer.active{background:var(--accent-soft);color:var(--accent);border-color:var(--accent-border);font-weight:600}
 
 .main{position:relative;display:flex;flex-direction:column;min-width:0;min-height:0;overflow:hidden}
-#routingCanvas{
-  position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;
-  background-image:
-    linear-gradient(to right,var(--gridline) 1px,transparent 1px),
-    linear-gradient(to bottom,var(--gridline) 1px,transparent 1px);
-  background-size:12px 12px;
-}
 .topbar{
-  position:relative;z-index:10;height:66px;padding:0 26px;flex-shrink:0;
+  position:relative;z-index:10;height:72px;padding:0 28px;flex-shrink:0;
   display:flex;align-items:center;justify-content:space-between;gap:16px;
-  background:linear-gradient(to bottom,color-mix(in srgb,var(--bg) 92%,transparent),color-mix(in srgb,var(--bg) 72%,transparent));
-  backdrop-filter:blur(10px);border-bottom:1px solid var(--border);
+  background:var(--bg);border-bottom:1px solid var(--border);
 }
 .top-left{display:flex;align-items:center;gap:12px;min-width:0}
-.top-ico{
-  width:34px;height:34px;border-radius:10px;
-  background:var(--accent-soft);border:1px solid var(--accent-border);
-  color:var(--accent);display:grid;place-items:center;flex-shrink:0;
-}
-.top-ico svg{width:17px;height:17px}
 .top-title{font-size:21px;font-weight:700;letter-spacing:-.025em;color:var(--text);line-height:1.15}
 .top-sub{font-size:12px;color:var(--text-3);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
@@ -232,7 +162,6 @@ a{color:inherit;text-decoration:none}
 .btn:hover{background:var(--surface-hover);border-color:var(--border-strong)}
 .btn-primary{
   background:var(--accent);border-color:var(--accent);color:var(--accent-ink);
-  box-shadow:0 2px 14px -3px rgba(59,130,246,.55);
 }
 .btn-primary:hover{background:var(--accent-hover);border-color:var(--accent-hover)}
 .btn-sm{height:29px;padding:0 12px;font-size:12px;border-radius:var(--r-pill)}
@@ -246,8 +175,7 @@ a{color:inherit;text-decoration:none}
 
 /* Translucent Glass Panels floating cleanly over ASCII Routing Grid */
 .panel{
-  background:color-mix(in srgb,var(--surface) 88%,transparent);
-  backdrop-filter:blur(10px);
+  background:var(--surface);
   border:1px solid var(--border);border-radius:var(--r-lg);
   padding:18px 20px;margin-bottom:16px;box-shadow:var(--shadow-sm);
 }
@@ -291,10 +219,10 @@ a{color:inherit;text-decoration:none}
 .tile-grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .tile-grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 @media(max-width:1200px){.tile-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:920px){.app{grid-template-columns:1fr}.rail{display:none}.tile-grid,.tile-grid-3,.tile-grid-2{grid-template-columns:1fr}}
+@media(max-width:920px){.app{grid-template-columns:1fr}.tile-grid,.tile-grid-3,.tile-grid-2{grid-template-columns:1fr}}
 
 .ptile{
-  background:color-mix(in srgb,var(--surface) 92%,transparent);
+  background:var(--surface);
   border:1px solid var(--border);border-radius:var(--r-md);
   padding:13px 14px;display:flex;align-items:center;gap:12px;
   cursor:pointer;min-width:0;text-align:left;
@@ -307,7 +235,7 @@ a{color:inherit;text-decoration:none}
   background:var(--surface-hover);
   box-shadow:var(--shadow-md);
 }
-.ptile.connected{border-color:var(--ok-border);background:color-mix(in srgb,var(--surface) 94%,var(--ok) 3%)}
+.ptile.connected{border-color:var(--border-strong)}
 .ptile-body{flex:1;min-width:0}
 .ptile-name{font-size:13.5px;font-weight:600;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:-.01em}
 .ptile-sub{font-size:11.5px;color:var(--text-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px;display:flex;align-items:center;gap:6px}
@@ -335,15 +263,13 @@ a{color:inherit;text-decoration:none}
 .kpi-strip{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:11px;margin-bottom:16px}
 @media(max-width:1120px){.kpi-strip{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .kpi-card{
-  background:color-mix(in srgb,var(--surface) 92%,transparent);
+  background:var(--surface);
   border:1px solid var(--border);border-radius:var(--r-md);
   padding:14px 15px;box-shadow:var(--shadow-sm);min-width:0;
 }
 .kpi-k{font-size:10.5px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--text-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .kpi-v{font-family:var(--font);font-size:24px;font-weight:700;letter-spacing:-.025em;margin-top:8px;font-variant-numeric:tabular-nums;color:var(--text);line-height:1.15}
-.kpi-v.c-blue{color:var(--accent)}
 .kpi-v.c-ok{color:var(--ok)}
-.kpi-v.c-warn{color:var(--warn)}
 .kpi-sub{font-size:11.5px;color:var(--text-3);margin-top:4px;font-variant-numeric:tabular-nums}
 
 /* Endpoint rows (Local / Tunnel / Tailscale) */
@@ -394,7 +320,7 @@ table.tbl td.mono{font-family:var(--font);font-size:12.5px;font-weight:500;font-
 .tg-strip{
   display:flex;align-items:center;justify-content:space-between;gap:14px;
   padding:12px 16px;border-radius:var(--r-md);
-  background:color-mix(in srgb,var(--surface) 92%,transparent);
+  background:var(--surface);
   border:1px solid var(--border);margin-bottom:16px;box-shadow:var(--shadow-sm);
 }
 .tg-strip-left{display:flex;align-items:center;gap:11px;min-width:0}
@@ -460,7 +386,7 @@ table.tbl td.mono{font-family:var(--font);font-size:12.5px;font-weight:500;font-
 .chk-pill input{accent-color:var(--accent);cursor:pointer}
 .chk-pill.on{border-color:var(--accent-border);background:var(--accent-soft);color:var(--text)}
 .cat-card{
-  background:color-mix(in srgb,var(--surface) 92%,transparent);
+  background:var(--surface);
   border:1px solid var(--border);border-radius:var(--r-md);
   padding:14px;display:flex;flex-direction:column;gap:9px;min-width:0;
   box-shadow:var(--shadow-sm);
@@ -510,6 +436,109 @@ table.tbl td.mono{font-family:var(--font);font-size:12.5px;font-weight:500;font-
 .sig-pill{display:inline-flex;align-items:center;padding:2.5px 9px;border-radius:var(--r-pill);font-family:var(--font);font-size:10.5px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;font-variant-numeric:tabular-nums}
 .sig-pill.pass{background:var(--ok-soft);color:var(--ok);border:1px solid var(--ok-border)}
 .sig-pill.warn{background:var(--warn-soft);color:var(--warn);border:1px solid rgba(224,164,71,.35)}
+
+/* Overview: the live route from your programs to the gateways */
+.route{display:grid;grid-template-columns:minmax(150px,1fr) minmax(190px,1.1fr) minmax(230px,1.5fr);column-gap:84px;align-items:center;position:relative}
+.route-wires{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.route-wires path{fill:none;stroke:var(--border-strong);stroke-width:1.5;transition:stroke 500ms,stroke-width 500ms}
+.route-wires path.used{stroke:var(--accent-border);stroke-width:2}
+.route-wires path.live{stroke:var(--ok);stroke-width:2.5;transition-duration:0ms}
+.route-wires path.live.bad{stroke:var(--err)}
+.route-col{display:flex;flex-direction:column;gap:8px;position:relative;min-width:0}
+.route-node{
+  display:flex;align-items:center;gap:10px;width:100%;min-height:46px;padding:7px 12px;text-align:left;
+  background:var(--surface-2);border:1px solid var(--border);border-radius:var(--r-md);min-width:0;transition:border-color 300ms;
+}
+button.route-node{cursor:pointer}
+button.route-node:hover{border-color:var(--border-strong);background:var(--surface-hover)}
+.route-node.live{border-color:var(--ok)}
+.route-node b{display:block;font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.route-node small{display:block;font-size:11.5px;color:var(--text-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.route-node>div:not(.logo-box){min-width:0;flex:1}
+.route-node .logo-box{width:30px;height:30px;border-radius:8px}
+.route-node .logo-box img,.route-node .logo-box svg{width:18px;height:18px}
+.route-hub{background:#2f5bd3;color:#fff;border-radius:var(--r-lg);padding:18px;position:relative}
+.route-hub .mono{display:block;font-size:13px;font-weight:600;margin:4px 0 14px;overflow-wrap:anywhere}
+.route-hub p{font-size:12px;opacity:.85}
+.route-hub .btn{background:#fff;color:#2447ad;border-color:transparent;width:100%}
+.route-hub .btn:hover{background:#e4ebff}
+
+/* Usage chart, top lists and quotas */
+.bars{display:flex;align-items:flex-end;gap:2px;height:180px;border-bottom:1px solid var(--border-strong);position:relative}
+.bar{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;gap:2px;border:0;background:transparent;padding:0;min-width:0;cursor:default;border-radius:4px 4px 0 0}
+.bar:hover,.bar:focus-visible{background:var(--surface-2)}
+.bar i{display:block;width:100%;max-width:38px;margin:0 auto;background:var(--accent)}
+.bar i:first-child{border-radius:4px 4px 0 0}
+.bar i.bad{background:var(--err)}
+.bars-max{position:absolute;right:0;top:-18px;font-size:11px;color:var(--text-3);font-variant-numeric:tabular-nums}
+.bars-x{display:flex;justify-content:space-between;font-size:11px;color:var(--text-3);margin-top:6px;font-variant-numeric:tabular-nums}
+.bars-tip{position:absolute;bottom:calc(100% - 46px);transform:translateX(-50%);background:var(--text);color:var(--bg);border-radius:8px;padding:7px 10px;font-size:11.5px;line-height:1.45;white-space:nowrap;pointer-events:none;z-index:3}
+.legend{display:flex;gap:14px;font-size:11.5px;color:var(--text-2)}
+.legend span::before{content:"";display:inline-block;width:9px;height:9px;border-radius:3px;background:var(--accent);margin-right:6px}
+.legend span.bad::before{background:var(--err)}
+.usage-grid{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:28px}
+.meter-row{display:block;padding:7px 0;font-size:12.5px}
+.meter-top{display:flex;justify-content:space-between;gap:10px;margin-bottom:5px}
+.meter-top span:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--text)}
+.meter-top span:last-child{color:var(--text-2);font-variant-numeric:tabular-nums;white-space:nowrap}
+.meter{height:5px;border-radius:99px;background:var(--surface-2);overflow:hidden}
+.meter i{display:block;height:100%;background:var(--accent);border-radius:99px}
+.meter i.low{background:var(--warn)}.meter i.out{background:var(--err)}
+.quick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:16px}
+.quick-step{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 15px;border:1px solid var(--border);border-radius:var(--r-md);background:var(--surface)}
+.quick-step b{display:block;font-size:13.5px}.quick-step small{display:block;font-size:12px;color:var(--text-3);margin-top:2px;overflow-wrap:anywhere}
+.tip-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px}
+.tip-list button{display:block;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--border);padding:10px 0;cursor:pointer}
+.tip-list button:hover code{text-decoration:underline}
+.tip-list code{font-family:var(--mono);font-size:12.5px;color:var(--accent);font-weight:600;overflow-wrap:anywhere}
+.tip-list small{display:block;font-size:12px;color:var(--text-2);margin-top:2px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* Phone: a bar at the bottom, the rail slides in from it */
+.tabbar,.rail-shade{display:none}
+@media(max-width:920px){
+  .app{height:100dvh}
+  .rail{position:fixed;left:0;top:0;bottom:0;width:min(300px,84vw);height:100dvh;z-index:60;transform:translateX(-102%);visibility:hidden;transition:transform 240ms var(--ease),visibility 240ms}
+  .rail .nav-item{height:44px;font-size:14px}
+  .app.menu .rail{transform:none;visibility:visible}
+  .app.menu .rail-shade{display:block;position:fixed;inset:0;background:rgba(8,12,20,.55);z-index:55;border:0}
+  .tabbar{display:grid;grid-template-columns:repeat(5,1fr);flex-shrink:0;background:var(--rail);border-top:1px solid var(--border);padding-bottom:env(safe-area-inset-bottom);z-index:10}
+  .tabbar button{display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 2px 7px;border:0;background:none;color:var(--text-3);font-size:11px;font-weight:500;min-width:0}
+  .tabbar svg{width:20px;height:20px}
+  .tabbar button.active{color:var(--accent);font-weight:600}
+  .topbar{height:58px;padding:0 16px}
+  .top-sub,.cmd-trigger span{display:none}
+  .top-title{font-size:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .cmd-trigger{width:40px;height:40px;padding:0;justify-content:center}
+  .top-right .btn{height:40px}
+  .content{padding:14px 16px 28px}
+  .input,.select,.textarea{font-size:16px!important}  /* iOS zooms into smaller ones */
+  .btn-sm{height:36px}
+  .panel{padding:15px}
+  .panel-head{flex-wrap:wrap}
+  .kpi-strip{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  .kpi-k,.kpi-sub{white-space:normal}
+  .usage-grid,.quick,.tip-list,.rot-grid,.local-grid{grid-template-columns:minmax(0,1fr)}
+  .route{grid-template-columns:minmax(0,1fr);row-gap:14px}
+  .route-wires{display:none}
+  .route-col.from,#labPeerStrip,.lab-bar .status-sep{display:none!important}
+  .subtabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+  .toolbar>div,.search-box{width:100%;max-width:none}
+  .toolbar .select{flex:1 1 calc(50% - 4px);min-width:0}
+  .tg-strip{flex-wrap:wrap}
+  .ep-item,.list-row:has(.lr-act),.list-row:has(.btn){flex-wrap:wrap}
+  .toast{left:16px;right:16px;bottom:78px}
+  /* Old panels set their columns inline for a desktop */
+  .content [style*="grid-template-columns"]:not(.kpi-strip){grid-template-columns:minmax(0,1fr)!important}
+  .content [style*="display:flex"]:not([style*="column"]){flex-wrap:wrap}
+  .tile-grid>*,.tile-grid-2>*,.tile-grid-3>*,.content .input,.content .select,.content code{min-width:0;max-width:100%}
+  .panel-head>:last-child{flex-shrink:1;max-width:100%}
+  .seg{max-width:100%;overflow-x:auto}
+  .pill-mini,.content .btn{max-width:100%;overflow:hidden;text-overflow:ellipsis}
+  .codebox{white-space:pre-wrap}
+  .codebox,.lr-sub,.lr-title{overflow-wrap:anywhere}
+}
+@media(prefers-reduced-motion:reduce){*{transition-duration:0ms!important}}
 .sig-pill.fail{background:var(--err-soft);color:var(--err);border:1px solid rgba(255,122,107,.35)}
 </style>
 </head>
@@ -517,58 +546,62 @@ table.tbl td.mono{font-family:var(--font);font-size:12.5px;font-weight:500;font-
 <div class="app">
   <!-- LEFT SIDEBAR RAIL (Glyph-Dark Edition) -->
   <aside class="rail">
-    <div class="rail-head" onclick="switchView('providers')">
+    <div class="rail-head" onclick="switchView('overview')">
       <div class="brand-mark">iR</div>
       <div style="min-width:0">
         <div class="brand-name">iishkoRouter</div>
-        <div class="brand-ver">v4.1 · Hardened Studio</div>
+        <div class="brand-ver"><span class="dot-ok" id="sysDot" style="display:inline-block;margin-right:5px"></span><span id="sysState">подключаюсь</span></div>
       </div>
     </div>
 
     <div class="rail-scroll">
-      <button class="nav-item active" data-view="providers" onclick="switchView('providers')">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="6" rx="2"/><rect x="3" y="14" width="18" height="6" rx="2"/><circle cx="7" cy="7" r="1" fill="currentColor"/><circle cx="7" cy="17" r="1" fill="currentColor"/></svg>
+      <button class="nav-item active" data-view="overview" onclick="switchView('overview')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h5l2-6 3 12 2-6h4"/></svg>
+        <span data-i18n="nav_overview">Обзор</span>
+      </button>
+      <button class="nav-item" data-view="providers" onclick="switchView('providers')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="6" rx="2"/><rect x="3" y="14" width="18" height="6" rx="2"/><path d="M7 7h.01M7 17h.01"/></svg>
         <span data-i18n="nav_providers">Провайдеры</span>
-        <span class="nav-badge" id="navProvCount">288</span>
+        <span class="nav-badge" id="navProvCount">—</span>
+      </button>
+      <button class="nav-item" data-view="routing" onclick="switchView('routing')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M8 7.5 11 16M16 7.5 13 16"/></svg>
+        <span data-i18n="nav_routing">Комбо</span>
+        <span class="nav-badge" id="navComboCount">—</span>
+      </button>
+      <button class="nav-item" data-view="lab" data-tool="quotas" onclick="openTool('quotas')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 18a8 8 0 1 1 16 0"/><path d="m12 18 4-6"/></svg>
+        <span>Лимиты и кэш</span>
       </button>
       <button class="nav-item" data-view="lab" data-tool="configs" onclick="openTool('configs')">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 17l6-6-6-6M12 19h8"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17l6-6-6-6M12 19h8"/></svg>
         <span>Подключить IDE</span>
         <span class="nav-badge">16</span>
       </button>
-      <button class="nav-item" data-view="routing" onclick="switchView('routing')">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M8 7.5 11 16M16 7.5 13 16"/></svg>
-        <span data-i18n="nav_routing">Комбо и Модели</span>
-        <span class="nav-badge" id="navComboCount">9</span>
-      </button>
       <button class="nav-item" data-view="catalog" onclick="switchView('catalog')">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
-        <span data-i18n="nav_catalog">Каталог API</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
+        <span data-i18n="nav_catalog">Каталог</span>
         <span class="nav-badge" id="navCatCount">4 400+</span>
       </button>
       <button class="nav-item" data-view="uncensored" onclick="switchView('uncensored')">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 9.5-2"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 9.5-2"/></svg>
         <span data-i18n="nav_uncensored">Без цензуры</span>
       </button>
       <button class="nav-item" data-view="settings" onclick="switchView('settings')">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-        <span>Настройки и ACL</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>
+        <span>Настройки</span>
+        <span title="Ключей доступа" class="nav-badge" id="navKeyBadge">0</span>
       </button>
 
       <details id="advDrawer" style="margin-top:10px;border-top:1px solid var(--border);padding-top:8px">
         <summary class="rail-sec" style="cursor:pointer;list-style:none;user-select:none;padding:6px 8px;border-radius:8px">
-          <span>ADVANCED ▾</span><span>25</span>
+          <span>Ещё инструменты ▾</span><span>25</span>
         </summary>
         <div style="display:flex;flex-direction:column;gap:2px;margin-top:4px">
           <button class="nav-item" data-view="lab" data-tool="hub" onclick="openTool('hub')">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
             <span>Все инструменты</span>
             <span class="nav-badge">25</span>
-          </button>
-          <button class="nav-item" data-view="overview" onclick="switchView('overview')">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
-            <span data-i18n="nav_overview">Обзор и Ключи</span>
-            <span class="nav-badge" id="navKeyBadge">0</span>
           </button>
           <button class="nav-item" data-view="pack" onclick="switchView('pack')">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
@@ -604,45 +637,8 @@ table.tbl td.mono{font-family:var(--font);font-size:12.5px;font-weight:500;font-
     </div>
 
     <div class="rail-foot">
-      <div class="sys-pill"><span class="dot-ok" id="sysDot"></span><span id="sysState">gateway · healthy</span></div>
-      <div class="sys-box">
-        <div style="min-width:0">
-          <div class="sys-k">PROVIDERS</div>
-          <div class="sys-v" id="sysReadyTxt">6 keyless активно</div>
-        </div>
-        <div class="sys-ring" title="127.0.0.1:20128"></div>
-      </div>
-      <div class="rail-links">
-        <a href="https://t.me/iishkoai" target="_blank" rel="noopener"><b>@iishkoai</b></a>
-        <span>·</span>
-        <a href="https://t.me/Iishkorouterbot" target="_blank" rel="noopener">@Iishkorouterbot</a>
-        <span>·</span>
-        <a href="https://t.me/AlStack" target="_blank" rel="noopener">@AlStack</a>
-      </div>
-    </div>
-  </aside>
-
-  <!-- MAIN WORKSPACE WITH ANIMATED ASCII ROUTING BACKGROUND -->
-  <div class="main">
-    <canvas id="routingCanvas" aria-hidden="true"></canvas>
-
-    <header class="topbar">
-      <div class="top-left">
-        <div class="top-ico" id="topIco">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="6" rx="2"/><rect x="3" y="14" width="18" height="6" rx="2"/></svg>
-        </div>
-        <div style="min-width:0">
-          <div class="top-title" id="topTitle">Провайдеры и эндпоинты</div>
-          <div class="top-sub" id="topSub">6 живых keyless-шлюзов без ключа + BYOK-пресеты под ваши бесплатные ключи</div>
-        </div>
-      </div>
-      <div class="top-right">
-        <button class="cmd-trigger" onclick="openCmd()" title="Быстрый поиск (Ctrl+K)">
-          <svg width="13.5" height="13.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-          <span>Search</span>
-          <span class="kbd">Ctrl K</span>
-        </button>
-        <select class="lang-sel" id="langSel" aria-label="Language" onchange="setLang(this.value)" style="height:34px;border-radius:999px;padding:0 10px">
+      <div style="display:flex;align-items:center;gap:8px">
+        <select class="lang-sel" id="langSel" aria-label="Language" onchange="setLang(this.value)" style="flex:1">
           <option value="ru">RU</option>
           <option value="en">EN</option>
           <option value="uk">UK</option>
@@ -657,6 +653,35 @@ table.tbl td.mono{font-family:var(--font);font-size:12.5px;font-weight:500;font-
         <button class="ico-btn" onclick="toggleTheme()" title="Светлая / тёмная тема" aria-label="Сменить тему">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg>
         </button>
+        <span class="pill-mini" id="sysReadyTxt" title="Готовых провайдеров">—</span>
+      </div>
+      <div class="rail-links">
+        <a href="https://t.me/iishkoai" target="_blank" rel="noopener"><b>@iishkoai</b></a>
+        <span>·</span>
+        <a href="https://t.me/Iishkorouterbot" target="_blank" rel="noopener">@Iishkorouterbot</a>
+        <span>·</span>
+        <a href="https://t.me/AlStack" target="_blank" rel="noopener">@AlStack</a>
+      </div>
+    </div>
+  </aside>
+
+  <button class="rail-shade" aria-label="Закрыть меню" onclick="toggleMenu(false)"></button>
+
+  <div class="main">
+
+    <header class="topbar">
+      <div class="top-left">
+        <div style="min-width:0">
+          <div class="top-title" id="topTitle">Обзор</div>
+          <div class="top-sub" id="topSub"></div>
+        </div>
+      </div>
+      <div class="top-right">
+        <button class="cmd-trigger" onclick="openCmd()" title="Быстрый поиск (Ctrl+K)" aria-label="Поиск">
+          <svg width="13.5" height="13.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <span data-i18n="btn_search">Поиск</span>
+          <span class="kbd">Ctrl K</span>
+        </button>
         <button class="btn btn-primary" onclick="openQuickAdd()" data-i18n="btn_add">+ Подключить</button>
       </div>
     </header>
@@ -664,33 +689,7 @@ table.tbl td.mono{font-family:var(--font);font-size:12.5px;font-weight:500;font-
     <main class="content">
       <div id="bannerQuickTools" style="display:none"></div>
       <!-- VIEW 1: PROVIDERS (DEFAULT — 3-step quickstart + real-logo tile grid) -->
-      <section class="view active" id="view-providers">
-        <div class="panel" style="margin:0 0 14px;padding:14px 16px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px">
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--surface-2)">
-            <div style="min-width:0">
-              <div style="font-size:11px;font-weight:700;color:var(--accent);letter-spacing:.04em">ШАГ 1</div>
-              <div style="font-size:13px;font-weight:700;margin-top:2px">Подключить IDE / CLI</div>
-              <div style="font-size:11.5px;color:var(--text-3);margin-top:2px">Claude Code, Cursor, Codex в 1 клик</div>
-            </div>
-            <button class="btn btn-primary btn-sm" onclick="openTool('configs')">Настроить</button>
-          </div>
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--surface-2)">
-            <div style="min-width:0">
-              <div style="font-size:11px;font-weight:700;color:var(--accent);letter-spacing:.04em">ШАГ 2</div>
-              <div style="font-size:13px;font-weight:700;margin-top:2px">Выбрать модель / комбо</div>
-              <div style="font-size:11.5px;color:var(--text-3);margin-top:2px"><code>auto/fastest</code> · <code>auto/coding</code> · <code>auto/keyless</code></div>
-            </div>
-            <button class="btn btn-sm" onclick="switchView('routing')">Комбо</button>
-          </div>
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--surface-2)">
-            <div style="min-width:0">
-              <div style="font-size:11px;font-weight:700;color:var(--ok);letter-spacing:.04em">ШАГ 3</div>
-              <div style="font-size:13px;font-weight:700;margin-top:2px">Проверить соединение</div>
-              <div id="qsPingStatus" style="font-size:11.5px;color:var(--text-3);margin-top:2px"><code>http://127.0.0.1:20128/v1</code></div>
-            </div>
-            <button class="btn btn-sm" onclick="openTool('playground')">Тест ↗</button>
-          </div>
-        </div>
+      <section class="view" id="view-providers">
         <div class="toolbar">
           <div class="search-box">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
@@ -750,15 +749,28 @@ table.tbl td.mono{font-family:var(--font);font-size:12.5px;font-weight:500;font-
       </section>
 
       <!-- VIEW 2: ENDPOINT & ANALYTICS -->
-      <section class="view" id="view-overview">
-        <div class="tg-strip">
-          <div class="tg-strip-left">
-            <span style="width:32px;height:32px;border-radius:9px;background:#229ed9;color:#fff;display:grid;place-items:center;flex-shrink:0"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M21.9 4.2 18.6 19.8c-.2 1-.9 1.3-1.8.8l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.2-8.3c.4-.4-.1-.6-.6-.2L6 13.3 1.1 11.8c-1-.3-1-1 .2-1.5L20.4 2.9c.9-.3 1.7.2 1.5 1.3z"/></svg></span>
-            <div class="tg-strip-txt">
-              <b>Без ключей и настройки:</b> бот <a href="https://t.me/iishkoai" target="_blank" style="color:var(--accent);font-weight:700">@iishkoai</a> уже собрал все эти бесплатные сервисы и раздаёт <b>Opus 5.6, GPT-6.3 Astra, Gemini 4 и DeepSeek V4.1</b> бесплатно в Telegram.
-            </div>
+      <section class="view active" id="view-overview">
+        <div class="quick" id="quickStart" hidden>
+          <div class="quick-step"><div><b>1. Подключи программу</b><small>Claude Code, Cursor, Codex и ещё 13</small></div><button class="btn btn-primary btn-sm" onclick="openTool('configs')">Настроить</button></div>
+          <div class="quick-step"><div><b>2. Добавь свои ключи</b><small>Без них отвечают шлюзы без регистрации</small></div><button class="btn btn-sm" onclick="openQuickAdd()">Добавить</button></div>
+          <div class="quick-step"><div><b>3. Отправь запрос</b><small>Модель <code>auto/coding</code></small></div><button class="btn btn-sm" onclick="openTool('playground')">Чат</button></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <div><div class="panel-title">Кто сейчас отвечает</div><div class="panel-sub" id="routeSub">Линия загорается, когда проходит запрос</div></div>
+            <button class="btn btn-sm" onclick="switchView('providers')">Все шлюзы</button>
           </div>
-          <a class="btn btn-sm" href="https://t.me/iishkoai" target="_blank" rel="noopener" style="flex-shrink:0">Открыть @iishkoai ↗</a>
+          <div class="route" id="route">
+            <svg class="route-wires" id="routeWires" aria-hidden="true"></svg>
+            <div class="route-col from" id="routeFrom"></div>
+            <div class="route-hub">
+              <p>Адрес для программ</p>
+              <span class="mono" id="routeUrl">http://127.0.0.1:20128/v1</span>
+              <button class="btn" onclick="copyText(location.origin+'/v1','Адрес скопирован')">Скопировать</button>
+            </div>
+            <div class="route-col to" id="routeTo"></div>
+          </div>
         </div>
 
         <!-- 6-card KPI row -->
@@ -771,24 +783,33 @@ table.tbl td.mono{font-family:var(--font);font-size:12.5px;font-weight:500;font-
           <div class="kpi-card"><div class="kpi-k">Экономия API</div><div class="kpi-v c-warn" id="stSaved">—</div><div class="kpi-sub">как если бы по $3 / $15 за 1M</div></div>
         </div>
 
-        <!-- Usage Area Chart -->
         <div class="panel">
           <div class="panel-head">
-            <div>
-              <div class="panel-title">Последние запросы</div>
-              <div class="panel-sub">До 16 последних, слева старые</div>
-            </div>
-            <div style="display:flex;align-items:center;gap:8px">
-              <div class="seg">
-                <button class="active" id="segTok" onclick="setChartMode('tokens')">Токены</button>
-                <button id="segUsd" onclick="setChartMode('cost')">Экономия $</button>
-              </div>
+            <div><div class="panel-title">Расход</div><div class="panel-sub" id="usageSub"></div></div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <div class="seg" id="usageMetric"><button class="active" data-v="calls">Запросы</button><button data-v="tokens">Токены</button><button data-v="usd">Экономия</button></div>
+              <div class="seg" id="usageHours"><button class="active" data-v="24">Сутки</button><button data-v="168">7 дней</button><button data-v="720">30 дней</button></div>
             </div>
           </div>
-          <div class="chart-wrap" id="usageChart"></div>
-          <div class="chart-foot">
-            <span></span>
-            <span id="chartPeak"></span>
+          <div class="usage-grid">
+            <div><div id="usageChart" style="padding-top:18px"></div><details style="margin-top:10px;font-size:12px;color:var(--text-2)"><summary style="cursor:pointer">Показать таблицей</summary><div class="tbl-wrap" id="usageTable"></div></details></div>
+            <div><div class="sec-meta" style="font-family:var(--font)">Чаще отвечали</div><div id="usageTop"></div></div>
+          </div>
+        </div>
+
+        <div class="tile-grid-2" style="margin-bottom:16px">
+          <div class="panel" style="margin:0">
+            <div class="panel-head" style="margin-bottom:6px"><div><div class="panel-title">Сколько осталось бесплатно</div><div class="panel-sub">Ответы за последние 24 часа против лимита из каталога</div></div><button class="btn btn-sm" onclick="openTool('quotas')">Все лимиты</button></div>
+            <div id="quotaMeters"></div>
+          </div>
+          <div class="panel" style="margin:0">
+            <div class="panel-title">Приписки к имени модели</div>
+            <div class="panel-sub" style="margin-bottom:8px">Работают с любым комбо. Нажми, чтобы скопировать</div>
+            <div class="tip-list" style="grid-template-columns:minmax(0,1fr)">
+              <button onclick="copyText('auto/coding:fast','Скопировано')"><code>auto/coding:fast</code><small>Первым спросит самый быстрый шлюз комбо</small></button>
+              <button onclick="copyText('auto/coding:best','Скопировано')"><code>auto/coding:best</code><small>Первым спросит самый надёжный</small></button>
+              <button onclick="copyText('auto/smart:online','Скопировано')"><code>auto/smart:online</code><small>Сначала поищет в интернете и добавит найденное к вопросу. Без ключа Keenable это только короткие справки DuckDuckGo</small></button>
+            </div>
           </div>
         </div>
 
@@ -843,6 +864,15 @@ table.tbl td.mono{font-family:var(--font);font-size:12.5px;font-weight:500;font-
           </div>
         </div>
 
+        <div class="tg-strip">
+          <div class="tg-strip-left">
+            <span style="width:32px;height:32px;border-radius:9px;background:#229ed9;color:#fff;display:grid;place-items:center;flex-shrink:0"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M21.9 4.2 18.6 19.8c-.2 1-.9 1.3-1.8.8l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.2-8.3c.4-.4-.1-.6-.6-.2L6 13.3 1.1 11.8c-1-.3-1-1 .2-1.5L20.4 2.9c.9-.3 1.7.2 1.5 1.3z"/></svg></span>
+            <div class="tg-strip-txt">
+              <b>Без ключей и настройки:</b> бот <a href="https://t.me/iishkoai" target="_blank" style="color:var(--accent);font-weight:700">@iishkoai</a> уже собрал все эти бесплатные сервисы и раздаёт <b>Opus 5.6, GPT-6.3 Astra, Gemini 4 и DeepSeek V4.1</b> бесплатно в Telegram.
+            </div>
+          </div>
+          <a class="btn btn-sm" href="https://t.me/iishkoai" target="_blank" rel="noopener" style="flex-shrink:0">Открыть @iishkoai ↗</a>
+        </div>
         <!-- Recent Requests Table -->
         <div class="panel">
           <div class="panel-head">
@@ -1105,7 +1135,7 @@ table.tbl td.mono{font-family:var(--font);font-size:12.5px;font-weight:500;font-
             </div>
             <div class="tbl-wrap">
               <table class="tbl">
-                <thead><tr><th>Провайдер</th><th>Режим</th><th>Ключей</th><th>Квота / лимит</th><th>Успех</th><th>Cooldown</th></tr></thead>
+                <thead><tr><th>Провайдер</th><th>Режим</th><th>Ключей</th><th>Лимит по каталогу</th><th>За 24 часа</th><th>Успех</th><th>Cooldown</th></tr></thead>
                 <tbody id="quotasTbody"></tbody>
               </table>
             </div>
@@ -1988,7 +2018,7 @@ https://flm.stonech.at/v1 | keyless</textarea>
           <div class="panel" style="margin:0">
             <div class="panel-head" style="margin-bottom:10px">
               <div><div class="panel-title">Ключи доступа</div><div class="panel-sub">Для туннеля, других устройств и сайтов</div></div>
-              <button class="btn btn-sm" onclick="createAclKey()">+ Выпустить ключ</button>
+              <button class="btn btn-sm" onclick="openAclModal()">+ Выпустить ключ</button>
             </div>
             <div id="aclList"></div>
           </div>
@@ -2011,6 +2041,13 @@ https://flm.stonech.at/v1 | keyless</textarea>
         </div>
       </section>
     </main>
+    <nav class="tabbar" aria-label="Разделы">
+      <button data-tab="overview" onclick="switchView('overview')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h5l2-6 3 12 2-6h4"/></svg><span>Обзор</span></button>
+      <button data-tab="providers" onclick="switchView('providers')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="6" rx="2"/><rect x="3" y="14" width="18" height="6" rx="2"/><path d="M7 7h.01M7 17h.01"/></svg><span>Шлюзы</span></button>
+      <button data-tab="routing" onclick="switchView('routing')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M8 7.5 11 16M16 7.5 13 16"/></svg><span>Комбо</span></button>
+      <button data-tab="quotas" onclick="openTool('quotas')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 18a8 8 0 1 1 16 0"/><path d="m12 18 4-6"/></svg><span>Лимиты</span></button>
+      <button data-tab="more" onclick="toggleMenu()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Меню</span></button>
+    </nav>
   </div>
 </div>
 
@@ -2169,6 +2206,8 @@ https://api.example.com/v1 | sk-123 | claude-opus-5-6"></textarea>
             <option value="smart-routing">smart-routing — автовыбор по задаче</option>
             <option value="abuz-rank">abuz-rank — рейтинг × пинг</option>
             <option value="round-robin">round-robin — балансировка по кругу</option>
+            <option value="quota-aware">quota-aware — у кого больше осталось на сегодня</option>
+            <option value="last-good">last-good — кто ответил в прошлый раз</option>
             <option value="cascade">cascade — дешёвая → флагман</option>
             <option value="fusion">fusion — синтез из нескольких</option>
             <option value="swarm">swarm — 5-стадийный рой</option>
@@ -2199,6 +2238,28 @@ https://api.example.com/v1 | sk-123 | claude-opus-5-6"></textarea>
   </div>
 </div>
 
+<!-- MODAL: ACCESS KEY -->
+<div class="modal-bg" id="aclModal" onclick="if(event.target===this)closeModal('aclModal')">
+  <div class="modal">
+    <div class="modal-head"><div class="modal-title" id="akTitle">Новый ключ доступа</div><button class="ico-btn" style="width:30px;height:30px" aria-label="Закрыть" onclick="closeModal('aclModal')">✕</button></div>
+    <div class="modal-body">
+      <div id="akNew">
+        <div class="field"><label for="akName">Для кого или для чего</label><input class="input" id="akName" placeholder="ноутбук, друг, сайт"></div>
+        <div class="field"><label for="akModels">Какие модели можно</label><input class="input mono" id="akModels" placeholder="все, или например auto/*"></div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:0 10px">
+        <div class="field"><label for="akMin">Запросов в минуту</label><input class="input" type="number" min="0" id="akMin" placeholder="без лимита"></div>
+        <div class="field"><label for="akDay">Запросов в день</label><input class="input" type="number" min="0" id="akDay" placeholder="без лимита"></div>
+        <div class="field"><label for="akTok">Токенов в день</label><input class="input" type="number" min="0" id="akTok" placeholder="без лимита"></div>
+        <div class="field"><label for="akExp" id="akExpLbl">Действует дней</label><input class="input" type="number" min="0" id="akExp" placeholder="бессрочно"></div>
+      </div>
+      <div class="hint">Дневной счёт начинается заново в 00:00 UTC.</div>
+      <div id="akResult" hidden style="margin-top:14px"><div class="td-strong" style="margin-bottom:6px">Скопируй ключ сейчас, потом он будет виден только частично</div><div class="codebox" id="akToken"></div></div>
+    </div>
+    <div class="modal-foot"><button class="btn" onclick="closeModal('aclModal')">Закрыть</button><button class="btn btn-primary" id="akBtn" onclick="saveAclKey()">Выпустить</button></div>
+  </div>
+</div>
+
 <!-- MODAL: COMMAND PALETTE -->
 <div class="modal-bg" id="cmdModal" onclick="if(event.target===this)closeModal('cmdModal')">
   <div class="modal">
@@ -2213,9 +2274,6 @@ https://api.example.com/v1 | sk-123 | claude-opus-5-6"></textarea>
 <div class="toast" id="toast"></div>
 
 <script>
-/* 1. CLEAN ARCHITECTURAL DOT-GRID THEME HOOK */
-window.redrawGlyphBg = ()=>{};
-
 /* 2. CRISP SERVICE BRAND LOGOS (Inline Brand SVGs + Real Domain Favicon Fallback) */
 const BRAND_SVGS = {
   claude: {bg:'#d97757', svg:'<svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2.5l1.6 6.2 5.4-3.5-3.5 5.4 6.2 1.4-6.2 1.6 3.5 5.4-5.4-3.5-1.6 6.2-1.6-6.2-5.4 3.5 3.5-5.4-6.2-1.6 6.2-1.4-3.5-5.4 5.4 3.5z"/></svg>'},
@@ -2319,7 +2377,7 @@ const S = {
   smartLogs: [], swarmRuns: [], health: null, budgets: {}, aliases: {}, tunnel: null,
   catalog: {items:[], total_catalog:4491, total_filtered:0, page:1, total_pages:1, dept:'all', dept_counts:{}},
   prompts: [], webhooks: [],
-  chartMode: 'tokens', activeProv: null, view: 'providers', lang: 'ru'
+  activeProv: null, view: 'overview', lang: 'ru'
 };
 
 const I18N = {
@@ -2338,7 +2396,7 @@ const I18N = {
     btn_to_router:'+ В роутер', btn_site:'Сайт ↗',
     v_providers:['Провайдеры и эндпоинты','6 живых keyless-шлюзов без ключа + BYOK-пресеты под ваши бесплатные ключи'],
     v_catalog:['Каталог 4 400+ API','Вся живая база бесплатных LLM, парсинга, фото, прокси, голоса и VPS с сортировкой'],
-    v_overview:['Эндпоинт и аналитика',`Локальный шлюз ${location.host}, динамика токенов, экономия и трассировка запросов`],
+    v_overview:['Обзор','Кто отвечает, сколько потрачено и сколько осталось'],
     v_pack:['Пак для работы','Сборка бесплатного стека под Claude Opus 5.6, GPT-6.3 Astra, Gemini 4 и DeepSeek V4.1'],
     v_uncensored:['Модели без цензуры','Прямой пул auto/uncensored: Venice 1.2, DeepSeek V4.1 Raw, GLM-5.4 Heretic, Hermes 4 405B'],
     v_routing:['Комбо, Smart Routing и Swarm','9 каскадов с бюджетами, 5-стадийный Swarm, мониторинг здоровья и A/B-тест'],
@@ -2360,7 +2418,7 @@ const I18N = {
     btn_to_router:'+ To Router', btn_site:'Open ↗',
     v_providers:['providers & endpoints','6 live keyless gateways + ready-to-wire BYOK presets for your free API keys'],
     v_catalog:['full 4,491 api catalog','Every live free LLM, scraping, photo, proxy, voice & VPS service with multi-sort'],
-    v_overview:['endpoint & analytics',`Local gateway ${location.host}, token flow, cost savings & request traces`],
+    v_overview:['Overview','Who answers, what was used and what is left'],
     v_pack:['work starter pack','Build a zero-cost stack for Claude Opus 5.6, GPT-6.3 Astra, Gemini 4 & DeepSeek V4.1'],
     v_uncensored:['uncensored models','Direct auto/uncensored pool: Venice 1.2, DeepSeek V4.1 Raw, GLM-5.4 Heretic, Hermes 4 405B'],
     v_routing:['combos, smart routing & swarm','9 budgeted cascades, 5-stage Swarm, sliding-window health & A/B arena'],
@@ -2522,7 +2580,6 @@ function toggleTheme(){
   const next=html.getAttribute('data-theme')==='dark'?'light':'dark';
   html.setAttribute('data-theme',next);
   try{localStorage.setItem('iishko_theme',next)}catch(_){}
-  if(window.redrawGlyphBg)window.redrawGlyphBg();
   renderUsageChart();
 }
 (function(){
@@ -2532,7 +2589,10 @@ function toggleTheme(){
   }catch(_){}
 })();
 
+function toggleMenu(open){document.querySelector('.app').classList.toggle('menu',open)}
+function markTab(id){document.querySelectorAll('.tabbar button').forEach(b=>b.classList.toggle('active',b.dataset.tab===id))}
 function switchView(v){
+  toggleMenu(false);markTab(v);
   S.view=v;
   document.querySelectorAll('.nav-item').forEach(b=>b.classList.toggle('active',!b.dataset.tool && b.dataset.view===v));
   document.querySelectorAll('.view').forEach(s=>s.classList.toggle('active',s.id==='view-'+v));
@@ -2541,6 +2601,8 @@ function switchView(v){
   document.getElementById('topSub').textContent=Array.isArray(vm)?vm[1]:'';
   const bq=document.getElementById('bannerQuickTools');
   if(bq)bq.style.display=v==='lab'?'none':'flex';
+  document.querySelector('.content').scrollTop=0;
+  if(v==='overview')loadUsage();
   if(v==='catalog'&&!S.catalog.items.length)loadCatalog(1);
   if(v==='pack'&&!S.packData)loadPack(S.packRole);
   if(v==='uncensored'&&!S.uncensored)loadUncensored();
@@ -2591,6 +2653,10 @@ function switchLab(tab){
     }
   });
   renderLabToolBar(tab);
+  markTab(tab);
+  const tool=TOOLS_REGISTRY.find(x=>x.id===tab),vm=t('v_lab');
+  document.getElementById('topTitle').textContent=tool?tool.name:Array.isArray(vm)?vm[0]:'';
+  document.getElementById('topSub').textContent=tool?tool.desc:Array.isArray(vm)?vm[1]:'';
   if(tab==='quotas')loadQuotasAndCache();
   if(tab==='prompts')loadPrompts();
   if(tab==='webhooks')loadWebhooksAndMetrics();
@@ -2653,10 +2719,10 @@ function renderCmd(){
 }
 document.addEventListener('keydown',e=>{
   if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();openCmd()}
-  if(e.key==='Escape')['quickAddModal','provModal','comboModal','cmdModal'].forEach(closeModal);
+  if(e.key==='Escape')['quickAddModal','provModal','comboModal','aclModal','cmdModal'].forEach(closeModal);
 });
 
-const VERIFIED_KEYLESS_IDS=['kilo-ai-gateway','vireonix','flm-stonechat','tensornet-app','pollinations','derouter'];
+const VERIFIED_KEYLESS_IDS=['kilo-ai-gateway','vireonix','flm-stonechat','free-ai-api','apisfreellm','freeapiai'];
 const _keylessProbes={};
 
 /* PROVIDERS GRID (uncluttered Glyph-edition cards with real logos + live-verified keyless priority + multi-sort!) */
@@ -2886,37 +2952,96 @@ async function autoImportPC(){
 async function enableKeyless(){try{const r=await api('/api/providers/enable-keyless',{method:'POST'});toast(`Keyless-пул активирован (${r.enabled_count||0})`);await refreshAll()}catch(e){toast('Ошибка: '+e.message)}}
 
 /* ANALYTICS CHART & TABLE */
-function setChartMode(m){S.chartMode=m;document.getElementById('segTok').classList.toggle('active',m==='tokens');document.getElementById('segUsd').classList.toggle('active',m==='cost');renderUsageChart()}
 function clock(ts){return ts?new Date(ts*1000).toTimeString().slice(0,8):'—'}
 /* What the tokens would cost at $3 per 1M input and $15 per 1M output, the same estimate as in the summary */
 function savedUsd(r){return ((r.prompt_tokens+r.saved_tokens)*3+r.completion_tokens*15)/1e6}
+const num=n=>Number(n||0).toLocaleString('ru');
+const METRICS={
+  calls:{of:b=>b.calls-b.failed,text:b=>`${num(b.calls-b.failed)} с ответом${b.failed?`, ${num(b.failed)} без`:''}`,max:v=>`${num(v)} запр.`},
+  tokens:{of:b=>b.tokens_in+b.tokens_out,text:b=>`${num(b.tokens_in+b.tokens_out)} токенов`,max:v=>`${num(v)} токенов`},
+  usd:{of:b=>savedUsd({prompt_tokens:b.tokens_in,completion_tokens:b.tokens_out,saved_tokens:b.saved_tokens}),text:b=>`~$${METRICS.usd.of(b).toFixed(3)}`,max:v=>`~$${v.toFixed(3)}`}
+};
+S.usage=null;S.usageMetric='calls';S.usageHours='24';
+function stepName(b,long){const d=new Date(b.ts*1000);return S.usage.step==='hour'?d.toLocaleTimeString('ru',{hour:'2-digit',minute:'2-digit'}):d.toLocaleDateString('ru',{day:'numeric',month:long?'long':'short'})}
 function renderUsageChart(){
-  const el=document.getElementById('usageChart');if(!el)return;
-  const recent=(S.telemetry?.recent||[]).slice(0,16).reverse();
-  const peak=document.getElementById('chartPeak');
-  if(!recent.length){el.innerHTML='<div style="display:grid;place-items:center;height:100%;color:var(--text-3);font-size:12.5px">Запросов ещё не было</div>';peak.textContent='';return}
-  const tokens=S.chartMode==='tokens';
-  const vals=recent.map(r=>tokens?r.prompt_tokens+r.completion_tokens:savedUsd(r));
-  const W=880,H=195,pL=12,pR=12,pT=14,pB=24;
-  const maxV=Math.max(...vals)||1;
-  const step=(W-pL-pR)/Math.max(vals.length-1,1);
-  const pts=vals.map((v,i)=>[pL+i*step,pT+(H-pT-pB)*(1-v/maxV)]);
-  const lineD=pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ');
-  const areaD=`${lineD} L${pts[pts.length-1][0].toFixed(1)},${H-pB} L${pts[0][0].toFixed(1)},${H-pB} Z`;
-  const dark=document.documentElement.getAttribute('data-theme')!=='light';
-  const stroke=dark?'#f4f4f5':'#111114';
-  const gridY=[0.25,0.5,0.75,1].map(f=>`<line x1="${pL}" y1="${(pT+(H-pT-pB)*f).toFixed(1)}" x2="${W-pR}" y2="${(pT+(H-pT-pB)*f).toFixed(1)}" stroke="currentColor" stroke-opacity="0.07" stroke-width="1"/>`).join('');
-  el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">
-    <defs><linearGradient id="gArea" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="${stroke}" stop-opacity="0.32"/><stop offset="100%" stop-color="${stroke}" stop-opacity="0.02"/></linearGradient></defs>
-    ${gridY}
-    <path d="${areaD}" fill="url(#gArea)"/>
-    <path d="${lineD}" fill="none" stroke="${stroke}" stroke-width="1.8" stroke-linejoin="round"/>
-    <text x="${pL}" y="${H-6}" fill="currentColor" fill-opacity="0.45" font-size="10.5" font-family="JetBrains Mono,monospace">${clock(recent[0].ts)}</text>
-    <text x="${W-pR}" y="${H-6}" text-anchor="end" fill="currentColor" fill-opacity="0.45" font-size="10.5" font-family="JetBrains Mono,monospace">${clock(recent[recent.length-1].ts)}</text>
-  </svg>`;
-  const top=Math.max(...vals);
-  peak.textContent=tokens?`Самый большой: ${top.toLocaleString()} токенов`:`Самый дорогой: ~$${top.toFixed(4)}`;
+  const el=document.getElementById('usageChart'),u=S.usage;if(!el||!u)return;
+  const m=METRICS[S.usageMetric],bad=b=>S.usageMetric==='calls'?b.failed:0;
+  const calls=u.buckets.reduce((a,b)=>a+b.calls,0),failed=u.buckets.reduce((a,b)=>a+b.failed,0);
+  document.getElementById('usageSub').textContent=calls?`${num(calls)} попыток · половина ответов быстрее ${num(u.p50_ms)} мс, 95% быстрее ${num(u.p95_ms)} мс`:'Появится после первого запроса';
+  if(!calls){
+    el.innerHTML='<div style="padding:44px 0;text-align:center;color:var(--text-3)">За это время запросов не было</div>';
+  }else{
+    const max=Math.max(...u.buckets.map(b=>m.of(b)+bad(b)))||1;
+    const part=(v,cls)=>v?`<i class="${cls}" style="height:max(3px,${(v/max*100).toFixed(1)}%)"></i>`:'';
+    const mid=u.buckets[Math.floor(u.buckets.length/2)];
+    el.innerHTML=`<div class="bars"><span class="bars-max">максимум ${m.max(max)}</span>${u.buckets.map((b,i)=>`<button class="bar" data-i="${i}" aria-label="${esc(stepName(b,true)+': '+m.text(b))}">${part(bad(b),'bad')}${part(m.of(b),'')}</button>`).join('')}</div>
+      <div class="bars-x"><span>${stepName(u.buckets[0])}</span><span>${stepName(mid)}</span><span>${stepName(u.buckets.at(-1))}</span></div>
+      ${S.usageMetric==='calls'&&failed?'<div class="legend" style="margin-top:8px"><span>с ответом</span><span class="bad">без ответа</span></div>':S.usageMetric==='usd'?'<div class="hint">Сколько стоили бы те же токены по $3 за миллион на входе и $15 на выходе</div>':''}`;
+    const bars=el.querySelector('.bars');let tip;
+    const hide=()=>{tip?.remove();tip=null};
+    bars.querySelectorAll('.bar').forEach(btn=>{
+      const show=()=>{hide();const b=u.buckets[+btn.dataset.i];tip=document.createElement('div');tip.className='bars-tip';tip.textContent=`${stepName(b,true)}: ${m.text(b)}`;bars.append(tip);
+        const half=tip.offsetWidth/2;tip.style.left=Math.min(Math.max(btn.offsetLeft+btn.offsetWidth/2,half),bars.offsetWidth-half)+'px'};
+      btn.onmouseenter=btn.onfocus=btn.onclick=show;btn.onmouseleave=btn.onblur=hide;
+    });
+  }
+  const top=u.providers.filter(p=>p.ok);
+  document.getElementById('usageTop').innerHTML=top.length?top.map(p=>`<div class="meter-row"><div class="meter-top"><span>${esc(S.providers.find(x=>x.id===p.name)?.name||p.name)}</span><span>${num(p.ok)}</span></div><div class="meter"><i style="width:${(p.ok/top[0].ok*100).toFixed(0)}%"></i></div></div>`).join(''):'<div class="hint">Пока никто</div>';
+  document.getElementById('usageTable').innerHTML=`<table class="tbl"><thead><tr><th>${u.step==='hour'?'Час':'День'}</th><th>С ответом</th><th>Без ответа</th><th>Токены</th><th>Сжато</th></tr></thead><tbody>${u.buckets.filter(b=>b.calls).map(b=>`<tr><td>${stepName(b,true)}</td><td>${num(b.calls-b.failed)}</td><td>${num(b.failed)}</td><td>${num(b.tokens_in+b.tokens_out)}</td><td>${num(b.saved_tokens)}</td></tr>`).join('')}</tbody></table>`;
 }
+async function loadUsage(){
+  try{
+    const [u,q]=await Promise.all([api(`/api/usage?hours=${S.usageHours}&tz_offset_min=${-new Date().getTimezoneOffset()}`),api('/api/quotas')]);
+    S.usage=u;S.quotas=q.items||[];
+    renderUsageChart();renderQuotaMeters();renderRoute();
+  }catch(_){}
+}
+for(const [id,key] of [['usageMetric','usageMetric'],['usageHours','usageHours']])document.getElementById(id).onclick=e=>{
+  const v=e.target.dataset.v;if(!v)return;
+  S[key]=v;e.currentTarget.querySelectorAll('button').forEach(b=>b.classList.toggle('active',b===e.target));
+  key==='usageHours'?loadUsage():renderUsageChart();
+};
+function renderQuotaMeters(){
+  const rows=S.quotas.filter(q=>q.limit_day).sort((a,b)=>b.used_24h/b.limit_day-a.used_24h/a.limit_day).slice(0,5);
+  document.getElementById('quotaMeters').innerHTML=rows.map(q=>{
+    const left=Math.max(0,q.limit_day-q.used_24h),share=left/q.limit_day;
+    return `<div class="meter-row"><div class="meter-top"><span>${esc(q.name)}</span><span>${left?`осталось ${num(left)} из ${num(q.limit_day)}`:'лимит на сегодня выбран'}</span></div><div class="meter"><i class="${share<=0?'out':share<.2?'low':''}" style="width:${share<=0?100:(share*100).toFixed(1)}%"></i></div></div>`;
+  }).join('')+`<div class="hint">${rows.length?'Остальные шлюзы не называют дневной лимит.':'Ни один из подключённых шлюзов не называет дневной лимит.'} Запросы мимо роутера сюда не попадают.</div>`;
+}
+
+/* Which program speaks which protocol, and who has answered it */
+const ROUTE_FROM=[['anthropic','Claude Code','/v1/messages'],['openai','Cursor, Cline, чаты','/v1/chat/completions'],['responses','Codex CLI','/v1/responses'],['gemini','Gemini CLI','/v1beta']];
+const protoOf=p=>(ROUTE_FROM.find(r=>(p||'').startsWith(r[0]))||[])[0];
+function renderRoute(){
+  const seen=S.telemetry?.recent||[],okBy={};
+  seen.forEach(r=>{if(r.ok&&!r.cache_hit)okBy[r.provider_id]??=r.latency_ms});
+  const order=(S.combos['auto/coding']?.members||[]).concat(S.combos['auto/keyless']?.members||[]).map(m=>m.provider);
+  const rank=p=>{const i=order.indexOf(p.id);return i<0?999:i};
+  const to=S.providers.filter(p=>p.ready).sort((a,b)=>(b.id in okBy)-(a.id in okBy)||(b.key_count>0)-(a.key_count>0)||rank(a)-rank(b)).slice(0,6);
+  document.getElementById('routeUrl').textContent=location.origin+'/v1';
+  document.getElementById('routeFrom').innerHTML=ROUTE_FROM.map(([id,n,path])=>`<button class="route-node" data-from="${id}" onclick="openTool('configs')"><div><b>${n}</b><small class="mono">${path}</small></div></button>`).join('');
+  document.getElementById('routeTo').innerHTML=to.map(p=>`<button class="route-node" data-to="${esc(p.id)}" onclick="openProvModal(${jsArg(p.id)})">${providerLogoHtml(p)}<div><b>${esc(p.name)}</b><small>${p.id in okBy?`ответил за ${num(okBy[p.id])} мс`:p.key_count?'готов, твой ключ':'готов, без ключа'}</small></div><span class="sdot ${p.health_rate<75?'warn':'ok'}"></span></button>`).join('')||'<div class="hint">Готовых шлюзов нет. Добавь ключ или включи шлюзы без ключа.</div>';
+  document.getElementById('quickStart').hidden=seen.length>0;
+  const froms=new Set(seen.map(r=>protoOf(r.protocol)));
+  _wireUsed=k=>froms.has(k)||k in okBy;
+  drawWires(_wireUsed);
+}
+function drawWires(used){
+  const box=document.getElementById('route').getBoundingClientRect(),svg=document.getElementById('routeWires');
+  const hub=document.querySelector('.route-hub').getBoundingClientRect();
+  if(!box.width)return;
+  const mid=hub.top+hub.height/2-box.top;
+  const wire=(x1,y1,x2,y2,key)=>{const c=(x2-x1)/2;return `<path data-wire="${esc(key)}" class="${used(key)?'used':''}" d="M${x1},${y1}C${x1+c},${y1} ${x2-c},${y2} ${x2},${y2}"/>`};
+  const at=n=>{const r=n.getBoundingClientRect();return [r.left-box.left,r.right-box.left,r.top+r.height/2-box.top]};
+  svg.innerHTML=[...document.querySelectorAll('[data-from]')].map(n=>{const [,r,y]=at(n);return wire(r,y,hub.left-box.left,mid,n.dataset.from)}).join('')+
+    [...document.querySelectorAll('[data-to]')].map(n=>{const [l,,y]=at(n);return wire(hub.right-box.left,mid,l,y,n.dataset.to)}).join('');
+}
+function pulseRoute(ev){
+  for(const key of [protoOf(ev.protocol),ev.provider_id])if(key)document.querySelectorAll(`[data-wire="${CSS.escape(key)}"],[data-from="${CSS.escape(key)}"],[data-to="${CSS.escape(key)}"]`).forEach(n=>{
+    n.classList.add('live');n.classList.toggle('bad',!ev.ok);setTimeout(()=>n.classList.remove('live','bad'),900)});
+}
+let _wireUsed=()=>false;
+new ResizeObserver(()=>drawWires(_wireUsed)).observe(document.getElementById('route'));
 
 function renderRecentTable(){
   const q=(document.getElementById('reqFilter').value||'').trim().toLowerCase();
@@ -3117,7 +3242,7 @@ async function deleteCurrentCombo(){
 async function setBudget(combo){const v=prompt(`Дневной лимит вызовов для ${combo} (0 = без лимита):`,String((S.budgets[combo]||{}).max_calls_day||0));if(v===null)return;await api('/api/budgets/'+encodeURIComponent(combo),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({max_calls_day:parseInt(v,10)||0})});toast('Лимит сохранён');S.budgets=(await api('/api/budgets')).budgets||{};renderCombos()}
 async function refreshSmart(){try{S.smartLogs=(await api('/api/smart-routing')).logs||[];document.getElementById('smartTbody').innerHTML=S.smartLogs.length?S.smartLogs.map(x=>`<tr><td class="mono">${clock(x.ts)}</td><td><span class="pill-mini">${esc(x.task_type)}</span></td><td class="mono">${x.task_type==='tool_calling'?'yes':'no'}</td><td class="mono">${esc(x.combo)}</td><td class="td-strong">${esc(x.provider_id)}</td><td class="mono td-strong">${esc(x.model)}</td><td class="mono">${x.excluded_lanes.length}</td></tr>`).join(''):'<tr><td colspan="7" style="text-align:center;color:var(--text-3);padding:18px">Smart Routing активируется при запросе к auto/smart</td></tr>'}catch(_){}}
 async function refreshSwarm(){try{S.swarmRuns=(await api('/api/swarm/runs')).runs||[];document.getElementById('swarmTbody').innerHTML=S.swarmRuns.length?S.swarmRuns.map(x=>`<tr><td class="mono">${esc((x.run_id||'').slice(0,10))}</td><td><span class="pill-mini">${esc(x.complexity)}</span></td><td class="mono">${x.worker_count}</td><td class="mono td-strong">${esc(x.final_provider)}</td><td><span class="pill-mini">${x.ok?'ok':'ошибка'}</span></td><td class="mono">${x.latency_ms}ms</td></tr>`).join(''):'<tr><td colspan="6" style="text-align:center;color:var(--text-3);padding:18px">Отправьте сложный запрос на model="auto/swarm" для запуска 5-стадийного роя</td></tr>'}catch(_){}}
-async function refreshHealth(){try{const h=await api('/api/health-monitor');S.health=h;document.getElementById('hmSummary').textContent=`Здоровых: ${h.healthy||0} · Деградация: ${h.degraded||0} · Circuit Open: ${h.open||0}`;document.getElementById('hmTbody').innerHTML=(h.items||[]).slice(0,30).map(it=>`<tr><td class="td-strong">${esc(it.name)}</td><td><span class="pill-mini">${esc(it.auth_mode)}</span></td><td class="mono">${esc(it.breaker)}</td><td><span class="sdot ${it.status==='healthy'?'ok':it.status==='degraded'?'warn':'err'}" style="margin-right:6px"></span>${esc(it.status)}</td><td class="mono">${it.samples?it.success_rate.toFixed(0)+'%':'—'}</td><td class="mono">${it.samples?it.avg_latency_ms+'ms':'—'}</td><td>${it.breaker!=='CLOSED'?`<button class="btn btn-sm" onclick="resetCircuit(${jsArg(it.provider_id)})">Сброс</button>`:''}</td></tr>`).join('')}catch(_){}}
+async function refreshHealth(){try{const h=await api('/api/health-monitor');S.health=h;document.getElementById('hmSummary').textContent=`Здоровых: ${h.healthy||0} · Деградация: ${h.degraded||0} · Circuit Open: ${h.open||0}`;document.getElementById('hmTbody').innerHTML=(h.items||[]).slice(0,30).map(it=>`<tr><td class="td-strong">${esc(it.name)}</td><td><span class="pill-mini">${esc(it.auth_mode)}</span></td><td class="mono">${esc(it.breaker)}${it.locked_models.length?` · без ${esc(it.locked_models.map(m=>m.model).join(', '))}`:''}</td><td><span class="sdot ${it.status==='healthy'?'ok':it.status==='degraded'?'warn':'err'}" style="margin-right:6px"></span>${esc(it.status)}</td><td class="mono">${it.samples?it.success_rate.toFixed(0)+'%':'—'}</td><td class="mono">${it.samples?it.avg_latency_ms+'ms':'—'}</td><td>${it.breaker!=='CLOSED'||it.locked_models.length?`<button class="btn btn-sm" onclick="resetCircuit(${jsArg(it.provider_id)})">Сброс</button>`:''}</td></tr>`).join('')}catch(_){}}
 async function resetCircuit(pid){await api('/api/circuit/'+encodeURIComponent(pid)+'/reset',{method:'POST'});toast('Circuit сброшен');refreshHealth()}
 async function loadAliases(){try{S.aliases=(await api('/api/aliases')).aliases||{};const e=Object.entries(S.aliases);document.getElementById('aliasesList').innerHTML=e.length?e.map(([k,v])=>`<div class="list-row"><div class="mono"><span class="td-strong">${esc(k)}</span> → <span class="td-accent">${esc(v)}</span></div><button class="btn btn-sm btn-danger" onclick="delAlias(${jsArg(k)})">Удалить</button></div>`).join(''):'<div style="color:var(--text-3);font-size:12px">Алиасов пока нет</div>'}catch(_){}}
 async function addAlias(){const a=document.getElementById('alFrom').value.trim(),t=document.getElementById('alTo').value.trim();if(!a||!t)return;await api('/api/aliases',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({alias:a,target:t})});document.getElementById('alFrom').value='';document.getElementById('alTo').value='';toast('Алиас создан');loadAliases()}
@@ -3199,16 +3324,45 @@ async function loadAcl(){
     S.acl=await api('/api/acl-keys');
     const ks=S.acl.keys||[];
     document.getElementById('navKeyBadge').textContent=ks.length;
-    document.getElementById('aclList').innerHTML=ks.length?ks.map(k=>`<div class="list-row"><div class="lr-main"><div class="lr-title mono">${esc(k.label)}</div><div class="lr-sub">${esc(k.token_masked)} · вызовов: ${k.calls_count||0}</div></div><button class="btn btn-sm btn-danger" onclick="delAcl(${jsArg(k.key_id)})">Отозвать</button></div>`).join(''):'<div style="color:var(--text-3);font-size:12px">С этого компьютера ключ не нужен. Для туннеля, другого устройства или сайта выпусти его здесь.</div>';
+    document.getElementById('aclList').innerHTML=ks.length?ks.map(k=>`<div class="list-row"><div class="lr-main"><div class="lr-title mono">${esc(k.label)}</div><div class="lr-sub">${esc(k.token_masked)} · ${esc(aclLine(k))}</div></div><div class="lr-act"><button class="btn btn-sm" onclick="openAclModal(${jsArg(k.key_id)})">Лимиты</button><button class="btn btn-sm btn-danger" onclick="delAcl(${jsArg(k.key_id)})">Отозвать</button></div></div>`).join(''):'<div style="color:var(--text-3);font-size:12px">С этого компьютера ключ не нужен. Для туннеля, другого устройства или сайта выпусти его здесь.</div>';
   }catch(_){}
 }
-async function createAclKey(){
-  const n=prompt('Название ключа:','work-key');if(!n)return;
+let _akEdit='';
+function openAclModal(id){
+  const k=(S.acl?.keys||[]).find(x=>x.key_id===id);
+  const put=(el,v)=>{document.getElementById(el).value=v||''};
+  _akEdit=k?k.key_id:'';
+  document.getElementById('akTitle').textContent=k?`Лимиты: ${k.label}`:'Новый ключ доступа';
+  document.getElementById('akNew').hidden=!!k;
+  document.getElementById('akResult').hidden=true;
+  const btn=document.getElementById('akBtn');btn.hidden=false;btn.textContent=k?'Сохранить':'Выпустить';
+  put('akName','');put('akModels','');
+  put('akMin',k?.max_calls_min);put('akDay',k?.max_calls_day);put('akTok',k?.max_tokens_day);
+  put('akExp',k?.expires_at?Math.max(1,Math.ceil((k.expires_at*1000-Date.now())/864e5)):'');
+  document.getElementById('akExpLbl').textContent=k?'Действует ещё дней':'Действует дней';
+  openModal('aclModal');
+}
+async function saveAclKey(){
+  const val=id=>document.getElementById(id).value.trim();
+  const body={max_calls_min:val('akMin'),max_calls_day:val('akDay'),max_tokens_day:val('akTok'),expires_days:val('akExp')};
+  if(!_akEdit)Object.assign(body,{name:val('akName')||'Ключ',allowed_models:val('akModels')||['*']});
   try{
-    const r=await api('/api/acl-keys',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:n})});
+    const r=await api('/api/acl-keys'+(_akEdit?'/'+encodeURIComponent(_akEdit):''),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
     loadAcl();
-    prompt('Ключ доступа. Скопируй сейчас, потом он будет виден только частично:',r.api_key);
+    if(_akEdit){closeModal('aclModal');toast('Лимиты сохранены');return}
+    document.getElementById('akToken').textContent=r.api_key;
+    document.getElementById('akResult').hidden=false;
+    document.getElementById('akBtn').hidden=true;
+    copyText(r.api_key,'Ключ выпущен и скопирован');
   }catch(e){toast('Ошибка: '+e.message)}
+}
+function aclLine(k){
+  const n=x=>Math.round(x||0).toLocaleString('ru');
+  return [k.expired?'срок вышел':k.expires_at?`до ${new Date(k.expires_at*1000).toLocaleDateString('ru')}`:'',
+    `сегодня ${n(k.calls_today)}${k.max_calls_day?' из '+n(k.max_calls_day):''} запр.`,
+    k.tokens_today||k.max_tokens_day?`${n(k.tokens_today)}${k.max_tokens_day?' из '+n(k.max_tokens_day):''} токенов`:'',
+    k.max_calls_min?`${n(k.max_calls_min)} в минуту`:'',
+    k.allowed_models.includes('*')?'':`только ${k.allowed_models.join(', ')}`].filter(Boolean).join(' · ');
 }
 async function delAcl(id){await api('/api/acl-keys/'+encodeURIComponent(id),{method:'DELETE'});toast('Отозвано');loadAcl()}
 async function loadTunnel(){
@@ -3560,9 +3714,10 @@ async function loadQuotasAndCache(){
         <td><span class="pill-mini">${esc(it.auth_mode)}</span></td>
         <td class="mono">${it.keys_count||0}</td>
         <td style="max-width:260px;overflow:hidden;text-overflow:ellipsis">${esc(it.quota||'—')}</td>
+        <td class="mono">${it.used_24h}${it.limit_day?` из ${it.limit_day.toLocaleString('ru')}`:''}</td>
         <td class="mono">${it.samples?`${Math.round(it.success_rate)}% · ${it.avg_latency_ms}ms`:'—'}</td>
-        <td class="mono">${it.cooldown_sec>0?`<span style="color:var(--err)">${it.cooldown_sec}s</span>`:`<span style="color:var(--ok)">ready</span>`}</td>
-      </tr>`).join(''):'<tr><td colspan="6" style="text-align:center;color:var(--text-3);padding:18px">Нет активных квот</td></tr>';
+        <td class="mono">${it.cooldown_sec>0?`<span style="color:var(--err)">${it.cooldown_sec}s</span>`:`<span style="color:var(--ok)">ready</span>`}${it.locked_models.length?`<div style="font-size:11px;color:var(--warn)" title="${esc(it.locked_models.map(m=>m.reason).join('; '))}">модель пропала: ${esc(it.locked_models.map(m=>m.model).join(', '))}</div>`:''}</td>
+      </tr>`).join(''):'<tr><td colspan="7" style="text-align:center;color:var(--text-3);padding:18px">Нет активных квот</td></tr>';
   }catch(_){}
 }
 async function clearCache(){
@@ -3915,6 +4070,8 @@ const ROTATION_MODES=[
   ['round-robin','Round-Robin','Равномерная ротация шлюзов и ключей по кругу'],
   ['least-latency','Least-Latency','Автовыбор самого быстрого живого шлюза по ms'],
   ['weighted-abuz','Weighted Abuz Score','Приоритет максимальных квот и рейтинга шлюзов'],
+  ['quota-aware','По остатку квоты','Первым идёт тот, у кого осталось больше бесплатных запросов на сегодня'],
+  ['last-good','Последний удачный','Первым спрашивает того, кто ответил в прошлый раз'],
   ['hedged-race','Hedged Race (Fastest)','Гонка 2 шлюзов — побеждает первый ответ'],
   ['sticky-session','Sticky Session','Привязка диалога к одному шлюзу для cache-hit']
 ];
@@ -4373,7 +4530,7 @@ const TOOLS_REGISTRY=[
   {id:'prompts',cat:'prompt',tag:'LIBRARY',short:'Промпты',name:'Библиотека промптов',desc:'Сохранение и быстрый запуск рабочих системных промптов и шаблонов'},
   {id:'tokenlab',cat:'prompt',tag:'RTK 40%',short:'RTK Lab',name:'RTK Token Saver & Scrub Lab',desc:'Сжатие длинных логов/диффов и вырезание секретов перед отправкой в LLM'},
   {id:'configs',cat:'ops',tag:'16 AUTO',short:'16 Конфигов',name:'Автоконфиг 16 IDE и CLI в 1 клик',desc:'Сам находит и настраивает Claude Code, Cursor, Windsurf, Codex, OpenCode, Zed, Cline, Aider, Goose, Shell и MCP с бэкапом'},
-  {id:'rotation',cat:'ops',tag:'7 MODES',short:'Ротация 7x',name:'Ротация, Правила и Фоллбеки',desc:'7 стратегий ротации, regex/tool-правила маршрутизации и симулятор цепочки фоллбеков'},
+  {id:'rotation',cat:'ops',tag:'9 MODES',short:'Ротация 9x',name:'Ротация, Правила и Фоллбеки',desc:'9 стратегий ротации, regex/tool-правила маршрутизации и симулятор цепочки фоллбеков'},
   {id:'inspector',cat:'ops',tag:'REPLAY',short:'Инспектор',name:'Request Inspector & 1-Click Replay',desc:'SQLite ring-буфер всех вызовов и перепрогон любого промпта на другой модели в 1 клик'},
   {id:'quotas',cat:'ops',tag:'SQLITE',short:'Квоты и Кэш',name:'Квоты, Бюджеты и Кэш',desc:'Дневные лимиты комбо, hit-rate локального кэша ответов и сброс кэша'},
   {id:'webhooks',cat:'ops',tag:'PROM',short:'Вебхуки',name:'Вебхуки и Prometheus /metrics',desc:'Алерты в Telegram/Discord/Slack при 429/сбоях и экспорт метрик в Grafana'},
@@ -4562,7 +4719,7 @@ async function refreshTelemetryOnly(){
     const tel=await api('/api/telemetry');
     S.telemetry=tel;
     renderKpis(tel.summary||{});
-    renderUsageChart();renderRecentTable();
+    renderRecentTable();if(S.view==='overview')loadUsage();
   }catch(_){}
 }
 
@@ -4573,16 +4730,16 @@ async function refreshAll(){
     S.providers=pr.providers||[];S.combos=co.combos||{};S.telemetry=tel;S.budgets=bud.budgets||{};
     const ready=S.providers.filter(p=>p.ready).length;
     document.getElementById('navProvCount').textContent=S.providers.length;
-    document.getElementById('sysReadyTxt').textContent=`${ready} / ${S.providers.length} активно`;
+    document.getElementById('sysReadyTxt').textContent=`${ready} готовы`;
     document.getElementById('stReady').textContent=String(ready);
     renderKpis(tel.summary||{});
     document.getElementById('epUrl').textContent=location.origin+'/v1';
     document.getElementById('epMcp').textContent=location.origin+'/mcp';
-    document.getElementById('sysState').textContent='gateway · live';
+    document.getElementById('sysState').textContent='работает';
     document.getElementById('sysDot').style.background='var(--ok)';
-    renderProviders();renderUsageChart();renderRecentTable();renderCombos();populateAuthProvSelect();
+    renderProviders();renderRoute();renderRecentTable();loadUsage();renderCombos();populateAuthProvSelect();
   }catch(e){
-    document.getElementById('sysState').textContent='gateway · offline';
+    document.getElementById('sysState').textContent='нет связи';
     document.getElementById('sysDot').style.background='var(--err)';
   }
 }
@@ -4593,13 +4750,14 @@ function initLiveSSE(){
   try{
     const es=new EventSource('/api/events');
     es.onopen=()=>{
-      const st=document.getElementById('sysState');if(st)st.textContent='gateway · live';
+      const st=document.getElementById('sysState');if(st)st.textContent='работает';
       const dot=document.getElementById('sysDot');if(dot)dot.style.background='var(--ok)';
     };
     es.onmessage=e=>{
       try{
         const ev=JSON.parse(e.data||'{}');
         if(ev.type==='hello')return;
+        if(ev.provider_id&&'ok' in ev)pulseRoute(ev);
         const dot=document.getElementById('sysDot');
         if(dot){dot.style.transform='scale(1.45)';setTimeout(()=>{dot.style.transform=''},240)}
         clearTimeout(_sseTimer);
@@ -4607,7 +4765,7 @@ function initLiveSSE(){
       }catch(_){}
     };
     es.onerror=()=>{
-      const st=document.getElementById('sysState');if(st)st.textContent='gateway · reconnecting';
+      const st=document.getElementById('sysState');if(st)st.textContent='переподключаюсь';
     };
   }catch(_){}
 }
@@ -4619,93 +4777,9 @@ if(location.host!=='127.0.0.1:20128'){
 applyLang();
 refreshAll();
 initLiveSSE();
+loadAcl();
 loadPack('vibecoder');
 
-/* LIVE GLYPH ASCII ROUTING TOPOLOGY CANVAS */
-(function initRoutingCanvas(){
-  const cv=document.getElementById('routingCanvas');
-  if(!cv)return;
-  const ctx=cv.getContext('2d');
-  if(!ctx)return;
-  const GLYPHS=['·','+','×','─','│','┌','┐','└','┘','◇','○','0','1'];
-  let W=0,H=0,dpr=1,nodes=[],routes=[],packets=[],t0=performance.now();
-
-  function seeded(n){let x=Math.sin(n*127.1+311.7)*43758.5453;return x-Math.floor(x)}
-  function buildScene(){
-    const rect=cv.parentElement.getBoundingClientRect();
-    W=Math.max(320,Math.floor(rect.width));
-    H=Math.max(320,Math.floor(rect.height));
-    dpr=Math.min(window.devicePixelRatio||1,2);
-    cv.width=Math.floor(W*dpr);cv.height=Math.floor(H*dpr);
-    ctx.setTransform(dpr,0,0,dpr,0,0);
-    const step=52;
-    const cols=Math.ceil(W/step),rows=Math.ceil(H/step);
-    nodes=[];
-    for(let i=0;i<24;i++){
-      const gx=Math.max(1,Math.min(cols-1,Math.floor(seeded(i+1)*cols)));
-      const gy=Math.max(1,Math.min(rows-1,Math.floor(seeded(i+71)*rows)));
-      nodes.push({x:gx*step,y:gy*step,ch:GLYPHS[i%GLYPHS.length]});
-    }
-    routes=[];
-    for(let i=0;i<nodes.length-1;i+=2){
-      const a=nodes[i],b=nodes[i+1];
-      const midX=i%4===0?b.x:a.x,midY=i%4===0?a.y:b.y;
-      routes.push({a,mid:{x:midX,y:midY},b});
-    }
-    packets=routes.map((r,idx)=>({route:r,p:seeded(idx+19),speed:0.045+seeded(idx+37)*0.055}));
-  }
-
-  function draw(now){
-    const dt=Math.min(0.05,(now-t0)/1000);t0=now;
-    const dark=document.documentElement.getAttribute('data-theme')!=='light';
-    ctx.clearRect(0,0,W,H);
-    const lineCol=dark?'rgba(148,163,184,0.065)':'rgba(15,23,42,0.055)';
-    const glyphCol=dark?'rgba(148,163,184,0.14)':'rgba(15,23,42,0.12)';
-    const pulseCol=dark?'rgba(59,130,246,0.52)':'rgba(37,99,235,0.42)';
-    const glowCol=dark?'rgba(59,130,246,0.16)':'rgba(37,99,235,0.12)';
-
-    ctx.lineWidth=1;
-    ctx.strokeStyle=lineCol;
-    for(const r of routes){
-      ctx.beginPath();
-      ctx.moveTo(r.a.x,r.a.y);
-      ctx.lineTo(r.mid.x,r.mid.y);
-      ctx.lineTo(r.b.x,r.b.y);
-      ctx.stroke();
-    }
-    ctx.font='11px "IBM Plex Mono",monospace';
-    ctx.textAlign='center';ctx.textBaseline='middle';
-    ctx.fillStyle=glyphCol;
-    for(const n of nodes)ctx.fillText(n.ch,n.x,n.y);
-
-    for(const pk of packets){
-      pk.p=(pk.p+dt*pk.speed)%1;
-      const r=pk.route;
-      const seg1=Math.hypot(r.mid.x-r.a.x,r.mid.y-r.a.y);
-      const seg2=Math.hypot(r.b.x-r.mid.x,r.b.y-r.mid.y);
-      const tot=Math.max(1,seg1+seg2);
-      const d=pk.p*tot;
-      let px,py;
-      if(d<=seg1){
-        const k=seg1?d/seg1:0;
-        px=r.a.x+(r.mid.x-r.a.x)*k;py=r.a.y+(r.mid.y-r.a.y)*k;
-      }else{
-        const k=seg2?(d-seg1)/seg2:0;
-        px=r.mid.x+(r.b.x-r.mid.x)*k;py=r.mid.y+(r.b.y-r.mid.y)*k;
-      }
-      ctx.fillStyle=glowCol;
-      ctx.beginPath();ctx.arc(px,py,6,0,Math.PI*2);ctx.fill();
-      ctx.fillStyle=pulseCol;
-      ctx.beginPath();ctx.arc(px,py,2.1,0,Math.PI*2);ctx.fill();
-    }
-    if(!document.hidden)requestAnimationFrame(draw);
-  }
-  window.redrawGlyphBg=()=>{buildScene()};
-  window.addEventListener('resize',buildScene,{passive:true});
-  document.addEventListener('visibilitychange',()=>{if(!document.hidden){t0=performance.now();requestAnimationFrame(draw)}});
-  buildScene();
-  requestAnimationFrame(draw);
-})();
 </script>
 </body>
 </html>

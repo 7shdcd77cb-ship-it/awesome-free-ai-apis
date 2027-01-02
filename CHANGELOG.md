@@ -15,6 +15,11 @@
 - **What's new:** every nightly audit writes which services were added, removed or changed their limits, for the website and as [RSS](https://7shdcd77cb-ship-it.github.io/awesome-free-ai-apis/feed.xml).
 - **Website:** sorting, filters in the address so that a search can be shared, a card with the catch, the base URL and a ready `curl`, and "My stack" that exports a `.env`. It loads a smaller file and opens faster on a phone.
 
+- **Router, the route in the request:** `:fast`, `:best` and `:online` after the name of a combo, and the OpenRouter fields `models` and `provider`. See [Choose the Route in the Request](iishkorouter/README.md#choose-the-route-in-the-request).
+- **Router, strategies:** `quota-aware` and `last-good`.
+- **Router, access keys with limits:** requests per minute, requests and tokens per day, an end date.
+- **Router, dashboard:** a new look and a first page that shows who answers right now, usage for a day, a week or a month, and how many free requests are left today. It works on a phone, where it used to have no menu.
+
 **Fixed**
 
 - Nine closed free tiers are out of the catalog, the tops and the built-in combos: GitHub Models, Gemini CLI with a Google login, Qwen Code OAuth, Inception Mercury, Chutes, Arli AI, CheapLLM, Hanzo, Runcrate. The limits of Groq are the current ones. `validate.py` now fails if a buried service comes back or an entry says itself that it is over.
@@ -26,6 +31,8 @@
 - Claude Code, Codex and Gemini CLI see how full the context is, so they shorten a long session in time. They used to get 0 tokens. OpenCode gets an estimate if the gateway does not count.
 - An answer that breaks off in the middle is an error for the client, the logs and the circuit breaker. It used to look finished.
 - A gateway that opens a stream with `200 OK` and then sends a web page or an error no longer stops the chain: the next one is asked.
+- `auto/fastest` and the other speed rankings compare response times. They used to compare the HTTP status, which is 200 for everybody.
+- A model that is gone or a prompt that is too long no longer switches off the whole provider.
 - The word "raw" in a prompt no longer sends it to the uncensored pool.
 - Model names from a gateway can no longer run code in the dashboard.
 - The dashboard, the log console and the status page show measured numbers, failures included.
