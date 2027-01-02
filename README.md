@@ -1,10 +1,26 @@
 <div align="center">
 
+<p>
+<img alt="Router: who answers on each line" src="assets/iishkorouter-dashboard.png" width="100%">
+</p>
+<p>
+<img alt="All 25 tools of the router" src="docs/v36_hub.png" width="49%">
+<img alt="The catalog website" src="assets/screens/site-dark.png" width="49%">
+</p>
+<p>
+<img alt="The router on a phone" src="assets/screens/phone-overview.png" width="23%">
+<img alt="The tools on a phone" src="assets/screens/phone-tools.png" width="23%">
+<img alt="The limits on a phone, demo data" src="assets/screens/phone-limits.png" width="23%">
+<img alt="The website on a phone" src="assets/screens/phone-site.png" width="23%">
+</p>
+
+<sub>The router dashboard, its tools, the website and the phone version. The numbers on the limits screen are demo data.</sub>
+
+<sub>▶ <a href="https://7shdcd77cb-ship-it.github.io/awesome-free-ai-apis/"><b>Live Website</b></a> &nbsp;·&nbsp; <a href="https://7shdcd77cb-ship-it.github.io/awesome-free-ai-apis/iishkorouter-demo-en.mp4"><b>🎬 Film with sound (29 s)</b></a> &nbsp;·&nbsp; <a href="https://t.me/iishkoai"><b>✨ @iishkoai (All Free in TG)</b></a> &nbsp;·&nbsp; <a href="iishkorouter/README.md"><b>⚡ iishkoRouter v4.1</b></a> &nbsp;·&nbsp; <a href="TOP-FOR-ABUZ.md"><b>🏆 Top for Abuz 2.0</b></a> &nbsp;·&nbsp; <a href="https://t.me/Iishkorouterbot"><b>🤖 @Iishkorouterbot</b></a></sub>
+
 <a href="https://7shdcd77cb-ship-it.github.io/awesome-free-ai-apis/">
   <img alt="iishkoRouter v4.1 & Awesome Free AI APIs by иишко (@AlStack): 4,477 free APIs, 279 direct 200-OK keyless APIs, 6 live keyless LLM gateways. In the film a request rides a metro line past a gateway that refuses to one that answers" src="assets/film-en.gif" width="100%">
 </a>
-
-<sub>▶ <a href="https://7shdcd77cb-ship-it.github.io/awesome-free-ai-apis/"><b>Live Website</b></a> &nbsp;·&nbsp; <a href="https://7shdcd77cb-ship-it.github.io/awesome-free-ai-apis/iishkorouter-demo-en.mp4"><b>🎬 Film with sound (29 s)</b></a> &nbsp;·&nbsp; <a href="https://t.me/iishkoai"><b>✨ @iishkoai (All Free in TG)</b></a> &nbsp;·&nbsp; <a href="iishkorouter/README.md"><b>⚡ iishkoRouter v4.1</b></a> &nbsp;·&nbsp; <a href="TOP-FOR-ABUZ.md"><b>🏆 Top for Abuz 2.0</b></a> &nbsp;·&nbsp; <a href="https://t.me/Iishkorouterbot"><b>🤖 @Iishkorouterbot</b></a></sub>
 
 <br/><br/>
 
@@ -62,25 +78,18 @@ When a free tier hits its rate limit, **`iishkoRouter v4.1`** automatically rota
 | **🌐 Flagship Web Explorer & Model Index** | **[7shdcd77cb-ship-it.github.io/awesome-free-ai-apis](https://7shdcd77cb-ship-it.github.io/awesome-free-ai-apis/)** — search 4,477 APIs and the model index with live RPM/RPD limits and Abuz Score |
 | **📦 Machine-Readable Data** | [`llms.txt`](llms.txt) &nbsp;·&nbsp; [`.mcp.json`](.mcp.json) &nbsp;·&nbsp; [`data/models_index.json`](data/models_index.json) &nbsp;·&nbsp; [`data/catalog.json`](data/catalog.json) &nbsp;·&nbsp; [`iishkorouter/presets.json`](iishkorouter/presets.json) |
 
-## 📸 Screenshots
+## 📸 More Screenshots
 
 <table>
-<tr><td width="50%" align="center"><img alt="Router: who answers on each line" src="assets/iishkorouter-dashboard.png" width="100%"><br/><sub>Router: who answers on each line</sub></td><td width="50%" align="center"><img alt="The same page in the light theme" src="assets/screens/dashboard-light.png" width="100%"><br/><sub>The same page in the light theme</sub></td></tr>
-<tr><td width="50%" align="center"><img alt="All 25 tools" src="docs/v36_hub.png" width="100%"><br/><sub>All 25 tools</sub></td><td width="50%" align="center"><img alt="Combos: which gateways stand behind a name" src="assets/screens/combos.png" width="100%"><br/><sub>Combos: which gateways stand behind a name</sub></td></tr>
-<tr><td width="50%" align="center"><img alt="Limits and savings, demo data" src="assets/screens/limits.png" width="100%"><br/><sub>Limits and savings, demo data</sub></td><td width="50%" align="center"><img alt="The catalog inside the router" src="assets/screens/catalog.png" width="100%"><br/><sub>The catalog inside the router</sub></td></tr>
-<tr><td width="50%" align="center"><img alt="The website" src="assets/screens/site-dark.png" width="100%"><br/><sub>The website</sub></td><td width="50%" align="center"><img alt="The website in the light theme" src="assets/screens/site-light.png" width="100%"><br/><sub>The website in the light theme</sub></td></tr>
-</table>
-
-<table>
-<tr><td width="25%" align="center"><img alt="Router" src="assets/screens/phone-overview.png" width="100%"><br/><sub>Router</sub></td><td width="25%" align="center"><img alt="Tools" src="assets/screens/phone-tools.png" width="100%"><br/><sub>Tools</sub></td><td width="25%" align="center"><img alt="Limits, demo data" src="assets/screens/phone-limits.png" width="100%"><br/><sub>Limits, demo data</sub></td><td width="25%" align="center"><img alt="Website" src="assets/screens/phone-site.png" width="100%"><br/><sub>Website</sub></td></tr>
+<tr><td width="50%" align="center"><img alt="The router in the light theme" src="assets/screens/dashboard-light.png" width="100%"><br/><sub>The router in the light theme</sub></td><td width="50%" align="center"><img alt="The website in the light theme" src="assets/screens/site-light.png" width="100%"><br/><sub>The website in the light theme</sub></td></tr>
+<tr><td width="50%" align="center"><img alt="Combos: which gateways stand behind a name" src="assets/screens/combos.png" width="100%"><br/><sub>Combos: which gateways stand behind a name</sub></td><td width="50%" align="center"><img alt="Limits and savings, demo data" src="assets/screens/limits.png" width="100%"><br/><sub>Limits and savings, demo data</sub></td></tr>
+<tr><td width="50%" align="center"><img alt="The catalog inside the router" src="assets/screens/catalog.png" width="100%"><br/><sub>The catalog inside the router</sub></td><td width="50%" align="center"><img alt="Setup of 16 apps in one click" src="docs/v35_configs.png" width="100%"><br/><sub>Setup of 16 apps in one click</sub></td></tr>
 </table>
 
 <details>
-<summary><b>🖥️ More: the dashboard in motion, auto-configs for 16 apps, model authenticity check</b></summary>
+<summary><b>🖥️ The dashboard in motion and the model authenticity check</b></summary>
 
 <img alt="iishkoRouter dashboard: a metro map where combos are lines and gateways are stations. The preview shows demo traffic" src="assets/iishkorouter-preview.gif" width="100%">
-<br/><br/>
-<img alt="iishkoRouter v4.1 — 16-IDE 1-Click Auto-Config Hub" src="docs/v35_configs.png" width="100%">
 <br/><br/>
 <img alt="iishkoRouter v4.1 — 7-Layer Forensic Authenticity Checker" src="docs/v35_authprobe.png" width="100%">
 

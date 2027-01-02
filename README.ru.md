@@ -1,10 +1,26 @@
 <div align="center">
 
+<p>
+<img alt="Роутер: кто отвечает на каждой линии" src="assets/iishkorouter-dashboard.png" width="100%">
+</p>
+<p>
+<img alt="Все 25 инструментов роутера" src="docs/v36_hub.png" width="49%">
+<img alt="Сайт каталога" src="assets/screens/site-dark.png" width="49%">
+</p>
+<p>
+<img alt="Роутер на телефоне" src="assets/screens/phone-overview.png" width="23%">
+<img alt="Инструменты на телефоне" src="assets/screens/phone-tools.png" width="23%">
+<img alt="Лимиты на телефоне, данные тестовые" src="assets/screens/phone-limits.png" width="23%">
+<img alt="Сайт на телефоне" src="assets/screens/phone-site.png" width="23%">
+</p>
+
+<sub>Панель роутера, инструменты, сайт каталога и версия для телефона. Цифры на экране лимитов тестовые.</sub>
+
+<sub>▶ <a href="https://7shdcd77cb-ship-it.github.io/awesome-free-ai-apis/"><b>Открыть сайт</b></a> &nbsp;·&nbsp; <a href="https://7shdcd77cb-ship-it.github.io/awesome-free-ai-apis/iishkorouter-demo.mp4"><b>🎬 Ролик со звуком (29 с)</b></a> &nbsp;·&nbsp; <a href="https://t.me/iishkoai"><b>✨ @iishkoai (всё бесплатно в TG)</b></a> &nbsp;·&nbsp; <a href="iishkorouter/README.md"><b>⚡ iishkoRouter v4.1</b></a> &nbsp;·&nbsp; <a href="TOP-FOR-ABUZ.md"><b>🏆 Топ для абуза 2.0</b></a> &nbsp;·&nbsp; <a href="https://t.me/Iishkorouterbot"><b>🤖 @Iishkorouterbot</b></a></sub>
+
 <a href="https://7shdcd77cb-ship-it.github.io/awesome-free-ai-apis/">
   <img alt="iishkoRouter v4.1 и Awesome Free AI APIs от иишко (@AlStack): авто-фоллбек бесплатных AI API для Claude Code, Cursor и Codex. В ролике запрос едет по линии метро мимо шлюза, который отказал, к тому, который ответил" src="assets/film-ru.gif" width="100%">
 </a>
-
-<sub>▶ <a href="https://7shdcd77cb-ship-it.github.io/awesome-free-ai-apis/"><b>Открыть сайт</b></a> &nbsp;·&nbsp; <a href="https://7shdcd77cb-ship-it.github.io/awesome-free-ai-apis/iishkorouter-demo.mp4"><b>🎬 Ролик со звуком (29 с)</b></a> &nbsp;·&nbsp; <a href="https://t.me/iishkoai"><b>✨ @iishkoai (всё бесплатно в TG)</b></a> &nbsp;·&nbsp; <a href="iishkorouter/README.md"><b>⚡ iishkoRouter v4.1</b></a> &nbsp;·&nbsp; <a href="TOP-FOR-ABUZ.md"><b>🏆 Топ для абуза 2.0</b></a> &nbsp;·&nbsp; <a href="https://t.me/Iishkorouterbot"><b>🤖 @Iishkorouterbot</b></a></sub>
 
 <br/><br/>
 
@@ -61,25 +77,18 @@
 | **🌐 Флагманский сайт, Инструменты и Поиск** | **[7shdcd77cb-ship-it.github.io/awesome-free-ai-apis/#tools](https://7shdcd77cb-ship-it.github.io/awesome-free-ai-apis/#tools)** — живые браузерные инструменты (конфиги IDE, cURL-парсер, Транслятор 4x, Firewall, Калькулятор экономии) + поиск по 4,477 API и 1 688 моделям |
 | **📦 Для ИИ-агентов** | [`llms.txt`](llms.txt) &nbsp;·&nbsp; [`.mcp.json`](.mcp.json) &nbsp;·&nbsp; [`data/models_index.json`](data/models_index.json) &nbsp;·&nbsp; [`data/catalog.json`](data/catalog.json) &nbsp;·&nbsp; [`iishkorouter/presets.json`](iishkorouter/presets.json) |
 
-## 📸 Скриншоты
+## 📸 Ещё скриншоты
 
 <table>
-<tr><td width="50%" align="center"><img alt="Роутер: кто отвечает на каждой линии" src="assets/iishkorouter-dashboard.png" width="100%"><br/><sub>Роутер: кто отвечает на каждой линии</sub></td><td width="50%" align="center"><img alt="Та же страница в светлой теме" src="assets/screens/dashboard-light.png" width="100%"><br/><sub>Та же страница в светлой теме</sub></td></tr>
-<tr><td width="50%" align="center"><img alt="Все 25 инструментов" src="docs/v36_hub.png" width="100%"><br/><sub>Все 25 инструментов</sub></td><td width="50%" align="center"><img alt="Комбо: какие шлюзы стоят за именем" src="assets/screens/combos.png" width="100%"><br/><sub>Комбо: какие шлюзы стоят за именем</sub></td></tr>
-<tr><td width="50%" align="center"><img alt="Лимиты и экономия, данные тестовые" src="assets/screens/limits.png" width="100%"><br/><sub>Лимиты и экономия, данные тестовые</sub></td><td width="50%" align="center"><img alt="Каталог внутри роутера" src="assets/screens/catalog.png" width="100%"><br/><sub>Каталог внутри роутера</sub></td></tr>
-<tr><td width="50%" align="center"><img alt="Сайт каталога" src="assets/screens/site-dark.png" width="100%"><br/><sub>Сайт каталога</sub></td><td width="50%" align="center"><img alt="Сайт в светлой теме" src="assets/screens/site-light.png" width="100%"><br/><sub>Сайт в светлой теме</sub></td></tr>
-</table>
-
-<table>
-<tr><td width="25%" align="center"><img alt="Роутер" src="assets/screens/phone-overview.png" width="100%"><br/><sub>Роутер</sub></td><td width="25%" align="center"><img alt="Инструменты" src="assets/screens/phone-tools.png" width="100%"><br/><sub>Инструменты</sub></td><td width="25%" align="center"><img alt="Лимиты, данные тестовые" src="assets/screens/phone-limits.png" width="100%"><br/><sub>Лимиты, данные тестовые</sub></td><td width="25%" align="center"><img alt="Сайт" src="assets/screens/phone-site.png" width="100%"><br/><sub>Сайт</sub></td></tr>
+<tr><td width="50%" align="center"><img alt="Роутер в светлой теме" src="assets/screens/dashboard-light.png" width="100%"><br/><sub>Роутер в светлой теме</sub></td><td width="50%" align="center"><img alt="Сайт в светлой теме" src="assets/screens/site-light.png" width="100%"><br/><sub>Сайт в светлой теме</sub></td></tr>
+<tr><td width="50%" align="center"><img alt="Комбо: какие шлюзы стоят за именем" src="assets/screens/combos.png" width="100%"><br/><sub>Комбо: какие шлюзы стоят за именем</sub></td><td width="50%" align="center"><img alt="Лимиты и экономия, данные тестовые" src="assets/screens/limits.png" width="100%"><br/><sub>Лимиты и экономия, данные тестовые</sub></td></tr>
+<tr><td width="50%" align="center"><img alt="Каталог внутри роутера" src="assets/screens/catalog.png" width="100%"><br/><sub>Каталог внутри роутера</sub></td><td width="50%" align="center"><img alt="Настройка 16 программ в один клик" src="docs/v35_configs.png" width="100%"><br/><sub>Настройка 16 программ в один клик</sub></td></tr>
 </table>
 
 <details>
-<summary><b>🖥️ Ещё: панель в движении, настройка 16 программ, проверка модели на подделку</b></summary>
+<summary><b>🖥️ Панель в движении и проверка модели на подделку</b></summary>
 
 <img alt="Дашборд iishkoRouter: схема метро, где комбо это линии, а шлюзы это станции. Ответы шлюзов на записи тестовые" src="assets/iishkorouter-preview.gif" width="100%">
-<br/><br/>
-<img alt="iishkoRouter v4.1 — Автоконфиг 16 IDE и CLI в 1 клик" src="docs/v35_configs.png" width="100%">
 <br/><br/>
 <img alt="iishkoRouter v4.1 — 7-слойный Forensic Чекер оригинальности" src="docs/v35_authprobe.png" width="100%">
 
