@@ -1,0 +1,48 @@
+export type Lang = 'ru' | 'en';
+
+export const WORDS = {
+  ru: {
+    refusal: '429, лимит',
+    ask: 'Запрос к бесплатной модели',
+    alone: ['Бесплатный лимит кончился', 'Запрос остался без ответа'],
+    map: ['Один адрес, много шлюзов', 'http://127.0.0.1:20128/v1'],
+    ride: ['Запрос едет по линии', ''],
+    refused: ['Шлюз отказал', 'Поезд едет дальше сам'],
+    answered: ['Следующий ответил', 'Программа получила ответ'],
+    tools: ['25 инструментов внутри', ''],
+    catalog: ['И каталог бесплатных API', ''],
+    staged: 'Ответы шлюзов показаны для примера',
+    signs: ['Проверка', 'Тесты', 'Тексты и промпты', 'Настройка и работа'],
+    stops: [
+      ['Проверка на подделку', 'Проверка ключей пачкой', 'Защита личных данных', 'Проверка адреса API', 'Проверка вызова функций', 'Проверка JSON'],
+      ['Арена моделей', 'Тесты с ожидаемым ответом', 'Стресс-тест', 'Сравнение двух промптов', 'Замер скорости шлюзов', 'Чат', 'Журнал запросов'],
+      ['Перевод форматов', 'Калькулятор токенов', 'Поиск по тексту', 'Общий промпт', 'Мои промпты', 'Сжатие текста'],
+      ['Подключение программ', 'Порядок шлюзов', 'Повтор запроса', 'Лимиты и кэш', 'Уведомления о сбоях', 'Состояние сервера'],
+    ],
+    numbers: ['бесплатных сервисов', 'не просят карту', 'без регистрации', 'для парсинга и поиска'],
+    end: ['Бесплатно, с открытым кодом, на твоём компьютере', 'github.com/7shdcd77cb-ship-it/awesome-free-ai-apis', 't.me/AIStack'],
+    locale: 'ru-RU',
+  },
+  en: {
+    refusal: '429, limit',
+    ask: 'A request to a free model',
+    alone: ['The free limit ran out', 'Your request got no answer'],
+    map: ['One address, many gateways', 'http://127.0.0.1:20128/v1'],
+    ride: ['The request rides the line', ''],
+    refused: ['A gateway refuses', 'The train goes on by itself'],
+    answered: ['The next one answers', 'Your app gets its reply'],
+    tools: ['25 tools inside', ''],
+    catalog: ['And a catalogue of free APIs', ''],
+    staged: 'Gateway answers are staged',
+    signs: ['Checks', 'Tests', 'Texts and prompts', 'Setup and running'],
+    stops: [
+      ['Model authenticity', 'Bulk key check', 'Private data shield', 'API address check', 'Function calling', 'JSON check'],
+      ['Model arena', 'Tests with expected answers', 'Load test', 'Compare two prompts', 'Gateway speed', 'Chat', 'Request log'],
+      ['Format translator', 'Token calculator', 'Text search', 'Shared prompt', 'My prompts', 'Text compression'],
+      ['Connect your apps', 'Gateway order', 'Replay a request', 'Limits and cache', 'Failure alerts', 'Server health'],
+    ],
+    numbers: ['free services', 'need no card', 'need no account', 'for scraping and search'],
+    end: ['Free, open source, on your own computer', 'github.com/7shdcd77cb-ship-it/awesome-free-ai-apis', 't.me/AIStack'],
+    locale: 'en-US',
+  },
+} as const;

@@ -1,10 +1,10 @@
 <div align="center">
 
 <a href="https://7shdcd77cb-ship-it.github.io/awesome-free-ai-apis/">
-  <img alt="iishkoRouter v4.1 и Awesome Free AI APIs от иишко (@AlStack): авто-фоллбек бесплатных AI API для Claude Code, Cursor и Codex" src="assets/iishkorouter-preview.gif" width="100%">
+  <img alt="iishkoRouter v4.1 и Awesome Free AI APIs от иишко (@AlStack): авто-фоллбек бесплатных AI API для Claude Code, Cursor и Codex. В ролике запрос едет по линии метро мимо шлюза, который отказал, к тому, который ответил" src="assets/film-ru.gif" width="100%">
 </a>
 
-<sub>▶ <a href="https://7shdcd77cb-ship-it.github.io/awesome-free-ai-apis/"><b>Открыть сайт и HD-демо</b></a> &nbsp;·&nbsp; <a href="https://t.me/iishkoai"><b>✨ @iishkoai (всё бесплатно в TG)</b></a> &nbsp;·&nbsp; <a href="iishkorouter/README.md"><b>⚡ iishkoRouter v4.1</b></a> &nbsp;·&nbsp; <a href="TOP-FOR-ABUZ.md"><b>🏆 Топ для абуза 2.0</b></a> &nbsp;·&nbsp; <a href="https://t.me/Iishkorouterbot"><b>🤖 @Iishkorouterbot</b></a></sub>
+<sub>▶ <a href="https://7shdcd77cb-ship-it.github.io/awesome-free-ai-apis/"><b>Открыть сайт</b></a> &nbsp;·&nbsp; <a href="https://7shdcd77cb-ship-it.github.io/awesome-free-ai-apis/iishkorouter-demo.mp4"><b>🎬 Ролик со звуком (29 с)</b></a> &nbsp;·&nbsp; <a href="https://t.me/iishkoai"><b>✨ @iishkoai (всё бесплатно в TG)</b></a> &nbsp;·&nbsp; <a href="iishkorouter/README.md"><b>⚡ iishkoRouter v4.1</b></a> &nbsp;·&nbsp; <a href="TOP-FOR-ABUZ.md"><b>🏆 Топ для абуза 2.0</b></a> &nbsp;·&nbsp; <a href="https://t.me/Iishkorouterbot"><b>🤖 @Iishkorouterbot</b></a></sub>
 
 <br/><br/>
 
@@ -64,7 +64,7 @@
 <details>
 <summary><b>🖥️ Превью: дашборд iishkoRouter v4.1 (Автоконфиг 16 IDE · Forensic Чекер 7L)</b></summary>
 
-<img alt="Дашборд iishkoRouter: схема метро, где комбо это линии, а шлюзы это станции" src="assets/iishkorouter-dashboard.png" width="100%">
+<img alt="Дашборд iishkoRouter: схема метро, где комбо это линии, а шлюзы это станции. Ответы шлюзов на записи тестовые" src="assets/iishkorouter-preview.gif" width="100%">
 <br/><br/>
 <img alt="iishkoRouter v4.1 — Автоконфиг 16 IDE и CLI в 1 клик" src="docs/v35_configs.png" width="100%">
 <br/><br/>

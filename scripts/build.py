@@ -412,7 +412,7 @@ UNRELEASED = """## Unreleased
 - **Router, the route in the request:** `:fast`, `:best` and `:online` after the name of a combo, and the OpenRouter fields `models` and `provider`. See [Choose the Route in the Request](iishkorouter/README.md#choose-the-route-in-the-request).
 - **Router, strategies:** `quota-aware` and `last-good`.
 - **Router, access keys with limits:** requests per minute, requests and tokens per day, an end date.
-- **Router, dashboard:** drawn as a metro map. A combo is a line, a gateway is a station, and a request rides along the line as a train, so you see who refused and who answered. The first page also lists all 25 tools, usage for a day, a week or a month, and how many free requests are left today. It works on a phone, where it used to have no menu.\n- **Pictures:** new banners, preview, video and screenshots.
+- **Router, dashboard:** drawn as a metro map. A combo is a line, a gateway is a station, and a request rides along the line as a train, so you see who refused and who answered. The first page also lists all 25 tools, usage for a day, a week or a month, and how many free requests are left today. It works on a phone, where it used to have no menu.\n- **Pictures:** new banners, preview and screenshots.\n- **Film:** 29 seconds about the router with sound, in Russian and English, made in code with Remotion. Its source is in [`video/`](video/README.md).
 
 **Fixed**
 
@@ -513,10 +513,10 @@ def build_readme_en(providers: list[dict[str, Any]], graveyard: list[dict[str, s
     return f"""<div align="center">
 
 <a href="https://7shdcd77cb-ship-it.github.io/awesome-free-ai-apis/">
-  <img alt="iishkoRouter v4.1 & Awesome Free AI APIs by иишко (@AlStack): {n_total:,} free APIs, {n_keyless_direct} direct 200-OK keyless APIs, 6 live keyless LLM gateways. The preview shows demo traffic" src="assets/iishkorouter-preview.gif" width="100%">
+  <img alt="iishkoRouter v4.1 & Awesome Free AI APIs by иишко (@AlStack): {n_total:,} free APIs, {n_keyless_direct} direct 200-OK keyless APIs, 6 live keyless LLM gateways. In the film a request rides a metro line past a gateway that refuses to one that answers" src="assets/film-en.gif" width="100%">
 </a>
 
-<sub>▶ <a href="https://7shdcd77cb-ship-it.github.io/awesome-free-ai-apis/"><b>Live Website &amp; HD Demo</b></a> &nbsp;·&nbsp; <a href="https://t.me/iishkoai"><b>✨ @iishkoai (All Free in TG)</b></a> &nbsp;·&nbsp; <a href="iishkorouter/README.md"><b>⚡ iishkoRouter v4.1</b></a> &nbsp;·&nbsp; <a href="TOP-FOR-ABUZ.md"><b>🏆 Top for Abuz 2.0</b></a> &nbsp;·&nbsp; <a href="https://t.me/Iishkorouterbot"><b>🤖 @Iishkorouterbot</b></a></sub>
+<sub>▶ <a href="https://7shdcd77cb-ship-it.github.io/awesome-free-ai-apis/"><b>Live Website</b></a> &nbsp;·&nbsp; <a href="https://7shdcd77cb-ship-it.github.io/awesome-free-ai-apis/iishkorouter-demo-en.mp4"><b>🎬 Film with sound (29 s)</b></a> &nbsp;·&nbsp; <a href="https://t.me/iishkoai"><b>✨ @iishkoai (All Free in TG)</b></a> &nbsp;·&nbsp; <a href="iishkorouter/README.md"><b>⚡ iishkoRouter v4.1</b></a> &nbsp;·&nbsp; <a href="TOP-FOR-ABUZ.md"><b>🏆 Top for Abuz 2.0</b></a> &nbsp;·&nbsp; <a href="https://t.me/Iishkorouterbot"><b>🤖 @Iishkorouterbot</b></a></sub>
 
 <br/><br/>
 
@@ -577,7 +577,7 @@ When a free tier hits its rate limit, **`iishkoRouter v4.1`** automatically rota
 <details>
 <summary><b>🖥️ Preview: iishkoRouter v4.1 dashboard (16 1-Click Auto-Configs · 7L Forensic Probe)</b></summary>
 
-<img alt="iishkoRouter dashboard: a metro map where combos are lines and gateways are stations" src="assets/iishkorouter-dashboard.png" width="100%">
+<img alt="iishkoRouter dashboard: a metro map where combos are lines and gateways are stations. The preview shows demo traffic" src="assets/iishkorouter-preview.gif" width="100%">
 <br/><br/>
 <img alt="iishkoRouter v4.1 — 16-IDE 1-Click Auto-Config Hub" src="docs/v35_configs.png" width="100%">
 <br/><br/>
@@ -772,10 +772,10 @@ def build_readme_ru(providers: list[dict[str, Any]], graveyard: list[dict[str, s
     return f"""<div align="center">
 
 <a href="https://7shdcd77cb-ship-it.github.io/awesome-free-ai-apis/">
-  <img alt="iishkoRouter v4.1 и Awesome Free AI APIs от иишко (@AlStack): авто-фоллбек бесплатных AI API для Claude Code, Cursor и Codex" src="assets/iishkorouter-preview.gif" width="100%">
+  <img alt="iishkoRouter v4.1 и Awesome Free AI APIs от иишко (@AlStack): авто-фоллбек бесплатных AI API для Claude Code, Cursor и Codex. В ролике запрос едет по линии метро мимо шлюза, который отказал, к тому, который ответил" src="assets/film-ru.gif" width="100%">
 </a>
 
-<sub>▶ <a href="https://7shdcd77cb-ship-it.github.io/awesome-free-ai-apis/"><b>Открыть сайт и HD-демо</b></a> &nbsp;·&nbsp; <a href="https://t.me/iishkoai"><b>✨ @iishkoai (всё бесплатно в TG)</b></a> &nbsp;·&nbsp; <a href="iishkorouter/README.md"><b>⚡ iishkoRouter v4.1</b></a> &nbsp;·&nbsp; <a href="TOP-FOR-ABUZ.md"><b>🏆 Топ для абуза 2.0</b></a> &nbsp;·&nbsp; <a href="https://t.me/Iishkorouterbot"><b>🤖 @Iishkorouterbot</b></a></sub>
+<sub>▶ <a href="https://7shdcd77cb-ship-it.github.io/awesome-free-ai-apis/"><b>Открыть сайт</b></a> &nbsp;·&nbsp; <a href="https://7shdcd77cb-ship-it.github.io/awesome-free-ai-apis/iishkorouter-demo.mp4"><b>🎬 Ролик со звуком (29 с)</b></a> &nbsp;·&nbsp; <a href="https://t.me/iishkoai"><b>✨ @iishkoai (всё бесплатно в TG)</b></a> &nbsp;·&nbsp; <a href="iishkorouter/README.md"><b>⚡ iishkoRouter v4.1</b></a> &nbsp;·&nbsp; <a href="TOP-FOR-ABUZ.md"><b>🏆 Топ для абуза 2.0</b></a> &nbsp;·&nbsp; <a href="https://t.me/Iishkorouterbot"><b>🤖 @Iishkorouterbot</b></a></sub>
 
 <br/><br/>
 
@@ -835,7 +835,7 @@ def build_readme_ru(providers: list[dict[str, Any]], graveyard: list[dict[str, s
 <details>
 <summary><b>🖥️ Превью: дашборд iishkoRouter v4.1 (Автоконфиг 16 IDE · Forensic Чекер 7L)</b></summary>
 
-<img alt="Дашборд iishkoRouter: схема метро, где комбо это линии, а шлюзы это станции" src="assets/iishkorouter-dashboard.png" width="100%">
+<img alt="Дашборд iishkoRouter: схема метро, где комбо это линии, а шлюзы это станции. Ответы шлюзов на записи тестовые" src="assets/iishkorouter-preview.gif" width="100%">
 <br/><br/>
 <img alt="iishkoRouter v4.1 — Автоконфиг 16 IDE и CLI в 1 клик" src="docs/v35_configs.png" width="100%">
 <br/><br/>

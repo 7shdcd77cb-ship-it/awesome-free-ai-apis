@@ -1,0 +1,26 @@
+{
+  "name": "iishkorouter-film",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "studio": "remotion studio src/index.tsx",
+    "check": "tsc --noEmit",
+    "sound": "node sound.ts",
+    "render": "npm run sound && remotion render src/index.tsx film-ru ../docs/iishkorouter-demo.mp4 && remotion render src/index.tsx film-en ../docs/iishkorouter-demo-en.mp4"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.553",
+    "@remotion/fonts": "4.0.553",
+    "@remotion/media": "4.0.553",
+    "react": "19.2.3",
+    "react-dom": "19.2.3",
+    "remotion": "4.0.553"
+  },
+  "devDependencies": {
+    "@types/react": "19.2.7",
+    "typescript": "5.9.3"
+  },
+  "overrides": {
+    "ws": "^8.23.4"
+  }
+}
