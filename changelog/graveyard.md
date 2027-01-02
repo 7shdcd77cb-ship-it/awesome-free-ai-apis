@@ -2,7 +2,7 @@
 
 Free AI tiers die, shrink, or add card/QQ walls fast. We track ended and blocked offers honestly here — with live replacements — so the main catalog stays clean.
 
-**42 confirmed ended / blocked entries** · Last updated: `2027-01-01`
+**75 confirmed ended / blocked entries** · Last updated: `2027-01-02`
 
 [🏠 Home](../README.md) · [🇷🇺 Русская версия](../README.ru.md) · [🔑 Live Flagships](../providers/README.md)
 
@@ -52,3 +52,36 @@ Free AI tiers die, shrink, or add card/QQ walls fast. We track ended and blocked
 | **TimeAPI.io** | `2027-01-01` | Auto-pruned by truth_audit v2 (08-public-data-osint-finance): HTTP_502 | See TOP-FOR-ABUZ.md & live departments/ |
 | **T-Bank Dev Portal (T-Tech AI Ecosystem)** | `2027-01-01` | Auto-pruned by truth_audit v2 (05-compute-vps-sandboxes): TIMEOUT | See TOP-FOR-ABUZ.md & live departments/ |
 | **Unsplash API** | `2027-01-01` | Auto-pruned by truth_audit v2 (04-multimodal-media): HTTP_403_BLOCKED | See TOP-FOR-ABUZ.md & live departments/ |
+| **AssayLayer AI Detector & Provenance API** | `2027-01-02` | Auto-pruned by truth_audit v2 (01-llm-inference): ERR:ConnectError | See TOP-FOR-ABUZ.md & live departments/ |
+| **Atelier AI** | `2027-01-02` | Auto-pruned by truth_audit v2 (04-multimodal-media): HTTP_403_BLOCKED | See TOP-FOR-ABUZ.md & live departments/ |
+| **Cleveland Museum of Art Open Access API** | `2027-01-02` | Auto-pruned by truth_audit v2 (08-public-data-osint-finance): TIMEOUT | See TOP-FOR-ABUZ.md & live departments/ |
+| **Extracta.ai Document Extraction API** | `2027-01-02` | Auto-pruned by truth_audit v2 (02-parsing-scraping-search): HTTP_403_BLOCKED | See TOP-FOR-ABUZ.md & live departments/ |
+| **Friendly Captcha** | `2027-01-02` | Auto-pruned by truth_audit v2 (07-backend-data-infra): ERR:RemoteProtocolError | See TOP-FOR-ABUZ.md & live departments/ |
+| **Hubris Free Models Gateway** | `2027-01-02` | Auto-pruned by truth_audit v2 (01-llm-inference): TIMEOUT | See TOP-FOR-ABUZ.md & live departments/ |
+| **ip-api.com** | `2027-01-02` | Auto-pruned by truth_audit v2 (02-parsing-scraping-search): TIMEOUT | See TOP-FOR-ABUZ.md & live departments/ |
+| **Jdenticon** | `2027-01-02` | Auto-pruned by truth_audit v2 (04-multimodal-media): HTTP_403_BLOCKED | See TOP-FOR-ABUZ.md & live departments/ |
+| **nafnaf.ai** | `2027-01-02` | Auto-pruned by truth_audit v2 (05-compute-vps-sandboxes): ERR:ConnectError | See TOP-FOR-ABUZ.md & live departments/ |
+| **NSF ACCESS (ACCESS-CI)** | `2027-01-02` | Auto-pruned by truth_audit v2 (05-compute-vps-sandboxes): HTTP_403_BLOCKED | See TOP-FOR-ABUZ.md & live departments/ |
+| **Open Tree of Life API v3** | `2027-01-02` | Auto-pruned by truth_audit v2 (08-public-data-osint-finance): TIMEOUT | See TOP-FOR-ABUZ.md & live departments/ |
+| **OpenMoji Open-Source Emoji Catalog API** | `2027-01-02` | Auto-pruned by truth_audit v2 (02-parsing-scraping-search): HTTP_403_BLOCKED | See TOP-FOR-ABUZ.md & live departments/ |
+| **OQMD (Open Quantum Materials Database) REST API** | `2027-01-02` | Auto-pruned by truth_audit v2 (08-public-data-osint-finance): TIMEOUT | See TOP-FOR-ABUZ.md & live departments/ |
+| **Prototype Fund Germany** | `2027-01-02` | Auto-pruned by truth_audit v2 (06-cloud-credits-and-grants): HTTP_403_BLOCKED | See TOP-FOR-ABUZ.md & live departments/ |
+| **SearchIQ** | `2027-01-02` | Auto-pruned by truth_audit v2 (07-backend-data-infra): HTTP_403_BLOCKED | See TOP-FOR-ABUZ.md & live departments/ |
+| **Speechma** | `2027-01-02` | Auto-pruned by truth_audit v2 (04-multimodal-media): HTTP_429_BLOCKED | See TOP-FOR-ABUZ.md & live departments/ |
+| **Airtop** | `2027-01-02` | Auto-pruned by truth_audit v2 (02-parsing-scraping-search): HTTP_404 | See TOP-FOR-ABUZ.md & live departments/ |
+| **Catbox.moe File Host API** | `2027-01-02` | Auto-pruned by truth_audit v2 (05-compute-vps-sandboxes): TIMEOUT | See TOP-FOR-ABUZ.md & live departments/ |
+| **ChadGPT / Chad API** | `2027-01-02` | Auto-pruned by truth_audit v2 (01-llm-inference): TIMEOUT | See TOP-FOR-ABUZ.md & live departments/ |
+| **GenAPI** | `2027-01-02` | Auto-pruned by truth_audit v2 (04-multimodal-media): TIMEOUT | See TOP-FOR-ABUZ.md & live departments/ |
+| **GoGPT** | `2027-01-02` | Auto-pruned by truth_audit v2 (01-llm-inference): TIMEOUT | See TOP-FOR-ABUZ.md & live departments/ |
+| **Immers.Cloud** | `2027-01-02` | Auto-pruned by truth_audit v2 (05-compute-vps-sandboxes): TIMEOUT | See TOP-FOR-ABUZ.md & live departments/ |
+| **Kakao Developers (Kanana / Vision / Local)** | `2027-01-02` | Auto-pruned by truth_audit v2 (01-llm-inference): TIMEOUT | See TOP-FOR-ABUZ.md & live departments/ |
+| **paste.rs** | `2027-01-02` | Auto-pruned by truth_audit v2 (05-compute-vps-sandboxes): TIMEOUT | See TOP-FOR-ABUZ.md & live departments/ |
+| **PGS AI (Phoenix Grove)** | `2027-01-02` | Auto-pruned by truth_audit v2 (01-llm-inference): HTTP_451 | See TOP-FOR-ABUZ.md & live departments/ |
+| **Polza AI** | `2027-01-02` | Auto-pruned by truth_audit v2 (01-llm-inference): TIMEOUT | See TOP-FOR-ABUZ.md & live departments/ |
+| **Selectel AI / Token Factory** | `2027-01-02` | Auto-pruned by truth_audit v2 (01-llm-inference): TIMEOUT | See TOP-FOR-ABUZ.md & live departments/ |
+| **Språkbanken Text (Sparv v3 API)** | `2027-01-02` | Auto-pruned by truth_audit v2 (01-llm-inference): ERR:ConnectError | See TOP-FOR-ABUZ.md & live departments/ |
+| **Stockmark (Stockmark-2 100B)** | `2027-01-02` | Auto-pruned by truth_audit v2 (01-llm-inference): TIMEOUT | See TOP-FOR-ABUZ.md & live departments/ |
+| **VK Cloud AI Space & Cloud Voice** | `2027-01-02` | Auto-pruned by truth_audit v2 (04-multimodal-media): TIMEOUT | See TOP-FOR-ABUZ.md & live departments/ |
+| **India API (api.dharun.dev)** | `2027-01-02` | Auto-pruned by truth_audit v2 (07-backend-data-infra): HTTP_502 | See TOP-FOR-ABUZ.md & live departments/ |
+| **Vectorpea** | `2027-01-02` | Auto-pruned by truth_audit v2 (04-multimodal-media): HTTP_521 | See TOP-FOR-ABUZ.md & live departments/ |
+| **Litterbox (1 GB Temporary File Upload API)** | `2027-01-02` | Auto-pruned by truth_audit v2 (07-backend-data-infra): TIMEOUT | See TOP-FOR-ABUZ.md & live departments/ |

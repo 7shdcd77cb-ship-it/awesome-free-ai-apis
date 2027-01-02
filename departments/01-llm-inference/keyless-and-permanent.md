@@ -3,7 +3,7 @@
 
 Zero-account endpoints and ongoing free LLM tiers whose quotas reset automatically.
 
-**123 live-verified entries** · **123 no card** · **33 keyless** · Verified `2027-01-01`
+**122 live-verified entries** · **122 no card** · **33 keyless** · Verified `2027-01-02`
 
 [← 🧠 LLM Inference & Multi-Model Gateways](README.md) · [🏠 Home](../../README.md) · [🇷🇺 Русская версия](../../README.ru.md) · [🔑 Flagships](../../providers/README.md)
 
@@ -97,7 +97,6 @@ Zero-account endpoints and ongoing free LLM tiers whose quotas reset automatical
 | **[Autodesk Platform Services (APS & Workflow MCP)](https://aps.autodesk.com/)** | 🟢 Permanent | ✉️ Email | Free APS developer tier (free trial tokens + forever-free Viewer/Data Management APIs) & Design and Make MCP Marketplace | Cloud Automation APIs for AutoCAD, Revit, Inventor, 3ds Max & Fusion + 3D Viewer SDK + **AU 2026 Au… | Updated late 2026 with official Autodesk MCPs announced at AU 2026. |
 | **[BotHub](https://bothub.ru/)** | 🟢 Permanent | ✉️ Email | Free tier with 30,000 Caps (0 RUB, no card required) + referral bonus tokens across 600+ text, image, and video models | Claude-Opus-5.6, Claude-Sonnet-5.6, GPT-6.3-Astra, Gemini-Helium, Kimi-K3.2-Flash, DeepSeek | Major RU/BY aggregator (also at bothub.chat) working without VPN, accepting Russian MIR/SBP cards a… |
 | **[Box AI API (Free Developer Plan)](https://developer.box.com/ai/box-ai-api)** | 🟢 Permanent | ✉️ Email | Permanent FREE Box Developer Account with Box AI API scope & developer tokens (confirmed live Dec 2026!) | Box AI REST API for multi-document Question Answering, PDF/Office file summarization, text generati… | Box dev docs explicitly updated Dec 21, 2026 confirming free developer account access to Box AI API. |
-| **[ChadGPT / Chad API](https://chadgpt.ru/)** | 🟢 Permanent | ✉️ Email | Free GPT Free tier + starter free requests on signup, simple REST API payable in RUB without VPN | GPT-4o/5, Claude, Gemini, DeepSeek, Midjourney | Popular Russian aggregator with lightweight REST API for bots and automation, no VPN required. |
 | **[CheapestInference](https://cheapestinference.com/)** | 🔓 Keyless | 🔓 No account | Keyless pay-per-request via x402 USDC on Base OR flat $22/mo unlimited 8-hour daily dedicated capacity window | Kimi K3.1 Pro, Qwen3.8 Max, DeepSeek V4.1, Open-Source Flagships · OpenAI / Anthropic / x402 | Combines flat-rate reserved 8h unlimited-token windows ($22/mo) with keyless x402 USDC pay-per-call… |
 | **[Decart Cogito](https://cogito.decart.ai/)** | 🟢 Permanent | ✉️ Email | Permanent $0/$0 free endpoint (z-ai/glm-5.3:free) verified on ZDR | GLM 5.3 (Free tier), GLM 5.3 (Paid) · OpenAI | Decart's ultra-fast inference engine (cogito.decart.ai) with verified ZDR. |
 | **[Easy GonkaAI API](https://gonka-api.org/)** | 🔓 Keyless | 🔓 No account | 10,000,000 free tokens one-time trial on signup (no credit card); paid usage supports crypto | Open-weight LLMs on Gonka network | Alternative keyless/cardless gateway onto the decentralized Gonka inference network. |

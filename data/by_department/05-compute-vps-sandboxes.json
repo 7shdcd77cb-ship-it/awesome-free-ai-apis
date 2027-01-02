@@ -1,7 +1,7 @@
 {
   "department": "05-compute-vps-sandboxes",
-  "verified_at": "2027-01-01",
-  "count": 356,
+  "verified_at": "2027-01-02",
+  "count": 351,
   "providers": [
     {
       "name": "Droneship",
@@ -25,11 +25,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "droneship",
-      "abuz_score": 71,
-      "abuz_grade": "B",
+      "abuz_score": 77,
+      "abuz_grade": "A",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 1389
+      "latency_ms": 314
     },
     {
       "name": "Firebase Studio",
@@ -53,11 +53,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "firebase-studio",
-      "abuz_score": 71,
-      "abuz_grade": "B",
+      "abuz_score": 77,
+      "abuz_grade": "A",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 1399
+      "latency_ms": 454
     },
     {
       "name": "Hoody",
@@ -81,11 +81,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "hoody",
-      "abuz_score": 71,
+      "abuz_score": 74,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2119
+      "latency_ms": 807
     },
     {
       "name": "Hoplite",
@@ -109,11 +109,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "hoplite",
-      "abuz_score": 71,
+      "abuz_score": 74,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2290
+      "latency_ms": 853
     },
     {
       "name": "Kaggle Notebooks",
@@ -137,11 +137,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "kaggle-notebooks",
-      "abuz_score": 61,
+      "abuz_score": 67,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 1360
+      "latency_ms": 460
     },
     {
       "name": "OnlineCompiler.io",
@@ -169,7 +169,7 @@
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 1152
+      "latency_ms": 953
     },
     {
       "name": "Tasklet",
@@ -193,11 +193,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "tasklet",
-      "abuz_score": 75,
+      "abuz_score": 81,
       "abuz_grade": "A",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 1448
+      "latency_ms": 260
     },
     {
       "name": "tunnl.gg",
@@ -221,11 +221,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "tunnl-gg",
-      "abuz_score": 75,
+      "abuz_score": 81,
       "abuz_grade": "A",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 1531
+      "latency_ms": 244
     },
     {
       "name": "VIKTOR.AI",
@@ -249,11 +249,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "viktor-ai",
-      "abuz_score": 71,
+      "abuz_score": 74,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 1489
+      "latency_ms": 824
     },
     {
       "name": "Modal",
@@ -281,11 +281,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "modal",
-      "abuz_score": 53,
+      "abuz_score": 56,
       "abuz_grade": "C",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2166
+      "latency_ms": 661
     },
     {
       "name": "Oracle Cloud Always Free",
@@ -309,11 +309,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "oracle-cloud-always-free",
-      "abuz_score": 51,
+      "abuz_score": 57,
       "abuz_grade": "C",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 1412
+      "latency_ms": 311
     },
     {
       "name": "Alwaysdata",
@@ -341,7 +341,7 @@
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 1455
+      "latency_ms": 1229
     },
     {
       "name": "Back4App Containers",
@@ -365,11 +365,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "back4app-containers",
-      "abuz_score": 70,
-      "abuz_grade": "B",
+      "abuz_score": 76,
+      "abuz_grade": "A",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 1383
+      "latency_ms": 345
     },
     {
       "name": "Cerebrium",
@@ -393,11 +393,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "cerebrium",
-      "abuz_score": 66,
+      "abuz_score": 69,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2152
+      "latency_ms": 625
     },
     {
       "name": "Cloudflare Workers & Pages",
@@ -421,11 +421,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "cloudflare-workers-pages",
-      "abuz_score": 70,
+      "abuz_score": 73,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 1759
+      "latency_ms": 570
     },
     {
       "name": "Deepnote",
@@ -449,11 +449,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "deepnote",
-      "abuz_score": 70,
-      "abuz_grade": "B",
+      "abuz_score": 76,
+      "abuz_grade": "A",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 1430
+      "latency_ms": 432
     },
     {
       "name": "Google Colab",
@@ -477,11 +477,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "google-colab",
-      "abuz_score": 62,
+      "abuz_score": 69,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2711
+      "latency_ms": 796
     },
     {
       "name": "Leapcell",
@@ -505,11 +505,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "leapcell",
-      "abuz_score": 66,
+      "abuz_score": 73,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 3268
+      "latency_ms": 1070
     },
     {
       "name": "Lightning AI Studios",
@@ -533,11 +533,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "lightning-ai-studios",
-      "abuz_score": 70,
-      "abuz_grade": "B",
+      "abuz_score": 76,
+      "abuz_grade": "A",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2149
+      "latency_ms": 322
     },
     {
       "name": "Northflank (Developer Sandbox)",
@@ -561,11 +561,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "northflank-developer-sandbox",
-      "abuz_score": 70,
-      "abuz_grade": "B",
+      "abuz_score": 76,
+      "abuz_grade": "A",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 1898
+      "latency_ms": 393
     },
     {
       "name": "Paperspace Gradient",
@@ -589,11 +589,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "paperspace-gradient",
-      "abuz_score": 60,
+      "abuz_score": 66,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2147
+      "latency_ms": 428
     },
     {
       "name": "PythonAnywhere",
@@ -617,11 +617,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "pythonanywhere",
-      "abuz_score": 61,
+      "abuz_score": 73,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 4737
+      "latency_ms": 665
     },
     {
       "name": "Railway",
@@ -645,11 +645,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "railway",
-      "abuz_score": 70,
-      "abuz_grade": "B",
+      "abuz_score": 76,
+      "abuz_grade": "A",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 1730
+      "latency_ms": 472
     },
     {
       "name": "Saturn Cloud",
@@ -673,11 +673,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "saturn-cloud",
-      "abuz_score": 66,
+      "abuz_score": 69,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2251
+      "latency_ms": 758
     },
     {
       "name": "Sealos",
@@ -701,11 +701,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "sealos",
-      "abuz_score": 60,
+      "abuz_score": 66,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2305
+      "latency_ms": 409
     },
     {
       "name": "Serv00",
@@ -729,11 +729,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "serv00",
-      "abuz_score": 70,
+      "abuz_score": 73,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2152
+      "latency_ms": 776
     },
     {
       "name": "SnapDeploy",
@@ -757,11 +757,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "snapdeploy",
-      "abuz_score": 66,
+      "abuz_score": 69,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2097
+      "latency_ms": 676
     },
     {
       "name": "Wasmer Edge",
@@ -785,11 +785,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "wasmer-edge",
-      "abuz_score": 70,
+      "abuz_score": 73,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2383
+      "latency_ms": 794
     },
     {
       "name": "Fly.io",
@@ -813,11 +813,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "fly-io",
-      "abuz_score": 48,
+      "abuz_score": 51,
       "abuz_grade": "C",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2330
+      "latency_ms": 760
     },
     {
       "name": "IBM Cloud Code Engine",
@@ -845,7 +845,7 @@
       "abuz_grade": "C",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2204
+      "latency_ms": 1956
     },
     {
       "name": "Netcup VPS Lite / Nano (Benchmark)",
@@ -873,7 +873,7 @@
       "abuz_grade": "C",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2351
+      "latency_ms": 1409
     },
     {
       "name": "3v4l.org",
@@ -897,11 +897,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "3v4l-org",
-      "abuz_score": 73,
+      "abuz_score": 70,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 907
+      "latency_ms": 1646
     },
     {
       "name": "Agentman",
@@ -925,11 +925,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "agentman",
-      "abuz_score": 70,
+      "abuz_score": 73,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 1770
+      "latency_ms": 516
     },
     {
       "name": "Altare",
@@ -953,11 +953,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "altare",
-      "abuz_score": 66,
+      "abuz_score": 70,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2658
+      "latency_ms": 1406
     },
     {
       "name": "Anvil",
@@ -981,11 +981,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "anvil",
-      "abuz_score": 70,
+      "abuz_score": 73,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2063
+      "latency_ms": 987
     },
     {
       "name": "Appetize.io Cloud Mobile Emulator API",
@@ -1009,11 +1009,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "appetize-io-cloud-mobile-emulator-api",
-      "abuz_score": 66,
+      "abuz_score": 69,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 1896
+      "latency_ms": 587
     },
     {
       "name": "Appy.AI",
@@ -1037,11 +1037,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "appy-ai",
-      "abuz_score": 70,
-      "abuz_grade": "B",
+      "abuz_score": 76,
+      "abuz_grade": "A",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 1479
+      "latency_ms": 480
     },
     {
       "name": "Archeus",
@@ -1065,11 +1065,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "archeus",
-      "abuz_score": 66,
+      "abuz_score": 72,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 1459
+      "latency_ms": 484
     },
     {
       "name": "Archtools x402 Agent Toolkit",
@@ -1093,11 +1093,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "archtools-x402-agent-toolkit",
-      "abuz_score": 60,
+      "abuz_score": 66,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 1545
+      "latency_ms": 241
     },
     {
       "name": "Argilla",
@@ -1121,11 +1121,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "argilla",
-      "abuz_score": 74,
-      "abuz_grade": "B",
+      "abuz_score": 80,
+      "abuz_grade": "A",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2101
+      "latency_ms": 333
     },
     {
       "name": "AskDoozy",
@@ -1149,11 +1149,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "askdoozy",
-      "abuz_score": 60,
+      "abuz_score": 66,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 1842
+      "latency_ms": 440
     },
     {
       "name": "Attio",
@@ -1177,11 +1177,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "attio",
-      "abuz_score": 66,
+      "abuz_score": 72,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2250
+      "latency_ms": 424
     },
     {
       "name": "AutoGPT Platform",
@@ -1205,11 +1205,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "autogpt-platform",
-      "abuz_score": 68,
+      "abuz_score": 71,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2423
+      "latency_ms": 685
     },
     {
       "name": "Avrea GitHub Actions Runners",
@@ -1233,11 +1233,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "avrea-github-actions-runners",
-      "abuz_score": 66,
+      "abuz_score": 69,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 1498
+      "latency_ms": 541
     },
     {
       "name": "AwardSpace",
@@ -1261,11 +1261,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "awardspace",
-      "abuz_score": 62,
+      "abuz_score": 66,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 3638
+      "latency_ms": 1880
     },
     {
       "name": "Azion Edge Computing",
@@ -1289,11 +1289,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "azion-edge-computing",
-      "abuz_score": 66,
+      "abuz_score": 69,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2397
+      "latency_ms": 630
     },
     {
       "name": "Backprop Finance Bittensor API",
@@ -1317,11 +1317,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "backprop-finance-bittensor-api",
-      "abuz_score": 66,
+      "abuz_score": 72,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 1290
+      "latency_ms": 458
     },
     {
       "name": "Baponi",
@@ -1345,11 +1345,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "baponi",
-      "abuz_score": 66,
+      "abuz_score": 69,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 1733
+      "latency_ms": 520
     },
     {
       "name": "Beacon.host",
@@ -1373,11 +1373,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "beacon-host",
-      "abuz_score": 70,
-      "abuz_grade": "B",
+      "abuz_score": 76,
+      "abuz_grade": "A",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 1880
+      "latency_ms": 329
     },
     {
       "name": "bead",
@@ -1401,11 +1401,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "bead",
-      "abuz_score": 66,
+      "abuz_score": 72,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 1699
+      "latency_ms": 396
     },
     {
       "name": "Beam AI",
@@ -1429,11 +1429,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "beam-ai",
-      "abuz_score": 66,
+      "abuz_score": 72,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 1807
+      "latency_ms": 388
     },
     {
       "name": "Bitrise",
@@ -1457,11 +1457,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "bitrise",
-      "abuz_score": 66,
+      "abuz_score": 72,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 1412
+      "latency_ms": 451
     },
     {
       "name": "Blacksmith",
@@ -1485,11 +1485,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "blacksmith",
-      "abuz_score": 66,
+      "abuz_score": 72,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 1654
+      "latency_ms": 480
     },
     {
       "name": "BlinkVM",
@@ -1513,11 +1513,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "blinkvm",
-      "abuz_score": 62,
+      "abuz_score": 68,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 1506
+      "latency_ms": 314
     },
     {
       "name": "BoxCompute",
@@ -1541,11 +1541,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "boxcompute",
-      "abuz_score": 60,
+      "abuz_score": 66,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2081
+      "latency_ms": 450
     },
     {
       "name": "Boxes.dev",
@@ -1569,11 +1569,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "boxes-dev",
-      "abuz_score": 54,
-      "abuz_grade": "C",
+      "abuz_score": 60,
+      "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 1740
+      "latency_ms": 349
     },
     {
       "name": "boxfork",
@@ -1597,11 +1597,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "boxfork",
-      "abuz_score": 74,
-      "abuz_grade": "B",
+      "abuz_score": 80,
+      "abuz_grade": "A",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 1924
+      "latency_ms": 336
     },
     {
       "name": "Briq",
@@ -1625,11 +1625,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "briq",
-      "abuz_score": 62,
+      "abuz_score": 68,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 1511
+      "latency_ms": 500
     },
     {
       "name": "Buildkite",
@@ -1653,11 +1653,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "buildkite",
-      "abuz_score": 61,
-      "abuz_grade": "B",
+      "abuz_score": 76,
+      "abuz_grade": "A",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 4007
+      "latency_ms": 427
     },
     {
       "name": "BuildPulse Runners",
@@ -1681,11 +1681,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "buildpulse-runners",
-      "abuz_score": 66,
+      "abuz_score": 72,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2067
+      "latency_ms": 398
     },
     {
       "name": "ByetHost",
@@ -1709,11 +1709,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "byethost",
-      "abuz_score": 70,
+      "abuz_score": 73,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 1850
+      "latency_ms": 909
     },
     {
       "name": "Canada Quant Labs",
@@ -1737,11 +1737,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "canada-quant-labs",
-      "abuz_score": 56,
-      "abuz_grade": "C",
+      "abuz_score": 66,
+      "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2608
+      "latency_ms": 401
     },
     {
       "name": "CellCog",
@@ -1765,11 +1765,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "cellcog",
-      "abuz_score": 62,
+      "abuz_score": 68,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 1421
+      "latency_ms": 441
     },
     {
       "name": "Chromatic Visual Testing Cloud",
@@ -1793,11 +1793,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "chromatic-visual-testing-cloud",
-      "abuz_score": 66,
+      "abuz_score": 73,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2521
+      "latency_ms": 813
     },
     {
       "name": "ChronoVM",
@@ -1821,11 +1821,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "chronovm",
-      "abuz_score": 62,
+      "abuz_score": 68,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2143
+      "latency_ms": 474
     },
     {
       "name": "CircleCI",
@@ -1849,11 +1849,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "circleci",
-      "abuz_score": 66,
+      "abuz_score": 72,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 1963
+      "latency_ms": 426
     },
     {
       "name": "Clarify",
@@ -1877,11 +1877,11 @@
       "http_status": 403,
       "verified_at": "2027-01-01",
       "id": "clarify",
-      "abuz_score": 52,
-      "abuz_grade": "C",
-      "audit_status": "waf_403",
+      "abuz_score": 76,
+      "abuz_grade": "A",
+      "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 1822
+      "latency_ms": 465
     },
     {
       "name": "Clever Cloud (EU/France Sovereign PaaS)",
@@ -1905,11 +1905,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "clever-cloud-eu-france-sovereign-paas",
-      "abuz_score": 60,
+      "abuz_score": 63,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 1789
+      "latency_ms": 1135
     },
     {
       "name": "CloudAxis",
@@ -1933,11 +1933,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "cloudaxis",
-      "abuz_score": 66,
+      "abuz_score": 69,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 1474
+      "latency_ms": 910
     },
     {
       "name": "Cloudbrowser",
@@ -1961,11 +1961,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "cloudbrowser",
-      "abuz_score": 66,
+      "abuz_score": 72,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 1907
+      "latency_ms": 255
     },
     {
       "name": "Cloudsigma",
@@ -1989,11 +1989,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "cloudsigma",
-      "abuz_score": 51,
+      "abuz_score": 56,
       "abuz_grade": "C",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 6284
+      "latency_ms": 3452
     },
     {
       "name": "CoCalc",
@@ -2017,11 +2017,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "cocalc",
-      "abuz_score": 66,
+      "abuz_score": 69,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 1901
+      "latency_ms": 542
     },
     {
       "name": "Codapi",
@@ -2045,11 +2045,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "codapi",
-      "abuz_score": 78,
+      "abuz_score": 84,
       "abuz_grade": "A",
       "audit_status": "verified",
       "api_probe_status": "api_405_post_alive",
-      "latency_ms": 1811
+      "latency_ms": 472
     },
     {
       "name": "Codeberg Pages",
@@ -2073,11 +2073,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "codeberg-pages",
-      "abuz_score": 66,
+      "abuz_score": 69,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 1740
+      "latency_ms": 1017
     },
     {
       "name": "Codemagic",
@@ -2101,11 +2101,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "codemagic",
-      "abuz_score": 57,
-      "abuz_grade": "C",
+      "abuz_score": 69,
+      "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 4559
+      "latency_ms": 550
     },
     {
       "name": "Coder",
@@ -2129,11 +2129,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "coder",
-      "abuz_score": 74,
-      "abuz_grade": "B",
+      "abuz_score": 80,
+      "abuz_grade": "A",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 1757
+      "latency_ms": 328
     },
     {
       "name": "Coolify",
@@ -2157,11 +2157,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "coolify",
-      "abuz_score": 74,
-      "abuz_grade": "B",
+      "abuz_score": 77,
+      "abuz_grade": "A",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 1758
+      "latency_ms": 654
     },
     {
       "name": "Crewship",
@@ -2185,11 +2185,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "crewship",
-      "abuz_score": 66,
+      "abuz_score": 69,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2199
+      "latency_ms": 648
     },
     {
       "name": "DartPad",
@@ -2213,11 +2213,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "dartpad",
-      "abuz_score": 74,
-      "abuz_grade": "B",
+      "abuz_score": 80,
+      "abuz_grade": "A",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 1944
+      "latency_ms": 321
     },
     {
       "name": "Dash (Dashpup)",
@@ -2241,11 +2241,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "dash-dashpup",
-      "abuz_score": 70,
-      "abuz_grade": "B",
+      "abuz_score": 76,
+      "abuz_grade": "A",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2285
+      "latency_ms": 403
     },
     {
       "name": "db<>fiddle",
@@ -2269,11 +2269,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "db-fiddle",
-      "abuz_score": 74,
-      "abuz_grade": "B",
+      "abuz_score": 77,
+      "abuz_grade": "A",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 1729
+      "latency_ms": 823
     },
     {
       "name": "Deelo",
@@ -2297,11 +2297,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "deelo",
-      "abuz_score": 66,
+      "abuz_score": 69,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2157
+      "latency_ms": 584
     },
     {
       "name": "DevPod",
@@ -2325,11 +2325,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "devpod",
-      "abuz_score": 74,
-      "abuz_grade": "B",
+      "abuz_score": 80,
+      "abuz_grade": "A",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 1760
+      "latency_ms": 432
     },
     {
       "name": "Dokploy",
@@ -2353,11 +2353,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "dokploy",
-      "abuz_score": 74,
-      "abuz_grade": "B",
+      "abuz_score": 77,
+      "abuz_grade": "A",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2465
+      "latency_ms": 717
     },
     {
       "name": "DOM Cloud",
@@ -2381,11 +2381,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "dom-cloud",
-      "abuz_score": 66,
-      "abuz_grade": "B",
-      "audit_status": "verified",
+      "abuz_score": 54,
+      "abuz_grade": "C",
+      "audit_status": "waf_403",
       "api_probe_status": "",
-      "latency_ms": 2075
+      "latency_ms": 299
     },
     {
       "name": "Dusk Bot Cloud",
@@ -2409,11 +2409,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "dusk-bot-cloud",
-      "abuz_score": 62,
+      "abuz_score": 66,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2748
+      "latency_ms": 1379
     },
     {
       "name": "Dyalith",
@@ -2437,11 +2437,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "dyalith",
-      "abuz_score": 56,
-      "abuz_grade": "C",
+      "abuz_score": 66,
+      "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2960
+      "latency_ms": 450
     },
     {
       "name": "Eased",
@@ -2465,11 +2465,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "eased",
-      "abuz_score": 62,
+      "abuz_score": 72,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2826
+      "latency_ms": 398
     },
     {
       "name": "Eesel AI",
@@ -2493,11 +2493,11 @@
       "http_status": 403,
       "verified_at": "2027-01-01",
       "id": "eesel-ai",
-      "abuz_score": 48,
-      "abuz_grade": "C",
-      "audit_status": "waf_403",
+      "abuz_score": 73,
+      "abuz_grade": "B",
+      "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2798
+      "latency_ms": 885
     },
     {
       "name": "env0",
@@ -2521,11 +2521,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "env0",
-      "abuz_score": 61,
+      "abuz_score": 73,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 5076
+      "latency_ms": 811
     },
     {
       "name": "Expo Application Services (EAS)",
@@ -2549,11 +2549,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "expo-application-services-eas",
-      "abuz_score": 62,
+      "abuz_score": 72,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2879
+      "latency_ms": 313
     },
     {
       "name": "Expose",
@@ -2577,11 +2577,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "expose",
-      "abuz_score": 62,
+      "abuz_score": 69,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2975
+      "latency_ms": 968
     },
     {
       "name": "Faable",
@@ -2605,11 +2605,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "faable",
-      "abuz_score": 66,
+      "abuz_score": 72,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2273
+      "latency_ms": 386
     },
     {
       "name": "Felo",
@@ -2633,11 +2633,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "felo",
-      "abuz_score": 57,
-      "abuz_grade": "C",
+      "abuz_score": 66,
+      "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 4050
+      "latency_ms": 1363
     },
     {
       "name": "Fermyon Cloud (Spin Wasm)",
@@ -2661,11 +2661,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "fermyon-cloud-spin-wasm",
-      "abuz_score": 57,
-      "abuz_grade": "C",
+      "abuz_score": 66,
+      "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 6031
+      "latency_ms": 2314
     },
     {
       "name": "GetVM",
@@ -2689,11 +2689,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "getvm",
-      "abuz_score": 62,
+      "abuz_score": 69,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2612
+      "latency_ms": 505
     },
     {
       "name": "Gigalixir",
@@ -2717,11 +2717,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "gigalixir",
-      "abuz_score": 66,
+      "abuz_score": 72,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 1777
+      "latency_ms": 337
     },
     {
       "name": "GitLab CI/CD & Pages",
@@ -2745,11 +2745,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "gitlab-ci-cd-pages",
-      "abuz_score": 64,
+      "abuz_score": 70,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2269
+      "latency_ms": 343
     },
     {
       "name": "Go Playground",
@@ -2773,11 +2773,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "go-playground",
-      "abuz_score": 74,
-      "abuz_grade": "B",
+      "abuz_score": 80,
+      "abuz_grade": "A",
       "audit_status": "verified",
       "api_probe_status": "api_405_post_alive",
-      "latency_ms": 1966
+      "latency_ms": 207
     },
     {
       "name": "GratisVPS",
@@ -2801,11 +2801,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "gratisvps",
-      "abuz_score": 54,
+      "abuz_score": 57,
       "abuz_grade": "C",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2438
+      "latency_ms": 1066
     },
     {
       "name": "Grebedoc",
@@ -2829,11 +2829,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "grebedoc",
-      "abuz_score": 66,
+      "abuz_score": 73,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2504
+      "latency_ms": 610
     },
     {
       "name": "Happo Cross-Browser Visual Diffing",
@@ -2857,11 +2857,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "happo-cross-browser-visual-diffing",
-      "abuz_score": 70,
-      "abuz_grade": "B",
+      "abuz_score": 76,
+      "abuz_grade": "A",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 1992
+      "latency_ms": 396
     },
     {
       "name": "Hatcher",
@@ -2889,7 +2889,7 @@
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2080
+      "latency_ms": 1250
     },
     {
       "name": "HCP Terraform",
@@ -2913,11 +2913,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "hcp-terraform",
-      "abuz_score": 61,
+      "abuz_score": 73,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 4665
+      "latency_ms": 1176
     },
     {
       "name": "HelioHost",
@@ -2941,11 +2941,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "heliohost",
-      "abuz_score": 70,
+      "abuz_score": 73,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2339
+      "latency_ms": 736
     },
     {
       "name": "HIX AI Agent Workspace",
@@ -2969,11 +2969,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "hix-ai-agent-workspace",
-      "abuz_score": 66,
+      "abuz_score": 73,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 3895
+      "latency_ms": 1094
     },
     {
       "name": "Hooklistener",
@@ -2997,11 +2997,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "hooklistener",
-      "abuz_score": 62,
+      "abuz_score": 69,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 3304
+      "latency_ms": 832
     },
     {
       "name": "Hugging Face Spaces & ZeroGPU",
@@ -3025,11 +3025,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "hugging-face-spaces-zerogpu",
-      "abuz_score": 66,
+      "abuz_score": 73,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2665
+      "latency_ms": 606
     },
     {
       "name": "IFTTT AI",
@@ -3053,11 +3053,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "ifttt-ai",
-      "abuz_score": 70,
-      "abuz_grade": "B",
+      "abuz_score": 76,
+      "abuz_grade": "A",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2054
+      "latency_ms": 366
     },
     {
       "name": "InfinityFree",
@@ -3081,11 +3081,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "infinityfree",
-      "abuz_score": 70,
+      "abuz_score": 73,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2206
+      "latency_ms": 597
     },
     {
       "name": "InstaTunnel",
@@ -3109,11 +3109,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "instatunnel",
-      "abuz_score": 66,
+      "abuz_score": 69,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2058
+      "latency_ms": 1096
     },
     {
       "name": "Iteradian Bittensor RPC",
@@ -3141,7 +3141,7 @@
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2142
+      "latency_ms": 1250
     },
     {
       "name": "iximiuz Labs",
@@ -3165,11 +3165,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "iximiuz-labs",
-      "abuz_score": 62,
+      "abuz_score": 69,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2586
+      "latency_ms": 859
     },
     {
       "name": "JSFiddle",
@@ -3193,11 +3193,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "jsfiddle",
-      "abuz_score": 74,
-      "abuz_grade": "B",
+      "abuz_score": 80,
+      "abuz_grade": "A",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2473
+      "latency_ms": 317
     },
     {
       "name": "Kasm Workspaces (Community Edition)",
@@ -3221,11 +3221,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "kasm-workspaces-community-edition",
-      "abuz_score": 60,
+      "abuz_score": 67,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 3931
+      "latency_ms": 810
     },
     {
       "name": "Kili Technology",
@@ -3249,11 +3249,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "kili-technology",
-      "abuz_score": 60,
+      "abuz_score": 66,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2106
+      "latency_ms": 228
     },
     {
       "name": "Kimi",
@@ -3277,11 +3277,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "kimi",
-      "abuz_score": 66,
+      "abuz_score": 69,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2364
+      "latency_ms": 1038
     },
     {
       "name": "Kortix CompanyOS (Suna)",
@@ -3305,11 +3305,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "kortix-companyos-suna",
-      "abuz_score": 64,
+      "abuz_score": 67,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2052
+      "latency_ms": 668
     },
     {
       "name": "Kotlin Playground",
@@ -3333,11 +3333,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "kotlin-playground",
-      "abuz_score": 70,
+      "abuz_score": 73,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "api_404_needs_path",
-      "latency_ms": 2059
+      "latency_ms": 834
     },
     {
       "name": "Label Studio",
@@ -3361,11 +3361,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "label-studio",
-      "abuz_score": 74,
-      "abuz_grade": "B",
+      "abuz_score": 80,
+      "abuz_grade": "A",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2280
+      "latency_ms": 431
     },
     {
       "name": "Leap0",
@@ -3389,11 +3389,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "leap0",
-      "abuz_score": 60,
+      "abuz_score": 66,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2089
+      "latency_ms": 311
     },
     {
       "name": "LightVela",
@@ -3417,11 +3417,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "lightvela",
-      "abuz_score": 60,
+      "abuz_score": 63,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 1911
+      "latency_ms": 710
     },
     {
       "name": "LiveCodes",
@@ -3445,11 +3445,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "livecodes",
-      "abuz_score": 74,
-      "abuz_grade": "B",
+      "abuz_score": 80,
+      "abuz_grade": "A",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2263
+      "latency_ms": 415
     },
     {
       "name": "Lost Pixel Visual Regression Cloud",
@@ -3473,11 +3473,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "lost-pixel-visual-regression-cloud",
-      "abuz_score": 70,
-      "abuz_grade": "B",
+      "abuz_score": 76,
+      "abuz_grade": "A",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 1987
+      "latency_ms": 457
     },
     {
       "name": "MailSlurp Disposable Email QA API",
@@ -3501,11 +3501,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "mailslurp-disposable-email-qa-api",
-      "abuz_score": 56,
-      "abuz_grade": "C",
+      "abuz_score": 63,
+      "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 3384
+      "latency_ms": 611
     },
     {
       "name": "Marimo molab",
@@ -3529,11 +3529,11 @@
       "http_status": 403,
       "verified_at": "2027-01-01",
       "id": "marimo-molab",
-      "abuz_score": 42,
-      "abuz_grade": "D",
-      "audit_status": "waf_403",
+      "abuz_score": 66,
+      "abuz_grade": "B",
+      "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 1832
+      "latency_ms": 495
     },
     {
       "name": "Membl GitHub Actions Runners",
@@ -3557,11 +3557,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "membl-github-actions-runners",
-      "abuz_score": 62,
+      "abuz_score": 69,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2845
+      "latency_ms": 628
     },
     {
       "name": "microsandbox",
@@ -3585,11 +3585,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "microsandbox",
-      "abuz_score": 74,
-      "abuz_grade": "B",
+      "abuz_score": 77,
+      "abuz_grade": "A",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2421
+      "latency_ms": 527
     },
     {
       "name": "Mobile Next",
@@ -3613,11 +3613,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "mobile-next",
-      "abuz_score": 66,
+      "abuz_score": 72,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2379
+      "latency_ms": 401
     },
     {
       "name": "MOSTLY AI Synthetic Data",
@@ -3641,39 +3641,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "mostly-ai-synthetic-data",
-      "abuz_score": 62,
+      "abuz_score": 66,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2633
-    },
-    {
-      "name": "nafnaf.ai",
-      "department": "05-compute-vps-sandboxes",
-      "subcat": "gpu-and-serverless-compute",
-      "tier": "permanent",
-      "url": "https://nafnaf.ai/",
-      "api_base": "",
-      "anthropic_base": "",
-      "free_offer": "Free Models — GPU rentals and Qwen3.8 Flash-Next inference at half OpenRouter's Qwen3.8 Flash token rates. De",
-      "free_offer_ru": "",
-      "limits": "See official pricing/dashboard",
-      "signup": "email",
-      "card_required": false,
-      "openai_compatible": false,
-      "anthropic_compatible": false,
-      "models_sample": [],
-      "caveat": "GPU rentals and Qwen3.8 Flash-Next inference at half OpenRouter's Qwen3.8 Flash token rates. DeepSeek Flash remains free. Neutral. Swiss.",
-      "flagship": false,
-      "priority": 92,
-      "http_status": 200,
-      "verified_at": "2027-01-01",
-      "id": "nafnaf-ai",
-      "abuz_score": 57,
-      "abuz_grade": "C",
-      "audit_status": "verified",
-      "api_probe_status": "",
-      "latency_ms": 6660
+      "latency_ms": 1498
     },
     {
       "name": "Narada AI",
@@ -3697,11 +3669,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "narada-ai",
-      "abuz_score": 60,
+      "abuz_score": 63,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2202
+      "latency_ms": 533
     },
     {
       "name": "National Research Platform (Nautilus)",
@@ -3725,11 +3697,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "national-research-platform-nautilus",
-      "abuz_score": 39,
-      "abuz_grade": "D",
+      "abuz_score": 51,
+      "abuz_grade": "C",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 4626
+      "latency_ms": 1023
     },
     {
       "name": "Nekoweb",
@@ -3753,11 +3725,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "nekoweb",
-      "abuz_score": 66,
+      "abuz_score": 69,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2299
+      "latency_ms": 504
     },
     {
       "name": "Neocities",
@@ -3781,11 +3753,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "neocities",
-      "abuz_score": 66,
+      "abuz_score": 69,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2009
+      "latency_ms": 504
     },
     {
       "name": "Noca AI",
@@ -3809,39 +3781,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "noca-ai",
-      "abuz_score": 66,
+      "abuz_score": 72,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 1982
-    },
-    {
-      "name": "NSF ACCESS (ACCESS-CI)",
-      "department": "05-compute-vps-sandboxes",
-      "subcat": "gpu-and-serverless-compute",
-      "tier": "grant",
-      "url": "https://access-ci.org/",
-      "api_base": "",
-      "anthropic_base": "",
-      "free_offer": "Free US NSF-funded national supercomputing & GPU cluster grants (NVIDIA H100, A100, V100 & high-memory HPC nodes across Delta, Jetstream2, Bridges-2, Expanse) starting at 400,000 Explore credits",
-      "free_offer_ru": "",
-      "limits": "Explore tier: up to 400,000 compute credits (fast lightweight review); Discover/Accelerate/Maximize tiers scale to millions of GPU/CPU credits",
-      "signup": "application",
-      "card_required": false,
-      "openai_compatible": false,
-      "anthropic_compatible": false,
-      "models_sample": [],
-      "caveat": "Eligibility restricted to researchers, educators, and students at US-affiliated academic or non-profit research institutions.",
-      "flagship": false,
-      "priority": 92,
-      "http_status": 200,
-      "verified_at": "2027-01-01",
-      "id": "nsf-access-access-ci",
-      "abuz_score": 50,
-      "abuz_grade": "C",
-      "audit_status": "verified",
-      "api_probe_status": "",
-      "latency_ms": 2747
+      "latency_ms": 470
     },
     {
       "name": "OneCompiler API",
@@ -3865,11 +3809,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "onecompiler-api",
-      "abuz_score": 70,
+      "abuz_score": 73,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2439
+      "latency_ms": 560
     },
     {
       "name": "Onyx (formerly Danswer)",
@@ -3893,11 +3837,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "onyx-formerly-danswer",
-      "abuz_score": 64,
+      "abuz_score": 67,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2345
+      "latency_ms": 835
     },
     {
       "name": "OpenAssistant",
@@ -3921,11 +3865,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "openassistant",
-      "abuz_score": 66,
+      "abuz_score": 73,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2792
+      "latency_ms": 965
     },
     {
       "name": "OpenSandbox",
@@ -3949,11 +3893,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "opensandbox",
-      "abuz_score": 70,
-      "abuz_grade": "B",
+      "abuz_score": 77,
+      "abuz_grade": "A",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2539
+      "latency_ms": 704
     },
     {
       "name": "Percy Visual Testing (by BrowserStack)",
@@ -3977,11 +3921,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "percy-visual-testing-by-browserstack",
-      "abuz_score": 66,
+      "abuz_score": 69,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2421
+      "latency_ms": 517
     },
     {
       "name": "Play with Docker",
@@ -4005,11 +3949,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "play-with-docker",
-      "abuz_score": 66,
+      "abuz_score": 69,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2259
+      "latency_ms": 665
     },
     {
       "name": "PlayCode",
@@ -4033,11 +3977,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "playcode",
-      "abuz_score": 66,
+      "abuz_score": 69,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2463
+      "latency_ms": 1086
     },
     {
       "name": "Posit Connect Cloud",
@@ -4061,11 +4005,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "posit-connect-cloud",
-      "abuz_score": 62,
+      "abuz_score": 69,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2773
+      "latency_ms": 570
     },
     {
       "name": "Prized.dev",
@@ -4089,11 +4033,11 @@
       "http_status": 403,
       "verified_at": "2027-01-01",
       "id": "prized-dev",
-      "abuz_score": 44,
-      "abuz_grade": "D",
-      "audit_status": "waf_403",
+      "abuz_score": 72,
+      "abuz_grade": "B",
+      "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2529
+      "latency_ms": 485
     },
     {
       "name": "Pyodide",
@@ -4117,11 +4061,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "pyodide",
-      "abuz_score": 65,
-      "abuz_grade": "B",
+      "abuz_score": 77,
+      "abuz_grade": "A",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 6064
+      "latency_ms": 844
     },
     {
       "name": "Quicknode x402 Free Tier",
@@ -4145,11 +4089,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "quicknode-x402-free-tier",
-      "abuz_score": 70,
-      "abuz_grade": "B",
+      "abuz_score": 77,
+      "abuz_grade": "A",
       "audit_status": "verified",
       "api_probe_status": "api_200",
-      "latency_ms": 3254
+      "latency_ms": 855
     },
     {
       "name": "Regex101",
@@ -4173,11 +4117,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "regex101",
-      "abuz_score": 70,
+      "abuz_score": 73,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2437
+      "latency_ms": 1161
     },
     {
       "name": "Regie.ai (RegieGO)",
@@ -4201,11 +4145,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "regie-ai-regiego",
-      "abuz_score": 56,
-      "abuz_grade": "C",
+      "abuz_score": 63,
+      "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2678
+      "latency_ms": 554
     },
     {
       "name": "Render",
@@ -4229,11 +4173,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "render",
-      "abuz_score": 62,
+      "abuz_score": 69,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 3071
+      "latency_ms": 788
     },
     {
       "name": "Reverhost",
@@ -4257,11 +4201,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "reverhost",
-      "abuz_score": 62,
+      "abuz_score": 66,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2638
+      "latency_ms": 1666
     },
     {
       "name": "Rivet",
@@ -4285,11 +4229,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "rivet",
-      "abuz_score": 62,
+      "abuz_score": 69,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2606
+      "latency_ms": 842
     },
     {
       "name": "Runtime Cloud (WithRuntime)",
@@ -4313,11 +4257,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "runtime-cloud-withruntime",
-      "abuz_score": 58,
-      "abuz_grade": "C",
+      "abuz_score": 65,
+      "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 3045
+      "latency_ms": 1094
     },
     {
       "name": "Rust Playground",
@@ -4341,11 +4285,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "rust-playground",
-      "abuz_score": 70,
-      "abuz_grade": "B",
+      "abuz_score": 77,
+      "abuz_grade": "A",
       "audit_status": "verified",
       "api_probe_status": "api_405_post_alive",
-      "latency_ms": 2766
+      "latency_ms": 610
     },
     {
       "name": "SandboxAPI",
@@ -4369,11 +4313,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "sandboxapi",
-      "abuz_score": 62,
+      "abuz_score": 69,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 3100
+      "latency_ms": 744
     },
     {
       "name": "Sauce Labs Cross-Browser & Mobile Test Cloud",
@@ -4397,11 +4341,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "sauce-labs-cross-browser-mobile-test-cloud",
-      "abuz_score": 60,
+      "abuz_score": 63,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2499
+      "latency_ms": 641
     },
     {
       "name": "Scalr",
@@ -4425,11 +4369,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "scalr",
-      "abuz_score": 61,
+      "abuz_score": 73,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 5907
+      "latency_ms": 881
     },
     {
       "name": "SDF Public Access UNIX System",
@@ -4453,11 +4397,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "sdf-public-access-unix-system",
-      "abuz_score": 62,
+      "abuz_score": 69,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2691
+      "latency_ms": 808
     },
     {
       "name": "Sectr",
@@ -4481,11 +4425,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "sectr",
-      "abuz_score": 62,
+      "abuz_score": 69,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2662
+      "latency_ms": 585
     },
     {
       "name": "Semaphore",
@@ -4509,11 +4453,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "semaphore",
-      "abuz_score": 62,
+      "abuz_score": 72,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2509
+      "latency_ms": 478
     },
     {
       "name": "SharpLab",
@@ -4537,11 +4481,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "sharplab",
-      "abuz_score": 65,
-      "abuz_grade": "B",
+      "abuz_score": 77,
+      "abuz_grade": "A",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 6259
+      "latency_ms": 744
     },
     {
       "name": "ShipStatic",
@@ -4565,11 +4509,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "shipstatic",
-      "abuz_score": 70,
+      "abuz_score": 73,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2377
+      "latency_ms": 557
     },
     {
       "name": "Shogo AI",
@@ -4593,11 +4537,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "shogo-ai",
-      "abuz_score": 66,
+      "abuz_score": 73,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2511
+      "latency_ms": 598
     },
     {
       "name": "Simular Platform (Sai API)",
@@ -4621,11 +4565,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "simular-platform-sai-api",
-      "abuz_score": 62,
+      "abuz_score": 69,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2633
+      "latency_ms": 535
     },
     {
       "name": "Siteglade",
@@ -4653,7 +4597,7 @@
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2427
+      "latency_ms": 1265
     },
     {
       "name": "Skydive",
@@ -4677,11 +4621,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "skydive",
-      "abuz_score": 66,
-      "abuz_grade": "B",
+      "abuz_score": 76,
+      "abuz_grade": "A",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2874
+      "latency_ms": 486
     },
     {
       "name": "Skywork",
@@ -4705,11 +4649,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "skywork",
-      "abuz_score": 57,
-      "abuz_grade": "C",
+      "abuz_score": 66,
+      "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 4611
+      "latency_ms": 1643
     },
     {
       "name": "SmarterASP.NET",
@@ -4733,11 +4677,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "smarterasp-net",
-      "abuz_score": 51,
-      "abuz_grade": "C",
+      "abuz_score": 60,
+      "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 5621
+      "latency_ms": 1526
     },
     {
       "name": "SmythOS Runtime Environment (SRE)",
@@ -4761,11 +4705,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "smythos-runtime-environment-sre",
-      "abuz_score": 70,
-      "abuz_grade": "B",
+      "abuz_score": 77,
+      "abuz_grade": "A",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2664
+      "latency_ms": 669
     },
     {
       "name": "SQLite Online",
@@ -4789,11 +4733,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "sqlite-online",
-      "abuz_score": 70,
+      "abuz_score": 73,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2342
+      "latency_ms": 708
     },
     {
       "name": "SQLize Online",
@@ -4817,11 +4761,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "sqlize-online",
-      "abuz_score": 70,
+      "abuz_score": 73,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2329
+      "latency_ms": 1112
     },
     {
       "name": "StackBlitz WebContainers",
@@ -4845,11 +4789,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "stackblitz-webcontainers",
-      "abuz_score": 66,
+      "abuz_score": 73,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 3571
+      "latency_ms": 699
     },
     {
       "name": "Statically CDN",
@@ -4873,11 +4817,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "statically-cdn",
-      "abuz_score": 66,
+      "abuz_score": 73,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "api_http_301",
-      "latency_ms": 2950
+      "latency_ms": 840
     },
     {
       "name": "StaticHost.eu",
@@ -4901,11 +4845,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "statichost-eu",
-      "abuz_score": 66,
+      "abuz_score": 73,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2723
+      "latency_ms": 932
     },
     {
       "name": "Streamlit Community Cloud",
@@ -4929,11 +4873,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "streamlit-community-cloud",
-      "abuz_score": 70,
+      "abuz_score": 73,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2481
+      "latency_ms": 586
     },
     {
       "name": "Supabase Edge Functions",
@@ -4957,11 +4901,11 @@
       "http_status": 403,
       "verified_at": "2027-01-01",
       "id": "supabase-edge-functions",
-      "abuz_score": 44,
-      "abuz_grade": "D",
-      "audit_status": "waf_403",
+      "abuz_score": 69,
+      "abuz_grade": "B",
+      "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2600
+      "latency_ms": 813
     },
     {
       "name": "Supervisely Community",
@@ -4985,11 +4929,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "supervisely-community",
-      "abuz_score": 62,
+      "abuz_score": 69,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2811
+      "latency_ms": 671
     },
     {
       "name": "Surge.sh",
@@ -5013,11 +4957,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "surge-sh",
-      "abuz_score": 66,
+      "abuz_score": 73,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2847
+      "latency_ms": 859
     },
     {
       "name": "Teammates.ai",
@@ -5041,11 +4985,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "teammates-ai",
-      "abuz_score": 62,
+      "abuz_score": 69,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 3136
+      "latency_ms": 1031
     },
     {
       "name": "TestingBot Cross-Browser, Mobile & AI Agent MCP Cloud",
@@ -5069,11 +5013,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "testingbot-cross-browser-mobile-ai-agent-mcp-cloud",
-      "abuz_score": 66,
+      "abuz_score": 73,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 3089
+      "latency_ms": 748
     },
     {
       "name": "TestMu Embody",
@@ -5097,11 +5041,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "testmu-embody",
-      "abuz_score": 56,
-      "abuz_grade": "C",
+      "abuz_score": 63,
+      "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 3221
+      "latency_ms": 568
     },
     {
       "name": "The Vibe Hosting",
@@ -5125,11 +5069,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "the-vibe-hosting",
-      "abuz_score": 64,
+      "abuz_score": 68,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "api_405_post_alive",
-      "latency_ms": 2700
+      "latency_ms": 1380
     },
     {
       "name": "Tiiny.host",
@@ -5153,11 +5097,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "tiiny-host",
-      "abuz_score": 66,
+      "abuz_score": 69,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2441
+      "latency_ms": 515
     },
     {
       "name": "TIO (Try It Online)",
@@ -5181,11 +5125,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "tio-try-it-online",
-      "abuz_score": 66,
+      "abuz_score": 73,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2648
+      "latency_ms": 800
     },
     {
       "name": "Toolscaled",
@@ -5209,11 +5153,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "toolscaled",
-      "abuz_score": 62,
+      "abuz_score": 69,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2605
+      "latency_ms": 733
     },
     {
       "name": "TypeScript Playground",
@@ -5237,11 +5181,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "typescript-playground",
-      "abuz_score": 70,
-      "abuz_grade": "B",
+      "abuz_score": 77,
+      "abuz_grade": "A",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2791
+      "latency_ms": 560
     },
     {
       "name": "Ubicloud GitHub Actions Runners",
@@ -5265,11 +5209,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "ubicloud-github-actions-runners",
-      "abuz_score": 62,
+      "abuz_score": 72,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2698
+      "latency_ms": 452
     },
     {
       "name": "UnleashX",
@@ -5297,7 +5241,7 @@
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2466
+      "latency_ms": 1469
     },
     {
       "name": "Velozity AI",
@@ -5321,11 +5265,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "velozity-ai",
-      "abuz_score": 62,
+      "abuz_score": 66,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 3427
+      "latency_ms": 1699
     },
     {
       "name": "Voiceflow",
@@ -5349,11 +5293,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "voiceflow",
-      "abuz_score": 56,
-      "abuz_grade": "C",
+      "abuz_score": 63,
+      "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2913
+      "latency_ms": 854
     },
     {
       "name": "Voxel51 FiftyOne",
@@ -5377,11 +5321,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "voxel51-fiftyone",
-      "abuz_score": 70,
-      "abuz_grade": "B",
+      "abuz_score": 77,
+      "abuz_grade": "A",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 3201
+      "latency_ms": 806
     },
     {
       "name": "Vpsfree",
@@ -5405,11 +5349,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "vpsfree",
-      "abuz_score": 50,
+      "abuz_score": 57,
       "abuz_grade": "C",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2916
+      "latency_ms": 947
     },
     {
       "name": "Vpswala",
@@ -5433,11 +5377,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "vpswala",
-      "abuz_score": 56,
-      "abuz_grade": "C",
+      "abuz_score": 63,
+      "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 3198
+      "latency_ms": 689
     },
     {
       "name": "WBX Sandbox",
@@ -5461,11 +5405,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "wbx-sandbox",
-      "abuz_score": 56,
-      "abuz_grade": "C",
+      "abuz_score": 60,
+      "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2651
+      "latency_ms": 1408
     },
     {
       "name": "x10Hosting",
@@ -5489,11 +5433,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "x10hosting",
-      "abuz_score": 62,
+      "abuz_score": 69,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 3050
+      "latency_ms": 703
     },
     {
       "name": "x402layer Agent Pods",
@@ -5517,11 +5461,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "x402layer-agent-pods",
-      "abuz_score": 56,
-      "abuz_grade": "C",
+      "abuz_score": 63,
+      "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 3422
+      "latency_ms": 646
     },
     {
       "name": "YepCode",
@@ -5545,11 +5489,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "yepcode",
-      "abuz_score": 57,
-      "abuz_grade": "C",
+      "abuz_score": 66,
+      "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 4104
+      "latency_ms": 1398
     },
     {
       "name": "zipbox",
@@ -5573,11 +5517,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "zipbox",
-      "abuz_score": 45,
+      "abuz_score": 57,
       "abuz_grade": "C",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 4206
+      "latency_ms": 514
     },
     {
       "name": "Zipline CI/CD",
@@ -5601,11 +5545,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "zipline-ci-cd",
-      "abuz_score": 62,
+      "abuz_score": 69,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 3735
+      "latency_ms": 587
     },
     {
       "name": "AWS Free Tier (Lambda & CloudFront)",
@@ -5629,11 +5573,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "aws-free-tier-lambda-cloudfront",
-      "abuz_score": 42,
-      "abuz_grade": "D",
+      "abuz_score": 49,
+      "abuz_grade": "C",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 3901
+      "latency_ms": 651
     },
     {
       "name": "DigitalOcean App Platform",
@@ -5657,11 +5601,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "digitalocean-app-platform",
-      "abuz_score": 38,
+      "abuz_score": 42,
       "abuz_grade": "D",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 3575
+      "latency_ms": 1360
     },
     {
       "name": "Google Cloud Free Tier (Cloud Run & Compute Engine)",
@@ -5685,11 +5629,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "google-cloud-free-tier-cloud-run-compute-engine",
-      "abuz_score": 42,
-      "abuz_grade": "D",
+      "abuz_score": 49,
+      "abuz_grade": "C",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 3481
+      "latency_ms": 901
     },
     {
       "name": "InstaVM",
@@ -5713,11 +5657,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "instavm",
-      "abuz_score": 44,
-      "abuz_grade": "D",
+      "abuz_score": 51,
+      "abuz_grade": "C",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2533
+      "latency_ms": 746
     },
     {
       "name": "Luxor Agent Cloud (Tenki)",
@@ -5741,11 +5685,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "luxor-agent-cloud-tenki",
-      "abuz_score": 43,
-      "abuz_grade": "D",
+      "abuz_score": 55,
+      "abuz_grade": "C",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 4090
+      "latency_ms": 900
     },
     {
       "name": "Sevalla",
@@ -5769,11 +5713,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "sevalla",
-      "abuz_score": 44,
-      "abuz_grade": "D",
+      "abuz_score": 51,
+      "abuz_grade": "C",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 3325
+      "latency_ms": 711
     },
     {
       "name": "Zylora Serverless GPU",
@@ -5797,11 +5741,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "zylora-serverless-gpu",
-      "abuz_score": 44,
-      "abuz_grade": "D",
+      "abuz_score": 51,
+      "abuz_grade": "C",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 3334
+      "latency_ms": 657
     },
     {
       "name": "Agent37",
@@ -5825,11 +5769,11 @@
       "http_status": 403,
       "verified_at": "2027-01-01",
       "id": "agent37",
-      "abuz_score": 47,
-      "abuz_grade": "C",
-      "audit_status": "waf_403",
+      "abuz_score": 75,
+      "abuz_grade": "A",
+      "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2747
+      "latency_ms": 396
     },
     {
       "name": "Freestyle.sh",
@@ -5853,11 +5797,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "freestyle-sh",
-      "abuz_score": 65,
-      "abuz_grade": "B",
+      "abuz_score": 75,
+      "abuz_grade": "A",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2766
+      "latency_ms": 437
     },
     {
       "name": "Hopx",
@@ -5881,11 +5825,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "hopx",
-      "abuz_score": 69,
-      "abuz_grade": "B",
+      "abuz_score": 76,
+      "abuz_grade": "A",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2845
+      "latency_ms": 518
     },
     {
       "name": "Lightpanda Cloud",
@@ -5909,11 +5853,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "lightpanda-cloud",
-      "abuz_score": 69,
-      "abuz_grade": "B",
+      "abuz_score": 76,
+      "abuz_grade": "A",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2795
+      "latency_ms": 679
     },
     {
       "name": "Notte",
@@ -5937,11 +5881,11 @@
       "http_status": 403,
       "verified_at": "2027-01-01",
       "id": "notte",
-      "abuz_score": 47,
-      "abuz_grade": "C",
-      "audit_status": "waf_403",
+      "abuz_score": 71,
+      "abuz_grade": "B",
+      "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2261
+      "latency_ms": 425
     },
     {
       "name": "Tabstack (by Mozilla)",
@@ -5965,11 +5909,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "tabstack-by-mozilla",
-      "abuz_score": 63,
+      "abuz_score": 69,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2210
+      "latency_ms": 461
     },
     {
       "name": "Tilion",
@@ -5993,11 +5937,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "tilion",
-      "abuz_score": 73,
-      "abuz_grade": "B",
+      "abuz_score": 79,
+      "abuz_grade": "A",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2467
+      "latency_ms": 493
     },
     {
       "name": "Daytona",
@@ -6023,11 +5967,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "daytona-2",
-      "abuz_score": 48,
+      "abuz_score": 55,
       "abuz_grade": "C",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2616
+      "latency_ms": 669
     },
     {
       "name": "E2B",
@@ -6053,11 +5997,11 @@
       "http_status": 403,
       "verified_at": "2027-01-01",
       "id": "e2b",
-      "abuz_score": 34,
-      "abuz_grade": "D",
-      "audit_status": "waf_403",
+      "abuz_score": 55,
+      "abuz_grade": "C",
+      "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2345
+      "latency_ms": 575
     },
     {
       "name": "Hyper by ASI Flow",
@@ -6087,11 +6031,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "hyper-by-asi-flow",
-      "abuz_score": 42,
-      "abuz_grade": "D",
+      "abuz_score": 51,
+      "abuz_grade": "C",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 4214
+      "latency_ms": 1749
     },
     {
       "name": "MiniApps.ai",
@@ -6121,11 +6065,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "miniapps-ai",
-      "abuz_score": 44,
-      "abuz_grade": "D",
+      "abuz_score": 51,
+      "abuz_grade": "C",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2887
+      "latency_ms": 769
     },
     {
       "name": "Aikido Security",
@@ -6149,11 +6093,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "aikido-security",
-      "abuz_score": 62,
+      "abuz_score": 69,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 3016
+      "latency_ms": 687
     },
     {
       "name": "Appwrite Cloud",
@@ -6177,11 +6121,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "appwrite-cloud",
-      "abuz_score": 66,
+      "abuz_score": 73,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2709
+      "latency_ms": 870
     },
     {
       "name": "Arya.ai",
@@ -6205,11 +6149,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "arya-ai",
-      "abuz_score": 56,
-      "abuz_grade": "C",
+      "abuz_score": 63,
+      "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2674
+      "latency_ms": 670
     },
     {
       "name": "Astria.ai",
@@ -6233,11 +6177,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "astria-ai",
-      "abuz_score": 56,
-      "abuz_grade": "C",
+      "abuz_score": 60,
+      "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 3146
+      "latency_ms": 1266
     },
     {
       "name": "Beam Cloud",
@@ -6261,11 +6205,11 @@
       "http_status": 403,
       "verified_at": "2027-01-01",
       "id": "beam-cloud",
-      "abuz_score": 44,
-      "abuz_grade": "D",
-      "audit_status": "waf_403",
+      "abuz_score": 69,
+      "abuz_grade": "B",
+      "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2592
+      "latency_ms": 652
     },
     {
       "name": "BharatGPT (CoRover)",
@@ -6289,11 +6233,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "bharatgpt-corover",
-      "abuz_score": 56,
-      "abuz_grade": "C",
+      "abuz_score": 63,
+      "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2776
+      "latency_ms": 560
     },
     {
       "name": "Brandfetch",
@@ -6317,39 +6261,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "brandfetch",
-      "abuz_score": 50,
+      "abuz_score": 57,
       "abuz_grade": "C",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2836
-    },
-    {
-      "name": "Catbox.moe File Host API",
-      "department": "05-compute-vps-sandboxes",
-      "subcat": "free-vps-and-paas",
-      "tier": "trial",
-      "url": "https://catbox.moe/",
-      "api_base": "",
-      "anthropic_base": "",
-      "free_offer": "100% free, keyless (no account required; optional free userhash to manage/delete uploaded files)",
-      "free_offer_ru": "",
-      "limits": "Dead-simple keyless file & URL-rehost upload API returning direct hotlinkable HTTPS URLs for files up to 200 M · HTTP Multipart POST (Plaintext URL response)",
-      "signup": "email",
-      "card_required": false,
-      "openai_compatible": false,
-      "anthropic_compatible": false,
-      "models_sample": [],
-      "caveat": "POST https://catbox.moe/user/api.php with reqtype=fileupload or reqtype=urlupload; avoid sensitive/private user docs.",
-      "flagship": false,
-      "priority": 75,
-      "http_status": 200,
-      "verified_at": "2027-01-01",
-      "id": "catbox-moe-file-host-api",
-      "abuz_score": 56,
-      "abuz_grade": "C",
-      "audit_status": "verified",
-      "api_probe_status": "",
-      "latency_ms": 2982
+      "latency_ms": 693
     },
     {
       "name": "Cisco DevNet AX & Free Sandbox",
@@ -6373,11 +6289,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "cisco-devnet-ax-free-sandbox",
-      "abuz_score": 62,
+      "abuz_score": 69,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2729
+      "latency_ms": 501
     },
     {
       "name": "Click (YC S26)",
@@ -6401,11 +6317,11 @@
       "http_status": 403,
       "verified_at": "2027-01-01",
       "id": "click-yc-s26",
-      "abuz_score": 44,
-      "abuz_grade": "D",
-      "audit_status": "waf_403",
+      "abuz_score": 72,
+      "abuz_grade": "B",
+      "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2742
+      "latency_ms": 421
     },
     {
       "name": "CockroachDB Cloud",
@@ -6429,11 +6345,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "cockroachdb-cloud",
-      "abuz_score": 60,
+      "abuz_score": 64,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 3698
+      "latency_ms": 1593
     },
     {
       "name": "CodeSandbox SDK",
@@ -6457,11 +6373,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "codesandbox-sdk",
-      "abuz_score": 62,
+      "abuz_score": 69,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2857
+      "latency_ms": 991
     },
     {
       "name": "Compiler Explorer (Godbolt) API",
@@ -6485,11 +6401,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "compiler-explorer-godbolt-api",
-      "abuz_score": 50,
+      "abuz_score": 57,
       "abuz_grade": "C",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 3093
+      "latency_ms": 730
     },
     {
       "name": "Copyleaks",
@@ -6513,11 +6429,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "copyleaks",
-      "abuz_score": 62,
+      "abuz_score": 69,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 3500
+      "latency_ms": 565
     },
     {
       "name": "Corti AI (Clinical Speech & Reasoning)",
@@ -6541,11 +6457,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "corti-ai-clinical-speech-reasoning",
-      "abuz_score": 51,
+      "abuz_score": 56,
       "abuz_grade": "C",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 6171
+      "latency_ms": 2929
     },
     {
       "name": "CreateOS Sandbox",
@@ -6569,11 +6485,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "createos-sandbox",
-      "abuz_score": 56,
-      "abuz_grade": "C",
+      "abuz_score": 63,
+      "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 3371
+      "latency_ms": 678
     },
     {
       "name": "cron-job.org API",
@@ -6597,11 +6513,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "cron-job-org-api",
-      "abuz_score": 50,
+      "abuz_score": 57,
       "abuz_grade": "C",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2868
+      "latency_ms": 540
     },
     {
       "name": "Cua",
@@ -6625,11 +6541,11 @@
       "http_status": 403,
       "verified_at": "2027-01-01",
       "id": "cua",
-      "abuz_score": 44,
-      "abuz_grade": "D",
-      "audit_status": "waf_403",
+      "abuz_score": 69,
+      "abuz_grade": "B",
+      "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2621
+      "latency_ms": 625
     },
     {
       "name": "CUDO Compute",
@@ -6653,11 +6569,11 @@
       "http_status": 403,
       "verified_at": "2027-01-01",
       "id": "cudo-compute",
-      "abuz_score": 38,
-      "abuz_grade": "D",
-      "audit_status": "waf_403",
+      "abuz_score": 63,
+      "abuz_grade": "B",
+      "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 3098
+      "latency_ms": 677
     },
     {
       "name": "Deno Deploy",
@@ -6681,11 +6597,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "deno-deploy",
-      "abuz_score": 60,
+      "abuz_score": 67,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 3258
+      "latency_ms": 877
     },
     {
       "name": "deps.dev (Open Source Insights)",
@@ -6709,11 +6625,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "deps-dev-open-source-insights",
-      "abuz_score": 56,
-      "abuz_grade": "C",
+      "abuz_score": 63,
+      "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2971
+      "latency_ms": 731
     },
     {
       "name": "Deutsche Telekom / T-Systems LLMHub",
@@ -6737,11 +6653,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "deutsche-telekom-t-systems-llmhub",
-      "abuz_score": 56,
-      "abuz_grade": "C",
+      "abuz_score": 63,
+      "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 3341
+      "latency_ms": 1020
     },
     {
       "name": "Dify",
@@ -6765,11 +6681,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "dify",
-      "abuz_score": 62,
+      "abuz_score": 69,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 3186
+      "latency_ms": 677
     },
     {
       "name": "Duffel",
@@ -6793,11 +6709,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "duffel",
-      "abuz_score": 66,
+      "abuz_score": 73,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 3671
+      "latency_ms": 928
     },
     {
       "name": "Dumpling AI",
@@ -6821,11 +6737,11 @@
       "http_status": 403,
       "verified_at": "2027-01-01",
       "id": "dumpling-ai",
-      "abuz_score": 38,
-      "abuz_grade": "D",
-      "audit_status": "waf_403",
+      "abuz_score": 63,
+      "abuz_grade": "B",
+      "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 3003
+      "latency_ms": 635
     },
     {
       "name": "endoflife.date API",
@@ -6849,11 +6765,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "endoflife-date-api",
-      "abuz_score": 56,
-      "abuz_grade": "C",
+      "abuz_score": 63,
+      "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 3321
+      "latency_ms": 728
     },
     {
       "name": "Fastly Compute",
@@ -6877,11 +6793,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "fastly-compute",
-      "abuz_score": 66,
+      "abuz_score": 73,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 3129
+      "latency_ms": 649
     },
     {
       "name": "Firebase Spark Plan",
@@ -6905,11 +6821,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "firebase-spark-plan",
-      "abuz_score": 66,
+      "abuz_score": 70,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 3483
+      "latency_ms": 1328
     },
     {
       "name": "Fly.io Sprites",
@@ -6933,11 +6849,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "fly-io-sprites",
-      "abuz_score": 57,
-      "abuz_grade": "C",
+      "abuz_score": 66,
+      "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 7330
+      "latency_ms": 1271
     },
     {
       "name": "Healthchecks.io",
@@ -6961,11 +6877,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "healthchecks-io",
-      "abuz_score": 62,
+      "abuz_score": 66,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 3861
+      "latency_ms": 1284
     },
     {
       "name": "Hive AI",
@@ -6989,11 +6905,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "hive-ai",
-      "abuz_score": 56,
-      "abuz_grade": "C",
+      "abuz_score": 63,
+      "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 3460
+      "latency_ms": 559
     },
     {
       "name": "Hostkey",
@@ -7017,11 +6933,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "hostkey",
-      "abuz_score": 51,
-      "abuz_grade": "C",
+      "abuz_score": 60,
+      "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 4849
+      "latency_ms": 1845
     },
     {
       "name": "Hot Aisle",
@@ -7045,11 +6961,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "hot-aisle",
-      "abuz_score": 51,
-      "abuz_grade": "C",
+      "abuz_score": 63,
+      "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 4476
+      "latency_ms": 502
     },
     {
       "name": "Hybrid Analysis (Falcon Sandbox)",
@@ -7073,39 +6989,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "hybrid-analysis-falcon-sandbox",
-      "abuz_score": 51,
-      "abuz_grade": "C",
+      "abuz_score": 60,
+      "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 8737
-    },
-    {
-      "name": "Immers.Cloud",
-      "department": "05-compute-vps-sandboxes",
-      "subcat": "gpu-and-serverless-compute",
-      "tier": "trial",
-      "url": "https://en.immers.cloud/",
-      "api_base": "",
-      "anthropic_base": "",
-      "free_offer": "No minimum commitment; CPU nodes from $0.007/hr and pay-per-minute GPU pause/resume (pay only storage when stopped)",
-      "free_offer_ru": "",
-      "limits": "Per-second/hourly cloud GPU servers (RTX 4090, L40S, A100, H100, Tesla V100/T4) with ready-to-run AI model inf · OpenStack-compatible REST API + Web Console + prebuilt AI model images",
-      "signup": "email",
-      "card_required": false,
-      "openai_compatible": false,
-      "anthropic_compatible": false,
-      "models_sample": [],
-      "caveat": "Supports snapshotting stopped GPU VMs so ComfyUI/vLLM environments resume without redownloading 50GB weights.",
-      "flagship": false,
-      "priority": 75,
-      "http_status": 200,
-      "verified_at": "2027-01-01",
-      "id": "immers-cloud",
-      "abuz_score": 51,
-      "abuz_grade": "C",
-      "audit_status": "verified",
-      "api_probe_status": "",
-      "latency_ms": 4406
+      "latency_ms": 1281
     },
     {
       "name": "InstaBox",
@@ -7129,11 +7017,11 @@
       "http_status": 403,
       "verified_at": "2027-01-01",
       "id": "instabox",
-      "abuz_score": 39,
-      "abuz_grade": "D",
-      "audit_status": "waf_403",
+      "abuz_score": 69,
+      "abuz_grade": "B",
+      "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 4700
+      "latency_ms": 652
     },
     {
       "name": "Isorun",
@@ -7157,11 +7045,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "isorun",
-      "abuz_score": 57,
-      "abuz_grade": "C",
+      "abuz_score": 72,
+      "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 4798
+      "latency_ms": 404
     },
     {
       "name": "JSON2Video",
@@ -7185,11 +7073,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "json2video",
-      "abuz_score": 57,
-      "abuz_grade": "C",
+      "abuz_score": 69,
+      "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 4587
+      "latency_ms": 589
     },
     {
       "name": "Judge0 CE",
@@ -7213,11 +7101,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "judge0-ce",
-      "abuz_score": 57,
-      "abuz_grade": "C",
+      "abuz_score": 69,
+      "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 4550
+      "latency_ms": 507
     },
     {
       "name": "Lambda",
@@ -7241,11 +7129,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "lambda",
-      "abuz_score": 61,
+      "abuz_score": 70,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 4406
+      "latency_ms": 1339
     },
     {
       "name": "LightOn Paradigm API",
@@ -7269,11 +7157,11 @@
       "http_status": 403,
       "verified_at": "2027-01-01",
       "id": "lighton-paradigm-api",
-      "abuz_score": 33,
-      "abuz_grade": "D",
-      "audit_status": "waf_403",
+      "abuz_score": 63,
+      "abuz_grade": "B",
+      "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 4028
+      "latency_ms": 692
     },
     {
       "name": "Livepeer AI",
@@ -7297,11 +7185,11 @@
       "http_status": 403,
       "verified_at": "2027-01-01",
       "id": "livepeer-ai",
-      "abuz_score": 38,
-      "abuz_grade": "D",
-      "audit_status": "waf_403",
+      "abuz_score": 63,
+      "abuz_grade": "B",
+      "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 3429
+      "latency_ms": 699
     },
     {
       "name": "Music.ai (Moises Developer API)",
@@ -7325,11 +7213,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "music-ai-moises-developer-api",
-      "abuz_score": 56,
-      "abuz_grade": "C",
+      "abuz_score": 63,
+      "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 3213
+      "latency_ms": 1048
     },
     {
       "name": "NeevCloud",
@@ -7353,11 +7241,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "neevcloud",
-      "abuz_score": 56,
-      "abuz_grade": "C",
+      "abuz_score": 63,
+      "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 3605
+      "latency_ms": 972
     },
     {
       "name": "Nhost",
@@ -7381,11 +7269,11 @@
       "http_status": 403,
       "verified_at": "2027-01-01",
       "id": "nhost",
-      "abuz_score": 48,
-      "abuz_grade": "C",
-      "audit_status": "waf_403",
+      "abuz_score": 73,
+      "abuz_grade": "B",
+      "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2874
+      "latency_ms": 660
     },
     {
       "name": "Nokia Network as Code",
@@ -7409,11 +7297,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "nokia-network-as-code",
-      "abuz_score": 56,
-      "abuz_grade": "C",
+      "abuz_score": 63,
+      "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 3176
+      "latency_ms": 1005
     },
     {
       "name": "npm Registry API",
@@ -7437,11 +7325,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "npm-registry-api",
-      "abuz_score": 56,
-      "abuz_grade": "C",
+      "abuz_score": 63,
+      "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 3203
+      "latency_ms": 646
     },
     {
       "name": "Orange Developer Network APIs Playground",
@@ -7465,11 +7353,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "orange-developer-network-apis-playground",
-      "abuz_score": 62,
+      "abuz_score": 66,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 3460
+      "latency_ms": 1739
     },
     {
       "name": "Orgo",
@@ -7493,11 +7381,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "orgo",
-      "abuz_score": 58,
-      "abuz_grade": "C",
+      "abuz_score": 65,
+      "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 3030
+      "latency_ms": 781
     },
     {
       "name": "OSV.dev (Open Source Vulnerabilities)",
@@ -7521,39 +7409,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "osv-dev-open-source-vulnerabilities",
-      "abuz_score": 66,
+      "abuz_score": 73,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 3662
-    },
-    {
-      "name": "paste.rs",
-      "department": "05-compute-vps-sandboxes",
-      "subcat": "free-vps-and-paas",
-      "tier": "trial",
-      "url": "https://paste.rs/",
-      "api_base": "",
-      "anthropic_base": "",
-      "free_offer": "100% free, keyless (no API key or signup) + open-source Rust server self-hostable",
-      "free_offer_ru": "",
-      "limits": "Ultra-fast zero-auth developer pastebin API accepting raw text/code/logs via simple HTTP POST and returning a · HTTP POST/GET/DELETE (Plaintext)",
-      "signup": "email",
-      "card_required": false,
-      "openai_compatible": false,
-      "anthropic_compatible": false,
-      "models_sample": [],
-      "caveat": "Append any file extension (e.g. https://paste.rs/abc.json) for instant syntax highlighting and clean browser viewing.",
-      "flagship": false,
-      "priority": 75,
-      "http_status": 200,
-      "verified_at": "2027-01-01",
-      "id": "paste-rs",
-      "abuz_score": 51,
-      "abuz_grade": "C",
-      "audit_status": "verified",
-      "api_probe_status": "",
-      "latency_ms": 5174
+      "latency_ms": 632
     },
     {
       "name": "PC Place",
@@ -7577,11 +7437,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "pc-place",
-      "abuz_score": 61,
+      "abuz_score": 73,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 4088
+      "latency_ms": 802
     },
     {
       "name": "Pipedream",
@@ -7605,11 +7465,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "pipedream",
-      "abuz_score": 66,
+      "abuz_score": 73,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 3691
+      "latency_ms": 1143
     },
     {
       "name": "Plus AI",
@@ -7633,11 +7493,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "plus-ai",
-      "abuz_score": 51,
-      "abuz_grade": "C",
+      "abuz_score": 60,
+      "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 8866
+      "latency_ms": 1969
     },
     {
       "name": "Podcast Index API",
@@ -7661,11 +7521,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "podcast-index-api",
-      "abuz_score": 56,
-      "abuz_grade": "C",
+      "abuz_score": 63,
+      "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 3168
+      "latency_ms": 727
     },
     {
       "name": "Podflare",
@@ -7689,11 +7549,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "podflare",
-      "abuz_score": 62,
+      "abuz_score": 66,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 3815
+      "latency_ms": 1580
     },
     {
       "name": "Primate Intelligence",
@@ -7717,11 +7577,11 @@
       "http_status": 403,
       "verified_at": "2027-01-01",
       "id": "primate-intelligence",
-      "abuz_score": 38,
-      "abuz_grade": "D",
-      "audit_status": "waf_403",
+      "abuz_score": 63,
+      "abuz_grade": "B",
+      "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2745
+      "latency_ms": 712
     },
     {
       "name": "PyPI JSON API",
@@ -7745,11 +7605,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "pypi-json-api",
-      "abuz_score": 56,
-      "abuz_grade": "C",
+      "abuz_score": 63,
+      "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 3262
+      "latency_ms": 795
     },
     {
       "name": "Qubrid AI",
@@ -7773,11 +7633,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "qubrid-ai",
-      "abuz_score": 58,
-      "abuz_grade": "C",
+      "abuz_score": 65,
+      "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 3898
+      "latency_ms": 1022
     },
     {
       "name": "Recall.ai",
@@ -7801,11 +7661,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "recall-ai",
-      "abuz_score": 56,
-      "abuz_grade": "C",
+      "abuz_score": 63,
+      "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 3744
+      "latency_ms": 672
     },
     {
       "name": "Ref.tools",
@@ -7829,11 +7689,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "ref-tools",
-      "abuz_score": 62,
+      "abuz_score": 69,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2854
+      "latency_ms": 581
     },
     {
       "name": "Repowise",
@@ -7857,11 +7717,11 @@
       "http_status": 403,
       "verified_at": "2027-01-01",
       "id": "repowise",
-      "abuz_score": 38,
-      "abuz_grade": "D",
-      "audit_status": "waf_403",
+      "abuz_score": 63,
+      "abuz_grade": "B",
+      "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2620
+      "latency_ms": 662
     },
     {
       "name": "RingCentral AI Conversation Expert (RingSense)",
@@ -7885,11 +7745,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "ringcentral-ai-conversation-expert-ringsense",
-      "abuz_score": 56,
-      "abuz_grade": "C",
+      "abuz_score": 60,
+      "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 3659
+      "latency_ms": 1790
     },
     {
       "name": "Riza Code Interpreter API",
@@ -7913,11 +7773,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "riza-code-interpreter-api",
-      "abuz_score": 62,
+      "abuz_score": 69,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 3254
+      "latency_ms": 670
     },
     {
       "name": "RSS2JSON",
@@ -7941,11 +7801,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "rss2json",
-      "abuz_score": 62,
+      "abuz_score": 66,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 3495
+      "latency_ms": 1590
     },
     {
       "name": "RSSHub",
@@ -7969,11 +7829,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "rsshub",
-      "abuz_score": 56,
-      "abuz_grade": "C",
+      "abuz_score": 63,
+      "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 3704
+      "latency_ms": 888
     },
     {
       "name": "RunComfy",
@@ -7997,11 +7857,11 @@
       "http_status": 403,
       "verified_at": "2027-01-01",
       "id": "runcomfy",
-      "abuz_score": 38,
-      "abuz_grade": "D",
-      "audit_status": "waf_403",
+      "abuz_score": 63,
+      "abuz_grade": "B",
+      "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 3427
+      "latency_ms": 1081
     },
     {
       "name": "Runloop",
@@ -8025,11 +7885,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "runloop",
-      "abuz_score": 57,
-      "abuz_grade": "C",
+      "abuz_score": 66,
+      "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 7001
+      "latency_ms": 1376
     },
     {
       "name": "Saltlux (Luxia AI)",
@@ -8053,11 +7913,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "saltlux-luxia-ai",
-      "abuz_score": 51,
-      "abuz_grade": "C",
+      "abuz_score": 60,
+      "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 4360
+      "latency_ms": 1425
     },
     {
       "name": "Sandscale",
@@ -8081,11 +7941,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "sandscale",
-      "abuz_score": 56,
-      "abuz_grade": "C",
+      "abuz_score": 60,
+      "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 3896
+      "latency_ms": 1400
     },
     {
       "name": "Seeweb",
@@ -8109,11 +7969,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "seeweb",
-      "abuz_score": 62,
+      "abuz_score": 66,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2783
+      "latency_ms": 1485
     },
     {
       "name": "Semgrep",
@@ -8137,11 +7997,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "semgrep",
-      "abuz_score": 62,
+      "abuz_score": 69,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 3522
+      "latency_ms": 694
     },
     {
       "name": "Shadeform",
@@ -8165,11 +8025,11 @@
       "http_status": 403,
       "verified_at": "2027-01-01",
       "id": "shadeform",
-      "abuz_score": 38,
-      "abuz_grade": "D",
-      "audit_status": "waf_403",
+      "abuz_score": 63,
+      "abuz_grade": "B",
+      "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2982
+      "latency_ms": 707
     },
     {
       "name": "Ship24 Tracking API",
@@ -8193,11 +8053,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "ship24-tracking-api",
-      "abuz_score": 56,
-      "abuz_grade": "C",
+      "abuz_score": 63,
+      "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 3430
+      "latency_ms": 778
     },
     {
       "name": "Shotstack",
@@ -8221,11 +8081,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "shotstack",
-      "abuz_score": 66,
+      "abuz_score": 73,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 3410
+      "latency_ms": 670
     },
     {
       "name": "smol machines",
@@ -8249,11 +8109,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "smol-machines",
-      "abuz_score": 66,
+      "abuz_score": 73,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 3629
+      "latency_ms": 1118
     },
     {
       "name": "Superserve",
@@ -8277,11 +8137,11 @@
       "http_status": 403,
       "verified_at": "2027-01-01",
       "id": "superserve",
-      "abuz_score": 38,
-      "abuz_grade": "D",
-      "audit_status": "waf_403",
+      "abuz_score": 63,
+      "abuz_grade": "B",
+      "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 3250
+      "latency_ms": 812
     },
     {
       "name": "SurferCloud",
@@ -8305,11 +8165,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "surfercloud",
-      "abuz_score": 57,
-      "abuz_grade": "C",
+      "abuz_score": 66,
+      "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 4635
+      "latency_ms": 2400
     },
     {
       "name": "Taiwan TAIDE (Trustworthy AI Dialogue Engine)",
@@ -8333,11 +8193,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "taiwan-taide-trustworthy-ai-dialogue-engine",
-      "abuz_score": 51,
+      "abuz_score": 56,
       "abuz_grade": "C",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 7628
+      "latency_ms": 3852
     },
     {
       "name": "Tensorlake",
@@ -8361,11 +8221,11 @@
       "http_status": 403,
       "verified_at": "2027-01-01",
       "id": "tensorlake",
-      "abuz_score": 38,
-      "abuz_grade": "D",
-      "audit_status": "waf_403",
+      "abuz_score": 63,
+      "abuz_grade": "B",
+      "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2838
+      "latency_ms": 617
     },
     {
       "name": "Teradata ClearScape Analytics Experience",
@@ -8389,11 +8249,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "teradata-clearscape-analytics-experience",
-      "abuz_score": 51,
-      "abuz_grade": "C",
+      "abuz_score": 60,
+      "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 4397
+      "latency_ms": 1206
     },
     {
       "name": "Thunder Compute",
@@ -8417,11 +8277,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "thunder-compute",
-      "abuz_score": 56,
-      "abuz_grade": "C",
+      "abuz_score": 63,
+      "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 3005
+      "latency_ms": 651
     },
     {
       "name": "Twilio Conversation Intelligence",
@@ -8445,11 +8305,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "twilio-conversation-intelligence",
-      "abuz_score": 51,
-      "abuz_grade": "C",
+      "abuz_score": 60,
+      "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 4578
+      "latency_ms": 2167
     },
     {
       "name": "UploadThing",
@@ -8473,11 +8333,11 @@
       "http_status": 403,
       "verified_at": "2027-01-01",
       "id": "uploadthing",
-      "abuz_score": 48,
-      "abuz_grade": "C",
-      "audit_status": "waf_403",
+      "abuz_score": 73,
+      "abuz_grade": "B",
+      "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 3111
+      "latency_ms": 743
     },
     {
       "name": "urlscan.io",
@@ -8501,11 +8361,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "urlscan-io",
-      "abuz_score": 62,
+      "abuz_score": 66,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2978
+      "latency_ms": 1229
     },
     {
       "name": "Val Town",
@@ -8529,11 +8389,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "val-town",
-      "abuz_score": 62,
+      "abuz_score": 69,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 3094
+      "latency_ms": 664
     },
     {
       "name": "Voltage Park",
@@ -8557,11 +8417,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "voltage-park",
-      "abuz_score": 56,
-      "abuz_grade": "C",
+      "abuz_score": 63,
+      "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 3312
+      "latency_ms": 543
     },
     {
       "name": "Vonage Developer Platform",
@@ -8585,11 +8445,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "vonage-developer-platform",
-      "abuz_score": 46,
+      "abuz_score": 50,
       "abuz_grade": "C",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 3892
+      "latency_ms": 1694
     },
     {
       "name": "Wandbox Compiler API",
@@ -8613,11 +8473,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "wandbox-compiler-api",
-      "abuz_score": 56,
-      "abuz_grade": "C",
+      "abuz_score": 63,
+      "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 3726
+      "latency_ms": 1068
     },
     {
       "name": "Yating AI (Taiwan AI Labs)",
@@ -8645,7 +8505,7 @@
       "abuz_grade": "C",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 12042
+      "latency_ms": 4282
     },
     {
       "name": "Zalo AI",
@@ -8669,11 +8529,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "zalo-ai",
-      "abuz_score": 51,
+      "abuz_score": 56,
       "abuz_grade": "C",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 8397
+      "latency_ms": 3502
     },
     {
       "name": "Zamzar API",
@@ -8697,11 +8557,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "zamzar-api",
-      "abuz_score": 50,
+      "abuz_score": 57,
       "abuz_grade": "C",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 3553
+      "latency_ms": 1022
     },
     {
       "name": "Aleph Alpha (Pharia AI)",
@@ -8725,11 +8585,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "aleph-alpha-pharia-ai",
-      "abuz_score": 56,
-      "abuz_grade": "C",
+      "abuz_score": 60,
+      "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 3610
+      "latency_ms": 1248
     },
     {
       "name": "AutoDL",
@@ -8753,11 +8613,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "autodl",
-      "abuz_score": 56,
-      "abuz_grade": "C",
+      "abuz_score": 60,
+      "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 3546
+      "latency_ms": 2106
     },
     {
       "name": "CPQD Speech AI",
@@ -8781,11 +8641,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "cpqd-speech-ai",
-      "abuz_score": 56,
-      "abuz_grade": "C",
+      "abuz_score": 60,
+      "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 3764
+      "latency_ms": 1569
     },
     {
       "name": "Lium",
@@ -8809,11 +8669,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "lium",
-      "abuz_score": 56,
-      "abuz_grade": "C",
+      "abuz_score": 63,
+      "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 3960
+      "latency_ms": 682
     },
     {
       "name": "Sestek Conversational & Voice AI",
@@ -8837,11 +8697,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "sestek-conversational-voice-ai",
-      "abuz_score": 56,
-      "abuz_grade": "C",
+      "abuz_score": 63,
+      "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 3880
+      "latency_ms": 571
     },
     {
       "name": "OpenRelay Inference",
@@ -8865,11 +8725,11 @@
       "http_status": 403,
       "verified_at": "2027-01-01",
       "id": "openrelay-inference",
-      "abuz_score": 20,
-      "abuz_grade": "D",
-      "audit_status": "waf_403",
+      "abuz_score": 45,
+      "abuz_grade": "C",
+      "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 3155
+      "latency_ms": 553
     },
     {
       "id": "ship-page-deploy-api",
@@ -8893,11 +8753,11 @@
       "stars": 0,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "abuz_score": 70,
-      "abuz_grade": "B",
+      "abuz_score": 77,
+      "abuz_grade": "A",
       "audit_status": "verified",
       "api_probe_status": "api_200",
-      "latency_ms": 3540
+      "latency_ms": 669
     },
     {
       "id": "vercel-sandbox",
@@ -8921,11 +8781,11 @@
       "stars": 0,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "abuz_score": 49,
-      "abuz_grade": "C",
-      "audit_status": "waf_403",
+      "abuz_score": 71,
+      "abuz_grade": "B",
+      "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 3075
+      "latency_ms": 1424
     },
     {
       "id": "docker-sandboxes",
@@ -8949,11 +8809,11 @@
       "stars": 0,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "abuz_score": 71,
-      "abuz_grade": "B",
+      "abuz_score": 78,
+      "abuz_grade": "A",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 3309
+      "latency_ms": 822
     },
     {
       "id": "lumicage",
@@ -8977,11 +8837,11 @@
       "stars": 0,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "abuz_score": 71,
-      "abuz_grade": "B",
+      "abuz_score": 75,
+      "abuz_grade": "A",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 3166
+      "latency_ms": 1309
     },
     {
       "id": "promigence",
@@ -9005,11 +8865,11 @@
       "stars": 0,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "abuz_score": 56,
-      "abuz_grade": "C",
+      "abuz_score": 63,
+      "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 3390
+      "latency_ms": 1118
     },
     {
       "id": "boxd",
@@ -9033,11 +8893,11 @@
       "stars": 0,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "abuz_score": 56,
-      "abuz_grade": "C",
+      "abuz_score": 60,
+      "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 3583
+      "latency_ms": 1596
     },
     {
       "id": "cubicle-sh",
@@ -9061,11 +8921,11 @@
       "stars": 0,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "abuz_score": 58,
-      "abuz_grade": "C",
+      "abuz_score": 65,
+      "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 3165
+      "latency_ms": 906
     },
     {
       "id": "aether-devbox",
@@ -9089,11 +8949,11 @@
       "stars": 0,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "abuz_score": 44,
-      "abuz_grade": "D",
-      "audit_status": "waf_403",
+      "abuz_score": 69,
+      "abuz_grade": "B",
+      "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2946
+      "latency_ms": 822
     },
     {
       "id": "archil",
@@ -9117,11 +8977,11 @@
       "stars": 0,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "abuz_score": 44,
-      "abuz_grade": "D",
-      "audit_status": "waf_403",
+      "abuz_score": 66,
+      "abuz_grade": "B",
+      "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2892
+      "latency_ms": 1434
     },
     {
       "id": "momentic",
@@ -9145,11 +9005,11 @@
       "stars": 0,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "abuz_score": 49,
-      "abuz_grade": "C",
-      "audit_status": "waf_403",
+      "abuz_score": 74,
+      "abuz_grade": "B",
+      "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2936
+      "latency_ms": 876
     },
     {
       "id": "browserpod",
@@ -9173,11 +9033,11 @@
       "stars": 0,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "abuz_score": 66,
+      "abuz_score": 73,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 3190
+      "latency_ms": 996
     },
     {
       "id": "offstage-cloud",
@@ -9201,11 +9061,11 @@
       "stars": 0,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "abuz_score": 40,
-      "abuz_grade": "D",
-      "audit_status": "waf_403",
+      "abuz_score": 65,
+      "abuz_grade": "B",
+      "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2852
+      "latency_ms": 826
     },
     {
       "id": "webvm-cheerpx",
@@ -9229,11 +9089,11 @@
       "stars": 0,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "abuz_score": 70,
-      "abuz_grade": "B",
+      "abuz_score": 77,
+      "abuz_grade": "A",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2888
+      "latency_ms": 872
     },
     {
       "id": "github-codespaces",
@@ -9257,11 +9117,11 @@
       "stars": 0,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "abuz_score": 67,
+      "abuz_score": 74,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2762
+      "latency_ms": 908
     },
     {
       "id": "google-cloud-shell",
@@ -9285,11 +9145,11 @@
       "stars": 0,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "abuz_score": 62,
+      "abuz_score": 71,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 5306
+      "latency_ms": 2041
     },
     {
       "id": "zoho-catalyst",
@@ -9313,11 +9173,11 @@
       "stars": 0,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "abuz_score": 67,
+      "abuz_score": 74,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 3248
+      "latency_ms": 1195
     },
     {
       "id": "fastapi-cloud",
@@ -9341,11 +9201,11 @@
       "stars": 0,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "abuz_score": 67,
+      "abuz_score": 74,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2911
+      "latency_ms": 918
     },
     {
       "id": "blitz-cloud",
@@ -9369,11 +9229,11 @@
       "stars": 0,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "abuz_score": 62,
+      "abuz_score": 66,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2979
+      "latency_ms": 1403
     },
     {
       "id": "futrou-cloud",
@@ -9397,11 +9257,11 @@
       "stars": 0,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "abuz_score": 62,
+      "abuz_score": 66,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2916
+      "latency_ms": 1932
     },
     {
       "id": "encore-cloud",
@@ -9425,11 +9285,11 @@
       "stars": 0,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "abuz_score": 48,
-      "abuz_grade": "C",
-      "audit_status": "waf_403",
+      "abuz_score": 73,
+      "abuz_grade": "B",
+      "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2595
+      "latency_ms": 820
     },
     {
       "id": "killercoda",
@@ -9453,11 +9313,11 @@
       "stars": 0,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "abuz_score": 66,
+      "abuz_score": 73,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2626
+      "latency_ms": 935
     },
     {
       "id": "play-with-kubernetes",
@@ -9481,11 +9341,11 @@
       "stars": 0,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "abuz_score": 66,
+      "abuz_score": 69,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2487
+      "latency_ms": 1097
     },
     {
       "id": "github-actions",
@@ -9509,11 +9369,11 @@
       "stars": 0,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "abuz_score": 75,
+      "abuz_score": 78,
       "abuz_grade": "A",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2352
+      "latency_ms": 844
     },
     {
       "id": "warpbuild",
@@ -9537,11 +9397,11 @@
       "stars": 0,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "abuz_score": 71,
-      "abuz_grade": "B",
+      "abuz_score": 78,
+      "abuz_grade": "A",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2797
+      "latency_ms": 1164
     },
     {
       "id": "harness-cloud-ci",
@@ -9565,11 +9425,11 @@
       "stars": 0,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "abuz_score": 62,
+      "abuz_score": 69,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2717
+      "latency_ms": 903
     },
     {
       "id": "namespace-devboxes",
@@ -9593,11 +9453,11 @@
       "stars": 0,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "abuz_score": 42,
-      "abuz_grade": "D",
-      "audit_status": "waf_403",
+      "abuz_score": 63,
+      "abuz_grade": "B",
+      "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2323
+      "latency_ms": 761
     },
     {
       "id": "machine-dev",
@@ -9621,11 +9481,11 @@
       "stars": 0,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "abuz_score": 49,
-      "abuz_grade": "C",
-      "audit_status": "waf_403",
+      "abuz_score": 70,
+      "abuz_grade": "B",
+      "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2474
+      "latency_ms": 868
     },
     {
       "id": "paraloncloud",
@@ -9649,11 +9509,11 @@
       "stars": 0,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "abuz_score": 60,
+      "abuz_score": 63,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2481
+      "latency_ms": 941
     },
     {
       "id": "databricks-free-edition",
@@ -9677,11 +9537,11 @@
       "stars": 0,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "abuz_score": 71,
+      "abuz_score": 74,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2352
+      "latency_ms": 875
     },
     {
       "id": "jetbrains-datalore",
@@ -9705,11 +9565,11 @@
       "stars": 0,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "abuz_score": 66,
+      "abuz_score": 69,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2341
+      "latency_ms": 884
     },
     {
       "id": "janction-render",
@@ -9737,7 +9597,7 @@
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2229
+      "latency_ms": 1448
     },
     {
       "id": "devsky",
@@ -9761,11 +9621,11 @@
       "stars": 0,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "abuz_score": 77,
-      "abuz_grade": "A",
+      "abuz_score": 74,
+      "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 441
+      "latency_ms": 1155
     },
     {
       "id": "freevps-org",
@@ -9789,11 +9649,11 @@
       "stars": 0,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "abuz_score": 66,
-      "abuz_grade": "B",
-      "audit_status": "verified",
+      "abuz_score": 42,
+      "abuz_grade": "D",
+      "audit_status": "waf_403",
       "api_probe_status": "",
-      "latency_ms": 481
+      "latency_ms": 1686
     },
     {
       "id": "seenode",
@@ -9817,11 +9677,11 @@
       "stars": 0,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "abuz_score": 63,
+      "abuz_score": 60,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 565
+      "latency_ms": 1911
     },
     {
       "id": "pico-sh",
@@ -9845,11 +9705,11 @@
       "stars": 0,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "abuz_score": 74,
-      "abuz_grade": "B",
+      "abuz_score": 77,
+      "abuz_grade": "A",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 1397
+      "latency_ms": 976
     },
     {
       "id": "openrun",
@@ -9873,11 +9733,11 @@
       "stars": 0,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "abuz_score": 80,
+      "abuz_score": 77,
       "abuz_grade": "A",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 330
+      "latency_ms": 808
     },
     {
       "id": "zeabur-oss",
@@ -9905,7 +9765,7 @@
       "abuz_grade": "A",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 587
+      "latency_ms": 867
     },
     {
       "id": "host360-public-cloud",
@@ -9933,7 +9793,7 @@
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 1100
+      "latency_ms": 1019
     },
     {
       "id": "flex-ai",
@@ -9950,11 +9810,11 @@
       "models": [],
       "openai_compatible": false,
       "anthropic_compatible": false,
-      "audit_status": "verified_200",
+      "audit_status": "verified",
       "http_status": 200,
-      "latency_ms": 78,
-      "abuz_score": 76,
-      "abuz_grade": "A",
+      "latency_ms": 872,
+      "abuz_score": 63,
+      "abuz_grade": "B",
       "verified_at": "2027-01-01",
       "card_required": false,
       "models_sample": [],
@@ -9962,7 +9822,8 @@
       "free_offer_ru": "Free AI compute / GPU inference starter tier",
       "anthropic_base": "",
       "caveat": "",
-      "flagship": false
+      "flagship": false,
+      "api_probe_status": ""
     },
     {
       "id": "aetherhub-gpu",
@@ -9985,7 +9846,12 @@
       "flagship": false,
       "priority": 88,
       "http_status": 200,
-      "verified_at": "2027-01-01"
+      "verified_at": "2027-01-01",
+      "abuz_score": 69,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "",
+      "latency_ms": 935
     }
   ]
 }

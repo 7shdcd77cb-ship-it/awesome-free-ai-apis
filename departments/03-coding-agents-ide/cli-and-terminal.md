@@ -3,7 +3,7 @@
 
 Autonomous coding agents running straight in your terminal with free daily/monthly quotas.
 
-**62 live-verified entries** · **57 no card** · **19 keyless** · Verified `2027-01-01`
+**62 live-verified entries** · **57 no card** · **19 keyless** · Verified `2027-01-02`
 
 [← 💻 Coding Agents, AI Coworkers, CLIs & IDEs](README.md) · [🏠 Home](../../README.md) · [🇷🇺 Русская версия](../../README.ru.md) · [🔑 Flagships](../../providers/README.md)
 

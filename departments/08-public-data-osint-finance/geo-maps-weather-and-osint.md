@@ -3,7 +3,7 @@
 
 OpenStreetMap geocoding, routing, weather, air quality, translation, and malware/OSINT threat feeds.
 
-**179 live-verified entries** · **178 no card** · **119 keyless** · Verified `2027-01-01`
+**179 live-verified entries** · **178 no card** · **119 keyless** · Verified `2027-01-02`
 
 [← 🌍 Public Data, Finance, Crypto, Maps, Science & OSINT](README.md) · [🏠 Home](../../README.md) · [🇷🇺 Русская версия](../../README.ru.md) · [🔑 Flagships](../../providers/README.md)
 

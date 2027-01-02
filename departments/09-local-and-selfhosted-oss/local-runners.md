@@ -3,7 +3,7 @@
 
 Run frontier open models privately on your GPU or Apple Silicon with OpenAI-compatible localhost APIs.
 
-**60 live-verified entries** · **60 no card** · **60 keyless** · Verified `2027-01-01`
+**60 live-verified entries** · **60 no card** · **60 keyless** · Verified `2027-01-02`
 
 [← 🔓 Local AI Runners & Self-Hosted OSS Gateways/Scrapers](README.md) · [🏠 Home](../../README.md) · [🇷🇺 Русская версия](../../README.ru.md) · [🔑 Flagships](../../providers/README.md)
 

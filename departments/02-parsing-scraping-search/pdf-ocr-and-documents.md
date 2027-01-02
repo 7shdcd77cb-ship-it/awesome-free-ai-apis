@@ -3,7 +3,7 @@
 
 Turn complex PDFs, scanned invoices, charts, and office docs into clean RAG-ready JSON/Markdown.
 
-**97 live-verified entries** · **94 no card** · **28 keyless** · Verified `2027-01-01`
+**96 live-verified entries** · **93 no card** · **28 keyless** · Verified `2027-01-02`
 
 [← 🔎 Parsing, Web Scraping, SERP, OCR & Proxies](README.md) · [🏠 Home](../../README.md) · [🇷🇺 Русская версия](../../README.ru.md) · [🔑 Flagships](../../providers/README.md)
 
@@ -36,7 +36,6 @@ Turn complex PDFs, scanned invoices, charts, and office docs into clean RAG-read
 | **[DocuParse API](https://docuparseapi.com/)** | 🎁 Trial | ✉️ Email | Free tier for invoice, receipt & document parsing to JSON | See official pricing/dashboard | Receipt and invoice parsing API for SaaS products and finance teams: PDFs and photos in, JSON out,… |
 | **[DocuPipe](https://www.docupipe.ai/pricing)** | 🔁 Renewable | ✉️ Email | 100 free credits/month recurring + 200 bonus credits on signup with full REST API for schema-based document parsing, no card | 100 credits/month recurring + 200 one-time signup credits; full API access included | Credits are consumed separately across upload, classification, and extraction actions; HIPAA BAA an… |
 | **[DocuSeal](https://www.docuseal.com/)** | 🛠️ OSS | ✉️ Email | Open-source PDF form-filling & legally binding e-signature REST API: free Basic Cloud (10 requests/mo) + unlimited free self-hosted | 10 signature requests/mo on free Cloud; unlimited templates & submissions when self-hosted via Dock… | Cloud embedded signing and production API completions are billed pay-as-you-go ($0.20/completion) a… |
-| **[Extracta.ai Document Extraction API](https://www.extracta.ai/)** | 🎁 Trial | ✉️ Email | Free Trial with 50 pages for template-free AI extraction of structured JSON from PDFs, invoices, CVs, contracts & images via REST API | 50 free pages on Trial; pay-per-request thereafter | One-time 50-page free trial allowance. |
 | **[IBM Docling](https://docling-project.github.io/docling/)** | 🛠️ OSS | 🔓 No account | 100% free MIT-licensed open-source parser turning PDF, DOCX, PPTX, HTML & scans into Markdown/JSON with table structure + Docling Serve REST API | Unlimited (self-hosted hardware) | Self-hosted only (no free managed cloud API); scanned PDFs with OCR or VLM layout models run signif… |
 | **[IndexNow Instant URL Change Notification API](https://www.indexnow.org/documentation)** | 🔓 Keyless | 🔓 No account | 100% free open-protocol change-notification REST API (backed by Bing, Yandex, Seznam, Naver, and Yep) letting sites push up to 10,000 created, u… | Up to 10,000 URLs per POST request; no account signup needed (verified via hosted key text file) | Only notifies participating IndexNow search engines for domains you control (requires hosting a ver… |
 | **[JSON Crack](https://jsoncrack.com/)** | 🛠️ OSS | 🔓 No account | Open-source interactive data visualizer turning complex JSON, YAML, XML, TOML, and CSV payloads into zoomable node graphs, JSON Schema, TypeScri… | Free keyless web editor + Apache-2.0 self-hostable app; instant PNG/SVG/JPEG graph export | Very massive multi-megabyte JSON files may slow browser graph rendering; cloud save/pro features be… |

@@ -3,7 +3,7 @@
 
 Isolated Firecracker/Docker sandboxes for AI agents, cloud browsers, always-free VPS/PaaS hosting, and free GPU notebooks/serverless.
 
-**356 live-verified entries** · **339 no credit card** · **44 keyless** · Last verified `2027-01-01`
+**351 live-verified entries** · **334 no credit card** · **44 keyless** · Last verified `2027-01-02`
 
 [🏠 Home](../../README.md) · [🇷🇺 Русская версия](../../README.ru.md) · [🔑 Flagships](../../providers/README.md) · [🪦 Graveyard](../../changelog/graveyard.md)
 
@@ -14,8 +14,8 @@ Isolated Firecracker/Docker sandboxes for AI agents, cloud browsers, always-free
 | Section | Live Entries | No Card | Keyless | What's Inside |
 |---|---:|---:|---:|---|
 | **[Agent Sandboxes, MicroVMs & Computer-Use](agent-sandboxes-microvms.md)** | **150** | 142 | 20 | Fast isolated code execution sandboxes, compilers, and cloud desktop environments. |
-| **[Always-Free VPS, Docker PaaS & Edge Hosting](free-vps-and-paas.md)** | **162** | 157 | 22 | Permanent free VMs, container hosting, serverless functions, and static/edge platforms. |
-| **[Free GPUs, Notebooks & Serverless Compute](gpu-and-serverless-compute.md)** | **44** | 40 | 2 | Recurring GPU credits, T4/P100/H200 notebook runtimes, and serverless GPU inference hosts. |
+| **[Always-Free VPS, Docker PaaS & Edge Hosting](free-vps-and-paas.md)** | **160** | 155 | 22 | Permanent free VMs, container hosting, serverless functions, and static/edge platforms. |
+| **[Free GPUs, Notebooks & Serverless Compute](gpu-and-serverless-compute.md)** | **41** | 37 | 2 | Recurring GPU credits, T4/P100/H200 notebook runtimes, and serverless GPU inference hosts. |
 
 ## ⭐ Top Flagship Picks (24)
 

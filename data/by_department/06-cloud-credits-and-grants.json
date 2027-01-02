@@ -1,7 +1,7 @@
 {
   "department": "06-cloud-credits-and-grants",
-  "verified_at": "2027-01-01",
-  "count": 155,
+  "verified_at": "2027-01-02",
+  "count": 154,
   "providers": [
     {
       "name": "Anthropic AI for Science",
@@ -32,7 +32,7 @@
       "abuz_grade": "A",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 318
+      "latency_ms": 100
     },
     {
       "name": "Anyscale",
@@ -58,11 +58,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "anyscale",
-      "abuz_score": 78,
+      "abuz_score": 81,
       "abuz_grade": "A",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 968
+      "latency_ms": 388
     },
     {
       "name": "Claude for Open Source (Anthropic)",
@@ -89,11 +89,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "claude-for-open-source-anthropic",
-      "abuz_score": 76,
+      "abuz_score": 79,
       "abuz_grade": "A",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 918
+      "latency_ms": 448
     },
     {
       "name": "Epochal (Open Source Grant)",
@@ -119,11 +119,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "epochal-open-source-grant",
-      "abuz_score": 69,
+      "abuz_score": 72,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2296
+      "latency_ms": 678
     },
     {
       "name": "Nebius AI Builder Program",
@@ -152,11 +152,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "nebius-ai-builder-program",
-      "abuz_score": 78,
+      "abuz_score": 81,
       "abuz_grade": "A",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 1565
+      "latency_ms": 806
     },
     {
       "name": "Datadog for Open Source (Free Observability)",
@@ -180,11 +180,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "datadog-for-open-source-free-observability",
-      "abuz_score": 54,
+      "abuz_score": 57,
       "abuz_grade": "C",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 1432
+      "latency_ms": 501
     },
     {
       "name": "GitHub Student Developer Pack (80+ Tools & Credits)",
@@ -208,11 +208,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "github-student-developer-pack-80-tools-credits",
-      "abuz_score": 61,
+      "abuz_score": 70,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 4141
+      "latency_ms": 1921
     },
     {
       "name": "Google TPU Research Cloud (Free Cloud TPUs)",
@@ -236,11 +236,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "google-tpu-research-cloud-free-cloud-tpus",
-      "abuz_score": 54,
-      "abuz_grade": "C",
+      "abuz_score": 60,
+      "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 1826
+      "latency_ms": 442
     },
     {
       "name": "JetBrains Open Source Licenses (All Products Pack)",
@@ -264,11 +264,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "jetbrains-open-source-licenses-all-products-pack",
-      "abuz_score": 60,
+      "abuz_score": 66,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 1474
+      "latency_ms": 336
     },
     {
       "name": "Langfuse for Startups & Research ($2,000 Cloud)",
@@ -292,11 +292,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "langfuse-for-startups-research-2-000-cloud",
-      "abuz_score": 64,
+      "abuz_score": 70,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 1752
+      "latency_ms": 443
     },
     {
       "name": "NVIDIA Inception Program (Partner Cloud Credits)",
@@ -320,11 +320,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "nvidia-inception-program-partner-cloud-credits",
-      "abuz_score": 54,
+      "abuz_score": 57,
       "abuz_grade": "C",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2202
+      "latency_ms": 503
     },
     {
       "name": "OpenAI Codex for Open Source (6 мес ChatGPT Pro + API)",
@@ -348,11 +348,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "openai-codex-for-open-source-6-chatgpt-pro-api",
-      "abuz_score": 66,
+      "abuz_score": 72,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 1968
+      "latency_ms": 314
     },
     {
       "name": "Sentry for Open Source (Free Sponsored Monitoring)",
@@ -376,11 +376,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "sentry-for-open-source-free-sponsored-monitoring",
-      "abuz_score": 70,
-      "abuz_grade": "B",
+      "abuz_score": 76,
+      "abuz_grade": "A",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2409
+      "latency_ms": 468
     },
     {
       "name": "TinyFish Students Program ($35 Web Agent Credits)",
@@ -404,11 +404,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "tinyfish-students-program-35-web-agent-credits",
-      "abuz_score": 66,
+      "abuz_score": 69,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 1771
+      "latency_ms": 687
     },
     {
       "name": "Together AI Startup Accelerator ($15,000–$50,000)",
@@ -432,11 +432,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "together-ai-startup-accelerator-15-000-50-000",
-      "abuz_score": 60,
+      "abuz_score": 67,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2595
+      "latency_ms": 610
     },
     {
       "name": "Microsoft for Startups (up to $150,000 Azure)",
@@ -460,11 +460,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "microsoft-for-startups-up-to-150-000-azure",
-      "abuz_score": 43,
-      "abuz_grade": "D",
+      "abuz_score": 48,
+      "abuz_grade": "C",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 4312
+      "latency_ms": 3913
     },
     {
       "name": "MongoDB for Startups (Atlas + Voyage AI Credits)",
@@ -488,11 +488,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "mongodb-for-startups-atlas-voyage-ai-credits",
-      "abuz_score": 48,
+      "abuz_score": 52,
       "abuz_grade": "C",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 3984
+      "latency_ms": 1883
     },
     {
       "name": "OVHcloud Startup Program (€10,000–€100,000)",
@@ -516,11 +516,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "ovhcloud-startup-program-10-000-100-000",
-      "abuz_score": 52,
+      "abuz_score": 55,
       "abuz_grade": "C",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2216
+      "latency_ms": 724
     },
     {
       "name": "1517 Fund Medici Project",
@@ -548,7 +548,7 @@
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 633
+      "latency_ms": 651
     },
     {
       "name": "Alfred P. Sloan Foundation Grants",
@@ -572,11 +572,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "alfred-p-sloan-foundation-grants",
-      "abuz_score": 60,
+      "abuz_score": 64,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2641
+      "latency_ms": 1333
     },
     {
       "name": "Algolia DocSearch",
@@ -600,11 +600,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "algolia-docsearch",
-      "abuz_score": 60,
+      "abuz_score": 63,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 1421
+      "latency_ms": 691
     },
     {
       "name": "AWS Educate",
@@ -628,11 +628,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "aws-educate",
-      "abuz_score": 66,
+      "abuz_score": 72,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 1996
+      "latency_ms": 342
     },
     {
       "name": "AWS Imagine Grant",
@@ -656,11 +656,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "aws-imagine-grant",
-      "abuz_score": 64,
+      "abuz_score": 70,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2141
+      "latency_ms": 364
     },
     {
       "name": "Bpifrance (i-Lab & French Tech)",
@@ -684,11 +684,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "bpifrance-i-lab-french-tech",
-      "abuz_score": 60,
+      "abuz_score": 70,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2615
+      "latency_ms": 372
     },
     {
       "name": "BrowserStack Open Source",
@@ -712,11 +712,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "browserstack-open-source",
-      "abuz_score": 64,
+      "abuz_score": 70,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 1713
+      "latency_ms": 278
     },
     {
       "name": "ClickHouse Cloud Free Trial",
@@ -740,11 +740,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "clickhouse-cloud-free-trial",
-      "abuz_score": 70,
+      "abuz_score": 73,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2390
+      "latency_ms": 560
     },
     {
       "name": "CloudLab Bare-Metal Research Cloud",
@@ -768,11 +768,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "cloudlab-bare-metal-research-cloud",
-      "abuz_score": 62,
+      "abuz_score": 72,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2512
+      "latency_ms": 357
     },
     {
       "name": "Confluent Cloud Free Trial",
@@ -796,11 +796,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "confluent-cloud-free-trial",
-      "abuz_score": 70,
+      "abuz_score": 73,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 1817
+      "latency_ms": 571
     },
     {
       "name": "Docker-Sponsored Open Source (DSOS)",
@@ -824,11 +824,11 @@
       "http_status": 403,
       "verified_at": "2027-01-01",
       "id": "docker-sponsored-open-source-dsos",
-      "abuz_score": 42,
-      "abuz_grade": "D",
-      "audit_status": "waf_403",
+      "abuz_score": 66,
+      "abuz_grade": "B",
+      "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2009
+      "latency_ms": 182
     },
     {
       "name": "EuroHPC JU AI Factories",
@@ -852,11 +852,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "eurohpc-ju-ai-factories",
-      "abuz_score": 56,
-      "abuz_grade": "C",
+      "abuz_score": 63,
+      "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2992
+      "latency_ms": 968
     },
     {
       "name": "EXIST Business Start-Up Grant (Germany)",
@@ -880,11 +880,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "exist-business-start-up-grant-germany",
-      "abuz_score": 60,
+      "abuz_score": 64,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2911
+      "latency_ms": 1708
     },
     {
       "name": "Figma for Education",
@@ -908,11 +908,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "figma-for-education",
-      "abuz_score": 66,
+      "abuz_score": 73,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 3591
+      "latency_ms": 530
     },
     {
       "name": "Framer for Startups",
@@ -936,11 +936,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "framer-for-startups",
-      "abuz_score": 60,
+      "abuz_score": 70,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2510
+      "latency_ms": 456
     },
     {
       "name": "Google Cloud Research Credits",
@@ -964,11 +964,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "google-cloud-research-credits",
-      "abuz_score": 60,
+      "abuz_score": 67,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2603
+      "latency_ms": 617
     },
     {
       "name": "Huawei Cloud Startup Program",
@@ -992,11 +992,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "huawei-cloud-startup-program",
-      "abuz_score": 60,
+      "abuz_score": 64,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2610
+      "latency_ms": 1528
     },
     {
       "name": "Hugging Face ZeroGPU",
@@ -1020,11 +1020,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "hugging-face-zerogpu",
-      "abuz_score": 66,
+      "abuz_score": 69,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2214
+      "latency_ms": 507
     },
     {
       "name": "Innovate UK (UKRI)",
@@ -1048,11 +1048,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "innovate-uk-ukri",
-      "abuz_score": 54,
+      "abuz_score": 57,
       "abuz_grade": "C",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 1906
+      "latency_ms": 1072
     },
     {
       "name": "Intercom Early Stage Program",
@@ -1076,11 +1076,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "intercom-early-stage-program",
-      "abuz_score": 60,
+      "abuz_score": 67,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 3827
+      "latency_ms": 915
     },
     {
       "name": "MacStadium Open Source",
@@ -1104,11 +1104,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "macstadium-open-source",
-      "abuz_score": 54,
-      "abuz_grade": "C",
+      "abuz_score": 60,
+      "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2163
+      "latency_ms": 347
     },
     {
       "name": "Microsoft for Nonprofits",
@@ -1132,11 +1132,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "microsoft-for-nonprofits",
-      "abuz_score": 66,
-      "abuz_grade": "B",
+      "abuz_score": 76,
+      "abuz_grade": "A",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2509
+      "latency_ms": 430
     },
     {
       "name": "NAIRR Pilot (National AI Research Resource)",
@@ -1160,11 +1160,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "nairr-pilot-national-ai-research-resource",
-      "abuz_score": 60,
+      "abuz_score": 63,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2301
+      "latency_ms": 656
     },
     {
       "name": "NLnet Foundation Grants",
@@ -1188,11 +1188,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "nlnet-foundation-grants",
-      "abuz_score": 70,
+      "abuz_score": 73,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2154
+      "latency_ms": 855
     },
     {
       "name": "Notion for Startups",
@@ -1216,11 +1216,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "notion-for-startups",
-      "abuz_score": 64,
+      "abuz_score": 70,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2196
+      "latency_ms": 450
     },
     {
       "name": "NSF CloudBank",
@@ -1244,11 +1244,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "nsf-cloudbank",
-      "abuz_score": 60,
+      "abuz_score": 66,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2224
+      "latency_ms": 426
     },
     {
       "name": "NVIDIA Inception",
@@ -1272,11 +1272,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "nvidia-inception",
-      "abuz_score": 54,
-      "abuz_grade": "C",
+      "abuz_score": 60,
+      "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2220
+      "latency_ms": 456
     },
     {
       "name": "O'Shaughnessy Fellowships & Grants",
@@ -1300,11 +1300,11 @@
       "http_status": 403,
       "verified_at": "2027-01-01",
       "id": "o-shaughnessy-fellowships-grants",
-      "abuz_score": 46,
-      "abuz_grade": "C",
-      "audit_status": "waf_403",
+      "abuz_score": 70,
+      "abuz_grade": "B",
+      "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2231
+      "latency_ms": 414
     },
     {
       "name": "Open Technology Fund (OTF)",
@@ -1328,11 +1328,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "open-technology-fund-otf",
-      "abuz_score": 64,
+      "abuz_score": 70,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2219
+      "latency_ms": 439
     },
     {
       "name": "OpenAI Researcher Access Program",
@@ -1356,11 +1356,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "openai-researcher-access-program",
-      "abuz_score": 64,
+      "abuz_score": 67,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2492
+      "latency_ms": 542
     },
     {
       "name": "OSU Open Source Lab (OSUOSL)",
@@ -1384,39 +1384,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "osu-open-source-lab-osuosl",
-      "abuz_score": 50,
-      "abuz_grade": "C",
-      "audit_status": "verified",
-      "api_probe_status": "",
-      "latency_ms": 2778
-    },
-    {
-      "name": "Prototype Fund Germany",
-      "department": "06-cloud-credits-and-grants",
-      "subcat": "startup-oss-research-grants",
-      "tier": "grant",
-      "url": "https://www.prototypefund.de/en/",
-      "api_base": "",
-      "anthropic_base": "",
-      "free_offer": "German Federal Ministry of Research (BMBF) & Open Knowledge Foundation low-threshold, equity-free grants up to €47,500 for solo developers & small teams building public-interest open-source software",
-      "free_offer_ru": "",
-      "limits": "Up to €47,500 per project over a 6-month build sprint (civic tech, data literacy, IT security, software infrastructure)",
-      "signup": "application",
-      "card_required": false,
-      "openai_compatible": false,
-      "anthropic_compatible": false,
-      "models_sample": [],
-      "caveat": "Requires tax residency in Germany and publishing resulting code under an OSI-approved open-source license.",
-      "flagship": false,
-      "priority": 92,
-      "http_status": 200,
-      "verified_at": "2027-01-01",
-      "id": "prototype-fund-germany",
       "abuz_score": 60,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2677
+      "latency_ms": 417
     },
     {
       "name": "Snowflake 30-Day Free Trial",
@@ -1440,11 +1412,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "snowflake-30-day-free-trial",
-      "abuz_score": 66,
+      "abuz_score": 73,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2624
+      "latency_ms": 933
     },
     {
       "name": "Sovereign Tech Agency",
@@ -1472,7 +1444,7 @@
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2471
+      "latency_ms": 1482
     },
     {
       "name": "Startup SG (EnterpriseSG)",
@@ -1496,11 +1468,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "startup-sg-enterprisesg",
-      "abuz_score": 60,
+      "abuz_score": 64,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 3557
+      "latency_ms": 1480
     },
     {
       "name": "That",
@@ -1524,11 +1496,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "that",
-      "abuz_score": 56,
-      "abuz_grade": "C",
+      "abuz_score": 60,
+      "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 3399
+      "latency_ms": 1673
     },
     {
       "name": "Tray.ai",
@@ -1552,11 +1524,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "tray-ai",
-      "abuz_score": 66,
+      "abuz_score": 73,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 3098
+      "latency_ms": 679
     },
     {
       "name": "Ukrainian Startup Fund (USF)",
@@ -1580,11 +1552,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "ukrainian-startup-fund-usf",
-      "abuz_score": 60,
+      "abuz_score": 64,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 3033
+      "latency_ms": 1802
     },
     {
       "name": "US SBIR / STTR Federal Seed Fund",
@@ -1608,11 +1580,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "us-sbir-sttr-federal-seed-fund",
-      "abuz_score": 60,
+      "abuz_score": 64,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2790
+      "latency_ms": 1363
     },
     {
       "name": "Wafer for Startups",
@@ -1636,11 +1608,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "wafer-for-startups",
-      "abuz_score": 66,
+      "abuz_score": 73,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2901
+      "latency_ms": 519
     },
     {
       "name": "WarpStream BYOC Free Credits",
@@ -1664,11 +1636,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "warpstream-byoc-free-credits",
-      "abuz_score": 66,
+      "abuz_score": 73,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 3021
+      "latency_ms": 713
     },
     {
       "name": "Y Combinator Startup School",
@@ -1692,11 +1664,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "y-combinator-startup-school",
-      "abuz_score": 51,
-      "abuz_grade": "C",
+      "abuz_score": 63,
+      "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 4763
+      "latency_ms": 669
     },
     {
       "name": "YourDigitalWorker (Digital Apex)",
@@ -1720,11 +1692,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "yourdigitalworker-digital-apex",
-      "abuz_score": 50,
+      "abuz_score": 57,
       "abuz_grade": "C",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 3673
+      "latency_ms": 1109
     },
     {
       "name": "AWS Activate",
@@ -1748,11 +1720,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "aws-activate",
-      "abuz_score": 48,
+      "abuz_score": 55,
       "abuz_grade": "C",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 3858
+      "latency_ms": 661
     },
     {
       "name": "AWS Open Source Promotional Credits",
@@ -1776,11 +1748,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "aws-open-source-promotional-credits",
-      "abuz_score": 33,
-      "abuz_grade": "D",
+      "abuz_score": 45,
+      "abuz_grade": "C",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 4055
+      "latency_ms": 749
     },
     {
       "name": "Civo Cloud $250 Free Credit",
@@ -1804,11 +1776,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "civo-cloud-250-free-credit",
-      "abuz_score": 48,
+      "abuz_score": 52,
       "abuz_grade": "C",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2942
+      "latency_ms": 1320
     },
     {
       "name": "Claude for Startups",
@@ -1832,11 +1804,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "claude-for-startups",
-      "abuz_score": 48,
+      "abuz_score": 55,
       "abuz_grade": "C",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 3641
+      "latency_ms": 760
     },
     {
       "name": "Cloudflare for Startups",
@@ -1860,11 +1832,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "cloudflare-for-startups",
-      "abuz_score": 48,
+      "abuz_score": 55,
       "abuz_grade": "C",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 3619
+      "latency_ms": 751
     },
     {
       "name": "Google Cloud Free Trial",
@@ -1888,11 +1860,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "google-cloud-free-trial",
-      "abuz_score": 48,
+      "abuz_score": 55,
       "abuz_grade": "C",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 3483
+      "latency_ms": 920
     },
     {
       "name": "Google for Startups Cloud Program",
@@ -1916,11 +1888,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "google-for-startups-cloud-program",
-      "abuz_score": 48,
+      "abuz_score": 55,
       "abuz_grade": "C",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 3589
+      "latency_ms": 915
     },
     {
       "name": "Google Gemini for Students",
@@ -1944,11 +1916,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "google-gemini-for-students",
-      "abuz_score": 40,
-      "abuz_grade": "D",
+      "abuz_score": 47,
+      "abuz_grade": "C",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2709
+      "latency_ms": 699
     },
     {
       "name": "Heroku GitHub Student Offer",
@@ -1972,11 +1944,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "heroku-github-student-offer",
-      "abuz_score": 42,
-      "abuz_grade": "D",
+      "abuz_score": 49,
+      "abuz_grade": "C",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2841
+      "latency_ms": 633
     },
     {
       "name": "Oracle Cloud Free Tier",
@@ -2000,11 +1972,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "oracle-cloud-free-tier",
-      "abuz_score": 48,
+      "abuz_score": 55,
       "abuz_grade": "C",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 3069
+      "latency_ms": 980
     },
     {
       "name": "OVHcloud Public Cloud Free Trial",
@@ -2028,11 +2000,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "ovhcloud-public-cloud-free-trial",
-      "abuz_score": 48,
+      "abuz_score": 55,
       "abuz_grade": "C",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 3282
+      "latency_ms": 981
     },
     {
       "name": "a16z Open Source AI Grant",
@@ -2056,11 +2028,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "a16z-open-source-ai-grant",
-      "abuz_score": 56,
-      "abuz_grade": "C",
+      "abuz_score": 60,
+      "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 3147
+      "latency_ms": 1263
     },
     {
       "name": "Ai2 OLMo Playground",
@@ -2084,11 +2056,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "ai2-olmo-playground",
-      "abuz_score": 56,
-      "abuz_grade": "C",
+      "abuz_score": 63,
+      "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2515
+      "latency_ms": 651
     },
     {
       "name": "Anakin",
@@ -2112,11 +2084,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "anakin",
-      "abuz_score": 56,
-      "abuz_grade": "C",
+      "abuz_score": 60,
+      "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2819
+      "latency_ms": 1652
     },
     {
       "name": "Captain (YC W26)",
@@ -2140,11 +2112,11 @@
       "http_status": 403,
       "verified_at": "2027-01-01",
       "id": "captain-yc-w26",
-      "abuz_score": 44,
-      "abuz_grade": "D",
-      "audit_status": "waf_403",
+      "abuz_score": 69,
+      "abuz_grade": "B",
+      "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2864
+      "latency_ms": 728
     },
     {
       "name": "Chameleon Cloud",
@@ -2168,11 +2140,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "chameleon-cloud",
-      "abuz_score": 56,
-      "abuz_grade": "C",
+      "abuz_score": 63,
+      "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2745
+      "latency_ms": 907
     },
     {
       "name": "CloudRift AI Grant",
@@ -2196,11 +2168,11 @@
       "http_status": 403,
       "verified_at": "2027-01-01",
       "id": "cloudrift-ai-grant",
-      "abuz_score": 42,
-      "abuz_grade": "D",
-      "audit_status": "waf_403",
+      "abuz_score": 67,
+      "abuz_grade": "B",
+      "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2619
+      "latency_ms": 632
     },
     {
       "name": "Clowdey AWS Credits Accelerator",
@@ -2224,11 +2196,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "clowdey-aws-credits-accelerator",
-      "abuz_score": 60,
+      "abuz_score": 67,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2864
+      "latency_ms": 576
     },
     {
       "name": "Codag (YC S26)",
@@ -2252,11 +2224,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "codag-yc-s26",
-      "abuz_score": 56,
-      "abuz_grade": "C",
+      "abuz_score": 63,
+      "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2724
+      "latency_ms": 692
     },
     {
       "name": "Compresr (YC W26)",
@@ -2280,11 +2252,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "compresr-yc-w26",
-      "abuz_score": 56,
-      "abuz_grade": "C",
+      "abuz_score": 63,
+      "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 3195
+      "latency_ms": 967
     },
     {
       "name": "Cumulus Labs (YC W26)",
@@ -2308,11 +2280,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "cumulus-labs-yc-w26",
-      "abuz_score": 56,
-      "abuz_grade": "C",
+      "abuz_score": 63,
+      "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 3281
+      "latency_ms": 664
     },
     {
       "name": "Databricks for Startups",
@@ -2336,11 +2308,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "databricks-for-startups",
-      "abuz_score": 60,
+      "abuz_score": 67,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 3756
+      "latency_ms": 906
     },
     {
       "name": "Epho",
@@ -2364,11 +2336,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "epho",
-      "abuz_score": 56,
-      "abuz_grade": "C",
+      "abuz_score": 63,
+      "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 3460
+      "latency_ms": 823
     },
     {
       "name": "FreeLLMAPI.co",
@@ -2392,11 +2364,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "freellmapi-co",
-      "abuz_score": 62,
+      "abuz_score": 69,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 3474
+      "latency_ms": 719
     },
     {
       "name": "Goethe University AI-ToolLab",
@@ -2420,11 +2392,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "goethe-university-ai-toollab",
-      "abuz_score": 57,
-      "abuz_grade": "C",
+      "abuz_score": 66,
+      "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 4462
+      "latency_ms": 2398
     },
     {
       "name": "GWDG / KISSKI Chat AI (SAIA)",
@@ -2448,11 +2420,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "gwdg-kisski-chat-ai-saia",
-      "abuz_score": 56,
-      "abuz_grade": "C",
+      "abuz_score": 60,
+      "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2561
+      "latency_ms": 1290
     },
     {
       "name": "Helmholtz Blablador",
@@ -2476,11 +2448,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "helmholtz-blablador",
-      "abuz_score": 56,
-      "abuz_grade": "C",
+      "abuz_score": 60,
+      "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2842
+      "latency_ms": 1417
     },
     {
       "name": "Imagga Vision API",
@@ -2504,11 +2476,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "imagga-vision-api",
-      "abuz_score": 57,
-      "abuz_grade": "C",
+      "abuz_score": 69,
+      "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 4938
+      "latency_ms": 922
     },
     {
       "name": "Interfaze (YC X26)",
@@ -2532,11 +2504,11 @@
       "http_status": 403,
       "verified_at": "2027-01-01",
       "id": "interfaze-yc-x26",
-      "abuz_score": 33,
-      "abuz_grade": "D",
-      "audit_status": "waf_403",
+      "abuz_score": 66,
+      "abuz_grade": "B",
+      "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 4869
+      "latency_ms": 476
     },
     {
       "name": "isoquant (YC F26)",
@@ -2560,11 +2532,11 @@
       "http_status": 403,
       "verified_at": "2027-01-01",
       "id": "isoquant-yc-f26",
-      "abuz_score": 33,
-      "abuz_grade": "D",
-      "audit_status": "waf_403",
+      "abuz_score": 66,
+      "abuz_grade": "B",
+      "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 4573
+      "latency_ms": 388
     },
     {
       "name": "Jetstream2 Cloud",
@@ -2588,11 +2560,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "jetstream2-cloud",
-      "abuz_score": 51,
-      "abuz_grade": "C",
+      "abuz_score": 63,
+      "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 5616
+      "latency_ms": 724
     },
     {
       "name": "Koah Labs Inference",
@@ -2616,11 +2588,11 @@
       "http_status": 403,
       "verified_at": "2027-01-01",
       "id": "koah-labs-inference",
-      "abuz_score": 33,
-      "abuz_grade": "D",
-      "audit_status": "waf_403",
+      "abuz_score": 63,
+      "abuz_grade": "B",
+      "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 4076
+      "latency_ms": 808
     },
     {
       "name": "LibreTranslate",
@@ -2644,11 +2616,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "libretranslate",
-      "abuz_score": 57,
-      "abuz_grade": "C",
+      "abuz_score": 69,
+      "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 4012
+      "latency_ms": 855
     },
     {
       "name": "LUMI EuroHPC AI Factory",
@@ -2672,11 +2644,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "lumi-eurohpc-ai-factory",
-      "abuz_score": 45,
+      "abuz_score": 54,
       "abuz_grade": "C",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 4006
+      "latency_ms": 1768
     },
     {
       "name": "Miso Labs (YC X26)",
@@ -2700,11 +2672,11 @@
       "http_status": 403,
       "verified_at": "2027-01-01",
       "id": "miso-labs-yc-x26",
-      "abuz_score": 38,
-      "abuz_grade": "D",
-      "audit_status": "waf_403",
+      "abuz_score": 63,
+      "abuz_grade": "B",
+      "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 3178
+      "latency_ms": 902
     },
     {
       "name": "ModelRush",
@@ -2728,11 +2700,11 @@
       "http_status": 403,
       "verified_at": "2027-01-01",
       "id": "modelrush",
-      "abuz_score": 38,
-      "abuz_grade": "D",
-      "audit_status": "waf_403",
+      "abuz_score": 63,
+      "abuz_grade": "B",
+      "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 3206
+      "latency_ms": 905
     },
     {
       "name": "MuiRouter",
@@ -2756,11 +2728,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "muirouter",
-      "abuz_score": 56,
-      "abuz_grade": "C",
+      "abuz_score": 63,
+      "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 3308
+      "latency_ms": 814
     },
     {
       "name": "Nirvana Labs Startup Credits",
@@ -2784,11 +2756,11 @@
       "http_status": 403,
       "verified_at": "2027-01-01",
       "id": "nirvana-labs-startup-credits",
-      "abuz_score": 42,
-      "abuz_grade": "D",
-      "audit_status": "waf_403",
+      "abuz_score": 67,
+      "abuz_grade": "B",
+      "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 3036
+      "latency_ms": 899
     },
     {
       "name": "Numes AI",
@@ -2812,11 +2784,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "numes-ai",
-      "abuz_score": 56,
-      "abuz_grade": "C",
+      "abuz_score": 63,
+      "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 3005
+      "latency_ms": 1099
     },
     {
       "name": "OneTriangle (YC S26)",
@@ -2840,11 +2812,11 @@
       "http_status": 403,
       "verified_at": "2027-01-01",
       "id": "onetriangle-yc-s26",
-      "abuz_score": 32,
-      "abuz_grade": "D",
-      "audit_status": "waf_403",
+      "abuz_score": 57,
+      "abuz_grade": "C",
+      "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2865
+      "latency_ms": 516
     },
     {
       "name": "Orchestra (YC S26)",
@@ -2868,11 +2840,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "orchestra-yc-s26",
-      "abuz_score": 56,
-      "abuz_grade": "C",
+      "abuz_score": 63,
+      "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2871
+      "latency_ms": 724
     },
     {
       "name": "Parasail for Startups",
@@ -2896,11 +2868,11 @@
       "http_status": 403,
       "verified_at": "2027-01-01",
       "id": "parasail-for-startups",
-      "abuz_score": 42,
-      "abuz_grade": "D",
-      "audit_status": "waf_403",
+      "abuz_score": 67,
+      "abuz_grade": "B",
+      "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 3070
+      "latency_ms": 539
     },
     {
       "name": "Perspective API",
@@ -2924,11 +2896,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "perspective-api",
-      "abuz_score": 62,
+      "abuz_score": 69,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2831
+      "latency_ms": 821
     },
     {
       "name": "Pomerado (YC F26)",
@@ -2952,11 +2924,11 @@
       "http_status": 403,
       "verified_at": "2027-01-01",
       "id": "pomerado-yc-f26",
-      "abuz_score": 44,
-      "abuz_grade": "D",
-      "audit_status": "waf_403",
+      "abuz_score": 69,
+      "abuz_grade": "B",
+      "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2990
+      "latency_ms": 912
     },
     {
       "name": "Prime Intellect Compute Grants",
@@ -2980,11 +2952,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "prime-intellect-compute-grants",
-      "abuz_score": 66,
+      "abuz_score": 70,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 3860
+      "latency_ms": 1733
     },
     {
       "name": "Redis for Startups",
@@ -3008,11 +2980,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "redis-for-startups",
-      "abuz_score": 55,
-      "abuz_grade": "C",
+      "abuz_score": 67,
+      "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 4262
+      "latency_ms": 1015
     },
     {
       "name": "RunPod Startup Program",
@@ -3036,11 +3008,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "runpod-startup-program",
-      "abuz_score": 66,
+      "abuz_score": 73,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 3400
+      "latency_ms": 692
     },
     {
       "name": "SaladCloud Startup Credits",
@@ -3064,11 +3036,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "saladcloud-startup-credits",
-      "abuz_score": 60,
+      "abuz_score": 67,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 3489
+      "latency_ms": 721
     },
     {
       "name": "Scalekit",
@@ -3092,11 +3064,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "scalekit",
-      "abuz_score": 62,
+      "abuz_score": 69,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 3006
+      "latency_ms": 702
     },
     {
       "name": "Seltz",
@@ -3120,11 +3092,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "seltz",
-      "abuz_score": 62,
+      "abuz_score": 69,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 3249
+      "latency_ms": 672
     },
     {
       "name": "Speka",
@@ -3148,11 +3120,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "speka",
-      "abuz_score": 56,
-      "abuz_grade": "C",
+      "abuz_score": 63,
+      "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 3148
+      "latency_ms": 913
     },
     {
       "name": "Super Protocol Startup Program",
@@ -3176,11 +3148,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "super-protocol-startup-program",
-      "abuz_score": 60,
+      "abuz_score": 67,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 3309
+      "latency_ms": 864
     },
     {
       "name": "Synthorai",
@@ -3204,11 +3176,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "synthorai",
-      "abuz_score": 56,
-      "abuz_grade": "C",
+      "abuz_score": 63,
+      "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2881
+      "latency_ms": 804
     },
     {
       "name": "Tako API",
@@ -3232,11 +3204,11 @@
       "http_status": 403,
       "verified_at": "2027-01-01",
       "id": "tako-api",
-      "abuz_score": 44,
-      "abuz_grade": "D",
-      "audit_status": "waf_403",
+      "abuz_score": 69,
+      "abuz_grade": "B",
+      "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2925
+      "latency_ms": 738
     },
     {
       "name": "The Token Company (YC W26)",
@@ -3260,11 +3232,11 @@
       "http_status": 403,
       "verified_at": "2027-01-01",
       "id": "the-token-company-yc-w26",
-      "abuz_score": 38,
-      "abuz_grade": "D",
-      "audit_status": "waf_403",
+      "abuz_score": 63,
+      "abuz_grade": "B",
+      "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2823
+      "latency_ms": 595
     },
     {
       "name": "Vast.ai Startup Program",
@@ -3288,11 +3260,11 @@
       "http_status": 403,
       "verified_at": "2027-01-01",
       "id": "vast-ai-startup-program",
-      "abuz_score": 42,
-      "abuz_grade": "D",
-      "audit_status": "waf_403",
+      "abuz_score": 67,
+      "abuz_grade": "B",
+      "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 3072
+      "latency_ms": 856
     },
     {
       "name": "Apertus.ai EU Gateway",
@@ -3316,11 +3288,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "apertus-ai-eu-gateway",
-      "abuz_score": 56,
-      "abuz_grade": "C",
+      "abuz_score": 63,
+      "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 3078
+      "latency_ms": 785
     },
     {
       "name": "Architect Inference",
@@ -3344,11 +3316,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "architect-inference",
-      "abuz_score": 56,
-      "abuz_grade": "C",
+      "abuz_score": 63,
+      "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 3645
+      "latency_ms": 867
     },
     {
       "name": "Baudwell",
@@ -3372,11 +3344,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "baudwell",
-      "abuz_score": 56,
-      "abuz_grade": "C",
+      "abuz_score": 60,
+      "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 3629
+      "latency_ms": 1795
     },
     {
       "name": "Frontière AI",
@@ -3400,11 +3372,11 @@
       "http_status": 403,
       "verified_at": "2027-01-01",
       "id": "fronti-re-ai",
-      "abuz_score": 40,
-      "abuz_grade": "D",
-      "audit_status": "waf_403",
+      "abuz_score": 65,
+      "abuz_grade": "B",
+      "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 3022
+      "latency_ms": 806
     },
     {
       "name": "relaxAI",
@@ -3428,11 +3400,11 @@
       "http_status": 200,
       "verified_at": "2027-01-01",
       "id": "relaxai",
-      "abuz_score": 56,
-      "abuz_grade": "C",
+      "abuz_score": 60,
+      "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 3192
+      "latency_ms": 1215
     },
     {
       "name": "Velum Labs (YC W26)",
@@ -3456,11 +3428,11 @@
       "http_status": 403,
       "verified_at": "2027-01-01",
       "id": "velum-labs-yc-w26",
-      "abuz_score": 38,
-      "abuz_grade": "D",
-      "audit_status": "waf_403",
+      "abuz_score": 63,
+      "abuz_grade": "B",
+      "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 3140
+      "latency_ms": 666
     },
     {
       "id": "databricks-free-trial-free-edition",
@@ -3487,11 +3459,11 @@
       "stars": 0,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "abuz_score": 70,
+      "abuz_score": 73,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2384
+      "latency_ms": 995
     },
     {
       "id": "tencent-cloud-free-tier",
@@ -3519,11 +3491,11 @@
       "stars": 0,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "abuz_score": 60,
+      "abuz_score": 63,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2495
+      "latency_ms": 1135
     },
     {
       "id": "microsoft-azure-for-students",
@@ -3555,7 +3527,7 @@
       "abuz_grade": "C",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 10080
+      "latency_ms": 9961
     },
     {
       "id": "google-developer-program-builders-hub",
@@ -3582,11 +3554,11 @@
       "stars": 0,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "abuz_score": 66,
+      "abuz_score": 73,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2612
+      "latency_ms": 1075
     },
     {
       "id": "alibaba-cloud-ai-catalyst-program",
@@ -3614,11 +3586,11 @@
       "stars": 0,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "abuz_score": 63,
+      "abuz_score": 67,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2674
+      "latency_ms": 2296
     },
     {
       "id": "datadog-for-startups",
@@ -3645,11 +3617,11 @@
       "stars": 0,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "abuz_score": 64,
+      "abuz_score": 67,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2142
+      "latency_ms": 1049
     },
     {
       "id": "posthog-for-startups",
@@ -3675,11 +3647,11 @@
       "stars": 0,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "abuz_score": 34,
-      "abuz_grade": "D",
-      "audit_status": "waf_403",
+      "abuz_score": 55,
+      "abuz_grade": "C",
+      "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 1867
+      "latency_ms": 1161
     },
     {
       "id": "vercel-for-startups",
@@ -3707,11 +3679,11 @@
       "stars": 0,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "abuz_score": 49,
-      "abuz_grade": "C",
-      "audit_status": "waf_403",
+      "abuz_score": 70,
+      "abuz_grade": "B",
+      "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 1852
+      "latency_ms": 959
     },
     {
       "id": "baseten-for-startups",
@@ -3738,11 +3710,11 @@
       "stars": 0,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "abuz_score": 49,
-      "abuz_grade": "C",
-      "audit_status": "waf_403",
+      "abuz_score": 67,
+      "abuz_grade": "B",
+      "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 1785
+      "latency_ms": 1306
     },
     {
       "id": "assemblyai-startup-program",
@@ -3769,11 +3741,11 @@
       "stars": 0,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "abuz_score": 46,
-      "abuz_grade": "C",
-      "audit_status": "waf_403",
+      "abuz_score": 67,
+      "abuz_grade": "B",
+      "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 1885
+      "latency_ms": 766
     },
     {
       "id": "elevenlabs-startup-grants",
@@ -3801,11 +3773,11 @@
       "stars": 0,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "abuz_score": 64,
+      "abuz_score": 67,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 1936
+      "latency_ms": 1137
     },
     {
       "id": "floss-fund",
@@ -3831,11 +3803,11 @@
       "stars": 0,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "abuz_score": 58,
-      "abuz_grade": "C",
+      "abuz_score": 61,
+      "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2195
+      "latency_ms": 956
     },
     {
       "id": "github-secure-open-source-fund",
@@ -3863,11 +3835,11 @@
       "stars": 0,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "abuz_score": 64,
+      "abuz_score": 67,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 1778
+      "latency_ms": 1003
     },
     {
       "id": "gitlab-for-open-source",
@@ -3894,11 +3866,11 @@
       "stars": 0,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "abuz_score": 64,
+      "abuz_score": 67,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 1944
+      "latency_ms": 777
     },
     {
       "id": "fastly-fast-forward",
@@ -3925,11 +3897,11 @@
       "stars": 0,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "abuz_score": 60,
+      "abuz_score": 63,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 1896
+      "latency_ms": 873
     },
     {
       "id": "netlify-open-source-plan",
@@ -3956,11 +3928,11 @@
       "stars": 0,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "abuz_score": 55,
-      "abuz_grade": "C",
+      "abuz_score": 67,
+      "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 8307
+      "latency_ms": 980
     },
     {
       "id": "aws-cloud-credit-for-research",
@@ -3988,11 +3960,11 @@
       "stars": 0,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "abuz_score": 64,
+      "abuz_score": 67,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 1845
+      "latency_ms": 865
     },
     {
       "id": "uk-airr-isambard-ai",
@@ -4018,11 +3990,11 @@
       "stars": 0,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "abuz_score": 54,
+      "abuz_score": 57,
       "abuz_grade": "C",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 1840
+      "latency_ms": 1189
     },
     {
       "id": "modal-for-academics",
@@ -4049,11 +4021,11 @@
       "stars": 0,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "abuz_score": 52,
+      "abuz_score": 55,
       "abuz_grade": "C",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 1862
+      "latency_ms": 1010
     },
     {
       "id": "lambda-research-grant",
@@ -4080,11 +4052,11 @@
       "stars": 0,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "abuz_score": 64,
+      "abuz_score": 67,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 1515
+      "latency_ms": 856
     },
     {
       "id": "mats-research-ai-safety-fellowship",
@@ -4110,11 +4082,11 @@
       "stars": 0,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "abuz_score": 64,
+      "abuz_score": 67,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 1637
+      "latency_ms": 847
     },
     {
       "id": "microsoft-imagine-cup-2027",
@@ -4141,11 +4113,11 @@
       "stars": 0,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "abuz_score": 60,
+      "abuz_score": 64,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 2625
+      "latency_ms": 1919
     },
     {
       "id": "aws-community-builders",
@@ -4176,7 +4148,7 @@
       "abuz_grade": "C",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 1970
+      "latency_ms": 1243
     },
     {
       "id": "starfield-labs-ai-hackathons",
@@ -4202,11 +4174,11 @@
       "stars": 0,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "abuz_score": 66,
+      "abuz_score": 69,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 1416
+      "latency_ms": 877
     },
     {
       "id": "cerebral-valley-ai-hackathons",
@@ -4234,11 +4206,11 @@
       "stars": 0,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "abuz_score": 42,
-      "abuz_grade": "D",
-      "audit_status": "waf_403",
+      "abuz_score": 63,
+      "abuz_grade": "B",
+      "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 1338
+      "latency_ms": 969
     },
     {
       "id": "vultr-open-source-credits",
@@ -4265,11 +4237,11 @@
       "stars": 0,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "abuz_score": 72,
+      "abuz_score": 69,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 995
+      "latency_ms": 1528
     },
     {
       "id": "1password-for-open-source",
@@ -4300,7 +4272,7 @@
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 1104
+      "latency_ms": 743
     },
     {
       "id": "signpath-foundation-oss",
@@ -4331,7 +4303,7 @@
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 814
+      "latency_ms": 596
     },
     {
       "id": "codecov-open-source",
@@ -4362,7 +4334,7 @@
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 893
+      "latency_ms": 653
     },
     {
       "id": "gitbook-open-source",
@@ -4389,11 +4361,11 @@
       "stars": 0,
       "http_status": 200,
       "verified_at": "2027-01-01",
-      "abuz_score": 66,
+      "abuz_score": 69,
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 1246
+      "latency_ms": 880
     },
     {
       "id": "read-the-docs-community",
@@ -4424,7 +4396,7 @@
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 1041
+      "latency_ms": 680
     },
     {
       "id": "dorahacks-hackathons",
@@ -4455,7 +4427,7 @@
       "abuz_grade": "B",
       "audit_status": "verified",
       "api_probe_status": "",
-      "latency_ms": 1620
+      "latency_ms": 1482
     }
   ]
 }

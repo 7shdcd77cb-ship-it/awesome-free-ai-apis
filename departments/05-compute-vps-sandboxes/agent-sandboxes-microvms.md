@@ -3,7 +3,7 @@
 
 Fast isolated code execution sandboxes, compilers, and cloud desktop environments.
 
-**150 live-verified entries** · **142 no card** · **20 keyless** · Verified `2027-01-01`
+**150 live-verified entries** · **142 no card** · **20 keyless** · Verified `2027-01-02`
 
 [← 🖥️ Compute, Agent Sandboxes, VPS & GPU Cloud](README.md) · [🏠 Home](../../README.md) · [🇷🇺 Русская версия](../../README.ru.md) · [🔑 Flagships](../../providers/README.md)
 

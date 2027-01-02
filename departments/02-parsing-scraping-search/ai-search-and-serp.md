@@ -3,7 +3,7 @@
 
 Live web search, Google/Bing SERP JSON, grounding APIs, and SEO/keyword data.
 
-**118 live-verified entries** · **117 no card** · **33 keyless** · Verified `2027-01-01`
+**118 live-verified entries** · **117 no card** · **33 keyless** · Verified `2027-01-02`
 
 [← 🔎 Parsing, Web Scraping, SERP, OCR & Proxies](README.md) · [🏠 Home](../../README.md) · [🇷🇺 Русская версия](../../README.ru.md) · [🔑 Flagships](../../providers/README.md)
 

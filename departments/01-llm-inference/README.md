@@ -3,7 +3,7 @@
 
 OpenAI & Anthropic-compatible inference APIs, keyless endpoints, `:free` routers, permanent free tiers, and embeddings.
 
-**627 live-verified entries** · **613 no credit card** · **38 keyless** · Last verified `2027-01-01`
+**617 live-verified entries** · **603 no credit card** · **38 keyless** · Last verified `2027-01-02`
 
 [🏠 Home](../../README.md) · [🇷🇺 Русская версия](../../README.ru.md) · [🔑 Flagships](../../providers/README.md) · [🪦 Graveyard](../../changelog/graveyard.md)
 
@@ -13,10 +13,10 @@ OpenAI & Anthropic-compatible inference APIs, keyless endpoints, `:free` routers
 
 | Section | Live Entries | No Card | Keyless | What's Inside |
 |---|---:|---:|---:|---|
-| **[Keyless & Permanent Free LLM APIs](keyless-and-permanent.md)** | **123** | 123 | 33 | Zero-account endpoints and ongoing free LLM tiers whose quotas reset automatically. |
-| **[Renewable Credits & Multi-Model Gateways](renewable-and-gateways.md)** | **204** | 195 | 0 | Daily/weekly/monthly renewing allowances and multi-model gateways behind one key. |
-| **[Trial Credits & Sovereign / Regional Clouds](trials-and-regional.md)** | **263** | 258 | 0 | One-time token/credit trials plus EU, APAC, and sovereign developer LLM clouds. |
-| **[Embeddings, Rerankers & Moderation](embeddings-and-rerank.md)** | **37** | 37 | 5 | Free vector embedding models, RAG rerankers, classification, and guardrail APIs. |
+| **[Keyless & Permanent Free LLM APIs](keyless-and-permanent.md)** | **122** | 122 | 33 | Zero-account endpoints and ongoing free LLM tiers whose quotas reset automatically. |
+| **[Renewable Credits & Multi-Model Gateways](renewable-and-gateways.md)** | **201** | 192 | 0 | Daily/weekly/monthly renewing allowances and multi-model gateways behind one key. |
+| **[Trial Credits & Sovereign / Regional Clouds](trials-and-regional.md)** | **258** | 253 | 0 | One-time token/credit trials plus EU, APAC, and sovereign developer LLM clouds. |
+| **[Embeddings, Rerankers & Moderation](embeddings-and-rerank.md)** | **36** | 36 | 5 | Free vector embedding models, RAG rerankers, classification, and guardrail APIs. |
 
 ## ⭐ Top Flagship Picks (95)
 

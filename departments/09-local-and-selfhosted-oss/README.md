@@ -3,7 +3,7 @@
 
 Zero-cost, unlimited open-source GitHub repositories: local LLM/audio servers, multi-provider free-key rotators, stealth browsers & OCR.
 
-**496 live-verified entries** · **496 no credit card** · **496 keyless** · Last verified `2027-01-01`
+**496 live-verified entries** · **496 no credit card** · **496 keyless** · Last verified `2027-01-02`
 
 [🏠 Home](../../README.md) · [🇷🇺 Русская версия](../../README.ru.md) · [🔑 Flagships](../../providers/README.md) · [🪦 Graveyard](../../changelog/graveyard.md)
 

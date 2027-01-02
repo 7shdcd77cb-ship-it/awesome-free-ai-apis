@@ -3,7 +3,7 @@
 
 Generous cloud, GPU, and API trial credit packages accessible with zero credit card.
 
-**52 live-verified entries** · **48 no card** · **0 keyless** · Verified `2027-01-01`
+**52 live-verified entries** · **48 no card** · **0 keyless** · Verified `2027-01-02`
 
 [← 🏛️ No-Card Credit Bundles, Startup & OSS Grants](README.md) · [🏠 Home](../../README.md) · [🇷🇺 Русская версия](../../README.ru.md) · [🔑 Flagships](../../providers/README.md)
 

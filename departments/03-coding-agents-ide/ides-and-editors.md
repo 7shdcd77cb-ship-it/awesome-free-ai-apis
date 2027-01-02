@@ -3,7 +3,7 @@
 
 AI-native editors and VS Code / JetBrains extensions with permanent free tiers.
 
-**31 live-verified entries** · **30 no card** · **10 keyless** · Verified `2027-01-01`
+**31 live-verified entries** · **30 no card** · **10 keyless** · Verified `2027-01-02`
 
 [← 💻 Coding Agents, AI Coworkers, CLIs & IDEs](README.md) · [🏠 Home](../../README.md) · [🇷🇺 Русская версия](../../README.ru.md) · [🔑 Flagships](../../providers/README.md)
 

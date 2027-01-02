@@ -3,7 +3,7 @@
 
 Autonomous AI coworkers with cloud computers (Viktor, Lindy, Manus, Dust, Tasklet), full-stack app generators & PR review bots.
 
-**173 live-verified entries** · **167 no card** · **31 keyless** · Verified `2027-01-01`
+**173 live-verified entries** · **167 no card** · **31 keyless** · Verified `2027-01-02`
 
 [← 💻 Coding Agents, AI Coworkers, CLIs & IDEs](README.md) · [🏠 Home](../../README.md) · [🇷🇺 Русская версия](../../README.ru.md) · [🔑 Flagships](../../providers/README.md)
 
