@@ -398,6 +398,12 @@ def build_readme_en(providers: list[dict[str, Any]], graveyard: list[dict[str, s
     n_total = len(providers)
     n_nocard = sum(not p.get("card_required", False) for p in providers)
     n_keyless = sum(p.get("signup") == "no_account" for p in providers)
+    n_keyless_direct = sum(
+        p.get("signup") == "no_account"
+        and p.get("department") != "09-local-and-selfhosted-oss"
+        and p.get("api_probe_status") in ("api_200_json", "api_200")
+        for p in providers
+    )
     n_anth = sum(bool(p.get("anthropic_compatible")) for p in providers)
     n_parsing = len(by_dept.get("02-parsing-scraping-search", []))
     n_flag = sum(bool(p.get("flagship")) for p in providers)
@@ -460,7 +466,7 @@ def build_readme_en(providers: list[dict[str, Any]], graveyard: list[dict[str, s
     return f"""<div align="center">
 
 <a href="https://7shdcd77cb-ship-it.github.io/awesome-free-ai-apis/">
-  <img alt="iishkoRouter v4.1 & Awesome Free AI APIs by иишко (@AlStack): {n_total:,} live truth-audited free APIs for 2027 flagship models" src="assets/iishkorouter-preview.gif" width="100%">
+  <img alt="iishkoRouter v4.1 & Awesome Free AI APIs by иишко (@AlStack): {n_total:,} free APIs, {n_keyless_direct} direct 200-OK keyless APIs, 6 live keyless LLM gateways" src="assets/iishkorouter-preview.gif" width="100%">
 </a>
 
 <sub>▶ <a href="https://7shdcd77cb-ship-it.github.io/awesome-free-ai-apis/"><b>Live Website &amp; HD Demo</b></a> &nbsp;·&nbsp; <a href="https://t.me/iishkoai"><b>✨ @iishkoai (All Free in TG)</b></a> &nbsp;·&nbsp; <a href="iishkorouter/README.md"><b>⚡ iishkoRouter v4.1</b></a> &nbsp;·&nbsp; <a href="TOP-FOR-ABUZ.md"><b>🏆 Top for Abuz 2.0</b></a> &nbsp;·&nbsp; <a href="https://t.me/Iishkorouterbot"><b>🤖 @Iishkorouterbot</b></a></sub>
@@ -468,20 +474,20 @@ def build_readme_en(providers: list[dict[str, Any]], graveyard: list[dict[str, s
 <br/><br/>
 
 [![Stars](https://img.shields.io/github/stars/{REPO_SLUG}?style=flat-square&logo=github&labelColor=09090B&color=27272A)]({REPO_URL}/stargazers)
-[![Verified Free](https://img.shields.io/badge/verified_free-{n_total:,}-09090B?style=flat-square&labelColor=18181B)](#-9-departments--full-directory)
+[![Catalog](https://img.shields.io/badge/catalog_entries-{n_total:,}-09090B?style=flat-square&labelColor=18181B)](#-9-departments--full-directory)
 [![No Card](https://img.shields.io/badge/no_card-{n_nocard:,}-09090B?style=flat-square&labelColor=18181B)](providers/no-card.md)
-[![Keyless](https://img.shields.io/badge/keyless_$0-{n_keyless:,}-09090B?style=flat-square&labelColor=18181B)](providers/keyless.md)
-[![iishkoRouter v4.1](https://img.shields.io/badge/iishkoRouter-v4.1_Hardened_Studio_(16_IDEs_·_7L)-2563EB?style=flat-square&labelColor=09090B)](iishkorouter/README.md)
+[![Direct 200-OK Keyless APIs](https://img.shields.io/badge/direct_200_keyless_APIs-{n_keyless_direct:,}-09090B?style=flat-square&labelColor=18181B)](VERIFICATION.md#brutally-honest-keyless-breakdown-no-hype-real-probes)
+[![iishkoRouter v4.1](https://img.shields.io/badge/iishkoRouter-v4.1_(6_live_keyless_·_16_IDEs)-2563EB?style=flat-square&labelColor=09090B)](iishkorouter/README.md)
 [![Photo & Media](https://img.shields.io/badge/photo_%26_media-{n_media:,}-09090B?style=flat-square&labelColor=18181B)](departments/04-multimodal-media/README.md)
 [![Parsing & SERP](https://img.shields.io/badge/parsing_%26_SERP-{n_parsing:,}-09090B?style=flat-square&labelColor=18181B)](departments/02-parsing-scraping-search/README.md)
 [![Claude Code](https://img.shields.io/badge/Claude_Code-{n_anth}-09090B?style=flat-square&labelColor=18181B)](providers/anthropic-compatible.md)
-[![Auto-Audit](https://img.shields.io/github/actions/workflow/status/{REPO_SLUG}/checks.yml?branch=main&style=flat-square&label=daily_auto--audit&labelColor=09090B&color=27272A&logo=github)]({REPO_URL}/actions/workflows/checks.yml)
+[![Auto-Audit](https://img.shields.io/github/actions/workflow/status/{REPO_SLUG}/checks.yml?branch=main&style=flat-square&label=CI_%26_audit&labelColor=09090B&color=27272A&logo=github)]({REPO_URL}/actions/workflows/checks.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-09090B?style=flat-square&labelColor=18181B)](LICENSE)
 
 <br/>
 
 [![Free AI Bot @iishkoai](https://img.shields.io/badge/All_Models_Free-@iishkoai-2563EB?style=for-the-badge&logo=telegram&logoColor=white)](https://t.me/iishkoai)
-[![Live Web Explorer](https://img.shields.io/badge/Live_Website-4_491_APIs-FFFFFF?style=for-the-badge&logo=vercel&logoColor=09090B)](https://7shdcd77cb-ship-it.github.io/awesome-free-ai-apis/)
+[![Live Web Explorer](https://img.shields.io/badge/Live_Website-{n_total:,}_APIs-FFFFFF?style=for-the-badge&logo=vercel&logoColor=09090B)](https://7shdcd77cb-ship-it.github.io/awesome-free-ai-apis/)
 [![Telegram Bot @Iishkorouterbot](https://img.shields.io/badge/Helper_Bot-@Iishkorouterbot-09090B?style=for-the-badge&logo=telegram&logoColor=white)](https://t.me/Iishkorouterbot)
 [![Telegram @AlStack](https://img.shields.io/badge/Channel-@AlStack_(иишко)-18181B?style=for-the-badge&logo=telegram&logoColor=white)](https://t.me/AlStack)
 [![Русская версия](https://img.shields.io/badge/Русская_версия-README.ru.md-27272A?style=for-the-badge)](README.ru.md)
@@ -494,7 +500,7 @@ def build_readme_en(providers: list[dict[str, Any]], graveyard: list[dict[str, s
 **[🔓 Uncensored Hub](guides/uncensored-free-models.md)** &nbsp;·&nbsp;
 **[🔌 MCP Server](mcp_server/README.md)** &nbsp;·&nbsp;
 **[🧠 Live Website](https://7shdcd77cb-ship-it.github.io/awesome-free-ai-apis/)** &nbsp;·&nbsp;
-**[✅ Honest Audit v2](VERIFICATION.md)**
+**[✅ Honest Audit](VERIFICATION.md)**
 
 <sub>⭐ Star this repo if it cuts your API &amp; cloud bills to $0 · Curated &amp; truth-audited daily by <a href="https://t.me/AlStack"><b>иишко (@AlStack)</b></a></sub>
 
@@ -502,14 +508,17 @@ def build_readme_en(providers: list[dict[str, Any]], graveyard: list[dict[str, s
 
 ---
 
-## ⚡ `iishkoRouter v4.1` — Hardened Self-Hosted `$0` AI Gateway (5 Streaming Protocols · 16 1-Click IDE Configs · 7-Layer Forensic Probe)
+## ⚡ Connect Claude Code / Cursor / Codex in 1 Minute — Automatic Free-Tier Failover (`iishkoRouter v4.1`)
 
-Open-source, truth-audited catalog of **`{n_total:,}` free AI, Photo/Video Gen, Parsing/SERP, AI Coworker, Uncensored, Sandbox, Dev & Grant APIs** (`{n_nocard:,}` no-card · `{n_keyless:,}` keyless `$0` · `{n_anth}` native Claude Code) paired with **`iishkoRouter v4.1`** (local Python/FastAPI + Docker/systemd gateway with **6 live-verified zero-key `auto/keyless` chat gateways** + **280+ BYOK API-compatible presets**) OR ready with zero setup inside **`@iishkoai`**.
+When a free tier hits its rate limit, **`iishkoRouter v4.1`** automatically rotates to the next healthy key or provider on `http://127.0.0.1:20128`.
+
+- **Honest live numbers (same snapshot, see [`VERIFICATION.md`](VERIFICATION.md)):** **`6` live-verified zero-key LLM chat gateways** ready immediately in `auto/keyless` + **`280+` BYOK API-compatible presets** (bring your own free keys for Groq, OpenRouter, NVIDIA NIM, Google AI Studio, Cerebras, Mistral) + **`{n_total:,}` catalog entries** across 9 departments (**`{n_keyless_direct}` direct `200 OK` keyless HTTP APIs**, plus `{n_keyless - n_keyless_direct:,}` zero-signup web tools, REST prefixes, and self-hosted OSS repos).
+- **Zero setup option:** use **`@iishkoai`** directly in Telegram.
 
 | How you want to use it | Instant command / link |
 |---|---|
 | **✨ Zero Setup: Free Bot [`@iishkoai`](https://t.me/iishkoai)** | **[t.me/iishkoai](https://t.me/iishkoai)** — aggregates free API pools automatically inside Telegram: **Claude Opus 5.6, GPT-6.3 Astra, Gemini 4 Carbon, DeepSeek V4.1 Pro, Grok 4.7**, image generation & live web search for **$0** (no keys, no server) |
-| **⚡ Self-Hosted Gateway (`iishkoRouter` v4.1)** | `docker compose -f iishkorouter/docker-compose.yml up -d` (or `iishkorouter start --open && iishkorouter setup --all`) — **5 streaming protocols** (`OpenAI`, `Anthropic` with prompt caching & vision, `Codex /v1/responses`, `Gemini`, `MCP`), **16-IDE/CLI 1-Click Auto-Config with `.iishko.bak` backups & rollback**, **7-Layer Forensic Probe**, **6 live `200 OK` keyless gateways + BYOK multi-key rotation**, localhost-locked CORS/anti-CSRF/SSRF guards & **30 offline CI tests** ([docs](iishkorouter/README.md)) |
+| **⚡ Self-Hosted Gateway (`iishkoRouter` v4.1)** | `docker compose -f iishkorouter/docker-compose.yml up -d` (or `iishkorouter start --open && iishkorouter setup --all`) — **5 streaming protocols** (`OpenAI`, `Anthropic` with prompt caching & vision, `Codex /v1/responses`, `Gemini`, `MCP`), **16-IDE/CLI 1-Click Auto-Config with `.iishko.bak` backups & rollback**, **3-step Quickstart + collapsed `Advanced` drawer**, **6 live `200 OK` keyless gateways + BYOK multi-key rotation**, localhost-locked CORS/anti-CSRF/SSRF guards & **32 offline CI tests** ([docs](iishkorouter/README.md)) |
 | **🏆 Top for Abuz 2.0 (S/A-Tier, Zero 403)** | **[`TOP-FOR-ABUZ.md`](TOP-FOR-ABUZ.md)** — ranked leaderboard across all categories using live `Abuz Score (0–100)` with 403/WAF/401 sites strictly excluded |
 | **🔓 Uncensored & Abliterated Models (`$0`)** | **[`guides/uncensored-free-models.md`](guides/uncensored-free-models.md)** + dedicated **Uncensored tab** (`auto/uncensored`: Venice 1.2, DeepSeek V4.1 Raw, GLM-5.4 Heretic, Dolphin Venice, Hermes 4 405B + Ollama) |
 | **🔌 Connect Any AI Agent via MCP** | `claude mcp add iishko-abuz -- python3 mcp_server/iishko_mcp.py` — stdio + HTTP MCP exposing `recommend_stack`, `build_starter_pack`, `find_abuz`, `live_validate_api`, & `list_hf_spaces` ([docs](mcp_server/README.md)) |
@@ -653,6 +662,12 @@ def build_readme_ru(providers: list[dict[str, Any]], graveyard: list[dict[str, s
     n_total = len(providers)
     n_nocard = sum(not p.get("card_required", False) for p in providers)
     n_keyless = sum(p.get("signup") == "no_account" for p in providers)
+    n_keyless_direct = sum(
+        p.get("signup") == "no_account"
+        and p.get("department") != "09-local-and-selfhosted-oss"
+        and p.get("api_probe_status") in ("api_200_json", "api_200")
+        for p in providers
+    )
     n_anth = sum(bool(p.get("anthropic_compatible")) for p in providers)
     n_parsing = len(by_dept.get("02-parsing-scraping-search", []))
     n_media = len(by_dept.get("04-multimodal-media", []))
@@ -709,27 +724,27 @@ def build_readme_ru(providers: list[dict[str, Any]], graveyard: list[dict[str, s
     return f"""<div align="center">
 
 <a href="https://7shdcd77cb-ship-it.github.io/awesome-free-ai-apis/">
-  <img alt="iishkoRouter v3.0 и Awesome Free AI APIs от иишко (@AlStack): {n_total:,} проверенных бесплатных AI API под флагманы 2027" src="assets/iishkorouter-preview.gif" width="100%">
+  <img alt="iishkoRouter v4.1 и Awesome Free AI APIs от иишко (@AlStack): авто-фоллбек бесплатных AI API для Claude Code, Cursor и Codex" src="assets/iishkorouter-preview.gif" width="100%">
 </a>
 
-<sub>▶ <a href="https://7shdcd77cb-ship-it.github.io/awesome-free-ai-apis/"><b>Открыть сайт и HD-демо</b></a> &nbsp;·&nbsp; <a href="https://t.me/iishkoai"><b>✨ @iishkoai (всё бесплатно в TG)</b></a> &nbsp;·&nbsp; <a href="iishkorouter/README.md"><b>⚡ iishkoRouter v3.0</b></a> &nbsp;·&nbsp; <a href="TOP-FOR-ABUZ.md"><b>🏆 Топ для абуза 2.0</b></a> &nbsp;·&nbsp; <a href="https://t.me/Iishkorouterbot"><b>🤖 @Iishkorouterbot</b></a></sub>
+<sub>▶ <a href="https://7shdcd77cb-ship-it.github.io/awesome-free-ai-apis/"><b>Открыть сайт и HD-демо</b></a> &nbsp;·&nbsp; <a href="https://t.me/iishkoai"><b>✨ @iishkoai (всё бесплатно в TG)</b></a> &nbsp;·&nbsp; <a href="iishkorouter/README.md"><b>⚡ iishkoRouter v4.1</b></a> &nbsp;·&nbsp; <a href="TOP-FOR-ABUZ.md"><b>🏆 Топ для абуза 2.0</b></a> &nbsp;·&nbsp; <a href="https://t.me/Iishkorouterbot"><b>🤖 @Iishkorouterbot</b></a></sub>
 
 <br/><br/>
 
 [![Stars](https://img.shields.io/github/stars/{REPO_SLUG}?style=flat-square&logo=github&labelColor=09090B&color=27272A)]({REPO_URL}/stargazers)
-[![Verified Free](https://img.shields.io/badge/живых_API-{n_total:,}-09090B?style=flat-square&labelColor=18181B)](#-9-отделов--полный-каталог)
+[![Catalog](https://img.shields.io/badge/в_каталоге-{n_total:,}-09090B?style=flat-square&labelColor=18181B)](#-9-отделов--полный-каталог)
 [![No Card](https://img.shields.io/badge/без_карты-{n_nocard:,}-09090B?style=flat-square&labelColor=18181B)](providers/no-card.md)
-[![Keyless](https://img.shields.io/badge/без_ключа_$0-{n_keyless:,}-09090B?style=flat-square&labelColor=18181B)](providers/keyless.md)
-[![iishkoRouter v4.1](https://img.shields.io/badge/iishkoRouter-v4.1_Hardened_Studio_(16_IDE_·_7L)-2563EB?style=flat-square&labelColor=09090B)](iishkorouter/README.md)
+[![Direct 200-OK Keyless](https://img.shields.io/badge/прямых_200_keyless_API-{n_keyless_direct:,}-09090B?style=flat-square&labelColor=18181B)](VERIFICATION.md#brutally-honest-keyless-breakdown-no-hype-real-probes)
+[![iishkoRouter v4.1](https://img.shields.io/badge/iishkoRouter-v4.1_(6_live_keyless_·_16_IDE)-2563EB?style=flat-square&labelColor=09090B)](iishkorouter/README.md)
 [![Photo & Media](https://img.shields.io/badge/фото_и_медиа-{n_media:,}-09090B?style=flat-square&labelColor=18181B)](departments/04-multimodal-media/README.md)
 [![Parsing](https://img.shields.io/badge/парсинг_и_SERP-{n_parsing:,}-09090B?style=flat-square&labelColor=18181B)](departments/02-parsing-scraping-search/README.md)
 [![Claude Code](https://img.shields.io/badge/Claude_Code-{n_anth}-09090B?style=flat-square&labelColor=18181B)](providers/anthropic-compatible.md)
-[![Auto-Audit](https://img.shields.io/github/actions/workflow/status/{REPO_SLUG}/checks.yml?branch=main&style=flat-square&label=авто--валидатор&labelColor=09090B&color=27272A&logo=github)]({REPO_URL}/actions/workflows/checks.yml)
+[![Auto-Audit](https://img.shields.io/github/actions/workflow/status/{REPO_SLUG}/checks.yml?branch=main&style=flat-square&label=CI_и_аудит&labelColor=09090B&color=27272A&logo=github)]({REPO_URL}/actions/workflows/checks.yml)
 
 <br/>
 
 [![Бесплатный бот @iishkoai](https://img.shields.io/badge/Все_модели_бесплатно-@iishkoai-2563EB?style=for-the-badge&logo=telegram&logoColor=white)](https://t.me/iishkoai)
-[![Живой сайт и поиск](https://img.shields.io/badge/Сайт_и_поиск-4_491_API-FFFFFF?style=for-the-badge&logo=vercel&logoColor=09090B)](https://7shdcd77cb-ship-it.github.io/awesome-free-ai-apis/)
+[![Живой сайт и поиск](https://img.shields.io/badge/Сайт_и_поиск-{n_total:,}_API-FFFFFF?style=for-the-badge&logo=vercel&logoColor=09090B)](https://7shdcd77cb-ship-it.github.io/awesome-free-ai-apis/)
 [![Бот @Iishkorouterbot](https://img.shields.io/badge/Бот_помощник-@Iishkorouterbot-09090B?style=for-the-badge&logo=telegram&logoColor=white)](https://t.me/Iishkorouterbot)
 [![Канал @AlStack](https://img.shields.io/badge/Канал-@AlStack_(иишко)-18181B?style=for-the-badge&logo=telegram&logoColor=white)](https://t.me/AlStack)
 [![English Version](https://img.shields.io/badge/English_Version-README.md-27272A?style=for-the-badge)](README.md)
@@ -742,7 +757,7 @@ def build_readme_ru(providers: list[dict[str, Any]], graveyard: list[dict[str, s
 **[🔓 Модели без цензуры](guides/uncensored-free-models.md)** &nbsp;·&nbsp;
 **[🔌 MCP-сервер](mcp_server/README.md)** &nbsp;·&nbsp;
 **[🧠 Сайт и поиск](https://7shdcd77cb-ship-it.github.io/awesome-free-ai-apis/)** &nbsp;·&nbsp;
-**[✅ Честный аудит v2](VERIFICATION.md)**
+**[✅ Честный аудит](VERIFICATION.md)**
 
 <sub>⭐ Поставь звезду репозиторию, если база экономит тебе деньги на API и серверах · Собрано и проверяется каждый день командой <a href="https://t.me/AlStack"><b>иишко (@AlStack)</b></a></sub>
 
@@ -750,14 +765,17 @@ def build_readme_ru(providers: list[dict[str, Any]], graveyard: list[dict[str, s
 
 ---
 
-## ⚡ Версия 4.1 Hardened Studio: `iishkoRouter v4.1` (Zero-Leak SQLite · Anti-CSRF/SSRF · Prompt Caching & Vision · 16 IDE · 7L Forensic)
+## ⚡ Подключи Claude Code / Cursor / Codex за 1 минуту — авто-фоллбек по бесплатным API (`iishkoRouter v4.1`)
 
-Большая **проверяемая вживую база бесплатных AI, фото/видео-генераторов, парсинга, AI-сотрудников, моделей без цензуры, песочниц, VPS/GPU и грантов** — **`{n_total:,}` сервисов** (`{n_nocard:,}` без карты · `{n_keyless:,}` keyless `$0` · `{n_anth}` под Claude Code). В комплекте локальный шлюз **`iishkoRouter v4.1`** (Python/FastAPI + Docker/systemd: **6 живых keyless-шлюзов `200 OK` без регистрации** + **280+ BYOK-пресетов под ваши бесплатные ключи**) — либо **бесплатно и без настройки в боте `@iishkoai`**.
+Когда бесплатный лимит у одного провайдера заканчивается, **`iishkoRouter v4.1`** автоматически переключает запрос на следующего живого провайдера или ключ на `http://127.0.0.1:20128`.
+
+- **Честные цифры с одного снимка (подробно в [`VERIFICATION.md`](VERIFICATION.md)):** **`6` живых проверенных keyless LLM-шлюзов** работают сразу в `auto/keyless` + **`280+` BYOK-пресетов** под ваши бесплатные ключи (Groq, OpenRouter, NVIDIA NIM, Google AI Studio, Cerebras, Mistral) + **`{n_total:,}` записей в каталоге** по 9 отделам (из них **`{n_keyless_direct}` прямых `200 OK` keyless HTTP API**, а остальные `{n_keyless - n_keyless_direct:,}` записей без регистрации — это веб-инструменты, REST-префиксы и self-hosted OSS-репозитории).
+- **Вариант вообще без настройки:** всё собрано в Telegram-боте **`@iishkoai`**.
 
 | Как пользоваться | Команда / ссылка |
 |---|---|
 | **✨ Без ключей и настройки: бот [`@iishkoai`](https://t.me/iishkoai)** | **[t.me/iishkoai](https://t.me/iishkoai)** — уже собрал бесплатные пулы в одном месте и раздаёт **Claude Opus 5.6, GPT-6.3 Astra, Gemini 4 Carbon, DeepSeek V4.1 Pro, Grok 4.7**, фото и веб-поиск **бесплатно в Telegram** |
-| **⚡ Локальный шлюз (`iishkoRouter` v4.1)** | `docker compose -f iishkorouter/docker-compose.yml up -d` (или `iishkorouter start --open && iishkorouter setup --all`) — **5 стриминг-протоколов** (`OpenAI`, `Anthropic` с `cache_control` и Vision, `Codex /v1/responses`, `Gemini`, `MCP`), **автоконфиг 16 IDE/CLI в 1 клик с бэкапом `.iishko.bak`**, **7-слойный Forensic Чекер оригинала**, **6 живых `200 OK` keyless-шлюзов + ротация ваших BYOK-ключей**, CORS/anti-CSRF/SSRF защита и **30 офлайн CI-тестов** ([гайд](iishkorouter/README.md)) |
+| **⚡ Локальный шлюз (`iishkoRouter` v4.1)** | `docker compose -f iishkorouter/docker-compose.yml up -d` (или `iishkorouter start --open && iishkorouter setup --all`) — **5 стриминг-протоколов** (`OpenAI`, `Anthropic` с `cache_control` и Vision, `Codex /v1/responses`, `Gemini`, `MCP`), **автоконфиг 16 IDE/CLI в 1 клик с бэкапом `.iishko.bak`**, **3-шаговый старт + скрытое меню `Advanced`**, **6 живых `200 OK` keyless-шлюзов + ротация ваших BYOK-ключей**, CORS/anti-CSRF/SSRF защита и **32 офлайн CI-теста** ([гайд](iishkorouter/README.md)) |
 | **🏆 Топ для абуза 2.0 (S/A-тир без 403)** | **[`TOP-FOR-ABUZ.md`](TOP-FOR-ABUZ.md)** — плотный рейтинг лучших живых сервисов по оценке `Abuz Score (0–100)`, все `403`/WAF и `401` выкинуты из топа |
 | **🔓 Модели без цензуры (`$0` + локально)** | **[`guides/uncensored-free-models.md`](guides/uncensored-free-models.md)** + отдельная вкладка **Без цензуры** (`auto/uncensored`: Venice 1.2, DeepSeek V4.1 Raw, GLM-5.4 Heretic, Dolphin Venice, Hermes 4 405B + Ollama) |
 | **🔌 MCP-сервер для агентов (Claude Code / Cursor)** | `claude mcp add iishko-abuz -- python3 mcp_server/iishko_mcp.py` — агент сам подберёт `$0` стек (`recommend_stack`, `build_starter_pack`, `find_abuz`, `live_validate_api`, `list_hf_spaces`) ([гайд](mcp_server/README.md)) |
@@ -823,7 +841,7 @@ def build_readme_ru(providers: list[dict[str, Any]], graveyard: list[dict[str, s
 ## 🤖 Бесплатные флагманы 2027 в Claude Code
 
 ```bash
-# Вариант 1: Автонастройка за 1 клик через iishkoRouter v3.0 (Opus 5.6 / Sonnet 5.6 / GPT-6.3 Astra + RTK)
+# Вариант 1: Автонастройка за 1 клик через iishkoRouter v4.1 (авто-фоллбек по бесплатным API)
 python3 iishkorouter/cli.py setup claude
 
 # Вариант 2: Напрямую через локальный шлюз
@@ -996,7 +1014,8 @@ def main() -> None:
         f"- **Fixed Guardrails PII False Positives & Multimodal List Bypass (`iishkorouter/v34_tools.py`):** Changed `redact_pii` default to `False` (keeping `redact_secrets=True`), added Luhn checksum verification + timestamp exclusion for card redaction, tightened phone regex so IPv4/versions are untouched, and added full scrubbing for `list`-format content blocks (`text` + `tool_result`) used by Claude Code & Cursor.\n"
         f"- **Fixed 7-Layer Forensic Canary Bypass & Dynamic Trace (`iishkorouter/v34_tools.py`):** Removed the `or bool(p_sys_txt)` bypass so Layer 6 strictly requires `CANARY_7749` without `OVERRIDDEN`, randomized the Layer 5 Python closure seed per run, and handled `429` cleanly.\n"
         f"- **Recursive JSON Schema Validator & Honest Metrics (`iishkorouter/v36_tools.py`):** Upgraded JSON Schema checking to recursively validate nested `object`, `array`/`items`, `enum`, `const`, `anyOf`/`oneOf`, `minLength`/`maxLength`, `minimum`/`maximum`; removed the cosmetic `* 1.45` boost from `compute_cosine_ranking` and labeled both TF-IDF debugger (non-neural) and token estimator (char/script heuristic) honestly.\n"
-        f"- **Removed Potemkin Stubs & Unified `VERSION = \"4.1.0\"` (`version.py`, `features.py`, `dashboard.html`):** Removed the 24 non-OpenAI `WEB_COOKIE_PROVIDERS` entries, deleted the `iishkorouter-blood/` echo stub, removed `engine.py` internals from UI copy, unified all version strings through `iishkorouter/version.py`, and expanded the offline CI suite to **30 tests**.\n\n"
+        f"- **Removed Potemkin Stubs & Unified `VERSION = \"4.1.0\"` (`version.py`, `features.py`, `dashboard.html`):** Removed the 24 non-OpenAI `WEB_COOKIE_PROVIDERS` entries, deleted the `iishkorouter-blood/` echo stub, removed `engine.py` internals from UI copy, unified all version strings through `iishkorouter/version.py`, and slimmed `.git` history from 187 MB down to ~8 MB.\n"
+        f"- **Honest Audit, Aligned Metrics & 3-Step Dashboard UX (`scripts/truth_audit.py`, `scripts/build.py`, `dashboard.html`, `docs/index.html`):** Reclassified HTTP `401`/`405`/`406` from `verified` to `api_gated` (never counted as Clean HTTP 2xx), added negation-aware `_has_positive_unlimited` (`\"безлимита нет\"` / `\"no unlimited\"` get `+0`), synced README/site/audit counts (`6` live keyless LLM chat gateways, `281` direct 200-OK keyless APIs, `4,491` catalog entries), simplified the landing screen to a 3-step Quickstart (`Connect IDE` → `Pick Model` → `Test Connection`) with all 25 power tools tucked inside a collapsed `Advanced` drawer, and expanded the offline CI suite to **32 tests**.\n\n"
         f"## v4.0.0 — Production Security Hardening, Zero-Leak SQLite, Encrypted Key Store, Vision & Prompt Caching — {verified_at}\n\n"
         f"- **Zero-Leak SQLite & Pre-emptive Rate-Limit Cooldown (`iishkorouter/security.py`, `engine.py`, `features.py`, `token_compactor.py`):** Replaced all 32 raw `with sqlite3.connect()` contexts with guaranteed-closing `db_conn()` (`busy_timeout=15s`, WAL, `chmod 0600`) eliminating `[Errno 24] Too many open files` leaks under load; added `x-ratelimit-remaining-*` / `retry-after` header tracking to cool down keys before hitting `429`.\n"
         f"- **Control-Plane Security Hardening (`iishkorouter/server.py`, `security.py`):** Locked CORS to explicit `localhost`/`127.0.0.1` origins, added AdminAuth + anti-CSRF middleware across all `/api/*` and `/mcp` routes (auto HttpOnly SameSite=Strict cookie on localhost Dashboard, mandatory `X-Iishko-Admin-Token` over Cloudflare Tunnel / Docker / secret exports), encrypted stored API keys at rest via stdlib HMAC-SHA256 `KeyVault`, and enforced strict SSRF blocking (`169.254.169.254`, RFC1918, loopback) across webhooks, probes, and `/v1/web/fetch`.\n"

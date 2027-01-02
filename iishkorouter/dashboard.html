@@ -529,21 +529,16 @@ table.tbl td.mono{font-family:var(--font);font-size:12.5px;font-weight:500;font-
       <button class="nav-item active" data-view="providers" onclick="switchView('providers')">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="6" rx="2"/><rect x="3" y="14" width="18" height="6" rx="2"/><circle cx="7" cy="7" r="1" fill="currentColor"/><circle cx="7" cy="17" r="1" fill="currentColor"/></svg>
         <span data-i18n="nav_providers">Провайдеры</span>
-        <span class="nav-badge" id="navProvCount">312</span>
+        <span class="nav-badge" id="navProvCount">288</span>
       </button>
       <button class="nav-item" data-view="lab" data-tool="configs" onclick="openTool('configs')">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 17l6-6-6-6M12 19h8"/></svg>
-        <span>Автоконфиг 1-клик</span>
+        <span>Подключить IDE</span>
         <span class="nav-badge">16</span>
-      </button>
-      <button class="nav-item" data-view="lab" data-tool="hub" onclick="openTool('hub')">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
-        <span>Инструменты</span>
-        <span class="nav-badge">25</span>
       </button>
       <button class="nav-item" data-view="routing" onclick="switchView('routing')">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M8 7.5 11 16M16 7.5 13 16"/></svg>
-        <span data-i18n="nav_routing">Комбо и Роутинг</span>
+        <span data-i18n="nav_routing">Комбо и Модели</span>
         <span class="nav-badge" id="navComboCount">9</span>
       </button>
       <button class="nav-item" data-view="catalog" onclick="switchView('catalog')">
@@ -551,50 +546,61 @@ table.tbl td.mono{font-family:var(--font);font-size:12.5px;font-weight:500;font-
         <span data-i18n="nav_catalog">Каталог API</span>
         <span class="nav-badge" id="navCatCount">4 491</span>
       </button>
-      <button class="nav-item" data-view="pack" onclick="switchView('pack')">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
-        <span data-i18n="nav_pack">Пак 2027</span>
-        <span class="nav-badge" id="navPackProg">0/7</span>
-      </button>
       <button class="nav-item" data-view="uncensored" onclick="switchView('uncensored')">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 9.5-2"/></svg>
         <span data-i18n="nav_uncensored">Без цензуры</span>
-      </button>
-      <button class="nav-item" data-view="overview" onclick="switchView('overview')">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
-        <span data-i18n="nav_overview">Обзор и Ключи</span>
-        <span class="nav-badge" id="navKeyBadge">3</span>
-      </button>
-
-      <div class="rail-sec"><span>ИНСТРУМЕНТЫ</span><span>25</span></div>
-      <button class="nav-item" data-view="lab" data-tool="authprobe" onclick="openTool('authprobe')">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l7 4v5c0 5-3.5 8.5-7 9.5-3.5-1-7-4.5-7-9.5V7l7-4z"/><path d="m9 12 2 2 4-4"/></svg>
-        <span>Forensic Чекер 7L</span>
-      </button>
-      <button class="nav-item" data-view="lab" data-tool="bulkkeys" onclick="openTool('bulkkeys')">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="7.5" cy="15.5" r="4.5"/><path d="m11 12 9-9M17 6l3 3M14 9l3 3"/></svg>
-        <span>Чекер 30 ключей</span>
-      </button>
-      <button class="nav-item" data-view="lab" data-tool="tokencalc" onclick="openTool('tokencalc')">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
-        <span>Токены и Цены $0</span>
-      </button>
-      <button class="nav-item" data-view="lab" data-tool="translator" onclick="openTool('translator')">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 7h10l-3-3M17 17H7l3 3"/></svg>
-        <span>Транслятор 4x</span>
-      </button>
-      <button class="nav-item" data-view="lab" data-tool="guardrails" onclick="openTool('guardrails')">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="11" width="16" height="9" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
-        <span>Guardrails PII</span>
-      </button>
-      <button class="nav-item" data-view="lab" data-tool="loadtest" onclick="openTool('loadtest')">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
-        <span>Стресс RPM / 429</span>
       </button>
       <button class="nav-item" data-view="settings" onclick="switchView('settings')">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
         <span>Настройки и ACL</span>
       </button>
+
+      <details id="advDrawer" style="margin-top:10px;border-top:1px solid var(--border);padding-top:8px">
+        <summary class="rail-sec" style="cursor:pointer;list-style:none;user-select:none;padding:6px 8px;border-radius:8px">
+          <span>ADVANCED ▾</span><span>25</span>
+        </summary>
+        <div style="display:flex;flex-direction:column;gap:2px;margin-top:4px">
+          <button class="nav-item" data-view="lab" data-tool="hub" onclick="openTool('hub')">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+            <span>Все инструменты</span>
+            <span class="nav-badge">25</span>
+          </button>
+          <button class="nav-item" data-view="overview" onclick="switchView('overview')">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+            <span data-i18n="nav_overview">Обзор и Ключи</span>
+            <span class="nav-badge" id="navKeyBadge">3</span>
+          </button>
+          <button class="nav-item" data-view="pack" onclick="switchView('pack')">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+            <span data-i18n="nav_pack">Пак 2027</span>
+            <span class="nav-badge" id="navPackProg">0/7</span>
+          </button>
+          <button class="nav-item" data-view="lab" data-tool="authprobe" onclick="openTool('authprobe')">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l7 4v5c0 5-3.5 8.5-7 9.5-3.5-1-7-4.5-7-9.5V7l7-4z"/><path d="m9 12 2 2 4-4"/></svg>
+            <span>Forensic Чекер 7L</span>
+          </button>
+          <button class="nav-item" data-view="lab" data-tool="bulkkeys" onclick="openTool('bulkkeys')">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="7.5" cy="15.5" r="4.5"/><path d="m11 12 9-9M17 6l3 3M14 9l3 3"/></svg>
+            <span>Чекер 30 ключей</span>
+          </button>
+          <button class="nav-item" data-view="lab" data-tool="tokencalc" onclick="openTool('tokencalc')">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+            <span>Калькулятор токенов</span>
+          </button>
+          <button class="nav-item" data-view="lab" data-tool="translator" onclick="openTool('translator')">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 7h10l-3-3M17 17H7l3 3"/></svg>
+            <span>Транслятор 4x</span>
+          </button>
+          <button class="nav-item" data-view="lab" data-tool="guardrails" onclick="openTool('guardrails')">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="11" width="16" height="9" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+            <span>Guardrails Firewall</span>
+          </button>
+          <button class="nav-item" data-view="lab" data-tool="loadtest" onclick="openTool('loadtest')">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+            <span>Стресс RPM / 429</span>
+          </button>
+        </div>
+      </details>
     </div>
 
     <div class="rail-foot">
@@ -657,8 +663,34 @@ table.tbl td.mono{font-family:var(--font);font-size:12.5px;font-weight:500;font-
 
     <main class="content">
       <div id="bannerQuickTools" style="display:none"></div>
-      <!-- VIEW 1: PROVIDERS (DEFAULT — iconic 4-column real-logo tile grid) -->
+      <!-- VIEW 1: PROVIDERS (DEFAULT — 3-step quickstart + real-logo tile grid) -->
       <section class="view active" id="view-providers">
+        <div class="panel" style="margin:0 0 14px;padding:14px 16px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--surface-2)">
+            <div style="min-width:0">
+              <div style="font-size:11px;font-weight:700;color:var(--accent);letter-spacing:.04em">ШАГ 1</div>
+              <div style="font-size:13px;font-weight:700;margin-top:2px">Подключить IDE / CLI</div>
+              <div style="font-size:11.5px;color:var(--text-3);margin-top:2px">Claude Code, Cursor, Codex в 1 клик</div>
+            </div>
+            <button class="btn btn-primary btn-sm" onclick="openTool('configs')">Настроить</button>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--surface-2)">
+            <div style="min-width:0">
+              <div style="font-size:11px;font-weight:700;color:var(--accent);letter-spacing:.04em">ШАГ 2</div>
+              <div style="font-size:13px;font-weight:700;margin-top:2px">Выбрать модель / комбо</div>
+              <div style="font-size:11.5px;color:var(--text-3);margin-top:2px"><code>auto/fastest</code> · <code>auto/coding</code> · <code>auto/keyless</code></div>
+            </div>
+            <button class="btn btn-sm" onclick="switchView('routing')">Комбо</button>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--surface-2)">
+            <div style="min-width:0">
+              <div style="font-size:11px;font-weight:700;color:var(--ok);letter-spacing:.04em">ШАГ 3</div>
+              <div style="font-size:13px;font-weight:700;margin-top:2px">Проверить соединение</div>
+              <div id="qsPingStatus" style="font-size:11.5px;color:var(--text-3);margin-top:2px"><code>http://127.0.0.1:20128/v1</code></div>
+            </div>
+            <button class="btn btn-sm" onclick="openTool('playground')">Тест ↗</button>
+          </div>
+        </div>
         <div class="toolbar">
           <div class="search-box">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
@@ -677,7 +709,6 @@ table.tbl td.mono{font-family:var(--font);font-size:12.5px;font-weight:500;font-
               <option value="ready_first" data-i18n="sort_ready">Сначала активные</option>
               <option value="name_asc" data-i18n="sort_az">Имя A → Z</option>
               <option value="name_desc" data-i18n="sort_za">Имя Z → A</option>
-              <option value="cookie_first" data-i18n="sort_cookie">Сначала Web-Cookie</option>
               <option value="keyless_first" data-i18n="sort_keyless">Сначала Keyless $0</option>
             </select>
             <button class="btn" onclick="autoImportPC()" data-i18n="btn_import_pc">Импорт с ПК</button>
@@ -2674,7 +2705,6 @@ function renderProviders(){
     if(sortMode==='name_asc')return (a.name||'').localeCompare(b.name||'');
     if(sortMode==='name_desc')return (b.name||'').localeCompare(a.name||'');
     if(sortMode==='ready_first')return (b.ready?1:0)-(a.ready?1:0)||(vRank(a.id)-vRank(b.id))||((b.abuz_score||0)-(a.abuz_score||0));
-    if(sortMode==='cookie_first')return ((b.auth_mode==='cookie')?1:0)-((a.auth_mode==='cookie')?1:0)||((b.abuz_score||0)-(a.abuz_score||0));
     if(sortMode==='keyless_first')return (b.keyless?1:0)-(a.keyless?1:0)||(vRank(a.id)-vRank(b.id))||((b.abuz_score||0)-(a.abuz_score||0));
     return ((b.abuz_score||0)-(a.abuz_score||0))||(a.name||'').localeCompare(b.name||'');
   };
@@ -2688,8 +2718,8 @@ function renderProviders(){
     if(ak===1)return vRank(a.id)-vRank(b.id);
     return ((b.abuz_score||0)-(a.abuz_score||0))||(a.name||'').localeCompare(b.name||'');
   });
-  const cookies=list.filter(p=>!hasKey(p)&&p.auth_mode==='cookie');
-  const apiList=list.filter(p=>!hasKey(p)&&!p.keyless&&p.auth_mode!=='cookie');
+  const cookies=[];
+  const apiList=list.filter(p=>!hasKey(p)&&!p.keyless);
 
   const lblFree = S.lang==='ru'?'Готов · $0':S.lang==='zh'?'就绪 · $0':'Ready · $0';
   const lblNone = S.lang==='ru'?'Нет подключений':S.lang==='zh'?'未配置':'Not connected';
@@ -2714,15 +2744,15 @@ function renderProviders(){
       ${providerLogoHtml(p)}
       <div class="ptile-body">
         <div class="ptile-name">${esc(p.name)}</div>
-        <div class="ptile-sub">${esc(p.auth_mode==='cookie'?(p.default_model||'Web-Cookie'):(p.default_model&&p.default_model!=='auto'?p.default_model:lblNone))}</div>
+        <div class="ptile-sub">${esc(p.default_model&&p.default_model!=='auto'?p.default_model:lblNone)}</div>
       </div>
     </div>`;
 
   let out='';
-  if(sortMode==='name_asc'||sortMode==='name_desc'||sortMode==='ready_first'||sortMode==='cookie_first'||sortMode==='keyless_first'){
+  if(sortMode==='name_asc'||sortMode==='name_desc'||sortMode==='ready_first'||sortMode==='keyless_first'){
     out+=`<div class="sec-head">
       <div class="sec-title">${esc(t('nav_providers'))} <span class="sec-meta">${list.length}</span></div>
-      <button class="btn btn-sm" onclick="switchView('catalog')">${esc(t('nav_catalog'))} (${S.catalogTotal||4494}) ↗</button>
+      <button class="btn btn-sm" onclick="switchView('catalog')">${esc(t('nav_catalog'))} (${S.catalogTotal||4491}) ↗</button>
     </div><div class="tile-grid">${list.slice(0,q?120:48).map(p=>(hasKey(p)||p.keyless)?activeTile(p):cleanTile(p)).join('')}</div>`;
   }else{
     if(active.length){

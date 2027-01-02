@@ -268,9 +268,9 @@ footer{border-top:1px solid var(--border);padding:28px 0 42px;color:var(--text-3
   <!-- HERO -->
   <section class="hero">
     <div>
-      <h1>iishkoRouter: бесплатный AI-шлюз под флагманы 2027</h1>
+      <h1>Подключи Claude Code / Cursor за минуту — авто-фоллбек по бесплатным API</h1>
       <p class="hero-sub">
-        Локальный роутер и ежедневно проверяемая база <b>4 491 бесплатного API</b> для Claude Code, Cursor, Codex и OpenCode. Настроен на <b>Claude Opus 5.6, GPT-6.3 Astra, Gemini 4 Carbon, DeepSeek V4.1 Pro и Grok 4.7</b> с авто-фоллбеком и экономией токенов.
+        Когда бесплатный лимит у провайдера заканчивается, локальный <b>iishkoRouter v4.1</b> сам переключает IDE на следующий живой ключ или провайдера (<code>127.0.0.1:20128</code>). Внутри: <b>6 живых keyless LLM-шлюзов</b> сразу из коробки, <b>280 BYOK-пресетов</b> и ежедневно проверяемая база <b>4 491 API</b>.
       </p>
       <div class="hero-ctas">
         <a class="btn btn-primary" href="https://t.me/iishkoai" target="_blank" rel="noopener">Открыть @iishkoai бесплатно ↗</a>
@@ -295,7 +295,7 @@ footer{border-top:1px solid var(--border);padding:28px 0 42px;color:var(--text-3
     <div class="stats-card">
       <div class="stats-grid">
         <div class="st-box">
-          <div class="st-label">живых API-сервисов в каталоге</div>
+          <div class="st-label">записей в базе (9 отделов)</div>
           <div class="st-num" id="statTotal">4 491</div>
         </div>
         <div class="st-box">
@@ -303,16 +303,16 @@ footer{border-top:1px solid var(--border);padding:28px 0 42px;color:var(--text-3
           <div class="st-num" id="statNoCard">4 414</div>
         </div>
         <div class="st-box" style="border-bottom:0">
-          <div class="st-label">keyless-эндпоинтов без регистрации</div>
-          <div class="st-num" id="statKeyless">1 559</div>
+          <div class="st-label">прямых 200-OK keyless HTTP API</div>
+          <div class="st-num" id="statKeyless">281</div>
         </div>
         <div class="st-box" style="border-bottom:0">
-          <div class="st-label">шлюзов + 24 web-сессии в роутере</div>
-          <div class="st-num">312</div>
+          <div class="st-label">live keyless LLM + BYOK пресетов</div>
+          <div class="st-num">6 + 280</div>
         </div>
       </div>
       <div class="stats-foot">
-        Ежедневный live-аудит через <code>scripts/truth_audit.py</code>. Каждая запись проверена на живой ответ, без реф-ссылок и мусора. <a href="#catalog">Перейти к каталогу</a>.
+        Честный live-аудит через <code>scripts/truth_audit.py</code> (2xx отдельно от 401/403/405). <a href="#catalog">Перейти к каталогу</a>.
       </div>
     </div>
   </section>
@@ -355,15 +355,16 @@ footer{border-top:1px solid var(--border);padding:28px 0 42px;color:var(--text-3
   <section class="showcase-sec" id="showcase">
     <div class="showcase-head">
       <div>
-        <div class="sec-h">Встроенный дашборд iishkoRouter v4.1 Hardened Studio</div>
-        <div class="sec-p">25 встроенных инструментов + единый Хаб управления на 127.0.0.1:20128 — шрифт Onest, 10 языков, тёмная/светлая тема и подключение за 10 сек.</div>
+        <div class="sec-h">Дашборд iishkoRouter v4.1 — старт за 3 шага</div>
+        <div class="sec-p">На главном экране только главное: подключить IDE, выбрать модель и проверить соединение. Все 25 продвинутых утилит аккуратно спрятаны в секции <code>Advanced</code>.</div>
       </div>
       <div class="seg" id="shotTabs">
-        <button class="active" onclick="setShot('hub',this)">Все 25 инструментов</button>
-        <button onclick="setShot('providers',this)">Провайдеры (312)</button>
+        <button class="active" onclick="setShot('providers',this)">Старт за 3 шага</button>
+        <button onclick="setShot('configs',this)">16 IDE в 1 клик</button>
+        <button onclick="setShot('hub',this)">Advanced (25)</button>
         <button onclick="setShot('authprobe',this)">Forensic 7L</button>
         <button onclick="setShot('tokencalc',this)">Токены и $</button>
-        <button onclick="setShot('embeddings',this)">RAG Cosine</button>
+        <button onclick="setShot('embeddings',this)">TF-IDF Cosine</button>
         <button onclick="setShot('loadtest',this)">Стресс RPM</button>
         <button onclick="setShot('translator',this)">Транслятор 4x</button>
         <button onclick="setShot('video',this)">Видео HD</button>
@@ -373,11 +374,11 @@ footer{border-top:1px solid var(--border);padding:28px 0 42px;color:var(--text-3
     <div class="mac-frame">
       <div class="mac-bar">
         <div class="mac-dots"><i></i><i></i><i></i></div>
-        <div class="mac-url" id="macUrl">127.0.0.1:20128/lab/hub (25 Tools)</div>
+        <div class="mac-url" id="macUrl">127.0.0.1:20128/providers</div>
         <div style="width:44px"></div>
       </div>
       <div class="mac-stage" id="macStage">
-        <img id="macImg" src="v36_hub.png" alt="iishkoRouter v4.1 Hardened Studio">
+        <img id="macImg" src="v35_providers.png" alt="iishkoRouter v4.1 Hardened Studio">
       </div>
     </div>
   </section>
@@ -386,14 +387,14 @@ footer{border-top:1px solid var(--border);padding:28px 0 42px;color:var(--text-3
   <section class="explorer" id="tools" style="margin-top:46px">
     <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:14px;flex-wrap:wrap">
       <div>
-        <div class="sec-h">Интерактивные инструменты прямо в браузере (25 в роутере)</div>
-        <div class="sec-p">Генератор конфигов 16 IDE, парсер cURL → Роутер, транслятор OpenAI ↔ Anthropic ↔ Gemini, тест PII Firewall и калькулятор экономии $0.</div>
+        <div class="sec-h">Интерактивные инструменты прямо в браузере (Advanced в роутере)</div>
+        <div class="sec-p">Генератор конфигов 16 IDE, парсер cURL → Роутер, транслятор OpenAI ↔ Anthropic ↔ Gemini, тест Guardrails и калькулятор экономии $0.</div>
       </div>
       <a class="btn btn-sm btn-primary" href="https://t.me/Iishkorouterbot" target="_blank" rel="noopener">Живой чекер в @Iishkorouterbot ↗</a>
     </div>
 
     <div class="exp-tabs" id="webToolTabs">
-      <button class="exp-tab active" data-wt="ide" onclick="openWebTool('ide')">12 Конфигов IDE &amp; MCP</button>
+      <button class="exp-tab active" data-wt="ide" onclick="openWebTool('ide')">16 Конфигов IDE &amp; MCP</button>
       <button class="exp-tab" data-wt="curl" onclick="openWebTool('curl')">cURL → iishkoRouter</button>
       <button class="exp-tab" data-wt="trans" onclick="openWebTool('trans')">Транслятор API (4x)</button>
       <button class="exp-tab" data-wt="pii" onclick="openWebTool('pii')">Guardrails &amp; PII Тест</button>
@@ -405,7 +406,7 @@ footer{border-top:1px solid var(--border);padding:28px 0 42px;color:var(--text-3
         <select id="wtModel" class="btn" onchange="renderWebIdeConfigs()" style="height:36px">
           <option value="auto/coding">auto/coding (Claude Code / Cursor)</option>
           <option value="auto/smart">auto/smart (Флагманы 2027)</option>
-          <option value="auto/keyless">auto/keyless (8 живых $0 без ключей)</option>
+          <option value="auto/keyless">auto/keyless (6 живых $0 без ключей)</option>
           <option value="auto/uncensored">auto/uncensored (Без цензуры)</option>
           <option value="claude-opus-5-6">claude-opus-5-6</option>
           <option value="gpt-6.3-astra">gpt-6.3-astra</option>
@@ -953,7 +954,7 @@ async function boot(){
   if(cat&&cat.providers){
     CATALOG=cat.providers;
     const nc=CATALOG.filter(p=>!p.card_required).length;
-    const kl=CATALOG.filter(p=>p.signup==='no_account'||p.tier==='keyless').length;
+    const kl=CATALOG.filter(p=>p.signup==='no_account'&&p.department!=='09-local-and-selfhosted-oss'&&(p.api_probe_status==='api_200_json'||p.api_probe_status==='api_200')).length;
     document.getElementById('statTotal').textContent=CATALOG.length.toLocaleString('ru-RU');
     document.getElementById('statNoCard').textContent=nc.toLocaleString('ru-RU');
     document.getElementById('statKeyless').textContent=kl.toLocaleString('ru-RU');

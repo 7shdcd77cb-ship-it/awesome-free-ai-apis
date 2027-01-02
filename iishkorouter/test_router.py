@@ -858,6 +858,56 @@ class TestV4HardeningAndStability(unittest.TestCase):
         presets = json.loads((Path(__file__).resolve().parent / "presets.json").read_text(encoding="utf-8"))
         self.assertEqual(presets["version"], VERSION)
 
+    def test_v41_truth_audit_honest_2xx_and_negation_aware_unlimited(self) -> None:
+        import importlib.util
+
+        repo_root = Path(__file__).resolve().parent.parent
+        spec = importlib.util.spec_from_file_location("truth_audit", repo_root / "scripts" / "truth_audit.py")
+        assert spec and spec.loader
+        ta = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(ta)
+
+        # 1. Negated unlimited phrases MUST NOT receive the +18 bonus
+        self.assertFalse(ta._has_positive_unlimited("Бесплатно 100 req/day, безлимита нет"))
+        self.assertFalse(ta._has_positive_unlimited("нет безлимита, жесткий лимит"))
+        self.assertFalse(ta._has_positive_unlimited("No unlimited tier on free plan"))
+        self.assertFalse(ta._has_positive_unlimited("Not unlimited — 50 RPM cap"))
+        self.assertTrue(ta._has_positive_unlimited("Unlimited requests on free tier"))
+        self.assertTrue(ta._has_positive_unlimited("Полный безлимит без карты"))
+
+        base_item = {"name": "TestAPI", "signup": "email", "card_required": False, "openai_compatible": True, "limits": "безлимита нет", "free_offer": ""}
+        clean_score, _ = ta.compute_abuz_score(base_item, {"status": "verified", "http_code": 200, "latency_ms": 200})
+        gated_score, _ = ta.compute_abuz_score(base_item, {"status": "api_gated", "http_code": 401, "latency_ms": 200})
+        unlim_item = {**base_item, "limits": "Unlimited requests"}
+        unlim_score, _ = ta.compute_abuz_score(unlim_item, {"status": "verified", "http_code": 200, "latency_ms": 200})
+        self.assertGreater(clean_score, gated_score, "HTTP 401 api_gated must score strictly below clean 200 verified")
+        self.assertGreater(unlim_score, clean_score, "Positive unlimited must outscore negated 'безлимита нет'")
+
+        # 2. write_verification_md separates 2xx from 401/405/406
+        orig_root = ta.ROOT
+        try:
+            with tempfile.TemporaryDirectory() as td:
+                ta.ROOT = Path(td)
+                fake_results = [
+                    {"name": "Clean200", "status": "verified", "http_code": 200, "latency_ms": 120, "abuz_grade": "A", "abuz_score": 82, "signup": "no_account", "department": "01-llm-inference", "api_probe_status": "api_200_json", "url": "https://a.example"},
+                    {"name": "Gated401", "status": "api_gated", "http_code": 401, "latency_ms": 140, "abuz_grade": "B", "abuz_score": 68, "signup": "email", "department": "01-llm-inference", "url": "https://b.example"},
+                    {"name": "Legacy405", "status": "verified", "http_code": 405, "latency_ms": 150, "abuz_grade": "B", "abuz_score": 68, "signup": "email", "department": "01-llm-inference", "url": "https://c.example"},
+                ]
+                ta.write_verification_md(fake_results, [], "2027-01-02 00:00 UTC", 3)
+                md = (Path(td) / "VERIFICATION.md").read_text(encoding="utf-8")
+                self.assertIn("| **Verified Clean HTTP 2xx (`200`/`201`/`202`/`204`)** | **1** |", md)
+                self.assertIn("| **API Endpoint Alive, Auth/Method-Gated (`401`/`405`/`406`)** | **2** |", md)
+        finally:
+            ta.ROOT = orig_root
+
+    def test_v41_dashboard_3step_quickstart_and_collapsed_advanced(self) -> None:
+        html = (Path(__file__).resolve().parent / "dashboard.html").read_text(encoding="utf-8")
+        self.assertTrue('<details id="advDrawer"' in html, "Expected collapsed <details id=\"advDrawer\"> in sidebar")
+        self.assertFalse('<details id="advDrawer" open' in html, "Advanced drawer must be collapsed by default")
+        for step in ("ШАГ 1", "ШАГ 2", "ШАГ 3"):
+            self.assertTrue(step in html, f"Expected 3-step quickstart label {step}")
+        self.assertFalse('value="cookie_first"' in html, "Removed cookie_first option must stay gone")
+
 
 if __name__ == "__main__":
     unittest.main()

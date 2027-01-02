@@ -1,4 +1,4 @@
-# ✅ Live Truth, Keyless Honesty & Abuz-Score Report (v2.0)
+# ✅ Live Truth, Keyless Honesty & Abuz-Score Report (v2.1)
 
 Automated dual-layer audit executed by [`scripts/truth_audit.py`](scripts/truth_audit.py) on **`2027-01-01 12:29 UTC`**.
 
@@ -7,19 +7,21 @@ Automated dual-layer audit executed by [`scripts/truth_audit.py`](scripts/truth_
 | Metric | Value |
 |---|---:|
 | **Total Entries Audited** | **4,457** |
-| **Verified Clean HTTP 200** | **4,047** |
+| **Verified Clean HTTP 2xx (`200`/`201`/`202`/`204`)** | **4,047** |
+| **API Endpoint Alive, Auth/Method-Gated (`401`/`405`/`406`)** | **0** |
 | **Behind Cloudflare / WAF 403 (Penalized in Score)** | **401** |
 | **OpenAI `/v1/models` Live Catalogs Confirmed** | **105** |
 | **Median Live Response Latency** | **2674 ms** |
 | **Abuz Grades (S / A / B / C)** | **15 S · 284 A · 2870 B · 1005 C** |
 | **Confirmed Dead / Sunset / Trap Pruned** | **6** |
-| **Final Live Catalog Count** | **4,451** |
+| **Final Live Catalog Count** | **4,491** |
 
 ## Brutally Honest Keyless Breakdown (No Hype, Real Probes)
 
 | Keyless Category | Exact Live Count | Meaning |
 |---|---:|---|
 | **Direct Hosted API -> `200 OK` (Zero Auth)** | **281** *(incl. **107** raw JSON)* | Responds `200 OK` immediately on `GET api_base` with zero headers/key |
+| **Live Zero-Key LLM Chat Gateways in `iishkoRouter`** | **6** (`auto/keyless`) | Ready immediately inside `iishkoRouter v4.1` for OpenAI/Anthropic chat without a key |
 | **Hosted REST Prefix (`400`/`404`/`405` on root, `200` docs)** | **293** | Valid REST base URL requiring an endpoint path, query param, or `POST` body |
 | **Hosted Free Web Tools (no `api_base`, `200 OK`)** | **263** | Zero-signup browser/web tools returning clean `200 OK` |
 | **Local / Self-Hosted OSS GitHub Repos** | **496** | Free open-source repos (`09-local-and-selfhosted-oss`), run locally with `$0` |

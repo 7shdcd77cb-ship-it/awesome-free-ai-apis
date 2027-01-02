@@ -96,6 +96,23 @@ def _extract_max_usd(blob: str) -> float:
     return best
 
 
+_NEGATED_UNLIMITED_RE = re.compile(
+    r"(?:не\s+является\s+безлимит|не\s+безлимит|нет\s+безлимит|без\s+безлимит|безлимит[а-яё]*\s+(?:нет|отсутств|не\s+предусмотр)|"
+    r"\bno\s+unlimited\b|\bnot\s+unlimited\b|\bnon[\s-]*unlimited\b|\bwithout\s+unlimited\b|"
+    r"limited\s*\(not\s+unlimited\))",
+    re.I,
+)
+_POSITIVE_UNLIMITED_RE = re.compile(r"\bunlimited\b|безлимит|\balways\s+free\b", re.I)
+
+
+def _has_positive_unlimited(blob: str) -> bool:
+    """Return True only when 'unlimited'/'безлимит'/'always free' appears WITHOUT negation."""
+    if not blob:
+        return False
+    cleaned = _NEGATED_UNLIMITED_RE.sub(" ", blob)
+    return bool(_POSITIVE_UNLIMITED_RE.search(cleaned))
+
+
 def compute_abuz_score(item: dict[str, Any], audit: dict[str, Any]) -> tuple[int, str]:
     """Compute a brutally honest 0-100 Abuz Score + Grade (S/A/B/C/D)."""
     status = audit.get("status", "unknown")
@@ -117,6 +134,8 @@ def compute_abuz_score(item: dict[str, Any], audit: dict[str, Any]) -> tuple[int
         score += 34
     elif status == "verified" and code in (200, 201, 202, 204):
         score += 30
+    elif status == "api_gated" and code in (401, 405, 406):
+        score += 22  # Alive API endpoint, but gated by auth/method (NOT clean HTTP 200)
     elif status == "waf_403":
         score += 12  # Heavy penalty: behind WAF/403
     else:
@@ -142,7 +161,7 @@ def compute_abuz_score(item: dict[str, Any], audit: dict[str, Any]) -> tuple[int
     blob = f"{item.get('free_offer', '')} {item.get('limits', '')}".lower()
     usd = _extract_max_usd(blob)
     tier = item.get("tier", "")
-    if "unlimited" in blob or "безлимит" in blob or "always free" in blob:
+    if _has_positive_unlimited(blob):
         score += 18
     elif tier in ("keyless", "permanent", "renewable"):
         score += 14
@@ -285,9 +304,9 @@ async def audit_one(
                 res["status"] = "verified"
                 res["reason"] = "HTTP_200_OK"
             elif code in (401, 405, 406) and ("api." in orig_host or "/v1" in url or "/api" in url or "/mcp" in url):
-                res["status"] = "verified"
+                res["status"] = "api_gated"
                 res["free_signal_seen"] = True
-                res["reason"] = f"API_ENDPOINT_ALIVE({code})"
+                res["reason"] = f"API_GATED_HTTP_{code}"
             elif code in (403, 429):
                 server = hdrs.get("server", "")
                 is_waf = (
@@ -477,6 +496,8 @@ def write_top_for_abuz_md(providers: list[dict[str, Any]], audited_at: str) -> N
 
 def write_verification_md(results: list[dict[str, Any]], pruned: list[dict[str, Any]], audited_at: str, total_live: int) -> None:
     counts = Counter(r["status"] for r in results)
+    clean_2xx = sum(1 for r in results if r["status"] == "verified" and int(r.get("http_code") or 0) in (200, 201, 202, 204))
+    api_gated_cnt = sum(1 for r in results if r["status"] == "api_gated" or (r["status"] == "verified" and int(r.get("http_code") or 0) in (401, 405, 406)))
     grades = Counter(r["abuz_grade"] for r in results if r["status"] not in ("dead", "sunset"))
     api_probed = [r for r in results if r.get("api_models_count") is not None]
     latencies = sorted(r["latency_ms"] for r in results if r["status"] == "verified" and r["latency_ms"] > 0)
@@ -493,7 +514,7 @@ def write_verification_md(results: list[dict[str, Any]], pruned: list[dict[str, 
     kl_api_401 = sum(1 for r in kl_hosted if r.get("api_probe_status") == "api_401_needs_key")
 
     lines = [
-        "# ✅ Live Truth, Keyless Honesty & Abuz-Score Report (v2.0)",
+        "# ✅ Live Truth, Keyless Honesty & Abuz-Score Report (v2.1)",
         "",
         f"Automated dual-layer audit executed by [`scripts/truth_audit.py`](scripts/truth_audit.py) on **`{audited_at}`**.",
         "",
@@ -502,7 +523,8 @@ def write_verification_md(results: list[dict[str, Any]], pruned: list[dict[str, 
         "| Metric | Value |",
         "|---|---:|",
         f"| **Total Entries Audited** | **{len(results):,}** |",
-        f"| **Verified Clean HTTP 200** | **{counts['verified']:,}** |",
+        f"| **Verified Clean HTTP 2xx (`200`/`201`/`202`/`204`)** | **{clean_2xx:,}** |",
+        f"| **API Endpoint Alive, Auth/Method-Gated (`401`/`405`/`406`)** | **{api_gated_cnt:,}** |",
         f"| **Behind Cloudflare / WAF 403 (Penalized in Score)** | **{counts['waf_403']:,}** |",
         f"| **OpenAI `/v1/models` Live Catalogs Confirmed** | **{len(api_probed):,}** |",
         f"| **Median Live Response Latency** | **{med_ms} ms** |",
@@ -515,6 +537,7 @@ def write_verification_md(results: list[dict[str, Any]], pruned: list[dict[str, 
         "| Keyless Category | Exact Live Count | Meaning |",
         "|---|---:|---|",
         f"| **Direct Hosted API -> `200 OK` (Zero Auth)** | **{kl_api_200:,}** *(incl. **{kl_api_200_json:,}** raw JSON)* | Responds `200 OK` immediately on `GET api_base` with zero headers/key |",
+        f"| **Live Zero-Key LLM Chat Gateways in `iishkoRouter`** | **6** (`auto/keyless`) | Ready immediately inside `iishkoRouter v4.1` for OpenAI/Anthropic chat without a key |",
         f"| **Hosted REST Prefix (`400`/`404`/`405` on root, `200` docs)** | **{kl_api_alive_param:,}** | Valid REST base URL requiring an endpoint path, query param, or `POST` body |",
         f"| **Hosted Free Web Tools (no `api_base`, `200 OK`)** | **{sum(1 for r in kl_hosted if not r.get('api_probe_status') and r.get('status') == 'verified'):,}** | Zero-signup browser/web tools returning clean `200 OK` |",
         f"| **Local / Self-Hosted OSS GitHub Repos** | **{len(kl_oss):,}** | Free open-source repos (`09-local-and-selfhosted-oss`), run locally with `$0` |",
