@@ -40,7 +40,11 @@ from fastapi.responses import HTMLResponse, JSONResponse, Response, StreamingRes
 import uvicorn
 
 from engine import GuardrailBlocked, IishkoRouterEngine
-from features import DEFAULT_ROUTING_POLICY
+from features import DEFAULT_ROUTING_POLICY, resolve_provider_id
+try:
+    from cookie_adapters import HAS_CURL_CFFI, parse_cookie_blob
+except ImportError:
+    from iishkorouter.cookie_adapters import HAS_CURL_CFFI, parse_cookie_blob
 from mcp_server import handle_mcp_rpc
 from token_compactor import compact_text, estimate_payload_tokens, estimate_tokens, scrub_secrets
 from translator import (
@@ -588,12 +592,11 @@ async def api_add_custom_provider(request: Request) -> dict[str, Any]:
 @app.post("/api/providers/{provider_id}")
 async def api_save_provider(provider_id: str, request: Request) -> dict[str, Any]:
     body = await request.json()
+    e = _eng()
+    prov_meta = e.providers.get(provider_id) or {}
+    is_cookie_prov = prov_meta.get("auth_mode") == "cookie"
     cbase = None if body.get("custom_base") is None else str(body["custom_base"]).strip()
     cmodel = body.get("custom_model", body.get("default_model"))
-    if cbase:
-        ok_u, err_u = validate_external_url(cbase, allow_local=bool(body.get("allow_local")))
-        if not ok_u:
-            raise HTTPException(status_code=400, detail=err_u)
     clear_keys = bool(body.get("clear_keys", False))
     keys_raw = body.get("api_keys")
     if keys_raw is None:
@@ -607,12 +610,25 @@ async def api_save_provider(provider_id: str, request: Request) -> dict[str, Any
         parsed_keys = None
     else:
         if isinstance(keys_raw, str):
-            lst = [k.strip() for k in keys_raw.replace(",", "\n").splitlines() if k.strip()]
+            if is_cookie_prov:
+                blob = parse_cookie_blob(keys_raw, provider_id)
+                if blob.get("ok") and blob.get("cookie") and blob.get("format") in ("curl", "json_cookies", "netscape_txt", "url_cookie"):
+                    lst = [str(blob["cookie"])]
+                    if not cbase and blob.get("api_base") and provider_id in ("openwebui-cookie", "newapi-cookie-bridge"):
+                        cbase = str(blob["api_base"]).strip()
+                else:
+                    lst = [ln.strip() for ln in keys_raw.splitlines() if ln.strip()]
+            else:
+                lst = [k.strip() for k in keys_raw.replace(",", "\n").splitlines() if k.strip()]
         else:
             lst = [str(k).strip() for k in keys_raw if str(k).strip()]
         parsed_keys = lst if lst else None
+    if cbase:
+        ok_u, err_u = validate_external_url(cbase, allow_local=bool(body.get("allow_local")))
+        if not ok_u:
+            raise HTTPException(status_code=400, detail=err_u)
     try:
-        updated = _eng().save_provider_config(
+        updated = e.save_provider_config(
             provider_id,
             api_keys=parsed_keys,
             enabled=bool(body.get("enabled", True)),
@@ -1673,6 +1689,36 @@ async def api_import_curl(request: Request) -> dict[str, Any]:
     raw = str(body.get("curl") or body.get("curl_cmd") or "").strip()
     if not raw:
         raise HTTPException(status_code=400, detail="Paste a curl command")
+    e = _eng()
+    # If this is a DevTools Copy-as-cURL with browser Cookie headers for a supported Web-Cookie platform,
+    # connect it directly to its real protocol adapter instead of creating a broken generic OpenAI gateway.
+    if re.search(r"(?:^|\s)(?:-b|--cookie)\s+|cookie\s*:", raw, re.I):
+        parsed_ck = parse_cookie_blob(raw)
+        ck_pid = str(parsed_ck.get("provider_id") or "")
+        if parsed_ck.get("ok") and ck_pid in e.providers and e.providers[ck_pid].get("auth_mode") == "cookie" and parsed_ck.get("cookie"):
+            cbase = str(parsed_ck.get("api_base") or "").strip() if ck_pid in ("openwebui-cookie", "newapi-cookie-bridge") else ""
+            if cbase:
+                ok_u, err_u = validate_external_url(cbase, allow_local=bool(body.get("allow_local")))
+                if not ok_u:
+                    raise HTTPException(status_code=400, detail=err_u)
+            existing = [s.key for s in (e.key_pools.get(ck_pid) or [])]
+            hdr = str(parsed_ck["cookie"])
+            if hdr not in existing:
+                existing = [*existing, hdr]
+            prov = e.save_provider_config(ck_pid, api_keys=existing, enabled=True, custom_base=cbase or None)
+            return {
+                "ok": True,
+                "cookie_session": True,
+                "provider": prov,
+                "extracted": {
+                    "provider_id": ck_pid,
+                    "protocol": "web-cookie",
+                    "adapter": prov.get("protocol_adapter", ""),
+                    "cookie_names": parsed_ck.get("cookie_names") or [],
+                    "has_key": True,
+                },
+            }
+
     m_url = re.search(r"https?://[^\s'\"\\]+", raw)
     if not m_url:
         raise HTTPException(status_code=400, detail="No http(s) URL found in curl command")
@@ -1685,7 +1731,7 @@ async def api_import_curl(request: Request) -> dict[str, Any]:
     host = re.sub(r"^https?://", "", base).split("/")[0].replace("www.", "")
     pid = re.sub(r"[^a-z0-9]+", "-", host.lower()).strip("-") or "curl-provider"
     is_anth = "/messages" in full_url
-    prov = _eng().add_custom_provider({
+    prov = e.add_custom_provider({
         "id": pid,
         "name": str(body.get("name") or host),
         "url": f"https://{host}",
@@ -1697,6 +1743,118 @@ async def api_import_curl(request: Request) -> dict[str, Any]:
         "quota_summary": f"Imported from cURL ({host})",
     })
     return {"ok": True, "provider": prov, "extracted": {"base_url": base, "model": model, "has_key": bool(api_key), "protocol": "anthropic" if is_anth else "openai"}}
+
+
+# --- Web-Cookie & Browser-Session Protocol Adapters Control Plane (44 Platforms) ---
+
+def _mask_cookie_preview(cookie_names: list[str], raw_hdr: str) -> str:
+    if cookie_names:
+        shown = ", ".join(f"{n}=***" for n in cookie_names[:5])
+        extra = f" (+{len(cookie_names) - 5})" if len(cookie_names) > 5 else ""
+        return f"{shown}{extra}"
+    s = (raw_hdr or "").strip()
+    if len(s) > 10:
+        return f"{s[:4]}…{s[-3:]} ({len(s)} chars)"
+    return "***" if s else ""
+
+
+@app.get("/api/cookies/providers")
+async def api_cookies_providers() -> dict[str, Any]:
+    e = _eng()
+    items = [p for p in e.list_providers() if p.get("auth_mode") == "cookie"]
+    items.sort(key=lambda x: (0 if x.get("ready") else 1, -(x.get("abuz_score") or 0), x.get("name", "").lower()))
+    return {
+        "ok": True,
+        "total": len(items),
+        "ready": sum(1 for x in items if x.get("ready")),
+        "has_curl_cffi": HAS_CURL_CFFI,
+        "curl_cffi_install_cmd": "pip install curl_cffi",
+        "providers": items,
+    }
+
+
+@app.post("/api/cookies/parse")
+async def api_cookies_parse(request: Request) -> dict[str, Any]:
+    body = await request.json()
+    raw = str(body.get("raw") or body.get("cookie") or "").strip()
+    hint = str(body.get("provider_id") or "").strip()
+    e = _eng()
+    if hint:
+        hint = resolve_provider_id(hint, e.providers) or hint
+    parsed = parse_cookie_blob(raw, hint)
+    pid = str(parsed.get("provider_id") or hint or "")
+    p_meta = e.providers.get(pid) if pid in e.providers else None
+    names = list(parsed.get("cookie_names") or [])
+    hdr = str(parsed.get("cookie") or "")
+    return {
+        "ok": bool(parsed.get("ok")),
+        "provider_id": pid,
+        "provider_name": p_meta.get("name", "") if p_meta else "",
+        "protocol_adapter": p_meta.get("protocol_adapter", "") if p_meta else "",
+        "format": str(parsed.get("format") or "empty"),
+        "cookie_names": names,
+        "api_base": str(parsed.get("api_base") or ""),
+        "masked_preview": _mask_cookie_preview(names, hdr),
+        "error": str(parsed.get("error") or ""),
+    }
+
+
+@app.post("/api/cookies/import")
+async def api_cookies_import(request: Request) -> dict[str, Any]:
+    body = await request.json()
+    raw = str(body.get("cookie") or body.get("raw") or "").strip()
+    explicit_pid = str(body.get("provider_id") or "").strip()
+    custom_base = str(body.get("custom_base") or body.get("api_base") or "").strip()
+    replace_pool = bool(body.get("replace", False))
+    do_verify = bool(body.get("verify", False))
+    e = _eng()
+    hint = resolve_provider_id(explicit_pid, e.providers) or explicit_pid if explicit_pid else ""
+    parsed = parse_cookie_blob(raw, hint) if raw else {"ok": False, "provider_id": hint, "cookie": "", "cookie_names": [], "format": "empty"}
+    pid = hint or str(parsed.get("provider_id") or "")
+    if not pid or pid not in e.providers or e.providers[pid].get("auth_mode") != "cookie":
+        raise HTTPException(status_code=400, detail="Выберите Web-Cookie платформу или вставьте Cookie/cURL/JSON с доменом известного сервиса")
+    cookie_hdr = str(parsed.get("cookie") or raw).strip()
+    if not cookie_hdr and pid != "duck-ai":
+        raise HTTPException(status_code=400, detail="Вставьте Cookie, Copy-as-cURL, EditThisCookie JSON, Netscape cookies.txt или токен сессии")
+    if pid == "duck-ai" and not cookie_hdr:
+        cookie_hdr = "vqd=auto"
+    eff_base = custom_base or (str(parsed.get("api_base") or "").strip() if pid in ("openwebui-cookie", "newapi-cookie-bridge") else "")
+    if eff_base:
+        ok_u, err_u = validate_external_url(eff_base, allow_local=bool(body.get("allow_local")))
+        if not ok_u:
+            raise HTTPException(status_code=400, detail=err_u)
+    if replace_pool:
+        new_keys = [cookie_hdr]
+    else:
+        existing = [s.key for s in (e.key_pools.get(pid) or [])]
+        new_keys = existing if cookie_hdr in existing else [*existing, cookie_hdr]
+    updated = e.save_provider_config(pid, api_keys=new_keys, enabled=True, custom_base=eff_base or None)
+    verification = await e.verify_cookie_session(pid) if do_verify else None
+    return {
+        "ok": True,
+        "provider": updated,
+        "format": str(parsed.get("format") or "raw"),
+        "cookie_names": list(parsed.get("cookie_names") or []),
+        "masked_preview": _mask_cookie_preview(list(parsed.get("cookie_names") or []), cookie_hdr),
+        "verification": verification,
+    }
+
+
+@app.post("/api/cookies/test")
+async def api_cookies_test(request: Request) -> dict[str, Any]:
+    body = await request.json()
+    pid = str(body.get("provider_id") or "").strip()
+    raw = str(body.get("cookie") or body.get("raw") or "").strip()
+    cbase = str(body.get("custom_base") or body.get("api_base") or "").strip()
+    if not pid:
+        parsed = parse_cookie_blob(raw)
+        pid = str(parsed.get("provider_id") or "")
+    if not pid:
+        raise HTTPException(status_code=400, detail="Укажите provider_id или вставьте Cookie/cURL известной платформы")
+    try:
+        return await _eng().verify_cookie_session(pid, raw_cookie=raw, custom_base=cbase)
+    except KeyError as exc:
+        raise HTTPException(status_code=404, detail=str(exc)) from exc
 
 
 LOCAL_ENGINE_PRESETS: dict[str, tuple[str, str, str]] = {

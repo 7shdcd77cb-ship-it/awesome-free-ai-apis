@@ -701,6 +701,7 @@ table.tbl td.mono{font-family:var(--font);font-size:12.5px;font-weight:500;font-
               <option value="all" data-i18n="cat_all">Все шлюзы</option>
               <option value="ready" data-i18n="cat_ready">Активные</option>
               <option value="flagship" data-i18n="cat_flagship">Флагманские API</option>
+              <option value="cookie">Web-Cookie (44)</option>
               <option value="keyless" data-i18n="cat_keyless">Без ключа</option>
               <option value="uncensored" data-i18n="cat_uncensored">Без цензуры</option>
             </select>
@@ -2023,6 +2024,7 @@ https://flm.stonech.at/v1 | keyless</textarea>
     </div>
     <div class="hub-tabs">
       <button class="hub-tab active" data-hub="smart" onclick="switchHubTab('smart')">Умная вставка</button>
+      <button class="hub-tab" data-hub="cookie" onclick="switchHubTab('cookie')">Web-Cookie (44)</button>
       <button class="hub-tab" data-hub="curl" onclick="switchHubTab('curl')">Из cURL</button>
       <button class="hub-tab" data-hub="custom" onclick="switchHubTab('custom')">NewAPI / URL</button>
       <button class="hub-tab" data-hub="local" onclick="switchHubTab('local')">Локально и ПК</button>
@@ -2031,16 +2033,62 @@ https://flm.stonech.at/v1 | keyless</textarea>
     <!-- TAB 1: SMART PASTE -->
     <div class="modal-body hub-pane" id="hub-smart">
       <div class="field">
-        <label>Ключи, строки из .env, «провайдер: ключ» или «URL | ключ | модель», по одному на строку</label>
+        <label>Ключи, Cookie, .env, DevTools cURL, EditThisCookie JSON, cookies.txt или «URL | ключ | модель»</label>
         <textarea class="textarea" id="qaInput" style="min-height:118px" placeholder="sk-or-v1-...
 nvapi-...
 gsk_...
-MISTRAL_API_KEY=...
-deepseek: sk-...
+sk-ant-sid01-...
+ghu_...
+claude-web: sessionKey=sk-ant-sid01-...
 https://api.example.com/v1 | sk-123 | claude-opus-5-6"></textarea>
-        <div class="hint">По префиксу узнаём Groq, OpenRouter, NVIDIA, Google AI Studio, Cerebras, Hugging Face, GitHub, Anthropic, OpenAI, Fireworks, xAI, Perplexity и Together. Просто «sk-…» бывает у десятков сервисов, поэтому к такому ключу допиши провайдера или URL.</div>
+        <div class="hint">По префиксу узнаём Groq, OpenRouter, NVIDIA, Google AI Studio, Cerebras, Hugging Face, GitHub, Anthropic, OpenAI, Fireworks, xAI, Perplexity, Together, а также Web-Cookie (<code>sk-ant-sid01-</code>, <code>ghu_</code>, EditThisCookie JSON, Netscape <code>cookies.txt</code>, DevTools <code>Copy as cURL</code>).</div>
       </div>
       <div id="qaStatus" style="font-size:12px;color:var(--text-2)"></div>
+    </div>
+
+    <!-- TAB 1B: WEB-COOKIE & BROWSER SESSIONS (44 REAL PROTOCOL ADAPTERS) -->
+    <div class="modal-body hub-pane" id="hub-cookie" style="display:none">
+      <div style="display:grid;grid-template-columns:1fr 1.4fr;gap:8px;margin-bottom:8px">
+        <div class="field" style="margin:0">
+          <label>Поиск платформы (44 шт.)</label>
+          <input class="input" id="hubCkSearch" placeholder="Claude, ChatGPT, Gemini, Grok, LMArena, NewAPI…" oninput="renderHubCookieSelect()">
+        </div>
+        <div class="field" style="margin:0">
+          <label>Платформа и адаптер</label>
+          <select class="select" id="hubCkProv" style="width:100%" onchange="onHubCookieProvChange()"></select>
+        </div>
+      </div>
+      <div id="hubCkHintBox" style="background:var(--surface-2);border:1px solid var(--border);border-radius:8px;padding:9px 11px;margin-bottom:9px;font-size:12px;color:var(--text-2)">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:4px">
+          <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+            <span class="pill-mini" id="hubCkAdapterBadge">adapter</span>
+            <span class="pill-mini" id="hubCkCapsBadge" style="display:none"></span>
+            <span class="pill-mini" id="hubCkDetectBadge" style="display:none;color:var(--ok)"></span>
+          </div>
+          <div style="display:flex;gap:6px">
+            <button type="button" class="btn btn-sm" onclick="copyDocCookieSnippet()">copy(document.cookie)</button>
+            <a class="btn btn-sm" id="hubCkOpenLink" href="#" target="_blank" rel="noopener">Открыть сайт ↗</a>
+          </div>
+        </div>
+        <div id="hubCkHintText" style="line-height:1.45">Выберите платформу или вставьте Copy-as-cURL / EditThisCookie JSON / cookies.txt — платформа определится автоматически.</div>
+      </div>
+      <div class="field" id="hubCkBaseWrap" style="display:none">
+        <label>Base URL сервера (OpenWebUI / NewAPI / OneAPI)</label>
+        <input class="input mono" id="hubCkBase" placeholder="https://panel.example.com">
+      </div>
+      <div class="field" style="margin-bottom:8px">
+        <label>Вставьте Cookie, DevTools «Copy as cURL», EditThisCookie JSON, Netscape cookies.txt или токен сессии</label>
+        <textarea class="textarea mono" id="hubCkInput" style="min-height:94px;font-size:11.5px" oninput="debouncedParseCookie()" placeholder="sessionKey=sk-ant-sid01-...
+или правый клик в DevTools → Network → Copy as cURL
+или экспорт EditThisCookie JSON / Netscape cookies.txt"></textarea>
+      </div>
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">
+        <div style="display:flex;gap:7px;align-items:center;flex-wrap:wrap">
+          <button type="button" class="btn btn-sm" id="hubCkTestBtn" onclick="testHubCookie()">Проверить сессию</button>
+          <span id="hubCkTlsNote" style="font-size:11.5px;color:var(--text-3)"></span>
+        </div>
+      </div>
+      <div id="hubCkStatus" style="font-size:12px;color:var(--text-2);margin-top:7px"></div>
     </div>
 
     <!-- TAB 2: PASTE CURL -->
@@ -2050,7 +2098,7 @@ https://api.example.com/v1 | sk-123 | claude-opus-5-6"></textarea>
         <textarea class="textarea mono" id="hubCurlInput" style="min-height:118px;font-size:11.5px" placeholder="curl https://api.groq.com/openai/v1/chat/completions \
   -H 'Authorization: Bearer gsk_...' \
   -d '{&quot;model&quot;:&quot;llama-3.3-70b-versatile&quot;}'"></textarea>
-        <div class="hint">Автоматически вытащит Base URL, Bearer/x-api-key, модель и протокол (OpenAI или Anthropic /messages).</div>
+        <div class="hint">Автоматически вытащит Base URL, Bearer/x-api-key или браузерные Cookie (подключит к реальному Web-Cookie адаптеру), модель и протокол.</div>
       </div>
       <div id="hubCurlStatus" style="font-size:12px;color:var(--text-2)"></div>
     </div>
@@ -2617,22 +2665,25 @@ function switchHubTab(tab){
   const pb=document.getElementById('hubPrimaryBtn');
   if(pb){
     pb.style.display=_hubTab==='local'?'none':'inline-flex';
-    pb.textContent=_hubTab==='curl'?'Импорт из cURL':_hubTab==='custom'?'Добавить шлюз':'Подключить';
+    pb.textContent=_hubTab==='cookie'?'Сохранить Cookie':_hubTab==='curl'?'Импорт из cURL':_hubTab==='custom'?'Добавить шлюз':'Подключить';
   }
+  if(_hubTab==='cookie')renderHubCookieSelect();
 }
 function openQuickAdd(prefill,tab){
   document.getElementById('qaInput').value=prefill||'';
-  ['qaStatus','hubCurlStatus','hubCusStatus','hubLocalStatus'].forEach(id=>{const el=document.getElementById(id);if(el)el.textContent=''});
+  ['qaStatus','hubCkStatus','hubCurlStatus','hubCusStatus','hubLocalStatus'].forEach(id=>{const el=document.getElementById(id);if(el)el.textContent=''});
   switchHubTab(tab||'smart');
   openModal('quickAddModal');
   if((tab||'smart')==='smart')setTimeout(()=>document.getElementById('qaInput').focus(),50);
+  else if(tab==='cookie')setTimeout(()=>document.getElementById('hubCkInput')?.focus(),50);
 }
 
 function openCmd(){openModal('cmdModal');const i=document.getElementById('cmdInput');i.value='';renderCmd();setTimeout(()=>i.focus(),40)}
 function renderCmd(){
   const q=(document.getElementById('cmdInput').value||'').trim().toLowerCase();
   const acts=[
-    {t:'+ Подключить провайдера (ключ / cURL / свой URL / локально)',k:'connect',fn:()=>{closeModal('cmdModal');openQuickAdd()}},
+    {t:'+ Подключить провайдера (ключ / Cookie / cURL / свой URL / локально)',k:'connect',fn:()=>{closeModal('cmdModal');openQuickAdd()}},
+    {t:'+ Подключить Web-Cookie сессию (44 платформы: Claude, ChatGPT, Gemini, Grok…)',k:'cookies',fn:()=>{closeModal('cmdModal');openQuickAdd('','cookie')}},
     {t:'Автоконфиг 16 IDE / CLI в 1 клик (с .iishko.bak и откатом)',k:'configs',fn:()=>{closeModal('cmdModal');openTool('configs')}},
     {t:'Forensic Чекер оригинальности 7L (OpenAI + Anthropic + Fraud A vs B)',k:'authprobe',fn:()=>{closeModal('cmdModal');openTool('authprobe')}},
     {t:'Ротация, условные правила и симулятор фоллбеков',k:'rotation',fn:()=>{closeModal('cmdModal');openTool('rotation')}},
@@ -2667,12 +2718,13 @@ function renderProviders(){
   const hasKey=p=>Number(p.key_count||0)>0;
   let list=S.providers.filter(p=>{
     if(q){
-      const hay=`${p.name} ${p.id} ${p.default_model||''} ${(p.models||[]).join(' ')} ${p.quota_summary||p.quota||''}`.toLowerCase();
+      const hay=`${p.name} ${p.id} ${p.protocol_adapter||''} ${p.default_model||''} ${(p.models||[]).join(' ')} ${p.quota_summary||p.quota||''}`.toLowerCase();
       if(!hay.includes(q))return false;
     }
     if(cat==='ready')return p.ready;
+    if(cat==='cookie')return p.auth_mode==='cookie';
     if(cat==='keyless')return p.keyless;
-    if(cat==='uncensored')return !!p.uncensored||(p.name+' '+p.id+' '+(p.default_model||'')).toLowerCase().match(/venice|uncens|dolphin|hermes|chutes|horde|pollin|heretic/);
+    if(cat==='uncensored')return !!p.uncensored||(p.name+' '+p.id+' '+(p.default_model||'')).toLowerCase().match(/venice|uncens|dolphin|hermes|chutes|horde|pollin|heretic|chub/);
     if(cat==='flagship')return (p.abuz_score||0)>=80;
     return true;
   });
@@ -2695,7 +2747,8 @@ function renderProviders(){
     if(ak===1)return vRank(a.id)-vRank(b.id);
     return ((b.abuz_score||0)-(a.abuz_score||0))||(a.name||'').localeCompare(b.name||'');
   });
-  const apiList=list.filter(p=>!hasKey(p)&&!p.keyless);
+  const cookieList=list.filter(p=>p.auth_mode==='cookie'&&!hasKey(p)&&!p.keyless);
+  const apiList=list.filter(p=>p.auth_mode!=='cookie'&&!hasKey(p)&&!p.keyless);
 
   const lblFree = S.lang==='ru'?'Готов · $0':S.lang==='zh'?'就绪 · $0':'Ready · $0';
   const lblNone = S.lang==='ru'?'Нет подключений':S.lang==='zh'?'未配置':'Not connected';
@@ -2703,7 +2756,7 @@ function renderProviders(){
     const pr=_keylessProbes[p.id];
     const badge=pr
       ?(pr.ok?`<span class="badge-ok">200 · ${pr.latency_ms}ms</span>`:`<span class="pill-mini" style="color:var(--err);border-color:rgba(239,68,68,.35)">HTTP ${pr.status||'ERR'}</span>`)
-      :(hasKey(p)?`<span class="badge-ok">${p.key_count} ${S.lang==='ru'?'кл.':'key'}</span>`:`<span class="badge-ok">${lblFree}</span>`);
+      :(hasKey(p)?`<span class="badge-ok">${p.auth_mode==='cookie'?'Cookie · ':''}${p.key_count} ${S.lang==='ru'?'кл.':'key'}</span>`:`<span class="badge-ok">${lblFree}</span>`);
     return `
     <div class="ptile connected" onclick="openProvModal(${jsArg(p.id)})">
       ${providerLogoHtml(p)}
@@ -2720,7 +2773,7 @@ function renderProviders(){
       ${providerLogoHtml(p)}
       <div class="ptile-body">
         <div class="ptile-name">${esc(p.name)}</div>
-        <div class="ptile-sub">${esc(p.default_model&&p.default_model!=='auto'?p.default_model:lblNone)}</div>
+        <div class="ptile-sub">${p.auth_mode==='cookie'?`<span class="pill-mini">${esc(p.protocol_adapter||'cookie')}</span>`:''}${esc(p.default_model&&p.default_model!=='auto'?p.default_model:lblNone)}</div>
       </div>
     </div>`;
 
@@ -2736,9 +2789,16 @@ function renderProviders(){
         <div class="sec-title">Активные шлюзы и Keyless <span class="sec-meta">${active.length}</span></div>
         <div style="display:flex;gap:6px;align-items:center">
           <button class="btn btn-sm" id="btnVerifyKeyless" onclick="verifyKeylessPool()">Проверить Keyless</button>
+          <button class="btn btn-sm" onclick="openQuickAdd('','cookie')">+ Web-Cookie</button>
           <button class="btn btn-sm" onclick="openQuickAdd()">+ Подключить ключ</button>
         </div>
       </div><div class="tile-grid-3">${active.slice(0,q?30:6).map(activeTile).join('')}</div>`;
+    }
+    if(cookieList.length){
+      out+=`<div class="sec-head">
+        <div class="sec-title">Web-Cookie и браузерные сессии (реальные адаптеры) <span class="sec-meta">${cookieList.length} платформ</span></div>
+        <button class="btn btn-sm" onclick="openQuickAdd('','cookie')">+ Импорт Cookie / cURL / JSON</button>
+      </div><div class="tile-grid">${cookieList.slice(0,q||cat==='cookie'?60:16).map(cleanTile).join('')}</div>`;
     }
     if(apiList.length){
       out+=`<div class="sec-head">
@@ -2765,14 +2825,28 @@ function openProvModal(pid){
   const p=S.providers.find(x=>x.id===pid);if(!p)return;
   S.activeProv=p;
   const kc=Number(p.key_count||0);
+  const isCk=p.auth_mode==='cookie';
   document.getElementById('pmTitle').innerHTML=`${providerLogoHtml(p)}<span>${esc(p.name)}</span>`;
-  document.getElementById('pmMeta').textContent=`${p.keyless?'Keyless $0':p.vendor?'Свой ключ, тариф вендора':'API Key'}${p.abuz_score==null?'':` · Abuz Score ${p.abuz_score}`}`;
+  document.getElementById('pmMeta').textContent=isCk
+    ?`Web-Cookie · adapter: ${p.protocol_adapter||'web'}${p.supports_tools?' · Tools':''}${p.needs_cf_tls?' · CF-TLS':''}`
+    :`${p.keyless?'Keyless $0':p.vendor?'Свой ключ, тариф вендора':'API Key'}${p.abuz_score==null?'':` · Abuz Score ${p.abuz_score}`}`;
   const kb=document.getElementById('pmKeysBadge');
   const cb=document.getElementById('pmClearBtn');
-  if(kc>0){kb.style.display='inline-flex';kb.textContent=`В пуле: ${kc} кл.`;cb.style.display='inline-flex'}
+  if(kc>0){kb.style.display='inline-flex';kb.textContent=`В пуле: ${kc} ${isCk?'сесс.':'кл.'}`;cb.style.display='inline-flex'}
   else{kb.style.display='none';cb.style.display='none'}
-  document.getElementById('pmUrl').href=p.url||'#';
-  document.getElementById('pmKey').value='';
+  const uLink=document.getElementById('pmUrl');
+  uLink.href=p.url||'#';
+  uLink.textContent=isCk?'Открыть сайт ↗':'Получить ключ ↗';
+  const lbl=document.getElementById('pmKeyLabel');
+  const inp=document.getElementById('pmKey');
+  if(isCk){
+    lbl.textContent=`Web-Cookie / сессия (${p.cookie_hint||'вставьте Cookie, Copy-as-cURL, EditThisCookie JSON или cookies.txt'})`;
+    inp.placeholder='Вставьте Cookie, DevTools Copy-as-cURL, EditThisCookie JSON или Netscape cookies.txt…';
+  }else{
+    lbl.textContent='API-ключ (можно несколько с новой строки для авто-ротации; пусто = сохранить текущие)';
+    inp.placeholder='Вставьте ключ (оставьте пустым, чтобы не трогать сохранённые)…';
+  }
+  inp.value='';
   document.getElementById('pmModel').value=p.default_model||'';
   document.getElementById('pmBase').value=p.api_base||p.anthropic_base||'';
   document.getElementById('pmTestRes').textContent='';
@@ -2834,7 +2908,10 @@ async function saveCurrentProv(){
   const body={enabled:true};
   if(model)body.default_model=model;
   if(base&&base!==(S.activeProv.api_base||''))body.custom_base=base;
-  if(rawKey){const ks=rawKey.split(/\n+/).map(x=>x.trim()).filter(Boolean);if(ks.length>1)body.keys=ks;else body.api_key=ks[0]}
+  if(rawKey){
+    if(S.activeProv.auth_mode==='cookie'){body.api_keys=rawKey}
+    else{const ks=rawKey.split(/\n+/).map(x=>x.trim()).filter(Boolean);if(ks.length>1)body.keys=ks;else body.api_key=ks[0]}
+  }
   try{await api('/api/providers/'+encodeURIComponent(S.activeProv.id),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});toast(S.activeProv.name+' сохранён');closeModal('provModal');await refreshAll()}
   catch(e){toast('Ошибка: '+e.message)}
 }
@@ -2843,13 +2920,24 @@ async function testCurrentProv(){
   const box=document.getElementById('pmTestRes');
   const btn=document.getElementById('pmTestBtn');
   if(btn)btn.disabled=true;
-  box.textContent='Проверяем соединение…';
+  box.textContent=S.activeProv.auth_mode==='cookie'?'Проверяем браузерную сессию…':'Проверяем соединение…';
   try{
-    const r=await api('/api/providers/'+encodeURIComponent(S.activeProv.id)+'/test',{method:'POST'});
-    _keylessProbes[S.activeProv.id]=r;
-    box.innerHTML=r.ok
-      ?`<span style="color:var(--ok)">200 OK (${r.latency_ms||0}ms · ${esc(r.model||'')}) → ${esc((r.reply||'OK').slice(0,80))}</span>`
-      :`<span style="color:var(--err)">Ошибка HTTP ${r.status||'ERR'} (${r.latency_ms||0}ms): ${esc(r.error||'нет ответа')}</span>`;
+    let r;
+    if(S.activeProv.auth_mode==='cookie'){
+      const rawCookie=document.getElementById('pmKey').value.trim();
+      const cbase=document.getElementById('pmBase').value.trim();
+      r=await api('/api/cookies/test',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({provider_id:S.activeProv.id,cookie:rawCookie,custom_base:cbase!==S.activeProv.api_base?cbase:''})});
+      _keylessProbes[S.activeProv.id]={ok:r.ok,status:r.status,latency_ms:r.latency_ms};
+      box.innerHTML=r.ok
+        ?`<span style="color:var(--ok)">Сессия жива (${r.latency_ms||0}ms · ${esc(r.adapter||'')}) ${esc(r.account||r.detail||'OK')}</span>`
+        :`<span style="color:var(--err)">HTTP ${r.status||'ERR'} (${r.latency_ms||0}ms): ${esc(r.detail||'не удалось проверить сессию')}${r.needs_curl_cffi?' · Совет: pip install curl_cffi':''}</span>`;
+    }else{
+      r=await api('/api/providers/'+encodeURIComponent(S.activeProv.id)+'/test',{method:'POST'});
+      _keylessProbes[S.activeProv.id]=r;
+      box.innerHTML=r.ok
+        ?`<span style="color:var(--ok)">200 OK (${r.latency_ms||0}ms · ${esc(r.model||'')}) → ${esc((r.reply||'OK').slice(0,80))}</span>`
+        :`<span style="color:var(--err)">Ошибка HTTP ${r.status||'ERR'} (${r.latency_ms||0}ms): ${esc(r.error||'нет ответа')}</span>`;
+    }
     renderProviders();
   }catch(e){box.innerHTML=`<span style="color:var(--err)">Ошибка: ${esc(e.message)}</span>`}
   finally{if(btn)btn.disabled=false}
@@ -3724,8 +3812,113 @@ async function runHealthSweep(){
 /* 6. CONNECT HUB, AUTHENTICITY PROBE & ROTATION ENGINE */
 async function submitActiveHubTab(){
   if(_hubTab==='smart')return submitQuickAdd();
+  if(_hubTab==='cookie')return submitHubCookie();
   if(_hubTab==='curl')return submitHubCurl();
   if(_hubTab==='custom')return submitHubCustom();
+}
+let _ckParseTimer=null;
+function renderHubCookieSelect(selectPid){
+  const sel=document.getElementById('hubCkProv');
+  if(!sel)return;
+  const q=(document.getElementById('hubCkSearch')?.value||'').trim().toLowerCase();
+  const prev=selectPid||sel.value;
+  const allCk=(S.providers||[]).filter(p=>p.auth_mode==='cookie');
+  const filtered=allCk.filter(p=>!q||`${p.name} ${p.id} ${p.protocol_adapter||''} ${(p.models||[]).join(' ')}`.toLowerCase().includes(q));
+  sel.innerHTML=(filtered.length?filtered:allCk).map(p=>`<option value="${esc(p.id)}">${esc(p.name)} [${esc(p.protocol_adapter||'web')}]${p.key_count>0?' ✓':''}</option>`).join('');
+  if(prev&&Array.from(sel.options).some(o=>o.value===prev))sel.value=prev;
+  onHubCookieProvChange();
+  const tls=document.getElementById('hubCkTlsNote');
+  if(tls){
+    const hasCffi=Boolean(S.telemetry?.summary?.has_curl_cffi);
+    tls.textContent=hasCffi?'Chrome TLS (curl_cffi) активен':'CF-сайты: опционально pip install curl_cffi';
+  }
+}
+function onHubCookieProvChange(){
+  const pid=document.getElementById('hubCkProv')?.value||'';
+  const p=(S.providers||[]).find(x=>x.id===pid);
+  if(!p)return;
+  const ab=document.getElementById('hubCkAdapterBadge');
+  const cb=document.getElementById('hubCkCapsBadge');
+  const ht=document.getElementById('hubCkHintText');
+  const lnk=document.getElementById('hubCkOpenLink');
+  const bw=document.getElementById('hubCkBaseWrap');
+  if(ab)ab.textContent='adapter: '+(p.protocol_adapter||'web');
+  if(cb){
+    const caps=[];
+    if(p.supports_tools)caps.push('Tools');
+    if(p.uncensored)caps.push('Uncensored');
+    if(p.needs_cf_tls)caps.push('CF-TLS');
+    cb.style.display=caps.length?'inline-flex':'none';
+    cb.textContent=caps.join(' · ');
+  }
+  if(ht)ht.textContent=p.cookie_hint||p.quota_summary||'Вставьте Cookie, DevTools Copy-as-cURL, EditThisCookie JSON или cookies.txt.';
+  if(lnk)lnk.href=p.url||'#';
+  if(bw)bw.style.display=(pid==='openwebui-cookie'||pid==='newapi-cookie-bridge')?'block':'none';
+}
+function copyDocCookieSnippet(){
+  navigator.clipboard?.writeText('copy(document.cookie)').then(()=>toast('Скопировано: copy(document.cookie) — выполните в Console DevTools')).catch(()=>toast('Console: copy(document.cookie)'));
+}
+function debouncedParseCookie(){
+  clearTimeout(_ckParseTimer);
+  _ckParseTimer=setTimeout(parseHubCookiePreview,260);
+}
+async function parseHubCookiePreview(){
+  const raw=(document.getElementById('hubCkInput')?.value||'').trim();
+  const badge=document.getElementById('hubCkDetectBadge');
+  if(!raw){if(badge)badge.style.display='none';return}
+  try{
+    const curPid=document.getElementById('hubCkProv')?.value||'';
+    const r=await api('/api/cookies/parse',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({raw,provider_id:curPid})});
+    if(r.ok&&r.provider_id){
+      const sel=document.getElementById('hubCkProv');
+      if(sel&&sel.value!==r.provider_id&&Array.from(sel.options).some(o=>o.value===r.provider_id)){
+        sel.value=r.provider_id;
+        onHubCookieProvChange();
+      }
+      if(r.api_base&&document.getElementById('hubCkBase')&&!document.getElementById('hubCkBase').value.trim()){
+        document.getElementById('hubCkBase').value=r.api_base;
+      }
+      if(badge){
+        badge.style.display='inline-flex';
+        badge.textContent=`${r.format||'cookie'} → ${r.provider_id} (${(r.cookie_names||[]).length||1})`;
+      }
+    }else if(badge){
+      badge.style.display='none';
+    }
+  }catch(_){}
+}
+async function testHubCookie(){
+  const pid=document.getElementById('hubCkProv')?.value||'';
+  const raw=(document.getElementById('hubCkInput')?.value||'').trim();
+  const cbase=(document.getElementById('hubCkBase')?.value||'').trim();
+  const st=document.getElementById('hubCkStatus');
+  const btn=document.getElementById('hubCkTestBtn');
+  if(!pid&&!raw){toast('Выберите платформу или вставьте Cookie');return}
+  if(btn){btn.disabled=true;btn.textContent='Проверяем…'}
+  st.textContent='Проверяем живую сессию через реальный протокольный адаптер…';
+  try{
+    const r=await api('/api/cookies/test',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({provider_id:pid,cookie:raw,custom_base:cbase})});
+    st.innerHTML=r.ok
+      ?`<span style="color:var(--ok)">Сессия жива (${r.latency_ms||0}ms · ${esc(r.adapter||'')}) ${esc(r.account||r.detail||'OK')}</span>`
+      :`<span style="color:var(--err)">HTTP ${r.status||'ERR'} (${r.latency_ms||0}ms): ${esc(r.detail||'сессия не прошла проверку')}${r.needs_curl_cffi?' · Поставьте pip install curl_cffi':''}</span>`;
+  }catch(e){st.innerHTML=`<span style="color:var(--err)">Ошибка: ${esc(e.message)}</span>`}
+  finally{if(btn){btn.disabled=false;btn.textContent='Проверить сессию'}}
+}
+async function submitHubCookie(){
+  const pid=document.getElementById('hubCkProv')?.value||'';
+  const raw=(document.getElementById('hubCkInput')?.value||'').trim();
+  const cbase=(document.getElementById('hubCkBase')?.value||'').trim();
+  const st=document.getElementById('hubCkStatus');
+  if(!raw&&pid!=='duck-ai'){toast('Вставьте Cookie, Copy-as-cURL, EditThisCookie JSON или cookies.txt');return}
+  st.textContent='Сохраняем Web-Cookie в зашифрованное хранилище…';
+  try{
+    const r=await api('/api/cookies/import',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({provider_id:pid,cookie:raw,custom_base:cbase})});
+    st.innerHTML=`<span style="color:var(--ok)">Подключено: ${esc(r.provider?.name||pid)} (${esc(r.format||'cookie')} · ${esc(r.masked_preview||'')})</span>`;
+    toast((r.provider?.name||pid)+' подключён!');
+    document.getElementById('hubCkInput').value='';
+    await refreshAll();
+    setTimeout(()=>closeModal('quickAddModal'),650);
+  }catch(e){st.innerHTML=`<span style="color:var(--err)">Ошибка: ${esc(e.message)}</span>`}
 }
 async function submitHubCurl(){
   const raw=(document.getElementById('hubCurlInput').value||'').trim();
@@ -3734,8 +3927,10 @@ async function submitHubCurl(){
   st.textContent='Разбираем cURL…';
   try{
     const r=await api('/api/connect/curl',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({curl:raw})});
-    st.textContent=`Подключено: ${r.provider?.name||''} (${r.extracted?.protocol||'openai'} · ${r.extracted?.model||'auto'})`;
-    toast('Провайдер добавлен из cURL!');
+    st.textContent=r.cookie_session
+      ?`Web-Cookie подключён: ${r.provider?.name||''} (adapter: ${r.extracted?.adapter||'web'})`
+      :`Подключено: ${r.provider?.name||''} (${r.extracted?.protocol||'openai'} · ${r.extracted?.model||'auto'})`;
+    toast(r.cookie_session?'Web-Cookie сессия добавлена из cURL!':'Провайдер добавлен из cURL!');
     await refreshAll();
     setTimeout(()=>closeModal('quickAddModal'),650);
   }catch(e){st.textContent='Ошибка: '+e.message}
