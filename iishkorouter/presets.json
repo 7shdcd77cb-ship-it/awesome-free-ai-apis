@@ -1,7 +1,7 @@
 {
   "version": "4.1.0",
   "verified_at": "2027-01-02",
-  "provider_count": 272,
+  "provider_count": 273,
   "combos": {
     "auto/smart": {
       "strategy": "smart-routing",
@@ -7261,6 +7261,47 @@
       "audit_status": "verified",
       "api_probe_status": "api_200_json",
       "env_key": "TRUEOPEN_API_KEY"
+    },
+    {
+      "id": "jarbird",
+      "name": "Jarbird",
+      "url": "https://jarbird.com/",
+      "api_base": "https://jarbird.com/api/v1",
+      "anthropic_base": "https://jarbird.com/anthropic",
+      "protocol": "openai",
+      "openai_compatible": true,
+      "anthropic_compatible": true,
+      "keyless": false,
+      "card_required": false,
+      "flagship": false,
+      "tier": "trial",
+      "default_model": "anthropic/claude-opus-5.6",
+      "models": [
+        "anthropic/claude-opus-5.6",
+        "anthropic/claude-sonnet-5.6",
+        "anthropic/claude-haiku-5.5",
+        "openai/gpt-6.3-astra",
+        "openai/gpt-6.1-sol",
+        "openai/gpt-6-luna"
+      ],
+      "model_families": [
+        "claude-opus",
+        "claude-sonnet",
+        "claude",
+        "gpt-6-astra"
+      ],
+      "free_offer": "$1 one-time starter credit (no card) for Claude and GPT models through one key, OpenAI Chat Completions, Responses and native Anthropic Messages for Claude Code",
+      "limits": "$1 once per new Google account, claimed in the dashboard within 7 days of signup; claims are reviewed and the daily pool is capped",
+      "quota_summary": "$1",
+      "rpm": 30,
+      "rpd": 1000,
+      "api_models_count": null,
+      "latency_ms": null,
+      "abuz_score": 71,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "api_200_json",
+      "env_key": "JARBIRD_API_KEY"
     },
     {
       "id": "opengpu-relay",

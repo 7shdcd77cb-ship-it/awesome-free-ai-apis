@@ -1,7 +1,7 @@
 {
   "department": "01-llm-inference",
   "verified_at": "2027-01-02",
-  "count": 619,
+  "count": 620,
   "providers": [
     {
       "name": "1min.AI",
@@ -18287,6 +18287,40 @@
       "api_probe_status": "",
       "latency_ms": 4527,
       "failed_audits": 1
+    },
+    {
+      "id": "jarbird",
+      "name": "Jarbird",
+      "department": "01-llm-inference",
+      "subcat": "trials-and-regional",
+      "tier": "trial",
+      "url": "https://jarbird.com/",
+      "api_base": "https://jarbird.com/api/v1",
+      "anthropic_base": "https://jarbird.com/anthropic",
+      "free_offer": "$1 one-time starter credit (no card) for Claude and GPT models through one key, OpenAI Chat Completions, Responses and native Anthropic Messages for Claude Code",
+      "free_offer_ru": "$1 стартового кредита один раз и без карты на модели Claude и GPT по одному ключу: OpenAI Chat Completions, Responses и нативный Anthropic Messages для Claude Code",
+      "limits": "$1 once per new Google account, claimed in the dashboard within 7 days of signup; claims are reviewed and the daily pool is capped",
+      "signup": "oauth",
+      "card_required": false,
+      "openai_compatible": true,
+      "anthropic_compatible": true,
+      "models_sample": [
+        "anthropic/claude-opus-5.6",
+        "anthropic/claude-sonnet-5.6",
+        "anthropic/claude-haiku-5.5",
+        "openai/gpt-6.3-astra",
+        "openai/gpt-6.1-sol",
+        "openai/gpt-6-luna"
+      ],
+      "caveat": "Requests go to cheap independent relays that see your prompts and may log them; the header `X-Jarbird-ZDR: true` sends them only to OpenRouter with zero data retention, at list price. Starter usage is capped until a deposit of $1, and deposits are in USDC or USDT only.",
+      "flagship": false,
+      "stars": 0,
+      "http_status": 200,
+      "verified_at": "2027-01-02",
+      "abuz_score": 71,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": "api_200_json"
     }
   ]
 }

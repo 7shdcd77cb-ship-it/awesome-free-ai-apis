@@ -3,7 +3,7 @@
 
 Serverless Postgres/SQLite/Redis, vector databases, AI agent memory, transactional email, auth, object storage, observability & remote MCP.
 
-**650 live-verified entries** · **646 no credit card** · **98 keyless** · Last verified `2027-01-02`
+**651 live-verified entries** · **647 no credit card** · **99 keyless** · Last verified `2027-01-02`
 
 [🏠 Home](../../README.md) · [🇷🇺 Русская версия](../../README.ru.md) · [🔑 Flagships](../../providers/README.md) · [🪦 Graveyard](../../changelog/graveyard.md)
 
@@ -16,7 +16,7 @@ Serverless Postgres/SQLite/Redis, vector databases, AI agent memory, transaction
 | **[Serverless SQL/NoSQL, Vector DBs & AI Memory](databases-and-vectors.md)** | **90** | 90 | 8 | Forever-free Postgres, SQLite edge, Redis, Qdrant/Pinecone/Milvus, and agent memory layers. |
 | **[Email, Inbound Mail, Auth, SMS & Realtime](email-auth-and-messaging.md)** | **146** | 146 | 17 | Transactional email APIs, temp/inbound agent mail, auth providers, push notifications & WebRTC. |
 | **[Object Storage, CDN, DNS, SSL & Media Pipelines](storage-cdn-and-edge.md)** | **82** | 81 | 21 | Zero-egress S3 storage, dynamic DNS, ACME SSL, file/PDF conversion, and media CDNs. |
-| **[Hosted MCP, Observability, Secrets, Security & Utils](monitoring-mcp-and-utils.md)** | **332** | 329 | 52 | Remote MCP servers, LLM tracing, error tracking, analytics, secrets vaults, webhooks & testing APIs. |
+| **[Hosted MCP, Observability, Secrets, Security & Utils](monitoring-mcp-and-utils.md)** | **333** | 330 | 53 | Remote MCP servers, LLM tracing, error tracking, analytics, secrets vaults, webhooks & testing APIs. |
 
 ## ⭐ Top Flagship Picks (27)
 

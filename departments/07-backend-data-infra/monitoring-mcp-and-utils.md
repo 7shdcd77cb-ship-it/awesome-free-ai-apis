@@ -3,7 +3,7 @@
 
 Remote MCP servers, LLM tracing, error tracking, analytics, secrets vaults, webhooks & testing APIs.
 
-**332 live-verified entries** · **329 no card** · **52 keyless** · Verified `2027-01-02`
+**333 live-verified entries** · **330 no card** · **53 keyless** · Verified `2027-01-02`
 
 [← 🛠️ Backend, Databases, Vector DBs, Auth, Mail & MCP](README.md) · [🏠 Home](../../README.md) · [🇷🇺 Русская версия](../../README.ru.md) · [🔑 Flagships](../../providers/README.md)
 
@@ -343,6 +343,7 @@ Remote MCP servers, LLM tracing, error tracking, analytics, secrets vaults, webh
 | **[Delay (Serverless Cron & Delayed HTTP Queue API)](https://delay.run/)** | 🔁 Renewable | ✉️ Email | Hosted HTTP cron & delayed webhook job queue API (`/api/v1/crons`, delays from seconds to 1 year, automatic retries, dead-letter queue, response… | 1,000 HTTP job/cron requests/month free, unlimited crons, queues & team seats, full retry/DLQ/alert… | Each retry attempt counts toward the 1,000 monthly free requests quota; higher volume moves to the… |
 | **[EasyCron (Hosted Online HTTP Cron Scheduler)](https://www.easycron.com/)** | 🔁 Renewable | ✉️ Email | Long-running hosted HTTP cron job scheduler with a Free plan offering 200 executions/day (EPDs), cron-expression & interval triggers, 100 MB res… | 200 executions/day, 20-min minimum interval, 5-sec timeout, 10 logs & predictions, 100 MB receive,… | Free plan requires manual monthly renewal click, enforces a 20-minute minimum interval and 5-second… |
 | **[India API (api.dharun.dev)](https://api.dharun.dev/)** | 🔓 Keyless | 🔓 No account | Open-source AGPL-3.0 keyless utility API suite (40+ endpoints) and 129-tool Streamable HTTP MCP (`https://api.dharun.dev/mcp`): QR/barcodes (`/v… | 600 requests/minute per IP keyless; open CORS; weighted cost for heavy/file routes | Most utility/data/QR/Typst-PDF/DNS endpoints are 100% keyless; neural model endpoints (OCR, STT/TTS… |
+| **[Altworthy MCP](https://altworthy.com/agents)** | 🔓 Keyless | 🔓 No account | Remote MCP server that finds alternatives to a program and compares 2 to 4 of them by owner, license and price, with a source and a check date f… | 1,000 products per day for one person or address (products are counted, not calls), 10 lookup tools… | Software comparison only, no model inference. Adding or correcting a product needs a sign-in. The c… |
 
 ---
 <sub>Maintained by <a href="https://t.me/AlStack">иишко (@AlStack)</a> · Found a broken link or changed limit? <a href="../../CONTRIBUTING.md">Open a PR or Issue</a>.</sub>

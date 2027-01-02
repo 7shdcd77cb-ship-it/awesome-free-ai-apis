@@ -1,7 +1,7 @@
 {
   "department": "07-backend-data-infra",
   "verified_at": "2027-01-02",
-  "count": 650,
+  "count": 651,
   "providers": [
     {
       "name": "Artie",
@@ -18268,6 +18268,33 @@
       "api_probe_status": "",
       "latency_ms": 1315,
       "failed_audits": 1
+    },
+    {
+      "id": "altworthy-mcp",
+      "name": "Altworthy MCP",
+      "department": "07-backend-data-infra",
+      "subcat": "monitoring-mcp-and-utils",
+      "tier": "keyless",
+      "url": "https://altworthy.com/agents",
+      "api_base": "https://altworthy.com/mcp",
+      "anthropic_base": "",
+      "free_offer": "Remote MCP server that finds alternatives to a program and compares 2 to 4 of them by owner, license and price, with a source and a check date for every fact",
+      "free_offer_ru": "Удалённый MCP-сервер: ищет замену программе и сравнивает от 2 до 4 вариантов по владельцу, лицензии и цене, у каждого факта есть источник и дата проверки",
+      "limits": "1,000 products per day for one person or address (products are counted, not calls), 10 lookup tools without an account or key",
+      "signup": "no_account",
+      "card_required": false,
+      "openai_compatible": false,
+      "anthropic_compatible": false,
+      "models_sample": [],
+      "caveat": "Software comparison only, no model inference. Adding or correcting a product needs a sign-in. The catalog sells paid spots, which it labels.",
+      "flagship": false,
+      "stars": 0,
+      "http_status": 200,
+      "verified_at": "2027-01-02",
+      "abuz_score": 66,
+      "abuz_grade": "B",
+      "audit_status": "verified",
+      "api_probe_status": ""
     }
   ]
 }
